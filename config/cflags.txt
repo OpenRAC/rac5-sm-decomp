@@ -1765,3 +1765,7 @@ nonmatching/boot/Spiral_EmitJoint__FP12Spiral_GroupPC12Spiral_Pointb.c  gnu-ee-t
 nonmatching/boot/MCPTRANS_FALL_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
 nonmatching/boot/MCPTRANS_DREAM_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
 nonmatching/boot/MATERIAL_RegisterForUpdate__FP12Material_PS2.c  as=ps2eeas
+nonmatching/boot/main.c  gnu-ee-trial -O2 -G0
+nonmatching/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
+nonmatching/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
+nonmatching/boot/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c  gnu-ee-trial -O2 -G0

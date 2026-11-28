@@ -2446,8 +2446,8 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "4cd97699a2a1f81c45171abbd0f70e4512f66396feaa65b51ae5e9e4cf826494",
-    "per_source_cflags": "a7ccfbbc296c39019da006e683527adfd298f898d04dec802e3600048f59febf",
+    "compiler_profile": "adfd6f3365a14f82231f471d311ab9ffbef0a9256db7f0ef1ae2d3fe94ef68e1",
+    "per_source_cflags": "7029c5c374c5344769bee037af609a2078f9efa1a4e9c4055abc225165c4fb80",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
     "accepted_boot_c_sources_lf": "413ab1366836ac99780fe9eca865b6fd9a07bac640089a19a194cb03dcc5edf4",
