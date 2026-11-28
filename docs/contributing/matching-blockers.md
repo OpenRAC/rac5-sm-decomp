@@ -2809,6 +2809,13 @@ complete-program gate or a qualification. The sources are in `nonmatching/boot/`
   small inline pointer helpers, and a `float dist[2] = {0}` initializer produces the
   retail `memset` call. The accepted ship sibling declares its first parameter
   `char *`, whereas the mangled name says `int`.
+- The two unnamed routines after `main` are exact under `gnu-ee-trial` and the
+  default route: `func_1E65E48` (168 bytes, startup sequence) and `func_1E65EF0`
+  (36 bytes plus one zero word, shutdown). `func_1E65E48` copies an `{7, 1}` pool
+  constant from `.rodata` at 0x01F1D3A0, so its campaign record needs that pool.
+  `func_1E65EF0` cannot fill an 8-byte aligned span (same rule as `func_1E92F40`).
+  `main.c` still names them `func_01E65E48` and `func_01E65EF0`, and that has to be
+  aligned with the repository's 7-digit convention.
 - `SYSTEM_BuildUploadVecs` is blocked like the DMA tags below: its first quadword
   is a 128-bit word-shift chain (46 of 184 bytes through a union).
 
