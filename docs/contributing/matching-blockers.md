@@ -2820,6 +2820,18 @@ complete-program gate or a qualification. The sources are in `nonmatching/boot/`
   because the compiler turns the cursor increments into induction variables. A
   `const volatile` matrix pointer stops that and makes the body exact, but nothing
   else supports that qualifier, so it is recorded as a diagnostic only.
+- `DISPLAY_CalcFovX` (first attempt, 119 of 140 under `gnu-ee-trial-divpad`): retail
+  puts one `nop` before its second `div.s`, while the divpad route puts two. A scan
+  of every boot `div.s` found 0 to 3 `nop` in front. A multiply right before the
+  division appears with 0, 1 and 2 `nop`, an `mtc1` with 1 and 2, and two FP loads
+  with 0 and 2. No local rule explains the count, so a division-padding profile
+  must be checked per source (Blocker 09).
+- `TJZIP_ParseDictionaryCode` (940 bytes, default route and `gnu-ee-trial`) is exact.
+  Every byte read uses the sibling's loop form, the deepest form computes the length
+  before the distance, and the third byte of the 0xC0 form has its own variable.
+- `UMD_ExpandFilename` (668 bytes, default route) is exact: the terminator is stored
+  per branch, after the helper call in the project branch. The empty helper at
+  0x01E65680 and the eight path strings have no names in `symbols.tsv` yet.
 - `SYSTEM_BuildUploadVecs` is blocked like the DMA tags below: its first quadword
   is a 128-bit word-shift chain (46 of 184 bytes through a union).
 
