@@ -578,7 +578,7 @@ Four more bounded families (132, 100, 300 and 176 bytes) add **70 C sources,
 the measured data relocations and named `sqrtf` imports. Additional accepted
 wrappers now pass their consumed GPR and FPR arguments explicitly, without
 changing their pinned objects or linked retail bodies.
-The 981 linked boot C bodies cover 153,472 bytes including alignment. The profile
+The 983 linked boot C bodies cover 155,088 bytes including alignment. The profile
 files and their patches are the only place where a toolchain change is allowed
 to move a body.
 
@@ -2832,6 +2832,10 @@ complete-program gate or a qualification. The sources are in `nonmatching/boot/`
 - `UMD_ExpandFilename` (668 bytes, default route) is exact: the terminator is stored
   per branch, after the helper call in the project branch. The empty helper at
   0x01E65680 and the eight path strings have no names in `symbols.tsv` yet.
+- `TEXMGR_SetCurrent` (first attempt, 684 of 896 at the retail size with `as=ps2eeas`
+  and `-mno-check-zero-division`). An inline helper with 64-bit parameters gives the
+  retail callee-saved registers and frame. Scheduling of the TEX block and its
+  temporaries still differs.
 - `SYSTEM_BuildUploadVecs` is blocked like the DMA tags below: its first quadword
   is a 128-bit word-shift chain (46 of 184 bytes through a union).
 
