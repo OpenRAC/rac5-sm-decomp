@@ -2816,6 +2816,11 @@ complete-program gate or a qualification. The sources are in `nonmatching/boot/`
   `func_1E65EF0` cannot fill an 8-byte aligned span (same rule as `func_1E92F40`).
   `main.c` still names them `func_01E65E48` and `func_01E65EF0`, and that has to be
   aligned with the repository's 7-digit convention.
+- `SYSTEM_BuildMatrixUploadCallList` (first attempt, 465 of 528 with `as=ps2eeas`).
+  Its DMA tags are 64-bit bitfield writes, not Blocker 16. The matrix loop differs
+  because the compiler turns the cursor increments into induction variables. A
+  `const volatile` matrix pointer stops that and makes the body exact, but nothing
+  else supports that qualifier, so it is recorded as a diagnostic only.
 - `SYSTEM_BuildUploadVecs` is blocked like the DMA tags below: its first quadword
   is a 128-bit word-shift chain (46 of 184 bytes through a union).
 
