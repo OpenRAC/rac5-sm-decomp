@@ -40,8 +40,8 @@ extern void UTIL_DrawTexturedRect__FssssffffUiUi(short x, short y, short w, shor
 extern void SYSTEM_EndFrame__FbUi(unsigned char mode, unsigned int color);
 extern int AllocateBufferCache__FUi(unsigned int size);
 extern void MEMCARD_Init__FP12tMEMCARD_CMD(tMEMCARD_CMD *cmd);
-extern int func_01E65E48(int argc, char **argv);
-extern void func_01E65EF0(void);
+extern int func_1E65E48(int argc, char **argv);
+extern void func_1E65EF0(void);
 extern void MCP_Update__Fv(void);
 extern void MEMCARD_Update__Fv(void);
 extern void MEM_DeinitializeMemory__Fv(void);
@@ -82,13 +82,13 @@ int main(int argc, char **argv) {
     } while (frame < 2);
     AllocateBufferCache__FUi(0x200000);
     MEMCARD_Init__FP12tMEMCARD_CMD(&D_01F5F700);
-    if (func_01E65E48(argc, argv) != 0) {
+    if (func_1E65E48(argc, argv) != 0) {
         MCPI_PowerUnlock__Fv();
         while (g_MainThreadOn != 0) {
             MCP_Update__Fv();
             MEMCARD_Update__Fv();
         }
-        func_01E65EF0();
+        func_1E65EF0();
         MEM_DeinitializeMemory__Fv();
     }
     higIoShutdown__Fv();
