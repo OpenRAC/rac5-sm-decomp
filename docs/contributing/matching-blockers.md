@@ -2165,6 +2165,27 @@ physical placement bytes do not create a new deduplicated shape. Other
 placements require their own source identity, boundary, import and complete-module
 verification before they can be added.
 
+#### GNU exception helper bodies in the USA boot
+
+The accepted USA level definitions provide four boot witnesses under
+`sdk991111 -O2 -G0` and the GNU assembler.
+[`get_reg_addr`](../../nonmatching/boot/func_1E97760.c) adds `-fexceptions`
+and supplies 136 bytes. [`copy_reg`](../../nonmatching/boot/func_1E977E8.c)
+supplies 124 bytes, [`next_stack_level`](../../nonmatching/boot/func_1E97868.c)
+140 bytes, and [`throw_helper`](../../nonmatching/boot/func_1E97900.c)
+816 bytes. The boot call bindings differ from the level controls. The boot
+declarations still need semantic review before sharing an interface.
+
+In a local 987-object gate on `a4d7103c8`, the four compiled symbols supplied
+their complete ranges and the 856,120-byte ELF was exact. The temporary link
+kept the boot's retail data and excluded the 56-byte ancillary `.data` section
+from the `get_reg_addr` object after checking that its text has no relocation
+to that section. The boundary check used direct calls and the adjacent entry
+points to verify the four zero alignment bytes after each of `copy_reg` and
+`next_stack_level`. Both words were free of direct jump, branch and label
+targets. The temporary gate used rebuilt tools (`qualifying_tools=false`).
+The four C files remain provisional pending pinned-tool replay and review.
+
 ### Retained USA boot attempts and reviews (15–17 November 2026)
 
 These reports stood under blocker 17 until 26 November 2026; their order and wording are
