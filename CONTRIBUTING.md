@@ -16,9 +16,9 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
 2. **Choose a scope.** Check the open issues and pull requests, and keep one
    comment in the [coordination issue](https://github.com/OpenRAC/rac5-sm-decomp/issues/99)
    that lists your own reservations; there is no automated matching queue. The
-   walls met while matching are tracked in
-   [`docs/contributing/matching-blockers.md`](docs/contributing/matching-blockers.md), the shared and
-   editable blocker register.
+   [matching blocker register](docs/contributing/matching-blockers.md) records
+   current diagnoses and reopening conditions. Add measured results to the
+   [findings](docs/contributing/matching-blockers-findings.md) in the relevant PR.
 3. **Match.** Once the applicable compiler, program format and function
    boundary are qualified, write matching C or C++ in `src/`, with one
    definition per function. Before parking a function, commit its best useful,
