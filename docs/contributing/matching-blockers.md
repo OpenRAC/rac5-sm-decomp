@@ -554,8 +554,8 @@ coherent caller graph; neither equal length nor tail trimming is a remedy.
 
 ## What is left
 
-At the 27 November 2026 snapshot (`progress/status.json`), the level scope is **82,776 measured
-placements** of 10,414,136 placement bytes carried by **65,503 sources**, and many bounded
+At the current snapshot (`progress/status.json`), the level scope is **82,777 measured
+placements** of 10,414,272 placement bytes carried by **65,503 sources**, and many bounded
 candidates remain outside the accepted scope. The boot keeps **864 accepted functions** covering
 119,008 of 498,900 bytes of `.text`. [Original assembly](#original-assembly-classification-26-november-2026)
 (86 boot units and 2 level shapes in `config/handwritten_asm.tsv`) is counted apart from C. The remainder of this section records earlier dated additions.
@@ -2146,6 +2146,24 @@ take; `VEC_InverseMat4` is exact only under `gnu-ee-trial-divpad`, which is not 
 boot route; `sceCdRead` (23 words) and `atexit` (20 words) differ; `sceGsResetPath`,
 `sceGsSyncPath` and `sceSifCallRpc` rely on inline assembly in their sister source.
 The retained ones are under `nonmatching/`.
+
+#### Shared GNU saved-register lookup (29 November 2026)
+
+The source-sharing change in [PR #323](https://github.com/OpenRAC/rac5-sm-decomp/pull/323)
+moves [`FRONTEND_0248D0.c`](../../src/levels/shared/FRONTEND_0248D0.c) into
+`shared/` without changing its GNU `get_reg_addr` C, GPL-2.0-or-later notice and
+libgcc linking exception, or existing source/object pins. The complete 136-byte
+bodies at `FRONTEND:0x0248D0` and `LEVEL_01:0x1EBB48` agree with the inventory,
+hash-pinned full-module Ghidra ranges and relocated unwind records. Both use
+`sdk991111`, `as=gnu-ee-trial` and `-fexceptions`; the named call at `+0x74`
+remains the `abort` import in each placement.
+
+The strict pinned-tool gate reproduces all 21 complete USA modules across
+82,777 body placements from 65,503 sources, with zero differences in 20,240
+named import identity checks (`qualifying_tools=true`). The additional 136
+physical placement bytes do not create a new deduplicated shape. Other
+placements require their own source identity, boundary, import and complete-module
+verification before they can be added.
 
 ### Retained USA boot attempts and reviews (15–17 November 2026)
 

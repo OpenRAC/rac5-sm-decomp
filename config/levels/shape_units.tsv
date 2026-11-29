@@ -5074,7 +5074,7 @@ shared	FRONTEND_0246A0	function	8	1	1	1	1	20	src/levels/shared/LEVEL_01_1EB918.c
 shared	FRONTEND_0246A8	function	8	1	1	1	1	20	src/levels/shared/LEVEL_01_1EB920.c		
 shared	FRONTEND_0246B0	function	216	1	1	1	1	20	src/levels/shared/FRONTEND_0246B0.c		
 shared	FRONTEND_024788	function	324	1	1	1	1	20	src/levels/shared/FRONTEND_024788.c		
-shared	FRONTEND_0248D0	function	136	1	1	1	1	20	src/levels/frontend/FRONTEND_0248D0.c		
+shared	FRONTEND_0248D0	function	136	1	1	1	1	20	src/levels/shared/FRONTEND_0248D0.c		
 shared	FRONTEND_024958	function	124	1	1	1	1	20	src/levels/frontend/FRONTEND_024958.c		
 shared	FRONTEND_0249D8	function	140	1	1	1	1	20	src/levels/frontend/FRONTEND_0249D8.c		
 shared	FRONTEND_024A70	function	816	1	1	1	1	20	src/levels/frontend/FRONTEND_024A70.c		
