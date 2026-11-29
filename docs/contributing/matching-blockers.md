@@ -2791,9 +2791,12 @@ complete-program gate or a qualification. The sources are in `nonmatching/boot/`
   `argc`, an original bug that review must accept or reject.
 - `BLOOM_Downsample` (first attempt, 635 of 644 under `gnu-ee-trial`): only the
   argument setup of one three-constant call differs.
-- `TEXMGR_SetActiveTextureFromRenderTarget` (first attempt): its 64-bit clear masks
-  need Ps2EeAs (`as=ps2eeas`). That gives the retail 712 bytes, 174 equal; the
-  callee-saved register allocation differs.
+- `TEXMGR_SetActiveTextureFromRenderTarget`: after removing an unsupported unused
+  clear array and its `memset`, the retained ordinary C produces 664 of 712 bytes
+  with the pinned compiler and Ps2EeAs (`-O2 -G0`, `as=ps2eeas`), with 118 equal
+  reference bytes and first difference at +0. The earlier 712-byte frame relied
+  on that unsupported storage and is not evidence for this C. Recover the actual
+  object/packet ownership behind the clearing stores before revisiting lifetimes.
 - `GenerateNewPube` and `JigglePube` (first attempts, `gnu-ee-trial` with
   `-mno-check-zero-division`). Retail has no delay `nop` after `mfc1`, which only
   the level `r5900-mfc1` assembler and Ps2EeAs reproduce. With Ps2EeAs,
@@ -2832,10 +2835,13 @@ complete-program gate or a qualification. The sources are in `nonmatching/boot/`
 - `UMD_ExpandFilename` (668 bytes, default route) is exact: the terminator is stored
   per branch, after the helper call in the project branch. The empty helper at
   0x01E65680 and the eight path strings have no names in `symbols.tsv` yet.
-- `TEXMGR_SetCurrent` (first attempt, 684 of 896 at the retail size with `as=ps2eeas`
-  and `-mno-check-zero-division`). An inline helper with 64-bit parameters gives the
-  retail callee-saved registers and frame. Scheduling of the TEX block and its
-  temporaries still differs.
+- `TEXMGR_SetCurrent`: after the same unsupported local clear is removed, pinned
+  C with `-O2 -G0 -mno-check-zero-division` and `as=ps2eeas` produces 880 of
+  896 bytes, with 198 equal reference bytes and first difference at +0. The old
+  896-byte frame and its scheduling measurements are superseded. Preserve the
+  useful packet construction, recover the real clearing destination, and avoid
+  unused locals whose only purpose is to steer stack layout. Neither texture
+  attempt is accepted or linked into the provisional boot witness set.
 - `SYSTEM_BuildUploadVecs` is blocked like the DMA tags below: its first quadword
   is a 128-bit word-shift chain (46 of 184 bytes through a union).
 

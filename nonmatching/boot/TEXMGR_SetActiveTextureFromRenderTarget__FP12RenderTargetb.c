@@ -1,35 +1,14 @@
-/* USA SCUS_976.15 boot, TEXMGR_SetActiveTextureFromRenderTarget__FP12RenderTargetb
- * at 0x01E7BFC0. Observed body: 712 bytes (jr ra plus delay slot end the
- * 712-byte interval; no padding word). Reconstructed from the retail program,
- * using the original symbols. Measured 28 November 2026 under the default
- * pinned route, -O2 -G0, default GNU assembler: 736 bytes, first difference
- * +0x8, not exact (gnu-ee-trial: 748 bytes; divpad routes: 736, like the
- * pinned route). No complete-program gate, promotion or C matching credit.
- *
- * Opens a new packet (cnt tag copy and unpack header), computes the TEX1 K
- * value as float_to_k(-log2(10000)), and sends five GS register writes in a
- * direct-mode bracket: TEXFLUSH, TEX1 (MMAG 1, MMIN 5, K), TEX0 built from the
- * target (base pointer = VRAM address >> 8, buffer width in 64-pixel units with
- * a minimum of 1, pixel format from +0x10, log2 width and height rounded up,
- * CLD 2, TCC from the flag), and the two MIPTBP addresses with their data
- * words left as they are. It also clears an unused 24-byte local. Source
- * forms that mattered: TEX0 as one nested shift-or expression of signed ints
- * (no zero extensions, as in the retail), the five address words written
- * before the size loops.
- * Blockers: (1) the two 64-bit TEX1/TEX0 clear masks are dli constants that
- * the pinned GNU assembler expands to seven instructions each; the retail uses
- * the four-instruction lui/ori/dsll/ori form of SN Ps2EeAs (24 of the 24
- * extra bytes); Ps2EeAs was not available for this measurement. (2) register
- * allocation: the retail keeps the target pointer, the base pointer and the
- * display list in s0, s1 and s5 and the QWdata pointer in fp (nine
- * callee-saved registers); the compiler reuses s0 for the height and needs
- * eight. Reopen under the ps2eeas assembler, then work on the load order of
- * width, height and pixel format that decides the register conflicts.
- * Also measured 28 November 2026 with the SN Ps2EeAs assembler route
- * (as=ps2eeas): the two 64-bit clear masks expand to retail's four-instruction
- * form and the default route then emits the retail 712 bytes (174 equal);
- * gnu-ee-trial gives 728. What remains is the callee-saved register
- * allocation described above.
+/* USA SCUS_976.15 boot: TEXMGR_SetActiveTextureFromRenderTarget__FP12RenderTargetb
+ * at 0x01E7BFC0. Reviewed candidate body: 712 bytes, with no owned padding.
+ * Reconstructed from the retail program. This retained C builds the texture
+ * register packet from a render target, including its dimensions and format.
+ * Measured 29 November 2026 with the pinned compiler, -O2 -G0, and the pinned
+ * Ps2EeAs assembler: 664 compiled bytes, 118 equal reference bytes, first
+ * difference +0x0. Not exact. The unsupported local clear array and memset
+ * were removed; previous frame-dependent measurements are superseded.
+ * Reopen by recovering the actual object behind the retail clearing stores
+ * and the packet/register lifetimes. An unused array is not evidence for it.
+ * No acceptance, complete-program qualification or C matching credit claimed.
  */
 typedef struct RenderTarget {
     unsigned int field00;
@@ -89,7 +68,6 @@ typedef struct {
 extern tDbDlist db_dlist;
 extern char g_cntTag[];
 extern void *memcpy(void *, const void *, unsigned int);
-extern void *memset(void *, int, unsigned int);
 extern float logf(float);
 extern int float_to_k__Ff(float);
 extern void dlib_displist_direct_begin__FP13DLIB_DISPLIST(DLIB_DISPLIST *);
@@ -98,7 +76,6 @@ extern void dlib_displist_direct_end__FP13DLIB_DISPLIST(DLIB_DISPLIST *);
 
 void TEXMGR_SetActiveTextureFromRenderTarget__FP12RenderTargetb(RenderTarget *target, unsigned char tcc) {
     QWdata regs[5];
-    unsigned long clear[3];
     DLIB_DISPLIST *dl = db_dlist.pDlist;
     int tbp = target->field00 >> 8;
     unsigned int *p;
@@ -128,7 +105,6 @@ void TEXMGR_SetActiveTextureFromRenderTarget__FP12RenderTargetb(RenderTarget *ta
     height = target->height;
     psm = target->field10;
     q = regs;
-    memset(clear, 0, sizeof(clear));
     tbw = width / 64;
     regs[1].addr = 0x14;
     regs[2].addr = 6;

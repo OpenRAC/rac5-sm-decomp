@@ -27,7 +27,7 @@ extern float cosf(float);
 extern float sinf(float);
 
 void GenerateNewPube__FP4PUBEUiUif(PUBE *p, unsigned int kink, unsigned int len, float f) {
-    
+
     unsigned int x, y;
     unsigned int i;
     unsigned int j;
