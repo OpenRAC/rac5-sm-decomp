@@ -1160,7 +1160,7 @@ src/levels/24_treehouse/LEVEL_24_1972A0.c  -fno-gcse
 src/levels/24_treehouse/LEVEL_24_1977D8.c  -fno-gcse
 src/levels/24_treehouse/LEVEL_24_1995C0.c  -fno-gcse
 src/levels/24_treehouse/LEVEL_24_19A2B0.c  -fno-gcse
-src/levels/frontend/FRONTEND_0248D0.c  -fexceptions
+src/levels/shared/FRONTEND_0248D0.c  -fexceptions
 src/levels/frontend/__throw_FRONTEND.c  -fexceptions
 src/levels/frontend/__rethrow.c  -fexceptions
 
