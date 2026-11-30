@@ -41,7 +41,8 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | Doc | What it covers |
 |---|---|
 | [roadmap.md](contributing/roadmap.md) | The measured starting point and the order of work |
-| [matching-blockers.md](contributing/matching-blockers.md) | Walls met while matching, editable by everyone |
+| [matching-blockers.md](contributing/matching-blockers.md) | Current blocker diagnoses, remedies and reopening conditions |
+| [matching-blockers-findings.md](contributing/matching-blockers-findings.md) | Dated measurements, controls and retained attempts |
 | [permuter.md](contributing/permuter.md) | Bounded natural-C search with the shared OpenRAC wrapper |
 | [ghidra-structure-recovery.md](contributing/ghidra-structure-recovery.md) | Private structure proposals from known types with pinned Ghidra tasks |
 
