@@ -2141,6 +2141,34 @@ physical placement bytes do not create a new deduplicated shape. Other
 placements require their own source identity, boundary, import and complete-module
 verification before they can be added.
 
+#### GNU exception helper bodies in the USA boot
+
+[PR #326](https://github.com/OpenRAC/rac5-sm-decomp/pull/326) retains four
+reconstructions from the accepted USA level definitions, with their public
+GNU provenance and original GPL notice and libgcc linking exception. The
+boot call bindings differ; their declarations remain provisional pending
+semantic review before a shared interface or promotion.
+
+The historical local 987-object integration on `a4d7103c8` reproduced the
+856,120-byte ELF with rebuilt tools (`qualifying_tools=false`). It retained
+the boot data and excluded the ancillary 56-byte `.data` from `get_reg_addr`
+after checking that its text did not reference it. The two four-byte words
+after `copy_reg` and `next_stack_level` were reviewed separately as alignment.
+That historical next-frame source forced a 64-bit read through a `volatile`
+callee return, the same approach already withdrawn for `FRONTEND:0x0249D8`.
+Its exact score is not evidence for the corrected ordinary C.
+
+On 30 November 2026, independent SN links with pinned `sdk991111 -O2 -G0`
+and the pinned GNU assembler reproduce `get_reg_addr` at `0x01E97760`
+(136 bytes, also `-fexceptions`), `copy_reg` at `0x01E977E8` (124) and
+`throw_helper` at `0x01E97900` (816). Removing the unsupported qualifier from
+`next_stack_level` at `0x01E97868` leaves useful ordinary C: 132/140 bytes,
+89 equal positions, first difference +0x28. Recover the natural saved-register
+word type/read width and validate it against public GNU source and boot
+callers before retrying; do not restore a qualifier just to force that load.
+All four files stay in `nonmatching/`. This PR activates no replacement,
+changes no compiler route, and grants no C credit or complete-gate claim.
+
 ### Retained USA boot attempts and reviews (15–17 November 2026)
 
 These reports stood under blocker 17 until 26 November 2026; their order and wording are
@@ -3066,3 +3094,32 @@ declarations in its C identity: a caller can keep its exact object and still
 invalidate that evidence if only one member is retyped. Reconcile and measure
 the complete control set, regenerate its evidence, then freeze the sources and
 placement/source tables for the program build.
+
+### Retained USA boot heap, timing and file helpers (30 November 2026)
+
+[PR #324](https://github.com/OpenRAC/rac5-sm-decomp/pull/324) retains eleven
+sources or source annotations in `nonmatching/boot/`. Independent SN links
+with the hash-pinned tools reproduce five complete candidate bodies:
+`PS2HEAP_Init__Fv` (184 bytes), `sceKernelGetSystemTimeWide__Fv` (136),
+`func_1E863A8` (56), `ps2fioOpenPartition` (208) and `ps2fioVerifyDir` (212).
+The first three use the default pinned GNU chain, `-O2 -G0`; the last two use
+`prodg2953 -O2 -G0` and the pinned GNU assembler. The accepted `ps2fioClose`
+control also reproduces all 124 bytes under the same ProDG route. Function
+symbols supply their measured bounds; absolute linker aliases do not replace
+the compiled definitions. These 796 locally exact bytes remain unaccepted:
+the PR changes no route, witness record, accepted source or progress claim.
+
+The pinned replay retains the following nonmatches (compiled/reference bytes,
+equal reference positions, first difference): `RENDEREFFECT_Init` 588/588,
+415, +0x20; `SYSTEM_BuildUploadVecs` 168/184, 30, +0;
+`dlib_displist_add_call` 44/60, 7, +2; `ps2fioRemoveDir` 236/236, 198, +0x88;
+`ps2fioCopyFile` 372/380, 246, +8. The last result is the actual compiled
+function size under the pinned GNU assembler; it supersedes the earlier
+380-byte unqualified measurement for that route. Packet cases still need a
+natural computed 128-bit header; the render loop needs its observed invariant
+motion, and the file cases need their original result/register lifetimes.
+The retained headers describe the next hypotheses. The `LOAD_CHARACTER`
+change only records the observed loop-pass/CSE diagnosis; its C is unchanged.
+Complete-program integration, boundary/type review and explicit promotion
+remain separate work. No complete boot reconstruction was rerun for this
+retention-only change; the qualified accepted boot inputs are unchanged.

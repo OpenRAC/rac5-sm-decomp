@@ -46,6 +46,18 @@ and the input intervals may contain data. The much smaller **4,106,316-byte
 relocation-masked conservative lead** applies only to the stronger bounded
 bodies and is *not* a proven lower bound or a report denominator.
 
+For placement review, the deduplicated intervals can still transfer naming
+evidence to the omitted module. The USA `LEVEL_15.REL` and `LEVEL_21.REL`
+code bytes agree at the same offsets. Their code relocation descriptors,
+packed high/low pairings and named call imports also agree. On `a4d7103c8`,
+184 catalogue labels from `LEVEL_15` carried evidence to `LEVEL_21`,
+including 37 named starts outside all accepted C ranges on that revision. Check the
+catalogue function and placement extents separately. For example,
+`WAD_OffsetsToPointers` at `0x0ED5E8` is a 284-byte catalogue function at
+the start of a 512-byte accepted range covering two functions. Linking a
+C source at either module still requires validated local data and call
+targets and a complete module check.
+
 With your lawful pinned USA disc, run:
 
 ```sh
