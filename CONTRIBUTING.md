@@ -24,9 +24,8 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    definition per function. Before parking a function, commit its best useful,
    publishable C/C++ body in `nonmatching/` and explain its measured difference
    and reopening condition. A scratch-only copy is not the shared record.
-4. **Check.** Run `python -m unittest discover -s tests -v`,
-   `python tools/check_repository.py`, `python tools/check_text_encoding.py`,
-   `python tools/progress_status.py --check` and `python tools/check_doc_figures.py`.
+4. **Check.** Run `python tools/check_source.py` for the public source and
+   progress checks. It runs without a disc or private tools.
    Regenerate metadata and progress with the relevant tool; never hand-edit
    generated tables or progress claims. After a regenerated snapshot,
    `python tools/check_doc_figures.py --write` carries the new totals into the

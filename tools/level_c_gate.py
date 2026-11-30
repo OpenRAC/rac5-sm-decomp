@@ -469,11 +469,13 @@ def body_object_alternates(rows: list[dict], level_profile: dict
 
 def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
                          extra_as: dict[str, Path], base_profile: dict,
-                         level_profile: dict) -> dict[str, tuple[Path, dict, str]]:
+                         level_profile: dict, *,
+                         export_dir: Path | None = None) -> dict[str, tuple[Path, dict, str]]:
     """Compile one object per bodies.tsv source and verify its two hashes."""
     output = require_private_output(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    export = OUTPUT if export_dir is None else require_private_output(export_dir)
+    export.mkdir(parents=True, exist_ok=True)
     flags = base_profile["flags"]["cc1"]
     per_source = cflags.load()
     by_source = {row["source"]: row for row in rows}
@@ -523,7 +525,7 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
                 and object_digest not in alternates.get(source_path, ())
                 and (not args.refresh_bodies or source_path in alternates)):
             raise ValueError(f"level body object differs from bodies.tsv: {source_path}")
-        published = OUTPUT / f"body_{stem}.o"
+        published = export / f"body_{stem}.o"
         shutil.copyfile(obj, published)
         return source_path, (published, read_object(published), object_digest)
 

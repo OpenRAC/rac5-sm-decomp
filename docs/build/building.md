@@ -29,10 +29,7 @@ The disc's programs are rebuilt from C and assembly until every byte equals reta
 
 2. **Run the checks that need no game data** (the same ones CI runs):
    ```bash
-   python -m unittest discover -s tests -v
-   python tools/check_repository.py
-   python tools/progress_status.py --check
-   python tools/gen_progress_report.py --check
+   python tools/check_source.py
    ```
 
 3. **Verify your own copy of the disc.** Keep the ISO outside Git, for example under the ignored `baserom/` directory:
@@ -78,6 +75,32 @@ The disc's programs are rebuilt from C and assembly until every byte equals reta
    Every gate's inputs, flags and evidence requirements are in [`docs/`](../README.md): the [boot gate](../gates/boot-trial-gate.md), the [level program gate](../gates/level-program-gate.md), the [level C gate](../gates/level-c-witness.md) and the [assembly guide](assembly-status.md). Game-derived output stays under the ignored `build/` directory.
 
 ## More
+
+### Private gate preflight
+
+Check the compiler scratch capacity and the repository's ignored output
+volume before starting a full gate. The estimate counts entries as well as
+bytes, since a temporary Linux filesystem can run out of inodes first.
+
+```bash
+python tools/gate_preflight.py levels --scratch /var/tmp/rac5-build --capacity-only
+```
+
+For a tool check, omit `--capacity-only` and pass the same `--cpp`, `--cc1`,
+`--as`, `--linker` and source-specific tool options as the gate. Use the
+`boot` subcommand and supply `--assembler` when preflighting the boot gate.
+The byte threshold can be adjusted with `--min-free-gib`. On hosts without
+inode counts the preflight reports the available bytes.
+
+On the levels route, add `--probe-sn` to compile the recorded
+`LEVEL_01_0023B0.c` control in a disposable directory. This uses the same
+compiler and assembler selection as the gate and checks the whole object
+against its recorded hashes. Use the same host environment for the probe
+and the full run. See the [assembler diagnosis](../contributing/matching-blockers.md#blocker-15)
+for host-specific metadata variation. A passing preflight checks inputs and
+one optional control. Qualification still requires the complete gate.
+
+### Related documentation
 
 - [roadmap.md](../contributing/roadmap.md) - the measured starting point and the order of work
 - [compiler-status.md](../compiler/compiler-status.md) - what is known about the compiler, and what is not
