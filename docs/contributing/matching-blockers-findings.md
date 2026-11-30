@@ -2143,24 +2143,31 @@ verification before they can be added.
 
 #### GNU exception helper bodies in the USA boot
 
-The accepted USA level definitions provide four boot witnesses under
-`sdk991111 -O2 -G0` and the GNU assembler.
-[`get_reg_addr`](../../nonmatching/boot/func_1E97760.c) adds `-fexceptions`
-and supplies 136 bytes. [`copy_reg`](../../nonmatching/boot/func_1E977E8.c)
-supplies 124 bytes, [`next_stack_level`](../../nonmatching/boot/func_1E97868.c)
-140 bytes, and [`throw_helper`](../../nonmatching/boot/func_1E97900.c)
-816 bytes. The boot call bindings differ from the level controls. The boot
-declarations still need semantic review before sharing an interface.
+[PR #326](https://github.com/OpenRAC/rac5-sm-decomp/pull/326) retains four
+reconstructions from the accepted USA level definitions, with their public
+GNU provenance and original GPL notice and libgcc linking exception. The
+boot call bindings differ; their declarations remain provisional pending
+semantic review before a shared interface or promotion.
 
-In a local 987-object gate on `a4d7103c8`, the four compiled symbols supplied
-their complete ranges and the 856,120-byte ELF was exact. The temporary link
-kept the boot's retail data and excluded the 56-byte ancillary `.data` section
-from the `get_reg_addr` object after checking that its text has no relocation
-to that section. The boundary check used direct calls and the adjacent entry
-points to verify the four zero alignment bytes after each of `copy_reg` and
-`next_stack_level`. Both words were free of direct jump, branch and label
-targets. The temporary gate used rebuilt tools (`qualifying_tools=false`).
-The four C files remain provisional pending pinned-tool replay and review.
+The historical local 987-object integration on `a4d7103c8` reproduced the
+856,120-byte ELF with rebuilt tools (`qualifying_tools=false`). It retained
+the boot data and excluded the ancillary 56-byte `.data` from `get_reg_addr`
+after checking that its text did not reference it. The two four-byte words
+after `copy_reg` and `next_stack_level` were reviewed separately as alignment.
+That historical next-frame source forced a 64-bit read through a `volatile`
+callee return, the same approach already withdrawn for `FRONTEND:0x0249D8`.
+Its exact score is not evidence for the corrected ordinary C.
+
+On 30 November 2026, independent SN links with pinned `sdk991111 -O2 -G0`
+and the pinned GNU assembler reproduce `get_reg_addr` at `0x01E97760`
+(136 bytes, also `-fexceptions`), `copy_reg` at `0x01E977E8` (124) and
+`throw_helper` at `0x01E97900` (816). Removing the unsupported qualifier from
+`next_stack_level` at `0x01E97868` leaves useful ordinary C: 132/140 bytes,
+89 equal positions, first difference +0x28. Recover the natural saved-register
+word type/read width and validate it against public GNU source and boot
+callers before retrying; do not restore a qualifier just to force that load.
+All four files stay in `nonmatching/`. This PR activates no replacement,
+changes no compiler route, and grants no C credit or complete-gate claim.
 
 ### Retained USA boot attempts and reviews (15–17 November 2026)
 
