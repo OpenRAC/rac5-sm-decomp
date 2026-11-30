@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
+import argparse
 import struct
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+tools_dir = Path(__file__).resolve().parents[1] / "tools"
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--parser-tools", type=Path, default=tools_dir)
+    options, remaining = parser.parse_known_args()
+    tools_dir = options.parser_tools.resolve()
+    if not (tools_dir / "rel.py").is_file():
+        parser.error("--parser-tools must point to a directory containing rel.py")
+    sys.argv[1:] = remaining
+sys.path.insert(0, str(tools_dir))
 from rel import (HEADER, MAGIC, RELOCATION, SYMBOL, iter_packed_relocations,
                  packed_relocations_by_site, packed_relocation_types,
                  unpack_relocation,
@@ -117,3 +127,7 @@ class RelTests(unittest.TestCase):
         data[0x180:0x185] = b"\x03" + struct.pack("<I", 0x180)
         with self.assertRaisesRegex(ValueError, "invalid packed relocation site"):
             packed_relocation_types(bytes(data), 0x180, 0x180)
+
+
+if __name__ == "__main__":
+    unittest.main()
