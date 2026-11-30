@@ -31,6 +31,19 @@
  * a proven GDE skin mesh layout from a sibling SKIN_ or GDEMESH_ body) or a
  * qualified compiler route changes the register allocation of the inner
  * loop preheader.
+ * 29 November 2026, RTL dumps of the pinned cc1 (separate dump letters; the
+ * combined -da option aborts): retail recomputes the group offset product in
+ * the innermost-loop preheader with its own copy of the 0x3C constant, while
+ * here the second product becomes a register copy. The first loop pass moves
+ * the inner loop's constant and product into that preheader; the second loop
+ * pass (rerun at -O2) then combines that moved constant with the identical
+ * constant of the duplicated loop-entry test and hoists it, so the second CSE
+ * pass sees two equal products and keeps one. Guarded do-while loops, int
+ * counters, an index temporary and the other spellings tried leave this merge
+ * in place or lengthen the body. Reopen with a source shape in which the
+ * preheader constant is not a loop-invariant candidate of the enclosing loop
+ * on the second pass, or with a route whose second loop pass does not combine
+ * the two.
  */
 typedef struct {
     unsigned short count;
