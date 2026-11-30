@@ -3094,3 +3094,32 @@ declarations in its C identity: a caller can keep its exact object and still
 invalidate that evidence if only one member is retyped. Reconcile and measure
 the complete control set, regenerate its evidence, then freeze the sources and
 placement/source tables for the program build.
+
+### Retained USA boot heap, timing and file helpers (30 November 2026)
+
+[PR #324](https://github.com/OpenRAC/rac5-sm-decomp/pull/324) retains eleven
+sources or source annotations in `nonmatching/boot/`. Independent SN links
+with the hash-pinned tools reproduce five complete candidate bodies:
+`PS2HEAP_Init__Fv` (184 bytes), `sceKernelGetSystemTimeWide__Fv` (136),
+`func_1E863A8` (56), `ps2fioOpenPartition` (208) and `ps2fioVerifyDir` (212).
+The first three use the default pinned GNU chain, `-O2 -G0`; the last two use
+`prodg2953 -O2 -G0` and the pinned GNU assembler. The accepted `ps2fioClose`
+control also reproduces all 124 bytes under the same ProDG route. Function
+symbols supply their measured bounds; absolute linker aliases do not replace
+the compiled definitions. These 796 locally exact bytes remain unaccepted:
+the PR changes no route, witness record, accepted source or progress claim.
+
+The pinned replay retains the following nonmatches (compiled/reference bytes,
+equal reference positions, first difference): `RENDEREFFECT_Init` 588/588,
+415, +0x20; `SYSTEM_BuildUploadVecs` 168/184, 30, +0;
+`dlib_displist_add_call` 44/60, 7, +2; `ps2fioRemoveDir` 236/236, 198, +0x88;
+`ps2fioCopyFile` 372/380, 246, +8. The last result is the actual compiled
+function size under the pinned GNU assembler; it supersedes the earlier
+380-byte unqualified measurement for that route. Packet cases still need a
+natural computed 128-bit header; the render loop needs its observed invariant
+motion, and the file cases need their original result/register lifetimes.
+The retained headers describe the next hypotheses. The `LOAD_CHARACTER`
+change only records the observed loop-pass/CSE diagnosis; its C is unchanged.
+Complete-program integration, boundary/type review and explicit promotion
+remain separate work. No complete boot reconstruction was rerun for this
+retention-only change; the qualified accepted boot inputs are unchanged.
