@@ -51,6 +51,8 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | Doc | What it covers |
 |---|---|
 | [level-data-tables.md](research/level-data-tables.md) | Gadget records, attack damage and armour defence tables |
+| [level-loading.md](research/level-loading.md) | The USA loader, runtime addresses and where to inspect a module in PCSX2 |
+| [ps2fio-contracts.md](research/ps2fio-contracts.md) | Measured boot driver lookup behavior and its unresolved argument type |
 | [level-function-inventory.md](research/level-function-inventory.md) | SNR2 function boundaries and the shared-code audit |
 | [multiworld-crosscheck.md](research/multiworld-crosscheck.md) | Cross-check against the public address map |
 
@@ -75,6 +77,7 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | `tools/level_c_gate.py` | The shared-level, frontend and level-body C gate |
 | `tools/level_source_layout.py` | Check or restore the layout of `src/levels/` (module directories, original source file folders); name boot twin sources |
 | `tools/level_function_names.py` | Boot twin names and original source files of level code (`config/levels/function_names.tsv`, `source_files.tsv`) |
+| `tools/lookup_address.py` | Names, extents and compiled ownership for a USA boot address or module offset |
 | `tools/boot_zero_padding.py` | The zero alignment padding of the boot `.text`, left out of the counted code |
 | `tools/level_accepted_shapes.py` | Accepted level C by masked shape, and the per-shape map `config/levels/shape_units.tsv` |
 | `tools/gen_progress_report.py` | The objdiff v2 report ByteMatch reads, one unit per candidate function |
