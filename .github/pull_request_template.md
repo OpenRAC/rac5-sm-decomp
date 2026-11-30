@@ -1,3 +1,7 @@
+## In short
+
+<!-- In plain language, say what changes and who it helps. -->
+
 ## What
 
 <!-- State the scope, reference symbols/programs and whether this promotes C,
