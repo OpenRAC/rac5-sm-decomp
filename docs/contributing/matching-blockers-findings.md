@@ -2169,6 +2169,26 @@ callers before retrying; do not restore a qualifier just to force that load.
 All four files stay in `nonmatching/`. This PR activates no replacement,
 changes no compiler route, and grants no C credit or complete-gate claim.
 
+### GNU saved-register lookup in all USA modules (30 November 2026)
+
+[PR #325](https://github.com/OpenRAC/rac5-sm-decomp/pull/325) adds the 19 remaining
+136-byte placements of the already shared GNU `get_reg_addr` source. All 21
+placements agree with the independent call-and-pointer inventory, hash-pinned
+full-module Ghidra ranges and relocated unwind extents. Each preserves the
+named `abort` import at `+0x74`. The source, GPL-2.0-or-later notice and libgcc
+linking exception, `sdk991111` profile, GNU assembler route, `-fexceptions` flag
+and source/object pins are unchanged from PR #323.
+
+A fresh strict pinned-tool `tools/level_c_gate.py` run recompiles all 65,503
+sources and reproduces all 21 complete USA modules across 82,796 placements,
+with zero differences in 20,259 named import identity checks
+(`qualifying_tools=true`). Public generators update the accepted shapes and
+scoped progress. These placements add 2,584 physical bytes to the accepted
+level-body total of 10,416,856 bytes; they add no deduplicated shape. This is
+placement qualification of an existing source, not a broader compiler or
+runtime-behavior qualification. PAL data and the 864 accepted boot placements
+(119,008 bytes) are unchanged; their existing published evidence is retained.
+
 ### Retained USA boot attempts and reviews (15–17 November 2026)
 
 These reports stood under blocker 17 until 26 November 2026; their order and wording are
