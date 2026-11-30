@@ -91,43 +91,32 @@ compiler settings or level-format assumptions.
    Do not commit campaign machinery or a document per batch of work: no
    committed queues, lot registers, reservation databases, owner-local
    publication routes or merge-queue scripts. Lasting knowledge belongs in
-   `docs/contributing/matching-blockers.md` or an existing document; ephemeral notes belong
-   in the commit message. Do not use private working vocabulary (*wave*, *lot*,
+   the matching blocker register, its measurements or an existing document. Put transient
+   notes in the commit message. Do not use private working vocabulary (*wave*, *lot*,
    *campaign*, *root*, *kit*) in repository text; describe a scope and a date.
 
 ## Shared blocker knowledge
 
-[`docs/contributing/matching-blockers.md`](docs/contributing/matching-blockers.md) is the shared reference for
-blockers, measured attempts and verified remedies. **Every contributor may edit any
-entry through a normal fork/topic branch and pull request**, including entries
-originally written by someone else. Maintainers review merges; they do not own all
-knowledge edits. A coding AI uses ordinary Markdown file edits and Git in this same
-repository; no wiki clone, browser automation or Computer Use is needed.
+Read the [matching blocker register](docs/contributing/matching-blockers.md),
+its linked [measurements](docs/contributing/matching-blockers-findings.md),
+the retained source and current `origin/master` before retrying. Start a
+new trial when the hypothesis, input or evidence has changed.
 
-Before retrying a near miss, investigating a blocked family or changing the toolchain,
-read the relevant entry and retained source, and check cited fixes against current
-`origin/master`. Do not repeat recorded attempts without a new hypothesis or changed input.
+Any contributor may edit either page in the relevant code or documentation
+PR. Update the register when a diagnosis, status or reopening condition
+changes. Add reusable measurements under the existing mechanism or family,
+with the release, compiler/assembler profile, placement coverage, result,
+remaining difference and next test. Link the actual checks and PR or
+commit and distinguish a retained near miss, a local exact body, a linked
+provisional witness and accepted C. Reconcile the affected entries when
+a fix lands and preserve earlier measurements as dated evidence.
 
-When you find a blocker, useful evidence or a solution, update the existing entry in
-`docs/contributing/matching-blockers.md` in your branch and include it in the relevant PR. Keep it
-concise:
-
-- Identify the target/family, release, compiler/assembler profile and placement coverage.
-- Record the hypothesis, measured result, remaining difference and next useful experiment.
-  Keep negative results that establish a new constraint; do not duplicate unchanged trials.
-- Distinguish hypotheses, retained near misses, local matches, pending PRs and merged fixes.
-  Link the PR/commit and real checks; equal size alone is not a match. Reconcile an entry
-  when its fix lands, preserving superseded measurements as clearly dated history.
-- Keep useful C in `nonmatching/`; game data, trial objects, assembly and logs stay private.
-
-Discuss findings in the relevant code or documentation PR and incorporate the result in the
-shared file. [Issue #98](https://github.com/OpenRAC/rac5-sm-decomp/issues/98) is retired and
-retained only as historical provenance, not an active discussion hub or knowledge store.
-A personal persistent comment is not required for blocker knowledge. Preserve existing
-comments as historical sources; do not edit another person's comment. Do not create a
-parallel register, wiki knowledge copy or per-contributor/per-session file. The wiki is only
-a link to the same repository document. Reservations remain exclusively in #99; neither the
-document nor #98 reserves work.
+Keep the best useful C in `nonmatching/`. Keep game data, trial objects,
+assembly and raw logs private. [Issue #98](https://github.com/OpenRAC/rac5-sm-decomp/issues/98)
+preserves historical evidence. The wiki points to the repository records.
+[Issue #99](https://github.com/OpenRAC/rac5-sm-decomp/issues/99) is the sole
+reservation board and applies to focused blocker investigations that retry
+bodies.
 
 ## Coordinating work between contributors
 
