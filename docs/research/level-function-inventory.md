@@ -546,3 +546,159 @@ callees have the same source. The game-wide function catalogue, source
 equivalence and C gates remain incomplete. Neither this scenario nor the
 5,756,360-byte optimistic shape scenario is a qualified ByteMatch denominator
 or percentage.
+
+## Cross-module function identification
+
+The USA census compared 97,872 non-overlapping function placements from
+accepted C ranges and the stronger static boundaries in all 21 pinned RELs.
+This includes the frontend and multiplayer lobby. The two files
+`LEVEL_15.REL` and `LEVEL_21.REL` have identical code intervals, giving 20
+distinct code images. Retain the module name when recording an address. Count
+both placements when the question is module coverage and count the image
+once when the question is code diversity.
+
+Use the [packed relocation decoder](../../tools/rel.py) and the
+[function inventory](../../tools/level_function_inventory.py) to compare
+source ownership, exact bytes and relocation-masked bodies at independently
+bounded entries. A masked body retains the relocation kinds, named imports
+and addends. A proposed name transfer needs evidence about the local callees
+and data that the relocation fields refer to. The census retained these
+evidence types alongside class/role labels and reviewed source-role families.
+
+| Observation | Result on the pinned USA input |
+| --- | ---: |
+| Accepted C sources with one placement per module in at least 18 RELs | 314 |
+| Of those sources, present in all 21 RELs | 92 |
+| Relocation-masked shapes with one placement per module in at least 18 RELs | 1,857 |
+| Names, accepted sources or reviewed families found in two to four modules without a wider peer in the checked evidence | 910 groups |
+| Bounded placements without an observed cross-module peer | 2,039 |
+
+Groups in different evidence categories can describe the same placement.
+The absence of a peer is based on the comparisons above. A body with
+another compilation form or a missing boundary can evade the comparison.
+The initial inventory mismatch between identical code images accounted for
+28 apparent singletons in `LEVEL_21`; those entries were removed from the
+single-module result.
+
+`LookupTableStringByKey` and `PlayIndexedGlobalSound` each have one placement
+in all 21 RELs. Their bodies agree with their accepted source forms and
+relocation-masked shapes. In `FRONTEND.REL` the helpers start at `0x01F778`
+and `0x0145C8`; in `LEVEL_20.REL` they start at `0x0E2118` and `0x08F6B0`.
+The sound helper indexes the global sound table and takes the path through
+`GLOBALWAD_FindGlobalSound` and `SND_Play`. Class-specific examples at the
+other end of the coverage range are `BasicAnimated::Update` (four modules),
+`ArenaController::Update` (three) and `AirRaceBarrier::Update` (two).
+
+### Class descriptors and callback evidence
+
+In the USA numbered levels with a class registry, each eight-byte row
+contains the CRC32 of the uppercased ASCII class name and a relocated
+descriptor pointer. The descriptor points to the original class string.
+In `LEVEL_01.REL` the registry at `0x21A820` has 155 matching keys. The
+loader at `0x12AC08` reads the table and count and binds the descriptor and
+callbacks to the runtime class record. All 151 PSP-to-PS2 update pointer
+anchors checked for this level agree.
+
+| Descriptor field | Runtime evidence in LEVEL_01 |
+| --- | --- |
+| `+0x04` | Copied to runtime field `+0x14`. The call at `0x07D394` invokes activation with the instance and branches on its result. |
+| `+0x08` | Copied to `+0x18`. The call at `0x07C6A8` precedes decrementing the active count and clearing the active bit. |
+| `+0x0C` | Copied to `+0x1C`. The call at `0x07DBA0` updates an active instance and passes the frame delta. |
+| `+0x30` | A second pass after the binding loop calls this optional setup callback at `0x12A93C`. |
+
+These checks recover 2,252 verified records and 604 distinct class names in
+19 RELs. The frontend and `LEVEL_20` did not yield this registry. In
+`LEVEL_16`, the binder's count includes a record at `0x1D0638` whose key
+differs from the CRC computed from its descriptor name. Keep that record
+unlabelled. For a worked example, the `Acidbomb` descriptor at `0x21AE00` in
+level 01 supplies entry points at `0x1366F0`, `0x136708`, `0x136740` and
+`0x137C80` in the role order above.
+
+### Transfers and call-based review
+
+- Start with a relocation-masked family that has one entry per module.
+  Keep the called import's exact symbol, call kind and body-relative offset.
+  Compare the arguments and return handling against an accepted body.
+  This produced 399 recurrent unnamed families with named imports. A
+  reviewed subset gave 21 names at 429 placements. Examples include the
+  32-bit asynchronous seek wrapper and `eh_get_static_context`. The latter
+  uses the same lazy exception-state initialization as
+  [the RAC2 implementation](https://github.com/OpenRAC/rac2-decomp/blob/master/src/core/00120390.c#L46-L60).
+- When one name is already known, require the relocated body shape and the
+  accepted source form to agree with the named placement. The source review
+  normalizes placeholder addresses while preserving identity, constants
+  and named callees. It identified 195 placements, of which 192 passed the
+  Ghidra import checks. Level 21 accounted for 148 of those.
+- For functions without named imports, look for a named local callee at
+  the same body-relative call site. Three or more agreeing modules and no
+  conflicting known names gave 528 sites in 217 candidate families.
+  Inspect more than one edge when possible, then trace the data and the
+  caller's result.
+- Within a level, look for the same anonymous callee invoked by several
+  classes in the same phase. Shared helpers include
+  `FixupLevelSoundAsset` (17 modules) and `RemovePackedChainNode` (19).
+  They have independent source and caller evidence.
+
+### UI state and text keys
+
+Ten message setup families have one placement in each of the 21 RELs.
+Each calls a shared setup helper and resolves three fixed keys into three
+adjacent words. It writes a control byte at offset `+0x10` relative to the
+first word and passes step `0x18` to the state setter. In `FRONTEND.REL`,
+the text slots start at `0x30480`; the setter at `0x22988` stores the step
+at object offset `+0x08`, writes 2 at `+0x0C`, and sets its byte at
+`+0x10`. The consumer at `0x17228` tests the shared byte to decide whether
+to call a guard, then forwards the three text pointers.
+
+The frontend initializer at `0x01FFC0` supplies `HUD/LOCALDAT.BIN` to the
+localization loader. On the pinned USA disc the file starts with
+`LOC_DATA`; `LTOC` is at `0x34`. The TOC at `0x38` contains five
+little-endian triples. They give a section start, byte length, and the
+section-relative boundary before auxiliary data. The first section starts
+at `0x74`. Each section begins with 2,132 twelve-byte `TDEF` records.
+Read the selector and string offset after each tag. The string offset is
+relative to the section start. Check that the pointer and the NUL
+terminator both fall in the section's text region.
+
+| Primary lookup key | Observed role |
+| --- | --- |
+| `0x0A59`, `0x0A5A`, `0x0A5E` | Create, format, and overwrite confirmation prompts. |
+| `0x0A6C`, `0x0A80` | Memory card check and autosave opt-in. |
+| `0x0A81` or `0x0A7E` | Continue without saving, with a separate missing-card case. |
+| `0x0A83` through `0x0A87` | Autosave failure, failed save retry, cancel confirmation, create retry, and format retry. |
+| `0x0A88`, `0x0A89`, `0x0A8A` | Insufficient space, corrupt-save deletion, and deletion retry. |
+
+The routine at frontend offset `0x186C0` formats the insufficient-space
+message with two numeric arguments. The one at `0x17DF8` chooses between
+the two continue-without-saving keys and publishes its format buffer.
+The frontend's `0x0A80` routine at `0x17C68` and the level variant at
+`LEVEL_01:0x0C7C40` prepare the same key triple. The level variant also
+calls an indexed callback helper with index 11. In both bodies, the local code leaves the shared guard byte untouched. These are descriptive roles derived from the
+text IDs and code.
+
+To find callers, follow local call relocations into the text lookup. Check
+the immediate argument in the call's delay slot, immediately before the
+call, or in the delay slot of a uniquely identified incoming branch.
+Resolve the paired HI16/LO16 relocations to follow the returned text
+pointers into state. This found 3,801 direct references to 196 distinct
+keys. The review queue contained 637 accepted caller placements without
+catalogue names, in 70 relocation-masked shapes.
+
+### Ghidra annotation and boundary controls
+
+Import a hash-pinned full REL at base zero with the R5900 language. Check
+the entry and both endpoints before creating an alias. Create a label in
+the function's own namespace and check that the primary function symbol
+retains its identity and name. A dry run and a repeated import expose
+collisions, boundary mismatches and duplicate handling. Before accepting
+noncontiguous bodies, inspect every hole. In this census 20 initially
+deferred callbacks had matching endpoints and 33 omitted NOP words.
+Each was skipped after an unconditional branch and its delay slot, with
+no direct control-flow target or relocated pointer into the hole.
+Retain the disjoint ranges and attach the alias at the verified entry.
+
+The private Ghidra project recorded 7,636 alias labels across the 21 RELs.
+This includes multiple labels at the same address where a role-based alias
+refines a key-based name. The counts in this section record identification
+evidence on the pinned USA input. C acceptance and matching progress
+continue to use the project's existing gates.
