@@ -3069,6 +3069,27 @@ import sites checked, all exact.
 [Quodrona caller](../../src/levels/10_quodrona/LEVEL_10_173718.c),
 [switcher mode dispatcher](../../src/levels/18_multiplayer_03/LEVEL_18_158018.c)
 
+Three further class callbacks reproduce 1,212 compiled bytes at three USA
+placements. The Kalidon initializer uses the pinned compiler with
+`-fno-gcse`, the route measured for the neighboring platform callback.
+With the default flags, the same source links 320 bytes against the
+308-byte body, with 75 different words starting at byte 20. The packed
+class descriptor and the initializer dispatch corroborate its object
+argument and consumed success result.
+[Kalidon initializer](../../src/levels/03_kalidon/LEVEL_03_1970F0.c),
+[neighboring platform callback](../../src/levels/03_kalidon/LEVEL_03_197308.c)
+
+The 376-byte Inside Clank damage callback uses the GNU EE trial route.
+Its registered slot consumes six integer-class arguments and floating-point
+damage. The 528-byte multiplayer proxy update uses the pinned route and
+records the selected marker through its two-player search. The related
+single-player helper only tests the current point. The complete pinned
+reconstruction verifies 82,805 placements in all 21 USA modules and
+20,259 named import sites, with zero differences.
+[Inside Clank damage callback](../../src/levels/09_inside_clank/LEVEL_09_15EAB8.c),
+[multiplayer proxy update](../../src/levels/16_multiplayer_01/LEVEL_16_138C98.c),
+[single-player helper](../../src/levels/01_pokitaru/LEVEL_01_15D2C0.c)
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte
