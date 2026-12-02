@@ -8,10 +8,14 @@ extern float D_00211F50[][3];
 extern int rand(void);
 extern int func_067780(void *g);
 extern void func_11EF40(float *out, void *a0, float *in);
-extern int func_095BD8(int a0, int a1);
-extern void func_097070(int a0, float *v, int a2, float f12, float f13, unsigned int a3, int t0);
+typedef struct RenderContext RenderContext;
 
-static __inline__ void emit_1D0E38(float *pos, int g, unsigned int col)
+extern RenderContext *func_095BD8(unsigned int slot, int alternate);
+extern void func_097070(RenderContext *context, const float *position,
+                        unsigned int effect_flags, float width, float height,
+                        unsigned int color, int depth_offset);
+
+static __inline__ void emit_1D0E38(float *pos, unsigned int g, unsigned int col)
 {
     unsigned int j;
     unsigned int mask;

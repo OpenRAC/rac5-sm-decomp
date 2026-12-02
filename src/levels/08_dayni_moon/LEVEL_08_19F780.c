@@ -1,6 +1,6 @@
 /* LEVEL_08:0x19F780 -- on a reset request, initializes global state and a tuning table. */
 typedef struct { int a, b, c; float d; } Head;
-typedef struct {
+typedef struct LampConfig {
     float f00, f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C;
     float f30, f34, f38, f3C, f40, f44, f48, f4C;
     int i50;

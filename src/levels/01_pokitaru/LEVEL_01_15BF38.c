@@ -13,7 +13,7 @@ typedef struct {
 } Obj;
 
 extern int func_07CAB8(Obj *obj, int mode);
-extern void func_15C260(Obj *obj, int state, unsigned char value);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 
 void func_15BF38(Obj *obj)
 {

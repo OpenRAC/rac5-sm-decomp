@@ -697,6 +697,27 @@ formatter and RPC caller objects reproduce their original linked ranges.
 The ten compiled bodies cover 1,376 bytes. The six verified alignment words
 are outside their function extents.
 
+#### USA linked-object state and collision grid (2 December 2026)
+
+The guarded object predicate returns the low flag bit through the existing
+integer caller paths. Its twenty complete bodies share one source. The
+separate trailing ranges retain their original baseline ownership. The
+fourteen filtered collision grid queries preserve the original normal test,
+descent order, and hit outputs, including the four multiplayer bodies with
+separate trailing fragments.
+
+The Pokitaru state transition stores the linked object before passing two
+byte-valued states. The StoneIdol cleanup preserves its own slot fields and
+named `memset` site. The multiplayer countdown keeps
+the original two player indices. The attachment callback keeps its original
+joint, state test and removal slot. The Rykan V effect keeps its one-shot
+latch and the same draw-context ABI across the renderer control sources.
+The Giant Clank particle cache retains the original packed key and callback.
+The Mirror event uses its fixed divisor and
+named `rand` site. The Dayni Moon EnergyBlade and Lamp startup callbacks
+retain their distinct class configuration producers. Replayed declaration
+corrections keep the original accepted objects and linked placements.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

@@ -2155,7 +2155,7 @@
       "placements": 4,
       "body_bytes": 28,
       "accepted_C_controls": 4,
-      "normalized_C_sha256": "5d1a8d7d46feeda9dab021b10137d3e2f877ecb2086de380e146631eda69b4c1",
+      "normalized_C_sha256": "2757f6d9dc2b9a32c8c1f4d8ec73faf3d2ce06e1e30d924e83095b68dc0e4cc5",
       "caller_context_sha256": "677427901cd95a4a1d1a67fe71b19d83dca13a2476a4434d09317d7f846ebd7c",
       "data_window_sha256": {},
       "local_callee_roles": {
@@ -2393,7 +2393,7 @@
       "placements": 20,
       "body_bytes": 28,
       "accepted_C_controls": 20,
-      "normalized_C_sha256": "5d1a8d7d46feeda9dab021b10137d3e2f877ecb2086de380e146631eda69b4c1",
+      "normalized_C_sha256": "2757f6d9dc2b9a32c8c1f4d8ec73faf3d2ce06e1e30d924e83095b68dc0e4cc5",
       "caller_context_sha256": "d3dad712a042568ae9196f2ca91c5f5161afd931744ff38e7d7077e6647fe975",
       "data_window_sha256": {},
       "local_callee_roles": {
@@ -4466,7 +4466,7 @@
       "placements": 10,
       "body_bytes": 28,
       "accepted_C_controls": 10,
-      "normalized_C_sha256": "c49ea2bf2f3544569d41573142c515a0f383cd7a21ac5a08d008cfd8b05c940c",
+      "normalized_C_sha256": "e42760e9df71fc5dfad97150a058fce35ff91fba1029885512993c531ac229cb",
       "caller_context_sha256": "96ae7d203df73ea9a09560293698e7eaf64f2499afd74a90cd436e091eca4a81",
       "data_window_sha256": {},
       "local_callee_roles": {

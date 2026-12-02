@@ -84,7 +84,7 @@ extern Pool D_0022F6F8[];
 extern int func_15D2C0(Obj *o);
 extern int func_02FE68(float amount, char *out, char *actor, float *other, unsigned long flags);
 extern void func_095858(Pool *o, unsigned int index);
-extern void func_15C260(Obj *o, int state, int next);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 extern int func_084708(int key, char *buf);
 extern void func_095270(Pool *entry, Sub *sub, float *a, float *b, unsigned int flags);
 

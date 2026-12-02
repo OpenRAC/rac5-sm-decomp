@@ -35,7 +35,7 @@ extern void func_07CD28(Obj *, int, int, int, float, float);
 extern int func_15D3A0(void);
 extern int func_16C950(int, int);
 extern int func_15D610(void *, int);
-extern void func_15C260(Obj *, int, int);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 extern int rand(void);
 
 static inline void sub3(float *d, float *a, float *b)

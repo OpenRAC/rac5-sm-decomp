@@ -1,7 +1,7 @@
 /* LEVEL_15:0x122CF0 -- stores the looked-up handle, packs six small fields into one control word and runs the two table routines on a stack record. */
 extern int func_121CF0(unsigned int key);
 extern void func_07A808(unsigned int *record, unsigned int first, unsigned int second, int third, int fourth, int fifth, unsigned int sixth);
-extern int func_07A9E0(void *buf);
+extern int func_07A9E0(const void *buf);
 extern int D_002F2D08;
 extern void func_122680(void);
 extern void func_121D40(void);

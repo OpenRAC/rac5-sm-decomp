@@ -11,11 +11,13 @@ typedef struct {
 
 extern Row D_003ACEE4;
 
-Obj *func_0990B0(int a, int b);
+typedef struct RenderContext RenderContext;
+
+extern RenderContext *func_0990B0(unsigned int slot, int alternate);
 
 void func_1540C0(void)
 {
-    Obj *obj = func_0990B0(0, 0);
+    Obj *obj = (Obj *)func_0990B0(0, 0);
 
     D_003ACEE4 = obj->row;
     *(char *)((char *)&D_003ACEE4 - 4) = 1;
