@@ -6,8 +6,8 @@
   "bytematch_objdiff_ready": false,
   "boot": {
     "code_bytes": 498900,
-    "zero_padding_bytes": 2840,
-    "accepted_c_bytes": 128764,
+    "zero_padding_bytes": 2848,
+    "accepted_c_bytes": 129020,
     "accepted_functions": [
       "MEMCARD_Idle__Fv",
       "MEMCARD_Busy__Fv",
@@ -766,6 +766,8 @@
       "sceMcRename",
       "sceMcUnformat",
       "func_01EC4F28",
+      "func_01EC4FA8",
+      "func_01EC5140",
       "sceSdRemoteInit",
       "sceScfGetTimeZone",
       "sceScfGetSummerTime",
@@ -921,7 +923,7 @@
       "__udivdi3",
       "__umoddi3"
     ],
-    "scoped_code_percent": 25.80958108
+    "scoped_code_percent": 25.86089397
   },
   "levels": {
     "placements": [
@@ -1292,8 +1294,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 911,
-      "counted_bytes": 128764,
+      "counted_matches": 913,
+      "counted_bytes": 129020,
       "accepted_functions": [
         "MEMCARD_Idle__Fv",
         "MEMCARD_Busy__Fv",
@@ -2052,6 +2054,8 @@
         "sceMcRename",
         "sceMcUnformat",
         "func_01EC4F28",
+        "func_01EC4FA8",
+        "func_01EC5140",
         "sceSdRemoteInit",
         "sceScfGetTimeZone",
         "sceScfGetSummerTime",
@@ -2545,11 +2549,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "2abef67d08f493327588b2a449c14566f4d873b37cfa8a4c34f96a2fd0bb4bc2",
-    "per_source_cflags": "4b5ec356f9970e4ac136ad197a6b2e1a7e97ac512323b2470cbe940f9ffd54b5",
+    "compiler_profile": "7ed0d6d49b3fe23fba3a4fcf83c5f6d3b6e2582ad5661c34cc69aaecb6290d31",
+    "per_source_cflags": "54f47311b7ac7f7b9368b925bc01da36484fabf6ff29c95c4833d4c5810360c2",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "ad13fc2f1f7d603076514d6048c9fe74cde2d5a056539499de239cecbcc636f2",
+    "accepted_boot_c_sources_lf": "5f873ef8f6310771366fffd58999ec00c0b42caef454e92350067a9ab0e4841b",
     "level_compiler_profile": "72d5501eed087613e27f3caf9a09d9e8d25ccc5488f754e7610eb00790bbd4a1",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",
