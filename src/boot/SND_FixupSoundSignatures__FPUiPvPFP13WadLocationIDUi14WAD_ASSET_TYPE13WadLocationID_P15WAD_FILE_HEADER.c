@@ -5,7 +5,7 @@
 extern void snd_BankLoadFromEE_CB(void *wad, void *callback, int *result);
 extern int snd_FlushSoundCommands(void);
 extern void DelayThread(int usec);
-extern void snd_GetLastLoadError(void);
+extern int snd_GetLastLoadError(void);
 extern void snd_ResolveBankXREFS(void);
 extern unsigned int
 SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(

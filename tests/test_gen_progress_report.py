@@ -63,9 +63,9 @@ class GenProgressReportTests(unittest.TestCase):
         self.assertEqual(report["version"], 2)
         m = report["measures"]
         self.assertEqual(m["total_code"], "5171724")
-        self.assertEqual(m["matched_code"], "1383180")
-        self.assertAlmostEqual(m["matched_code_percent"], 26.7450, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (9250, 14482))
+        self.assertEqual(m["matched_code"], "1384116")
+        self.assertAlmostEqual(m["matched_code_percent"], 26.7631, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (9253, 14483))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
