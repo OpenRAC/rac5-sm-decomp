@@ -1,13 +1,14 @@
 /* LEVEL_08:0x19CF98 -- placement copy of LEVEL_06_16D9D0.c: tests whether a tracked point is within range of the object. */
 typedef struct Info { char pad0[0x15A]; unsigned char flag; } Info;
 typedef struct Mid { char pad0[0x58]; Info *info; } Mid;
+typedef struct TriggerVolume TriggerVolume;
 typedef struct Ext {
-    char pad0[0x2C]; Mid *mid; void *target; float range; char pad1[0x10];
-    void *first; char pad2[0x4]; unsigned char useMid;
+    char pad0[0x2C]; Mid *mid; TriggerVolume *target; float range; char pad1[0x10];
+    TriggerVolume *first; char pad2[0x4]; unsigned char useMid;
 } Ext;
 typedef struct Obj { char pad0[0x30]; float pos[3]; char pad1[0x18]; Ext *ext; } Obj;
-extern void func_01AC70(float *v);
-extern int func_08C780(void *t, float *v);
+extern void func_01AC70(float point[4]);
+extern int func_08C780(const TriggerVolume *volume, const float *point);
 
 static __inline__ void Sub(float *d, float *a, float *b)
 {

@@ -1,51 +1,59 @@
 /* LEVEL_04:0x16F7D0 -- returns zero in state 3, for the same link value, or when the squared distance between two positions exceeds four; otherwise calls a follow-up and returns one. */
 
-struct Vec3 {
-    float x;
-    float y;
-    float z;
+struct Target;
+typedef void (*ArrivalCallback)(struct Target *target, int mode);
+
+struct Target {
+    char pad0[0x30];
+    float pos[4];
+    char pad40[0x18];
+    unsigned char *data;
 };
 
-struct Sub {
-    unsigned char pad00[0x1C];
-    void *w1C;
+typedef struct {
+    float dir[3];
+    float speed;
+    char pad10[4];
+    struct Target *target;
+    ArrivalCallback arrive;
+    int mode;
+} Homing;
+
+struct Pickup {
+    char pad0[0x30];
+    float pos[3];
+    char pad3C[9];
+    unsigned char mode;
+    char pad46[0x12];
+    Homing *h;
 };
 
-struct Node3 {
-    unsigned char pad00[0x30];
-    struct Vec3 pos;
-    unsigned char pad3C[0x45 - 0x3C];
-    unsigned char b45;
-    unsigned char pad46[0x58 - 0x46];
-    struct Sub *sub;
-};
+extern void func_16FF90(struct Pickup *pickup, struct Target *target, ArrivalCallback arrive);
 
-extern void func_16FF90(struct Node3 *a0, struct Node3 *a1, void *a2);
-
-int func_16F7D0(struct Node3 *a0, struct Node3 *a1, void *a2, void *a3)
+int func_16F7D0(struct Pickup *pickup, struct Target *target, ArrivalCallback arrive, int mode)
 {
-    struct Sub *s = a0->sub;
-    struct Vec3 *p;
-    struct Vec3 *q;
+    Homing *h = pickup->h;
+    float *p;
+    float *q;
     float dx;
     float dy;
     float dz;
     float d2;
 
-    if (a0->b45 == 3) {
+    if (pickup->mode == 3) {
         return 0;
     }
-    if (s->w1C == a3) {
+    if (h->mode == mode) {
         return 0;
     }
-    p = &a0->pos;
-    q = &a1->pos;
-    dx = a1->pos.x - a0->pos.x;
-    dy = q->y - p->y;
-    dz = q->z - p->z;
+    p = pickup->pos;
+    q = target->pos;
+    dx = target->pos[0] - pickup->pos[0];
+    dy = q[1] - p[1];
+    dz = q[2] - p[2];
     d2 = dx * dx + dy * dy + dz * dz;
     if (!(4.0f < d2)) {
-        ((void (*)(struct Node3 *a0, struct Node3 *a1, void *a2, void *a3))func_16FF90)(a0, a1, a2, a3);
+        func_16FF90(pickup, target, arrive);
         return 1;
     }
     return 0;

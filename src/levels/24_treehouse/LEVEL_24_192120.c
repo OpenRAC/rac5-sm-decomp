@@ -12,8 +12,10 @@ typedef struct {
     float z;
 } Vec3;
 
+struct Particle;
+
 typedef struct {
-    void (*fn_00)(void);
+    void (*fn_00)(struct Particle *);
     char pad_04;
     unsigned char b_05;
     char pad_06[2];
@@ -41,7 +43,7 @@ typedef struct {
 extern unsigned short D_00263CB4;
 extern Vec3 D_001E8C08;
 extern Rec *func_08C9C8(int a, int b, unsigned short c, int d);
-extern void func_1941E8(void);
+extern void func_1941E8(struct Particle *particle);
 
 static __inline__ void VecCopy(Vec3 *d, Vec3 *s)
 {

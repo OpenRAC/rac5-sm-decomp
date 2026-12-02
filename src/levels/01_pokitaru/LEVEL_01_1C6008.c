@@ -50,7 +50,7 @@ struct Obj {
 
 extern Entry D_0022F6F8[];
 extern int func_081D90(void *a, void *b, void *c);
-extern void func_095270(Entry *e, Node *n, Vec4 *a, Vec4 *b, unsigned int fl);
+extern void func_095270(Entry *e, unsigned short *handle, Vec4 *a, Vec4 *b, unsigned int fl);
 extern void func_07CB58(Obj *o, float t, unsigned int idx);
 
 static __inline__ int isFar(Vec4 *a, Vec4 *b)
@@ -106,7 +106,7 @@ int func_1C6008(Obj *o)
     if (((int (*)(Vec4 *, Vec4 *, Obj *))func_081D90)(&p0, &p1, o) != 0) {
         far = isFar(&p0, &p1);
         n->far_03 = far;
-        func_095270(&D_0022F6F8[far], n, &p0, &p1, fl2);
+        func_095270(&D_0022F6F8[far], &n->id_00, &p0, &p1, fl2);
     }
     *record = 0;
     func_07CB58(o, 0.0f, 0);

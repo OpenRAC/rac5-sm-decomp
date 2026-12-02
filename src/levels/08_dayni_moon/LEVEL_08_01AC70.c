@@ -9,10 +9,10 @@ typedef struct {
 
 extern Vec4 D_0027EDE0;
 
-void func_01AC70(Vec4 *a0)
+void func_01AC70(float dst[4])
 {
-    a0->x = D_0027EDE0.x;
-    a0->y = D_0027EDE0.y;
-    a0->z = D_0027EDE0.z;
-    a0->w = D_0027EDE0.w;
+    dst[0] = D_0027EDE0.x;
+    dst[1] = D_0027EDE0.y;
+    dst[2] = D_0027EDE0.z;
+    dst[3] = D_0027EDE0.w;
 }

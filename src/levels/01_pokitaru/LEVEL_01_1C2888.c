@@ -90,7 +90,7 @@ extern int func_1C1DF8(Obj *o);
 extern unsigned int func_02FF10(void *out, void *actor, void *offset, float *other, unsigned long flags, float amount);
 extern void func_1C1E90(Obj *o, int arg, int mode);
 extern void func_095858(Pool *pool, unsigned int index);
-extern void func_095270(Pool *pool, Slot *slot, float *lo, float *hi, unsigned int flags);
+extern void func_095270(Pool *pool, unsigned short *handle, float *lo, float *hi, unsigned int flags);
 
 static __inline__ void Add3(float *d, float *a, float *b)
 {
@@ -172,7 +172,7 @@ box:
         rec->h10 = 0xFFFF;
     }
     s->b3 = nb;
-    func_095270(&D_0022F6F8[nb], s, lp, hi, fl);
+    func_095270(&D_0022F6F8[nb], &s->h0, lp, hi, fl);
     if (res != 1) {
         func_1C1E90(o, o->b45, 0);
     }

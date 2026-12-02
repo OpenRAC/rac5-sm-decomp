@@ -86,7 +86,7 @@ extern int func_02FE68(float amount, char *out, char *actor, float *other, unsig
 extern void func_095858(Pool *o, unsigned int index);
 extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 extern int func_084708(int key, char *buf);
-extern void func_095270(Pool *entry, Sub *sub, float *a, float *b, unsigned int flags);
+extern void func_095270(Pool *entry, unsigned short *handle, float *a, float *b, unsigned int flags);
 
 static __inline__ void Add3(float *out, float *a, float *b)
 {
@@ -145,7 +145,7 @@ static __inline__ void UpdateProxy(Part *part)
         part->handle = 0xFFFF;
     }
     sub->b3 = kind;
-    func_095270(&D_0022F6F8[kind], sub, a, b, all);
+    func_095270(&D_0022F6F8[kind], &part->handle, a, b, all);
 }
 
 void func_15ACC0(Obj *o)

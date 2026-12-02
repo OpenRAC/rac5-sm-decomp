@@ -1,20 +1,31 @@
 /* LEVEL_08:0x17B338 -- placement copy of LEVEL_04_16FF90.c: sets an object's heading from a random-perturbed cross product. */
-typedef struct {
-    float v[3];
-    float len;
-    int i10;
-    int i14;
-    int i18;
-} Heading;
+struct Target;
+typedef void (*ArrivalCallback)(struct Target *target, int mode);
+
+struct Target {
+    char pad0[0x30];
+    float pos[4];
+    char pad40[0x18];
+    unsigned char *data;
+};
 
 typedef struct {
+    float dir[3];
+    float speed;
+    char pad10[4];
+    struct Target *target;
+    ArrivalCallback arrive;
+    int mode;
+} Homing;
+
+struct Pickup {
     char pad0[0x30];
     float pos[3];
-    char pad3C[0x9];
-    char b45;
+    char pad3C[9];
+    unsigned char mode;
     char pad46[0x12];
-    Heading *h;
-} Obj;
+    Homing *h;
+};
 
 extern float D_00261B08[3];
 extern float D_0026AA88;
@@ -35,9 +46,9 @@ static __inline__ void Cross3(float *out, float *a, float *b)
     out[2] = a[0] * b[1] - a[1] * b[0];
 }
 
-void func_17B338(Obj *a, Obj *b, int c)
+void func_17B338(struct Pickup *pickup, struct Target *target, ArrivalCallback arrive)
 {
-    Heading *h = a->h;
+    Homing *h = pickup->h;
     float d[3];
     float cr[3];
     float *dv = D_00261B08;
@@ -48,21 +59,21 @@ void func_17B338(Obj *a, Obj *b, int c)
     float base;
     float range;
 
-    a->b45 = 3;
-    h->i18 = c;
-    h->i14 = (int)b;
-    h->v[0] = 0.10000001f * dv[0];
+    pickup->mode = 3;
+    h->arrive = arrive;
+    h->target = target;
+    h->dir[0] = 0.10000001f * dv[0];
     range = 0.0f;
-    h->v[1] = 0.10000001f * dv[1];
-    h->v[2] = dv[2] * 0.10000001f;
+    h->dir[1] = 0.10000001f * dv[1];
+    h->dir[2] = dv[2] * 0.10000001f;
     base = D_0026AA88;
-    Sub3(d, b->pos, a->pos);
+    Sub3(d, target->pos, pickup->pos);
     Cross3(cr, dv, d);
     jitter = (float)rand() * 0x1p-31f * range + base;
-    h->v[0] = h->v[0] + cr[0] * jitter;
-    h->v[1] = h->v[1] + cr[1] * jitter;
-    h->v[2] = h->v[2] + cr[2] * jitter;
-    len2 = h->v[0] * h->v[0] + h->v[1] * h->v[1] + h->v[2] * h->v[2];
+    h->dir[0] = h->dir[0] + cr[0] * jitter;
+    h->dir[1] = h->dir[1] + cr[1] * jitter;
+    h->dir[2] = h->dir[2] + cr[2] * jitter;
+    len2 = h->dir[0] * h->dir[0] + h->dir[1] * h->dir[1] + h->dir[2] * h->dir[2];
     if (len2 < 0x1p-22f) {
         len = 0.0f;
     } else {
@@ -70,9 +81,9 @@ void func_17B338(Obj *a, Obj *b, int c)
 
         inv = 1.0f / s;
         len = s;
-        h->v[0] = h->v[0] * inv;
-        h->v[1] = h->v[1] * inv;
-        h->v[2] = h->v[2] * inv;
+        h->dir[0] = h->dir[0] * inv;
+        h->dir[1] = h->dir[1] * inv;
+        h->dir[2] = h->dir[2] * inv;
     }
-    h->len = len;
+    h->speed = len;
 }

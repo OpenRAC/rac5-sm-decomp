@@ -1,15 +1,24 @@
 typedef struct {
-    char pad_00[0x58];
-    float f_58;
-    char pad_5C[0x28];
-    float f_84;
-} Obj;
+    float orientation[4];
+    unsigned char reserved_10[0x34];
+} JointPose;
 
-extern void func_11EF70(void *a0, float a1, void *a2);
+typedef struct Rec {
+    unsigned char reserved_00[0x10];
+    float axes[3][3];
+    unsigned char reserved_34[0x24];
+    float angle_58;
+    unsigned char reserved_5c[0x28];
+    float angle_84;
+    unsigned char reserved_88[0x68];
+    JointPose joints[3];
+} Rec;
 
-void func_028088(Obj *a0)
+extern void func_11EF70(float *orientation, float angle, float *axis);
+
+void func_028088(Rec *record)
 {
-    func_11EF70((char *)a0 + 0xF0, a0->f_58, (char *)a0 + 0x10);
-    func_11EF70((char *)a0 + 0x134, -a0->f_58, (char *)a0 + 0x28);
-    func_11EF70((char *)a0 + 0x178, a0->f_84, (char *)a0 + 0x1C);
+    func_11EF70(record->joints[0].orientation, record->angle_58, record->axes[0]);
+    func_11EF70(record->joints[1].orientation, -record->angle_58, record->axes[2]);
+    func_11EF70(record->joints[2].orientation, record->angle_84, record->axes[1]);
 }

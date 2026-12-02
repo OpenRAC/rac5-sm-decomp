@@ -57,7 +57,7 @@ void func_0CEE30(void)
     func_0B9C10(&D_0032C8E8);
 }
 
-void func_0CEFD0(void)
+void func_0CEFD0(void *context)
 {
     g_RENDEREFFECT_SWIRLY_Active = 0;
 }

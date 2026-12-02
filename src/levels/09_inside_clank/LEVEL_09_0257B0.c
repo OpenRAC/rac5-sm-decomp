@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_09:0x0257B0 -- placement copy of LEVEL_01_026540.c: shuts down the video player and resets related state, then runs a callback. */
 extern int func_024A30(void *b);
 extern void BinkClose(void *b);
@@ -13,8 +15,8 @@ extern char D_001DDCD1;
 extern unsigned char D_001DDCD5;
 extern int D_002043F0;
 extern int D_001DDCDC;
-extern void (*D_001DDD68)(int);
-extern int D_001DDD70;
+extern MovieCompletion D_001DDD68;
+extern void *D_001DDD70;
 
 int func_0257B0(void)
 {

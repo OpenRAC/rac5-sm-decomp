@@ -1,6 +1,8 @@
-extern void func_023E00(char *, int, int, int, int, int, int, int);
+typedef void (*MovieCompletion)(void *context);
 
-void func_023F08(char *a, int b, int c, int d, int e, int f, int g)
+extern void func_023E00(char *, int, int, MovieCompletion, MovieCompletion, void *, int, int);
+
+void func_023F08(char *a, int b, MovieCompletion completion, MovieCompletion secondary, void *context, int f, int g)
 {
-    func_023E00(a, b, 0, c, d, e, f, g);
+    func_023E00(a, b, 0, completion, secondary, context, f, g);
 }

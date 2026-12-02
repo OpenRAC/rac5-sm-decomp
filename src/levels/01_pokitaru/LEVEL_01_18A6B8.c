@@ -57,8 +57,9 @@ void func_18A6B8(Table18A6B8 *t)
     t->p_5C->b_61 |= 1;
 }
 
-void func_18A768(Screen18A6B8 *s)
+void func_18A768(void *context)
 {
+    Screen18A6B8 *s = context;
     Table18A6B8 *t;
 
     t = s->p_54;

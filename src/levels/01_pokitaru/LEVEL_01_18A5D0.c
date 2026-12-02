@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_01:0x18A5D0 -- two-step trigger object: when func_027408 reports the abort condition it releases its record's linked object and flags itself through func_07C670; otherwise state 0 waits for func_084708 to accept one record word (then state 1), and state 1 waits for it to accept another word, starts an effect through func_0267A8 and moves to state 2. */
 typedef struct {
     char pad00[0x54];
@@ -19,8 +21,9 @@ extern int func_027408(int offset, unsigned char mask);
 extern void func_18D270(void *a0);
 extern void func_07C670(Obj *o, int on);
 extern int func_084708(int a, const void *b);
-extern void func_0267A8(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
-extern void func_18A768(void);
+extern void func_0267A8(int a0, int a1, MovieCompletion completion, MovieCompletion secondary,
+                        void *context, int a5, int a6);
+extern void func_18A768(void *context);
 
 void func_18A5D0(Obj *o)
 {
@@ -42,7 +45,7 @@ void func_18A5D0(Obj *o)
     case 1: {
         char *g = D_00235140;
         if (func_084708(r->w58, g + 0x30) != 0) {
-            func_0267A8(1, 1, (int)func_18A768, 0, (int)o, -1, 1);
+            func_0267A8(1, 1, func_18A768, 0, o, -1, 1);
             o->state = 2;
         }
         break;

@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* Lvl06EndLevel update callback. Wait for four groups of member records
  * to clear, then arm the destination object. On a later update, queue the
  * transition if the trigger test succeeds.
@@ -49,9 +51,9 @@ extern void *func_018B60(void);
 extern int func_07D818(void *trigger, void *point);
 extern int func_026398(unsigned int index, unsigned int event, int mode);
 /* The load request stores a callback address and its argument in word slots. */
-extern void func_024E28(int level, int mode, int callback, int arg0,
-                        int callback_arg, int entry, int flags);
-extern void func_17E2E8(LevelEnd *object);
+extern void func_024E28(int a0, int a1, MovieCompletion completion, MovieCompletion secondary,
+                        void *context, int a5, int a6);
+extern void func_17E2E8(void *context);
 
 void func_17E1E8(LevelEnd *object)
 {
@@ -83,7 +85,7 @@ void func_17E1E8(LevelEnd *object)
         object->active = 1;
     } else if (func_07D818(state->trigger, func_018B60())) {
         func_026398(D_00209670, 0x6950A9FBu, 1);
-        func_024E28(2, 1, (int)func_17E2E8, 0, (int)object, -1, 1);
+        func_024E28(2, 1, func_17E2E8, 0, object, -1, 1);
         object->flags |= 0x10;
     }
 }

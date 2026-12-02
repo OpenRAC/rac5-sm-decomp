@@ -73,8 +73,9 @@ extern void func_086898(Region *region, Query *query, Vec3 *min, Vec3 *max,
                         unsigned int flags);
 extern void func_16E838(Actor *actor, int state, int transition);
 
-void func_170790(Actor *actor)
+void func_170790(void *arg)
 {
+    Actor *actor = arg;
     Runtime *runtime;
     Query *query;
     LinkedActor *owner;

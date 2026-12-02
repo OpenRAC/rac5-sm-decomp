@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_07:0x189A28 -- placement copy of LEVEL_01_17D0C8.c: timer step of an object: the first update starts the effect (request code, sound thread stop, counter, 20.0004 second timer), later updates count down by one and restart the sound and the object's action at zero. */
 typedef struct Obj {
     char pad0[0x45];
@@ -7,7 +9,8 @@ typedef struct Obj {
     float timer;
 } Obj;
 
-extern void func_026D70(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
+extern void func_026D70(int a0, int a1, MovieCompletion completion, MovieCompletion secondary,
+                        void *context, int a5, int a6);
 extern void SND_StopSoundThread__Fv(void);
 extern void SND_StartSoundThread__Fv(void);
 extern void func_07E7F0(Obj *o, int mode);

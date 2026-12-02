@@ -230,7 +230,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 01_pokitaru	LEVEL_01_15C8F0	function	108	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15C8F0.c		
 01_pokitaru	LEVEL_01_15C960	function	208	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15C960.c		
 01_pokitaru	LEVEL_01_15CA30	function	1592	1	0	1	0	1			
-01_pokitaru	LEVEL_01_15D088	function	392	1	0	1	0	1			
+01_pokitaru	LEVEL_01_15D088	function	392	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15D088.c		
 01_pokitaru	LEVEL_01_15D2C0	function	224	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15D2C0.c		
 01_pokitaru	LEVEL_01_15D3D0	function	48	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15D3D0.c		
 01_pokitaru	LEVEL_01_15D420	function	112	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15D420.c		
@@ -457,7 +457,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_163AD8	function	740	1	0	1	0	1			
 02_rykan_v	LEVEL_02_163DC0	function	500	1	0	1	0	1			
 02_rykan_v	LEVEL_02_163FB8	function	444	1	0	1	0	1			
-02_rykan_v	LEVEL_02_164178	function	40	1	0	1	0	1			
+02_rykan_v	LEVEL_02_164178	function	40	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_164178.c		
 02_rykan_v	LEVEL_02_1641A0	function	764	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1644E0	function	60	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1644E0.c		
 02_rykan_v	LEVEL_02_164520	function	448	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_164520.c		
@@ -690,7 +690,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_1AB7B0	function	212	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1AB7B0.c		
 02_rykan_v	LEVEL_02_1AB888	function	236	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1AB888.c		
 02_rykan_v	LEVEL_02_1AB9D0	function	280	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1AB9D0.c		
-02_rykan_v	LEVEL_02_1ABAF0	function	120	1	0	1	0	1			
+02_rykan_v	LEVEL_02_1ABAF0	function	120	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1ABAF0.c		
 02_rykan_v	LEVEL_02_1ABB68	function	144	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1AEA28	function	276	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1AEB48	function	160	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1AEB48.c		
@@ -810,7 +810,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_1C0038	function	524	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1C0038.c		
 02_rykan_v	LEVEL_02_1C0248	function	1560	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1C0860	function	836	1	0	1	0	1			
-02_rykan_v	LEVEL_02_1C0BA8	function	40	1	0	1	0	1			
+02_rykan_v	LEVEL_02_1C0BA8	function	40	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1C0BA8.c		
 02_rykan_v	LEVEL_02_1C0BD0	function	32	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1C0BD0.c		
 02_rykan_v	LEVEL_02_1C0BF0	function	392	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1C0BF0.c		
 02_rykan_v	LEVEL_02_1C0DD0	function	120	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1C0DD0.c		
@@ -819,7 +819,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_1CE3C0	function	224	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1CE4A8	function	332	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1CE4A8.c		
 02_rykan_v	LEVEL_02_1D3880	function	268	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D3880.c		
-02_rykan_v	LEVEL_02_1D3998	function	244	1	0	1	0	1			
+02_rykan_v	LEVEL_02_1D3998	function	244	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D3998.c		
 02_rykan_v	LEVEL_02_1D3A90	function	112	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1D3B00	function	36	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1D3C20	function	1032	1	0	1	0	1			
@@ -844,7 +844,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_1D4C30	function	456	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1D4DF8	function	128	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D4DF8.c		
 02_rykan_v	LEVEL_02_1D4E78	function	88	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D4E78.c		
-02_rykan_v	LEVEL_02_1D4ED0	function	188	1	0	1	0	1			
+02_rykan_v	LEVEL_02_1D4ED0	function	188	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D4ED0.c		
 02_rykan_v	LEVEL_02_1D4F90	function	676	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1D5238	function	100	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D5238.c		
 02_rykan_v	LEVEL_02_1D5418	function	44	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D5418.c		
@@ -1650,7 +1650,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 06_challax	LEVEL_06_185EA0	function	140	1	0	1	0	1			
 06_challax	LEVEL_06_185F2C	function	384	1	0	1	0	1			
 06_challax	LEVEL_06_1860B0	function	856	1	0	1	0	1			
-06_challax	LEVEL_06_186408	function	228	1	0	1	0	1			
+06_challax	LEVEL_06_186408	function	228	1	1	1	1	1	src/levels/06_challax/LEVEL_06_186408.c		
 06_challax	LEVEL_06_1864F0	function	588	1	0	1	0	1			
 06_challax	LEVEL_06_186740	function	520	1	1	1	1	1	src/levels/06_challax/LEVEL_06_186740.c		
 06_challax	LEVEL_06_186948	function	80	1	1	1	1	1	src/levels/06_challax/LEVEL_06_186948.c		
@@ -3017,7 +3017,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_1E2E10	function	188	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1E2E10.c		
 10_quodrona	LEVEL_10_1E2ED0	function	216	1	0	1	0	1			
 10_quodrona	LEVEL_10_1E2FA8	fragment	44	1	0	0	0	1			
-10_quodrona	LEVEL_10_1E2FD8	function	392	1	0	1	0	1			
+10_quodrona	LEVEL_10_1E2FD8	function	392	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1E2FD8.c		
 10_quodrona	LEVEL_10_1E3160	function	408	1	0	1	0	1			
 10_quodrona	alignment_padding	padding	11064	1	0	0	0	1			
 10_quodrona	code_without_function_bounds	unbounded	16	1	0	0	0	1			
@@ -3696,7 +3696,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_139910	function	116	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139910.c		
 16_multiplayer_01	LEVEL_16_139988	function	204	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139988.c		
 16_multiplayer_01	LEVEL_16_139C00	function	112	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139C00.c		
-16_multiplayer_01	LEVEL_16_139C70	function	372	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_139C70	function	372	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139C70.c		
 16_multiplayer_01	LEVEL_16_139E98	function	324	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139E98.c		
 16_multiplayer_01	LEVEL_16_13A010	function	48	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_13A010.c		
 16_multiplayer_01	LEVEL_16_13A738	function	800	1	0	1	0	1			
@@ -4022,7 +4022,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 18_multiplayer_03	LEVEL_18_11CAE8	function	32	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_11CAE8.c		
 18_multiplayer_03	LEVEL_18_143B98	fragment	12	1	0	0	0	1			
 18_multiplayer_03	LEVEL_18_143BA8	function	572	1	0	1	0	1			
-18_multiplayer_03	LEVEL_18_143DE8	function	192	1	0	1	0	1			
+18_multiplayer_03	LEVEL_18_143DE8	function	192	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_143DE8.c		
 18_multiplayer_03	LEVEL_18_143EA8	function	116	1	0	1	0	1			
 18_multiplayer_03	LEVEL_18_143F1C	function	20	1	0	1	0	1			
 18_multiplayer_03	LEVEL_18_143F30	function	92	1	0	1	0	1			
@@ -8756,10 +8756,10 @@ shared	LEVEL_01_1BFF20	function	212	1	1	1	1	4	src/levels/01_pokitaru/LEVEL_01_1B
 shared	LEVEL_01_1BFFF8	function	1060	1	0	1	0	4			
 shared	LEVEL_01_1C0420	function	140	1	1	1	1	4	src/levels/01_pokitaru/LEVEL_01_1C0420.c		
 shared	LEVEL_01_1C04B0	function	636	1	0	1	0	3			
-shared	LEVEL_01_1C0798	function	884	2	0	2	0	4			
 shared	LEVEL_01_1C0B10	function	812	1	0	1	0	4			
 shared	LEVEL_01_1C0E40	function	28	2	2	2	2	4	src/levels/01_pokitaru/LEVEL_01_1C0E40.c		
 shared	LEVEL_01_1C37B0	function	392	1	0	1	0	2			
+shared	LEVEL_01_1C3F30	function	884	2	1	2	1	4	src/levels/01_pokitaru/LEVEL_01_1C3F30.c		
 shared	LEVEL_01_1C4940	function	140	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_1C4940.c		
 shared	LEVEL_01_1C49D0	function	160	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_1C49D0.c		
 shared	LEVEL_01_1C4A70	function	48	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_1C4A70.c		
@@ -9510,7 +9510,7 @@ shared	LEVEL_04_076640	fragment	36	1	0	0	0	6
 shared	LEVEL_04_078058	function	160	1	1	1	1	3	src/levels/04_metalis/LEVEL_04_078058.c		
 shared	LEVEL_04_07A7A0	function	296	1	1	1	1	3	src/levels/04_metalis/LEVEL_04_07A7A0.c		
 shared	LEVEL_04_07A8C8	function	420	1	0	1	0	3			
-shared	LEVEL_04_07AA70	function	76	1	0	1	0	3			
+shared	LEVEL_04_07AA70	function	76	1	1	1	1	3	src/levels/shared/LEVEL_04_07AA70.c		
 shared	LEVEL_04_07AAC0	function	636	1	0	1	0	3			
 shared	LEVEL_04_07AD40	function	248	1	1	1	1	3	src/levels/shared/LEVEL_04_07AD40.c		
 shared	LEVEL_04_07AE38	function	80	1	1	1	1	3	src/levels/04_metalis/LEVEL_04_07AE38.c		
@@ -9739,7 +9739,7 @@ shared	LEVEL_04_17A970	function	200	1	0	1	0	2
 shared	LEVEL_04_17AA38	function	504	1	0	1	0	2			
 shared	LEVEL_04_17AC30	function	424	1	0	1	0	2			
 shared	LEVEL_04_17ADD8	function	232	1	0	1	0	2			
-shared	LEVEL_04_17AEE0	function	32	1	0	1	0	2			
+shared	LEVEL_04_17AEE0	function	32	1	1	1	1	2	src/levels/shared/LEVEL_04_17AEE0.c		
 shared	LEVEL_04_17AF08	function	152	2	2	2	2	2	src/levels/04_metalis/LEVEL_04_17AF08.c		
 shared	LEVEL_04_17AFC0	function	16	1	1	1	1	2	src/levels/shared/LEVEL_04_17AFC0.c		
 shared	LEVEL_04_17AFD8	function	56	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17AFD8.c		
@@ -9756,7 +9756,7 @@ shared	LEVEL_04_17BCC8	function	164	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17B
 shared	LEVEL_04_17BD70	function	520	1	0	1	0	2			
 shared	LEVEL_04_17BF78	function	428	1	0	1	0	2			
 shared	LEVEL_04_17C128	function	200	1	0	1	0	2			
-shared	LEVEL_04_17C210	function	32	1	0	1	0	2			
+shared	LEVEL_04_17C210	function	32	1	1	1	1	2	src/levels/shared/LEVEL_04_17C210.c		
 shared	LEVEL_04_17C230	function	44	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17C230.c		
 shared	LEVEL_04_17C268	function	164	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17C268.c		
 shared	LEVEL_04_17C330	function	304	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17C330.c		
@@ -9926,7 +9926,7 @@ shared	LEVEL_04_1C50D8	function	348	1	0	1	0	3
 shared	LEVEL_04_1C5238	function	564	1	0	1	0	3			
 shared	LEVEL_04_1C5470	function	36	1	1	1	1	3	src/levels/04_metalis/LEVEL_04_1C5470.c		
 shared	LEVEL_04_1C5498	function	292	1	0	1	0	3			
-shared	LEVEL_04_1C55C0	function	312	1	0	1	0	3			
+shared	LEVEL_04_1C55C0	function	312	1	1	1	1	3	src/levels/shared/LEVEL_04_1C55C0.c		
 shared	LEVEL_04_1C56F8	function	396	1	0	1	0	3			
 shared	LEVEL_04_1C5888	function	508	1	0	1	0	3			
 shared	LEVEL_04_1C5A88	function	280	1	0	1	0	3			

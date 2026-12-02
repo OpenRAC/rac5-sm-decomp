@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_01:0x0262F0 -- placement copy of FRONTEND_001240.c: waits for the buffer cache, then runs the load loop until it finishes. */
 typedef struct Cache {
     char pad0[0x34];
@@ -9,8 +11,8 @@ extern char D_0022FD00[];
 extern unsigned char D_001F3ED0;
 extern unsigned char D_001F3ED1;
 extern unsigned char D_001F3EE7;
-extern void (*D_001F3F68)(int);
-extern int D_001F3F70;
+extern MovieCompletion D_001F3F68;
+extern void *D_001F3F70;
 
 extern unsigned BufferCacheInUse__Fv(void);
 extern void AllocateBufferCache__FUi(unsigned size);

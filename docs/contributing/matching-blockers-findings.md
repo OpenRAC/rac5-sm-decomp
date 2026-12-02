@@ -736,6 +736,28 @@ three control bytes through the existing registered wrapper. The memory-card
 completion uses the signed result and two observed bytes through a local
 view of the existing region symbol.
 
+#### USA actor callbacks and movie dispatch (2 December 2026)
+
+The Metalis coordinate predicate and the three-configuration class
+predicate share sources across Metalis, Dayni Moon, and Treehouse. The
+two timed class callbacks preserve their respective packed targets and
+arguments in both modules. The TrainingBot shrapnel update preserves nine
+named imports. The Clone grid reload uses the original owner state and
+placement-local calls.
+
+The Pokitaru Crab callback retains its handle and actor state fields.
+The arena registrar retains the original producer and callback addresses.
+The MedicBot queries use the original point buffer, and the StoneIdol
+target search retains its seven entries and return contract. The
+multiplayer ElectroSoldier teardown updates its own registration counter.
+
+The Rykan V movie callback retains the original message mode, result
+test, and completion context. The twenty movie control variants share the
+same normalized source after the declaration review. The two quaternion
+callbacks retain their separate class and state-angle producers and the
+original argument order. Replayed declaration changes preserve the
+accepted objects and their linked bytes.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

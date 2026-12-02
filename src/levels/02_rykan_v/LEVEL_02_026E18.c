@@ -13,8 +13,8 @@ extern char D_00208B51;
 extern unsigned char D_00208B55;
 extern int D_0022F770;
 extern int D_00208B5C;
-extern void (*D_00208BE8)(int);
-extern int D_00208BF0;
+extern void (*D_00208BE8)(void *context);
+extern void *D_00208BF0;
 
 int func_026E18(void)
 {

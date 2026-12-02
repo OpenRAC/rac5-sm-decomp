@@ -48,7 +48,7 @@ struct Part {
 extern Obj D_0022F6F8[];
 
 extern void func_095858(Obj *o, unsigned int index);
-extern void func_095270(Obj *o, State *handle, float *a, float *b, unsigned int flags);
+extern void func_095270(Obj *o, unsigned short *handle, float *a, float *b, unsigned int flags);
 
 static __inline__ void Vec3_Add(float *r, float *a, float *b)
 {
@@ -105,5 +105,5 @@ void func_1BC220(struct Part *o)
         h->id = 0xFFFF;
     }
     h->f3 = nidx;
-    func_095270(&D_0022F6F8[nidx], h, a, c, style);
+    func_095270(&D_0022F6F8[nidx], &h->id, a, c, style);
 }

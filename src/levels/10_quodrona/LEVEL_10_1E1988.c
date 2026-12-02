@@ -54,7 +54,7 @@ typedef struct {
 } Span;
 
 typedef struct {
-    int w0;
+    char *spawn_data;
     struct Seg0133E8 seg;
     char pad_28[0x1C];
     Span span;
@@ -144,8 +144,9 @@ static __inline__ void Relink(int *p, void (*cb)(Actor *), Actor *o)
     }
 }
 
-int func_1E1988(Actor *o, int arg)
+int func_1E1988(void *object, char *spawn_data)
 {
+    Actor *o = object;
     Rec *rec;
     Cfg *cfg;
     int r;
@@ -156,7 +157,7 @@ int func_1E1988(Actor *o, int arg)
 
     rec = o->rec;
     cfg = o->cfg;
-    rec->w0 = arg;
+    rec->spawn_data = spawn_data;
     if (cfg->w2C == 0) {
         return 0;
     }

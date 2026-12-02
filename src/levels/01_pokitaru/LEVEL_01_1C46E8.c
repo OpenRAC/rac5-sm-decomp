@@ -1,4 +1,4 @@
-typedef struct {
+typedef struct ShrapnelBurst {
     unsigned int color0;
     unsigned int color1;
     unsigned int color2;
@@ -32,10 +32,10 @@ extern Record D_003986F8;
 extern void *memset(void *dst, int value, unsigned int size);
 extern float powf(float value, float exponent);
 
-void func_1C46E8(void *object, int mode) {
+void func_1C46E8(int enabled, int mode) {
     Record local;
 
-    if (mode == 0xFFFF && object != 0) {
+    if (mode == 0xFFFF && enabled != 0) {
         Record *destination = &D_003986F8;
         D_003986E8.a = 0;
         D_003986E8.b = 0;
