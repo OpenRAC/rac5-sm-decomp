@@ -511,6 +511,26 @@ negative result. The two C bodies cover 256 bytes. Each has a separately
 verified trailing alignment word. The complete boot gate verifies the
 parity-table binding, checker call, and complete USA ELF.
 
+#### Actor callbacks with typed producers (2 December 2026)
+
+The Medical Outpost platform update, Multiplayer 03 switcher phase, and
+Dayni Moon marker callback each have one verified USA placement. The
+original packed address pairs match the previously accepted producers'
+callback types and the dispatcher uses the argument at each site. The
+marker callback preserves the original single capacity check for both
+markers and the first-use draw registration.
+
+Three Quodrona callbacks retain the original owner-slot argument and
+matrix calls. The Dayni Moon callbacks preserve the separate actor-slot
+and draw-queue contracts. The existing division-padding compiler profile
+reproduces the effect callback's divide schedule. The eight bytes after
+that body remain in the baseline.
+
+The Pokitaru and Metalis beam callback shares one C definition and
+uses the reviewed local teardown, allocator, registration and pool
+bindings. The eight reconciled producer sources preserve their accepted
+objects. The ten distinct bodies have eleven reviewed placements.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

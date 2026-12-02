@@ -6,7 +6,7 @@ struct Cfg {
 
 struct Link {
     char pad0[0xDC];
-    void (*fDC)(void);
+    void (*fDC)(void *);
 };
 
 struct State {
@@ -30,7 +30,7 @@ struct Obj {
 
 extern void *memset(void *p, int c, unsigned int n);
 extern int func_169160(void);
-extern void func_167C70(void);
+extern void func_167C70(void *);
 
 int func_165570(struct Obj *o)
 {

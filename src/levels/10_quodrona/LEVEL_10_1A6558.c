@@ -1,7 +1,7 @@
 /* LEVEL_10:0x1A6558 -- initialises a spinning object's record: duplicates its transform twice, sets the spin constants and flags, and installs the update handler. */
 typedef struct Vt {
     char pad_00[0xDC];
-    void (*fn)(void);
+    void (*fn)(void *);
 } Vt;
 
 typedef struct Rec {
@@ -25,7 +25,7 @@ typedef struct Obj {
 } Obj;
 
 extern int D_00211940[1];
-extern void func_1A74E8(void);
+extern void func_1A74E8(void *);
 extern void func_079458(Obj *o, int *p, int z);
 
 static __inline__ void CopyM(float *d, float *s)
