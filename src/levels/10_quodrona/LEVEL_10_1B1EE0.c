@@ -24,7 +24,7 @@ typedef struct {
     unsigned int flags;
 } Obj;
 
-extern void func_1B3518(void);
+extern void func_1B3518(void *context);
 
 int func_1B1EE0(Obj *o)
 {
@@ -39,7 +39,7 @@ int func_1B1EE0(Obj *o)
     s->s800 = 1.0f;
     s->s804 = 1.0f;
     s->id808 = 0xFFFFFFFFu;
-    func_1B3518();
+    func_1B3518(o);
     s->owner = o;
     s->w7E0 = 0;
     s->w7E4 = 0;

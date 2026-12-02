@@ -1,7 +1,7 @@
 /* LEVEL_23:0x1200C8 -- placement copy of LEVEL_03_12D438.c: decodes a two-word state pair, then returns a 2-bit field. */
 
 int func_11FA88(int *a, int *b);
-int func_025160(int a0, int a1);
+extern int func_025160(int offset, unsigned char mask);
 
 int func_1200C8(int a0, int a1)
 {

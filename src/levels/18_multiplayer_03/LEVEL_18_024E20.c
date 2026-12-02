@@ -1,11 +1,11 @@
 /* LEVEL_18:0x024E20 -- placement copy of LEVEL_01_027B50.c: true when a status query (kind 0x1B, mask 0xFF) reports at least 5 twice and then at least 4. */
-extern unsigned int func_024458(int kind, int mask);
+extern int func_024458(int offset, unsigned char mask);
 
 int func_024E20(void)
 {
-    if (func_024458(0x1B, 0xFF) >= 5) {
-        if (func_024458(0x1B, 0xFF) >= 5) {
-            if (func_024458(0x1B, 0xFF) >= 4)
+    if (func_024458(0x1B, 0xFF) >= 5u) {
+        if (func_024458(0x1B, 0xFF) >= 5u) {
+            if (func_024458(0x1B, 0xFF) >= 4u)
                 return 1;
         }
     }

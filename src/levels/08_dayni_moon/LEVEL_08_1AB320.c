@@ -25,7 +25,7 @@ typedef struct Obj {
 
 extern int D_0024FC54;
 
-extern int func_027A30(int a, int b);
+extern int func_027A30(int offset, unsigned char mask);
 extern void func_1F8A18(Obj *o);
 
 static __inline__ int Reloc(int *p)

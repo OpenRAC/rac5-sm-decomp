@@ -23,7 +23,7 @@ typedef struct Obj {
 
 extern char *D_00206D94;
 
-extern int func_027408(int a, int b);
+extern int func_027408(int offset, unsigned char mask);
 extern void func_18A6B8(Res *r);
 
 static __inline__ int Fix(int *p)

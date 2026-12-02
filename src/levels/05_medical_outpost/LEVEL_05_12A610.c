@@ -1,5 +1,5 @@
 /* LEVEL_05:0x12A610 -- placement copy of LEVEL_03_12CF00.c. */
-extern unsigned int func_026148(unsigned int, unsigned int);
+extern int func_026148(int offset, unsigned char mask);
 
 unsigned int func_12A610(void)
 {

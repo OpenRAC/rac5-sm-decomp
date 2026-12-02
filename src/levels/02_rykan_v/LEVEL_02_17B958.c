@@ -2,7 +2,7 @@
 typedef struct Rec { char pad00[0x10]; float f10; int w14; int w18; } Rec;
 typedef struct Obj { char pad00[0x45]; unsigned char b45; unsigned char b46; char pad47[0x0D]; Rec *f54; char pad58[0x1E]; unsigned char b76; } Obj;
 extern int D_0021BD54;
-extern int func_027BF0(int a, int b);
+extern int func_027BF0(int offset, unsigned char mask);
 int func_17B958(Obj *o)
 {
     Rec *r = o->f54;

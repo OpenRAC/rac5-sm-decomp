@@ -1,7 +1,7 @@
 /* LEVEL_03:0x12D438 -- decodes a two-word state pair, then returns a 2-bit field. */
 
 int func_12CE78(int *a, int *b);
-int func_0272E8(int a0, int a1);
+extern int func_0272E8(int offset, unsigned char mask);
 
 int func_12D438(int a0, int a1)
 {

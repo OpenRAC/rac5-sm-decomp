@@ -17,7 +17,7 @@ extern void func_03EF98(Obj *o, int i, int v);
 extern int func_000A80(void);
 extern void func_0008F8(int h, int a);
 extern void func_1B83A8(Obj *o);
-extern int func_027BF0(int a, int b);
+extern int func_027BF0(int offset, unsigned char mask);
 extern void func_040F50(int a);
 
 void func_1B83E0(Obj *o, int flag, int arg)
