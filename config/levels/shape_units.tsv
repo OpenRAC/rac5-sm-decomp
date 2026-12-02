@@ -1036,7 +1036,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 03_kalidon	LEVEL_03_196CC0	function	372	2	2	2	2	1	src/levels/03_kalidon/LEVEL_03_196CC0.c		
 03_kalidon	LEVEL_03_196E90	function	88	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_196E90.c		
 03_kalidon	LEVEL_03_196EF0	function	424	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_196EF0.c		
-03_kalidon	LEVEL_03_1970F0	function	308	1	0	1	0	1			
+03_kalidon	LEVEL_03_1970F0	function	308	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_1970F0.c		
 03_kalidon	LEVEL_03_197228	function	100	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_197228.c		
 03_kalidon	LEVEL_03_197308	function	300	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_197308.c		
 03_kalidon	LEVEL_03_1975B0	function	28	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_1975B0.c		
@@ -2391,7 +2391,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 09_inside_clank	LEVEL_09_15E924	function	244	1	0	1	0	1			
 09_inside_clank	LEVEL_09_15EA18	function	120	1	0	1	0	1			
 09_inside_clank	LEVEL_09_15EA90	function	36	1	0	1	0	1			
-09_inside_clank	LEVEL_09_15EAB8	function	376	1	0	1	0	1			
+09_inside_clank	LEVEL_09_15EAB8	function	376	1	1	1	1	1	src/levels/09_inside_clank/LEVEL_09_15EAB8.c		
 09_inside_clank	LEVEL_09_15EC30	function	648	1	0	1	0	1			
 09_inside_clank	LEVEL_09_15EEC0	function	72	1	1	1	1	1	src/levels/09_inside_clank/LEVEL_09_15EEC0.c		
 09_inside_clank	LEVEL_09_15EF08	function	220	1	0	1	0	1			
@@ -3686,7 +3686,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_1387E0	function	572	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_1387E0.c		
 16_multiplayer_01	LEVEL_16_138A20	function	476	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_138A20.c		
 16_multiplayer_01	LEVEL_16_138C00	function	152	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_138C00.c		
-16_multiplayer_01	LEVEL_16_138C98	function	528	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_138C98	function	528	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_138C98.c		
 16_multiplayer_01	LEVEL_16_138EA8	function	540	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_138EA8.c		
 16_multiplayer_01	LEVEL_16_1390C8	function	304	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_1391F8	function	136	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_1391F8.c		
