@@ -19,9 +19,11 @@ struct Lists058778 {
     unsigned int n2;
 };
 
-extern int func_01BA68(struct Item058778 **buf, int a1, int a2, int a3, int a4, int a5, int a6);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 
-void func_057030(struct Lists058778 *s, int x)
+void func_057030(struct Lists058778 *s, const float *position, float range)
 {
     struct Item058778 *buf[64];
     struct Item058778 **pp;
@@ -31,7 +33,7 @@ void func_057030(struct Lists058778 *s, int x)
     s->n0 = 0;
     s->n1 = 0;
     s->n2 = 0;
-    n = func_01BA68(buf, 0x40, x, 0x1C7F, 0x1411, 0x10, 0);
+    n = func_01BA68(buf, 0x40, position, 0x1C7F, 0x1411, range, 0x10, 0);
     end = buf + n;
     for (pp = buf; pp != end; pp++) {
         struct Item058778 *p;

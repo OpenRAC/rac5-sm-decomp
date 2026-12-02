@@ -4,7 +4,9 @@ typedef void (*Hook)(float f, char *self, int a, int b, float *buf, char *g, cha
 extern char D_0022C6D8[];
 extern char D_00220E18[];
 extern void func_123D68(float *buf, char *obj, char *g);
-extern unsigned int func_01BA68(float f, char **out, int max, float *buf, int a, int b, int c, int d);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 extern int func_01EFD0(float f, float *va, float *vb, float *buf, int a, int b);
 
 int func_18EC70(char *obj)
@@ -21,7 +23,7 @@ int func_18EC70(char *obj)
     found = 0;
     func_123D68(buf, obj, D_0022C6D8);
     buf[3] = 1.0f;
-    count = func_01BA68(3.0f, ents, 4, buf, 0x129, 0x101, 0xAE3E, 1);
+    count = func_01BA68(ents, 4, buf, 0x129, 0x101, 3.0f, 0xAE3E, 1);
     for (i = 0; i < count; i++) {
         fn = *(Hook *)(*(char **)(ents[i] + 0x40) + 0x20);
         if (fn != 0) {

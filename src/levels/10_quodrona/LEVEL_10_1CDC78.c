@@ -3,7 +3,9 @@ typedef struct Obj Obj;
 typedef struct { char pad0[0x20]; int (*fn)(Obj *, int, int, float *, float, float *, void *); } Cls;
 struct Obj { char pad0[0x30]; float pos[3]; char pad3C[4]; Cls *cls; };
 extern float sqrtf(float);
-extern int func_01BA68(Obj **out, int max, float *pos, int a, int b, int c, int d, float r);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 
 void func_1CDC78(void *src, float *pos, float r)
 {
@@ -18,7 +20,7 @@ void func_1CDC78(void *src, float *pos, float r)
     float *p;
 
     one = 1.0f;
-    n = func_01BA68(objs, 0x20, pos, 0x129, 0x101, 0x30, 1, r * 9.0f + one);
+    n = func_01BA68(objs, 0x20, pos, 0x129, 0x101, r * 9.0f + one, 0x30, 1);
     for (i = 0; i < n; i++) {
         o = objs[i];
         if (o->cls != 0 && o->cls->fn != 0) {

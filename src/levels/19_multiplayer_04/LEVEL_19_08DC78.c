@@ -17,8 +17,10 @@ extern Rec *D_00254310[];
 
 extern void func_08A380(int *x, int *y, unsigned f);
 extern int func_197EE0(float f);
-extern void func_08A508(void *cb, Rec *r, unsigned flags, int idx);
-extern void func_08D558(void);
+struct RenderWork;
+typedef void (*RenderCallback)(struct RenderWork *, void *);
+extern void func_08A508(RenderCallback draw, void *context, unsigned int flags, int index);
+extern void func_08D558(struct RenderWork *work, void *context);
 
 void func_08DC78(B12 *pos, unsigned flags, int a, int b, float p0, float p1, float s0, float s1, float s2, float s3)
 {

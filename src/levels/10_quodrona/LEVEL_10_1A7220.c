@@ -5,7 +5,7 @@ struct Obj1A7220;
 
 struct Cls1A7220 {
     char pad_00[0x20];
-    void (*fn_20)(struct Ent1A7220 *e, int a, int b, void *p30, void *p20, struct Obj1A7220 *o, float f);
+    int (*fn_20)(struct Ent1A7220 *e, int a, int b, void *p30, void *p20, struct Obj1A7220 *o, float f);
 };
 struct Ent1A7220 {
     char pad_00[0x40];
@@ -28,8 +28,10 @@ extern float D_0022EFB8[];
 extern float D_0022EFC8[];
 
 void func_123D68(float *buf, float *v, float *c);
-unsigned int func_01BA68(struct Ent1A7220 **list, int max, float *buf, int a, int b, int c, int d, float r);
-long long func_027B98(void);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
+int func_027B98(void);
 
 void func_1A7220(struct Obj1A7220 *o)
 {
@@ -48,13 +50,13 @@ void func_1A7220(struct Obj1A7220 *o)
     func_123D68(buf, own->v_04, D_0022EFB8);
     pass = 0;
     do {
-        n = func_01BA68(list, 4, buf, 0x129, 0x101, 0xAE3E, 1, 0.5f);
+        n = func_01BA68(list, 4, buf, 0x129, 0x101, 0.5f, 0xAE3E, 1);
         for (i = 0; i < n; i++) {
             e = list[i];
             if (e != own->self_00) {
                 c = e->c_40;
                 if (c->fn_20 != 0) {
-                    c->fn_20(list[i], 0, 3, o->p_30, o->p_20, o, D_0022EFC8[((int (*)(void))func_027B98)()]);
+                    c->fn_20(list[i], 0, 3, o->p_30, o->p_20, o, D_0022EFC8[func_027B98()]);
                 }
             }
         }

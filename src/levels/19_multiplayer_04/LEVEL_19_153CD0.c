@@ -58,12 +58,14 @@ typedef struct {
     int w_38;
 } St;
 
-typedef struct {
-    char pad_00[0xDC];
-    void *hook_DC;
-} Ext;
+struct Actor;
 
 typedef struct {
+    char pad_00[0xDC];
+    void (*hook_DC)(struct Actor *);
+} Ext;
+
+typedef struct Actor {
     char pad_00[0x30];
     V3 pos_30;
     char pad_3C[0xC];
@@ -80,7 +82,7 @@ typedef struct {
 } T;
 
 extern char D_00153CC0[];
-extern char D_00155E68[];
+extern void D_00155E68(struct Actor *actor);
 extern char D_00156668[];
 extern float D_001BEF80[1];
 extern T D_001DE578[];

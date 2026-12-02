@@ -910,7 +910,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 03_kalidon	LEVEL_03_162958	function	80	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_162958.c		
 03_kalidon	LEVEL_03_1629A8	function	488	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_1629A8.c		
 03_kalidon	LEVEL_03_162B90	function	448	1	0	1	0	1			
-03_kalidon	LEVEL_03_162D80	function	48	1	0	1	0	1			
+03_kalidon	LEVEL_03_162D80	function	48	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_162D80.c		
 03_kalidon	LEVEL_03_162E08	function	740	1	0	1	0	1			
 03_kalidon	LEVEL_03_1630F0	function	164	1	0	1	0	1			
 03_kalidon	LEVEL_03_163198	function	976	1	0	1	0	1			
@@ -2981,7 +2981,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_1C8064	function	60	1	0	1	0	1			
 10_quodrona	LEVEL_10_1C80A0	function	32	1	0	1	0	1			
 10_quodrona	LEVEL_10_1C80C0	fragment	52	1	0	0	0	1			
-10_quodrona	LEVEL_10_1C80F8	function	344	1	0	1	0	1			
+10_quodrona	LEVEL_10_1C80F8	function	344	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1C80F8.c		
 10_quodrona	LEVEL_10_1C99E8	function	448	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1C99E8.c		
 10_quodrona	LEVEL_10_1C9BA8	function	180	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1C9BA8.c		
 10_quodrona	LEVEL_10_1C9C60	function	120	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1C9C60.c		
@@ -2996,7 +2996,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_1CE0F0	function	68	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1CE0F0.c		
 10_quodrona	LEVEL_10_1CE138	function	40	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1CE138.c		
 10_quodrona	LEVEL_10_1CE160	function	456	1	0	1	0	1			
-10_quodrona	LEVEL_10_1CE328	function	152	1	0	1	0	1			
+10_quodrona	LEVEL_10_1CE328	function	152	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1CE328.c		
 10_quodrona	LEVEL_10_1E0170	function	204	1	0	1	0	1			
 10_quodrona	LEVEL_10_1E0240	function	116	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1E0240.c		
 10_quodrona	LEVEL_10_1E02B8	function	100	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1E02B8.c		
@@ -3632,7 +3632,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_139308	function	648	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveLancerGrid/GCS_WaveLancerGrid/LEVEL_15_139308.c		MOBYS/GCS_WaveLancerGrid/GCS_WaveLancerGrid.cpp
 15_giant_clank_metalis	LEVEL_15_139720	function	920	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_139AB8	function	676	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMaxiGrid/GCS_WaveMaxiGrid/LEVEL_15_139AB8.c		MOBYS/GCS_WaveMaxiGrid/GCS_WaveMaxiGrid.cpp
-15_giant_clank_metalis	LEVEL_15_139E58	function	72	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_139E58	function	72	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_139E58.c		
 15_giant_clank_metalis	LEVEL_15_139F70	function	1184	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_139F70.c		
 15_giant_clank_metalis	LEVEL_15_13A410	function	672	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid/LEVEL_15_13A410.c		MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid.cpp
 15_giant_clank_metalis	LEVEL_15_13BA48	function	164	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_13BA48.c		
@@ -3876,7 +3876,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_172CB0	function	360	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_172CB0.c		
 16_multiplayer_01	LEVEL_16_177320	function	688	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_177320.c		
 16_multiplayer_01	LEVEL_16_1775D8	function	688	1	0	1	0	1			
-16_multiplayer_01	LEVEL_16_177888	function	36	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_177888	function	36	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_177888.c		
 16_multiplayer_01	LEVEL_16_1778B0	function	116	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_1778B0.c		
 16_multiplayer_01	LEVEL_16_177928	function	100	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_177928.c		
 16_multiplayer_01	LEVEL_16_177990	function	1488	1	0	1	0	1			
@@ -4233,7 +4233,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 19_multiplayer_04	LEVEL_19_1556C0	function	1220	1	0	1	0	1			
 19_multiplayer_04	LEVEL_19_155B88	function	472	1	1	1	1	1	src/levels/19_multiplayer_04/LEVEL_19_155B88.c		
 19_multiplayer_04	LEVEL_19_155D60	function	160	1	1	1	1	1	src/levels/19_multiplayer_04/LEVEL_19_155D60.c		
-19_multiplayer_04	LEVEL_19_155E68	function	224	1	0	1	0	1			
+19_multiplayer_04	LEVEL_19_155E68	function	224	1	1	1	1	1	src/levels/19_multiplayer_04/LEVEL_19_155E68.c		
 19_multiplayer_04	LEVEL_19_155F48	function	1708	1	0	1	0	1			
 19_multiplayer_04	LEVEL_19_1565F8	function	112	1	1	1	1	1	src/levels/19_multiplayer_04/LEVEL_19_1565F8.c		
 19_multiplayer_04	LEVEL_19_156668	function	392	1	0	1	0	1			
@@ -4413,7 +4413,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 24_treehouse	LEVEL_24_19A2B0	function	336	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_19A2B0.c		
 24_treehouse	LEVEL_24_19A460	function	400	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_19A460.c		
 24_treehouse	LEVEL_24_19A6A0	function	184	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_19A6A0.c		
-24_treehouse	LEVEL_24_19A760	function	80	1	0	1	0	1			
+24_treehouse	LEVEL_24_19A760	function	80	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_19A760.c		
 24_treehouse	LEVEL_24_19A7B0	function	436	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_19A7B0.c		
 24_treehouse	alignment_padding	padding	10004	1	0	0	0	1			
 24_treehouse	code_without_function_bounds	unbounded	16	1	0	0	0	1			

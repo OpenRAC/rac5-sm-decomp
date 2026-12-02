@@ -44,7 +44,9 @@ extern void func_081000(Self *s, Aux *a, int b, int c, int d, int e, int f, int 
 extern void func_123FF0(Vec4 *out, void *a, Vec4 *t);
 extern void func_123D68(Vec4 *out, void *a, Vec3 *t);
 extern void func_14EBF0(Self *s, Vec4 *a, Vec4 *b, int c, float f);
-extern int func_01BA68(Obj **out, int n, Vec4 *v, int a, int b, int c, int d, float f);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 
 void func_165008(Self *self)
 {
@@ -72,7 +74,7 @@ void func_165008(Self *self)
         }
         for (j = 0; j < 3; j++) {
             func_123D68(&b, part->f4C, &D_00228FC8[j]);
-            n = func_01BA68(objs, 4, &b, 0x129, 0x101, 0xAE3E, 1, D_00228FF0[j]);
+            n = func_01BA68(objs, 4, &b, 0x129, 0x101, D_00228FF0[j], 0xAE3E, 1);
             for (m = 0; m < n; m++) {
                 if (objs[m]->cls->cb)
                     objs[m]->cls->cb(objs[m], 1, 2, (char *)self + 0x30, (char *)self + 0x20,

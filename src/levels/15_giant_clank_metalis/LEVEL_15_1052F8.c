@@ -5,7 +5,7 @@ struct Config { int pad0; Dims *dims; };
 typedef struct Sample { Config *config; float value; void *first; void *second; } Sample;
 typedef struct { Sample sample; int tag; } Entry;
 typedef struct { int pad0; float t; } Timer;
-typedef struct {
+typedef struct Owner {
     char pad_000[0x3F8];
     Timer timers[2];
     Entry entries[2];
