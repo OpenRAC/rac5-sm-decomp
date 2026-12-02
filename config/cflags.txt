@@ -1771,3 +1771,7 @@ nonmatching/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust
 nonmatching/boot/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c  gnu-ee-trial -O2 -G0
 src/levels/03_kalidon/LEVEL_03_1970F0.c  -fno-gcse
 src/levels/15_giant_clank_metalis/LEVEL_15_107C20.c  -mno-check-zero-division
+src/boot/ps2fioReadFileToBuffer.c  sdk991111sq -O2 -G0
+src/boot/sceMcInit.c  sdk991111 -O2 -G0
+src/boot/sceDopen.c  sdk991111 -O2 -G0
+src/boot/sceDevctl.c  sdk991111 -O2 -G0
