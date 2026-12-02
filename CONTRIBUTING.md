@@ -73,6 +73,25 @@ progress from symbol names.
   Keep useful variants under `nonmatching/` with their provenance, without
   turning them into matching credit.
 
+## Shortlist USA level candidates
+
+Use the tracked shape catalogue to find a few candidates by size, module count
+or symbol lead. This report runs with Python and the public checkout.
+
+```sh
+python tools/level_candidate_report.py --max-size 200 --min-modules 2 --limit 3
+```
+
+The address identifies the catalogue representative. `rep C` flags one that
+already has accepted C when a shape is partially matched. The module count covers all
+modules with that shape, and `left` uses the catalogue's per-module
+multiplicity. Review function bounds, prior attempts in `nonmatching/` and the
+[blocker register](docs/contributing/matching-blockers.md). Check
+[issue #99](https://github.com/OpenRAC/rac5-sm-decomp/issues/99) before reserving work.
+
+Use `--named` to require a symbol lead, `--json` for machine-readable output, or
+`--check-status progress/status.json` to check the totals against the snapshot.
+
 ## Preserve measured properties during corrections
 
 For bounded source search, see the [level-C permuter backend](docs/contributing/permuter.md).
