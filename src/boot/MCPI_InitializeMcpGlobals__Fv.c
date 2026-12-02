@@ -7,9 +7,11 @@
  * This is an unaccepted witness: complete-program integration, boundaries,
  * types and qualification require separate review. No promotion or matching
  * credit is claimed here.
- * Reconstructed from the retail boot. Initialises the memory-card global block: state
- * fields, the current thread id, two -1 slots, resets a queue, clears the callback array,
- * stores five table pointers and finally calls HEROSKIN_Init.
+ * Reconstructed from the retail boot. Initialises the MCP global block: state
+ * fields, the current thread ID, and the slot defaults. It resets a queue,
+ * clears the callback array at 0x1C4, stores five table pointers, and calls
+ * HEROSKIN_Init. The pinned replay reproduces the complete body with the
+ * typed queue and measured callback storage.
  * Two declarations decided it. HEROSKIN_Init__Fv is declared void, as its
  * exact retained definition is (declared int, the body was 342 of 344 bytes:
  * the compiler orders the table address halves differently). The two font
@@ -65,7 +67,8 @@ typedef struct {
     void *f1B8;
     void *f1BC;
     char pad1C0[0x1C4 - 0x1C0];
-    char f1C4[0x2D0 - 0x1C4];
+    char f1C4[0x84];
+    char pad248[0x2D0 - 0x248];
     int f2D0;
     char pad2D4[0x3AB - 0x2D4];
     char f3AB;
@@ -76,14 +79,22 @@ typedef struct {
 } McpGlobals;
 
 extern McpGlobals g_McpGlobals;
-extern char D_01F5F814[];
+/* Same queue view used by the boot Reset definition. */
+typedef struct {
+    unsigned char base[0x60];
+    int field60;
+    int field64;
+    int field68;
+} tQueue2Z14tHUDPROMQ_NODEUi8;
+
+extern tQueue2Z14tHUDPROMQ_NODEUi8 D_01F5F814;
 extern char FontTableNormal[];
 extern char FontTableJapanNormal[];
 extern char MCPTRANS_planetNames[];
 extern char MCPTRANS_cityNames[];
 extern char MCPTRANS_mpHelpHints[];
 extern int GetThreadId(void);
-extern void Reset__t5Queue2Z14tHUDPROMQ_NODEUi8(void *q);
+extern void Reset__t5Queue2Z14tHUDPROMQ_NODEUi8(tQueue2Z14tHUDPROMQ_NODEUi8 *q);
 extern void CB_ARRAY_Init__FP14tCB_ARRAY_DATA(void *d);
 extern void HEROSKIN_Init__Fv(void);
 
@@ -114,7 +125,7 @@ void MCPI_InitializeMcpGlobals__Fv(void) {
     g_McpGlobals.f20 = 0;
     g_McpGlobals.f24 = 0;
     g_McpGlobals.f2D0 = 0;
-    Reset__t5Queue2Z14tHUDPROMQ_NODEUi8(D_01F5F814);
+    Reset__t5Queue2Z14tHUDPROMQ_NODEUi8(&D_01F5F814);
     g_McpGlobals.f38 = 0;
     g_McpGlobals.f3C = 0xFFFFFFFF;
     g_McpGlobals.f40 = 0;

@@ -1,3 +1,8 @@
+/*
+ * Use the packet storage type shared with the accepted mailbox sender and message handlers.
+ * The first word holds the target pointer bits. Load it after returning the former list head.
+ * Pinned default route, isolated SN link at the retail address, with every body byte equal.
+ */
 /* USA SCUS_976.15 boot: MBOX_Poll__FiPP12HigMsgPacket, 0x01E8F1B0.
  * Observed body: 100 bytes, followed by one zero alignment word.
  * Measured 16 November 2026: all 100 body bytes are exact after independent
@@ -13,8 +18,8 @@
  * the empty box returns early, and the list head is named through the box
  * again after the store through `packet`, which retail reads back.
  */
-typedef struct tHigMsgPacket {
-    struct tHigMsgPacket *next;
+typedef struct {
+    int word0;
     unsigned char byte4, byte5, byte6, byte7;
     int payload[3];
 } tHigMsgPacket;
@@ -37,6 +42,6 @@ int MBOX_Poll__FiPP12HigMsgPacket(int id, tHigMsgPacket **packet)
     if (box->head == 0)
         return (int)0x80000002U;
     *packet = box->head;
-    box->head = box->head->next;
+    box->head = (tHigMsgPacket *)box->head->word0;
     return 0;
 }
