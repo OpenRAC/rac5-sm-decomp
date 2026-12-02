@@ -1,23 +1,12 @@
-/* USA SCUS_976.15 boot: GLOBALWAD_SplitWadToIOP__FP10WAD_HEADERPvUiRUi,
- * 0x01E90400. Observed body: 360 bytes; it fills its interval.
- * Measured 14 November 2026: all 360 body bytes are exact after independent
- * SN linking at the retail address under the rebuilt default GNU route, with
- * -O2 -G0 and the default GNU assembler (also under gnu-ee-trial-divpad and
- * its blockmove variant; gnu-ee-trial alone gives 281 of 360, loop padding).
- * The default tools are rebuilt, not hash-qualified. This is an unaccepted
- * witness: complete-program integration, boundaries, types and qualification
- * require separate review. No promotion or matching credit is claimed here.
- * Reconstructed from the retail boot. Sizes and allocates a copy of a loaded
- * WAD (the 0x10C0-byte header block plus one 0xC0-byte slot per chained file
- * header), copies the header block, then passes every file entry and every
- * asset table entry through GLOBALWAD_CopyAndFix and returns the copy.
- * The address of the entry table is taken once at entry, and the sizing loop
- * names wad->entries[i] again: that repeated access is what leaves retail's
- * register copy before the loop (270 of 360 without it). The asset table
- * pointer is set before the first copy loop.
- * memcpy is declared as returning void so that the 0x10C0-byte copy stays a
- * call, as in retail; with the standard prototype the compiler expands it.
- * The fourth parameter's reference type and the layouts are provisional.
+/*
+ * USA boot SCUS_976.15, 0x01E90400..0x01E90568.
+ * Reconstructed from retail. Allocates a copy of the loaded WAD header and
+ * its chained file headers. Updates the twelve type-list heads and the
+ * 1,024 signature buckets through GLOBALWAD_CopyAndFix.
+ * The pointer-returning declaration preserves the observed out-of-line
+ * memcpy call without changing that function's ABI.
+ * The pinned boot GNU route (-O2 -G0) reproduces all 360 bytes at the
+ * retail address and the object of the retained witness.
  */
 typedef struct WAD_FILE_HEADER {
     unsigned char unknown00[0x70];
@@ -35,7 +24,7 @@ typedef struct WAD_HEADER {
 extern char D_01F1FE80[];
 extern void *MEM_memalign__FUiUi12MEMAssetTypePcUi(unsigned int alignment, unsigned int size,
                                                    int type, char *name, unsigned int line);
-extern void memcpy(void *dest, const void *src, unsigned int n);
+extern void *copy_wad_header(void *dest, const void *src, unsigned int n) __asm__("memcpy");
 extern WAD_FILE_HEADER *GLOBALWAD_CopyAndFix__FP15WAD_FILE_HEADERRP15WAD_FILE_HEADERPvUiRUi(
     WAD_FILE_HEADER *source, WAD_FILE_HEADER **cursor, void *base, unsigned int parameter,
     unsigned int *offset);
@@ -65,7 +54,7 @@ WAD_HEADER *GLOBALWAD_SplitWadToIOP__FP10WAD_HEADERPvUiRUi(
         }
     }
     copy = (WAD_HEADER *)MEM_memalign__FUiUi12MEMAssetTypePcUi(0x10, total, 0x10, D_01F1FE80, 0x1A4);
-    memcpy(copy, wad, 0x10C0);
+    copy_wad_header(copy, wad, 0x10C0);
     assets = copy->assets;
     cursor = (WAD_FILE_HEADER *)((unsigned char *)copy + 0x10C0);
     *used = 0;

@@ -15,17 +15,14 @@
  * Byte 0x90 consumes itself and one following byte; a nonzero font page
  * consumes another byte without an extra count check. Original out-of-count
  * reads, unsigned index behavior and null/count-zero returns are preserved.
- * Qualification, indirect-entry boundaries and semantic review remain open.
+ * The glyph declaration follows MCP_InitMaxCharDrop, which uses the same helper.
  */
-typedef struct {
-    unsigned char field0;
-    unsigned char field1;
-    unsigned char width;
-    unsigned char field3;
-} MCPFontGlyph;
+struct Col {
+    unsigned char a, b, c, d;
+};
 
 extern int MCP_GetFontPage__FUc(unsigned char);
-extern MCPFontGlyph func_1E67D40(unsigned char, unsigned char);
+extern struct Col func_01E67D40(unsigned char, unsigned char);
 
 int MCP_FontStringPixelLength__FPCcUi(const char *text, unsigned int count) {
     unsigned int i;
@@ -45,7 +42,7 @@ int MCP_FontStringPixelLength__FPCcUi(const char *text, unsigned int count) {
         page = MCP_GetFontPage__FUc((unsigned char)text[i]);
         if (page != 0)
             ++i;
-        width = (unsigned short)(glyph_width + func_1E67D40((unsigned char)text[i], (unsigned char)page).width);
+        width = (unsigned short)(glyph_width + func_01E67D40((unsigned char)text[i], (unsigned char)page).c);
     }
     return width;
 }

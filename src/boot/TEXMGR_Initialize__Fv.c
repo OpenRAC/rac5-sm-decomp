@@ -8,17 +8,20 @@
  * The accepted texture-wrapper declaration is reused unchanged. VRAM_Alloc's
  * numeric result is interpreted as unsigned for the original shift; its
  * historical return spelling and enum convention still need type review.
- * The unnamed cleared region keeps an address-derived name. Both grey-data
+ * The texture name-hash table and signed texture counter agree with
+ * the WAD loader. The table keeps its address-derived name. Both grey-data
  * load calls are preserved. A local handle separates each load result from
  * publication in its global, preserving the observed evaluation ordering.
+ * The pinned boot route reproduces all 248 linked bytes and the original
+ * object with the WAD loader's counter and table declarations.
  */
-extern unsigned int g_TEXMGR_NextTexture;
+extern int g_TEXMGR_NextTexture;
 extern unsigned int g_TEXMGR_LastTex;
 extern unsigned int g_TEXMGR_DefaultTexture;
 extern unsigned int g_TEXMGR_GreyTexture;
 extern unsigned int g_TextureMemory;
 extern unsigned int g_PaletteMemory;
-extern unsigned char D_01F702B8[];
+extern unsigned int D_01F702B8[];
 extern unsigned char g_Textures[];
 extern const unsigned char GreyTexture_Data[];
 extern unsigned int GreyTexture_Size;

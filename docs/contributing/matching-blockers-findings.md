@@ -66,14 +66,14 @@ reusing the loop's, lets its address arithmetic share its register as retail doe
 [`SND_PlayPositionalSound`](../../nonmatching/boot/SND_PlayPositionalSound__FP14SND_PositionalUi.c)
 the order of two independent reads decides which saved register each gets (386 to 392 of 392
 under `gnu-ee-trial`). (3) Naming the object again:
-[`GLOBALWAD_SplitWadToIOP`](../../nonmatching/boot/GLOBALWAD_SplitWadToIOP__FP10WAD_HEADERPvUiRUi.c)
+[`GLOBALWAD_SplitWadToIOP`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/GLOBALWAD_SplitWadToIOP__FP10WAD_HEADERPvUiRUi.c)
 goes from 270 to 360 of 360 bytes when its sizing loop reads `wad->entries[i]` although a local
 already holds `wad->entries`; the repeated address becomes the register copy retail keeps before
 the loop. In the same way
-[`SND_FadeAllATRAC`](../../nonmatching/boot/SND_FadeAllATRAC__Fff.c) (116 of 116 under
+[`SND_FadeAllATRAC`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/SND_FadeAllATRAC__Fff.c) (116 of 116 under
 `gnu-ee-trial`) is an indexed loop that names `g_AtracInstances[i]` at both calls, where a
 walking pointer moved the increment across the test. (4) Loop shape read from the control flow:
-[`SND_StopSoundsImmediate`](../../nonmatching/boot/SND_StopSoundsImmediate__Fb.c) goes from 176
+[`SND_StopSoundsImmediate`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/SND_StopSoundsImmediate__Fb.c) goes from 176
 to 356 of 356 bytes as `while (flush() || busy)` with `busy` set at its declaration and an
 `int`-indexed scan; a signed comparison of two addresses at a loop end is the mark of a signed
 index, not of a pointer walk. These are exact local witnesses after independent SN links, not
@@ -205,7 +205,7 @@ other boot witness of this date: `CAMERA_PreUpdate`, `CAMERA_Update`, `CAMERA_Re
 for a boot route of that family; it is not a qualification.
 
 **Boot positional sound update, 13 November 2026.** The retained
-[candidate at `0x01E92B40`](../../nonmatching/boot/func_1E92B40.c) reproduces its
+[candidate at `0x01E92B40`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/func_1E92B40.c) reproduces its
 proposed 560-byte extent in an independent SN link under rebuilt
 `gnu-ee-trial-divpad -O2 -G0`. On the same source, the default rebuilt GNU
 route emits 552 bytes with 453 equal byte positions in the compared prefix,
@@ -821,6 +821,27 @@ The latter two load different presets through the same verified pointer
 contract. The named sound lookup and original callback argument slots
 are preserved. Accepted caller objects remain byte-identical across the
 declaration changes, including the changes combined with earlier reviews.
+
+#### USA boot witness promotion and typed bindings (2 December 2026)
+
+The USA boot review established 42 complete functions and 12,840 compiled
+body bytes across memory-card requests, initialization, display and texture
+state, module and WAD I/O, and audio and video controls. Fourteen sources
+needed corrections to their object, pointer, or callback declarations. Each
+correction was compiled with the existing pinned profile and checked in the
+complete boot reconstruction.
+
+The memory-card request dispatcher uses a 15-entry absolute switch table
+with ten case targets. The 372-byte compiled body and all 60 bytes of table
+contents agree with the USA executable. The trailing zero alignment word is
+checked separately. The glyph-width routine retains the named relocation to
+the glyph lookup entry with the measured byte argument and pointer result.
+
+The two anonymous sound callbacks occupy independent 96-byte and 24-byte
+entries. The command dispatcher and the four measured address-load and queue
+call sites establish their result handling and 64-bit context argument.
+The sound-stop wrapper uses the same callback carrier. Independent level
+entries need their own role and placement evidence before promotion.
 
 ### Blocker 16
 
@@ -2726,7 +2747,7 @@ local measurements, not qualification or accepted C credit.
 
 | Source | Default GNU result | Remaining condition |
 | --- | --- | --- |
-| [Ascii2Sjis](../../nonmatching/boot/Ascii2Sjis__FUc.c) | 232/232 body bytes exact; trial agrees | Review the table access views and original caller domain before promotion. |
+| [Ascii2Sjis](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/Ascii2Sjis__FUc.c) | 232/232 body bytes exact; trial agrees | Review the table access views and original caller domain before promotion. |
 | [PAR_PostInit](../../nonmatching/boot/PAR_PostInit__Fv.c) | 248/248 body bytes exact | Storage/capacity, allocation failure and indirect-caller invariants remain. |
 | [SIG_CalcCaseInsensitiveSignature](../../nonmatching/boot/SIG_CalcCaseInsensitiveSignature__FPCc.c) | 216 bytes, 121/216 equal positions, first difference +0x6 | Recover cached-control, raw-byte and cursor lifetimes and generated read scheduling. |
 | [DRAW_BeginUpdate](../../nonmatching/boot/DRAW_BeginUpdate__Fv.c) | 412 bytes, 247/412 equal positions against 420 retail bytes, first difference +0x62 | Reconcile the material-cache word type with its accepted zero writer. |
@@ -2805,7 +2826,7 @@ They are local witnesses, not accepted matches. Each one was a near miss or a di
 until its source shape changed:
 
 - [`MBOX_Send`](../../src/boot/MBOX_Send__FiP12HigMsgPacket.c) (accepted on 26 November 2026),
-  [`MBOX_Poll`](../../nonmatching/boot/MBOX_Poll__FiPP12HigMsgPacket.c): a range test and a
+  [`MBOX_Poll`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/MBOX_Poll__FiPP12HigMsgPacket.c): a range test and a
   one-bit signed flag test written as two early returns lose the negation of the flag and move
   the failure return. Written as one condition, `if (index >= 16 || table[index].flag == 0)
   return error;`, the negation stays and the failure return sits in the middle of the body.
@@ -2817,7 +2838,7 @@ until its source shape changed:
   argument into a scratch register and loads small constants into that register only after each
   call, the source has a second variable that starts as the argument and is assigned again
   after every call, so it never lives across one.
-- [`SND_FindVag`](../../nonmatching/boot/SND_FindVag__FPCc.c): a second copy of a failure
+- [`SND_FindVag`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/SND_FindVag__FPCc.c): a second copy of a failure
   constant at the end of the body, jumped over by the normal return, is a guard that wraps the
   whole body (`if (table != 0) { ...; return found; } return -1;`), not an early return.
 - [`SND_Fixup`](../../nonmatching/boot/SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER.c): the result is cleared before the call that
@@ -2873,8 +2894,8 @@ first difference +0x21. Store order alone does not explain the missing body
 bytes or the extra live list-head value. Do not repeat those three forms.
 
 **Font-width resolution, 16 November 2026.** The retained
-[`MCPFONT_FontStringPixelLength`](../../nonmatching/boot/MCPFONT_FontStringPixelLength__FPCcUi.c)
-and [`MCP_FontStringPixelLength`](../../nonmatching/boot/MCP_FontStringPixelLength__FPCcUi.c)
+[`MCPFONT_FontStringPixelLength`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/MCPFONT_FontStringPixelLength__FPCcUi.c)
+and [`MCP_FontStringPixelLength`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/MCP_FontStringPixelLength__FPCcUi.c)
 now reproduce all 208 and 216 bytes, respectively, with rebuilt default GNU
 and `gnu-ee-trial`, `-O2 -G0`, GNU assembly and independent SN links.
 MCPFONT's authored inline equality predicate removes the loop-held comparison
@@ -2936,9 +2957,9 @@ archived and all temporary metadata restored. This used unpinned tools, so
 qualification and promotion remain separate and no accepted C credit follows.
 
 Two further retained boot sources reproduce their measured bodies after
-independent SN links: [`dlib_displist_set_texture_state`](../../nonmatching/boot/dlib_displist_set_texture_state__FP13DLIB_DISPLISTiUlUlUlUl.c)
+independent SN links: [`dlib_displist_set_texture_state`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/dlib_displist_set_texture_state__FP13DLIB_DISPLISTiUlUlUlUl.c)
 (204 bytes plus one zero alignment word, default GNU and `gnu-ee-trial`) and
-[`AdjustDLISTSize`](../../nonmatching/boot/AdjustDLISTSize__FUiPP6QWdataPUi.c)
+[`AdjustDLISTSize`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/AdjustDLISTSize__FUiPP6QWdataPUi.c)
 (240 bytes, default GNU). Both use `-O2 -G0` and the default GNU assembler;
 `AdjustDLISTSize` under `gnu-ee-trial` emits 244 bytes, 113 equal positions
 in the compared 240-byte prefix, first difference +0x58 in loop padding.

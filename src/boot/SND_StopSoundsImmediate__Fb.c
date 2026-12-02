@@ -16,9 +16,12 @@
  * further flush-and-wait rounds. The boolean parameter is unused.
  * The outer loop tests the flush result before the busy flag, with the flag
  * initially set at its declaration; the scan is an int-indexed loop, which
- * is what gives retail's signed end comparison. A pointer walk with a
+ * is what gives retail's signed end comparison. The RPC wrapper receives
+ * two address words. Its dispatcher passes the reply word and a wide
+ * payload to the callback. A pointer walk with a
  * do-while outer loop gave 176 of 356.
- */typedef struct SND_Positional {
+ */
+typedef struct SND_Positional {
     int state;
     unsigned int unknown04;
     unsigned int soundID;
@@ -33,8 +36,8 @@ extern void DelayThread(unsigned int micros);
 extern int snd_FlushSoundCommands(void);
 extern void snd_StopAllSounds(void);
 extern void func_1E92AB0(SND_Positional *sound);
-extern void snd_SoundIsStillPlaying_CB(int sound, int arg2, int arg3);
-extern void func_1E92DE8(int result, SND_Positional *sound);
+extern void snd_SoundIsStillPlaying_CB(int sound, int callback_address, int callback_data);
+extern void func_1E92DE8(int result, long callback_data);
 
 void SND_StopSoundsImmediate__Fb(int unused) {
     SND_Positional *sound;

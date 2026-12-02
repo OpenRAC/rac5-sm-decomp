@@ -1,4 +1,9 @@
 /*
+ * Use the accepted packet storage layout shared with the message handlers.
+ * Declare the status returned by DelayThread. Retail discards it.
+ * Pinned default route, isolated SN link at the retail address, with every body byte equal.
+ */
+/*
  * Symbol:  MBOX_Receive__FiPP12HigMsgPacketPUi
  * Address: 0x01E8F0F0
  * Body:    192 bytes
@@ -17,8 +22,8 @@
  * integration and the qualifying gate with pinned tools, and the layout of
  * the message-box table `boxes` confirmed against its other users.
  */
-typedef struct tHigMsgPacket {
-    struct tHigMsgPacket *next;
+typedef struct {
+    int word0;
     unsigned char byte4, byte5, byte6, byte7;
     int payload[3];
 } tHigMsgPacket;
@@ -31,7 +36,7 @@ typedef struct {
 
 extern MsgBox boxes[16];
 
-extern void DelayThread(unsigned int micros);
+extern int DelayThread(unsigned int micros);
 extern int MBOX_Poll__FiPP12HigMsgPacket(int id, tHigMsgPacket **packet);
 
 int MBOX_Receive__FiPP12HigMsgPacketPUi(int id, tHigMsgPacket **packet, unsigned int *timeout) {
