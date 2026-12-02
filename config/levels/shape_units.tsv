@@ -7,7 +7,7 @@ frontend	FRONTEND_000190	function	328	1	1	1	1	1	src/levels/frontend/CAMERA_Commi
 frontend	FRONTEND_0002D8	fragment	28	1	0	0	0	1			
 frontend	FRONTEND_000718	function	2700	1	0	1	0	1			CORE/videoPlayer.cpp
 frontend	FRONTEND_001498	function	168	1	1	1	1	1	src/levels/frontend/FRONTEND_001498.c		
-frontend	FRONTEND_001878	function	612	1	0	1	0	1			
+frontend	FRONTEND_001878	function	612	1	1	1	1	1	src/levels/frontend/FRONTEND_001878.c		
 frontend	FRONTEND_001B40	function	136	1	1	1	1	1	src/levels/frontend/FRONTEND_001B40.c		
 frontend	FRONTEND_001BC8	function	96	1	1	1	1	1	src/levels/frontend/FRONTEND_001BC8.c		
 frontend	FRONTEND_001C28	function	304	1	0	1	0	1			
@@ -6921,7 +6921,7 @@ shared	LEVEL_01_0C17E0	function	708	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_0C1AA8	function	1580	1	0	1	0	19			
 shared	LEVEL_01_0C20D8	function	216	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0C20D8.c		
 shared	LEVEL_01_0C21B0	function	272	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0C21B0.c		
-shared	LEVEL_01_0C2320	function	56	1	0	1	0	19			
+shared	LEVEL_01_0C2320	function	56	1	1	1	1	19	src/levels/shared/LEVEL_01_0C2320.c		
 shared	LEVEL_01_0C2358	function	60	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0C2358.c		
 shared	LEVEL_01_0C2398	function	1904	1	0	1	0	19			
 shared	LEVEL_01_0C2B08	function	368	1	0	1	0	19			
