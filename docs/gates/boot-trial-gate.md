@@ -14,9 +14,9 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 1,042 compiler-produced C objects. Its verified
-catalogue records 1,042 bodies (165,368 compiled bytes plus 2,048 zero alignment
-bytes). Of these, 923 reviewed placements supply 131,212 accepted C bytes.
+The current campaign contains 1,055 compiler-produced C objects. Its verified
+catalogue records 1,055 bodies (166,096 compiled bytes plus 2,048 zero alignment
+bytes). Of these, 936 reviewed placements supply 131,940 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
@@ -91,7 +91,7 @@ Windows driver: it is staged in the Windows-visible ignored
 front end cannot stat a DrvFs path, so it is staged under `--output-dir`,
 which must therefore be on the Linux filesystem for either route; a pin may
 also name its own staging directory, or `--extra-stage SELECTOR=DIRECTORY`
-overrides it. The pinned GNU assembler handles 912 objects; the remaining 130
+overrides it. The pinned GNU assembler handles 925 objects; the remaining 130
 use their declared, hash-pinned per-source assembler. The compiler step
 exports only the objects to
 ignored `build/boot-compiled-objects/`, then checks the committed boot symbol
@@ -110,7 +110,7 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 923` and `counted_bytes: 131212`.
+`whole_elf_exact: true`, `counted_matches: 936` and `counted_bytes: 131940`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,
