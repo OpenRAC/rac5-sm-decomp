@@ -9,7 +9,7 @@ extern char D_0021E998[];
 
 void *memcpy(void *dst, const void *src, unsigned int n);
 int func_031268(void *a0, void *a1, void *a2, unsigned int a3, int a4, struct Entry4 a5, int a6);
-int func_15C960(void *a0);
+int func_15C960(void *context);
 void func_15C260(void *a0, int a1, int a2);
 
 void func_15A6C0(char *a0)

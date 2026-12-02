@@ -3218,6 +3218,37 @@ The full pinned reconstruction reproduces all 21 USA modules.
 The complete comparison checks 82,905 body placements and
 20,305 named import sites with zero differences.
 
+The reviewed scene routines have separate entries and corroborated
+callers across six USA modules. The Challax turret update walks its
+eight-entry list and preserves the two distance thresholds. The Rykan V
+crate routine checks the absent-handle value before updating the
+16-bit part flags. The Dayni Moon matrix-state callback checks all
+three named imports at their original call sites.
+[Turret update](../../src/levels/06_challax/LEVEL_06_181FA0.c),
+[crate flags](../../src/levels/02_rykan_v/LEVEL_02_1BEC38.c),
+[matrix-state callback](../../src/levels/08_dayni_moon/LEVEL_08_1B3100.c)
+
+The linked-record transform receives the node and matrix from the
+accepted forwarding chain. Its point and direction helpers use the
+full matrix and the three leading rows respectively. Four accepted
+Pokitaru callers now describe the object supplied to the state
+selector. All six accepted objects keep their pins.
+[Record transform](../../src/levels/08_dayni_moon/LEVEL_08_0F5B40.c),
+[state selector](../../src/levels/01_pokitaru/LEVEL_01_15C960.c)
+
+The TubeController slot at offset 0x30 receives the class record from
+the accepted loader. The Medical Outpost callback changes six model
+colors and two part colors before the accepted teardown. With unchanged
+C, the default assembler links 228 bytes against the 220-byte body,
+with 30 different words starting at byte 104. The existing mfc1 route
+reproduces its move and loop layout.
+[TubeController callback](../../src/levels/10_quodrona/LEVEL_10_1CA230.c),
+[opacity callback](../../src/levels/05_medical_outpost/LEVEL_05_18CC60.c)
+
+The full pinned reconstruction reproduces all 21 USA modules.
+The complete comparison checks 82,912 body placements and
+20,308 named import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte

@@ -1,7 +1,10 @@
-/* LEVEL_08:0x0F8A50 -- placement copy of FRONTEND_0175D8.c: forwarding wrapper calling func_0F5B40(p). */
-void func_0F5B40(void *p);
+/* Forward the span and its matrix to the record transform. */
+struct Node;
+typedef struct { float m[16]; } Mat4;
 
-void func_0F8A50(void *p)
+extern void func_0F5B40(struct Node *node, Mat4 *matrix);
+
+void func_0F8A50(struct Node *node, Mat4 *matrix)
 {
-    func_0F5B40(p);
+    func_0F5B40(node, matrix);
 }

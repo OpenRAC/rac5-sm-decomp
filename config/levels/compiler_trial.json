@@ -8,6 +8,7 @@
       "status": "qualified per source for USA level bodies only",
       "host": "linux",
       "accepted_sources": [
+        "src/levels/05_medical_outpost/LEVEL_05_18CC60.c",
         "src/levels/shared/LEVEL_01_0639E8.c",
         "src/levels/01_pokitaru/LEVEL_01_1E9DD8.c",
         "src/levels/02_rykan_v/LEVEL_02_1FEA70.c",
@@ -910,7 +911,7 @@
       ]
     },
     "src/levels/01_pokitaru/LEVEL_01_15A800.c": {
-      "source_sha256_lf": "ed9274d493ea891ee121a31889b1cb334c2afdeeb4b0acbd1143b96f1dd16d94",
+      "source_sha256_lf": "80d1e5fdbbbab20a8f9c1965154034489d4bf8047942ce4124a57f45991dbf03",
       "profile": "pinned",
       "as": "ps2eeas",
       "canonical_object_sha256": "8d217416ff01f67154ac235a5bcfd51af0a04323461ac4efb577f961ea689671",

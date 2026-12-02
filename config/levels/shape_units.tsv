@@ -228,7 +228,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 01_pokitaru	LEVEL_01_15C100	function	352	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15C100.c		
 01_pokitaru	LEVEL_01_15C260	function	1676	1	0	1	0	1			
 01_pokitaru	LEVEL_01_15C8F0	function	108	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15C8F0.c		
-01_pokitaru	LEVEL_01_15C960	function	208	1	0	1	0	1			
+01_pokitaru	LEVEL_01_15C960	function	208	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15C960.c		
 01_pokitaru	LEVEL_01_15CA30	function	1592	1	0	1	0	1			
 01_pokitaru	LEVEL_01_15D088	function	392	1	0	1	0	1			
 01_pokitaru	LEVEL_01_15D2C0	function	224	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_15D2C0.c		
@@ -799,7 +799,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_1BE95C	function	40	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1BE994	function	48	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1BE9C8	function	620	1	0	1	0	1			
-02_rykan_v	LEVEL_02_1BEC38	function	88	1	0	1	0	1			
+02_rykan_v	LEVEL_02_1BEC38	function	88	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1BEC38.c		
 02_rykan_v	LEVEL_02_1BEC90	function	464	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1BEE60	function	2040	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1BF658	function	684	1	0	1	0	1			
@@ -1531,7 +1531,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 05_medical_outpost	LEVEL_05_18C3F8	function	1608	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_18CA40	function	68	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18CA40.c		
 05_medical_outpost	LEVEL_05_18CAE0	function	376	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18CAE0.c		
-05_medical_outpost	LEVEL_05_18CC60	function	220	1	0	1	0	1			
+05_medical_outpost	LEVEL_05_18CC60	function	220	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18CC60.c		
 05_medical_outpost	LEVEL_05_18CD40	function	256	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_18CF78	function	948	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_18D368	function	36	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18D368.c		
@@ -1615,7 +1615,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 06_challax	LEVEL_06_181A78	function	180	1	1	1	1	1	src/levels/06_challax/LEVEL_06_181A78.c		
 06_challax	LEVEL_06_181B30	function	904	1	0	1	0	1			
 06_challax	LEVEL_06_181EB8	function	228	1	1	1	1	1	src/levels/06_challax/LEVEL_06_181EB8.c		
-06_challax	LEVEL_06_181FA0	function	296	1	0	1	0	1			
+06_challax	LEVEL_06_181FA0	function	296	1	1	1	1	1	src/levels/06_challax/LEVEL_06_181FA0.c		
 06_challax	LEVEL_06_1820C8	function	1076	1	0	1	0	1			
 06_challax	LEVEL_06_182500	function	404	1	0	1	0	1			
 06_challax	LEVEL_06_182698	function	196	1	0	1	0	1			
@@ -1993,7 +1993,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 08_dayni_moon	LEVEL_08_0900B8	function	120	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_0900B8.c		
 08_dayni_moon	LEVEL_08_090168	function	52	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_090168.c		
 08_dayni_moon	LEVEL_08_0A5B20	function	1872	1	0	1	0	1			
-08_dayni_moon	LEVEL_08_0F5B40	function	176	1	0	1	0	1			
+08_dayni_moon	LEVEL_08_0F5B40	function	176	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_0F5B40.c		
 08_dayni_moon	LEVEL_08_115188	function	1256	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_115670	function	88	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_115670.c		
 08_dayni_moon	LEVEL_08_1156C8	function	72	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1156C8.c		
@@ -2185,7 +2185,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 08_dayni_moon	LEVEL_08_1B22A0	function	2176	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1B2B20	function	1292	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1B3030	function	208	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1B3030.c		
-08_dayni_moon	LEVEL_08_1B3100	function	72	1	0	1	0	1			
+08_dayni_moon	LEVEL_08_1B3100	function	72	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1B3100.c		
 08_dayni_moon	LEVEL_08_1B3148	function	136	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1B31D0	function	208	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1B32A0	function	268	1	0	1	0	1			
@@ -2987,7 +2987,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_1C9C60	function	120	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1C9C60.c		
 10_quodrona	LEVEL_10_1C9CD8	function	968	1	0	1	0	1			
 10_quodrona	LEVEL_10_1CA0A0	function	396	1	0	1	0	1			
-10_quodrona	LEVEL_10_1CA230	function	76	1	0	1	0	1			
+10_quodrona	LEVEL_10_1CA230	function	76	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1CA230.c		
 10_quodrona	LEVEL_10_1CA280	function	376	1	0	1	0	1			
 10_quodrona	LEVEL_10_1CDF10	function	68	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1CDF10.c		
 10_quodrona	LEVEL_10_1CDF78	function	144	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1CDF78.c		

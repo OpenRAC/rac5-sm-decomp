@@ -65,7 +65,7 @@ extern Col D_0021EA38;
 extern Pool D_0022F6F8[];
 
 extern int func_07CE40(char *a0);
-extern int func_15C960(Obj *a);
+extern int func_15C960(void *context);
 extern int func_030B38(char *cfg, Obj *o, char *data, Col col, int z);
 extern void func_15C260(Obj *o, int arg, int mode);
 extern void func_095858(Pool *pool, unsigned int index);
