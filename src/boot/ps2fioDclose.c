@@ -15,7 +15,7 @@ typedef struct {
 } fio_handle_t;
 
 extern fio_handle_t ps2fio_handles[16];
-extern void ps2fioFreeHandle(int);
+extern int ps2fioFreeHandle(int);
 
 int ps2fioDclose(int fd)
 {

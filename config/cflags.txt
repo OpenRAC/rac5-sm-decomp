@@ -1810,3 +1810,8 @@ src/boot/func_01E9B3E8.c  prodg2953 as=ps2eeas -O2 -G0
 src/boot/func_01ED1D00.c  sdk991111 -O2 -G0
 src/boot/func_01ED8E00.c  sdk991111 -O2 -G0
 src/boot/func_01ED9668.c  sdk991111 -O2 -G0
+src/boot/func_01EBAF00.c  prodg2953 -O2 -G0
+src/boot/func_01EBB118.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01EBDB10.c  prodg2953 -O2 -G0
+src/boot/func_01EBDBB0.c  prodg2953 -O2 -G0
+src/boot/func_01EC1A20.c  sdk991111sq -O2 -G0

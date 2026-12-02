@@ -14,7 +14,7 @@ typedef struct {
 extern fio_handle_t ps2fio_dev_table[16];
 extern fio_dev_t *func_1EBB8C0(const char *);
 extern int ps2fioAllocHandle(void);
-extern void ps2fioFreeHandle(int);
+extern int ps2fioFreeHandle(int);
 
 int ps2fioOpen(const char *path, int flags, unsigned short mode)
 {
