@@ -1,8 +1,11 @@
-/* USA LEVEL_03.REL:0x189A58, 400-byte candidate (21 November 2026).
- * Measured pinned: 17 differing words; first difference at 0x8.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_03.REL:0x189A58, 400 bytes. Resolve the recorded nodes and
+ * apply the selected initialization path. An unresolved first node
+ * returns zero before the flag lookup.
+ * gnu-ee-trial / gnu-ee-trial, -quiet -O2 -G0: 2 differing words, first
+ * at +0x80. Reopen when the loop-entry address scheduling is understood.
  */
+struct Node;
+
 typedef struct Hook {
     char pad_00[0x28];
     void (*run)(struct Node *n);
@@ -37,9 +40,9 @@ typedef struct Obj {
     Rec *rec;
 } Obj;
 
-extern int D_0021F414;
-extern int func_0272E8(int a, int b);
-extern void func_155020(int a, int b);
+extern char *D_0021F414;
+extern unsigned int func_0272E8(int index, unsigned char mask);
+extern void func_155020(Node *node, int activate);
 
 static __inline__ int Resolve(Node **slot)
 {
@@ -48,8 +51,8 @@ static __inline__ int Resolve(Node **slot)
     if (*slot == 0) {
         return 0;
     }
-    t = (Node *)(D_0021F414 + (int)*slot);
-    if (*(int *)((char *)t + 0x40) == 0) {
+    t = (Node *)(D_0021F414 + (unsigned int)*slot);
+    if (t->cls == 0) {
         *slot = 0;
         return 0;
     }
@@ -66,12 +69,12 @@ int func_189A58(Obj *o)
 
     r = o->rec;
     if (!Resolve(&r->first)) {
-        func_155020(0x2D, 1);
         return 0;
     }
     flag = func_0272E8(0x2D, 1) != 0;
+    i = 0;
     p = r->nodes;
-    for (i = 0; i < 10; i++, p++) {
+    do {
         if (!Resolve(p)) {
             return 0;
         }
@@ -84,9 +87,11 @@ int func_189A58(Obj *o)
             (*p)->flags |= 0x20;
             (*p)->flags |= 0x10;
         }
-    }
+        i++;
+        p++;
+    } while (i < 10);
     if (flag) {
-        func_155020((int)r->first, 1);
+        func_155020(r->first, 1);
         return 0;
     }
     r->w0 = 0;

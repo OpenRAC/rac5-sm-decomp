@@ -1,8 +1,5 @@
-/* USA LEVEL_01.REL:0x1CDBC8, 496-byte candidate (22 November 2026).
- * Measured gnu-ee-trial-divpad -mno-check-zero-division: 22 differing words;
- * first difference at 0x108.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x1CDBC8. 496 of 496 bytes, 20 differing words starting at +0x108 with gnu-ee-trial-divpad-blockmove.
+ * Recover the square-root result lifetime and recheck all named calls.
  */
 typedef struct {
     char pad[0x20];
@@ -49,8 +46,8 @@ void func_1CDBC8(float speed, float spread, float *out, Obj *obj, float *from, f
     out[1] = 0.0f;
     if (!(len < 2.3841858e-07f)) {
         inv = 1.0f / sqrtf(len);
-        out[0] = inv * out[0];
         out[2] = inv * out[2];
+        out[0] = inv * out[0];
     }
     k = (float)rand() * 4.656613e-10f * 0.59999996f + 0.7f;
     f = k * speed;
