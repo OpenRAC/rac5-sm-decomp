@@ -2,12 +2,12 @@
 typedef struct {
     int id;
     int type;
-    int arg;
+    void *object;
 } Slot;
 
 typedef struct {
     int pad0;
-    void (*init)(int arg, void *state);
+    void (*init)(void *object, void *state);
     int pad8;
 } Handler;
 
@@ -38,7 +38,7 @@ void func_0F5650(void)
     for (j = 0; j < 0x400; j++) {
         D_002A8B58.slots[j].id = func_0D4D38(0xE217458D, D_0016F168, j);
         D_002A8B58.slots[j].type = -1;
-        D_002A8B58.slots[j].arg = 0;
+        D_002A8B58.slots[j].object = 0;
     }
     for (i = 0; i < 5; i++)
         func_0F54E8(D_002E9B90, i);
@@ -47,7 +47,7 @@ void func_0F5650(void)
         if (q->type != -1) {
             st = &D_002C2B90[i];
             h = &D_0016F368[q->type];
-            h->init(q->arg, st);
+            h->init(q->object, st);
         }
     }
 }
