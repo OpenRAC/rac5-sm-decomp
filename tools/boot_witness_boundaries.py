@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from boot_assembly import ROOT, TEXT_SIZE, TEXT_START, text_words
-from boot_c_campaign import REPLACEMENTS
+from boot_c_campaign import REPLACEMENTS, terminal_jump_address
 from compare_boot_slice import compare
 from elf import inspect_elf, read_global_functions
 from level_called_boundaries import closed_return_body
@@ -107,7 +107,8 @@ def catalogue_totals(rows: list[tuple[str, int, int, int, str]], replacements=No
             "zero_padding_bytes": sum(nxt - end for _name, _start, end, nxt, _exit in rows)}
 
 
-def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels, code, decoder):
+def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels, code, decoder,
+                      *, reviewed_terminal_jump=False):
     """Corroborate a single zero following an unnamed, independently called body."""
     if (name != f"func_{address:08X}" or address % 8 or next_entry % 8
             or next_entry - body_end != 4
@@ -118,8 +119,8 @@ def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels,
            for site in edges.get(target, ())):
         return False
     terminal = struct.unpack_from("<I", code, body_end - 8 - TEXT_START)[0]
-    return terminal == 0x03E00008 and closed_return_body(
-        code, TEXT_START, address, body_end, decoder)["closed"]
+    return reviewed_terminal_jump or (terminal == 0x03E00008 and closed_return_body(
+        code, TEXT_START, address, body_end, decoder)["closed"])
 
 
 def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
@@ -161,6 +162,8 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     bounds = label_bounds()
     label_starts = {start for start, _end in bounds.values()}
     code = struct.pack(f"<{len(words)}I", *words)
+    reviewed_jumps = {item.name: item for item in REPLACEMENTS if item.terminal_jump is not None}
+    functions = read_global_functions(linked) if reviewed_jumps else {}
     def decoder(word, pc):
         return rabbitizer.Instruction(word, pc, rabbitizer.InstrCategory.R5900)
 
@@ -169,6 +172,22 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
         body_end = address + size
         if size < 8 or size % 4 or not address < body_end <= next_label:
             raise ValueError(f"invalid witness body extent: {name}")
+        owner = reviewed_jumps.get(name)
+        if owner is not None:
+            target = terminal_jump_address(owner)
+            target_name = owner.terminal_jump
+            if (target != bounds.get(target_name, (None,))[0]
+                    and target != functions.get(target_name, (None,))[0]):
+                raise ValueError(f"terminal jump target has no independent entry: {name}")
+            flow = closed_return_body(code, TEXT_START, address, body_end, decoder,
+                                      terminal_target=target)
+            if (address != owner.start or next_label != owner.end
+                    or (name not in bounds and not any(
+                        not address <= site < next_label for site in calls.get(address, ())))
+                    or any(not address <= site < body_end
+                           for at in range(address + 4, body_end, 4) for site in edges.get(at, ()))
+                    or not flow["closed"] or flow["reachable_words"] != size // 4):
+                raise ValueError(f"unsupported reviewed terminal jump boundary: {name}")
         if name in bounds:
             label_start, label_next = bounds[name]
             if address != label_start:
@@ -176,7 +195,8 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
             if body_end > label_next:
                 raise ValueError(f"body exceeds its boot code interval: {name}")
         elif body_end != next_label and not unnamed_alignment(
-                name, address, body_end, next_label, edges, calls, label_starts, code, decoder):
+                name, address, body_end, next_label, edges, calls, label_starts, code, decoder,
+                reviewed_terminal_jump=owner is not None):
             raise ValueError(f"unnamed body lacks a supported complete span: {name}")
         terminal = words[(body_end - 8 - TEXT_START) // 4]
         # These are compiled extents, not independently proven retail function
@@ -188,6 +208,8 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
                 or any(body_end <= label < next_label for label in label_starts)):
             raise ValueError(f"nonzero or targeted alignment after {name}")
         rows.append((name, address, body_end, next_label, exit_kind))
+    if set(reviewed_jumps) - {name for name, *_rest in rows}:
+        raise ValueError("reviewed terminal jump owner missing from linked function catalogue")
     return rows
 
 

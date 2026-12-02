@@ -8,6 +8,8 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from boot_witness_boundaries import (TEXT_START, catalogue_totals, render,
                                      terminal_kind, unnamed_alignment)
+from boot_c_campaign import verify_terminal_jump_object
+from level_called_boundaries import closed_return_body
 
 
 class WitnessBoundariesTests(unittest.TestCase):
@@ -51,3 +53,27 @@ class WitnessBoundariesTests(unittest.TestCase):
                                           {}, calls, set(), code, None))
         self.assertFalse(unnamed_alignment(name, start, end, next_entry,
                                           {start + 4: [caller]}, calls, labels, code, None))
+
+    def test_terminal_jump_must_reach_reviewed_entry_at_end_of_body(self):
+        target = TEXT_START + 0x40
+        jump = (2 << 26) | (target >> 2)
+        code = struct.pack("<3I", 0, jump, 0)
+        end = TEXT_START + len(code)
+        self.assertFalse(closed_return_body(code, TEXT_START, TEXT_START, end)["closed"])
+        self.assertTrue(closed_return_body(code, TEXT_START, TEXT_START, end,
+                                          terminal_target=target)["closed"])
+        self.assertFalse(closed_return_body(code, TEXT_START, TEXT_START, end,
+                                           terminal_target=target + 4)["closed"])
+        self.assertFalse(closed_return_body(code + bytes(4), TEXT_START, TEXT_START, end + 4,
+                                           terminal_target=target)["closed"])
+
+    def test_terminal_jump_requires_object_relocation_to_the_reviewed_name(self):
+        owner = SimpleNamespace(name="source", terminal_jump="target")
+        symbol = {"name": "source", "value": 0, "size": 8, "bind": 1, "type": 2, "shndx": 1}
+        obj = {"text": struct.pack("<2I", 2 << 26, 0),
+               "symbols": [symbol, {**symbol, "name": "target", "shndx": 0}],
+               "relocs": [{"type": 4, "offset": 0, "addend": 0, "sym": 1}]}
+        verify_terminal_jump_object(owner, obj)
+        obj["symbols"][1]["name"] = "other_target"
+        with self.assertRaisesRegex(ValueError, "reviewed named relocation"):
+            verify_terminal_jump_object(owner, obj)

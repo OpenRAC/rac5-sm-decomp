@@ -97,6 +97,7 @@
     "src/boot/LIGHT_SetupLightsNearPoint__FPC4VEC314LIGHTING_MODELUiPC9NodeLight.c",
     "src/boot/LOADER_FindAssetsBySignature__FUi14WAD_ASSET_TYPE.c",
     "src/boot/LOADER_LoadTexture__FUi14WAD_ASSET_TYPE.c",
+    "src/boot/LoadExecPS2.c",
     "src/boot/LoadIdentity__Q34scee3Psp3Gumv.c",
     "src/boot/LoadMatrix__Q34scee3Psp3GumPC14ScePspFMatrix4.c",
     "src/boot/LoadMatrix__Q34scee3Psp3GumPC7MATRIX4.c",
@@ -327,6 +328,7 @@
     "src/boot/VRAM_SwapFrameBuffers__Fb.c",
     "src/boot/VSync.c",
     "src/boot/VSync2.c",
+    "src/boot/WAD_DecompCallback__FPUc.c",
     "src/boot/WAD_FindAssetsByType__F14WAD_ASSET_TYPEP10WAD_HEADER.c",
     "src/boot/WAD_Load__FPCcP10WAD_HEADER.c",
     "src/boot/WAD_Load__FPCcPP10WAD_HEADERPPUc.c",
@@ -674,6 +676,7 @@
     "src/boot/func_01E9B340.c",
     "src/boot/func_01E9B3E8.c",
     "src/boot/func_01E9BA80.c",
+    "src/boot/func_01E9C530.c",
     "src/boot/func_01E9CDB0.c",
     "src/boot/func_01EA3E08.c",
     "src/boot/func_01EB9760.c",
@@ -722,9 +725,11 @@
     "src/boot/func_01ED4DE0.c",
     "src/boot/func_01ED52F8.c",
     "src/boot/func_01ED5350.c",
+    "src/boot/func_01ED5380.c",
     "src/boot/func_01ED7F98.c",
     "src/boot/func_01ED8028.c",
     "src/boot/func_01ED8E00.c",
+    "src/boot/func_01ED9080.c",
     "src/boot/func_01ED9668.c",
     "src/boot/get_psm_from_pixel_mode__Fi.c",
     "src/boot/hddsvcGetFreeSpace.c",
@@ -897,6 +902,7 @@
     "src/boot/sceSifLoadModuleBuffer.c",
     "src/boot/sceSifLoadStartModule.c",
     "src/boot/sceSifRebootIop.c",
+    "src/boot/sceSifRegisterRpc.c",
     "src/boot/sceSifRemoveCmdHandler.c",
     "src/boot/sceSifRemoveRpc.c",
     "src/boot/sceSifRemoveRpcQueue.c",
@@ -1408,5 +1414,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1091
+  "expected_objects": 1097
 }

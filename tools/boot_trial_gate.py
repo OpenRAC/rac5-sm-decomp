@@ -17,7 +17,7 @@ from pathlib import Path
 
 from boot_c_campaign import REPLACEMENTS, accepted_replacements
 from boot_promotion_audit import (catalogue_rows, input_fingerprint,
-                                  verified_linker_alignment)
+                                  reviewed_exit, verified_linker_alignment)
 from compile_boot_trial import PROFILE, add_extra_arguments, compile_objects
 from elf import inspect_elf
 import tool_pins
@@ -35,9 +35,9 @@ def witness_count() -> int:
 def accepted_matches() -> list[dict]:
     """One catalogued body per accepted source, filling its owned range exactly.
 
-    The counted bytes come from each source's owned placement, so an accepted
-    source that covers only a prefix or ends in something other than a normal
-    return keeps no acceptance. Verified linker alignment stays uncounted.
+    The counted bytes come from each source's complete owned placement. The
+    catalogue checks each explicitly reviewed terminal jump. Verified linker
+    alignment stays uncounted.
     """
     rows = catalogue_rows()
     matches = []
@@ -46,7 +46,7 @@ def accepted_matches() -> list[dict]:
         if (len(span) != 1
                 or span[0]["start"] != owner.start
                 or not verified_linker_alignment(span[0], owner.end)
-                or span[0]["exit"] != "jr_ra"):
+                or not reviewed_exit(span[0], owner)):
             raise ValueError("accepted body requires its complete C substitution, "
                              f"not assembly fallback: {owner.name}")
         matches.append({"owner": owner.name, "symbol": span[0]["symbol"],
