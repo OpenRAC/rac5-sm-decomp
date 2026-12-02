@@ -975,6 +975,8 @@ ACCEPTED_SOURCES = frozenset({
     "func_01ED1D00",
     "func_01ED3FF8",
     "func_01ED4018",
+    "func_01ED8E00",
+    "func_01ED9668",
 })
 
 
@@ -4193,8 +4195,11 @@ REPLACEMENTS = (
     Replacement("_InitSys", 0x01ED8D40, 0x01ED8D98,
                 "f17108b10255772f4247eb6231ab182bfb64005754221a0124c0100e98c348fb",
                 "b42e0314f6e2cc899c0f1981754af3a6d0328c26f1d84b03213f0cf77704e5af"),
+    Replacement("func_01ED8E00", 0x01ED8E00, 0x01ED8E68,
+                "f4096ba70f9d42e9301e18cfa8e2fd6a56b899bcec74effd33759249750e6149",
+                "13fde0342ff6610c23b63e344d87b5b7b8f3662d95e8e14354a15eb7426a44c5"),
     Replacement("InitExecPS2", 0x01ED8E68, 0x01ED8F18,
-                "2099d23c5783aebdf54dfebb6c9b204d761e98d3fdf1d7cc6c5a59e099936890",
+                "a790f424a249a49a289f2737196c475a7aa2239dc30c9375399034a7ac5aa1a5",
                 "6125fe90fa0a47c005285504415bf13f6fd7fc9822f5c0227fe28e47948e7a7d"),
     Replacement("InitAlarm", 0x01ED9168, 0x01ED9240,
                 "f19bfd21a4f2f018c71cc9923ef1cc3d74ad9c11a3971fcdd585cffeb1f4d614",
@@ -4208,6 +4213,9 @@ REPLACEMENTS = (
     Replacement("SetT2_COMP", 0x01ED92D0, 0x01ED92E0,
                 "8c723e75894e93b69680ab6addd96283899e9629249e3a31b4d6e4afab83e058",
                 "4e79ec62bfb6ec2332f0c775e71133466844f68b9db9857e8cf5191a061e3f2f"),
+    Replacement("func_01ED9668", 0x01ED9668, 0x01ED96F0,
+                "c8f882a82b240da75a945e2b41be2592c8c11e37360c65e4c99b9852c5316054",
+                "3d86fa752ebf4db09d91eda25a5b5ad83a6e457eb7ee3441d9758fc4691121f2"),
     Replacement("iAllocTimerCounter", 0x01ED9AB0, 0x01ED9B20,
                 "5e53cd1d34282d5a3caa26db1d73c63f3603afca1e59124295457f303940306a",
                 "0f01115dffdadbfe874f63f731c4b95da6bb80aae2456cadf8e84a7cb2a3be22"),
@@ -4215,7 +4223,7 @@ REPLACEMENTS = (
                 "16ac1b9dea0f3bfcbb4855ab1cd286f76078e63edacc0018b2a8f60e4e053187",
                 "99e84be98da61bf5813000f82dc79e0c9af82f3bbcf84393e7253a9637305ef9"),
     Replacement("iStartTimerCounter", 0x01ED9B80, 0x01ED9C30,
-                "78ca9efa0566e0a5a1c788c8e0f29fab8d5708ca22a4bf083a3571797ec5e201",
+                "71207239b8db51e11a4582725d2a7509acc3fdf76589f65f5ef203898599f668",
                 "313e51936655ab8db6ce3425608d7aa4b46ce170e93158d8ffa9f7f6b512a059"),
     Replacement("StartTimerCounter", 0x01ED9C30, 0x01ED9C80,
                 "d909c7a6fec388faedcea6c4f3fbb4fa45dc5a24d2a0155aded7c5a6424615ce",
@@ -4918,7 +4926,6 @@ LINKER_SYMBOLS = (
     "func_01ED8F68 = 0x01ED8F68;",
     "func_01ED9080 = 0x01ED9080;",
     "func_01ED94D8 = 0x01ED94D8;",
-    "func_01ED9668 = 0x01ED9668;",
     "func_01ED9F10 = 0x01ED9F10;",
     "func_1E644B0 = 0x01E644B0;",
     "func_1E644E8 = 0x01E644E8;",
@@ -5535,6 +5542,7 @@ LINKER_SYMBOLS = (
     "D_01F7E680 = 0x01F7E680;",
     "D_01F7E6A0 = 0x01F7E6A0;",
     "D_01FE3980 = 0x01FE3980;",
+    "SetOsdConfigParam = 0x01ED0D00;",
 )
 
 

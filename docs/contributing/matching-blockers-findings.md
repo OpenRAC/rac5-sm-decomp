@@ -607,6 +607,17 @@ installed callback using its original address symbol. Its complete
 two-function object and both linked ranges agree with the accepted
 pins.
 
+#### Boot OSD probe and timer queue (2 December 2026)
+
+The OSD probe retains the original read, temporary configuration,
+readback and restoration. Its existing PatchIsNeeded binding still
+reaches the probe. The timer helper inserts counters by the original
+unsigned deadline and preserves the order of equal deadlines.
+
+The independent links reproduce 236 compiled bytes and one verified
+alignment word. The accepted callers reproduce their objects after
+the declaration corrections.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

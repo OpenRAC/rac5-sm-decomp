@@ -699,6 +699,8 @@
     "src/boot/func_01ED5350.c",
     "src/boot/func_01ED7F98.c",
     "src/boot/func_01ED8028.c",
+    "src/boot/func_01ED8E00.c",
+    "src/boot/func_01ED9668.c",
     "src/boot/get_psm_from_pixel_mode__Fi.c",
     "src/boot/hddsvcGetFreeSpace.c",
     "src/boot/higIoClose__Fi.c",
@@ -1379,5 +1381,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1062
+  "expected_objects": 1064
 }
