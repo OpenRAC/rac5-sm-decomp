@@ -3187,6 +3187,37 @@ The full pinned reconstruction reproduces all 21 USA modules.
 The complete comparison checks 82,881 body placements and
 20,285 named import sites with zero differences.
 
+The Pokitaru vector update projects a direction off the actor axis.
+It keeps the previous components below the original squared-length
+threshold and preserves the fourth element during normalization.
+Twenty independently linked placements use the same four-float
+constant and check the named square-root call. The measured GNU EE
+division-padding and block-move profile reproduces the 344-byte body.
+[Vector update](../../src/levels/shared/LEVEL_01_03B210.c)
+
+The multiplayer callback advances the attack counter and delivers the
+contact event once. It consumes the target supplied by the existing
+state selectors and uses the measured cone and animation interfaces.
+The receiver slot agrees with the independently reviewed event ABI.
+The pinned route reproduces all 304 bytes at the corroborated placement.
+[Attack callback](../../src/levels/16_multiplayer_01/LEVEL_16_1390C8.c),
+[state selector](../../src/levels/16_multiplayer_01/LEVEL_16_139310.c)
+
+Three shorter routines use independently called, closed ranges. In Rykan V,
+the angle-record wrapper passes the caller's leading matrix and the static
+three-component point through the accepted transform and record helpers.
+Updating the accepted caller's declaration keeps its object pinned. The other
+Rykan V routine initializes distinct motion and runtime records, using the
+same direction constant that the accepted vector controls identify. In
+Challax, three callers supply the two effect fields to the accepted setter.
+[Angle-record wrapper](../../src/levels/02_rykan_v/LEVEL_02_0EEFF8.c),
+[motion initialization](../../src/levels/02_rykan_v/LEVEL_02_15F968.c),
+[effect update](../../src/levels/06_challax/LEVEL_06_1827A0.c)
+
+The full pinned reconstruction reproduces all 21 USA modules.
+The complete comparison checks 82,905 body placements and
+20,305 named import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte

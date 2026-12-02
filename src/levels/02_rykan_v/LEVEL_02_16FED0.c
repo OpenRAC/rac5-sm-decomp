@@ -18,9 +18,14 @@ typedef struct {
     char *rec;
 } Obj;
 
-extern char D_002354A0[];
+typedef struct { float x, y, z; } Vec3;
+typedef struct { float m[16]; } Mat4;
+typedef struct { float f[2]; int w; } Record;
+typedef struct { Record rec; float angle; float delta; } Body;
+
+extern Vec3 D_002354A0;
 extern void func_16FF90(Obj *o);
-extern void func_0EEFF8(char *rec, char *table, Obj *o);
+extern void func_0EEFF8(Body *record, Vec3 *position, Mat4 *matrix);
 extern void func_0EF780(char *record);
 
 void func_16FED0(Obj *o)
@@ -40,6 +45,6 @@ void func_16FED0(Obj *o)
     } else if (o->state == 1) {
         func_16FF90(o);
     }
-    func_0EEFF8(rec + 0x18, D_002354A0, o);
+    func_0EEFF8((Body *)(rec + 0x18), &D_002354A0, (Mat4 *)o);
     func_0EF780(rec + 0x18);
 }
