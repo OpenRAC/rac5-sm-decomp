@@ -1,5 +1,5 @@
 /* LEVEL_09:0x04AED8 -- placement copy of LEVEL_01_04E7E8.c: when the pending state differs from the stored one, starts the effect for state 2 (clearing its marker) or state 4, then stores the state compactly. */
-extern void func_049F50(float, float, void *, int, int, int);
+extern int func_049F50(float, float, void *, int, int, int);
 
 void func_04AED8(char *record)
 {

@@ -451,6 +451,17 @@ file-service and CD callers use corrected declarations with unchanged
 object bytes. The complete pinned USA boot link checks all bindings and
 reproduces the full retail ELF.
 
+#### Actor animation and class callbacks (2 December 2026)
+
+Two animation wrappers store the pose index and pass the original integer
+and floating-point arguments to the toggle and blend helpers. Each wrapper
+has twenty reviewed USA placements. The Metalis and Dayni Moon cleanup
+and direction callbacks add four placements and use the reviewed local
+callee bindings. The four distinct C bodies account for 424 unique bytes
+and 2,432 placed bytes. The 145 corrected caller declarations preserve
+their pinned objects. The complete USA gate checks the named imports and
+all 21 module images.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

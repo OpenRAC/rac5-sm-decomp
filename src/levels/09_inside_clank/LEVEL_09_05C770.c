@@ -18,7 +18,7 @@ extern Other D_002206F8;
 
 extern int func_05EE30(void);
 extern void func_05E448(Rec *a0, unsigned char a1, int a2);
-extern void func_049F50(Rec *a0, int a1, int a2, int a3, float a4, float a5);
+extern int func_049F50(Rec *a0, int a1, int a2, int a3, float a4, float a5);
 
 void func_func_05C770(void)
 {

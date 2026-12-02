@@ -24,7 +24,7 @@ extern void func_03CD00(struct state *s, int mode);
 extern float func_06FB90(void *handle);
 extern int func_06FBB8(void *handle, int mode);
 extern void func_0436B0(struct state *s);
-extern void func_048680(struct state *s, int a1, int a2, int a3,
+extern int func_048680(struct state *s, int a1, int a2, int a3,
                         float f12, float f13);
 
 void func_000482E8(struct state *s) {

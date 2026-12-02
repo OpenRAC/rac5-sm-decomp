@@ -24,7 +24,7 @@ extern void func_041F58(void *s, int a);
 extern float func_07EC10(void *o);
 extern void func_048F18(void *s);
 extern int func_07EC38(void *o, int a);
-extern void func_04E040(void *s, int a, int b, int c, float f1, float f2);
+extern int func_04E040(void *s, int a, int b, int c, float f1, float f2);
 
 void func_0004DCA8(Level *s) {
     Vec3 *d;

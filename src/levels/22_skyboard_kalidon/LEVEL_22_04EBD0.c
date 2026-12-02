@@ -27,7 +27,7 @@ extern unsigned int func_0793A0(int mask);
 extern float func_0795B0(Rec *a0);
 extern unsigned int func_079670(int value);
 extern unsigned int func_0796A8(int value);
-extern void func_043310(struct Obj *o, int a, int b, int c, float d, float e);
+extern int func_043310(struct Obj *o, int a, int b, int c, float d, float e);
 
 void func_04EBD0(struct Obj *o)
 {
