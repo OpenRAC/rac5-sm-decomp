@@ -16,7 +16,8 @@ typedef struct {
 } Obj;
 
 extern char D_0023E540[];
-extern int func_084D08(void *item, char *entry);
+struct TriggerVolume;
+extern int func_084D08(const struct TriggerVolume *volume, const float *point);
 extern void func_0C5D98(int a, int b);
 
 void func_191C58(Obj *o)
@@ -34,7 +35,7 @@ void func_191C58(Obj *o)
         item = *(void **)((char *)rec->owner->items + off);
         if (item == 0)
             continue;
-        if (func_084D08(item, tab + 0x30) != 0) {
+        if (func_084D08((const struct TriggerVolume *)item, (const float *)(tab + 0x30)) != 0) {
             r = 0;
             break;
         }

@@ -1,4 +1,6 @@
 /* LEVEL_03:0x0807B0 -- placement copy of LEVEL_08_088940.c: placement copy of LEVEL_01_0809D0.c: starts a positional sound for an object: resolves the sound (the helper may replace it), creates or reuses the voice, constructs it at the object's position with the given ratios and stamps the voice with its owner, loop flag and priority before playing it. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct Voice {
     char pad_00[0x4C];
     int f_4C;
@@ -20,14 +22,14 @@ typedef struct Obj {
 
 extern unsigned int D_0020C638;
 extern int func_02A1E8(unsigned int bit);
-extern void func_082B58(int a0, int *a1);
+extern void func_082B58(int a0, GDE_Sound **a1);
 extern int SND_CreatePositionalSound__FPP14SND_Positional(Voice **out);
 extern void SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_PositionalPC4VEC3bT4ffffffUc(
-    Voice *v, int sound, Voice **out, float *pos, int b0, int b1,
+    Voice *v, GDE_Sound *sound, Voice **out, float *pos, int b0, int b1,
     float f0, float f1, float f2, float f3, float f4, float f5, unsigned char c);
 extern void SND_PlayPositionalSound__FP14SND_PositionalUi(Voice *v, unsigned int a);
 
-void func_0807B0(Obj *o, int sound, Voice **handle, int loop, int c4, int b1, unsigned char prio, int b0,
+void func_0807B0(Obj *o, GDE_Sound *sound, Voice **handle, int loop, int c4, int b1, unsigned char prio, int b0,
                  float f0, float f1, float f2, float f3)
 {
     Voice *v;

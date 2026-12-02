@@ -22,7 +22,8 @@ typedef struct {
 } Obj;
 
 extern char *func_019740(void);
-extern int func_0810E8(int a, char *b);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 extern void func_07D450(Obj *o, Item *item, char **slot, int a, int b, int c, int d, int e, float f0, float f1, float f2, float f3);
 extern void func_079108(Obj *o, int v);
 extern void func_07D5B8(char *record);
@@ -32,7 +33,7 @@ void func_190A10(Obj *o)
     Rec *r = o->rec;
     Item *it;
 
-    if (func_0810E8(r->w4, func_019740()) != 0) {
+    if (func_0810E8((const struct TriggerVolume *)r->w4, (const float *)(func_019740())) != 0) {
         if (r->b18 != 0) {
             if (r->wC == 0) {
                 char **slot = &r->wC;

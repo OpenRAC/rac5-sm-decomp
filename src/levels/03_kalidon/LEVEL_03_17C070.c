@@ -1,4 +1,6 @@
 /* LEVEL_03:0x17C070 -- placement copy of LEVEL_02_191B78.c: sets up a projectile: scales its timer and squares its radius into the record, rebases the link offset, registers it with the world and picks the colour from a flag. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct {
     char pad_00[0x14];
     unsigned short count;
@@ -42,10 +44,10 @@ typedef struct {
 
 typedef struct Pool Pool;
 
-extern int D_00220370;
+extern GDE_Sound *D_00220370;
 extern int D_0021F414;
 extern Pool D_0024A578;
-extern int func_1282D0(unsigned int value);
+extern GDE_Sound *func_1282D0(unsigned int signature);
 extern void func_0951A0(Pool *pool, Sub *sub, char *a, char *b, unsigned int flags);
 
 static __inline__ int Rebase(int *p)

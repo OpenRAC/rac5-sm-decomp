@@ -1,7 +1,7 @@
 /* LEVEL_19:0x15D358 -- stores the lookup results for two fixed ids in two globals. */
-extern int D_001BF020;
-extern int D_001BF024;
-extern int func_107538(unsigned int);
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF020;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF024;
+extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
 
 void func_15D358(void)
 {

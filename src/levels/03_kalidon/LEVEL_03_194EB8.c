@@ -36,7 +36,8 @@ struct Object {
 
 extern Sound *D_221448, *D_22144C;
 extern void func_01A0B0(float *);
-extern int func_084588(Object *, float *);
+struct TriggerVolume;
+extern int func_084588(const struct TriggerVolume *volume, const float *point);
 extern void func_080918(char *);
 extern void func_122400(Matrix3 *, float);
 /* Local entry for VEC_MultiplyMatrix4By3. */
@@ -63,7 +64,7 @@ void func_194EB8(Object *object)
     Object *side;
 
     func_01A0B0(probe);
-    if (!func_084588(parameters->target, probe)) {
+    if (!func_084588((const struct TriggerVolume *)parameters->target, probe)) {
         if (object->flags & 0x200000) {
             if (parameters->primary)
                 func_080918((char *)parameters->primary);

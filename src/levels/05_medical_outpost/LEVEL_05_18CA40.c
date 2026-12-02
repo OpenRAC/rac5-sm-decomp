@@ -6,11 +6,11 @@ typedef struct {
 } Obj;
 
 extern Obj *D_001F78E4;
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_18CA40(void)
 {
-    Obj *o = (Obj *)func_1259E0(0x8369B064u);
+    Obj *o = (void *)func_1259E0(0x8369B064u);
 
     D_001F78E4 = o;
     if (o != 0) {

@@ -22,7 +22,8 @@ typedef struct {
     Aux *aux;
     Own *own;
 } Obj;
-extern int func_0763F8(int a, float *v);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 extern int func_17D7E8(int a, float *v);
 
 int func_156C48(Obj *o)
@@ -42,7 +43,7 @@ int func_156C48(Obj *o)
     d[2] = t[2] - o->pos[2];
     r = d[0] * d[0] + d[2] * d[2];
     h = a->f34 * a->f34;
-    if (func_0763F8(a->i30, t) == 0)
+    if (func_0763F8((const struct TriggerVolume *)a->i30, t) == 0)
         return 0x17;
     if (h < r)
         return 0x17;

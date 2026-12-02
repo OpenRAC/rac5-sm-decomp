@@ -59,7 +59,8 @@ typedef struct Slot {
 
 extern Slot *D_001B11BC;
 extern Slot *D_001B11C0;
-extern int func_076C28(void *a, void *b);
+struct TriggerVolume;
+extern int func_076C28(const struct TriggerVolume *volume, const float *point);
 extern Target *func_111F10(float *pos, float *dist);
 extern int func_037C08(Inner *i);
 
@@ -80,7 +81,7 @@ void func_14FFC8(Actor *self, void *pos)
             float dz = ep[2] - sp[2];
             float d = dx * dx + dz * dz;
             if (d < bestd) {
-                if (func_076C28(pos, ep)) {
+                if (func_076C28((const struct TriggerVolume *)pos, (const float *)ep)) {
                     bestd = d;
                     best = (Target *)e;
                 }
@@ -95,7 +96,7 @@ void func_14FFC8(Actor *self, void *pos)
         Target *p = func_111F10(&self->x, &dist);
         if (p != 0) {
             if (dist < 36.0f) {
-                if (func_076C28(pos, &p->x)) {
+                if (func_076C28((const struct TriggerVolume *)pos, (const float *)(&p->x))) {
                     st->target = p->next;
                     st->locked = 1;
                 }
@@ -107,7 +108,7 @@ void func_14FFC8(Actor *self, void *pos)
         if (c != 0 && (c->flags & 1) && st->locked != 0) {
             if (func_037C08(c->link->inner) == 0) {
                 if (c->link->inner->ok != 0) {
-                    if (func_076C28(pos, &c->x))
+                    if (func_076C28((const struct TriggerVolume *)pos, (const float *)(&c->x)))
                         st->target = (Target *)c;
                 }
             }

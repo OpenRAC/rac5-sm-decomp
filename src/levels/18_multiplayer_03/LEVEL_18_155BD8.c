@@ -1,7 +1,9 @@
+typedef struct GDE_Sound GDE_Sound;
+
 /* LEVEL_18:0x155BD8 -- caches two keyed lookups in globals. */
-extern int D_001BF0CC;
-extern int D_001BF0C8;
-extern int func_105B48(unsigned int value);
+extern GDE_Sound *D_001BF0CC;
+extern GDE_Sound *D_001BF0C8;
+extern GDE_Sound *func_105B48(unsigned int hash);
 
 void func_155BD8(void)
 {

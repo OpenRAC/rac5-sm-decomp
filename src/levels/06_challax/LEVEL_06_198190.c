@@ -15,7 +15,8 @@ typedef struct Obj {
     int w5C;
 } Obj;
 
-extern int func_07D818(int a, char *b);
+struct TriggerVolume;
+extern int func_07D818(const struct TriggerVolume *volume, const float *point);
 extern void func_026398(int a, int b, int c);
 extern void func_076268(Obj *o, int n);
 
@@ -27,7 +28,7 @@ void func_198190(Obj *o)
     l = o->link;
     if (o->state == 0) {
         b = D_00221EC0;
-        if (func_07D818(l->w0, b + 0x30) != 0) {
+        if (func_07D818((const struct TriggerVolume *)l->w0, (const float *)(b + 0x30)) != 0) {
             func_026398(D_00209670, o->w5C, 1);
             func_076268(o, 1);
         }

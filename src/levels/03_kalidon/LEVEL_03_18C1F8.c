@@ -1,12 +1,14 @@
 /* LEVEL_03:0x18C1F8 -- fills the handle of each of the five slots whose key is set. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct {
     int w_00;
     unsigned int key_04;
-    int handle_08;
+    GDE_Sound *handle_08;
 } Slot;
 
 extern Slot D_002211A0[5];
-extern int func_1282D0(unsigned int value);
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 void func_18C1F8(void)
 {

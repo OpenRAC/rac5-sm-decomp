@@ -13,14 +13,14 @@ typedef struct Blk {
     unsigned int wEC;
 } Blk;
 
-extern int D_0038E578;
-extern int D_0038E57C;
+extern struct WAD_FILE_SOUND_BLOCK *D_0038E578;
+extern struct WAD_FILE_SOUND_BLOCK *D_0038E57C;
 extern Slot D_0038E580[2];
 extern Blk D_00283C80;
 extern int D_001F7AEC;
 extern int D_001F7AF0;
 
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 extern void func_10B4E8(unsigned int value);
 
 void func_196718(void)

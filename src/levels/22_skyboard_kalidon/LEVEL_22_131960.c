@@ -1,7 +1,8 @@
 /* LEVEL_22:0x131960 -- offsets a float triple from a table, then scans 32 pointer slots. */
 
 extern char D_00186D40[];
-extern int func_0764B0(void *p, float *v);
+struct TriggerVolume;
+extern int func_0764B0(const struct TriggerVolume *volume, const float *point);
 
 int func_131960(char *o, float dx)
 {
@@ -25,7 +26,7 @@ int func_131960(char *o, float dx)
     }
     tbl = (void **)((char *)tbl + 0x10);
     for (i = 0; i < 32; i++) {
-        if (tbl[i] != 0 && func_0764B0(tbl[i], v)) {
+        if (tbl[i] != 0 && func_0764B0((const struct TriggerVolume *)(tbl[i]), v)) {
             return 1;
         }
     }

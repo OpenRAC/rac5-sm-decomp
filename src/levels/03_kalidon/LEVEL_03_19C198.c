@@ -24,7 +24,8 @@ typedef struct Obj {
 extern char D_0024FFC0[];
 
 extern void func_01A0B0(float *a0);
-extern int func_084588(Target *t, float *v);
+struct TriggerVolume;
+extern int func_084588(const struct TriggerVolume *volume, const float *point);
 
 void func_19C198(Obj *o, float dt)
 {
@@ -32,7 +33,7 @@ void func_19C198(Obj *o, float dt)
     Rec *rec = o->rec;
 
     func_01A0B0(local);
-    if (func_084588(rec->target, local) != 0) {
+    if (func_084588((const struct TriggerVolume *)rec->target, local) != 0) {
         float scale = rec->rate * dt / rec->length;
         char *base = D_0024FFC0;
         Vec3 *dst = (Vec3 *)(base + 0xAA4);

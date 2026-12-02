@@ -38,7 +38,8 @@ struct Obj {
 
 extern void func_079CF8(Obj *o, int a);
 extern void *func_0198F0(void);
-extern int func_082088(const void *volume, const float *point);
+struct TriggerVolume;
+extern int func_082088(const struct TriggerVolume *volume, const float *point);
 extern void func_162870(Obj *o, int i);
 extern void func_162D70(int a);
 extern int func_162B58(Obj *o, Cfg *c, Rec *r);
@@ -71,7 +72,7 @@ void func_1625A8(Obj *o)
     else
         pos = func_0198F0();
     if (cfg->wC != 0) {
-        v = func_082088((const void *)cfg->wC, pos);
+        v = func_082088((const struct TriggerVolume *)((const void *)cfg->wC), pos);
         if (v != 0) {
             o->flags = o->flags | 8;
             for (j = 0; j < 8; j++) {

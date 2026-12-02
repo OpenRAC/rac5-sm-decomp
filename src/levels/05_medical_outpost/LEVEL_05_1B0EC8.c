@@ -3,7 +3,7 @@ extern unsigned int D_00214E80[3];
 extern unsigned int D_001F7EA8[3];
 extern void func_1C6CC8(void);
 extern void func_0EB888(int a);
-extern unsigned int func_1259E0(unsigned int v);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_1B0EC8(void)
 {
@@ -12,5 +12,5 @@ void func_1B0EC8(void)
     func_1C6CC8();
     func_0EB888(0x1F);
     for (i = 0; i < 3; i++)
-        D_001F7EA8[i] = func_1259E0(D_00214E80[i]);
+        D_001F7EA8[i] = (unsigned int)func_1259E0(D_00214E80[i]);
 }

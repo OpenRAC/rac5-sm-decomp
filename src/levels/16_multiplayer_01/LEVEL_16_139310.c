@@ -53,7 +53,8 @@ typedef struct {
 extern char D_001D2078[];
 extern Player *func_112CE8(unsigned int index);
 extern void func_13A010(Marker *marker, MarkerPoint *point);
-extern int func_0763F8(void *region, float *point);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 extern void func_1394D0(Obj *obj, unsigned char mode, unsigned char next);
 extern int func_14AC80(char *context, unsigned int index, char *transform);
 
@@ -82,10 +83,10 @@ static __inline__ unsigned char track_player(Obj *obj)
                 continue;
             }
             func_13A010(player->marker, &point.marker);
-            if (func_0763F8(filter->include, point.values) == 0) {
+            if (func_0763F8((const struct TriggerVolume *)filter->include, point.values) == 0) {
                 continue;
             }
-            if (filter->exclude == 0 || func_0763F8(filter->exclude, point.values) == 0) {
+            if (filter->exclude == 0 || func_0763F8((const struct TriggerVolume *)filter->exclude, point.values) == 0) {
                 subtract(delta, point.values, obj->position);
                 if (delta[0]*delta[0] + delta[1]*delta[1] + delta[2]*delta[2] <= 625.0f) {
                     state->tracked = player->marker;

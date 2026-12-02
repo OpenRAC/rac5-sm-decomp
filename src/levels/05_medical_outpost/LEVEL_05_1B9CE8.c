@@ -1,8 +1,8 @@
 /* LEVEL_05:0x1B9CE8 -- placement copy of LEVEL_01_1CA588.c: registers eight fixed table entries, then looks up one handle and creates one command word and keeps both in globals. */
-extern int D_001F7F30;
+extern struct WAD_FILE_SOUND_BLOCK *D_001F7F30;
 extern int D_001F7F34;
 extern void func_0EB888(int index);
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 extern int func_0DB3B8(int a, int b, int c, int d);
 
 void func_1B9CE8(void)

@@ -12,12 +12,12 @@ typedef struct {
 } Trigger;
 
 extern void *func_0198F0(void);
-extern int func_082088(const void *volume, const float *point);
+extern int func_082088(const struct TriggerVolume *volume, const float *point);
 
 int func_19B138(Trigger *trigger)
 {
     TriggerConfig *config = trigger->config;
     const float *point = func_0198F0();
 
-    return func_082088(config->volume, point) != 0;
+    return func_082088((const struct TriggerVolume *)config->volume, point) != 0;
 }

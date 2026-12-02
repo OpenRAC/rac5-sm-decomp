@@ -1,3 +1,5 @@
+typedef struct GDE_Sound GDE_Sound;
+
 /* LEVEL_18:0x15F868 -- builds the four packed words from the setup records, then creates the marker and sets its two size fields. */
 struct R160988 {
     int f0;
@@ -15,7 +17,7 @@ extern struct R160988 D_001D66F8[];
 extern int D_001BF380[];
 extern char *D_001BF274;
 extern int func_160988(struct R160988 *a0);
-extern int func_105B48(unsigned int value);
+extern GDE_Sound *func_105B48(unsigned int hash);
 
 void func_15F868(void)
 {

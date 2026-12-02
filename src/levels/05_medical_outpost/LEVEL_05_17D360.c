@@ -1,6 +1,6 @@
 /* LEVEL_05:0x17D360 -- stores the result of the lookup for a fixed id in a global. */
-extern int D_001F768C;
-extern int func_1259E0(unsigned int);
+extern struct WAD_FILE_SOUND_BLOCK *D_001F768C;
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_17D360(void)
 {

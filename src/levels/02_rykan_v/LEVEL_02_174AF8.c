@@ -1,11 +1,13 @@
 /* LEVEL_02:0x174AF8 -- sets up the scene: runs the setup helpers, looks up two handles and stores them in globals, then registers the object with the shared block and runs its update. */
+typedef struct GDE_Sound GDE_Sound;
+
 extern char D_003ACB10[];
 extern char D_00236830[];
-extern int D_0021C624;
-extern int D_0021C628;
+extern GDE_Sound *D_0021C624;
+extern GDE_Sound *D_0021C628;
 extern void func_1DFB40(void);
 extern void func_0F58F8(int a);
-extern int func_130418(unsigned int key);
+extern GDE_Sound *func_130418(unsigned int signature);
 extern void func_1DFD30(void *o);
 extern void func_1E0848(char *block, char *table, void *o);
 extern void func_1E0B48(char *block);

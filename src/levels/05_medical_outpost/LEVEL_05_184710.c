@@ -3,7 +3,7 @@ extern int rand(void);
 extern unsigned int D_0038E048[];
 extern int D_001F7730;
 extern int D_001F771C;
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_184710(void)
 {
@@ -20,6 +20,6 @@ void func_184710(void)
         gg = (g << 8) | 0xFF000000u;
         D_0038E048[i] = ((b << 16) | gg) | r;
     }
-    D_001F7730 = func_1259E0(0x184F0ED6u);
-    D_001F771C = func_1259E0(0x4C41081Bu);
+    D_001F7730 = (int)func_1259E0(0x184F0ED6u);
+    D_001F771C = (int)func_1259E0(0x4C41081Bu);
 }

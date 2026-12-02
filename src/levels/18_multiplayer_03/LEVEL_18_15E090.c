@@ -1,3 +1,5 @@
+typedef struct GDE_Sound GDE_Sound;
+
 /* LEVEL_18:0x15E090 -- creates the object for a fixed id, keeps it in a global and sets its two size floats. */
 struct Obj {
     char pad0[0x18];
@@ -6,7 +8,7 @@ struct Obj {
 };
 
 extern struct Obj *D_001BF264[1];
-extern int func_105B48(unsigned int value);
+extern GDE_Sound *func_105B48(unsigned int hash);
 
 void func_15E090(void)
 {

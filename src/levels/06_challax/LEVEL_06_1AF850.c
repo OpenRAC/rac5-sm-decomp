@@ -15,7 +15,8 @@ typedef struct {
 } Tgt;
 typedef struct { char pad0[0x30]; Vec3 pos; char pad1[0x18]; Tgt *tgt; } Obj;
 extern void func_018B30(Vec3 *out);
-extern int func_07D818(void *a, Vec3 *v);
+struct TriggerVolume;
+extern int func_07D818(const struct TriggerVolume *volume, const float *point);
 
 static inline void sub3(Vec3 *r, Vec3 *a, Vec3 *b)
 {
@@ -32,11 +33,11 @@ int func_1AF850(Obj *o)
 
     t = o->tgt;
     func_018B30(&v);
-    if (t->p40 && func_07D818(t->p40, &v))
+    if (t->p40 && func_07D818((const struct TriggerVolume *)t->p40, (const float *)(&v)))
         return 1;
     if (t->b4E && !t->hdr->info->flag)
         return 0;
-    if (func_07D818(t->p38, &v)) {
+    if (func_07D818((const struct TriggerVolume *)t->p38, (const float *)(&v))) {
         sub3(&d, &v, &o->pos);
         if (d.x * d.x + d.y * d.y + d.z * d.z <= t->range * t->range)
             return 1;

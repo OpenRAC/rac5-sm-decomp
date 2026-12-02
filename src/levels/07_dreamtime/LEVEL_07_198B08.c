@@ -15,7 +15,8 @@ typedef struct Obj {
 extern unsigned char D_0024AA40[];
 extern int func_186B60(char *object);
 extern void func_1D1F50(char *object);
-extern int func_086800(void *a, void *b);
+struct TriggerVolume;
+extern int func_086800(const struct TriggerVolume *volume, const float *point);
 extern unsigned int func_003450(void);
 
 void func_198B08(Obj *o)
@@ -32,8 +33,8 @@ void func_198B08(Obj *o)
         void *probe = link->probe;
         unsigned char *base = D_0024AA40;
 
-        if (func_086800(probe, base + 0x30) == 0) {
-            if (func_086800(probe, (char *)func_003450() + 0x30) == 0) {
+        if (func_086800((const struct TriggerVolume *)probe, (const float *)(base + 0x30)) == 0) {
+            if (func_086800((const struct TriggerVolume *)probe, (const float *)((char *)func_003450() + 0x30)) == 0) {
                 link->target[0x45] = 3;
                 o->state = 2;
             }
@@ -41,7 +42,7 @@ void func_198B08(Obj *o)
     } else if (state == 2) {
         unsigned char *base = D_0024AA40;
 
-        if (func_086800(link->probe, base + 0x30) != 0) {
+        if (func_086800((const struct TriggerVolume *)link->probe, (const float *)(base + 0x30)) != 0) {
             func_1D1F50(link->target);
             o->state = 1;
         }

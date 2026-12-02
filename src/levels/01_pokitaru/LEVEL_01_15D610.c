@@ -12,7 +12,8 @@ struct Own {
     char pad[0x54];
     struct Tab *tab;
 };
-extern int func_084708(int a, void *b);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern int rand(void);
 
 int func_15D610(struct Own *o, int arg)
@@ -26,7 +27,7 @@ int func_15D610(struct Own *o, int arg)
 
     for (i = 0; i < t->cnt; i++) {
         if ((t->flag[i] ^ 1) & 1) {
-            if (func_084708(arg, &t->ptr[i]->f30)) {
+            if (func_084708((const struct TriggerVolume *)arg, (const float *)(&t->ptr[i]->f30))) {
                 buf[n] = i;
                 n++;
             }

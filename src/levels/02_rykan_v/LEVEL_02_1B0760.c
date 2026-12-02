@@ -1,4 +1,6 @@
 /* LEVEL_02:0x1B0760 -- placement copy of LEVEL_01_19AA70.c: resolves two hashed keys into globals, clears the two 16-byte slot records and registers two packed keys from the settings block. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct Slot {
     int f00;
     int f04;
@@ -13,14 +15,14 @@ typedef struct Blk {
     unsigned int wEC;
 } Blk;
 
-extern int D_003AEE70;
-extern int D_003AEE74;
+extern GDE_Sound *D_003AEE70;
+extern GDE_Sound *D_003AEE74;
 extern Slot D_003AEE78[2];
 extern Blk D_002AF2C0;
 extern int D_0021D98C;
 extern int D_0021D990;
 
-extern int func_130418(unsigned int value);
+extern GDE_Sound *func_130418(unsigned int signature);
 extern void func_1153F0(unsigned int value);
 
 void func_1B0760(void)

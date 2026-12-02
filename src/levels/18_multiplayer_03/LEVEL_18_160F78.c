@@ -77,7 +77,12 @@ extern Cnt D_001DFFB0;
 
 extern Item *func_021710(int id, int v);
 extern unsigned int func_0211D8(unsigned int index);
-extern void func_072BC8(Obj *o, Marker *m, int a, int b, int c, int d, int e, int f, float f0, float f1, float f2, float f3);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 extern void func_18E1E8(Obj *o, Ctx *c, int w, int x);
 extern int func_014C70(Res *r, int id, Ctx *c, int res);
 
@@ -124,7 +129,8 @@ void func_160F78(Obj *o, Ctx *c)
     if (res != 0) {
         m = (Marker *)func_0211D8(0);
         if (m != 0) {
-            func_072BC8(o, m, 0, 0, 0, 0, 0, 1, m->f_14, m->f_18, m->f_1C, m->f_20);
+            func_072BC8(o, (GDE_Sound *)m, 0, 0, 0, 0, 0, 1,
+                        m->f_14, m->f_18, m->f_1C, m->f_20);
         }
         func_18E1E8(o, c, it->w_3C, 0);
         func_014C70(q->res_00, 0xD, c, res);

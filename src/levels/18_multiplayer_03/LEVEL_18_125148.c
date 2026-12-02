@@ -19,8 +19,12 @@ typedef struct {
 
 extern Q *D_001BE970;
 
-void func_072BC8(int a0, Q *a1, float f12, int a2, float f13, int a3,
-                 float f14, int a4, float f15, int a5, int a6, int a7);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 
 void func_125148(Outer *a0)
 {
@@ -28,7 +32,7 @@ void func_125148(Outer *a0)
     Inner *p = a0->f58;
 
     if (q != 0)
-        func_072BC8((int)a0, q, q->f14, 0, q->f18, 0, q->f1C, 0, q->f20, 0,
-                    0, 1);
+        func_072BC8(a0, (GDE_Sound *)q, 0, 0, 0, 0, 0, 1,
+                    q->f14, q->f18, q->f1C, q->f20);
     p->f58 |= 1;
 }

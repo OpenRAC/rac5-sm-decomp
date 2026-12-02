@@ -45,7 +45,7 @@ typedef struct Pool Pool;
 extern int D_001F6B20;
 extern int D_001F5E14;
 extern Pool D_0021B3F8;
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 extern void func_092C68(Pool *pool, Sub *sub, char *a, char *b, unsigned int flags);
 
 static __inline__ int Rebase(int *p)
@@ -67,7 +67,7 @@ int func_16DFB8(Obj *o)
     Sub *sub = o->sub;
 
     if (D_001F6B20 == 0) {
-        D_001F6B20 = func_1259E0(0x8de63d54u);
+        D_001F6B20 = (int)func_1259E0(0x8de63d54u);
     }
     rec->timer = rec->timer * 0.033333335f;
     sub->f18 = rec->radius * rec->radius;

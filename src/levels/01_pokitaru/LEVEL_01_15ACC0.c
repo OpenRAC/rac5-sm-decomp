@@ -85,7 +85,8 @@ extern int func_15D2C0(Obj *o);
 extern int func_02FE68(float amount, char *out, char *actor, float *other, unsigned long flags);
 extern void func_095858(Pool *o, unsigned int index);
 extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
-extern int func_084708(int key, char *buf);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern void func_095270(Pool *entry, unsigned short *handle, float *a, float *b, unsigned int flags);
 
 static __inline__ void Add3(float *out, float *a, float *b)
@@ -161,7 +162,7 @@ void func_15ACC0(Obj *o)
     } else {
         hit = func_02FE68(D_0020D840, (char *)link, (char *)o, D_0021E9C8, 0);
         UpdateProxy(part);
-        if (hit == 0 || func_084708(link->w2C, (char *)o->pos) != 0) {
+        if (hit == 0 || func_084708((const struct TriggerVolume *)link->w2C, (const float *)((char *)o->pos)) != 0) {
             func_15C260(o, o->state, 0x11);
         }
     }

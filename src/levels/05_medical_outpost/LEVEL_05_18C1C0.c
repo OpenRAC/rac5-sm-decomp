@@ -1,6 +1,6 @@
 /* LEVEL_05:0x18C1C0 -- stores the hashed id of the entry name in the global. */
-extern int D_001F78DC;
-extern int func_1259E0(unsigned int);
+extern struct WAD_FILE_SOUND_BLOCK *D_001F78DC;
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_18C1C0(void)
 {

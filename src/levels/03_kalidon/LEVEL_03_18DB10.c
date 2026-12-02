@@ -1,6 +1,8 @@
 /* LEVEL_03:0x18DB10 -- stores the result of a hashed lookup in a global. */
-extern int D_0022120C;
-extern int func_1282D0(unsigned int);
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_0022120C;
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 void func_18DB10(void)
 {

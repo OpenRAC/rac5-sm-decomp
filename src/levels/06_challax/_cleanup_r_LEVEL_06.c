@@ -1,7 +1,8 @@
 extern char D_0021C8E0[];
-extern void func_07D818(void *, const void *);
+struct TriggerVolume;
+extern int func_07D818(const struct TriggerVolume *volume, const float *point);
 
 void _cleanup_r(void *value)
 {
-    func_07D818(value, D_0021C8E0);
+    func_07D818((const struct TriggerVolume *)value, (const float *)D_0021C8E0);
 }

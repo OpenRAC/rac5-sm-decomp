@@ -45,7 +45,12 @@ extern float D_001CE2C8[3];
 
 extern Obj *func_06EEF8(Entry *e, int a, float *mat, int b);
 extern Cam *func_0211D8(int a);
-extern void func_072BC8(void *obj, Cam *cam, float a, float b, float c, float d, int p6, int p7, int p8, int p9, int p10, int p11);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 
 static __inline__ Entry *FindEntry(Table *t, int hash)
 {
@@ -121,7 +126,8 @@ Obj *func_17B0D0(float scale, float life, Owner *owner, float *rot, float *dir, 
     p->tag = tag;
     cam = func_0211D8(0);
     if (cam != 0) {
-        func_072BC8(obj, cam, cam->f14, cam->f18, cam->f1C, cam->f20, 0, 0, 0, 0, 0, 1);
+        func_072BC8(obj, (GDE_Sound *)cam, 0, 0, 0, 0, 0, 1,
+                    cam->f14, cam->f18, cam->f1C, cam->f20);
     }
     return obj;
 }

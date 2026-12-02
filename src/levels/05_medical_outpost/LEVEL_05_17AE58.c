@@ -13,10 +13,10 @@ extern int D_001F7514[1];
 extern int D_001F7518;
 extern int D_001F751C;
 extern int D_001F7520;
-extern int D_001F7524;
+extern struct WAD_FILE_SOUND_BLOCK *D_001F7524;
 extern int func_107F80(unsigned int value);
 extern int func_109C08(unsigned int value);
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 extern int func_126B40(unsigned int kind, int count);
 
 void func_17AE58(void)

@@ -12,7 +12,8 @@ typedef struct Obj {
 
 extern Obj *D_0020746C;
 extern char *func_01A2D0(void);
-extern int func_084708(int handle, char *name);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern void func_1590C8(Obj *o);
 
 void func_159040(Obj *o)
@@ -22,7 +23,7 @@ void func_159040(Obj *o)
     if (D_0020746C != o) {
         rec = o->rec;
         if (rec->handle != 0) {
-            if (func_084708(rec->handle, func_01A2D0()) != 0)
+            if (func_084708((const struct TriggerVolume *)rec->handle, (const float *)(func_01A2D0())) != 0)
                 o->flags |= 0x200000;
         }
         if ((o->flags & 0x200000) != 0)

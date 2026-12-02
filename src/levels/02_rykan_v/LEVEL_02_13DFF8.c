@@ -1,12 +1,14 @@
 /* LEVEL_02:0x13DFF8 -- placement copy of LEVEL_01_137C80.c: builds two packed handles from the table, then resolves three table entries into their globals. */
+typedef struct GDE_Sound GDE_Sound;
+
 extern int D_002AF2C0[];
 extern unsigned int D_0022FED0[];
-extern int D_0021C090[];
+extern GDE_Sound *D_0021C090[];
 extern int D_0021C09C;
 extern int D_0021C0A0;
 extern int func_1E9148(unsigned int value);
 extern void func_1F1F68(unsigned int value);
-extern int func_130418(unsigned int value);
+extern GDE_Sound *func_130418(unsigned int signature);
 
 void func_13DFF8(void)
 {

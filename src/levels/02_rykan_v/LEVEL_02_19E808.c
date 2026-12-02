@@ -1,8 +1,10 @@
 /* LEVEL_02:0x19E808 -- placement copy of LEVEL_01_18B628.c: rebases the eight stored offsets of the object's table on the global base pointer, then looks up the handles for the current mode (1, 2 or default) and stores them in its record; succeeds when the first handle exists. */
+typedef struct GDE_Sound GDE_Sound;
+
 struct Rec {
     int w0;
-    int w4;
-    int w8;
+    GDE_Sound *w4;
+    GDE_Sound *w8;
     int wC;
 };
 
@@ -16,8 +18,8 @@ struct Obj {
 
 extern unsigned char *D_0021BD54;
 extern int D_0022F770;
-extern int D_0021D5BC;
-extern int func_130418(unsigned int value);
+extern GDE_Sound *D_0021D5BC;
+extern GDE_Sound *func_130418(unsigned int signature);
 
 int func_19E808(struct Obj *o)
 {

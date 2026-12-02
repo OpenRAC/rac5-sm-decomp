@@ -1,10 +1,10 @@
 /* LEVEL_19:0x15C570 -- stores three hash lookups into globals and merges a global field into bits 16-26 of a flags word. */
 extern unsigned int D_001BF004;
-extern int D_001BF008;
-extern int D_001BF00C;
-extern int D_001BF010;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF008;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF00C;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF010;
 extern int D_0024E46C;
-extern int func_107538(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
 
 void func_15C570(void)
 {

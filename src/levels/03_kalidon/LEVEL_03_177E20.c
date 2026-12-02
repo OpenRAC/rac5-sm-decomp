@@ -1,10 +1,12 @@
 /* LEVEL_03:0x177E20 -- stores a cosine and a square root of one minus its square, then records one table value. */
+typedef struct GDE_Sound GDE_Sound;
+
 extern float cosf(float x);
 extern float sqrtf(float x);
-int func_1282D0(unsigned int id);
+extern GDE_Sound *func_1282D0(unsigned int signature);
 extern float D_003B0D38;
 extern float D_003B0D3C;
-extern int D_003B0D44;
+extern GDE_Sound *D_003B0D44;
 
 void func_177E20(void)
 {

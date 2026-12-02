@@ -9,14 +9,19 @@ typedef struct {
 
 extern Obj *D_1B5EC0;
 
-extern void func_072BC8(void *a0, Obj *a1, float f0, int i0, float f1, int i1,
-                        float f2, int i2, float f3, int i3, int i4, int i5);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 
 void func_10CFA8(void *a0)
 {
     Obj *p = D_1B5EC0;
 
     if (p != 0) {
-        func_072BC8(a0, p, p->f14, 0, p->f18, 0, p->f1C, 0, p->f20, 0, 0, 1);
+        func_072BC8(a0, (GDE_Sound *)p, 0, 0, 0, 0, 0, 1,
+                    p->f14, p->f18, p->f1C, p->f20);
     }
 }

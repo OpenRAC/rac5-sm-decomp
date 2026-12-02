@@ -3,7 +3,8 @@ typedef struct Rec { void *w0; int w4; int w8; } Rec;
 typedef struct Obj { char pad00[0x54]; Rec *f54; char pad58[8]; int f60; } Obj;
 extern char D_0021C8C0[];
 extern void *D_002043F0;
-extern int func_0810E8(void *a, float *p);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 extern void func_017588(void);
 extern void func_018A00(void);
 extern int func_0266B0(unsigned int index, int enabled);
@@ -15,7 +16,7 @@ void func_17C340(Obj *o)
     float *p;
     p = (float *)D_0021C8C0;
     p += 12;
-    if (func_0810E8(r->w0, p) != 0) {
+    if (func_0810E8((const struct TriggerVolume *)r->w0, p) != 0) {
         func_017588();
         func_018A00();
         if (r->w8 != 0) { func_0266B0(r->w8, 1); }

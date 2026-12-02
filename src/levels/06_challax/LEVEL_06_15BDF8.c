@@ -31,7 +31,8 @@ typedef struct {
 } Obj;
 
 extern char D_00221EC0[];
-extern int func_07D818(void *a, float *p);
+struct TriggerVolume;
+extern int func_07D818(const struct TriggerVolume *volume, const float *point);
 extern void func_15E3A0(Obj *o);
 extern void func_15E340(Obj *o);
 extern void func_15E2D8(Node *n, int a, int b);
@@ -54,9 +55,9 @@ void func_15BDF8(Obj *o)
     }
     g = D_00221EC0;
     pos = (float *)(g + 0x30);
-    in = func_07D818(l->a, pos);
+    in = func_07D818((const struct TriggerVolume *)l->a, pos);
     if (in == 0 && l->b != 0) {
-        in = func_07D818(l->b, pos);
+        in = func_07D818((const struct TriggerVolume *)l->b, pos);
     }
     if (o->state_45 == 0) {
         if (in != 0) {

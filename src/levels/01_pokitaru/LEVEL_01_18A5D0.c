@@ -20,7 +20,8 @@ extern char D_00235140[];
 extern int func_027408(int offset, unsigned char mask);
 extern void func_18D270(void *a0);
 extern void func_07C670(Obj *o, int on);
-extern int func_084708(int a, const void *b);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern void func_0267A8(int a0, int a1, MovieCompletion completion, MovieCompletion secondary,
                         void *context, int a5, int a6);
 extern void func_18A768(void *context);
@@ -38,13 +39,13 @@ void func_18A5D0(Obj *o)
     switch (o->state) {
     case 0: {
         char *g = D_00235140;
-        if (func_084708(r->w54, g + 0x30) != 0)
+        if (func_084708((const struct TriggerVolume *)r->w54, (const float *)(g + 0x30)) != 0)
             o->state = 1;
         break;
     }
     case 1: {
         char *g = D_00235140;
-        if (func_084708(r->w58, g + 0x30) != 0) {
+        if (func_084708((const struct TriggerVolume *)r->w58, (const float *)(g + 0x30)) != 0) {
             func_0267A8(1, 1, func_18A768, 0, o, -1, 1);
             o->state = 2;
         }

@@ -10,12 +10,13 @@ typedef struct {
 } Actor;
 
 extern char *func_019740(void);
-extern int func_0810E8(void *volume, char *point);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 
 int func_18B948(Actor *actor)
 {
     ActorConfig *config = actor->config;
     char *point = func_019740();
 
-    return func_0810E8(config->trigger_volume, point) == 0;
+    return func_0810E8((const struct TriggerVolume *)config->trigger_volume, (const float *)point) == 0;
 }

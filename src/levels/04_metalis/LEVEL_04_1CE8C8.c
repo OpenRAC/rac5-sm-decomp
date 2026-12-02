@@ -11,7 +11,8 @@ struct Ent1BBA08 {
 };
 
 extern void func_019F78(void *p);
-extern int func_087C38(void *a, void *b);
+struct TriggerVolume;
+extern int func_087C38(const struct TriggerVolume *volume, const float *point);
 extern int func_1CE130(struct Ent1BBA08 *e);
 
 int func_1CE8C8(struct Ent1BBA08 *e)
@@ -21,7 +22,7 @@ int func_1CE8C8(struct Ent1BBA08 *e)
 
     s = e->p54;
     func_019F78(buf);
-    if (func_087C38(s->p34, buf) == 0) {
+    if (func_087C38((const struct TriggerVolume *)s->p34, (const float *)buf) == 0) {
         return 1;
     }
     return func_1CE130(e) == 0;

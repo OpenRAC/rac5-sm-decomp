@@ -15,7 +15,8 @@ typedef struct {
     Rec *rec;
 } Obj;
 
-extern int func_0763F8(int key, char *item);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 extern int func_170290(Obj *o);
 
 int func_170490(Obj *o)
@@ -26,7 +27,7 @@ int func_170490(Obj *o)
     item = o->rec->item;
     link = o->link;
     if (item != 0) {
-        if (func_0763F8(link->w2C, item + 0x30) != 0) {
+        if (func_0763F8((const struct TriggerVolume *)link->w2C, (const float *)(item + 0x30)) != 0) {
             return func_170290(o) == 0;
         }
     }

@@ -29,7 +29,8 @@ typedef struct {
 
 extern Globals D_0023E540;
 
-extern int func_084D08(void *a, float *p);
+struct TriggerVolume;
+extern int func_084D08(const struct TriggerVolume *volume, const float *point);
 extern void func_07CCA0(Obj *o, int mode);
 extern void func_0B7928(int first, unsigned char second, float f);
 
@@ -43,7 +44,7 @@ void func_1BDAE8(Obj *o)
         if ((o->flags & 0x200000) == 0) {
             if (p->wC != 0) {
                 g = &D_0023E540;
-                if (func_084D08(p->wC, g->pos) != 0) {
+                if (func_084D08((const struct TriggerVolume *)p->wC, g->pos) != 0) {
                     o->flags |= 0x200000;
                 }
             }

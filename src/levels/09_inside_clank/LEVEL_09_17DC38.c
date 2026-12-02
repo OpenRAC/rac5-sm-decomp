@@ -26,7 +26,8 @@ typedef struct Obj {
 
 extern float sqrtf(float x);
 extern int func_018AE0(void);
-extern int func_0810E8(int a, int b);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 extern void func_019710(Dst *a0);
 extern void func_017720(int a0, int a1);
 
@@ -61,7 +62,7 @@ void func_17DC38(Obj *o)
 
     aux = o->aux;
     lookup = func_018AE0();
-    if (aux->link == 0 || lookup == 0 || func_0810E8(aux->link, lookup) != 0) {
+    if (aux->link == 0 || lookup == 0 || func_0810E8((const struct TriggerVolume *)aux->link, (const float *)lookup) != 0) {
         func_019710(&v);
         Sub(d, &v.f00, o->pos);
         len2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];

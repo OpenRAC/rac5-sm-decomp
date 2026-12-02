@@ -66,7 +66,8 @@ extern Pool D_001DE3F8[];
 extern int func_139E98(char *obj);
 extern int func_02DD18(float amount, char *out, char *actor, float *other, unsigned long flags);
 extern void func_1394D0(Obj *o, unsigned char mode, unsigned char next);
-extern int func_0763F8(void *a, float *b);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 extern void func_086440(Pool *pool, unsigned int index);
 extern void func_085E58(Pool *pool, Slot *slot, float *lo, float *hi, unsigned int flags);
 
@@ -144,7 +145,7 @@ void func_138C98(Obj *o)
     }
     r = func_02DD18(D_001C2820, cfg, (char *)o, (float *)D_001D2078, 0);
     update_proxy(rec);
-    if (r == 0 || func_0763F8(*(void **)(cfg + 0x2C), o->pos) != 0) {
+    if (r == 0 || func_0763F8((const struct TriggerVolume *)(*(void **)(cfg + 0x2C)), o->pos) != 0) {
         func_1394D0(o, o->b45, 4);
     }
 }

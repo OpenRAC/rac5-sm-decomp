@@ -5,9 +5,9 @@ typedef struct Ent {
 } Ent;
 
 extern Ent D_001BE8F0[];
-extern int D_001BE930;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BE930;
 extern void func_0D9168(int index);
-extern int func_107538(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
 
 void func_13CC80(void)
 {

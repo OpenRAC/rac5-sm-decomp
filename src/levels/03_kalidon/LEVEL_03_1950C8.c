@@ -1,7 +1,9 @@
 /* LEVEL_03:0x1950C8 -- looks up the handles of two fixed keys and keeps them in globals. */
-extern int D_00221448;
-extern int D_0022144C;
-extern int func_1282D0(unsigned int value);
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_00221448;
+extern GDE_Sound *D_0022144C;
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 void func_1950C8(void)
 {

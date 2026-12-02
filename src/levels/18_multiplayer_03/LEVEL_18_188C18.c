@@ -1,9 +1,11 @@
 /* LEVEL_18:0x188C18 -- placement copy of LEVEL_07_1DC000.c: walks four words; each non-zero word is passed to two helpers and then cleared. */
 
+struct Actor;
+
 void func_05D8F8(int a);
 void func_05D3C0(int a);
 
-void func_188C18(int unused, int *p)
+void func_188C18(struct Actor *unused, int *p)
 {
     unsigned int i;
     int v;

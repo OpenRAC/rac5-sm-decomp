@@ -43,7 +43,8 @@ extern Vec2 D_00230478;
 extern Vec2 D_00230480;
 extern Cont *D_0021C0D0;
 extern int func_140600(Obj *o);
-extern int func_08B060(void *a, float *p);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern int func_1DB570(void *a, float *p);
 
 int func_1444D0(Obj *o)
@@ -74,7 +75,7 @@ int func_1444D0(Obj *o)
             h = e->hit_54;
             a = h->p_08;
             b = h->p_0C;
-            if ((a != 0 && func_08B060(a, p) != 0) || (b != 0 && func_1DB570(b, p) != 0)) {
+            if ((a != 0 && func_08B060((const struct TriggerVolume *)a, p) != 0) || (b != 0 && func_1DB570(b, p) != 0)) {
                 r->pos_D8.x = h->x;
                 r->pos_D8.y = h->y;
                 return 1;

@@ -1,20 +1,26 @@
 /* LEVEL_19:0x032A48 -- placement copy of LEVEL_01_037540.c: lazily loads a set of cached assets and darkens the scale of four more. */
-typedef struct A {
-    char pad[0x14];
-    float scale;
-} A;
+struct WAD_FILE_SOUND_BLOCK {
+    unsigned int signature;
+    char reserved_04[0xC];
+    unsigned int flags;
+    float value_14;
+    float value_18;
+    float value_1c;
+    float value_20;
+    int cleared_24;
+};
 
-extern A *D_001A32B4;
-extern A *D_001A32B8;
-extern A *D_001A32BC;
-extern A *D_001A32C4;
-extern A *D_001A32C8;
-extern A *D_001A32CC;
-extern A *D_001A32D0;
-extern A *D_001A32D8[3];
-extern A *D_001A32E4;
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32B4;
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32B8;
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32BC;
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32C4;
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32C8;
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32CC;
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32D0;
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32D8[3];
+extern struct WAD_FILE_SOUND_BLOCK *D_001A32E4;
 
-extern A *func_107538(unsigned hash);
+extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
 
 void func_032A48(void)
 {
@@ -34,14 +40,14 @@ void func_032A48(void)
         D_001A32D0 = func_107538(0xB84BF700);
     D_001A32D8[0] = func_107538(0xC8DA3575);
     if (D_001A32D8[0])
-        D_001A32D8[0]->scale *= 0.7f;
+        D_001A32D8[0]->value_14 *= 0.7f;
     D_001A32D8[1] = func_107538(0x23ED8E76);
     if (D_001A32D8[1])
-        D_001A32D8[1]->scale *= 0.7f;
+        D_001A32D8[1]->value_14 *= 0.7f;
     D_001A32D8[2] = func_107538(0xCC2FE548);
     if (D_001A32D8[2])
-        D_001A32D8[2]->scale *= 0.7f;
+        D_001A32D8[2]->value_14 *= 0.7f;
     D_001A32E4 = func_107538(0x8569B635);
     if (D_001A32E4)
-        D_001A32E4->scale *= 0.7f;
+        D_001A32E4->value_14 *= 0.7f;
 }

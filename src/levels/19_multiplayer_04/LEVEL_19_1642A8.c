@@ -2,14 +2,14 @@
 extern unsigned int D_0024E3C0[];
 extern int D_002E5A54;
 extern int D_002E5A50;
-extern int D_001BF218;
-extern int D_001BF21C;
-extern int D_001BF220;
-extern int D_001BF224;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF218;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF21C;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF220;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF224;
 
 extern int func_0E8B20(unsigned int value);
 extern int func_0D20E8(unsigned int value);
-extern int func_107538(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
 
 void func_1642A8(void)
 {

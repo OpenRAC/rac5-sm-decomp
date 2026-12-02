@@ -313,6 +313,7 @@
       "status": "qualified per source for USA level bodies only",
       "host": "linux",
       "accepted_sources": [
+        "src/levels/shared/LEVEL_01_084708.c",
         "src/levels/shared/LEVEL_03_0497A0.c",
         "src/levels/shared/LEVEL_02_0023B0.c",
         "src/levels/shared/LEVEL_01_000768.c",

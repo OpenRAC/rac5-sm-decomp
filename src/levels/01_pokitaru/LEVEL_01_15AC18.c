@@ -2,7 +2,8 @@
 
 extern void func_01A2A0(void *a0);
 extern int func_15C8F0(char *a0);
-extern int func_084708(void *a0, void *a1);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 
 void func_15AC18(char *a0, void *a1)
@@ -22,7 +23,7 @@ void func_15AC18(char *a0, void *a1)
     if (r != 0) {
         func_15C260(s0, *(unsigned char *)(s0 + 0x45), 0xB);
     } else if (*(int *)(s1 + 0x60) <= 0) {
-        r = func_084708(*(void **)(s2 + 0x2C), s0 + 0x30);
+        r = func_084708((const struct TriggerVolume *)(*(void **)(s2 + 0x2C)), (const float *)(s0 + 0x30));
         if (r != 0) {
             func_15C260(s0, *(unsigned char *)(s0 + 0x45), 0x11);
         } else {

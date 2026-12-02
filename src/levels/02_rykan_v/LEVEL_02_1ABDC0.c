@@ -18,7 +18,8 @@ typedef struct O {
 
 extern unsigned char D_0024C650[];
 extern unsigned char D_003AEDF0[];
-extern int func_08B060(int a, unsigned char *b);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern void func_027080(int a0, int a1, MovieCompletion completion, MovieCompletion secondary,
                         void *context, int a5, int a6);
 extern void func_0AC910(int a, int b, int c, int d, int e, int f);
@@ -39,7 +40,7 @@ void func_1ABDC0(O *o)
     g = D_0024C650;
     q = g + 0x30;
     if (o->state == 0) {
-        if ((o->flags & 0x200000) != 0 || ((v = rec->w4) != 0 && func_08B060(v, q) != 0))
+        if ((o->flags & 0x200000) != 0 || ((v = rec->w4) != 0 && func_08B060((const struct TriggerVolume *)v, (const float *)q) != 0))
             o->state = 1;
     }
     if (o->state == 1) {

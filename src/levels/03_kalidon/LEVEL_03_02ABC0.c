@@ -1,9 +1,11 @@
-typedef struct { char before[0x150]; int value; int limit; } State;
+typedef struct GDE_Sound GDE_Sound;
+
+typedef struct { char before[0x150]; GDE_Sound *value; int limit; } State;
 extern State D_0024C5F0;
-extern int func_1282D0(int);
+extern GDE_Sound *func_1282D0(unsigned int signature);
 void func_02ABC0(void)
 {
-    int value = func_1282D0((int)0x03EB6DAEu);
+    GDE_Sound *value = func_1282D0(0x03EB6DAEu);
     D_0024C5F0.value = value;
     if (value == 0)
         D_0024C5F0.limit = 0x7fffffff;

@@ -20,10 +20,10 @@ typedef struct {
     float timer;
 } Obj;
 
-typedef struct {
-    char pad0[0x14];
-    float a, b, c, d;
-} Tmpl;
+typedef struct GDE_Sound {
+    char reserved[0x14];
+    float volume_ratio, pitch_ratio, distance_ratio, falloff_ratio;
+} GDE_Sound;
 
 typedef struct {
     char pad0[0xC];
@@ -38,8 +38,8 @@ extern Group *D_00221D94;
 
 extern int func_06AA28(void *a, Vec3 *out);
 extern void func_080918(Fx *fx);
-extern Tmpl *func_1282D0(unsigned id);
-extern void func_0807B0(Obj *o, Tmpl *t, Fx **slot, int a, int b, int c, int d, int e,
+extern GDE_Sound *func_1282D0(unsigned id);
+extern void func_0807B0(Obj *o, GDE_Sound *t, Fx **slot, int a, int b, int c, int d, int e,
                         float f0, float f1, float f2, float f3);
 extern int func_134230(void *p, Vec3 *v);
 extern void *func_134350(void);
@@ -51,7 +51,7 @@ void func_1C8398(Obj *o)
 {
     Vec3 v;
     Ent *e;
-    Tmpl *t;
+    GDE_Sound *t;
     Fx *fx;
     char *p;
     char *end;
@@ -69,7 +69,7 @@ void func_1C8398(Obj *o)
     if (fx == 0) {
         t = func_1282D0(0x40077AC9);
         if (t)
-            func_0807B0(o, t, &e->fx, 0, 0, 0, 1, 1, t->a, t->b, t->c, t->d);
+            func_0807B0(o, t, &e->fx, 0, 0, 0, 1, 1, t->volume_ratio, t->pitch_ratio, t->distance_ratio, t->falloff_ratio);
         fx = e->fx;
     }
     if (fx) {

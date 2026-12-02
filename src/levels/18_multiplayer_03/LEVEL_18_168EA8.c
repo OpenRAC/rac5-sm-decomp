@@ -68,7 +68,12 @@ extern char D_001C54E0[];
 
 extern void func_061B18(Obj *o, char *a, char *b);
 extern void func_16A510(Obj *o, int a);
-extern void func_072BC8(Obj *o, Cfg *cfg, float a, float b, float c, float d, int i0, int i1, int i2, int i3, int i4, int i5);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 extern void func_036E20(Other *o, int id);
 extern void func_036608(Other *o);
 extern void func_078CA8(unsigned int value);
@@ -92,7 +97,8 @@ void func_168EA8(Obj *self, Other *other)
     func_16A510(self, 0);
     cfg = D_001BF584;
     if (cfg != 0) {
-        func_072BC8(self, cfg, cfg->a, cfg->b, cfg->c, cfg->d, 0, 0, 0, 0, 0, 1);
+        func_072BC8(self, (GDE_Sound *)cfg, 0, 0, 0, 0, 0, 1,
+                    cfg->a, cfg->b, cfg->c, cfg->d);
     }
     self->flags |= 0x20;
     self->mode = 2;

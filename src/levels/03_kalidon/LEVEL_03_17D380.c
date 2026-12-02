@@ -1,4 +1,6 @@
 /* LEVEL_03:0x17D380 -- placement copy of LEVEL_01_17C998.c: resolves the two hashed keys of each of the eleven table entries. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct {
     char pad00[0x18];
     unsigned int key18;
@@ -6,7 +8,7 @@ typedef struct {
 } Ent;
 
 extern Ent D_00220380[];
-extern int func_1282D0(unsigned int value);
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 void func_17D380(void)
 {
@@ -16,10 +18,10 @@ void func_17D380(void)
     do {
         i++;
         if (e->key18 != 0) {
-            e->key18 = func_1282D0(e->key18);
+            e->key18 = (unsigned int)func_1282D0(e->key18);
         }
         if (e->key1C != 0) {
-            e->key1C = func_1282D0(e->key1C);
+            e->key1C = (unsigned int)func_1282D0(e->key1C);
         }
         e++;
     } while (i < 11);
