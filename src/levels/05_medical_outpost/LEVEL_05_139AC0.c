@@ -43,7 +43,7 @@ extern Vec2 D_0020A278;
 extern Vec2 D_0020A280;
 extern Cont *D_001F6190;
 extern int func_135BF0(Obj *o);
-extern int func_082088(void *a, float *p);
+extern int func_082088(const void *volume, const float *point);
 extern int func_1B55F8(void *a, float *p);
 
 int func_139AC0(Obj *o)

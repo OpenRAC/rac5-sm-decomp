@@ -21,7 +21,7 @@ static __inline__ char *Cues(void)
     return D_00220E40;
 }
 
-extern int func_082088(int a, char *tbl);
+extern int func_082088(const void *volume, const float *point);
 extern void func_049AB8(void);
 extern void func_0036E8(float x, float y, int a, int b);
 extern void func_003718(float x, float y, int a, int b);
@@ -35,12 +35,12 @@ void func_1B6618(Obj *o)
     float t;
 
     ow = o->owner;
-    if (o->b45 == 0 && func_082088(ow->w0, Cues() + 0x30) != 0) {
+    if (o->b45 == 0 && func_082088((const void *)ow->w0, (const float *)(Cues() + 0x30)) != 0) {
         o->b45 = 1;
         ow->timer = 0.016666668f;
     }
     if (o->b45 == 1) {
-        if (((int (*)(void))func_049AB8)() == 0 && func_082088(ow->w0, Cues() + 0x30) == 0) {
+        if (((int (*)(void))func_049AB8)() == 0 && func_082088((const void *)ow->w0, (const float *)(Cues() + 0x30)) == 0) {
             t = ow->timer;
             ow->timer = t - 0.03333333507180214f;
             if (t - 0.03333333507180214f < 0.0f)

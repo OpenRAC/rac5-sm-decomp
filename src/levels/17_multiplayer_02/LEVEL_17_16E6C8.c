@@ -40,9 +40,13 @@ typedef struct {
 
 extern T D_001CF6F8[];
 extern char D_0016DEB8[];
-extern char D_00170790[];
+struct Actor;
+struct Key;
+struct Obj;
+extern void func_170790(struct Actor *) __asm__("D_00170790");
 extern void func_086898(T *t, A *a, V3 *p, V3 *q, unsigned f);
-extern unsigned char func_144050(void *w, O *o, Owner *owner, char *tab0, char *tab1, float f0, float f1);
+extern int func_144050(struct Obj *slots, struct Key *key, int context, int handler,
+                       void *release, float f0, float f1);
 
 static __inline__ void vadd(V3 *d, V3 *s, V3 *t)
 {
@@ -64,7 +68,8 @@ void func_16E6C8(O *o)
     unsigned char k;
 
     b = o->b;
-    b->res_54 = func_144050(o->owner->w30, o, o->owner, D_0016DEB8, D_00170790, 0.5f, 0.5f);
+    b->res_54 = func_144050(o->owner->w30, (struct Key *)o, (int)o->owner,
+                            (int)D_0016DEB8, (void *)func_170790, 0.5f, 0.5f);
     a = &b->a;
     c = a->c;
     vadd(&p, &a->v8, &c->pos);

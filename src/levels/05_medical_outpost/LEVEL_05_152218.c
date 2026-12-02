@@ -23,7 +23,7 @@ typedef struct Obj152218 {
     X152218 *f_54;
 } Obj152218;
 
-extern int func_082088(void *a, void *b);
+extern int func_082088(const void *volume, const float *point);
 
 int func_152218(Obj152218 *o) {
     X152218 *x;
@@ -37,7 +37,7 @@ int func_152218(Obj152218 *o) {
     }
     s = x->s1_04;
     if (x->p_08 != 0) {
-        if (func_082088(x->p_08, (unsigned char *)s + 0x30)) {
+        if (func_082088(x->p_08, (const float *)((unsigned char *)s + 0x30))) {
             return 1;
         }
     }

@@ -12,15 +12,13 @@ void func_16BE88(char *a0)
     *(int *)(a0 + 0x64) = v;
 }
 
-void func_16BEA8(char *a0, int a1)
+void func_16BEA8(char *a0, unsigned char state)
 {
-    unsigned char s1;
     int v;
 
-    s1 = (unsigned char)a1;
     func_169130(a0);
     v = *(int *)(a0 + 0x64);
-    a0[0x45] = s1;
+    ((unsigned char *)a0)[0x45] = state;
     v = v & -9;
     *(int *)(a0 + 0x64) = v;
     func_16A5F0(a0);

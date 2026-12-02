@@ -1,6 +1,6 @@
 /* LEVEL_07:0x1664C8 -- selects the slot pointer for a new entry, calling a helper when it changes. */
 
-extern int func_165B88(unsigned char *o, unsigned int x);
+extern void func_165B88(unsigned char *o, unsigned int x);
 
 int func_1664C8(unsigned char *a0, unsigned char *a1, int a2)
 {
