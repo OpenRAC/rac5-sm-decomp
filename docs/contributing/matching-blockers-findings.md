@@ -432,6 +432,15 @@ The coefficient and direction paths were cross-checked against the public
 split-radix reference. The package version and attribution are listed in
 [the third-party source notices](../../THIRD_PARTY_NOTICES.md#takuya-ooura-fft-reference).
 
+#### Boot management state transitions (2 December 2026)
+
+Seven distinct C bodies cover the pending management state update, the
+startup and shutdown paths, and the associated graphics and buffer
+setup. Original call sites establish the argument and return contracts.
+The bound review distinguishes 788 compiled bytes from three separate
+zero alignment words. The strict USA boot gate checks the source and
+object pins and compares the complete linked ELF with retail.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
