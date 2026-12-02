@@ -441,6 +441,16 @@ The bound review distinguishes 788 compiled bytes from three separate
 zero alignment words. The strict USA boot gate checks the source and
 object pins and compares the complete linked ELF with retail.
 
+#### Boot file-service and RPC initialization (2 December 2026)
+
+Five C bodies initialize CD, memory-card and file-service resources and
+forward the device-control request. The worker and independent boot
+comparisons cover 972 compiled bytes, three separate zero alignment
+words, and the file-service semaphore's 16-byte name pool. The existing
+file-service and CD callers use corrected declarations with unchanged
+object bytes. The complete pinned USA boot link checks all bindings and
+reproduces the full retail ELF.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

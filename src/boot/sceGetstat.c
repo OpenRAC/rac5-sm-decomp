@@ -21,7 +21,7 @@ extern int fs_rpc_client[];
 extern int fs_rpc_result[];
 extern char fs_getstat_sema_name[];
 
-extern void _sceFsWaitS(int);
+extern int _sceFsWaitS(int);
 extern void sceFsInit(void);
 extern int CreateSema(struct SemaParam *);
 extern int DeleteSema(int);

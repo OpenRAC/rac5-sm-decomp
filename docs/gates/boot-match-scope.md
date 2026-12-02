@@ -11,7 +11,7 @@ The further boot bodies were promoted the same way under the
 retail boundary, symbol mangling, callers, callees and behaviour, then moved
 from `nonmatching/boot/` to `src/boot/`, added to the enumerated accepted set,
 and requalified by the complete private gate at the final commit. The accepted
-scope is therefore **902 boot placements covering 125,776 boot `.text` bytes**,
+scope is therefore **907 boot placements covering 126,748 boot `.text` bytes**,
 listed in `tools/boot_c_campaign.py` and pinned by
 `config/boot/compiler_trial.json`. Each accepted source supplies its whole owned
 range: one catalogued body per owner and a normal return. A reviewed body may
@@ -50,8 +50,8 @@ candidate and reached the frontend's `SNR2` header. The original compiler
 executable and all level compiler profiles remain unidentified.
 
 The gate writes a private `build/boot-trial-gate/report.json` only after every
-check succeeds, with `counted_matches: 902`, `counted_bytes: 125776`, and
-`accepted_functions` listing the 902 accepted retail symbols. It initializes the
+check succeeds, with `counted_matches: 907`, `counted_bytes: 126748`, and
+`accepted_functions` listing the 907 accepted retail symbols. It initializes the
 report as `incomplete` with zero matches before checking anything. This report is
 evidence for the accepted boot placements; the ByteMatch report remains an
 optimistic candidate-code estimate, not a qualified game-wide percentage. If a source, compiler, linker, boundary or boot
