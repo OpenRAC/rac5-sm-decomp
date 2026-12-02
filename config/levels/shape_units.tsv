@@ -3862,7 +3862,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_16F870	function	28	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_16F88C	function	24	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_16F8A8	function	636	1	0	1	0	1			
-16_multiplayer_01	LEVEL_16_16FB28	function	584	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_16FB28	function	584	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_16FB28.c		
 16_multiplayer_01	LEVEL_16_16FD70	function	28	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_16FD70.c		
 16_multiplayer_01	LEVEL_16_16FD90	function	1276	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_170290	function	268	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_170290.c		
@@ -10965,7 +10965,7 @@ shared	LEVEL_16_11E5E0	function	252	1	0	1	0	5
 shared	LEVEL_16_11E6DC	function	196	1	0	1	0	5			
 shared	LEVEL_16_11E7A0	function	124	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_11E7A0.c		
 shared	LEVEL_16_11E820	function	124	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_11E820.c		
-shared	LEVEL_16_11E8A8	function	372	1	0	1	0	5			
+shared	LEVEL_16_11E8A8	function	372	1	1	1	1	5	src/levels/shared/LEVEL_16_11E8A8.c		
 shared	LEVEL_16_11EA20	function	124	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_11EA20.c		
 shared	LEVEL_16_11EAA0	function	60	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_11EAA0.c		
 shared	LEVEL_16_11EB40	function	856	1	0	1	0	5			
@@ -11018,7 +11018,7 @@ shared	LEVEL_16_1218A0	function	116	1	0	1	0	5
 shared	LEVEL_16_121918	function	628	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_121918.c		
 shared	LEVEL_16_121B90	function	40	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_121B90.c		
 shared	LEVEL_16_121BB8	function	60	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_121BB8.c		
-shared	LEVEL_16_121BF8	function	544	1	0	1	0	5			
+shared	LEVEL_16_121BF8	function	544	1	1	1	1	5	src/levels/shared/LEVEL_16_121BF8.c		
 shared	LEVEL_16_121E18	function	100	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_121E18.c		
 shared	LEVEL_16_121E80	function	40	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_121E80.c		
 shared	LEVEL_16_121EA8	function	120	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_121EA8.c		
