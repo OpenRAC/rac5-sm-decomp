@@ -16,7 +16,8 @@ typedef struct {
 } Tm_125940;
 
 extern u64 iGetTimerSystemTime(void);
-extern void func_01ED9668();
+struct TimerCounter;
+extern void func_01ED9668(struct TimerCounter *timer);
 extern void func_01ED94D8(u64);
 extern char D_01EFFF90;
 
@@ -40,7 +41,7 @@ s32 iStartTimerCounter(s32 id) {
     t->start = now;
     t->flags |= 1;
     if (t->flags & 2) {
-        func_01ED9668(t);
+        func_01ED9668((struct TimerCounter *)t);
         func_01ED94D8(now);
     }
     return 0;
