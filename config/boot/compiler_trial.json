@@ -626,6 +626,13 @@
     "src/boot/fread.c",
     "src/boot/free.c",
     "src/boot/fstat.c",
+    "src/boot/func_01E66AC8.c",
+    "src/boot/func_01E66B28.c",
+    "src/boot/func_01E66BD8.c",
+    "src/boot/func_01E66C50.c",
+    "src/boot/func_01E66CB8.c",
+    "src/boot/func_01E66D18.c",
+    "src/boot/func_01E66F80.c",
     "src/boot/func_01EB9760.c",
     "src/boot/func_01EB9870.c",
     "src/boot/func_01EB9A18.c",
@@ -1331,5 +1338,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1014
+  "expected_objects": 1021
 }
