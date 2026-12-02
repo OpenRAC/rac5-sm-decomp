@@ -3090,6 +3090,31 @@ reconstruction verifies 82,805 placements in all 21 USA modules and
 [multiplayer proxy update](../../src/levels/16_multiplayer_01/LEVEL_16_138C98.c),
 [single-player helper](../../src/levels/01_pokitaru/LEVEL_01_15D2C0.c)
 
+The Giant Clank camera rig stores three double components per position and
+converts the current position and its delta through the same helper as the
+accepted reset. Its contact query and notification loop share the callback
+table layout. The query updates the caller's point, normal and range. The
+notification loop forwards the live floating-point range to the collector and
+predicate before delivering the label and argument.
+[Camera rig](../../src/levels/15_giant_clank_metalis/LEVEL_15_133040.c),
+[contact query](../../src/levels/15_giant_clank_metalis/LEVEL_15_1339B8.c),
+[notification loop](../../src/levels/15_giant_clank_metalis/LEVEL_15_133AC8.c)
+
+The Bomber, Lancer, Maxi and Mini grid initializers trace to separate original
+class files and clone their respective state layouts. The group record producer
+stores the object pointer at offset 8. The initializer dispatcher loads the
+object and state as arguments and discards the return register. The accepted
+dispatcher, Corvette initializer and camera reset retain their pinned objects
+after the declaration corrections.
+[Group initializer dispatch](../../src/levels/15_giant_clank_metalis/LEVEL_15_0F5650.c),
+[camera reset](../../src/levels/15_giant_clank_metalis/LEVEL_15_1324A0.c),
+[Corvette initializer](../../src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveCorvetteGrid/GCS_WaveCorvetteGrid/LEVEL_15_138B80.c)
+
+The full pinned reconstruction reproduces all 21 USA modules. The seven
+distinct bodies cover 14 placements and 3,344 unique compiled bytes.
+The complete comparison checks 82,819 body placements and 20,267 named
+import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte

@@ -82804,3 +82804,17 @@ LEVEL_17.REL	0x170938	576	src/levels/17_multiplayer_02/LEVEL_17_170938.c
 LEVEL_03.REL	0x1970F0	308	src/levels/03_kalidon/LEVEL_03_1970F0.c
 LEVEL_09.REL	0x15EAB8	376	src/levels/09_inside_clank/LEVEL_09_15EAB8.c
 LEVEL_16.REL	0x138C98	528	src/levels/16_multiplayer_01/LEVEL_16_138C98.c
+LEVEL_15.REL	0x133040	244	src/levels/15_giant_clank_metalis/LEVEL_15_133040.c
+LEVEL_21.REL	0x133040	244	src/levels/15_giant_clank_metalis/LEVEL_15_133040.c
+LEVEL_15.REL	0x1339B8	268	src/levels/15_giant_clank_metalis/LEVEL_15_1339B8.c
+LEVEL_21.REL	0x1339B8	268	src/levels/15_giant_clank_metalis/LEVEL_15_1339B8.c
+LEVEL_15.REL	0x133AC8	220	src/levels/15_giant_clank_metalis/LEVEL_15_133AC8.c
+LEVEL_21.REL	0x133AC8	220	src/levels/15_giant_clank_metalis/LEVEL_15_133AC8.c
+LEVEL_15.REL	0x1381D8	616	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveBomberGrid/GCS_WaveBomberGrid/LEVEL_15_1381D8.c
+LEVEL_21.REL	0x1381D8	616	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveBomberGrid/GCS_WaveBomberGrid/LEVEL_15_1381D8.c
+LEVEL_15.REL	0x139308	648	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveLancerGrid/GCS_WaveLancerGrid/LEVEL_15_139308.c
+LEVEL_21.REL	0x139308	648	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveLancerGrid/GCS_WaveLancerGrid/LEVEL_15_139308.c
+LEVEL_15.REL	0x139AB8	676	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMaxiGrid/GCS_WaveMaxiGrid/LEVEL_15_139AB8.c
+LEVEL_21.REL	0x139AB8	676	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMaxiGrid/GCS_WaveMaxiGrid/LEVEL_15_139AB8.c
+LEVEL_15.REL	0x13A410	672	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid/LEVEL_15_13A410.c
+LEVEL_21.REL	0x13A410	672	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid/LEVEL_15_13A410.c

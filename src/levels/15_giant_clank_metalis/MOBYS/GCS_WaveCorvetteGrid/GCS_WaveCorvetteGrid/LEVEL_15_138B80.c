@@ -41,8 +41,9 @@ extern void *func_0D4FE0(int size, int flags, char *file, int line);
 extern int rand(void);
 extern void func_138608(void *a0, Obj138B80 *a1);
 
-void func_138B80(void *a0, Obj138B80 *dst)
+void func_138B80(void *a0, void *state)
 {
+    Obj138B80 *dst = state;
     Obj138B80 *src = &D_00171120;
     Alloc188 *blk;
     Sub0C *p28;

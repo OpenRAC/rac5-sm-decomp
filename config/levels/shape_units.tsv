@@ -3548,15 +3548,15 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_132718	function	64	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_132718.c		
 15_giant_clank_metalis	LEVEL_15_132758	function	552	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_132990	function	1708	1	0	1	0	1			
-15_giant_clank_metalis	LEVEL_15_133040	function	244	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_133040	function	244	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_133040.c		
 15_giant_clank_metalis	LEVEL_15_133138	function	72	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_133138.c		
 15_giant_clank_metalis	LEVEL_15_133180	function	44	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_133180.c		
 15_giant_clank_metalis	LEVEL_15_1331B0	function	44	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1331B0.c		
 15_giant_clank_metalis	LEVEL_15_1331E0	function	572	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_133420	function	564	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_133658	function	864	1	0	1	0	1			
-15_giant_clank_metalis	LEVEL_15_1339B8	function	268	1	0	1	0	1			
-15_giant_clank_metalis	LEVEL_15_133AC8	function	220	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_1339B8	function	268	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1339B8.c		
+15_giant_clank_metalis	LEVEL_15_133AC8	function	220	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_133AC8.c		
 15_giant_clank_metalis	LEVEL_15_133BA8	function	472	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_133E38	function	72	7	7	7	7	1	src/levels/15_giant_clank_metalis/LEVEL_15_133E38.c		
 15_giant_clank_metalis	LEVEL_15_133E90	function	1340	1	0	1	0	1			
@@ -3622,19 +3622,19 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_137E08	function	60	5	5	5	5	1	src/levels/15_giant_clank_metalis/LEVEL_15_137E08.c		
 15_giant_clank_metalis	LEVEL_15_137E48	function	92	5	5	5	5	1	src/levels/15_giant_clank_metalis/LEVEL_15_137E48.c		
 15_giant_clank_metalis	LEVEL_15_137EA8	function	816	1	0	1	0	1			
-15_giant_clank_metalis	LEVEL_15_1381D8	function	616	1	0	1	0	1			MOBYS/GCS_WaveBomberGrid/GCS_WaveBomberGrid.cpp
+15_giant_clank_metalis	LEVEL_15_1381D8	function	616	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveBomberGrid/GCS_WaveBomberGrid/LEVEL_15_1381D8.c		MOBYS/GCS_WaveBomberGrid/GCS_WaveBomberGrid.cpp
 15_giant_clank_metalis	LEVEL_15_138440	function	12	5	5	5	5	1	src/levels/15_giant_clank_metalis/LEVEL_15_138440.c		
 15_giant_clank_metalis	LEVEL_15_1384A8	function	52	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1384A8.c		
 15_giant_clank_metalis	LEVEL_15_138558	function	16	3	3	3	3	1	src/levels/15_giant_clank_metalis/LEVEL_15_138558.c		
 15_giant_clank_metalis	LEVEL_15_138608	function	1400	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_138608.c		
 15_giant_clank_metalis	LEVEL_15_138B80	function	676	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveCorvetteGrid/GCS_WaveCorvetteGrid/LEVEL_15_138B80.c		MOBYS/GCS_WaveCorvetteGrid/GCS_WaveCorvetteGrid.cpp
 15_giant_clank_metalis	LEVEL_15_138FA8	function	864	1	0	1	0	1			
-15_giant_clank_metalis	LEVEL_15_139308	function	648	1	0	1	0	1			MOBYS/GCS_WaveLancerGrid/GCS_WaveLancerGrid.cpp
+15_giant_clank_metalis	LEVEL_15_139308	function	648	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveLancerGrid/GCS_WaveLancerGrid/LEVEL_15_139308.c		MOBYS/GCS_WaveLancerGrid/GCS_WaveLancerGrid.cpp
 15_giant_clank_metalis	LEVEL_15_139720	function	920	1	0	1	0	1			
-15_giant_clank_metalis	LEVEL_15_139AB8	function	676	1	0	1	0	1			MOBYS/GCS_WaveMaxiGrid/GCS_WaveMaxiGrid.cpp
+15_giant_clank_metalis	LEVEL_15_139AB8	function	676	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMaxiGrid/GCS_WaveMaxiGrid/LEVEL_15_139AB8.c		MOBYS/GCS_WaveMaxiGrid/GCS_WaveMaxiGrid.cpp
 15_giant_clank_metalis	LEVEL_15_139E58	function	72	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_139F70	function	1184	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_139F70.c		
-15_giant_clank_metalis	LEVEL_15_13A410	function	672	1	0	1	0	1			MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid.cpp
+15_giant_clank_metalis	LEVEL_15_13A410	function	672	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid/LEVEL_15_13A410.c		MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid.cpp
 15_giant_clank_metalis	LEVEL_15_13BA48	function	164	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_13BA48.c		
 15_giant_clank_metalis	LEVEL_15_13BB20	function	172	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_13BB20.c		
 15_giant_clank_metalis	LEVEL_15_13BBD8	function	204	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_13BBD8.c		
