@@ -14,16 +14,16 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 1,083 compiler-produced C objects. Its verified
-catalogue records 1,083 bodies (169,852 compiled bytes plus 2,108 zero alignment
-bytes). Of these, 964 reviewed placements supply 135,696 accepted C bytes.
+The current campaign contains 1,091 compiler-produced C objects. Its verified
+catalogue records 1,091 bodies (171,796 compiled bytes plus 2,116 zero alignment
+bytes). Of these, 972 reviewed placements supply 137,640 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
 [`config/cflags.txt`](../../config/cflags.txt) and applied by the gate; the profile
-keeps its global flags. Another pinned compiler handles 364 objects: 107 use
+keeps its global flags. Another pinned compiler handles 366 objects: 108 use
 SN ProDG 3.01 `ee-gcc2953` ([route P](../compiler/compiler-status.md#a-second-pinned-compiler-route-p)),
-205 use Sony SDK `2.9-ee-991111` ([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)),
+206 use Sony SDK `2.9-ee-991111` ([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)),
 10 use its division-padding profile, 20 use the pre-patch GNU trial profile,
 three use the SDK synchronization profile and 5 use the SDK quadword profile.
 Ten provisional witnesses use the GNU division-padding level profiles: eight use
@@ -91,7 +91,7 @@ Windows driver: it is staged in the Windows-visible ignored
 front end cannot stat a DrvFs path, so it is staged under `--output-dir`,
 which must therefore be on the Linux filesystem for either route; a pin may
 also name its own staging directory, or `--extra-stage SELECTOR=DIRECTORY`
-overrides it. The pinned GNU assembler handles 952 objects; the remaining 131
+overrides it. The pinned GNU assembler handles 960 objects; the remaining 131
 use their declared, hash-pinned per-source assembler. The compiler step
 exports only the objects to
 ignored `build/boot-compiled-objects/`, then checks the committed boot symbol
@@ -110,7 +110,7 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 964` and `counted_bytes: 135696`.
+`whole_elf_exact: true`, `counted_matches: 972` and `counted_bytes: 137640`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,

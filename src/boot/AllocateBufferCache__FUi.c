@@ -1,5 +1,7 @@
+typedef struct QWdata QWdata;
+
 extern unsigned int buffer_cache_used;
-extern void *buffer_cache_pending;
+extern QWdata *buffer_cache_pending;
 extern void UpdateBufferCacheState__Fv(void);
 
 int AllocateBufferCache__FUi(unsigned int size) {

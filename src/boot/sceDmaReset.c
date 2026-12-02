@@ -48,7 +48,7 @@ typedef struct DmaChannel {
 
 extern DmaChannel *DmaChannels[] ;
 extern s32 DmaChannelsUsed[] ;
-extern s32 Memclr();
+extern void Memclr(unsigned char *buffer, int count);
 extern s32 sceDmaPutEnv();
 
 s32 sceDmaReset(s32 arg0) {
@@ -72,7 +72,7 @@ s32 sceDmaReset(s32 arg0) {
     *(volatile u32 *)0x1000E010 = 0xFF1F;
     mask = *(volatile u32 *)0x1000E010 & 0xFF1F0000;
     *(u32 *)0x1000E010 = mask;
-    Memclr(buf, 0x14);
+    Memclr((unsigned char *)buf, 0x14);
     sceDmaPutEnv(buf);
     if (arg0 == 1) {
         *(volatile u32 *)0x1000E000 |= 1;

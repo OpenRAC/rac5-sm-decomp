@@ -1,6 +1,8 @@
+typedef struct QWdata QWdata;
+
 /* ReleaseBufferCache__Fv -- drops the buffer cache when it holds anything and reports whether it did. */
-extern int G_buffer_cache_size;
-extern void *G_buffer_cache_ptr;
+extern unsigned int G_buffer_cache_size;
+extern QWdata *G_buffer_cache_ptr;
 extern void UpdateBufferCacheState__Fv(void);
 
 int ReleaseBufferCache__Fv(void) {

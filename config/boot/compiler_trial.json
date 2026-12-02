@@ -17,6 +17,7 @@
     "src/boot/BinkAudioDecompressClose.c",
     "src/boot/BinkOpenRAD_IOP.c",
     "src/boot/BinkSetMemory.c",
+    "src/boot/BinkWait.c",
     "src/boot/BlendFunc__Q34scee3Psp2GuQ44scee3Psp2Gu15EBlendOperationQ44scee3Psp2Gu14EBlendFunctionT2UiUi.c",
     "src/boot/BufferCacheInUse__Fv.c",
     "src/boot/CAMERA_CommitToDisplay__Fv.c",
@@ -53,6 +54,8 @@
     "src/boot/DrawRenderTarget__FUiUiP12RenderTarget.c",
     "src/boot/DrawVLINE__FP6VLINES.c",
     "src/boot/Enable__Q34scee3Psp2GuQ44scee3Psp2Gu13EFunctionName.c",
+    "src/boot/ExpandBink.c",
+    "src/boot/ExpandBundleSizes.c",
     "src/boot/FOG_PreUpdate__Fv.c",
     "src/boot/FOG_SetProperties__FUiffUif.c",
     "src/boot/FastIDCT8x8.c",
@@ -300,6 +303,7 @@
     "src/boot/UMD_Init__Fv.c",
     "src/boot/UMD_checkState__Fb.c",
     "src/boot/UTIL_SetupTextureState__Fv.c",
+    "src/boot/UpdateBufferCacheState__Fv.c",
     "src/boot/UpdateMatrix__Q34scee3Psp3Gumv.c",
     "src/boot/VEC_ConstructRotZMat3__FP7MATRIX3f.c",
     "src/boot/VEC_MakeMat3FromYawPitch__FP7MATRIX3ff.c",
@@ -628,6 +632,7 @@
     "src/boot/fread.c",
     "src/boot/free.c",
     "src/boot/fstat.c",
+    "src/boot/func_01E636E0.c",
     "src/boot/func_01E644B0.c",
     "src/boot/func_01E647C0.c",
     "src/boot/func_01E647F8.c",
@@ -652,6 +657,7 @@
     "src/boot/func_01E75228.c",
     "src/boot/func_01E794A8.c",
     "src/boot/func_01E7BD00.c",
+    "src/boot/func_01E81230.c",
     "src/boot/func_01E86EA8.c",
     "src/boot/func_01E8B098.c",
     "src/boot/func_01E8DC50.c",
@@ -668,6 +674,7 @@
     "src/boot/func_01E9B340.c",
     "src/boot/func_01E9B3E8.c",
     "src/boot/func_01E9BA80.c",
+    "src/boot/func_01E9CDB0.c",
     "src/boot/func_01EA3E08.c",
     "src/boot/func_01EB9760.c",
     "src/boot/func_01EB9870.c",
@@ -687,6 +694,7 @@
     "src/boot/func_01EBB960.c",
     "src/boot/func_01EBDB10.c",
     "src/boot/func_01EBDBB0.c",
+    "src/boot/func_01EBDC90.c",
     "src/boot/func_01EBEC68.c",
     "src/boot/func_01EBECA8.c",
     "src/boot/func_01EBECE8.c",
@@ -1400,5 +1408,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1083
+  "expected_objects": 1091
 }
