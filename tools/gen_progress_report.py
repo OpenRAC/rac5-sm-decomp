@@ -10,8 +10,9 @@ bytes and coloured by how much of the unit is matched.
 The units follow the source tree, one per candidate function:
   - boot/<symbol>: the candidate boot code intervals without their zero
     alignment padding (config/boot/zero_padding.tsv). An accepted C function
-    counts its body bytes; the unlabeled code after it, up to the next label,
-    is boot/<symbol>.unlabeled_tail.
+    counts its body bytes. Accepted functions inside a labeled interval get
+    their own tiles. Remaining bytes after each accepted body use
+    boot/<symbol>.unlabeled_tail.
   - levels/<module directory>/<MODULE_OFFSET> and levels/shared/<MODULE_OFFSET>:
     the rows of config/levels/shape_units.tsv (tools/level_accepted_shapes.py),
     one per relocation-masked shape of candidate code (candidate functions and
@@ -37,6 +38,7 @@ The report holds names, addresses, sizes and percentages -- no retail bytes.
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_left
 import csv
 import hashlib
 import json
@@ -147,6 +149,30 @@ def unit(name: str, total: int, matched: int, functions: int, matched_functions:
     return item
 
 
+def boot_interval_units(label: str, start: int, end: int,
+                        bodies: list[tuple[int, str, dict]]) -> list[dict[str, object]]:
+    """Partition one labeled interval around independently accepted bodies."""
+    if not bodies:
+        return [unit(f"boot/{label}", end - start, 0, 1, 0, ["boot"])]
+
+    units = []
+    gap_name, gap_functions = f"boot/{label}", 1
+    for address, owner, match in bodies:
+        size = int(match["body_bytes"])
+        if not start <= address < address + size <= end:
+            raise ValueError(f"accepted boot C overlaps or exceeds its code interval: {owner}")
+        if address > start:
+            units.append(unit(gap_name, address - start, 0, gap_functions, 0, ["boot"]))
+        symbol = match["symbol"]
+        units.append(unit(f"boot/{symbol}", size, size, 1, 1, ["boot"], f"src/boot/{owner}.c",
+                          {"name": symbol, "size": str(size), "fuzzy_match_percent": 100.0}))
+        start = address + size
+        gap_name, gap_functions = f"boot/{symbol}{BOOT_TAIL}", 0
+    if start < end:
+        units.append(unit(gap_name, end - start, 0, gap_functions, 0, ["boot"]))
+    return units
+
+
 def boot_units(v: versions.Version) -> list[dict[str, object]]:
     total = BOOT_CODE[v.key]
     if v.key != "us":
@@ -155,34 +181,24 @@ def boot_units(v: versions.Version) -> list[dict[str, object]]:
         return [unit("boot/executable", total, 0, 0, 0, ["boot"])]
     matches = {match["owner"]: match for match in boot_trial_gate.accepted_matches()}
     owners = {owner.start: owner for owner in accepted_replacements()}
+    starts = sorted(owners)
     # Zero alignment words are not code: they leave the boot total and each
     # interval (config/boot/zero_padding.tsv).
     padding = boot_zero_padding()
     total -= sum(padding.values())
-    units, used, matched = [], 0, 0
+    units, used, first = [], 0, 0
     for row in read_tsv(BOOT_INTERVALS):
         start = int(row["start"], 16)
-        owner = owners.get(start)
-        if owner is not None:
-            match = matches[owner.name]
-            size = int(match["body_bytes"])
-            units.append(unit(
-                f"boot/{match['symbol']}", size, size, 1, 1, ["boot"],
-                f"src/boot/{owner.name}.c",
-                {"name": match["symbol"], "size": str(size), "fuzzy_match_percent": 100.0}))
-            matched += 1
-            # Unlabeled code after the accepted body, up to the next label.
-            rest = int(row["max_bytes"]) - padding.get(start, 0) - size
-            if rest > 0:
-                units.append(unit(f"boot/{match['symbol']}{BOOT_TAIL}", rest, 0, 0, 0,
-                                  ["boot"]))
-                size += rest
-        else:
-            size = int(row["max_bytes"]) - padding.get(start, 0)
-            units.append(unit(f"boot/{row['symbols'].split('|')[-1].strip()}",
-                              size, 0, 1, 0, ["boot"]))
+        size = int(row["max_bytes"]) - padding.get(start, 0)
+        end = start + size
+        stop = bisect_left(starts, end, first)
+        bodies = [(address, owners[address].name, matches[owners[address].name])
+                  for address in starts[first:stop]]
+        label = row["symbols"].split("|")[-1].strip()
+        units.extend(boot_interval_units(label, start, end, bodies))
+        first = stop
         used += size
-    if matched != len(owners) or matched != len(matches) or used > total:
+    if first != len(owners) or first != len(matches) or used > total:
         raise ValueError("accepted boot C does not fill the catalogued boot intervals")
     if total > used:
         units.append(unit(f"boot/{BOOT_REMAINDER}", total - used, 0, 0, 0, ["boot"]))

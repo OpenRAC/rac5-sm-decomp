@@ -21,6 +21,30 @@ def code(item: dict) -> tuple[int, int]:
     return int(item["measures"]["total_code"]), int(item["measures"]["matched_code"])
 
 
+class BootIntervalTests(unittest.TestCase):
+    def test_accepted_bodies_inside_a_label_keep_the_unmatched_bytes(self) -> None:
+        units = gen_progress_report.boot_interval_units(
+            "labeled", 0x100, 0x140, [
+                (0x108, "first", {"symbol": "first", "body_bytes": 16}),
+                (0x124, "second_owner", {"symbol": "second", "body_bytes": 20}),
+            ])
+        self.assertEqual([row["name"] for row in units], [
+            "boot/labeled", "boot/first", "boot/first.unlabeled_tail",
+            "boot/second", "boot/second.unlabeled_tail",
+        ])
+        self.assertEqual([code(row) for row in units],
+                         [(8, 0), (16, 16), (12, 0), (20, 20), (8, 0)])
+        self.assertEqual(units[3]["metadata"]["source_path"], "src/boot/second_owner.c")
+
+    def test_body_cannot_overlap_another_body_or_the_interval_end(self) -> None:
+        match = {"symbol": "overlap", "body_bytes": 16}
+        for bodies in ([(0x108, "first", match), (0x114, "second", match)],
+                       [(0x118, "late", match)]):
+            with self.subTest(bodies=bodies):
+                with self.assertRaisesRegex(ValueError, "overlaps or exceeds"):
+                    gen_progress_report.boot_interval_units("labeled", 0x100, 0x120, bodies)
+
+
 class GenProgressReportTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -33,9 +57,9 @@ class GenProgressReportTests(unittest.TestCase):
         self.assertEqual(report["version"], 2)
         m = report["measures"]
         self.assertEqual(m["total_code"], "5171856")
-        self.assertEqual(m["matched_code"], "1363468")
-        self.assertAlmostEqual(m["matched_code_percent"], 26.3632, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (9124, 14409))
+        self.assertEqual(m["matched_code"], "1364492")
+        self.assertAlmostEqual(m["matched_code_percent"], 26.3830, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (9133, 14418))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
