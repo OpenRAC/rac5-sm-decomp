@@ -28,9 +28,10 @@ from elf import inspect_elf, read_global_functions
 from level_body_link import (BodyLinkError, defined_functions, read_object,
                              resolve_symbols, undefined_symbols)
 from level_local_symbols import (apply_local_calls, apply_local_data, check_call_controls,
-                                 check_data_controls, read_local_calls, read_local_data)
+                                 check_data_controls, named_sites, read_local_calls, read_local_data)
 from level_program_gate import MEASURED_LOADS, replace_range, sha
 from level_source_layout import valid_source
+from level_switch_tables import read_switch_tables, verify_switch_table
 from r5900_assembly import LINKER_SHA256, check_tool, run_tool
 from rel import (HEADER, RELOCATION, SYMBOL, iter_packed_relocations,
                  unpack_relocation)
@@ -45,6 +46,7 @@ BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
 LOCAL_LIBCALLS = ROOT / "config/levels/local_link_symbols.tsv"
 LOCAL_CALLS = ROOT / "config/levels/local_c_calls.tsv"
 LOCAL_DATA = ROOT / "config/levels/local_c_data.tsv"
+SWITCH_TABLES = ROOT / "config/levels/switch_tables.tsv"
 OUTPUT = ROOT / "build/level-c-gate"
 REPORT = OUTPUT / "report.json"
 WORD = struct.Struct("<I")
@@ -546,25 +548,37 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
     return objects
 
 
-def link_level_body(row: dict, obj: Path, mapping: dict[str, int],
-                    linker: Path) -> bytes:
-    """Link one body at its placement and return the linked ``.text`` bytes."""
+def link_level_sections(row: dict, obj: Path, mapping: dict[str, int], linker: Path,
+                        sections: list[tuple[str, int, int]]) -> list[bytes]:
+    """Link the requested object sections at their measured addresses and check their extents."""
     name = f"body_{row['module'].replace('.', '_')}_{row['offset']:06X}"
-    symbols = "\n".join(f"{symbol} = 0x{value:08X};"
-                        for symbol, value in sorted(mapping.items()))
-    script = (f"{symbols}\nSECTIONS {{ . = 0x{row['offset']:08X}; "
-              f".text : {{ {obj.name}(.text) }} }}\n")
-    (OUTPUT / f"{name}.ld").write_text(script, encoding="ascii", newline="\n")
+    lines = [*(f"{symbol} = 0x{value:08X};" for symbol, value in sorted(mapping.items())),
+             "SECTIONS {"]
+    for section, address, _size in sections:
+        lines.append(f"  . = 0x{address:08X}; {section} : {{ {obj.name}({section}) }}")
+    lines.extend(("}", ""))
+    (OUTPUT / f"{name}.ld").write_text("\n".join(lines), encoding="ascii", newline="\n")
     run_tool([str(linker.resolve()), "-T", f"{name}.ld", "-o", f"{name}.elf",
               obj.name], OUTPUT, OUTPUT / f"{name}.link.log")
     elf = OUTPUT / f"{name}.elf"
-    section = next(item for item in inspect_elf(elf)["sections"]
-                   if item["name"] == ".text")
-    if (int(section["virtual_address"], 16) != row["offset"]
-            or section["size"] != row["size"]):
-        raise ValueError(f"linked level body has wrong offset or size: {name}")
+    linked_sections = inspect_elf(elf)["sections"]
     data = elf.read_bytes()
-    return data[section["file_offset"]:section["file_offset"] + section["size"]]
+    contents = []
+    for name_in_elf, address, size in sections:
+        found = [section for section in linked_sections if section["name"] == name_in_elf]
+        if (len(found) != 1 or int(found[0]["virtual_address"], 16) != address
+                or found[0]["size"] != size or found[0]["type"] != 1):
+            raise ValueError(f"linked section has wrong address, size or type: {name} {name_in_elf}")
+        offset = found[0]["file_offset"]
+        contents.append(data[offset:offset + size])
+    return contents
+
+
+def link_level_body(row: dict, obj: Path, mapping: dict[str, int],
+                    linker: Path) -> bytes:
+    """Link one body at its placement and return the linked text."""
+    body, = link_level_sections(row, obj, mapping, linker, [(".text", row["offset"], row["size"])])
+    return body
 
 
 def defined_global_names(obj: dict) -> set[str]:
@@ -991,6 +1005,7 @@ def main() -> None:
     local_libcalls = read_local_libcalls(LOCAL_LIBCALLS, body_rows)
     source_calls = read_local_calls(LOCAL_CALLS, body_rows, ROOT)
     source_data = read_local_data(LOCAL_DATA, body_rows, ROOT)
+    switch_tables = read_switch_tables(SWITCH_TABLES, body_rows, ends)
     body_objects = compile_body_sources(body_rows, args, extra_cc1, extra_as,
                                         base_profile, profile)
     check_call_controls(source_calls, body_objects)
@@ -1000,6 +1015,17 @@ def main() -> None:
         bodies_by_module[row["module"]].append(row)
     for rows in bodies_by_module.values():
         rows.sort(key=lambda row: row["offset"])
+    ordinary_by_module = {}
+    switches_by_module = defaultdict(list)
+    for module, rows in bodies_by_module.items():
+        ordinary = []
+        for row in rows:
+            table = switch_tables.get((module, row["offset"]))
+            if table is None:
+                ordinary.append(row)
+            else:
+                switches_by_module[module].append((row, table))
+        ordinary_by_module[module] = ordinary
     target = json.loads((ROOT / "config/target.json").read_text(encoding="utf-8"))
     boot, boot_symbols = read_boot(args.boot)
     if boot["sha256"] != target["boot_sha256"]:
@@ -1015,6 +1041,33 @@ def main() -> None:
     witness_import_sites = 0
     witness_placements_checked = 0
     data_signatures = None
+
+    def place_switches(name, retail, rebuilt, claimed, imports, exports, retail_calls):
+        nonlocal body_import_sites
+        switches = switches_by_module.get(name)
+        if not switches:
+            return rebuilt
+        header = HEADER.unpack_from(retail)
+        packed = {fixup.site: fixup for fixup in iter_packed_relocations(retail, header[13], header[1])}
+        named = named_sites(retail, header)
+        for row, table in switches:
+            start, size = row["offset"], row["size"]
+            obj_path, obj, object_sha = body_objects[row["source"]]
+            verify_switch_table(row, table, obj, retail, packed, named)
+            mapping, _origin = resolved_body_mapping(
+                row, obj, object_sha, retail, ends[name], imports, exports, local_libcalls,
+                source_calls=source_calls, source_data=source_data)
+            body_import_sites += check_import_call_identity(
+                obj, retail_calls.within(start, size), row, mapping)
+            body, pool = link_level_sections(row, obj_path, mapping, args.linker,
+                                            [(".text", start, size), (table.section, table.start, table.size)])
+            table_end = table.start + table.size
+            if body != retail[start:start + size] or pool != retail[table.start:table_end]:
+                raise ValueError(f"{name} C body or switch table differs at 0x{start:06X}")
+            rebuilt = place_body(rebuilt, body, start, start + size, claimed)
+            rebuilt = place_body(rebuilt, pool, table.start, table_end, claimed)
+        return rebuilt
+
     with IsoDisc(args.image) as disc:
         verify_disc(disc, target)
         for name in names:
@@ -1066,7 +1119,7 @@ def main() -> None:
 
             if args.batch_link_size:
                 linked, invocations = batch_link_level_bodies(
-                    name, bodies_by_module.get(name, []), body_objects, imports,
+                    name, ordinary_by_module.get(name, []), body_objects, imports,
                     exports, source, ends[name], local_libcalls,
                     args.linker, args.batch_link_size, args.jobs,
                     source_calls=source_calls, source_data=source_data)
@@ -1096,13 +1149,14 @@ def main() -> None:
                     return row, link_level_body(row, obj_path, mapping, args.linker), checked
 
                 with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-                    for row, placed, checked in pool.map(linked_row, bodies_by_module.get(name, [])):
+                    for row, placed, checked in pool.map(linked_row, ordinary_by_module.get(name, [])):
                         body_import_sites += checked
                         if placed != source[row["offset"]:row["offset"] + row["size"]]:
                             raise ValueError(
                                 f"{name} level body differs at 0x{row['offset']:06X}")
                         rebuilt = place_body(rebuilt, placed, row["offset"],
                                              row["offset"] + row["size"], claimed)
+            rebuilt = place_switches(name, source, rebuilt, claimed, imports, exports, retail_calls)
             if sha(rebuilt) != known[name]:
                 raise ValueError(f"{name} complete C-linked module differs")
             if name == "LEVEL_01.REL":
@@ -1143,7 +1197,7 @@ def main() -> None:
         frontend_imports, frontend_exports = module_symbols(frontend)
         if args.batch_link_size:
             linked, invocations = batch_link_level_bodies(
-                "FRONTEND.REL", bodies_by_module.get("FRONTEND.REL", []),
+                "FRONTEND.REL", ordinary_by_module.get("FRONTEND.REL", []),
                 body_objects, frontend_imports, frontend_exports,
                 frontend, ends["FRONTEND.REL"], local_libcalls,
                 args.linker, args.batch_link_size, args.jobs,
@@ -1160,7 +1214,7 @@ def main() -> None:
                 candidate = place_body(candidate, placed, row["offset"],
                                        row["offset"] + row["size"], claimed)
         else:
-            for row in bodies_by_module.get("FRONTEND.REL", []):
+            for row in ordinary_by_module.get("FRONTEND.REL", []):
                 obj_path, obj, object_sha = body_objects[row["source"]]
                 try:
                     mapping, _origin = resolved_body_mapping(
@@ -1178,6 +1232,8 @@ def main() -> None:
                         f"FRONTEND.REL level body differs at 0x{row['offset']:06X}")
                 candidate = place_body(candidate, placed, row["offset"],
                                        row["offset"] + row["size"], claimed)
+        candidate = place_switches("FRONTEND.REL", frontend, candidate, claimed,
+                                   frontend_imports, frontend_exports, frontend_calls)
         if sha(candidate) != known["FRONTEND.REL"]:
             raise ValueError("FRONTEND complete control module differs")
         base, load_sha, missing = MEASURED_LOADS["FRONTEND.REL"]
@@ -1223,6 +1279,12 @@ def main() -> None:
                             "total_sites": body_import_sites + witness_import_sites,
                             "mismatches": 0},
     }
+    if switch_tables:
+        body_summary["switch_tables"] = {
+            "catalogue_sha256": digest(SWITCH_TABLES),
+            "placements": len(switch_tables),
+            "placement_data_bytes": sum(table.size for table in switch_tables.values()),
+        }
     if args.batch_link_size:
         body_summary["batch_link_size"] = args.batch_link_size
         body_summary["body_batch_linker_invocations"] = batch_linker_invocations

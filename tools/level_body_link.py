@@ -98,7 +98,8 @@ def read_object(path: Path) -> dict:
     relocs.sort(key=lambda item: item["offset"])
 
     return {"text": data[text["offset"]:text["offset"] + text["size"]],
-            "text_addr": text["addr"], "symbols": symbols, "relocs": relocs}
+            "text_addr": text["addr"], "symbols": symbols, "relocs": relocs,
+            "sections": sections}
 
 
 def undefined_symbols(obj: dict) -> list[dict]:
