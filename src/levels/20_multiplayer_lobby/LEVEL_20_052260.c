@@ -1,4 +1,4 @@
-extern void func_042A18(float, float, void *, int, int, int);
+extern int func_042A18(float, float, void *, int, int, int);
 
 void func_052260(char *record)
 {

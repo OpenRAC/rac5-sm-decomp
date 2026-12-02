@@ -1,4 +1,4 @@
-extern void func_052998(float a, float b, void *obj, int c, int d, int e);
+extern int func_052998(float a, float b, void *obj, int c, int d, int e);
 extern float D_2097E0;
 extern float D_22CDF8[];
 

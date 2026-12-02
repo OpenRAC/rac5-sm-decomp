@@ -49,7 +49,7 @@ extern void func_039A00(void *obj);
 extern int func_0011A8(int index);
 extern void func_066890(Obj *o, float *a1, float *a2, Mat *s);
 extern int func_036748(char *object);
-extern void func_04B6A0(float a, float b, Obj *o, int c, int d, int e);
+extern int func_04B6A0(float a, float b, Obj *o, int c, int d, int e);
 extern void func_001088(int index, int first, int second);
 
 static __inline__ void MulAdd3(float *d, float *a, float *b, float k)
