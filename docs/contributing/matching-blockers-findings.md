@@ -618,6 +618,19 @@ The independent links reproduce 236 compiled bytes and one verified
 alignment word. The accepted callers reproduce their objects after
 the declaration corrections.
 
+#### USA actor registration and local rendering bindings (2 December 2026)
+
+The reviewed callbacks cover the original boxed-volume tests, joint
+updates, state registration and the deferred Challax transition. The
+Dayni Moon effect setter preserves its state argument. The reviewed
+placement ranges end at the complete return sequence and preserve the
+following entries.
+
+The shared renderer uses the original packed jump at all nine poses.
+Eight local bindings are corroborated by the corresponding accepted
+render helpers. Both normalized joint helper families retain their
+roles; each accepted declaration correction preserves its object.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

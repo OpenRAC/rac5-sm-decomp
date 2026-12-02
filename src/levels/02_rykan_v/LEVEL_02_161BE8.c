@@ -8,7 +8,7 @@ typedef struct {
 
 extern V3 D_0022CDF8;
 
-void func_0838D8(int a0, int a1, int a2);
+void func_0838D8(void *moby, float *position, int jointIndex);
 void func_037308(int a0);
 
 void func_161BE8(int a0)
@@ -26,7 +26,7 @@ void func_161C18(int a0)
 {
     int *p = *(int **)(a0 + 0x58);
 
-    func_0838D8(a0, (int)p + 0x48, 3);
-    func_0838D8(a0, (int)p + 0x54, 4);
+    func_0838D8((void *)a0, (float *)((char *)p + 0x48), 3);
+    func_0838D8((void *)a0, (float *)((char *)p + 0x54), 4);
     func_037308(*(int *)((int)p + 0x64));
 }

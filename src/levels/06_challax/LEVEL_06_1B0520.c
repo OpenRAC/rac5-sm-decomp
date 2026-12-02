@@ -47,7 +47,7 @@ typedef struct {
 
 typedef struct {
     char pad0[0xDC];
-    void (*fn)(void);
+    void (*fn)(void *);
 } Vt;
 
 struct Obj {
@@ -77,7 +77,7 @@ extern int D_001F5994;
 extern Pool D_0021C478[];
 
 extern void *memset(void *p, int v, unsigned int n);
-extern void func_1AFF28(void);
+extern void func_1AFF28(void *);
 extern void func_1B04E0(Obj *o);
 extern int func_02DDA8(unsigned char *object, void *owner);
 extern void func_15EB70(char *object, char *member, int value);

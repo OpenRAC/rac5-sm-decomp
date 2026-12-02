@@ -1,5 +1,5 @@
 /* LEVEL_10:0x1A85C0 -- validates an object, binds a sub-object and installs two callbacks. */
-typedef struct B {
+typedef struct QuodronaLinkedActor {
     char pad0[0x64];
     unsigned int flags;
 } B;
@@ -7,13 +7,15 @@ typedef struct S {
     char pad0[0x4C];
     int f4C;
 } S;
+typedef struct QuodronaPoseActor O;
+
 typedef struct Cb {
     char pad0[0xDC];
-    void *cb1;
+    void (*cb1)(O *actor);
     void *cb2;
 } Cb;
 typedef struct P { int a; int b; } P;
-typedef struct St {
+typedef struct QuodronaPoseState {
     char pad0[0x6C];
     B *f6C;
     P f70;
@@ -22,7 +24,7 @@ typedef struct St {
     char pad7D;
     char f7E;
 } St;
-typedef struct O {
+struct QuodronaPoseActor {
     char pad0[0x45 - 0];
     unsigned char f45;
     char pad46[2];
@@ -30,11 +32,11 @@ typedef struct O {
     char pad4C[8];
     S *f54;
     St *f58;
-} O;
+};
 extern char D_0022F4A8[];
 extern int func_1E1988(O *o, char *p);
 extern B *func_145C48(O *o);
-extern void func_1A9248(void);
+extern void func_1A9248(O *actor);
 extern void func_1E2FB0(void);
 
 int func_1A85C0(O *o)
@@ -54,7 +56,7 @@ int func_1A85C0(O *o)
     p = &s1->f70;
     s1->f70.a = 0;
     p->b = 0;
-    o->f48->cb1 = (void *)func_1A9248;
+    o->f48->cb1 = func_1A9248;
     o->f48->cb2 = (void *)func_1E2FB0;
     s1->f7C = 0;
     s1->f7E = 0;

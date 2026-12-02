@@ -20,7 +20,7 @@ extern State D_00380108;
 extern Entry D_001F2CB0[];
 extern char D_00212010[];
 
-extern void func_1B7F80(char *record, long long value);
+extern void func_1B7F80(char *record, void *moby);
 extern void func_06AB88(char *record);
 extern void func_06B000(char *record);
 extern void func_1B7FD0(char *record, Entry *entry, int value, char *table, int count);
@@ -37,7 +37,7 @@ void func_1B8288(void)
     if (D_00380108.active) {
         for (i = 0; i < 3; i++) {
             r = &D_00380108.recs[i];
-            func_1B7F80((char *)r, D_00380108.value);
+            func_1B7F80((char *)r, (void *)D_00380108.value);
             func_06AB88((char *)r);
             if (IsMode3(r)) {
                 func_06B000((char *)r);
