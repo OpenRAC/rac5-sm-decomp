@@ -1786,3 +1786,5 @@ src/boot/func_01EBECA8.c  prodg2953 -O2 -G0
 src/boot/func_01EBED20.c  prodg2953 -O2 -G0
 src/boot/func_01EBFAB8.c  prodg2953 -O2 -G0
 src/boot/func_01EBFBD8.c  prodg2953 -O2 -G0
+src/boot/func_01EB9760.c  gnu-ee-trial -O2 -G0
+src/boot/func_01EBA0E0.c  gnu-ee-trial-divpad -O2 -G0
