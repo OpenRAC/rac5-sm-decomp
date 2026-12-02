@@ -939,6 +939,8 @@ ACCEPTED_SOURCES = frozenset({
     "func_01ED52F8",
     "func_01ED5350",
     "sceIoctl2",
+    "__ieee754_asinf",
+    "add_separators",
 })
 
 
@@ -3117,6 +3119,9 @@ REPLACEMENTS = (
     Replacement("__ieee754_acosf", 0x01E9EF68, 0x01E9F398,
                 "94de1a9bffc980c87589c6ea17c9f5a706aa692567548281b9da0e81332e4a97",
                 "3d04984346d2941f2303ebc9f0ebb5e2a91a6e81dd924411762f5b3409f7fc21"),
+    Replacement("__ieee754_asinf", 0x01E9F398, 0x01E9F738,
+                "08f9c7e1713428fef27d70de0244f8088badb60d79359888931b378584806bd9",
+                "6710d6ece393ef9c0c72de45f96bb71e0421841710b668af1a54ce3c73367694"),
     Replacement("__ieee754_atan2f", 0x01E9F738, 0x01E9FA20,
                 "3a8ad8b2dbea7a4a6aa0dcec50f329d020c26ff4720a689b9a5dbab0ba331273",
                 "5ec289e48b5653850c2392c8b5ec2099efd136256e9c7e4849569544ce2512a7"),
@@ -3760,6 +3765,9 @@ REPLACEMENTS = (
                 "77407e8f6b2702b7a47bce06557250651bac61b518aa98a3460f8f0b2cb92a1e",
                 "a47fc1ce6be2ac40954abab0fa0c1b827d617b2b651047143c7cdbe84962fd5c",
                  0x01F26CE0),
+    Replacement("add_separators", 0x01ECBEB0, 0x01ECC060,
+                "6ded8b5d33fed47a6ada1d497378cfd58d61925efac3c80a31037648228265ef",
+                "a182148a6044a906f5a338acdaafdab63b18302f839f6bea90d2ba9c46c2be50"),
     Replacement("vfiprintf", 0x01ECC168, 0x01ECC198,
                 "a51e12df161cc3fc6deed651370fee5fac21929f6052e4396045f7fe7ef798e0",
                 "a0c44c492f5c7ce9337fcfd298a5ef2eb1cd05e5a54883cfc700bb2a30dbb6bb"),
@@ -4582,7 +4590,6 @@ LINKER_SYMBOLS = (
     "__fdlib_version = 0x01F21738;",
     "__frame_info_list = 0x01FD35D0;",
     "__g_eh_info_getter = 0x01EF6B90;",
-    "__ieee754_asinf = 0x01E9F398;",
     "__ieee754_powf = 0x01EA0250;",
     "__infinity = 0x01F21730;",
     "__main_initialized = 0x01FD3580;",
