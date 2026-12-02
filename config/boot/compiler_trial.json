@@ -612,6 +612,7 @@
     "src/boot/add_separators.c",
     "src/boot/asinf.c",
     "src/boot/asyncInit.c",
+    "src/boot/asyncPs2fioLseek.c",
     "src/boot/asyncPs2fioOpen.c",
     "src/boot/asyncPs2fioRead.c",
     "src/boot/atan2f.c",

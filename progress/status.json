@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2916,
-    "accepted_c_bytes": 151164,
+    "accepted_c_bytes": 151276,
     "accepted_functions": [
       "MEMCARD_Idle__Fv",
       "MEMCARD_Busy__Fv",
@@ -808,6 +808,7 @@
       "asyncInit",
       "asyncPs2fioOpen",
       "asyncPs2fioRead",
+      "asyncPs2fioLseek",
       "func_01EBDB10",
       "func_01EBDBB0",
       "func_01EBDC90",
@@ -1030,7 +1031,7 @@
       "__udivdi3",
       "__umoddi3"
     ],
-    "scoped_code_percent": 30.29945881
+    "scoped_code_percent": 30.3219082
   },
   "levels": {
     "placements": [
@@ -1401,8 +1402,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1020,
-      "counted_bytes": 151164,
+      "counted_matches": 1021,
+      "counted_bytes": 151276,
       "accepted_functions": [
         "MEMCARD_Idle__Fv",
         "MEMCARD_Busy__Fv",
@@ -2203,6 +2204,7 @@
         "asyncInit",
         "asyncPs2fioOpen",
         "asyncPs2fioRead",
+        "asyncPs2fioLseek",
         "func_01EBDB10",
         "func_01EBDBB0",
         "func_01EBDC90",
@@ -2657,7 +2659,7 @@
         "table": "config/levels/bodies.tsv",
         "table_sha256": "0fc5966c7da5c67aeee18f95504fda2a0a7d12447151597d9008cc1fe041b411",
         "sources_table": "config/levels/body_sources.tsv",
-        "sources_table_sha256": "cb86f54b71e19beee3f45863d3d487ceade10966f58756e6817b67652dc2ee68",
+        "sources_table_sha256": "6aee87f294d8b39dc79c615dda4a604134fa09bc5825d2c5d2fb6e6525526d28",
         "placements": 83508,
         "unique_sources": 65682,
         "placement_bytes": 10544308,
@@ -2763,11 +2765,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "cf638a73b5cd0e8f0ceb2cdeea6d1ff45c41fa5d770729409fd194ea24e8dc92",
-    "per_source_cflags": "279cea7533ce6f8e909a3d927cc737edb0da30937b21b752155bf3edc52ba29d",
+    "compiler_profile": "fe6b99eac22c2f0a16a905a39d3fd63aada4d18222a6bea9bfa0c9a12d8c2f77",
+    "per_source_cflags": "148cb523b3ce4cc08256bfdd7e3945614327a39c56326f0ab3b8445ce98fdad0",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "a4b4a845791b998aac0343016c10d92a5d8331ceccc4fe959f1c32b250761ff7",
+    "accepted_boot_c_sources_lf": "c145c5b06659b7d45881609b5c5a7bc9c7f5f3d0041145e36320ea257b88fbc4",
     "level_compiler_profile": "2bc2f38caeba3f0802c751b951bfbb41d4b78299137759c1a8723faacbd47203",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",
