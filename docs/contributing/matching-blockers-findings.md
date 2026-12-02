@@ -3393,6 +3393,21 @@ The full pinned reconstruction reproduces all 21 USA modules.
 The complete comparison checks 83,098 body placements and
 20,331 named import sites with zero differences.
 
+The USA class initialization and removal callbacks cover six distinct
+registered roles. BoltController resets its resource state. ClankRamTorso,
+EnemySawTorso and ClankSpikeTorso call their own resource setup routines and
+the shared torso initializer in the original order. BlitzGunShot releases
+its initialized particle record, and CrossbowGun clears its linked object's
+field through the accepted setter.
+
+The reviewed registration slots establish 48 placements. The isolated links
+check the packed callback pointers, the called C functions and the original
+named imports. The six C definitions cover 216 distinct compiled bytes.
+
+The full pinned reconstruction reproduces all 21 USA modules.
+The complete comparison checks 83,146 body placements and
+20,331 named import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte
