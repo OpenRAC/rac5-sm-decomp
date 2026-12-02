@@ -628,6 +628,9 @@
     "src/boot/fread.c",
     "src/boot/free.c",
     "src/boot/fstat.c",
+    "src/boot/func_01E64CE0.c",
+    "src/boot/func_01E65C28.c",
+    "src/boot/func_01E65F20.c",
     "src/boot/func_01E66AC8.c",
     "src/boot/func_01E66B28.c",
     "src/boot/func_01E66BD8.c",
@@ -635,6 +638,16 @@
     "src/boot/func_01E66CB8.c",
     "src/boot/func_01E66D18.c",
     "src/boot/func_01E66F80.c",
+    "src/boot/func_01E67288.c",
+    "src/boot/func_01E6C368.c",
+    "src/boot/func_01E70228.c",
+    "src/boot/func_01E72078.c",
+    "src/boot/func_01E73E28.c",
+    "src/boot/func_01E75228.c",
+    "src/boot/func_01E86EA8.c",
+    "src/boot/func_01E8B098.c",
+    "src/boot/func_01E8DC50.c",
+    "src/boot/func_01E8E458.c",
     "src/boot/func_01E9AD00.c",
     "src/boot/func_01E9AD58.c",
     "src/boot/func_01E9AE08.c",
@@ -1359,5 +1372,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1042
+  "expected_objects": 1055
 }

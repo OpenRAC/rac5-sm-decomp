@@ -541,6 +541,19 @@ separately verified zero alignment words. It preserves the existing
 loader call alias and the original module list binding. The complete
 boot gate checks the new owners in the USA ELF.
 
+#### USA boot static initialization (2 December 2026)
+
+Thirteen constructor leaves have different registered wrapper calls,
+constructor-list entries and 16-byte destinations. The USA boot
+symbols and .sndata entries identify each wrapper independently.
+Their compiled guards preserve the priority equality and the
+nonzero initialization test.
+
+Each isolated pair reproduces the 56-byte body and the 32-byte
+accepted wrapper with its original call alias. All thirteen wrapper
+objects retain their accepted hashes. The 728 compiled bytes cover
+thirteen functions with separate storage at their original addresses.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
