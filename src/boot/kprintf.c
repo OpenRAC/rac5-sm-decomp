@@ -5,8 +5,10 @@ typedef void *va_list;
 
 extern int DIntr(void);
 extern int EIntr(void);
-extern int func_01ED25A8(int (*put)(void), void *ctx, unsigned int limit, const char *fmt, void *args);
-extern int func_01ED32E8(void);
+typedef int (*FormatOutput)(void *context, unsigned int *remaining, int ch);
+
+extern int func_01ED25A8(FormatOutput, void *, unsigned int, const char *, void *);
+extern int func_01ED32E8(void *context, unsigned int *remaining, int ch);
 
 void kprintf(const char *fmt, ...) {
     va_list ap;
