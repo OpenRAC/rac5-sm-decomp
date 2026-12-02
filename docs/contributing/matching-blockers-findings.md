@@ -3424,6 +3424,14 @@ object supplies both the text and the table. The pinned compiler and
 SN linker reproduce the 35 predicate placements and 6,688 linked
 table bytes. Only the 220 unique compiled function bytes count as C code.
 
+A panel-slot predicate and the FRONTEND startup mode dispatcher extend this
+check to 21 placements and 860 additional table bytes. Both tables have a
+single owner and all packed case pointers stay within their function.
+The dispatcher returns the saved mode result, which its original caller
+discards. Correcting the caller's declaration preserves its accepted object
+hash. The complete USA gate compares all 21 modules and their named import
+calls. The two new bodies contribute 668 unique C bytes.
+
 The full pinned reconstruction reproduces all 21 USA modules.
 The complete comparison checks 83,098 body placements and
 20,331 named import sites with zero differences.
