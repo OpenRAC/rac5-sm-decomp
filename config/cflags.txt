@@ -1789,3 +1789,7 @@ src/boot/func_01EBFBD8.c  prodg2953 -O2 -G0
 src/boot/func_01EB9760.c  gnu-ee-trial -O2 -G0
 src/boot/func_01EBA0E0.c  gnu-ee-trial-divpad -O2 -G0
 src/boot/func_01E66BD8.c  gnu-ee-trial -O2 -G0
+src/boot/func_01EC2620.c  sdk991111 as=ee-sdk -O2 -G0
+src/boot/func_01EC4F28.c  sdk991111 -O2 -G0
+src/boot/func_01ED52F8.c  sdk991111 -O2 -G0
+src/boot/sceIoctl2.c  sdk991111 -O2 -G0

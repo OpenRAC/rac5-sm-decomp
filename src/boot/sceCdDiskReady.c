@@ -19,7 +19,7 @@ extern Type1 D_01FDDE90;
 extern int D_01FDDED0;
 extern int _sceCd_rcmdrdata[];
 extern int scePrintf();
-extern int cmd_sem_init();
+extern void cmd_sem_init(void);
 extern int PollSema();
 extern int SignalSema();
 extern int sceSifInitRpc();

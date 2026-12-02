@@ -48,7 +48,7 @@ extern unsigned char fs_rpc_result[];  /* 0x01FE6580 */
 extern char sceStdioDreadSemaName[];   /* 0x01F27980 */
 
 extern struct FsIob *get_iob(int fd);
-extern void _sceFsWaitS(int);
+extern int _sceFsWaitS(int);
 extern int ReadQueueStatus(void);
 extern int CreateSema(struct SemaParam *);
 extern int DeleteSema(int);
