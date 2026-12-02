@@ -7,7 +7,7 @@ extern void func_0186A0(void *p, float f);
 extern void func_0186D0(int n);
 extern void func_0186E0(float f);
 extern void func_0186F0(void *p);
-extern void func_070018(void *p, void *buf, int id);
+extern void func_070018(void *p, float *buf, int id);
 extern void func_1378D0(void *p, void *buf);
 
 void func_162A20(Obj *o)
@@ -24,7 +24,7 @@ void func_162A20(Obj *o)
 void func_162A88(Obj *o)
 {
     Ext *e;
-    int buf[4];
+    float buf[4];
     e = o->ext;
     if (o->kind == 6) {
         if (e->done == 0) {
