@@ -575,6 +575,25 @@ registrations and the single capacity check for each pair of points.
 Thirty-nine corrected accepted sources reproduce their complete objects
 and the original links for all covered placements.
 
+#### Boot terminal, memory-card and SIF state helpers (2 December 2026)
+
+Two terminal ring bodies initialize the capacity, count and cursors
+and advance the write cursor with its original equality wrap. The
+accepted terminal initializer now uses a ring pointer and retains
+its previous object.
+
+Three memory-card dispatcher helpers clear the slot statuses or set
+the request detail and substate. The single-player and multiplayer
+paths preserve the same original named setter with arguments zero
+and one.
+
+Two SIF routines release a request and select the next response-ring
+packet. The release preserves flags outside the busy bit and the ring
+keeps the original signed remainder. The corrected accepted bind
+caller preserves its object and its three named release calls.
+Independent USA links cover 332 bytes across the seven functions
+and five separately checked alignment words.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
