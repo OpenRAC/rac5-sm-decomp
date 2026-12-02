@@ -472,6 +472,16 @@ read and exclude that position from the copied length. The gate checks
 their independent caller roles, the layout word following the inverse
 sine and the complete USA ELF.
 
+#### Multiplayer menu updates and actor state (2 December 2026)
+
+The multiplayer menu input handler and descriptor update callback each
+have five reviewed USA placements. The actor state transition owns a
+48-byte compiler-emitted switch table. The local call and data controls
+preserve the original bindings, and five corrected declarations keep their
+accepted caller objects byte-identical. The three distinct bodies account
+for 1,500 unique C bytes and 5,164 placed bytes. The complete USA gate
+checks the named imports, table contents and all 21 module images.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
