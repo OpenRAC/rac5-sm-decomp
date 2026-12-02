@@ -1,7 +1,9 @@
-/* LEVEL_18:0x1750B8 -- placement copy of LEVEL_16_171F30.c: runs the handler on the linked word of every flagged, active 0x80-byte record of an object's record table. */
+/* LEVEL_18:0x1750B8 -- placement copy of LEVEL_16_171F30.c: runs the handler on the linked draw object of every flagged, active 0x80-byte record of an object's record table. */
+typedef struct RenderObject RenderObject;
+
 typedef struct Link {
     char pad00[4];
-    int w04;
+    RenderObject *object;
 } Link;
 
 typedef struct Info {
@@ -27,7 +29,7 @@ typedef struct Obj {
     int count;
 } Obj;
 
-extern void func_149790(int a, int b);
+extern void func_149790(RenderObject *object, int entryIndex);
 
 void func_1750B8(Obj *o)
 {
@@ -39,7 +41,7 @@ void func_1750B8(Obj *o)
     for (; p != end; p++) {
         if (p->flags & 1) {
             if (p->active != 0) {
-                func_149790(p->link->w04, p->info->b36);
+                func_149790(p->link->object, p->info->b36);
             }
         }
     }
