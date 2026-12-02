@@ -12,7 +12,7 @@ typedef struct {
 } fio_handle_t;
 
 extern fio_handle_t ps2fio_dev_table[16];
-extern void ps2fioFreeHandle(int);
+extern int ps2fioFreeHandle(int);
 
 int ps2fioClosePartition(unsigned int idx)
 {

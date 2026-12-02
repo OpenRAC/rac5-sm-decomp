@@ -672,9 +672,14 @@
     "src/boot/func_01EBA0E0.c",
     "src/boot/func_01EBA218.c",
     "src/boot/func_01EBA318.c",
+    "src/boot/func_01EBAF00.c",
     "src/boot/func_01EBAF60.c",
+    "src/boot/func_01EBB118.c",
     "src/boot/func_01EBB8C0.c",
     "src/boot/func_01EBB920.c",
+    "src/boot/func_01EBB960.c",
+    "src/boot/func_01EBDB10.c",
+    "src/boot/func_01EBDBB0.c",
     "src/boot/func_01EBEC68.c",
     "src/boot/func_01EBECA8.c",
     "src/boot/func_01EBECE8.c",
@@ -688,6 +693,7 @@
     "src/boot/func_01EC1338.c",
     "src/boot/func_01EC14C8.c",
     "src/boot/func_01EC1998.c",
+    "src/boot/func_01EC1A20.c",
     "src/boot/func_01EC2620.c",
     "src/boot/func_01EC4F28.c",
     "src/boot/func_01EC4FA8.c",
@@ -1384,5 +1390,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1067
+  "expected_objects": 1073
 }

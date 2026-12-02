@@ -660,6 +660,23 @@ original callback slots and named imports. The multiplayer installer
 keeps its original address symbol. The reviewed accepted declarations
 preserve their complete objects and linked ranges.
 
+#### Boot HDD paths, handles and power-off callbacks (2 December 2026)
+
+The path append and directory scan preserve the original slash pool,
+path updates, signed handle release and 64-bit total. A recursive error
+retains the original early return. The owner ranges include two verified
+alignment words separate from the compiled bodies.
+
+The original power-off startup and teardown retain the thread and
+semaphore fields and named callback registration. Five accepted handle
+callers keep their complete objects after correcting the discarded
+release result. The measured Ps2EeAs variants remain covered by the
+existing qualified pins.
+
+The directory identifier helper preserves the original version suffix and
+trailing-dot checks and their separate length calls. Its named suffix
+binding and four-byte alignment agree with the pinned retail range.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

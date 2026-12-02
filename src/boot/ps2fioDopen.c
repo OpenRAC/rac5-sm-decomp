@@ -3,7 +3,7 @@
 typedef struct fio_dev_s fio_dev_t;
 struct fio_dev_s {
     unsigned int pad00[18];             /* +0x00 */
-    int (*dopen)(int);                  /* +0x48 */
+    int (*dopen)(const char *);                  /* +0x48 */
 };
 
 typedef struct {
@@ -13,13 +13,13 @@ typedef struct {
 } fio_handle_t;
 
 extern fio_handle_t ps2fio_handles[16];
-extern fio_dev_t *ps2fio_get_handle(int);
+extern fio_dev_t *ps2fio_get_handle(const char *);
 extern int ps2fioAllocHandle(void);
-extern void ps2fioFreeHandle(int);
+extern int ps2fioFreeHandle(int);
 
-int ps2fioDopen(int dev)
+int ps2fioDopen(const char *path)
 {
-    fio_dev_t *d = ps2fio_get_handle(dev);
+    fio_dev_t *d = ps2fio_get_handle(path);
     fio_handle_t *h;
     int idx;
     int r;
@@ -31,7 +31,7 @@ int ps2fioDopen(int dev)
     idx = ps2fioAllocHandle();
     h = &ps2fio_handles[idx];
     h->dev = d;
-    r = d->dopen(dev);
+    r = d->dopen(path);
     if (r < 0) {
         ps2fioFreeHandle(idx);
         return r;
