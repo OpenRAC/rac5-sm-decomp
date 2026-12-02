@@ -3150,6 +3150,43 @@ The full pinned reconstruction reproduces all 21 USA modules.
 The complete comparison checks 82,829 body placements and
 20,281 named import sites with zero differences.
 
+Seven sources cover 52 USA placements and 2,156 unique compiled bytes.
+The two Metalis actor updates share their sources with Dayni Moon. Their
+location-specific calls are resolved through independent accepted helper
+placements. The multiplayer options callback uses two data roles confirmed
+by accepted controls before the packed HI16/LO16 references are applied.
+The linker checks each recorded call or data reference and keeps the
+named-import checks in force.
+[Actor floor update](../../src/levels/shared/LEVEL_04_16F990.c),
+[predictive sweep](../../src/levels/shared/LEVEL_04_1DD8C0.c),
+[options callback](../../src/levels/shared/LEVEL_16_125030.c)
+
+The two ray projection wrappers use the same slab test at twenty placements
+each. An independent accepted caller identifies the slab-test entry at each
+placement. Its call consumes eight pointer arguments and a live floating-point
+distance. Passing that distance explicitly in the twenty accepted callers
+keeps their compiled objects unchanged. The second wrapper scales the box
+extents before the call.
+[Ray projection](../../src/levels/shared/LEVEL_01_11BFC8.c),
+[projection with scaled extents](../../src/levels/shared/LEVEL_01_11C068.c),
+[accepted caller](../../src/levels/01_pokitaru/LEVEL_01_11C280.c)
+
+The 348-byte Rykan V contact callback uses the verified positional-sound
+preset pointer and voice-handle contract. The accepted positional-sound
+helper and preset fallback retain their pinned objects after updating
+their declarations. The 868-byte Giant Clank contact body uses the
+compact transform and its callers inspect the low byte of the result.
+The unchanged source links 844 bytes under the default and GNU EE trial
+routes. The established division-padding route reproduces the complete body at both placements,
+including the two named square-root calls in each placement.
+[Rykan V callback](../../src/levels/02_rykan_v/LEVEL_02_0380B8.c),
+[positional-sound helper](../../src/levels/02_rykan_v/LEVEL_02_0872A0.c),
+[Giant Clank contact](../../src/levels/15_giant_clank_metalis/LEVEL_15_0D7930.c)
+
+The full pinned reconstruction reproduces all 21 USA modules.
+The complete comparison checks 82,881 body placements and
+20,285 named import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte

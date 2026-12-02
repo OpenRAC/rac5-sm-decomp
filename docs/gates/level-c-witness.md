@@ -98,6 +98,30 @@ names, with one file per placement where the address differs, and the original
 batch source is named in a header comment. The byte comparison proves each
 renamed source exactly like the others.
 
+### Placement-local C symbols
+
+The [local call table](../../config/levels/local_c_calls.tsv) binds an
+address-named call through accepted C controls. Each row names the reference
+and local sources and gives the body-relative call sites. With callee
+controls, the local address comes from the callee's accepted placement.
+With caller controls, the row also names a symbol and call offset in the
+accepted caller. Its compiled object must call that symbol at the recorded
+offset, and the module's packed relocation must agree. The C controls
+must match after normalizing their symbol addresses.
+
+The [local data table](../../config/levels/local_c_data.tsv) records the
+data names used by an independent accepted control in each module. The table
+selects the corresponding reference in otherwise equivalent C. The gate
+checks that the compiled controls use the selected data names in HI16/LO16
+relocations. The reviewed local control name supplies the address.
+
+For either table the candidate object must use the reviewed symbol at
+the associated packed relocation sites. Named module imports and exports
+keep their existing resolution. The gate compares every linked body byte
+and the complete module hashes as before. Isolated replays use the same
+bindings for recorded sources and include those inputs in their cache
+checks.
+
 **A body that carries an absolute address is not portable.** The twelve-byte
 bodies of the shape `lui $v0,hi / jr $ra / sw $a0,lo($v0)` exist at dozens
 of placements, and the retail spells the address differently at each of them:

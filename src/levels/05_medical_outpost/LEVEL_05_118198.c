@@ -3,7 +3,7 @@ typedef struct {
     float x, y, z;
 } Vec3;
 
-extern int func_117660(float *res, float *pos, Vec3 *negative, float *pt, Vec3 *scaled, Vec3 *v0, Vec3 *v1, Vec3 *v2);
+extern int func_117660(float *res, float *pos, Vec3 *negative, float *pt, Vec3 *scaled, Vec3 *v0, Vec3 *v1, Vec3 *v2, float best);
 
 int func_118198(float *res, float *pos, float best, float scale, float *pt, Vec3 *dir, Vec3 *v0, Vec3 *v1, Vec3 *v2)
 {
@@ -16,5 +16,5 @@ int func_118198(float *res, float *pos, float best, float scale, float *pt, Vec3
     scaled.x = scale * dir->x;
     scaled.y = scale * dir->y;
     scaled.z = scale * dir->z;
-    return func_117660(res, pos, &negative, pt, &scaled, v0, v1, v2);
+    return func_117660(res, pos, &negative, pt, &scaled, v0, v1, v2, best);
 }

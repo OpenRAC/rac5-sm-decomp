@@ -1,0 +1,171 @@
+"""Checks for reviewed local calls through the strict level resolver."""
+
+from __future__ import annotations
+
+import csv
+import struct
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from level_c_gate import resolved_body_mapping  # noqa: E402
+from level_local_symbols import (DATA_FIELDS, DATA_FORMAT, FIELDS, FORMAT, CallBinding,
+                                 check_call_controls, read_local_calls, read_local_data)  # noqa: E402
+from rel import HEADER, RELOCATION  # noqa: E402
+
+
+class LocalCallTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.row = {"module": "LOCAL.REL", "source": "caller.c", "offset": 0x130, "size": 32}
+        self.symbol = "func_000080"
+        self.obj = {
+            "text": struct.pack("<I", 3 << 26),
+            "symbols": [{"name": self.symbol, "shndx": 0, "bind": 1}],
+            "relocs": [{"offset": 0, "type": 4, "sym": 0, "addend": 0}],
+        }
+        self.module = bytearray(0x200)
+        header = [0] * 15
+        header[1], header[13] = 0x180, 0x190
+        HEADER.pack_into(self.module, 0, *header)
+        struct.pack_into("<I", self.module, self.row["offset"], (3 << 26) | (0xA0 // 4))
+        struct.pack_into("<BI", self.module, 0x190, 2, self.row["offset"])
+        self.calls = {("LOCAL.REL", "caller.c"): [CallBinding(self.symbol, 0xA0, (0,))]}
+
+    def resolve(self, imports=None, calls=None):
+        return resolved_body_mapping(
+            self.row, self.obj, "unused", bytes(self.module), 0x180,
+            imports or {}, {}, {}, source_calls=self.calls if calls is None else calls)
+
+    def test_targets_come_from_reviewed_call_and_preserve_default(self) -> None:
+        self.assertEqual(self.resolve(calls={})[0], {self.symbol: 0x80})
+        self.assertEqual(self.resolve(), ({self.symbol: 0xA0},
+                                          {self.symbol: "qualified-local-c-call"}))
+        struct.pack_into("<I", self.module, self.row["offset"], (3 << 26) | (0xB0 // 4))
+        with self.assertRaisesRegex(ValueError, "pinned packed relocation"):
+            self.resolve()
+
+    def test_rejects_imports_named_sites_and_object_addends(self) -> None:
+        with self.assertRaisesRegex(ValueError, "collides"):
+            self.resolve(imports={self.symbol: 0})
+        self.obj["relocs"][0]["addend"] = 4
+        with self.assertRaisesRegex(ValueError, "object relocations"):
+            self.resolve()
+        self.obj["relocs"][0]["addend"] = 0
+        struct.pack_into("<I", self.module, 8, 1)
+        RELOCATION.pack_into(self.module, 0x180, self.row["offset"], 4, 0)
+        with self.assertRaisesRegex(ValueError, "pinned packed relocation"):
+            self.resolve()
+
+    def test_table_checks_control_source_and_site_bounds(self) -> None:
+        rows = [self.row, dict(self.row, module="REF.REL"),
+                {"module": "REF.REL", "source": "reference.c", "offset": 0x80, "size": 8},
+                {"module": "LOCAL.REL", "source": "local.c", "offset": 0xA0, "size": 8}]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "reference.c").write_text("int func_000080(void) { return 3; }\n", encoding="utf-8")
+            local = root / "local.c"
+            local.write_text("/* Placement. */ int func_0000A0(void) { return 3; }\n", encoding="utf-8")
+            path = root / "calls.tsv"
+
+            def write_table(sites):
+                with path.open("w", encoding="utf-8", newline="") as file:
+                    file.write(FORMAT + "\n")
+                    writer = csv.writer(file, delimiter="\t", lineterminator="\n")
+                    writer.writerow(FIELDS)
+                    writer.writerow(["LOCAL.REL", "caller.c", self.symbol, "REF.REL",
+                                     "reference.c", "local.c", "", "", sites])
+
+            write_table("0x0")
+            self.assertEqual(read_local_calls(path, rows, root), self.calls)
+            write_table("0x20")
+            with self.assertRaisesRegex(ValueError, "sites"):
+                read_local_calls(path, rows, root)
+            write_table("0x0")
+            local.write_text("int func_0000A0(void) { return 4; }\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "controls differ"):
+                read_local_calls(path, rows, root)
+
+    def test_accepted_caller_anchors_its_compiled_packed_call(self) -> None:
+        local_symbol = "func_0000A0"
+        rows = [self.row, dict(self.row, module="REF.REL"),
+                {"module": "REF.REL", "source": "reference.c", "offset": 0x110, "size": 16},
+                {"module": "LOCAL.REL", "source": "local.c", "offset": 0x150, "size": 16}]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path, name in (("reference.c", self.symbol), ("local.c", local_symbol)):
+                (root / path).write_text(f"int control(void) {{ return {name}(); }}\n", encoding="utf-8")
+            table = root / "calls.tsv"
+            table.write_text(FORMAT + "\n" + "\t".join(FIELDS) + "\n" + "\t".join(
+                ["LOCAL.REL", "caller.c", self.symbol, "REF.REL", "reference.c", "local.c",
+                 "0x4", local_symbol, "0x0"]) + "\n", encoding="utf-8")
+            calls = read_local_calls(table, rows, root)
+        struct.pack_into("<I", self.module, 0x154, (3 << 26) | (0xA0 // 4))
+        struct.pack_into("<BI", self.module, 0x195, 2, 0x154)
+        control = {"text": struct.pack("<II", 0, 3 << 26),
+                   "symbols": [{"name": local_symbol}],
+                   "relocs": [{"sym": 0, "offset": 4, "type": 4, "addend": 0}]}
+        check_call_controls(calls, {"local.c": (Path("local.o"), control, "digest")})
+        self.assertEqual(self.resolve(calls=calls)[0], {self.symbol: 0xA0})
+        struct.pack_into("<I", self.module, 0x154, (3 << 26) | (0xB0 // 4))
+        with self.assertRaisesRegex(ValueError, "accepted caller control"):
+            self.resolve(calls=calls)
+        control["relocs"][0]["addend"] = 4
+        with self.assertRaisesRegex(ValueError, "does not reference"):
+            check_call_controls(calls, {"local.c": (Path("local.o"), control, "digest")})
+
+    def test_data_links_require_paired_packed_fixups_and_reviewed_target(self) -> None:
+        symbol = "D_000150"
+        row = dict(self.row, offset=0x100)
+        module = bytearray(0x200)
+        header = [0] * 15
+        header[1], header[13] = 0x180, 0x190
+        HEADER.pack_into(module, 0, *header)
+        struct.pack_into("<II", module, row["offset"], 0x3C020000, 0x24420160)
+        struct.pack_into("<BIBI", module, 0x190, 1, 0x100, 0, 0x104)
+        obj = {"symbols": [{"name": symbol, "shndx": 0, "bind": 1}],
+               "relocs": [{"offset": offset, "type": kind, "sym": 0, "addend": 0}
+                          for offset, kind in ((0, 5), (4, 6))]}
+        key = row["module"], row["source"]
+        def resolve(target):
+            data = {key: [(symbol, target, "ref.c", "local.c", "D_000160")]}
+            return resolved_body_mapping(row, obj, "unused", bytes(module),
+                                         0x140, {}, {}, {}, source_data=data)
+        self.assertEqual(resolve(0x160), ({symbol: 0x160}, {symbol: "qualified-local-c-data"}))
+        with self.assertRaisesRegex(ValueError, "LO16 differs"):
+            resolve(0x164)
+        obj["relocs"][1]["type"] = 4
+        with self.assertRaisesRegex(ValueError, "HI16 and LO16"):
+            resolve(0x160)
+
+    def test_data_control_requires_corresponding_named_role(self) -> None:
+        rows = [self.row, dict(self.row, module="REF.REL"),
+                {"module": "REF.REL", "source": "reference.c", "offset": 0x80, "size": 8},
+                {"module": "LOCAL.REL", "source": "local.c", "offset": 0xA0, "size": 8}]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            code = "extern int {}; extern int {}; int g(void) {{ return {} - {}; }}"
+            ref = ("D_000150", "D_000154")
+            local = ("D_000160", "D_000164")
+            (root / "reference.c").write_text(code.format(*ref, *ref), encoding="utf-8")
+            (root / "local.c").write_text(code.format(*local, *local), encoding="utf-8")
+            path = root / "data.tsv"
+
+            def table(symbol):
+                with path.open("w", encoding="utf-8", newline="") as file:
+                    file.write(DATA_FORMAT + "\n")
+                    writer = csv.writer(file, delimiter="\t", lineterminator="\n")
+                    writer.writerow(DATA_FIELDS)
+                    writer.writerow(["LOCAL.REL", "caller.c", ref[0], "REF.REL",
+                                     "reference.c", "local.c", symbol])
+                return read_local_data(path, rows, root)
+
+            self.assertEqual(table(local[0])[("LOCAL.REL", "caller.c")][0][:2], (ref[0], 0x160))
+            with self.assertRaisesRegex(ValueError, "data role differs"):
+                table(local[1])
+
+
+if __name__ == "__main__":
+    unittest.main()

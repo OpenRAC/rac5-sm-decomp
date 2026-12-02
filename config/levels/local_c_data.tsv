@@ -1,0 +1,10 @@
+# format: rac5-local-c-data-v1
+module	caller_source	symbol	reference_module	reference_control	local_control	local_symbol
+LEVEL_17.REL	src/levels/shared/LEVEL_16_125030.c	D_001BD3F8	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/17_multiplayer_02/LEVEL_17_1245D8.c	D_001B09F0
+LEVEL_17.REL	src/levels/shared/LEVEL_16_125030.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/17_multiplayer_02/LEVEL_17_1245D8.c	D_001950B4
+LEVEL_18.REL	src/levels/shared/LEVEL_16_125030.c	D_001BD3F8	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/18_multiplayer_03/LEVEL_18_123C68.c	D_001BE878
+LEVEL_18.REL	src/levels/shared/LEVEL_16_125030.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/18_multiplayer_03/LEVEL_18_123C68.c	D_001A2F34
+LEVEL_19.REL	src/levels/shared/LEVEL_16_125030.c	D_001BD3F8	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/19_multiplayer_04/LEVEL_19_125518.c	D_001BE570
+LEVEL_19.REL	src/levels/shared/LEVEL_16_125030.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/19_multiplayer_04/LEVEL_19_125518.c	D_001A2C34
+LEVEL_20.REL	src/levels/shared/LEVEL_16_125030.c	D_001BD3F8	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/20_multiplayer_lobby/LEVEL_20_0F6CB0.c	D_0011FA98
+LEVEL_20.REL	src/levels/shared/LEVEL_16_125030.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/20_multiplayer_lobby/LEVEL_20_0F6CB0.c	D_00104194
