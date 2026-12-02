@@ -1363,7 +1363,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 05_medical_outpost	LEVEL_05_02E720	fragment	92	1	0	0	0	1			
 05_medical_outpost	LEVEL_05_075DD8	function	1112	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_076230	function	3172	1	0	1	0	1			
-05_medical_outpost	LEVEL_05_076E98	function	40	1	0	1	0	1			
+05_medical_outpost	LEVEL_05_076E98	function	40	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_076E98.c		
 05_medical_outpost	LEVEL_05_07A520	function	48	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_07A520.c		
 05_medical_outpost	LEVEL_05_081460	function	820	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_081460.c		
 05_medical_outpost	LEVEL_05_082010	fragment	20	1	0	0	0	1			
@@ -1586,7 +1586,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 06_challax	LEVEL_06_16E278	function	12	1	1	1	1	1	src/levels/06_challax/LEVEL_06_16E278.c		
 06_challax	LEVEL_06_17C570	function	484	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17C570.c		
 06_challax	LEVEL_06_17C760	function	788	1	0	1	0	1			
-06_challax	LEVEL_06_17CA78	function	144	1	0	1	0	1			
+06_challax	LEVEL_06_17CA78	function	144	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17CA78.c		
 06_challax	LEVEL_06_17DE30	function	292	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17DE30.c		
 06_challax	LEVEL_06_17DF58	function	68	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17DF58.c		
 06_challax	LEVEL_06_17E108	function	216	1	0	1	0	1			
@@ -1652,7 +1652,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 06_challax	LEVEL_06_1860B0	function	856	1	0	1	0	1			
 06_challax	LEVEL_06_186408	function	228	1	0	1	0	1			
 06_challax	LEVEL_06_1864F0	function	588	1	0	1	0	1			
-06_challax	LEVEL_06_186740	function	520	1	0	1	0	1			
+06_challax	LEVEL_06_186740	function	520	1	1	1	1	1	src/levels/06_challax/LEVEL_06_186740.c		
 06_challax	LEVEL_06_186948	function	80	1	1	1	1	1	src/levels/06_challax/LEVEL_06_186948.c		
 06_challax	LEVEL_06_186998	function	184	1	1	1	1	1	src/levels/06_challax/LEVEL_06_186998.c		
 06_challax	LEVEL_06_186A50	function	1676	1	0	1	0	1			
@@ -1963,7 +1963,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 07_dreamtime	LEVEL_07_1C32D0	function	60	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1C330C	function	44	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1C3338	fragment	92	1	0	0	0	1			
-07_dreamtime	LEVEL_07_1C3398	function	148	1	0	1	0	1			
+07_dreamtime	LEVEL_07_1C3398	function	148	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1C3398.c		
 07_dreamtime	LEVEL_07_1C3468	function	44	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1C3468.c		
 07_dreamtime	LEVEL_07_1C34B8	function	200	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1C34B8.c		
 07_dreamtime	LEVEL_07_1C3580	function	392	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1C3580.c		
@@ -2016,7 +2016,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 08_dayni_moon	LEVEL_08_16E858	function	616	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_16E858.c		
 08_dayni_moon	LEVEL_08_16EAC0	function	552	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_16ECE8	function	72	1	0	1	0	1			
-08_dayni_moon	LEVEL_08_16ED30	function	152	1	0	1	0	1			
+08_dayni_moon	LEVEL_08_16ED30	function	152	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_16ED30.c		
 08_dayni_moon	LEVEL_08_16EDC8	function	220	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_16EED0	function	32	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_16EFC0	function	156	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_16EFC0.c		
@@ -2942,7 +2942,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_1AB118	function	192	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1AB118.c		
 10_quodrona	LEVEL_10_1AB1D8	function	60	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1AB1D8.c		
 10_quodrona	LEVEL_10_1AC630	function	88	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1AC630.c		
-10_quodrona	LEVEL_10_1AC860	function	44	1	0	1	0	1			
+10_quodrona	LEVEL_10_1AC860	function	44	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1AC860.c		
 10_quodrona	LEVEL_10_1AC890	function	548	1	0	1	0	1			
 10_quodrona	LEVEL_10_1B20A0	function	248	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1B20A0.c		
 10_quodrona	LEVEL_10_1B2198	fragment	4	1	0	0	0	1			
@@ -3110,7 +3110,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_0F5768	function	224	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0F5768.c		
 15_giant_clank_metalis	LEVEL_15_0F5848	function	1488	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_0F5E18	fragment	160	1	0	0	0	1			
-15_giant_clank_metalis	LEVEL_15_0F5EB8	function	60	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_0F5EB8	function	60	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0F5EB8.c		
 15_giant_clank_metalis	LEVEL_15_0F5EF8	function	80	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F5EF8.c		MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F5F68	function	72	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F5F68.c		MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F5FD0	function	72	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F5FD0.c		MOBYS/GCS/GCS.cpp
@@ -3871,7 +3871,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_1704F0	function	100	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_1704F0.c		
 16_multiplayer_01	LEVEL_16_1706F8	function	256	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_1707F8	function	112	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_1707F8.c		
-16_multiplayer_01	LEVEL_16_170868	function	364	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_170868	function	364	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_170868.c		
 16_multiplayer_01	LEVEL_16_172AE0	function	460	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_172CB0	function	360	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_172CB0.c		
 16_multiplayer_01	LEVEL_16_177320	function	688	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_177320.c		
