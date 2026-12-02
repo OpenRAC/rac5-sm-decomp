@@ -19,6 +19,7 @@ from boot_assembly import (DATA_SECTIONS, ROOT, TEXT_SIZE, TEXT_START,
                            render_data, text_words, verify_load_image)
 from compare_boot_slice import compare
 from elf import inspect_elf
+from level_body_link import defined_functions, read_object
 from r5900_assembly import (ASSEMBLER_SHA256, LINKER_SHA256, check_tool,
                             render_assembly, run_tool)
 from c_source_policy import require_c_source
@@ -1004,6 +1005,12 @@ ACCEPTED_SOURCES = frozenset({
     "ExpandBundleSizes",
     "func_01E81230",
     "func_01E636E0",
+    "WAD_DecompCallback__FPUc",
+    "func_01E9C530",
+    "sceSifRegisterRpc",
+    "func_01ED5380",
+    "func_01ED9080",
+    "LoadExecPS2",
 })
 
 
@@ -1052,6 +1059,7 @@ class Replacement:
     # wide-character state, for instance): the object's .data is placed at the
     # measured retail base and its bytes are checked before the body is used.
     data: int | None = None
+    terminal_jump: str | None = None
 
 
 def object_digest_matches(item: Replacement, observed: str,
@@ -1255,7 +1263,7 @@ REPLACEMENTS = (
                 "e76ac8baacc8bc70ba384ab2d3e5292a5de63c6e08720714840cce8510b8e642",
                 "896518a668afe229fb02f89ea0ca59eb864597d805d863ac1cb6edff04590b43"),
     Replacement("higIoWaitAsync__FiPUi", 0x01E654C0, 0x01E654F8,
-                "9f70b0e15643144b51c15fe69e8a8a74b0c2e62b767047399c4034357bfee22a",
+                "744dccb109f351350ccb29bb7374f8dc9c6c0dac01ab10c01bef80182c58dd50",
                 "d2c9baa174b35414652f62ef691c7035275d320341f09ae7578408f090ba1d50"),
     Replacement("higIoClose__Fi", 0x01E65608, 0x01E65680,
                 "90b2fd9bc2323a0040735986053350deb8b001c235622125155640781c8e6b5f",
@@ -2212,6 +2220,9 @@ REPLACEMENTS = (
     Replacement("WAD_OffsetsToPointers__FP10WAD_HEADER", 0x01E8CA10, 0x01E8CB30,
                 "94414f7bc3b40e3ca0dddb05f633cdb29d368867dff8cb169a626e54efe05ed7",
                 "d7d8a4093222783283a8835c0bb154815d070b6a8ffe255bb12b2ba1f5377e68"),
+    Replacement("WAD_DecompCallback__FPUc", 0x01E8CB30, 0x01E8CC10,
+                "0037ea2ca5db989ec7be0fb16329e72620c49a6f851b4fc1fa4fca252ceb7b4b",
+                "37cd16bb24eb9b9fc6058d5fdcc538231490e15b8601729a1c63b86fdb8ee75c"),
     Replacement("WAD_Load__FPCcPP10WAD_HEADERPPUc", 0x01E8D030, 0x01E8D090,
                 "40b2ce547922ea67febd3e18a3812b44e35c49597bc78104df486642770e67a0",
                 "a8c2d8b200dc81a2df7abaad6bd6aa43a5f7dddd3d3c93e476045219d2fd2279"),
@@ -2237,7 +2248,7 @@ REPLACEMENTS = (
                 "04b9b10076daed0c002029c60c349dc94d951ab863c221190c965b2482d5ca33",
                 "614735b0134dd99b0affe108e104e52518a76a0d702a6dfda4620e1373f51d17"),
     Replacement("TJZIP_ParseRawDataBlock__FPPUcT0PUi", 0x01E8D780, 0x01E8D940,
-                "7981432e3c297f9c12bda69ffe31d129c490d4cdc24cd60ffe21dabce2330262",
+                "fda004f960d9023531d761fb0d4ab4e86bf1e5ca8761152c4bf11a0a4d15ad2d",
                 "1ba91d858faf24aba14405418f35139c413182bb040c7a71448d4602ed1e9141"),
     Replacement("TJZIP_Decompress__FPUcT0UiPUiT0PFPUc_PUc", 0x01E8D940, 0x01E8DB90,
                 "bbee15e8aba9b79d42565f83194a9b99bd020b28d04e8ce1a731e8559813f957",
@@ -3205,6 +3216,9 @@ REPLACEMENTS = (
     Replacement("sceGsSyncV", 0x01E9C498, 0x01E9C530,
                 "3b68a5fc08046cd25c9f1f1865a6ff23351563a2eee4bdfe16dbd1f28bbbee38",
                 "856c74ce4918c8cb75fe3125a8007196f8859c336ff32cf287ae834dee601a4e"),
+    Replacement("func_01E9C530", 0x01E9C530, 0x01E9C5D0,
+                "be1152b0799fbc94cc8d1ae0d61dc28da62acb3b9b21f099bb8be23ad9318109",
+                "5fcbe7a5b61ff16394d18f75d4b811ca7aaf9cb59b9b31bd5bbc211052a09ea9"),
     Replacement("sceGsSetDefDispEnv", 0x01E9C5E0, 0x01E9C958,
                 "89f3898ca1cfcb2320954c5fea9af972bb577c5f02383067870a55a28c4d6f0d",
                 "7d7bcfc9bab023942f9029fdd4987a851e7a29dfe66c0cd12ffdfc510be8fdd9"),
@@ -4207,6 +4221,9 @@ REPLACEMENTS = (
     Replacement("sceSifSetRpcQueue", 0x01ED47F0, 0x01ED4888,
                 "92dc88e6c60766abcf7f0a19ea0ae9ee2921c5e3856057bdb0195fa8fd3afa27",
                 "288258ceaa5fc30762fd42a74b2f04c6c18ef0eed0bfa68cdfc26e7ce38b8612"),
+    Replacement("sceSifRegisterRpc", 0x01ED4888, 0x01ED4958,
+                "73c1bdd8597b8117251b1a7822d7e3efb8d15de062f4b74167816793b0d5347c",
+                "03bb8d65c0ce6e9517f8a293afcc5ed1478ec570ec640b5ce3d3de85b565d736", terminal_jump="EIntr"),
     Replacement("sceSifRemoveRpc", 0x01ED4958, 0x01ED49F0,
                 "09889272551953a3831aeaf0d106b313600b751d91d30ce81eec726a511acc32",
                 "8a2772fc278fcd222739ce3c6c6d1956a4cbaba9a49a08b986e97aea7402f88a"),
@@ -4225,6 +4242,9 @@ REPLACEMENTS = (
     Replacement("func_01ED5350", 0x01ED5350, 0x01ED5380,
                 "e6affb016e4f0ffadfb944de8db8308594c79cb3df7670ef07204adc21dc4a16",
                 "4707fa499eab8dd35b597e071bc34ae2a156bce347e216224a82f1a53ede9fe8"),
+    Replacement("func_01ED5380", 0x01ED5380, 0x01ED5390,
+                "a44e240fd23ef9e8106e597f400bff99b8406fb7cf9849c736d9b8111f5ebd32",
+                "7de9ef6bc3d132f2fe0f7979e74918046b09c28bc0912c3a75a4c97d4e66d56d", terminal_jump="SignalSema"),
     Replacement("sceOpen", 0x01ED5718, 0x01ED59A8,
                 "226aeaa1030cbc7ef3707bef77d0fcc40f8ca23acaaacc20f5a80d0838200f60",
                 "f49975f68140d551145931ed8faa49c5300f90369afcca82cb098f6a9d055053"),
@@ -4309,6 +4329,12 @@ REPLACEMENTS = (
     Replacement("InitExecPS2", 0x01ED8E68, 0x01ED8F18,
                 "a790f424a249a49a289f2737196c475a7aa2239dc30c9375399034a7ac5aa1a5",
                 "6125fe90fa0a47c005285504415bf13f6fd7fc9822f5c0227fe28e47948e7a7d"),
+    Replacement("func_01ED9080", 0x01ED9080, 0x01ED9088,
+                "6cdb2e266aa651efb0881ebf8b39e2cf1f74829f19689dd898272eac01e5c83a",
+                "445ba2146df8551e498d56ec7fd7aeaaab55a410f636bb34fbfa7cc328870dd8", terminal_jump="InitTLB"),
+    Replacement("LoadExecPS2", 0x01ED9088, 0x01ED90D0,
+                "6d193f0bd8a9288691c00842a47b0970bd8cda92f6566186c72e2a26f6754f84",
+                "f3f0dec0e8b0f1b0b59c7d57a553c2977a413543e700728d47305641313c9274", terminal_jump="_LoadExecPS2"),
     Replacement("InitAlarm", 0x01ED9168, 0x01ED9240,
                 "f19bfd21a4f2f018c71cc9923ef1cc3d74ad9c11a3971fcdd585cffeb1f4d614",
                 "add26b43c96e55e3efdd4ae5381b9046c8c0983434b43050ff2c64ddaf37e6e1"),
@@ -5017,7 +5043,6 @@ LINKER_SYMBOLS = (
     "func_00120D40 = 0x01EC2B88;",
     "func_01E67D40 = 0x01E67D40;",
     "func_01E92B40 = 0x01E92B40;",
-    "func_01E9C530 = 0x01E9C530;",
     "func_01E9C5D0 = 0x01E9C5D0;",
     "func_01EA3A50 = 0x01EA3A50;",
     "func_01ED1808 = 0x01ED1808;",
@@ -5030,7 +5055,6 @@ LINKER_SYMBOLS = (
     "func_01ED3B90 = 0x01ED3B90;",
     "func_01ED7E98 = 0x01ED7E98;",
     "func_01ED8F68 = 0x01ED8F68;",
-    "func_01ED9080 = 0x01ED9080;",
     "func_01ED94D8 = 0x01ED94D8;",
     "func_01ED9F10 = 0x01ED9F10;",
     "func_1E644B0 = 0x01E644B0;",
@@ -5682,7 +5706,40 @@ LINKER_SYMBOLS = (
     "mult64anddiv = 0x01EB0B10;",
     "mult64andshift = 0x01EB0C40;",
     "sceMcConvertError = 0x01EC53B8;",
+    "D_01EF5CE4 = 0x01EF5CE4;",
+    "D_01EF5CE8 = 0x01EF5CE8;",
+    "D_01F20CB0 = 0x01F20CB0;",
+    "sceRead = 0x01ED5D60;",
 )
+
+
+def terminal_jump_address(item: Replacement) -> int:
+    target = item.terminal_jump
+    addresses = {owner.start for owner in REPLACEMENTS if owner.name == target}
+    for assignment in LINKER_SYMBOLS:
+        symbol, value = assignment.rstrip(";").split(" = ")
+        if symbol == target:
+            addresses.add(int(value, 16))
+    if len(addresses) != 1:
+        raise ValueError(f"{item.name}: unresolved reviewed terminal jump target {target}")
+    address, = addresses
+    if (address % 4 or not TEXT_START <= address < TEXT_START + TEXT_SIZE
+            or item.start <= address < item.end):
+        raise ValueError(f"{item.name}: terminal jump target is outside the supported range")
+    return address
+
+
+def verify_terminal_jump_object(item: Replacement, obj: dict) -> None:
+    """Require the compiler's own direct jump relocation to the reviewed name."""
+    start, size = defined_functions(obj).get(item.name, (-1, 0))
+    site = start + size - 8
+    if start != 0 or size < 8 or size > len(obj["text"]):
+        raise ValueError(f"{item.name}: missing terminal jump body in compiled object")
+    entries = [row for row in obj["relocs"] if row["offset"] == site]
+    if (len(entries) != 1 or entries[0]["type"] != 4 or entries[0]["addend"] != 0
+            or obj["symbols"][entries[0]["sym"]]["name"] != item.terminal_jump
+            or struct.unpack_from("<I", obj["text"], site)[0] != 2 << 26):
+        raise ValueError(f"{item.name}: compiled terminal jump lacks the reviewed named relocation")
 
 
 def validate_replacements() -> None:
@@ -5703,6 +5760,9 @@ def validate_replacements() -> None:
                 or not RODATA_ADDRESS <= item.pool < RODATA_ADDRESS + RODATA_SIZE)
            for item in REPLACEMENTS):
         raise ValueError("C interval pools must be 4-byte aligned inside the retail .rodata")
+    for item in REPLACEMENTS:
+        if item.terminal_jump is not None:
+            terminal_jump_address(item)
 
 
 def check_inputs(objects_dir: Path) -> None:
@@ -5719,6 +5779,8 @@ def check_inputs(objects_dir: Path) -> None:
         if not object_digest_matches(
                 item, hashlib.sha256(obj.read_bytes()).hexdigest(), profile):
             raise ValueError(f"{item.name} object differs from measured GNU EE trial")
+        if item.terminal_jump is not None:
+            verify_terminal_jump_object(item, read_object(obj))
 
 
 def split_assembly(assembly: str) -> tuple[str, str, list[str]]:

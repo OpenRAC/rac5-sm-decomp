@@ -1822,3 +1822,8 @@ src/levels/05_medical_outpost/LEVEL_05_18E720.c  -mno-check-zero-division
 src/boot/func_01E9CDB0.c  sdk991111 -O2 -G0
 src/boot/func_01EBDC90.c  prodg2953 -O2 -G0
 src/levels/shared/LEVEL_04_185488.c  -fno-gcse
+src/boot/func_01E9C530.c  sdk991111 -O2 -G0
+src/boot/sceSifRegisterRpc.c  sdk991111 -O2 -G0
+src/boot/func_01ED5380.c  sdk991111 -O2 -G0
+src/boot/func_01ED9080.c  sdk991111 -O2 -G0
+src/boot/LoadExecPS2.c  sdk991111 -O2 -G0

@@ -2,7 +2,7 @@
 
 typedef unsigned char u8;
 
-extern int (*g_pCallback)(u8 *lim);
+extern u8 *(*g_pCallback)(u8 *lim);
 extern u8 *g_pCallbackAt;
 extern unsigned g_signatureTable[];
 
@@ -19,7 +19,7 @@ void TJZIP_ParseRawDataBlock__FPPUcT0PUi(u8 **src, u8 **dst, unsigned *crc)
         *src = q;
         if (g_pCallback != 0) {
             if (g_pCallbackAt != 0 && q >= g_pCallbackAt - 0x20) {
-                g_pCallbackAt = (u8 *)g_pCallback(g_pCallbackAt);
+                g_pCallbackAt = g_pCallback(g_pCallbackAt);
             }
         }
         n = ((*src)[1] << 8) | (*src)[0];
@@ -27,7 +27,7 @@ void TJZIP_ParseRawDataBlock__FPPUcT0PUi(u8 **src, u8 **dst, unsigned *crc)
         *src = q;
         if (g_pCallback != 0) {
             if (g_pCallbackAt != 0 && q >= g_pCallbackAt - 0x20) {
-                g_pCallbackAt = (u8 *)g_pCallback(g_pCallbackAt);
+                g_pCallbackAt = g_pCallback(g_pCallbackAt);
             }
         }
     } else {
@@ -36,7 +36,7 @@ void TJZIP_ParseRawDataBlock__FPPUcT0PUi(u8 **src, u8 **dst, unsigned *crc)
         *src = q;
         if (g_pCallback != 0) {
             if (g_pCallbackAt != 0 && q >= g_pCallbackAt - 0x20) {
-                g_pCallbackAt = (u8 *)g_pCallback(g_pCallbackAt);
+                g_pCallbackAt = g_pCallback(g_pCallbackAt);
             }
         }
     }
@@ -47,7 +47,7 @@ void TJZIP_ParseRawDataBlock__FPPUcT0PUi(u8 **src, u8 **dst, unsigned *crc)
         q = *src;
         if (g_pCallback != 0) {
             if (g_pCallbackAt != 0 && q >= g_pCallbackAt - 0x20) {
-                g_pCallbackAt = (u8 *)g_pCallback(g_pCallbackAt);
+                g_pCallbackAt = g_pCallback(g_pCallbackAt);
             }
         }
         (*dst)++;

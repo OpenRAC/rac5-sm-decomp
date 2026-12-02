@@ -16,7 +16,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from boot_c_campaign import (ACCEPTED_SOURCES, REPLACEMENTS, ROOT, source_path,
+from boot_c_campaign import (ACCEPTED_SOURCES, LINKER_SYMBOLS, REPLACEMENTS, ROOT, source_path,
                              validate_replacements)
 from c_source_policy import require_c_source
 
@@ -37,9 +37,11 @@ def input_fingerprint() -> str:
         "profile_sha256": _sha(PROFILE.read_bytes()),
         "cflags_sha256": _sha(CFLAGS.read_bytes()),
         "catalogue_sha256": _sha(CATALOGUE.read_bytes()),
+        "linker_symbols": LINKER_SYMBOLS,
         "owners": [
             {"name": item.name, "start": item.start, "end": item.end,
              "source_pin": item.source_sha256, "object_pin": item.object_sha256,
+             "terminal_jump": item.terminal_jump,
              "source_sha256": _sha(source_path(item.name).read_bytes()),
              "source_location": source_path(item.name).relative_to(ROOT).as_posix()}
             for item in REPLACEMENTS
@@ -86,6 +88,12 @@ def verified_linker_alignment(row: dict, owner_end: int) -> bool:
             and row["body_end"] + padding == owner_end
             and row["next_label"] == owner_end
             and padding == (-row["body_end"]) % 8)
+
+
+def reviewed_exit(row: dict, owner) -> bool:
+    if owner.terminal_jump is None:
+        return row["exit"] == "jr_ra"
+    return row["symbol"] == owner.name and row["exit"] == "jump"
 
 
 def gate_state(gate: dict | None, fingerprint: str,
@@ -147,7 +155,7 @@ def audit(gate: dict | None = None) -> dict:
                 reasons.append("body_or_padding_outside_owner")
             if not verified_linker_alignment(row, owner.end):
                 reasons.append("padding_needs_boundary_review")
-            if row["exit"] != "jr_ra":
+            if not reviewed_exit(row, owner):
                 reasons.append("exit_needs_flow_review")
         if state != "current_exact":
             reasons.append(f"complete_gate_{state}")

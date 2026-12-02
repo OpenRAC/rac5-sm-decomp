@@ -783,6 +783,25 @@ initializer keeps its pool selection, conditional pointer dereference
 and final clear, using the measured per-source GCSE setting. Replayed
 declaration corrections preserve their accepted objects and placements.
 
+#### USA boot terminal transfers and streaming routines (2 December 2026)
+
+The RPC register function, file I/O semaphore release, TLB initialization
+wrapper and executable loader end in compiler-generated direct jumps.
+Each object provides a named final jump relocation, resolving respectively
+to `EIntr`, `SignalSema`, `InitTLB` and `_LoadExecPS2`. Separate entry
+evidence, reachable delay slots and the absence of external direct edges
+to the interiors establish the four compiled extents of 208, 12, 8 and 72
+bytes under `sdk991111`. The semaphore release owns one separately checked
+zero alignment word. The three existing semaphore aliases still resolve
+to its single entry. The observed callers discard the forwarded result.
+
+The 224-byte WAD callback preserves the original refill limit and error
+paths. The signed asynchronous wait status and byte-pointer callback
+result are measured in the accepted caller objects. The 160-byte ROMVER
+reader preserves its early failure return, one-byte reads, descriptor
+close and signed date test. The pinned read-only ROM path ignores the
+incidental third argument to the original file-open veneer.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
