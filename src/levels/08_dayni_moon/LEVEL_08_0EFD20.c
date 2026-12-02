@@ -36,7 +36,11 @@ static __inline__ void Add3(Vec3 *d, Vec3 *s)
     d->z = d->z + s->z;
 }
 
-extern Fx *D_0023F258;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0023F258;
 extern void func_09F8E0(Fx *e);
 extern int func_233E00(float v);
 
@@ -58,8 +62,8 @@ int func_0EFD20(Fx *e)
     if (m->life <= 0.0f || (m->flag != 0 && e->f18 < 0.0f)) {
         do {
             if (e != 0) {
-                if (e == D_0023F258) {
-                    D_0023F258 = 0;
+                if (e == D_0023F258.record) {
+                    D_0023F258.record = 0;
                 } else {
                     func_09F8E0(e);
                 }

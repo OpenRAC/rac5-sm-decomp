@@ -1,6 +1,10 @@
 /* LEVEL_08:0x036D20 -- placement copy of LEVEL_02_0367D0.c: walks eight pointer slots in a sub-block, releasing each one and clearing a global when it matches, then clears a flag byte. */
 
-extern int *D_0023F258;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0023F258;
 
 extern void func_09F8E0(int *address);
 
@@ -15,8 +19,8 @@ void func_036D20(char *a0)
     i = 0;
     do {
         if (*s0 != 0) {
-            if (*s0 == D_0023F258) {
-                D_0023F258 = 0;
+            if (*s0 == D_0023F258.record) {
+                D_0023F258.record = 0;
             } else {
                 func_09F8E0(*s0);
             }

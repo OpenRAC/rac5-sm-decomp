@@ -1,6 +1,6 @@
 /* LEVEL_04:0x1C7B20 -- resets the object's state byte, sets a flag bit and a float, calls the setup helper and the spawn helper with a copied vector. */
 typedef struct {
-    int v[3];
+    float v[3];
 } Vec12;
 
 struct Rec_1C7B20 {

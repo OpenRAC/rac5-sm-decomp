@@ -34,9 +34,9 @@ class LocalCallTests(unittest.TestCase):
         struct.pack_into("<BI", self.module, 0x190, 2, self.row["offset"])
         self.calls = {("LOCAL.REL", "caller.c"): [CallBinding(self.symbol, 0xA0, (0,))]}
 
-    def resolve(self, imports=None, calls=None):
+    def resolve(self, imports=None, calls=None, row=None):
         return resolved_body_mapping(
-            self.row, self.obj, "unused", bytes(self.module), 0x180,
+            self.row if row is None else row, self.obj, "unused", bytes(self.module), 0x180,
             imports or {}, {}, {}, source_calls=self.calls if calls is None else calls)
 
     def test_targets_come_from_reviewed_call_and_preserve_default(self) -> None:
@@ -80,6 +80,23 @@ class LocalCallTests(unittest.TestCase):
 
             write_table("0x0")
             self.assertEqual(read_local_calls(path, rows, root), self.calls)
+            second = dict(self.row, offset=0x160, size=16)
+            calls = read_local_calls(path, [*rows, second], root)
+            self.assertEqual(calls, self.calls)
+            site = second["offset"]
+            struct.pack_into("<I", self.module, site, (3 << 26) | (0xA0 // 4))
+            struct.pack_into("<BI", self.module, 0x195, 2, site)
+            self.assertEqual(self.resolve(calls=calls)[0], {self.symbol: 0xA0})
+            self.assertEqual(self.resolve(calls=calls, row=second)[0], {self.symbol: 0xA0})
+            struct.pack_into("<I", self.module, site, (3 << 26) | (0xB0 // 4))
+            with self.assertRaisesRegex(ValueError, "pinned packed relocation"):
+                self.resolve(calls=calls, row=second)
+            write_table("0x10")
+            with self.assertRaisesRegex(ValueError, "sites"):
+                read_local_calls(path, [*rows, second], root)
+            write_table("0x0")
+            with self.assertRaisesRegex(ValueError, "placements"):
+                read_local_calls(path, [*rows, dict(rows[-1], offset=0xB0)], root)
             write_table("0x20")
             with self.assertRaisesRegex(ValueError, "sites"):
                 read_local_calls(path, rows, root)
@@ -153,16 +170,20 @@ class LocalCallTests(unittest.TestCase):
             (root / "local.c").write_text(code.format(*local, *local), encoding="utf-8")
             path = root / "data.tsv"
 
-            def table(symbol):
+            def table(symbol, placements=rows):
                 with path.open("w", encoding="utf-8", newline="") as file:
                     file.write(DATA_FORMAT + "\n")
                     writer = csv.writer(file, delimiter="\t", lineterminator="\n")
                     writer.writerow(DATA_FIELDS)
                     writer.writerow(["LOCAL.REL", "caller.c", ref[0], "REF.REL",
                                      "reference.c", "local.c", symbol])
-                return read_local_data(path, rows, root)
+                return read_local_data(path, placements, root)
 
             self.assertEqual(table(local[0])[("LOCAL.REL", "caller.c")][0][:2], (ref[0], 0x160))
+            self.assertEqual(table(local[0], [*rows, dict(self.row, offset=0x160)]),
+                             table(local[0]))
+            with self.assertRaisesRegex(ValueError, "placement"):
+                table(local[0], [*rows, dict(rows[-1], offset=0xB0)])
             with self.assertRaisesRegex(ValueError, "data role differs"):
                 table(local[1])
 

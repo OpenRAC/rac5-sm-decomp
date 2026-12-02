@@ -7,7 +7,11 @@ struct This1E28E0 {
     unsigned char bD2;
 };
 
-extern int D_0023F258;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0023F258;
 extern void func_09F8E0(void *p);
 
 void func_209EB8(struct This1E28E0 *t)
@@ -16,8 +20,8 @@ void func_209EB8(struct This1E28E0 *t)
 
     for (i = 0; i < 4; i++) {
         if (t->arr[i] != 0) {
-            if ((int)t->arr[i] == D_0023F258) {
-                D_0023F258 = 0;
+            if ((int)t->arr[i] == (int)D_0023F258.record) {
+                D_0023F258.record = 0;
             } else {
                 func_09F8E0(t->arr[i]);
             }

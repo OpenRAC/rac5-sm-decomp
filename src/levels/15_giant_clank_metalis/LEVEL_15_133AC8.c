@@ -5,7 +5,8 @@ typedef struct {
     void (*notify)(ContactObject *, const float *, const char *, int);
     int reserved;
     int (*accept)(ContactObject *, const float *, float);
-    char pad_0C[8];
+    char pad_0C[4];
+    int (*sweep)(char *member, float *origin, float *direction, float travel, float radius);
     int (*query)(float *range, float *point, float *normal,
                  ContactObject *object, float *center, float radius);
 } Callbacks;

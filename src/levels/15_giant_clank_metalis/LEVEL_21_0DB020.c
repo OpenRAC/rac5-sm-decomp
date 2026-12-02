@@ -1,13 +1,22 @@
-/* LEVEL_21:0x0DB020 -- placement copy of LEVEL_15_0DAD88.c: forwards eight argument words and two floats to a helper with a local output buffer and reports whether it returned non-zero. */
+/* LEVEL 21:0x0DB020 -- returns whether the swept mesh lookup found a triangle. */
+typedef struct CollisionMesh CollisionMesh;
+typedef struct CollisionTriangle CollisionTriangle;
 
-int func_0DADE0(unsigned char *buf, int a, int b, int c, int d, int e, float x, float y, int f, int g,
-                int h);
+extern CollisionTriangle *func_0DADE0(float *weights, float *distance_squared,
+                                      float *hit_travel, float *hit_point,
+                                      float *origin, float *direction, float travel,
+                                      float radius, CollisionMesh *mesh,
+                                      float *matrix, float *scratch_vertices);
 
-int func_0DB020(int a, int b, int c, int d, int e, float x, float y, int f, int g, int h)
+int func_0DB020(float *distance_squared, float *hit_travel, float *hit_point,
+                float *origin, float *direction, float travel, float radius,
+                CollisionMesh *mesh, float *matrix, float *scratch_vertices)
 {
-    unsigned char buf[16];
-    int r;
+    float weights[3];
+    CollisionTriangle *triangle;
 
-    r = func_0DADE0(buf, a, b, c, d, e, x, y, f, g, h);
-    return r != 0;
+    triangle = func_0DADE0(weights, distance_squared, hit_travel, hit_point,
+                           origin, direction, travel, radius, mesh, matrix,
+                           scratch_vertices);
+    return triangle != 0;
 }

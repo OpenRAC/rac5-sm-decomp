@@ -54,15 +54,20 @@ def control_signature(path: Path, anchor: str | None = None) -> tuple[str, list[
     return normalized_control(uncommented.strip()), literals
 
 
-def unique_placements(body_rows: list[dict]) -> dict:
+def placement_indexes(body_rows: list[dict]) -> tuple[dict, dict]:
     by_source = defaultdict(list)
     for row in body_rows:
         by_source[row["module"], row["source"]].append(row)
-    return {key: rows[0] for key, rows in by_source.items() if len(rows) == 1}
+    unique = {key: rows[0] for key, rows in by_source.items() if len(rows) == 1}
+    return by_source, unique
+
+
+def unique_placements(body_rows: list[dict]) -> dict:
+    return placement_indexes(body_rows)[1]
 
 
 def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
-    placements = unique_placements(body_rows)
+    placements, controls = placement_indexes(body_rows)
     calls: dict = defaultdict(list)
     seen = set()
     with path.open(encoding="utf-8", newline="") as file:
@@ -77,11 +82,11 @@ def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
             reference_module = raw["reference_module"]
             reference_source = raw["reference_control"]
             local_source = raw["local_control"]
-            placement = placements.get((module, caller))
-            reference = placements.get((reference_module, reference_source))
-            local = placements.get((module, local_source))
+            callers = placements.get((module, caller))
+            reference = controls.get((reference_module, reference_source))
+            local = controls.get((module, local_source))
             name = CALL_SYMBOL.fullmatch(symbol)
-            if (placement is None or (reference_module, caller) not in placements
+            if (not callers or (reference_module, caller) not in placements
                     or reference is None or local is None or name is None
                     or local_source == caller or reference_source == caller
                     or reference["size"] != local["size"]):
@@ -91,8 +96,9 @@ def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
                 raise ValueError("duplicate local C call symbol")
             seen.add(key)
             sites = tuple(int(site, 0) for site in raw["reloc_offsets"].split(","))
+            caller_size = min(row["size"] for row in callers)
             if (list(sites) != sorted(set(sites))
-                    or any(site % 4 or not 0 <= site <= placement["size"] - 4 for site in sites)):
+                    or any(site % 4 or not 0 <= site <= caller_size - 4 for site in sites)):
                 raise ValueError("invalid local C call sites")
             control_offset = raw["control_call_offset"]
             local_symbol = raw["control_symbol"]
@@ -119,7 +125,7 @@ def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
 
 
 def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
-    placements = unique_placements(body_rows)
+    placements, controls = placement_indexes(body_rows)
     data: dict = defaultdict(list)
     seen = set()
     with path.open(encoding="utf-8", newline="") as file:
@@ -138,8 +144,8 @@ def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
                     or reference_module == module or source in (reference, local)
                     or (module, source) not in placements
                     or (reference_module, source) not in placements
-                    or (reference_module, reference) not in placements
-                    or (module, local) not in placements):
+                    or (reference_module, reference) not in controls
+                    or (module, local) not in controls):
                 raise ValueError("invalid local C data placement, scope or symbol")
             if control_signature(root / reference, symbol) != control_signature(root / local, local_symbol):
                 raise ValueError("local C data role differs in accepted controls")

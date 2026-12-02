@@ -613,7 +613,7 @@
       "placements": 5,
       "body_bytes": 36,
       "accepted_C_controls": 5,
-      "normalized_C_sha256": "11a4b83dfd02c837ba421de9fec0f42c43d192bee4acfe956cda98153f4e4704",
+      "normalized_C_sha256": "7ab502e13e725826b26eab4bd48a5249a005edd952d4020e45a50e6a8c484bc8",
       "caller_context_sha256": "0b295f8e422fed030b14af885f030c7a288ed41c771860df969f0dc4e3085e4c",
       "data_window_sha256": {},
       "local_callee_roles": {

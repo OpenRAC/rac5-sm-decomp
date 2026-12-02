@@ -116,7 +116,10 @@ checks that the compiled controls use the selected data names in HI16/LO16
 relocations. The reviewed local control name supplies the address.
 
 For either table the candidate object must use the reviewed symbol at
-the associated packed relocation sites. Named module imports and exports
+the associated packed relocation sites. Each control source has one
+placement in its named module. If the caller source has multiple
+placements in a module, every placement must use the same reviewed target
+and pass the relocation checks at its own address. Named module imports and exports
 keep their existing resolution. The gate compares every linked body byte
 and the complete module hashes as before. Isolated replays use the same
 bindings for recorded sources and include those inputs in their cache

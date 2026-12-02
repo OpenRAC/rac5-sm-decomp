@@ -1,11 +1,12 @@
 /* LEVEL_15:0x1068E8 -- builds the scene: loads the two tables, resets the head and the sub-records, fills the voice and slot arrays and finishes with the common setup. */
 struct Link;
+struct CollisionMesh;
 
 typedef struct {
     int w0;
     int w4;
     char pad_08[0x0C];
-    int w14;
+    struct CollisionMesh *mesh;
     char pad_18[0x1C];
 } Rec;
 
@@ -23,7 +24,8 @@ typedef struct {
     char obj[0x18];
     char sub[0xB0];
     char src[0x0C];
-    int w_F0[3];
+    int w_F0[2];
+    struct CollisionMesh *mesh;
     Voice voices[9];
 } Scene;
 
@@ -59,7 +61,7 @@ void func_1068E8(void)
     func_029480(D_002ED948.obj, 0xFFFFFFFF, 0xFFFFFFFF, 0);
     func_029468(D_002ED948.obj);
     func_0294D8(D_002ED948.sub, cur->w4, 0xFFFF);
-    D_002ED948.w_F0[2] = cur->w14;
+    D_002ED948.mesh = cur->mesh;
     func_13B130(D_002ED948.src, (char *)cur);
     for (i = 0; i < 1; i++) {
         char *data = D_0016FC48 + i * 0x10;

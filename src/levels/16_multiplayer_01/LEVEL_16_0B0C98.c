@@ -15,7 +15,7 @@ extern int func_0A50B0(int a);
 extern void func_018B98(int a, int b);
 extern int func_0ABF08(int a);
 extern void func_0BAA40(int a);
-extern int func_022890(int s, int a);
+extern int func_022890(unsigned int s, int a);
 extern int func_0228B8(int s, int a);
 extern int func_022070(int s, int a);
 extern void func_0B0BD8(void);

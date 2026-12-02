@@ -25,7 +25,11 @@ struct Part {
     struct Motion m_30;
 };
 
-extern struct Part *D_00155718;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_00155718;
 
 extern void func_088500(struct Part *p);
 extern int func_14A630(float f);
@@ -44,8 +48,8 @@ void func_0CF050(struct Part *o)
     m = &o->m_30;
     if ((short) --m->h_0C <= 0) {
         if (o != 0) {
-            if (o == D_00155718) {
-                D_00155718 = 0;
+            if (o == D_00155718.record) {
+                D_00155718.record = 0;
             } else {
                 func_088500(o);
             }

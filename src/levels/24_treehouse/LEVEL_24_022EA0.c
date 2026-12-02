@@ -7,7 +7,7 @@ extern int D_001C4C44;
 extern struct Slot *func_022400(int slot, int y);
 extern int func_022CF0(int index, int apply);
 extern int func_0251C8(int id);
-extern void func_0252B0(unsigned int a, int c, int d);
+extern int func_0252B0(unsigned int a, int c, int d);
 
 int func_022EA0(unsigned int a, int b, int c, int d)
 {

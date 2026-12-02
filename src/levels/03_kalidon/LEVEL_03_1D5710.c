@@ -1,14 +1,18 @@
 /* LEVEL_03:0x1D5710 -- placement copy of LEVEL_01_1BFF20.c: releases a table of resource handles. */
 typedef struct { int *h0, *h1; int *a[5]; } Tab;
 typedef struct { char pad0[0x58]; Tab *tab; } Obj;
-extern int *D_0020EA18;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0020EA18;
 extern void func_0975C8(int *h);
 
 static inline void release(int **slot)
 {
     if (*slot) {
-        if (*slot == D_0020EA18)
-            D_0020EA18 = 0;
+        if (*slot == D_0020EA18.record)
+            D_0020EA18.record = 0;
         else
             func_0975C8(*slot);
         *slot = 0;
@@ -28,8 +32,8 @@ void func_1D5710(Obj *o)
         release(p);
     h = t->h1;
     while (h) {
-        if (h == D_0020EA18)
-            D_0020EA18 = 0;
+        if (h == D_0020EA18.record)
+            D_0020EA18.record = 0;
         else
             func_0975C8(h);
         t->h1 = 0;

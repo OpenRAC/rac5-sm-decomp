@@ -34,14 +34,18 @@ struct Limits_0746D8 {
     unsigned int items;
 };
 
-extern void *D_0023F258;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0023F258;
 extern void func_09F8E0(void *a0);
 
 static __inline__ void Release(void *p)
 {
     if (p != 0) {
-        if (p == D_0023F258) {
-            D_0023F258 = 0;
+        if (p == D_0023F258.record) {
+            D_0023F258.record = 0;
         } else {
             func_09F8E0(p);
         }
