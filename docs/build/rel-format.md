@@ -102,3 +102,20 @@ runtime-verified images in ignored local storage. This does **not** establish
 function boundaries, sizes, shared-function identities, or a matching build.
 The linked boot's related symbol table and an unresolved frontend import are
 described in [`boot-symbols.md`](boot-symbols.md).
+
+## Shared parser checks with Secret Agent Clank
+
+The synthetic SNR2 tests run without disc data. Use the same input cases
+against the parser in a local checkout of either project:
+
+```sh
+python tests/test_rel.py -v
+python tests/test_rel.py -v --parser-tools /path/to/rac-sac-decomp/tools
+```
+
+The SAC parser at [`685efd2`](https://github.com/OpenRAC/rac-sac-decomp/tree/685efd29727d03c6a62bc9bf73861f83e62d37f2)
+passes the nine RAC5 cases. They cover named relocation indexes and addends,
+the packed stream, HI16/LO16 pairing when site addresses move backwards,
+and rejection of malformed inputs. These tests cover the parser interface.
+Runtime relocation, module layouts and symbol resolution still need their
+own target-specific evidence.
