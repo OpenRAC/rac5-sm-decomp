@@ -531,6 +531,16 @@ uses the reviewed local teardown, allocator, registration and pool
 bindings. The eight reconciled producer sources preserve their accepted
 objects. The ten distinct bodies have eleven reviewed placements.
 
+#### Boot module loader and fixups (2 December 2026)
+
+Ten contiguous bodies validate the module header, search symbol records,
+and apply the original relocation and fixup operations. The signed
+addends, unsigned short keys and active-byte updates retain their
+original roles. The joint link reproduces 2,192 bytes of C and six
+separately verified zero alignment words. It preserves the existing
+loader call alias and the original module list binding. The complete
+boot gate checks the new owners in the USA ELF.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
