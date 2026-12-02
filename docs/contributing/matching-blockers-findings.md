@@ -3354,6 +3354,17 @@ The full pinned reconstruction reproduces all 21 USA modules.
 The complete comparison checks 83,063 body placements and
 20,331 named import sites with zero differences.
 
+Three state predicates use compiler-generated jump tables. Packed HI16/LO16
+relocations identify the single owned table for each placement, and
+each packed case target stays inside its validated function. The same
+object supplies both the text and the table. The pinned compiler and
+SN linker reproduce the 35 predicate placements and 6,688 linked
+table bytes. Only the 220 unique compiled function bytes count as C code.
+
+The full pinned reconstruction reproduces all 21 USA modules.
+The complete comparison checks 83,098 body placements and
+20,331 named import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte
