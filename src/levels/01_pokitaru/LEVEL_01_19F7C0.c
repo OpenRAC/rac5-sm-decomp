@@ -53,7 +53,7 @@ extern int func_027680(int a);
 extern int func_0276F0(int a);
 extern float func_07CC28(Obj *o, int idx);
 extern int func_081D90(Vec4 *a, Vec4 *b, Obj *o);
-extern void func_095270(Entry *e, Node *n, Vec4 *a, Vec4 *b, unsigned int fl);
+extern void func_095270(Entry *e, unsigned short *handle, Vec4 *a, Vec4 *b, unsigned int fl);
 
 static __inline__ int isFar(Vec4 *a, Vec4 *b)
 {
@@ -109,7 +109,7 @@ int func_19F7C0(Obj *o)
     if (func_081D90(&p0, &p1, o)) {
         far = isFar(&p0, &p1);
         n->b_03 = far;
-        func_095270(&D_0022F6F8[far], n, &p0, &p1, fl);
+        func_095270(&D_0022F6F8[far], &n->h_00, &p0, &p1, fl);
     }
     o->flags_64 |= 0x1000000;
     o->b_77 = 0x32;

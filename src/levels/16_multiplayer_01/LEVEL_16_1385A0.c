@@ -28,8 +28,10 @@ typedef struct {
     unsigned char b70;
 } Outer;
 typedef struct { char pad0[0x68]; } T;
-typedef struct {
-    int w[0x34 / 4];
+typedef struct RegistrarOwner RegistrarOwner;
+typedef struct CrabActorConfig {
+    char pad00[0x30];
+    RegistrarOwner *registrar_owner;
 } B;
 typedef struct {
     char pad0[0x54];
@@ -37,10 +39,16 @@ typedef struct {
     Outer *out;
 } O;
 extern T D_001DE3F8[];
-extern char D_00137E10[];
-extern char D_00139C70[];
+typedef struct RegistrarTarget RegistrarTarget;
+typedef RegistrarTarget *(*RegistrarGetTarget)(void *actor);
+typedef void (*RegistrarTransition)(void *actor);
+
+extern RegistrarTarget *get_target(void *actor) __asm__("D_00137E10");
+extern void func_139C70(void *actor) __asm__("D_00139C70");
 extern void func_085E58(T *t, A *a, V3 *p, V3 *q, unsigned f);
-extern unsigned char func_14AF78(int a0, O *o, B *b, char *s, char *t, float f12, float f13);
+extern int func_14AF78(RegistrarOwner *owner, void *actor, void *config,
+                       RegistrarGetTarget get_target, RegistrarTransition transition,
+                       float first, float second);
 
 static __inline__ void vadd(V3 *d, V3 *s, V3 *t)
 {
@@ -82,7 +90,7 @@ void func_1385A0(O *o)
     k = a->b20;
     a->b3 = k;
     func_085E58(&D_001DE3F8[k], a, &p, &q, f | a->h22);
-    if (b->w[12] != 0) {
-        out->b70 = func_14AF78(b->w[12], o, b, D_00137E10, D_00139C70, 0.6f, 1.0f);
+    if (b->registrar_owner != 0) {
+        out->b70 = func_14AF78(b->registrar_owner, o, b, get_target, func_139C70, 0.6f, 1.0f);
     }
 }

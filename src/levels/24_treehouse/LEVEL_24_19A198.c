@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_24:0x19A198 -- looks the object's resource up in the table at +0x30; when found, queues the effect sound, and once the sound call reports success fires the effect request with the object's byte (+0x45). */
 extern char D_00201040[];
 
@@ -5,7 +7,8 @@ extern int func_07E278(int id, char *table);
 extern int func_127FB0(int id);
 extern void func_0AED38(void *arg0, void *arg1, void *arg2, void *arg3);
 extern int func_0AE8C8(void);
-extern void func_0244A0(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3);
+extern void func_0244A0(int a0, int a1, int a2, MovieCompletion completion, MovieCompletion secondary,
+                        void *context, int t2, int t3);
 
 void func_19A198(char *object)
 {

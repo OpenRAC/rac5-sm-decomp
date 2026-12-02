@@ -61,7 +61,17 @@ typedef struct {
 } Runtime;
 
 typedef struct {
-    unsigned char reserved_00[0x58];
+    float f[16];
+} Block;
+
+typedef struct {
+    Block b;
+    char pad[16];
+} Row;
+
+typedef struct {
+    Row matrix_row;
+    unsigned char reserved_50[8];
     Runtime *runtime;
 } Actor;
 
@@ -69,13 +79,14 @@ extern int D_001D04A0;
 extern Tuning D_001CECD0[];
 extern Region D_001DE3F8[];
 
-extern void func_016CE8(void *actor);
+extern void func_016CE8(Row *dst);
 extern void func_16FB28(void *actor, int state);
 extern void func_085E58(Region *region, Query *query, Vec3 *min, Vec3 *max,
                         unsigned int flags);
 
-void func_170868(Actor *actor)
+void func_170868(void *arg)
 {
+    Actor *actor = arg;
     Runtime *runtime = actor->runtime;
     Query *query = &runtime->query;
     LinkedActor *owner;
@@ -85,7 +96,7 @@ void func_170868(Actor *actor)
     unsigned int flags;
     unsigned char region;
 
-    func_016CE8(actor);
+    func_016CE8(&actor->matrix_row);
     func_16FB28(actor, 1);
     runtime->distance = D_001CECD0[D_001D04A0 - 16].distance;
     owner = query->owner;

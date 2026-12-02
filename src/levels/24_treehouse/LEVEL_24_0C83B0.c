@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_24:0x0C83B0 -- placement copy of LEVEL_01_0CEA68.c: menu input handler: on cancel or confirm plays the cue and changes the global state, on select plays the cue for the highlighted entry, arms the swirl effect for entry kinds 5/0/2, starts the entry's action; otherwise passes the pad bits on, then refreshes the entry's item. */
 struct Rec {
     char pad0[0xD4];
@@ -21,8 +23,9 @@ extern int func_0AF8B0(int index);
 extern int func_0B63E8(void);
 extern void func_018E18(int state, int arg);
 extern void func_0BE020(void);
-extern void func_0244A0(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3);
-extern void func_0C8918(void);
+extern void func_0244A0(int a0, int a1, int a2, MovieCompletion completion, MovieCompletion secondary,
+                        void *context, int t2, int t3);
+extern void func_0C8918(void *context);
 extern int func_0B2F38(char *o, int arg);
 extern int func_129B70(int idx, int val);
 
@@ -57,7 +60,7 @@ void func_0C83B0(void)
             if (D_001C4B51 != 0) {
                 func_0BE020();
             }
-            func_0244A0(ent->w4, ent->w8, 0, (int)func_0C8918, 0, 0, -1, 0);
+            func_0244A0(ent->w4, ent->w8, 0, func_0C8918, 0, 0, -1, 0);
         } else {
             func_0AF8B0(0xC);
         }

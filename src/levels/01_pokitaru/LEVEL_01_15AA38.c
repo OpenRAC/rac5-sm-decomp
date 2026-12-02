@@ -42,7 +42,7 @@ extern int func_15C960(void *context);
 extern int func_030CF8(float f, void *owner, Obj *o, char *tbl, int one);
 extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 extern void func_095858(Rec68 *r, unsigned int index);
-extern void func_095270(Rec68 *r, Proxy *p, Vec3 *lo, Vec3 *hi, unsigned int bits);
+extern void func_095270(Rec68 *r, unsigned short *handle, Vec3 *lo, Vec3 *hi, unsigned int bits);
 
 static __inline__ void Add3(Vec3 *d, float *a, float *b)
 {
@@ -100,5 +100,5 @@ void func_15AA38(Obj *obj)
         st->proxy.id = 0xFFFF;
     }
     p->b3 = nb;
-    func_095270(&D_0022F6F8[nb], p, &lo, &hi, fl);
+    func_095270(&D_0022F6F8[nb], &p->id, &lo, &hi, fl);
 }

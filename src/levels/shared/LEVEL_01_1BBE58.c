@@ -35,7 +35,8 @@ typedef struct {
 } BeamOwner;
 
 typedef struct {
-    char pad00[3];
+    unsigned short handle;
+    char pad02;
     unsigned char registered_pool;
     BeamOwner *owner;
     Vec3 start;
@@ -70,7 +71,7 @@ extern PoolEntry D_0022F6F8[];
 extern void func_07C670(BeamActor *actor, int notify);
 extern int func_16CDE8(BeamTable *table, BeamActor *actor, int extra,
                       float near_distance, float far_distance);
-extern void func_095270(PoolEntry *pool, BeamState *state,
+extern void func_095270(PoolEntry *pool, unsigned short *handle,
                         Vec3 *start, Vec3 *end, unsigned int flags);
 
 static __inline__ void add_position(Vec3 *out, const Vec3 *offset,
@@ -126,5 +127,5 @@ void func_1BBE58(void *object)
 
     pool = state->pool;
     state->registered_pool = pool;
-    func_095270(&D_0022F6F8[pool], state, &start, &end, style | state->style);
+    func_095270(&D_0022F6F8[pool], &state->handle, &start, &end, style | state->style);
 }

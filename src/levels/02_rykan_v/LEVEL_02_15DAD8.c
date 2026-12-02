@@ -18,8 +18,9 @@ extern int func_06FC18(G *g);
 extern void func_08E718(int a);
 extern void func_15D640(O *o, int a);
 extern void func_160770(O *o, int a);
-extern int func_138860(int a);
-extern void func_0BBDB8(void *a, void *b, void *c, void *d);
+extern char *func_138860(int a);
+extern void func_0BBDB8(int mode, const char *text, const char *secondary,
+                        void *arg3);
 
 void func_15DAD8(O *o)
 {
@@ -44,7 +45,7 @@ void func_15DAD8(O *o)
             func_15D640(o, 1);
             func_160770(o, 0);
         } else {
-            func_0BBDB8(0, (void *)func_138860(0x2EE), 0, 0);
+            func_0BBDB8(0, func_138860(0x2EE), 0, 0);
         }
     }
 }

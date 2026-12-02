@@ -65,8 +65,9 @@ extern void SND_StartSoundThread__Fv(void);
 extern void func_017530(Node *a, char *b, Node *c, char *d, float f0, float f1, float f2, float f3,
                         float f4, float f5, float f6, float f7, float f8);
 extern void func_0BBD10(void *value);
-extern int func_138860(int a);
-extern void func_0BBDB8(void *a, void *b, void *c, void *d);
+extern char *func_138860(int a);
+extern void func_0BBDB8(int mode, const char *text, const char *secondary,
+                        void *arg3);
 extern int func_08E8B8(int a);
 extern long long func_0ADC40(void);
 extern void func_08E718(int a);
@@ -106,7 +107,7 @@ int func_1BB180(Obj *o)
                 func_0BBD10(0);
                 s->b4e = 0;
             }
-            func_0BBDB8(0, (void *)func_138860(0x24B), 0, 0);
+            func_0BBDB8(0, func_138860(0x24B), 0, 0);
             if (!(func_08E8B8(2) & 0x1000))
                 return 1;
             if (func_0ADC40())

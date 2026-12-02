@@ -219,3 +219,11 @@ LEVEL_07.REL	src/levels/shared/LEVEL_01_142F00.c	func_0EAB50	LEVEL_01.REL	src/le
 LEVEL_08.REL	src/levels/shared/LEVEL_01_142F00.c	func_0EAB50	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0EAB50.c	src/levels/08_dayni_moon/LEVEL_08_0F55C0.c			0x38
 LEVEL_09.REL	src/levels/shared/LEVEL_01_142F00.c	func_0EAB50	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0EAB50.c	src/levels/09_inside_clank/LEVEL_09_0E6A30.c			0x38
 LEVEL_23.REL	src/levels/shared/LEVEL_01_142F00.c	func_0EAB50	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0EAB50.c	src/levels/23_skyboard_challax/LEVEL_23_0DE860.c			0x38
+LEVEL_08.REL	src/levels/shared/LEVEL_04_07AA70.c	func_09A948	LEVEL_04.REL	src/levels/04_metalis/ENGINE/par/PAR_UnitDestroy__FPv_LEVEL_04.c	src/levels/08_dayni_moon/ENGINE/par/PAR_UnitDestroy__FPv_LEVEL_08.c			0x38
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17AEE0.c	func_1E77A8	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1E77A8.c	src/levels/08_dayni_moon/LEVEL_08_20F378.c			0xC
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17C210.c	func_1E77A8	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1E77A8.c	src/levels/08_dayni_moon/LEVEL_08_20F378.c			0xC
+LEVEL_08.REL	src/levels/shared/LEVEL_04_1C55C0.c	func_08FE08	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_138BC8.c	src/levels/08_dayni_moon/LEVEL_08_13DC80.c	0x34	func_094C30	0x8c
+LEVEL_08.REL	src/levels/shared/LEVEL_04_1C55C0.c	func_09A948	LEVEL_04.REL	src/levels/04_metalis/ENGINE/par/PAR_UnitDestroy__FPv_LEVEL_04.c	src/levels/08_dayni_moon/ENGINE/par/PAR_UnitDestroy__FPv_LEVEL_08.c			0x68
+LEVEL_24.REL	src/levels/shared/LEVEL_04_07AA70.c	func_09A948	LEVEL_04.REL	src/levels/04_metalis/ENGINE/par/PAR_UnitDestroy__FPv_LEVEL_04.c	src/levels/24_treehouse/ENGINE/par/PAR_UnitDestroy__FPv_LEVEL_24.c			0x38
+LEVEL_24.REL	src/levels/shared/LEVEL_04_1C55C0.c	func_08FE08	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_138BC8.c	src/levels/24_treehouse/LEVEL_24_122248.c	0x34	func_085D50	0x8c
+LEVEL_24.REL	src/levels/shared/LEVEL_04_1C55C0.c	func_09A948	LEVEL_04.REL	src/levels/04_metalis/ENGINE/par/PAR_UnitDestroy__FPv_LEVEL_04.c	src/levels/24_treehouse/ENGINE/par/PAR_UnitDestroy__FPv_LEVEL_24.c			0x68

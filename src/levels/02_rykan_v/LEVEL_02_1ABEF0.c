@@ -10,8 +10,9 @@ extern void func_003170(G *g, int a, float f);
 extern void func_0038B8(char *p, int a, int b, float f);
 extern void func_082F58(O *o, int a);
 
-void func_1ABEF0(O *o)
+void func_1ABEF0(void *context)
 {
+    O *o = context;
     P *p = o->p;
     G *g;
     if (((int *)p)[4] > 0)

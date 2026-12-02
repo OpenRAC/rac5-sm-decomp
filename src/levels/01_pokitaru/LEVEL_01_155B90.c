@@ -69,7 +69,7 @@ typedef struct {
 extern Obj D_0022F6F8[];
 extern Fx *D_0020740C;
 extern void func_095858(Obj *o, unsigned int index);
-extern void func_095270(Obj *o, State *s, Vec3 *a, Vec3 *b, unsigned int flags);
+extern void func_095270(Obj *o, unsigned short *handle, Vec3 *a, Vec3 *b, unsigned int flags);
 extern void func_0809D0(void *obj, void *rec, int e, int f, int g, int h, int i, int j, float a, float b, float c, float d);
 extern void func_028688(int key);
 
@@ -133,7 +133,7 @@ void func_155B90(Actor *a, int mode)
         u = v | s->h22;
         Release(&D_0022F6F8[s->set], &s->slot);
         s->set = set;
-        func_095270(&D_0022F6F8[set], s, &p0, &p1, u);
+        func_095270(&D_0022F6F8[set], &s->slot, &p0, &p1, u);
     } else {
         Spawn(a, D_0020740C);
     }

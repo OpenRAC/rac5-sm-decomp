@@ -4,14 +4,16 @@
  */
 struct Ent;
 
-typedef struct {
-    unsigned char unknown[0x58];
+struct Target {
+    char pad0[0x30];
+    float pos[4];
+    char pad40[0x18];
     unsigned char *data;
-} CallbackActor;
+};
 
 extern void func_20F0F0(struct Ent *state, int next_state);
 
-void func_16EED0(CallbackActor *actor, int next_state)
+void func_16EED0(struct Target *target, int next_state)
 {
-    func_20F0F0((struct Ent *)(actor->data + 0x48), next_state);
+    func_20F0F0((struct Ent *)(target->data + 0x48), next_state);
 }

@@ -34,7 +34,7 @@ struct QuodronaPoseActor {
     St *f58;
 };
 extern char D_0022F4A8[];
-extern int func_1E1988(O *o, char *p);
+extern int func_1E1988(void *object, char *spawn_data);
 extern B *func_145C48(O *o);
 extern void func_1A9248(O *actor);
 extern void func_1E2FB0(void);

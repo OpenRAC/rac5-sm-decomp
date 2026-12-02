@@ -1,22 +1,24 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_24:0x0BDEC0 -- placement copy of LEVEL_01_0C45F8.c: clears a byte, copies two globals into two others, then calls the seven-argument constructor with the table, four global values, the callback and a byte. */
 extern int D_001D1034;
 extern int D_001D1038;
 extern unsigned char D_001D103D;
-extern int D_001D1040;
-extern int D_001D1044;
+extern MovieCompletion D_001D1040;
+extern void *D_001D1044;
 extern int D_001D1048;
 extern unsigned char D_001D104C;
 extern int D_001C4B58;
 extern int D_001C4B5C;
 extern unsigned char D_001D102C;
 extern char D_002F5310[];
-extern void func_0BDE10(void);
-extern void func_024460(char *, int, int, char *, int, int, int);
+extern void func_0BDE10(void *context);
+extern void func_024460(char *, int, MovieCompletion, MovieCompletion, void *, int, int);
 
 void func_0BDEC0(void)
 {
     D_001D102C = 0;
     D_001C4B58 = D_001D1034;
     D_001C4B5C = D_001D1038;
-    func_024460(D_002F5310, D_001D103D, D_001D1040, (char *)func_0BDE10, D_001D1044, D_001D1048, D_001D104C);
+    func_024460(D_002F5310, D_001D103D, D_001D1040, func_0BDE10, D_001D1044, D_001D1048, D_001D104C);
 }

@@ -12,7 +12,8 @@ typedef struct {
     unsigned flags;
 } C;
 typedef struct {
-    char pad0[3];
+    unsigned short handle;
+    char pad2;
     unsigned char b3;
     C *c;
     V3 v8;
@@ -38,7 +39,7 @@ typedef struct {
     A *a;
 } O;
 extern T D_00249EF8[];
-extern void func_098368(T *t, A *a, V3 *p, V3 *q, unsigned f);
+extern void func_098368(T *t, unsigned short *handle, V3 *p, V3 *q, unsigned f);
 extern int func_177C68(Obj *self, Owner *owner, int extra, float f10, float f14);
 extern void func_1D1CD0(O *o);
 
@@ -79,7 +80,7 @@ void func_1D1CD0(O *o)
         f |= 0x400;
     k = a->b20;
     a->b3 = k;
-    func_098368(&D_00249EF8[k], a, &p, &q, f | a->h22);
+    func_098368(&D_00249EF8[k], &a->handle, &p, &q, f | a->h22);
     a->b78 = func_177C68(b->self, (Owner *)o, (int)b->f4, 0.5f, 1.0f);
     b->w4C = 0;
 }

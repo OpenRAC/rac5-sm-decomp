@@ -1,21 +1,23 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_06:0x0BEF78 -- placement copy of LEVEL_01_0C4678.c: copies a block of saved settings into the active settings. */
 extern unsigned char D_001E2DE5;
-extern int D_001E2E6C;
+extern MovieCompletion D_001E2E6C;
 extern int D_001E2DD8;
 extern int D_001E2DEC;
-extern int D_001E2E68;
-extern int D_001E2E70;
+extern MovieCompletion D_001E2E68;
+extern void *D_001E2E70;
 extern int D_001E2DDC;
 extern unsigned char D_001E2DD4;
 extern unsigned char D_001E2DD2;
 extern unsigned char D_001E2DD5;
-extern int D_001EF2B0;
+extern MovieCompletion D_001EF2B0;
 extern int D_001EF2B4;
 extern int D_001EF2B8;
 extern unsigned char D_001EF2BC;
 extern unsigned char D_001EF2BD;
-extern int D_001EF2C0;
-extern int D_001EF2C4;
+extern MovieCompletion D_001EF2C0;
+extern void *D_001EF2C4;
 extern int D_001EF2C8;
 extern unsigned char D_001EF2CC;
 extern char D_003161D0[];

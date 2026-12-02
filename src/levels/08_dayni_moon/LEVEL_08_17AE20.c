@@ -1,10 +1,13 @@
 /* LEVEL_08:0x17AE20 -- placement copy of LEVEL_04_16FA78.c: steers a homing pickup: moves it along its direction at the current speed, re-aims the direction at the target with a smoothing factor, and fires the arrival callback when it is within range. */
 extern float sqrtf(float x);
 
-typedef struct Target {
+struct Target {
     char pad0[0x30];
     float pos[4];
-} Target;
+    char pad40[0x18];
+    unsigned char *data;
+};
+typedef struct Target Target;
 
 typedef struct Homing {
     float dir[3];

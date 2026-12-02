@@ -1,3 +1,5 @@
+struct Target;
+
 /* LEVEL_08:0x16E858 -- per-frame update of a timed effect object: counts its timers down, runs the effect's follow-up calls, and reports the elapsed time to the camera and the sound hook. */
 typedef struct Obj Obj;
 
@@ -57,9 +59,9 @@ extern float func_0849E8(Obj *o);
 extern float func_084A18(Obj *o);
 extern void func_0BC650(int a, int b, float f0, float f1);
 extern int func_1FAB38(int cell, Obj *o);
-extern int func_1FABB8(int cell, Obj *o, void *cb, int v);
+extern int func_1FABB8(char *record, struct Target *target, void (*arrive)(struct Target *, int), int mode);
 extern void func_20EE98(void *a, Obj *o, int cell, float t);
-extern void func_16EED0(void);
+extern void func_16EED0(struct Target *target, int mode);
 
 void func_16E858(Obj *o)
 {
@@ -101,6 +103,6 @@ void func_16E858(Obj *o)
     }
     if (g->f_96C < g->f_970)
         func_1FAB38(cell->w_00, o);
-    func_1FABB8(cell->w_00, o, (void *)func_16EED0, *((unsigned char *)p + 0x71));
+    func_1FABB8((char *)cell->w_00, (struct Target *)o, func_16EED0, *((unsigned char *)p + 0x71));
     func_20EE98((char *)p + 0x48, o, cell->w_00, *(float *)p);
 }

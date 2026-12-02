@@ -21,7 +21,8 @@ extern void func_0B6F00(void);
 extern void func_0B6BD0(void);
 extern void func_0B6D88(void);
 extern void func_0B8BA8(int a, int b, float x, float y);
-extern void func_0BBDB8(int a, void *b, void *c, int d);
+extern void func_0BBDB8(int mode, const char *text, const char *secondary,
+                        void *arg3);
 extern void func_0B53B8(unsigned int a, unsigned int b, float f);
 extern void func_0BC3A0(void);
 extern void func_0BD888(void);

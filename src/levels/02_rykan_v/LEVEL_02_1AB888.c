@@ -36,8 +36,9 @@ extern void func_019B20(Obj *o, int a, int b);
 extern int func_027E90(unsigned int a, int b);
 extern void func_018B08(void);
 
-void func_1AB888(Obj *o)
+void func_1AB888(void *context)
 {
+    Obj *o = context;
     Part *p = o->part;
 
     if (p->res != 0) {
