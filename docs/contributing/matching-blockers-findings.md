@@ -419,6 +419,19 @@ sizes and occupancy field offsets. The directory array converter uses the
 same status and record layout as its accepted callee. The complete pinned
 boot gate checks the entry points, object hashes and full USA ELF.
 
+#### Boot split-radix transforms (2 December 2026)
+
+Eleven distinct C bodies cover the real-transform dispatcher, coefficient
+table initialization, forward and backward complex dispatch, and specialized
+small transforms. The original callers and helper bindings establish the
+single-precision ABI, transform direction, scratch layout and table ranges.
+The matching C owns 2,696 compiled bytes. The complete pinned boot gate
+checks each span and reproduces the USA ELF.
+
+The coefficient and direction paths were cross-checked against the public
+split-radix reference. The package version and attribution are listed in
+[the third-party source notices](../../THIRD_PARTY_NOTICES.md#takuya-ooura-fft-reference).
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
