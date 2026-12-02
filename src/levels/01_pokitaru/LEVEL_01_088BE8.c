@@ -1,5 +1,5 @@
 /* LEVEL_01:0x088BE8 -- calls a guard, then a helper with a record field when it is set. */
-extern int func_088BA8(char *record);
+extern int func_088BA8(void *object);
 extern unsigned int func_088B88(char *object);
 
 int func_088BE8(char *record)

@@ -7,7 +7,7 @@ typedef struct {
 
 extern int func_07CAB8(Obj *obj, int mode);
 extern int func_15C960(void *context);
-extern void func_15C260(Obj *obj, int state, unsigned char value);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 
 void func_15A7B8(Obj *obj)
 {

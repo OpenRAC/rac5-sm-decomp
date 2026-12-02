@@ -14,9 +14,11 @@ typedef struct {
     unsigned char b70;
 } Slot;
 
+typedef struct RegistrarOwner RegistrarOwner;
+
 typedef struct {
     char pad00[0x30];
-    int w30;
+    RegistrarOwner *owner;
 } Link;
 
 typedef struct {
@@ -26,10 +28,10 @@ typedef struct {
 } Obj;
 
 extern Pool D_001DE3F8[];
-extern int func_06FB50(Obj *o, int flag);
+extern int func_06FB50(void *actor, int mode);
 extern void func_13A1E0(float f, Obj *o);
 extern void func_086440(Pool *o, unsigned int index);
-extern void func_14B0E0(int a, int b);
+extern void func_14B0E0(RegistrarOwner *owner, int index);
 
 static __inline__ void Release(Pool *pool, unsigned short *h)
 {
@@ -49,6 +51,6 @@ void func_139280(Obj *o)
         link = o->link;
         func_13A1E0(1.0f, o);
         Release(&D_001DE3F8[slot->pool], &slot->handle);
-        func_14B0E0(link->w30, slot->b70);
+        func_14B0E0(link->owner, slot->b70);
     }
 }

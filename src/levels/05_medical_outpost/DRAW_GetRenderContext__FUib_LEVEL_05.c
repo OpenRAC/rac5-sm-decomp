@@ -1,6 +1,9 @@
+typedef struct RenderContext RenderContext;
+
 extern char D_00286E30[];
 
-int DRAW_GetRenderContext__FUib(int a, int b)
+RenderContext *DRAW_GetRenderContext__FUib(unsigned int slot, int alternate)
 {
-    return a * 0x170c + ((int)D_00286E30 + b * 0xe4);
+    char *contexts = D_00286E30 + slot * 0x170c;
+    return (RenderContext *)(contexts + alternate * 0xe4);
 }

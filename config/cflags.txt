@@ -1818,3 +1818,4 @@ src/boot/func_01EC1A20.c  sdk991111sq -O2 -G0
 src/boot/func_01EA3E08.c  sdk991111 -O2 -G0
 src/boot/func_01ED3310.c  sdk991111 -O2 -G0
 src/boot/func_01ED4DE0.c  sdk991111 -O2 -G0
+src/levels/05_medical_outpost/LEVEL_05_18E720.c  -mno-check-zero-division

@@ -1,7 +1,7 @@
 /* LEVEL_16:0x03A998 -- idle blink timer of the attached sub-object: restarts the countdown with a random delay and triggers the blink animation. */
 typedef struct Sub {
     char pad00[0x48];
-    int w48;
+    void *guard_object;
 } Sub;
 
 typedef struct Actor {
@@ -27,7 +27,7 @@ static inline float RandRange(float lo, float hi)
 }
 
 extern int func_06FDC0(char *a0);
-extern int func_07A180(int a);
+extern int func_07A180(void *object);
 extern int func_06FB50(Sub *s, int a);
 extern void func_06FCA8(float a, float b, Sub *s, int c, int d, int e);
 
@@ -58,7 +58,7 @@ void func_03A998(Actor *a)
             return;
         }
     }
-    if (r >= 2 && func_07A180(a->sub->w48) == 0 && func_06FB50(a->sub, 0) != 0) {
+    if (r >= 2 && func_07A180(a->sub->guard_object) == 0 && func_06FB50(a->sub, 0) != 0) {
         func_06FCA8(0.2f, 0.0f, a->sub, 0, 0, 1);
     }
 }

@@ -32,7 +32,7 @@ extern void func_15D3D0(int *buf);
 extern int func_084708(void *p, int *buf);
 extern void func_01A2A0(float *v);
 extern int func_16CB60(int a, int b, char *c);
-extern void func_15C260(struct Obj *o, int a, int b);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 
 static __inline__ void SubVec(float *d, float *a, float *b)
 {

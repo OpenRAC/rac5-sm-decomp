@@ -1,6 +1,6 @@
-extern int func_088F10(int);
+extern int func_088F10(void *object);
 
-void func_07D4C0(char *item)
+int func_07D4C0(char *item)
 {
-    func_088F10(*(int *)(item + 0x48));
+    return func_088F10(*(void **)(item + 0x48));
 }

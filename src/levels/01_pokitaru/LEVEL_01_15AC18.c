@@ -3,7 +3,7 @@
 extern void func_01A2A0(void *a0);
 extern int func_15C8F0(char *a0);
 extern int func_084708(void *a0, void *a1);
-extern void func_15C260(char *a0, unsigned int a1, int a2);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 
 void func_15AC18(char *a0, void *a1)
 {

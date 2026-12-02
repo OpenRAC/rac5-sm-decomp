@@ -23,7 +23,7 @@ typedef struct {
 } Obj;
 
 extern float D_001E07AC;
-extern int func_07A668(Rec *r);
+extern int func_07A668(void *object);
 extern int func_07A6A8(char *record);
 
 int func_06FBB8(Obj *o, int flag)

@@ -5,8 +5,8 @@ after the private boot and level-program gates pass. It records **964 accepted
 boot C functions (135,696 bytes) in the 498,900-byte boot `.text`**, **one 476-byte C
 function in `FRONTEND.REL`**, plus **two shared C functions (8 + 72 bytes)
 at twenty numbered level placements** and, counted separately, the
-**83,314 accepted level-body placements**
-(10,484,644 placement bytes carried by 65,637 sources, 9,048,408 distinct-source
+**83,358 accepted level-body placements**
+(10,498,708 placement bytes carried by 65,648 sources, 9,050,668 distinct-source
 bytes; **1,225,640 bytes in 8,140 relocation-masked shape units** when each shape
 is counted once, at its largest per-module multiplicity, like the level
 denominator). The shared pair counts as two authored functions, not forty

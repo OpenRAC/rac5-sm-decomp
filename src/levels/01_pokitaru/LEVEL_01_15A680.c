@@ -1,5 +1,5 @@
 extern int func_07CAB8(void *, int);
-extern void func_15C260(char *, unsigned char, int);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 
 void func_15A680(char *record)
 {

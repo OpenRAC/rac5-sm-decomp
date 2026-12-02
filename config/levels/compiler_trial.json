@@ -911,7 +911,7 @@
       ]
     },
     "src/levels/01_pokitaru/LEVEL_01_15A800.c": {
-      "source_sha256_lf": "80d1e5fdbbbab20a8f9c1965154034489d4bf8047942ce4124a57f45991dbf03",
+      "source_sha256_lf": "5342427c5f9eb6959772f1172df50f60245f5dc31b8fc582005136ce00b0b88f",
       "profile": "pinned",
       "as": "ps2eeas",
       "canonical_object_sha256": "8d217416ff01f67154ac235a5bcfd51af0a04323461ac4efb577f961ea689671",
