@@ -718,6 +718,24 @@ named `rand` site. The Dayni Moon EnergyBlade and Lamp startup callbacks
 retain their distinct class configuration producers. Replayed declaration
 corrections keep the original accepted objects and linked placements.
 
+#### USA boot media, cache and I/O (2 December 2026)
+
+The video wait and expansion routines preserve the registered I/O callbacks
+and the decoder scratch layout. The size helper produces the nine original
+buffer sizes in the order consumed by BinkOpen. Two accepted callback
+objects retain their original words and names.
+
+The signed memory clear count and bounded HDD argument constructor reproduce
+their original entry and exit behavior. The HDD helper uses its separately
+verified nineteen-byte constant pool. The graphics cache checks both paths
+returning a list pointer. Its four accepted callers and the provisional
+list-size helper retain their original object bytes.
+
+The render-effect constructor stores three zero words, a verified float and
+three control bytes through the existing registered wrapper. The memory-card
+completion uses the signed result and two observed bytes through a local
+view of the existing region symbol.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

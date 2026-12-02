@@ -14,7 +14,7 @@
  * Buffer bounds and valid capacity inputs remain semantic review duties.
  * No promotion or qualification is claimed with these rebuilt tools.
  */
-typedef struct { unsigned int words[4]; } QWdata;
+typedef struct QWdata { unsigned int words[4]; } QWdata;
 typedef struct { unsigned char bytes[0x28]; } DLIB_DISPLIST;
 typedef struct {
     DLIB_DISPLIST lists[2];
@@ -23,7 +23,7 @@ typedef struct {
 } DB_DISPLIST;
 extern DB_DISPLIST db_dlist;
 extern QWdata *g_dlibBuffer;
-extern unsigned int g_dlibBufferSize;
+extern int g_dlibBufferSize;
 extern int customGsSyncPath__FiUs(int, unsigned short);
 extern void dlib_displist_init__FP13DLIB_DISPLISTP6QWdataUi(DLIB_DISPLIST *, QWdata *, unsigned int);
 extern void dlib_displist_clear__FP13DLIB_DISPLIST(DLIB_DISPLIST *);
@@ -42,5 +42,5 @@ void AdjustDLISTSize__FUiPP6QWdataPUi(unsigned int size, QWdata **out_ptr, unsig
     if (out_ptr != 0)
         *out_ptr = g_dlibBuffer + size * 2;
     if (out_count != 0)
-        *out_count = (g_dlibBufferSize * 2 - size) * 16;
+        *out_count = ((unsigned int)g_dlibBufferSize * 2 - size) * 16;
 }

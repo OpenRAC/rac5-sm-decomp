@@ -1,4 +1,6 @@
-extern void *buffer_cache_ptr;
+typedef struct QWdata QWdata;
+
+extern QWdata *buffer_cache_ptr;
 
 void *GetBufferCachePtr__Fv(void) {
     return buffer_cache_ptr;
