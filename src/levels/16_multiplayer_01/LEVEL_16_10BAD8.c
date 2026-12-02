@@ -1,5 +1,5 @@
 /* LEVEL_16:0x10BAD8 -- placement copy of LEVEL_03_12CF00.c. */
-extern unsigned int func_024EA8(unsigned int, unsigned int);
+extern int func_024EA8(int offset, unsigned char mask);
 
 unsigned int func_10BAD8(void)
 {

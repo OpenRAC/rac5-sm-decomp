@@ -14,7 +14,7 @@ struct Obj {
 extern int D_00233530;
 
 extern int func_12E058(struct Rec *r, struct Obj *o, int v, int *p);
-extern void func_12DEB8(struct Rec *r);
+extern void func_12DEB8(void *sub);
 extern void func_12D298(char *a0, struct Obj *o, int v, int a3, int t0);
 
 void func_1CDF78(struct Obj *o)

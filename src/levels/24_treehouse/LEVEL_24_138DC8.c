@@ -13,7 +13,7 @@ struct Obj {
 };
 
 int func_1392C8(void *a0);
-int func_024D38(int a0, int a1);
+extern int func_024D38(int offset, unsigned char mask);
 
 unsigned int func_138DC8(struct Obj *a0)
 {

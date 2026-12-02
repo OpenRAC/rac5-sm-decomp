@@ -40,7 +40,7 @@ extern int D_0021C620;
 extern int D_0021C610;
 extern int D_00209670;
 extern long long func_060778(struct Q *q);
-extern int func_0258B8(int a, int b);
+extern int func_0258B8(int offset, unsigned char mask);
 extern void func_025930(int a, int b, int c);
 extern void func_0B3868(int *p, int n);
 extern void func_025490(int *a, int *b, int c);

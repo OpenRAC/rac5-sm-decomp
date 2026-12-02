@@ -21,7 +21,7 @@ extern int func_1305D8(char *a, char *b, char *c, int d);
 extern int func_130B70(char *a, int b, int c);
 extern int func_130AB0(char *a, char *b);
 extern void func_0170C8(void);
-extern int func_0272E8(int a, int b);
+extern int func_0272E8(int offset, unsigned char mask);
 extern void func_01AD48(int a);
 extern void func_035BD8(void);
 extern int *func_0244F8(int a, int b);

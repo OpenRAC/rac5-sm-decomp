@@ -3300,6 +3300,60 @@ The full pinned reconstruction reproduces all 21 USA modules.
 The complete comparison checks 82,936 body placements and
 20,308 named import sites with zero differences.
 
+The actor helpers reproduce their complete USA ranges and preserve the
+roles observed in the calling programs. The owner predicate tests six
+signed class values. The trail reader copies three consecutive floats.
+The state initializer clears both fixed-length tables, and its three
+accepted callers explicitly provide the live object.
+
+[Owner predicate](../../src/levels/shared/LEVEL_01_194440.c),
+[trail position](../../src/levels/shared/LEVEL_01_1D5FF0.c),
+[state table reset](../../src/levels/shared/LEVEL_04_1B2148.c)
+
+The expiry helper reads the actor's own state pointer. Twelve accepted
+countdown callers use its single object parameter and keep their pinned
+objects. The sound helper stops the positional handle with the same
+named import at 17 placements, then clears the handle. Two Quodrona
+callers now describe the matching pointer type with identical objects.
+
+[Actor expiry](../../src/levels/shared/LEVEL_01_13C060.c),
+[positional sound cleanup](../../src/levels/shared/LEVEL_01_130058.c)
+
+The remaining helpers read the visit flag, propagate an entry flag,
+test the actor-state range and select a draw color from the class
+identifier. Their caller contexts and complete returning boundaries
+agree at the listed placements.
+
+[Visit flag](../../src/levels/shared/LEVEL_01_07A7B8.c),
+[entry flags](../../src/levels/shared/LEVEL_01_174B98.c),
+[actor-state predicate](../../src/levels/shared/LEVEL_04_1C5EB8.c),
+[class draw color](../../src/levels/shared/LEVEL_04_1D74E0.c)
+
+The shared record query masks a single byte at offset 0x8c0. It links
+at all 21 USA placements using independently accepted references to
+the same local data role. The wider mask parameter moved its low
+relocation from byte eight to byte four with the same compiler. The
+unsigned-byte parameter retains the retail relocation sites.
+
+All 301 old caller objects and their independent links are unchanged.
+Twenty threshold callers now make the unsigned comparisons explicit
+in the constants. The original comparisons differed in three words
+from byte 20 when compiled with signed constants.
+
+[Record byte query](../../src/levels/shared/FRONTEND_0032C0.c),
+[unsigned comparisons](../../src/levels/01_pokitaru/LEVEL_01_027B50.c)
+
+The Kalidon record selector uses two adjacent four-slot banks. Both
+callers check that the slot is below four. One supplies the slot byte,
+and the other supplies its loop index. The emitted body matches with
+an integer bank selector received from the byte field.
+
+[Kalidon record selector](../../src/levels/03_kalidon/LEVEL_03_193920.c)
+
+The full pinned reconstruction reproduces all 21 USA modules.
+The complete comparison checks 83,063 body placements and
+20,331 named import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte

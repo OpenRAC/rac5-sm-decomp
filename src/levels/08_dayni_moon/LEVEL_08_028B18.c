@@ -1,4 +1,4 @@
-extern void func_027A30(int, int);
+extern int func_027A30(int offset, unsigned char mask);
 
 void func_028B18(void)
 {

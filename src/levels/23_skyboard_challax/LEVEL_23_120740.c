@@ -1,6 +1,6 @@
 /* LEVEL_23:0x120740 -- placement copy of LEVEL_22_106498.c: bumps a 2-bit field in a byte register, returns 1 on success. */
 extern int func_11FA88(int *a, int *b);
-extern int func_025160(int reg, int mask);
+extern int func_025160(int offset, unsigned char mask);
 extern void func_0251D8(int reg, int val, int mask);
 
 int func_120740(int a, int b)

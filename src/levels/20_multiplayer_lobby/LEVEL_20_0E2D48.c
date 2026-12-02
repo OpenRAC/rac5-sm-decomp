@@ -9,7 +9,7 @@ extern char *D_00104194;
 extern int func_0E3320(void);
 extern int func_0E2A10(int);
 extern void func_022740(void);
-extern int func_021A20(int a0, int a1);
+extern int func_021A20(int offset, unsigned char mask);
 extern int func_0E2860(int a0);
 extern unsigned int func_0E2BE8(void);
 extern int func_0B4D90(void);

@@ -32,7 +32,7 @@ extern void func_0A6E08(short a, short b, int c, float f, float g);
 extern void func_0A5F60(int a);
 extern void func_0B7710(void *a);
 extern int func_0B76B8(void *a);
-extern int func_026410(int a, int b);
+extern int func_026410(int offset, unsigned char mask);
 extern Rec *func_0008D0(int a);
 extern char *func_12B350(int a);
 extern int sprintf(char *buf, const char *fmt, ...);

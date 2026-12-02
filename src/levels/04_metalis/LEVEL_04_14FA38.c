@@ -1,6 +1,6 @@
 /* LEVEL_04:0x14FA38 -- for three steps, passes a looked-up word and a fixed mask to a helper and returns 0 at the first result other than 5; returns 1 when all three match. */
 extern int func_14F988(int a0);
-extern int func_027098(int a0, int a1);
+extern int func_027098(int offset, unsigned char mask);
 extern char D_00234170[];
 extern int D_002208D0[];
 

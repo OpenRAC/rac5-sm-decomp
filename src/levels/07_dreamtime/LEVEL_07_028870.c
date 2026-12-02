@@ -1,4 +1,4 @@
-extern unsigned int func_027768(int, int);
+extern int func_027768(int offset, unsigned char mask);
 extern void func_0277E0(int, int, int);
 
 int func_028870(unsigned int value)

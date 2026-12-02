@@ -32,7 +32,7 @@ extern State D_00235140;
 
 extern int func_0B6020(int index);
 extern void func_087DE8(unsigned int value);
-extern int func_027408(int kind, int mask);
+extern int func_027408(int offset, unsigned char mask);
 extern void func_02F5C8(int a, int b);
 extern int func_02F750(void);
 extern int func_06AB80(char *object);

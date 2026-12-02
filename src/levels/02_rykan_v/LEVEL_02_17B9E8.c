@@ -14,7 +14,7 @@ typedef struct Obj {
     Cfg *cfg;
 } Obj;
 
-extern int func_027BF0(int a, int b);
+extern int func_027BF0(int offset, unsigned char mask);
 extern void func_027C68(int a, int b, int c);
 extern int func_01ACB0(void);
 extern int func_08B060(int a, int b);

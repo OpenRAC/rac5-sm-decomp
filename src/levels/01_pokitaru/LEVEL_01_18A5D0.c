@@ -15,7 +15,7 @@ typedef struct {
 } Obj;
 
 extern char D_00235140[];
-extern int func_027408(int a, int b);
+extern int func_027408(int offset, unsigned char mask);
 extern void func_18D270(void *a0);
 extern void func_07C670(Obj *o, int on);
 extern int func_084708(int a, const void *b);
