@@ -52,6 +52,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import boot_trial_gate  # noqa: E402
 import versions  # noqa: E402
 from boot_c_campaign import accepted_replacements  # noqa: E402
+from boot_zero_padding import interior_alignment  # noqa: E402
 from boot_zero_padding import read as boot_zero_padding  # noqa: E402
 from level_accepted_shapes import read_units  # noqa: E402
 from level_function_names import folder  # noqa: E402
@@ -159,14 +160,15 @@ def boot_interval_units(label: str, start: int, end: int,
     gap_name, gap_functions = f"boot/{label}", 1
     for address, owner, match in bodies:
         size = int(match["body_bytes"])
-        if not start <= address < address + size <= end:
+        next_address = address + size + int(match.get("interior_alignment", 0))
+        if not start <= address < address + size <= next_address <= end:
             raise ValueError(f"accepted boot C overlaps or exceeds its code interval: {owner}")
         if address > start:
             units.append(unit(gap_name, address - start, 0, gap_functions, 0, ["boot"]))
         symbol = match["symbol"]
         units.append(unit(f"boot/{symbol}", size, size, 1, 1, ["boot"], f"src/boot/{owner}.c",
                           {"name": symbol, "size": str(size), "fuzzy_match_percent": 100.0}))
-        start = address + size
+        start = next_address
         gap_name, gap_functions = f"boot/{symbol}{BOOT_TAIL}", 0
     if start < end:
         units.append(unit(gap_name, end - start, 0, gap_functions, 0, ["boot"]))
@@ -185,19 +187,21 @@ def boot_units(v: versions.Version) -> list[dict[str, object]]:
     # Zero alignment words are not code: they leave the boot total and each
     # interval (config/boot/zero_padding.tsv).
     padding = boot_zero_padding()
-    total -= sum(padding.values())
+    interior = interior_alignment(padding)
+    total -= sum(padding.values()) + sum(interior.values())
     units, used, first = [], 0, 0
     for row in read_tsv(BOOT_INTERVALS):
         start = int(row["start"], 16)
         size = int(row["max_bytes"]) - padding.get(start, 0)
         end = start + size
         stop = bisect_left(starts, end, first)
-        bodies = [(address, owners[address].name, matches[owners[address].name])
+        bodies = [(address, owners[address].name, {**matches[owners[address].name],
+                                                   "interior_alignment": interior.get(address, 0)})
                   for address in starts[first:stop]]
         label = row["symbols"].split("|")[-1].strip()
         units.extend(boot_interval_units(label, start, end, bodies))
         first = stop
-        used += size
+        used += size - sum(match["interior_alignment"] for _address, _owner, match in bodies)
     if first != len(owners) or first != len(matches) or used > total:
         raise ValueError("accepted boot C does not fill the catalogued boot intervals")
     if total > used:

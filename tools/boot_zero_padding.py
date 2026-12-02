@@ -19,6 +19,7 @@ agrees with the verified witness boundaries (config/boot/witness_boundaries.tsv)
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 import csv
 import hashlib
 import json
@@ -26,6 +27,7 @@ import struct
 from pathlib import Path
 
 from boot_assembly import ROOT, TEXT_SIZE, TEXT_START, text_words
+from boot_c_campaign import accepted_replacements
 from boot_promotion_audit import catalogue_rows
 from zero_padding import trailing_zero_padding
 
@@ -100,6 +102,30 @@ def read() -> dict[int, int]:
     return padding
 
 
+def interior_alignment(trailing: dict[int, int]) -> dict[int, int]:
+    """Count verified alignment after an unnamed accepted body inside a label."""
+    spans = intervals()
+    starts = [start for start, _end in spans]
+    owners = {owner.start: owner for owner in accepted_replacements()}
+    extra = {}
+    for row in catalogue_rows():
+        address = row["start"]
+        owner = owners.get(address)
+        width = row["zero_padding_bytes"]
+        if not (owner and row["symbol"] == f"func_{address:08X}" and width):
+            continue
+        index = bisect_right(starts, address) - 1
+        if index < 0 or width != 4 or row["next_label"] != owner.end:
+            raise ValueError(f"invalid unnamed boot alignment at 0x{address:08X}")
+        start, end = spans[index]
+        remaining = end - trailing.get(start, 0)
+        if row["next_label"] <= remaining:
+            extra[address] = width
+        elif not (row["body_end"] == remaining and row["next_label"] <= end):
+            raise ValueError(f"unnamed boot alignment crosses its code interval at 0x{address:08X}")
+    return extra
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -109,7 +135,9 @@ def main() -> None:
     if args.write:
         OUTPUT.write_text(render(measure(args.write)), encoding="utf-8", newline="\n")
     padding = read()
-    print(f"boot zero padding: {sum(padding.values())} bytes in {len(padding)} places "
+    interior = interior_alignment(padding)
+    print(f"boot zero padding: {sum(padding.values()) + sum(interior.values())} bytes "
+          f"in {len(padding) + len(interior)} places "
           f"of the {TEXT_SIZE}-byte .text")
 
 

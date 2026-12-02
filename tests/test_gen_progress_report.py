@@ -14,7 +14,7 @@ import boot_trial_gate  # noqa: E402
 import gen_progress_report  # noqa: E402
 import versions  # noqa: E402
 from level_source_layout import MODULE_DIRS  # noqa: E402
-from boot_zero_padding import read as boot_zero_padding  # noqa: E402
+from boot_zero_padding import interior_alignment, read as boot_zero_padding  # noqa: E402
 
 
 def code(item: dict) -> tuple[int, int]:
@@ -44,6 +44,12 @@ class BootIntervalTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "overlaps or exceeds"):
                     gen_progress_report.boot_interval_units("labeled", 0x100, 0x120, bodies)
 
+    def test_verified_alignment_inside_a_label_leaves_the_code_map(self) -> None:
+        units = gen_progress_report.boot_interval_units("labeled", 0x100, 0x128, [
+            (0x108, "body", {"symbol": "body", "body_bytes": 12, "interior_alignment": 4}),
+        ])
+        self.assertEqual([code(row) for row in units], [(8, 0), (12, 12), (16, 0)])
+
 
 class GenProgressReportTests(unittest.TestCase):
     @classmethod
@@ -56,10 +62,10 @@ class GenProgressReportTests(unittest.TestCase):
         report = self.us
         self.assertEqual(report["version"], 2)
         m = report["measures"]
-        self.assertEqual(m["total_code"], "5171856")
-        self.assertEqual(m["matched_code"], "1364672")
-        self.assertAlmostEqual(m["matched_code_percent"], 26.3865, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (9138, 14418))
+        self.assertEqual(m["total_code"], "5171828")
+        self.assertEqual(m["matched_code"], "1365236")
+        self.assertAlmostEqual(m["matched_code_percent"], 26.3976, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (9145, 14425))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
@@ -67,8 +73,9 @@ class GenProgressReportTests(unittest.TestCase):
         # splits every retained candidate interval byte and can only shrink the
         # optimistic shape scenario.
         boot = boot_trial_gate.accepted_body_bytes()
-        padding = sum(boot_zero_padding().values())
-        self.assertEqual(padding, 2760)
+        trailing = boot_zero_padding()
+        padding = sum(trailing.values()) + sum(interior_alignment(trailing).values())
+        self.assertEqual(padding, 2788)
         self.assertEqual(int(m["total_code"]), 498900 - padding + self.summary["map_bytes"])
         self.assertEqual(self.summary["map_raw_bytes"],
                          self.shape["retained_candidate_interval_bytes"])

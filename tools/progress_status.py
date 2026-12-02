@@ -22,6 +22,7 @@ from boot_assembly import TEXT_SIZE
 from boot_c_campaign import accepted_replacements, source_path
 from boot_trial_gate import accepted_matches
 from boot_zero_padding import OUTPUT as BOOT_ZERO_PADDING
+from boot_zero_padding import interior_alignment
 from boot_zero_padding import read as boot_zero_padding
 from bytematch_estimate import report as bytematch_report
 from handwritten_asm import TABLE as ORIGINAL_ASSEMBLY
@@ -354,6 +355,8 @@ def snapshot(evidence: dict[str, object]) -> dict[str, object]:
                 additional["placements"][module]
                 or row["shared_buffer_bytes"] != 72):
             raise ValueError(f"shared C placement differs from pinned module: {module}")
+    boot_padding = boot_zero_padding()
+    boot_padding_bytes = sum(boot_padding.values()) + sum(interior_alignment(boot_padding).values())
     return {
         "format": "rac5-scoped-progress-v1",
         "target": target["serial"],
@@ -361,7 +364,7 @@ def snapshot(evidence: dict[str, object]) -> dict[str, object]:
         "overall_percent": None,
         "bytematch_objdiff_ready": False,
         "boot": {"code_bytes": TEXT_SIZE,
-                 "zero_padding_bytes": sum(boot_zero_padding().values()),
+                 "zero_padding_bytes": boot_padding_bytes,
                  "accepted_c_bytes": boot["counted_bytes"],
                  "accepted_functions": boot["accepted_functions"],
                  "scoped_code_percent":
