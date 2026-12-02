@@ -1,4 +1,4 @@
-# Level data tables: gadget records, attack damage, armour defence
+# Level data tables
 
 Three data tables of the level modules can be identified from their content, and the accepted C sources name
 their entry types after them. The names describe what the bytes are. The reference symbols stay as they are:
@@ -55,6 +55,40 @@ returns zero past the eighth set.
 | LEVEL_22.REL | D_00152958 | D_001761D8 | D_00168930 |
 | LEVEL_23.REL | D_001C69D8 | D_001EBED8 | D_001DE630 |
 | LEVEL_24.REL | D_001C4258 | D_001E9AD8 | D_001DC230 |
+
+## Class registration and callbacks
+
+The USA level modules register classes in eight-byte records. The first word is
+the CRC32 of the uppercase ASCII class name. The second word is a relocated
+pointer to the descriptor, which in turn points to the class name. In
+`LEVEL_01.REL`, all 155 records starting at `0x21A820` satisfy this check.
+The loader at `0x12AC08` reads the table and its count, matches the CRC and
+installs the descriptor and its callback pointers in the runtime class record.
+
+To reproduce the lookup on a pinned REL, follow the packed local pointer
+relocations from a candidate table to the descriptor and then to its name.
+Recompute the key from that string. Check the registry bounds against the
+count read by the loader and confirm each callback's relocated target is
+inside the module's code interval. The callback address gives an entry
+point. Use the existing function inventory to investigate its extent.
+
+| Descriptor field | Runtime evidence in `LEVEL_01.REL` | Descriptive role |
+| --- | --- | --- |
+| `+0x04` | Copied to runtime class field `+0x14`. The dispatcher at `0x07D394` calls it with the instance and branches on the result. | Activate |
+| `+0x08` | Copied to runtime class field `+0x18`. The dispatcher at `0x07C6A8` calls it before decrementing the active count and clearing the instance's active bit. | Deactivate |
+| `+0x0C` | Copied to runtime class field `+0x1C`. The dispatcher at `0x07DBA0` calls it for an active instance and passes the frame delta. | Update |
+| `+0x30` | The level loader at `0x12A93C` calls this optional field with the runtime class record in a second pass after the descriptor-binding loop. | Level setup |
+
+For example, the `Acidbomb` descriptor at `0x21AE00` points to activation at
+`0x1366F0`, deactivation at `0x136708`, update at `0x136740` and level setup
+at `0x137C80`. These names describe the observed call sites.
+
+The same registry and binding checks found 2,252 verified records across
+19 USA RELs covering 604 distinct class names. The activation, deactivation
+and level-setup dispatch paths were corroborated in all 19 modules. In
+`LEVEL_16.REL`, the loader's extent includes one record at `0x1D0638` with
+a key that differs from the computed CRC for its descriptor name. Leave
+that record unlabelled pending further evidence.
 
 ## Not carried over
 
