@@ -36,7 +36,7 @@ typedef struct {
 } Obj;
 
 extern void func_0198C0(Vec4 *a0);
-extern int func_082088(void *a, float *p);
+extern int func_082088(const void *volume, const float *point);
 extern void func_079CF8(char *record, int k);
 extern void func_15FFB8(Obj *o);
 extern void func_162428(Own *own, Info *info);

@@ -31,7 +31,7 @@ typedef struct {
 } Obj;
 
 extern char D_00220E40[];
-extern int func_082088(void *a, float *p);
+extern int func_082088(const void *volume, const float *point);
 extern void func_1621B8(Obj *o);
 extern void func_162158(Obj *o);
 extern void func_1620F0(Node *n, int a, int b);

@@ -627,7 +627,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_18B090	function	852	1	0	1	0	1			
 02_rykan_v	LEVEL_02_18B3E8	function	1188	1	0	1	0	1			
 02_rykan_v	LEVEL_02_18B890	function	60	1	0	1	0	1			
-02_rykan_v	LEVEL_02_18B8D0	function	92	1	0	1	0	1			
+02_rykan_v	LEVEL_02_18B8D0	function	92	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_18B8D0.c		
 02_rykan_v	LEVEL_02_18B930	function	656	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_18B930.c		
 02_rykan_v	LEVEL_02_19EF40	function	676	1	0	1	0	1			
 02_rykan_v	LEVEL_02_19F220	function	112	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_19F220.c		
@@ -1565,10 +1565,10 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 05_medical_outpost	LEVEL_05_19AB10	function	76	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_19AB10.c		
 05_medical_outpost	LEVEL_05_19AB60	function	872	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_19AEC8	fragment	164	1	0	0	0	1			
-05_medical_outpost	LEVEL_05_19AF70	function	88	1	0	1	0	1			
+05_medical_outpost	LEVEL_05_19AF70	function	88	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_19AF70.c		
 05_medical_outpost	LEVEL_05_19AFC8	function	364	1	0	1	0	1			
-05_medical_outpost	LEVEL_05_19B138	function	52	1	0	1	0	1			
-05_medical_outpost	LEVEL_05_19B170	function	1036	1	0	1	0	1			
+05_medical_outpost	LEVEL_05_19B138	function	52	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_19B138.c		
+05_medical_outpost	LEVEL_05_19B170	function	1036	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_19B170.c		
 05_medical_outpost	LEVEL_05_1AA550	function	324	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_1AA550.c		
 05_medical_outpost	LEVEL_05_1AA6A0	function	404	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_1AF990	function	452	1	0	1	0	1			
@@ -1773,7 +1773,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 07_dreamtime	LEVEL_07_165FA8	function	412	1	0	1	0	1			
 07_dreamtime	LEVEL_07_166148	function	896	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1664C8	function	132	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1664C8.c		
-07_dreamtime	LEVEL_07_166550	function	112	1	0	1	0	1			
+07_dreamtime	LEVEL_07_166550	function	112	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_166550.c		
 07_dreamtime	LEVEL_07_1665C0	function	800	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1668E0	function	444	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1668E0.c		
 07_dreamtime	LEVEL_07_166AA0	function	920	1	0	1	0	1			
@@ -1923,7 +1923,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 07_dreamtime	LEVEL_07_1B71F0	function	340	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1B7348	function	436	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1B7500	fragment	192	1	0	0	0	1			
-07_dreamtime	LEVEL_07_1B75C0	function	60	1	0	1	0	1			
+07_dreamtime	LEVEL_07_1B75C0	function	60	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1B75C0.c		
 07_dreamtime	LEVEL_07_1B7600	function	284	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1B7720	function	112	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1B7720.c		
 07_dreamtime	LEVEL_07_1B7790	function	144	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1B7790.c		
@@ -3253,7 +3253,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_101F30	function	1272	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_102428	function	1908	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_102BA0	function	24	2	2	2	2	1	src/levels/15_giant_clank_metalis/LEVEL_15_102BA0.c		
-15_giant_clank_metalis	LEVEL_15_102BB8	function	448	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_102BB8	function	448	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_102BB8.c		
 15_giant_clank_metalis	LEVEL_15_102D78	function	660	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_103010	function	216	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_103010.c		
 15_giant_clank_metalis	LEVEL_15_1030E8	function	396	1	0	1	0	1			
@@ -3374,7 +3374,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_112648	function	120	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_112648.c		
 15_giant_clank_metalis	LEVEL_15_1126C0	function	876	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_112A30	function	2012	1	0	1	0	1			
-15_giant_clank_metalis	LEVEL_15_113228	function	448	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_113228	function	448	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_113228.c		
 15_giant_clank_metalis	LEVEL_15_1133E8	function	656	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_113678	function	216	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_113678.c		
 15_giant_clank_metalis	LEVEL_15_113750	function	352	1	0	1	0	1			
@@ -4010,7 +4010,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 17_multiplayer_02	LEVEL_17_170418	function	108	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_170418.c		
 17_multiplayer_02	LEVEL_17_170488	function	660	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_170488.c		
 17_multiplayer_02	LEVEL_17_170720	function	112	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_170720.c		
-17_multiplayer_02	LEVEL_17_170790	function	368	1	0	1	0	1			
+17_multiplayer_02	LEVEL_17_170790	function	368	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_170790.c		
 17_multiplayer_02	LEVEL_17_170938	function	576	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_170938.c		
 17_multiplayer_02	alignment_padding	padding	9808	1	0	0	0	1			
 17_multiplayer_02	code_without_function_bounds	unbounded	8	1	0	0	0	1			
@@ -4407,7 +4407,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 24_treehouse	LEVEL_24_199980	function	528	1	0	1	0	1			
 24_treehouse	LEVEL_24_199B90	function	108	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_199B90.c		
 24_treehouse	LEVEL_24_199C00	function	836	1	0	1	0	1			
-24_treehouse	LEVEL_24_199F48	function	96	1	0	1	0	1			
+24_treehouse	LEVEL_24_199F48	function	96	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_199F48.c		
 24_treehouse	LEVEL_24_19A080	function	148	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_19A080.c		
 24_treehouse	LEVEL_24_19A198	function	148	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_19A198.c		
 24_treehouse	LEVEL_24_19A2B0	function	336	1	1	1	1	1	src/levels/24_treehouse/LEVEL_24_19A2B0.c		

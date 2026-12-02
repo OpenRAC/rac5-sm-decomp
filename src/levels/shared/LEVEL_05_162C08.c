@@ -1,8 +1,10 @@
 /* LEVEL_05:0x162C08 -- triggers every idle slot's callback, then randomizes the owner's height within a range. */
 
+typedef void (*StateCallback)(char *actor, unsigned char state);
+
 struct Slot_162C08 {
     int *obj;
-    void (*cb)(void *o, int a1);
+    StateCallback cb;
     char pad_08[0x18];
     unsigned char arg_20;
     char pad_21[3];
@@ -37,7 +39,7 @@ int func_162C08(char *a0, struct Rng_162C08 *a1, struct Slot_162C08 *a2)
             found = 1;
             e->obj[0x64 / 4] &= ~0x20;
             e->obj[0x64 / 4] &= ~0x10;
-            e->cb(e->obj, e->arg_20);
+            e->cb((char *)e->obj, e->arg_20);
         }
     }
     if (found) {

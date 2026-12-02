@@ -1,7 +1,7 @@
 extern char D_0021B860[];
-extern void func_082088(void *, const void *);
+extern int func_082088(const void *volume, const float *point);
 
 void _cleanup_r(void *value)
 {
-    func_082088(value, D_0021B860);
+    func_082088(value, (const float *)D_0021B860);
 }

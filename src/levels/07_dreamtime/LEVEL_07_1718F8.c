@@ -1,5 +1,6 @@
 /* LEVEL_07:0x1718F8 -- initializes an effect object: clears its record, validates its info block, attaches helpers, submits a collision query built from the owner's bounds and flags, and seeds the record's speed, scale and sound handle. */
-typedef struct { float x, y, z; } V3;
+typedef struct V3 { float x, y, z; } V3;
+typedef void (*StateCallback)(char *actor, unsigned char state);
 typedef struct { char pad0[0xC]; int w0C; int w10; int w14; char pad18[0x28 - 0x18]; float f28; char pad2C[0x34 - 0x2C]; } E;
 typedef struct { char pad0[4]; E *tab; char pad8[0x3F - 8]; unsigned char b3F; } D;
 typedef struct {
@@ -68,9 +69,11 @@ extern void func_0133E8(A *a, O *o, int x, int y);
 extern void func_0970F8(T *t, A *a, V3 *p, V3 *q, unsigned f);
 extern long long func_0285F0(void);
 extern int func_177D80(int h, O *o, unsigned char *out);
-extern unsigned char func_177A40(int h, O *o, int s, void *pos, void *dir, void *tab, int z);
+extern unsigned char func_177A40(void *table_owner, void *actor,
+                                 unsigned char state, const V3 *position,
+                                 const V3 *direction, StateCallback cb, int busy);
 extern char D_001733E0[];
-extern char D_00173D08[];
+extern void func_173D08(char *actor, unsigned char state) __asm__("D_00173D08");
 
 static __inline__ void vadd(V3 *d, V3 *s, V3 *t)
 {
@@ -149,7 +152,8 @@ int func_1718F8(O *o)
     h = info->w38;
     if (h != 0) {
         if (func_177D80(h, o, &a->b47) == 0) {
-            a->b47 = func_177A40(h, o, o->state, &o->pos30, &o->dir20, D_00173D08, 0);
+            a->b47 = func_177A40((void *)h, o, o->state, &o->pos30,
+                                     &o->dir20, func_173D08, 0);
         }
     }
     return 1;

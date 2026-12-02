@@ -44,7 +44,7 @@ extern char D_001E8BF8[];
 extern char D_001E8C18[];
 
 extern int func_084F20(void);
-extern float func_077698(Obj *, float *, int);
+extern float func_077698(void *actor, void *matrix, int index);
 extern void func_06F468(float *, float);
 extern void func_073F88(Obj *, unsigned int, int, int);
 extern void func_06F050(Slot *);

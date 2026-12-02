@@ -650,6 +650,16 @@ the same address as the existing snDllTable binding. The caller, the
 complete 88-byte range and the following initialization entry were
 checked independently against the pinned USA boot.
 
+#### USA registered actor and effect follow-ups (2 December 2026)
+
+The original actor update slots cover distinct state, volume, rendering
+and launch behavior. The two Giant Clank launch callbacks use different
+configuration and spin fields, with both placements of each body linked.
+The Medical Outpost and Dreamtime state registrars preserve their
+original callback slots and named imports. The multiplayer installer
+keeps its original address symbol. The reviewed accepted declarations
+preserve their complete objects and linked ranges.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

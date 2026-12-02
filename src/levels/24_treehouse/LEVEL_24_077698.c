@@ -1,10 +1,13 @@
-float func_077590(int a0, int a1, int a2);
-void func_11AEE0(int a0, int a1, int a2);
+typedef struct Obj Obj;
+typedef struct Mat Mat;
 
-float func_077698(int a0, int a1, int a2)
+extern float func_077590(Obj *actor, Mat *matrix, int index);
+extern void func_11AEE0(Mat *dst, const Mat *transform, const Obj *actor);
+
+float func_077698(void *actor, void *matrix, int index)
 {
-    float r = func_077590(a0, a1, a2);
+    float scale = func_077590(actor, matrix, index);
 
-    func_11AEE0(a1, a1, a0);
-    return r;
+    func_11AEE0(matrix, matrix, actor);
+    return scale;
 }

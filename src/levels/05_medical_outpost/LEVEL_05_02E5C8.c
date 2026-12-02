@@ -1,6 +1,6 @@
 /* LEVEL_05:0x02E5C8 -- placement copy of LEVEL_01_0309E0.c: checks the optional links, then accepts unless the vector test fails. */
 
-extern int func_082088(void *a0, void *a1);
+extern int func_082088(const void *volume, const float *point);
 extern int func_1B55F8(void *a0, void *a1);
 extern int func_0147E8(void *a0, float *a1, int a2, float f);
 
