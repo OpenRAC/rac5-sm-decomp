@@ -3249,6 +3249,57 @@ The full pinned reconstruction reproduces all 21 USA modules.
 The complete comparison checks 82,912 body placements and
 20,308 named import sites with zero differences.
 
+Seven multiplayer class descriptors independently register an update at
+slot 0x50. The pinned USA module catalogue contains one corresponding
+registration for each of CrabMP, TMRobotTorsoB, RobotHeadMP, SumoNinjaMP,
+ElectroSoldierMP, ShockSoldierMP, and MonsterRamMP. Each body walks
+128-byte group records, checks flag bit zero, and passes a class-specific
+linked draw object and zero-extended entry index to its local helper.
+The object and index fields differ by class.
+
+[CrabMP](../../src/levels/16_multiplayer_01/LEVEL_16_139C00.c),
+[TMRobotTorsoB](../../src/levels/16_multiplayer_01/LEVEL_16_157510.c),
+[RobotHeadMP](../../src/levels/16_multiplayer_01/LEVEL_16_1707F8.c),
+[SumoNinjaMP](../../src/levels/17_multiplayer_02/LEVEL_17_170720.c),
+[ElectroSoldierMP](../../src/levels/18_multiplayer_03/LEVEL_18_145B90.c),
+[ShockSoldierMP](../../src/levels/18_multiplayer_03/LEVEL_18_17ABD0.c),
+[MonsterRamMP](../../src/levels/19_multiplayer_04/LEVEL_19_1565F8.c)
+
+The helpers update flags and alpha in the selected draw entry. Two
+accepted callers now describe the linked value as a draw-object pointer.
+Their complete object hashes and independent links remain identical.
+[Multiplayer 01 caller](../../src/levels/16_multiplayer_01/LEVEL_16_171F30.c),
+[Multiplayer 03 caller](../../src/levels/18_multiplayer_03/LEVEL_18_1750B8.c)
+
+The separate Dayni Moon MonsterRam descriptor supplies the guarded amount
+callback at slot 0x54. It returns zero for the suppressed state and
+otherwise forwards the calculated integer amount. Two accepted callers
+now express the return type and preserve their object hashes.
+[MonsterRam amount callback](../../src/levels/08_dayni_moon/LEVEL_08_1C2758.c),
+[amount wrapper](../../src/levels/08_dayni_moon/LEVEL_08_21D900.c)
+
+The related Giant Clank helpers have identical retail ranges in LEVEL_15
+and LEVEL_21. Three initialize or attach ring entries from presets or
+targets. The handler allocator installs the independently observed
+kind-3 update, and the render-state helper captures the first back-buffer
+word. The transform callback forwards three matrix addresses and scales
+only the leading basis. A fade helper writes two weights using the existing
+GNU division-padding profile. The particle helper uses the same count
+and pointer results as the accepted emitter.
+
+[Ring preset](../../src/levels/15_giant_clank_metalis/LEVEL_15_0FD100.c),
+[ring range](../../src/levels/15_giant_clank_metalis/LEVEL_15_0FD520.c),
+[ring target](../../src/levels/15_giant_clank_metalis/LEVEL_15_0FDC68.c),
+[handler](../../src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F6040.c),
+[back buffer](../../src/levels/15_giant_clank_metalis/LEVEL_15_0F78B8.c),
+[transform](../../src/levels/15_giant_clank_metalis/LEVEL_15_103498.c),
+[fade weights](../../src/levels/15_giant_clank_metalis/LEVEL_15_128A48.c),
+[particle emitter](../../src/levels/15_giant_clank_metalis/LEVEL_15_123FA0.c)
+
+The full pinned reconstruction reproduces all 21 USA modules.
+The complete comparison checks 82,936 body placements and
+20,308 named import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte
