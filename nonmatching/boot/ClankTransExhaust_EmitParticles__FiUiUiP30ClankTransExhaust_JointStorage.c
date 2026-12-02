@@ -1,31 +1,41 @@
-/* ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage
- * 0x01E70600 (14 November 2026).
- * Measured gnu-ee-trial: 9 differing words; first difference at 0x48.
- * Recover the observed types, statement order and lifetimes before retrying.
- * No matching credit.
+/* USA boot 01E70600.
+ * Isolated gnu-ee-trial -O2 -G0 SN link reproduces all 180 body bytes. Four
+ * zero alignment bytes follow the body.
+ * The 0x70-byte engine record gets its joint pointer at +0x68. Each 0x48-byte storage
+ * record starts with an eight-byte prefix followed by the joint matrix.
+ * The member names follow the two-storage caller. Each call emits one
+ * particle using zero float offsets.
  */
 typedef struct {
-    unsigned char pad[0x68];
+    unsigned char prefix[0x68];
     void *joint;
-    unsigned char pad2[4];
-} tEnginePart;
+    unsigned char suffix[4];
+} EnginePart;
 
-extern tEnginePart D_01EF0B78[];
-extern void ClankTransExhaust_EmitParticles__FiUiUiff(int a, unsigned int b, unsigned int c, float x, float y);
+typedef struct {
+    float x, y, z;
+} VEC3;
 
-void ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage(int a, unsigned int b, unsigned int count, void *storage) {
-    tEnginePart *part = &D_01EF0B78[b];
+typedef struct {
+    unsigned char pad_00[0x38];
+    VEC3 pos;
+    unsigned char pad_44[4];
+} JointStorage;
+
+extern EnginePart D_01EF0B78[];
+extern void ClankTransExhaust_EmitParticles__FiUiUiff(int type, unsigned int engine,
+                                                   unsigned int count, float x, float y);
+
+void ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage(int type, unsigned int engine,
+        unsigned int count, JointStorage *storage)
+{
+    EnginePart *part = &D_01EF0B78[engine];
     unsigned int i;
-    unsigned char *joint;
 
-    if (storage != 0) {
-        if (count != 0) {
-            joint = (unsigned char *)storage + 8;
-            for (i = 0; i < count; i++) {
-                part->joint = joint;
-                ClankTransExhaust_EmitParticles__FiUiUiff(a, b, 1, 0.0f, 0.0f);
-                joint += 0x48;
-            }
-        }
+    if (storage == 0 || count == 0)
+        return;
+    for (i = 0; i < count; ++i) {
+        part->joint = &storage[i].pad_00[8];
+        ClankTransExhaust_EmitParticles__FiUiUiff(type, engine, 1, 0.0f, 0.0f);
     }
 }

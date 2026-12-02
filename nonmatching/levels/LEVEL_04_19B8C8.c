@@ -1,8 +1,14 @@
-/* USA LEVEL_04.REL:0x19B8C8, 864-byte candidate (22 November 2026).
- * Measured gnu-ee-trial-divpad: 4 differing words; first difference at 0x1D8.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_04.REL:19B8C8. Updates motion, tests the swept segment, and updates the spatial list.
+ * Measured with gnu-ee-trial-divpad and gnu-ee-trial.
+ * LEVEL_04.REL:19B8C8: 864/864 linked bytes,
+ * 4 differing words, first difference +0x1D8.
+ * LEVEL_08.REL:1BC5F8: 864/864 linked bytes,
+ * 18 differing words, first difference +0x34.
+ * Reopen when the following can be tested. Trace the true local output
+ * extents of 01F450 and 020960 and match their pointer lifetimes through the
+ * acceleration update and final grid helper.
  */
+
 typedef struct {
     int pad_00[3];
     int w0C;
@@ -22,7 +28,7 @@ typedef struct Node {
     struct Node *next;
     char pad_04[0xB];
     unsigned char kind;
-    int w10;
+    void *link;
     struct Node *back;
 } Node;
 
@@ -55,13 +61,13 @@ extern World *D_00221E2C;
 extern float D_0023D160;
 extern char D_00249EF8[];
 
-extern void func_12FEF8(float t, float *m, float *v);
+extern void func_12FEF8(void *out, float *axis, float t);
 extern void func_130F80(Actor *a, Actor *b, float *m);
 extern void func_19B7E0(char *object, int enabled);
 extern int func_01F450(float t, float *a, float *b, float *c, int d, int e);
 extern int func_020960(float len, float *out, float *p1, float *pos, float *dir, int a, int b, int c);
 extern void func_19B810(Actor *a);
-extern int func_0851A0(float *a, float *b, int c);
+extern int func_0851A0(void *a, void *b, void *link);
 extern void func_098668(void *kind, void *node, float *a, float *b, unsigned int flags);
 extern float sqrtf(float x);
 
@@ -111,7 +117,7 @@ void func_19B8C8(Actor *a)
 
     st = a->state;
     link = st->link;
-    func_12FEF8(st->f34, mat, st->f28);
+    func_12FEF8(mat, st->f28, st->f34);
     func_130F80(a, a, mat);
     Add3(q, a->pos, link);
     if (a->pos[1] <= *(float *)(D_00221E2C->p54 + 0x28))
@@ -154,7 +160,7 @@ done:
         flags |= 0x800;
     if ((unsigned int)a->flags >> 3 & 1)
         flags |= 0x400;
-    if (func_0851A0(v, pp, n->w10)) {
+    if (func_0851A0(v, pp, n->link)) {
         dx = p1[0] - v[0];
         dz = p1[2] - v[2];
         if (8.0f < dx || 8.0f < dz)

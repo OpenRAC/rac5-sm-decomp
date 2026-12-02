@@ -1,34 +1,38 @@
-/* USA FRONTEND:01C598, 216-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 216 bytes: 36 differing words; first difference +0x20. No matching credit.
- * Remaining issue: register allocation in a path CRC with a dead slash-skip loop (44 -> 36
- * words, 216 B): testing *s directly and reading ch = *s++ after the skip block reproduces the
- * per-arm ch reload and the padded short loop; left: retail walks a copy of s (a1) in the skip
- * loop and keeps s in a0/s+1 in a3, ours walks the skip pointer in a0 and keeps s+1 in a2 (all
- * later registers shift); assemblers/profiles/-fno-gcse tried
- * Reopen with new caller/type evidence or a source hypothesis that resolves the recorded
- * difference without changing accepted callers.
+/* USA FRONTEND.REL at 0x01C598, 216 bytes.
+ * Adapted from the retained boot SIG_CalcCaseInsensitiveSignature.
+ * Pinned GCC and gnu-ee-trial link 216 bytes with 20 differing words at
+ * FRONTEND. The first difference is at word +0x30. The other 20 sites also
+ * need their local CRC table bindings. Reopen when the source or compiler
+ * evidence explains the live ranges of the input and lookahead cursors.
+ * No matching credit.
  */
 
-/* FRONTEND:0x01C598 -- CRC of a path string, case-folded with slashes normalized. */
 extern unsigned int D_00109040[];
-unsigned int func_01C598(const unsigned char *s)
+
+unsigned int func_01C598(const unsigned char *text)
 {
     unsigned int crc;
-    unsigned char ch;
-    const unsigned char *q;
 
-    if (s == 0) return 0;
-    crc = 0xFFFFFFFF;
-    while (*s != 0) {
-        if (*s == 0x2F || *s == 0x5C) {
-            q = s;
-            do { q++; } while (*q == 0x2F || *q == 0x5C);
+    if (text == 0)
+        return 0;
+    crc = 0xFFFFFFFFU;
+    while (*text) {
+        unsigned char character;
+        /* The lookahead cursor is discarded. Each separator enters the CRC. */
+        if (*text == '/' || *text == '\\') {
+            const unsigned char *p = text + 1;
+            unsigned char c;
+            do {
+                c = *p++;
+            } while (c == '/' || c == '\\');
         }
-        ch = *s++;
-        if (ch >= 0x61 && ch <= 0x7A) ch -= 0x20;
-        if (ch == 0x2F) ch = 0x5C;
-        crc = (crc >> 8) ^ D_00109040[(crc & 0xFF) ^ ch];
+        character = *text;
+        if (character >= 'a' && character <= 'z')
+            character -= 'a' - 'A';
+        if (character == '/')
+            character = '\\';
+        crc = (crc >> 8) ^ D_00109040[character ^ (crc & 0xFF)];
+        text++;
     }
     return ~crc;
 }
