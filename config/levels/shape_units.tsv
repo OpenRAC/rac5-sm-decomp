@@ -2529,7 +2529,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_084C70	function	36	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_084C70.c		
 10_quodrona	LEVEL_10_088F40	function	52	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_088F40.c		
 10_quodrona	LEVEL_10_088F74	fragment	8	1	0	0	0	1			
-10_quodrona	LEVEL_10_08C210	function	120	1	0	1	0	1			
+10_quodrona	LEVEL_10_08C210	function	120	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_08C210.c		
 10_quodrona	LEVEL_10_0A19F0	function	56	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_0A19F0.c		
 10_quodrona	LEVEL_10_0B3438	function	84	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_0B3438.c		
 10_quodrona	LEVEL_10_0C5D98	function	44	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_0C5D98.c		
@@ -3691,7 +3691,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_1390C8	function	304	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_1391F8	function	136	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_1391F8.c		
 16_multiplayer_01	LEVEL_16_139280	function	144	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139280.c		
-16_multiplayer_01	LEVEL_16_139310	function	448	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_139310	function	448	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139310.c		
 16_multiplayer_01	LEVEL_16_1394D0	function	1084	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_139910	function	116	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139910.c		
 16_multiplayer_01	LEVEL_16_139988	function	204	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_139988.c		
@@ -4011,7 +4011,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 17_multiplayer_02	LEVEL_17_170488	function	660	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_170488.c		
 17_multiplayer_02	LEVEL_17_170720	function	112	1	0	1	0	1			
 17_multiplayer_02	LEVEL_17_170790	function	368	1	0	1	0	1			
-17_multiplayer_02	LEVEL_17_170938	function	576	1	0	1	0	1			
+17_multiplayer_02	LEVEL_17_170938	function	576	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_170938.c		
 17_multiplayer_02	alignment_padding	padding	9808	1	0	0	0	1			
 17_multiplayer_02	code_without_function_bounds	unbounded	8	1	0	0	0	1			
 18_multiplayer_03	LEVEL_18_013E8C	fragment	16	1	0	0	0	1			
@@ -4073,7 +4073,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 18_multiplayer_03	LEVEL_18_157010	function	2888	1	0	1	0	1			
 18_multiplayer_03	LEVEL_18_157B58	function	124	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_157B58.c		
 18_multiplayer_03	LEVEL_18_157C30	function	636	1	0	1	0	1			
-18_multiplayer_03	LEVEL_18_157EB8	function	316	1	0	1	0	1			
+18_multiplayer_03	LEVEL_18_157EB8	function	316	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_157EB8.c		
 18_multiplayer_03	LEVEL_18_157FF8	function	12	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_157FF8.c		
 18_multiplayer_03	LEVEL_18_158008	function	16	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_158008.c		
 18_multiplayer_03	LEVEL_18_158018	function	232	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_158018.c		

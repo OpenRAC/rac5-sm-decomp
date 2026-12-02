@@ -3048,6 +3048,27 @@ bodies, with no added prototype disagreement. Do not change just one member of a
 control family or replace a used float/double return contract by an integer
 declaration merely because the isolated body is byte-exact.
 
+The 2 December 2026 USA reconstruction adds four bodies at four distinct
+placements, for 1,460 compiled bytes. The pinned GNU EE route reproduces the
+120-byte Quodrona predicate and the 576-byte multiplayer target selector.
+The GNU EE trial route reproduces the 448-byte multiplayer state update and
+the 316-byte switcher callback. For the state update, the pinned compiler
+differs in eight words starting at byte 8 in the floating-point save order.
+The trial route needs no per-source flag change.
+[Quodrona predicate](../../src/levels/10_quodrona/LEVEL_10_08C210.c),
+[multiplayer target selector](../../src/levels/17_multiplayer_02/LEVEL_17_170938.c),
+[multiplayer state update](../../src/levels/16_multiplayer_01/LEVEL_16_139310.c),
+[switcher callback](../../src/levels/18_multiplayer_03/LEVEL_18_157EB8.c)
+
+The Quodrona caller and the switcher mode dispatcher now describe the
+subrecord and switcher layouts used by their respective bodies. Both
+accepted objects kept their pins after the corrections. The switcher
+callback ends before one zero alignment word. The pinned reconstruction
+reproduces the 21 USA modules with 82,802 body placements and 20,259 named
+import sites checked, all exact.
+[Quodrona caller](../../src/levels/10_quodrona/LEVEL_10_173718.c),
+[switcher mode dispatcher](../../src/levels/18_multiplayer_03/LEVEL_18_158018.c)
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte
