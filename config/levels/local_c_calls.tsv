@@ -1,0 +1,50 @@
+# format: rac5-local-c-call-v1
+module	caller_source	symbol	reference_module	reference_control	local_control	control_call_offset	control_symbol	reloc_offsets
+LEVEL_08.REL	src/levels/shared/LEVEL_04_1DD8C0.c	func_1DD510	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1DD510.c	src/levels/08_dayni_moon/LEVEL_08_204488.c			0x50
+LEVEL_08.REL	src/levels/shared/LEVEL_04_1DD8C0.c	func_1DD6E8	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1DD6E8.c	src/levels/08_dayni_moon/LEVEL_08_204660.c			0x68,0x98
+LEVEL_08.REL	src/levels/shared/LEVEL_04_1DD8C0.c	func_1DD598	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1DD598.c	src/levels/08_dayni_moon/LEVEL_08_204510.c			0x80
+LEVEL_17.REL	src/levels/shared/LEVEL_16_125030.c	func_0A8990	LEVEL_16.REL	src/levels/shared/FRONTEND_0122E8.c	src/levels/shared/FRONTEND_0122E8.c			0x4C,0x74
+LEVEL_18.REL	src/levels/shared/LEVEL_16_125030.c	func_0A8990	LEVEL_16.REL	src/levels/shared/FRONTEND_0122E8.c	src/levels/shared/FRONTEND_0122E8.c			0x4C,0x74
+LEVEL_19.REL	src/levels/shared/LEVEL_16_125030.c	func_0A8990	LEVEL_16.REL	src/levels/shared/FRONTEND_0122E8.c	src/levels/shared/FRONTEND_0122E8.c			0x4C,0x74
+LEVEL_20.REL	src/levels/shared/LEVEL_16_125030.c	func_0A8990	LEVEL_16.REL	src/levels/shared/FRONTEND_0122E8.c	src/levels/shared/FRONTEND_0122E8.c			0x4C,0x74
+LEVEL_08.REL	src/levels/shared/LEVEL_04_16F990.c	func_170518	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_170518.c	src/levels/08_dayni_moon/LEVEL_08_17B8C0.c			0xBC
+LEVEL_01.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/01_pokitaru/LEVEL_01_11C280.c	0x68	func_11B748	0x8c
+LEVEL_02.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/02_rykan_v/LEVEL_02_1225C8.c	0x68	func_121A90	0x8c
+LEVEL_03.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/03_kalidon/LEVEL_03_11A488.c	0x68	func_119950	0x8c
+LEVEL_04.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/04_metalis/LEVEL_04_1278E8.c	0x68	func_126DB0	0x8c
+LEVEL_05.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/05_medical_outpost/LEVEL_05_118198.c	0x68	func_117660	0x8c
+LEVEL_06.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/06_challax/LEVEL_06_1128E8.c	0x68	func_111DB0	0x8c
+LEVEL_07.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/07_dreamtime/LEVEL_07_11F368.c	0x68	func_11E830	0x8c
+LEVEL_08.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/08_dayni_moon/LEVEL_08_12CBB8.c	0x68	func_12C080	0x8c
+LEVEL_09.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/09_inside_clank/LEVEL_09_115708.c	0x68	func_114BD0	0x8c
+LEVEL_10.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/10_quodrona/LEVEL_10_11A530.c	0x68	func_1199F8	0x8c
+LEVEL_15.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/15_giant_clank_metalis/LEVEL_15_0DFFF8.c	0x68	func_0DF4C0	0x8c
+LEVEL_16.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/16_multiplayer_01/LEVEL_16_0FC888.c	0x68	func_0FBD50	0x8c
+LEVEL_17.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/17_multiplayer_02/LEVEL_17_0FBE98.c	0x68	func_0FB360	0x8c
+LEVEL_18.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/18_multiplayer_03/LEVEL_18_0FB0C0.c	0x68	func_0FA588	0x8c
+LEVEL_19.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/19_multiplayer_04/LEVEL_19_0FC9A8.c	0x68	func_0FBE70	0x8c
+LEVEL_20.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/20_multiplayer_lobby/LEVEL_20_0D5250.c	0x68	func_0D4718	0x8c
+LEVEL_21.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/15_giant_clank_metalis/LEVEL_21_0DFFF8.c	0x68	func_0DF4C0	0x8c
+LEVEL_22.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/22_skyboard_kalidon/LEVEL_22_0F63F0.c	0x68	func_0F58B8	0x8c
+LEVEL_23.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/23_skyboard_challax/LEVEL_23_10D498.c	0x68	func_10C960	0x8c
+LEVEL_24.REL	src/levels/shared/LEVEL_01_11BFC8.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/24_treehouse/LEVEL_24_112318.c	0x68	func_1117E0	0x8c
+LEVEL_01.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/01_pokitaru/LEVEL_01_11C280.c	0x68	func_11B748	0xb0
+LEVEL_02.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/02_rykan_v/LEVEL_02_1225C8.c	0x68	func_121A90	0xb0
+LEVEL_03.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/03_kalidon/LEVEL_03_11A488.c	0x68	func_119950	0xb0
+LEVEL_04.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/04_metalis/LEVEL_04_1278E8.c	0x68	func_126DB0	0xb0
+LEVEL_05.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/05_medical_outpost/LEVEL_05_118198.c	0x68	func_117660	0xb0
+LEVEL_06.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/06_challax/LEVEL_06_1128E8.c	0x68	func_111DB0	0xb0
+LEVEL_07.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/07_dreamtime/LEVEL_07_11F368.c	0x68	func_11E830	0xb0
+LEVEL_08.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/08_dayni_moon/LEVEL_08_12CBB8.c	0x68	func_12C080	0xb0
+LEVEL_09.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/09_inside_clank/LEVEL_09_115708.c	0x68	func_114BD0	0xb0
+LEVEL_10.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/10_quodrona/LEVEL_10_11A530.c	0x68	func_1199F8	0xb0
+LEVEL_15.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/15_giant_clank_metalis/LEVEL_15_0DFFF8.c	0x68	func_0DF4C0	0xb0
+LEVEL_16.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/16_multiplayer_01/LEVEL_16_0FC888.c	0x68	func_0FBD50	0xb0
+LEVEL_17.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/17_multiplayer_02/LEVEL_17_0FBE98.c	0x68	func_0FB360	0xb0
+LEVEL_18.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/18_multiplayer_03/LEVEL_18_0FB0C0.c	0x68	func_0FA588	0xb0
+LEVEL_19.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/19_multiplayer_04/LEVEL_19_0FC9A8.c	0x68	func_0FBE70	0xb0
+LEVEL_20.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/20_multiplayer_lobby/LEVEL_20_0D5250.c	0x68	func_0D4718	0xb0
+LEVEL_21.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/15_giant_clank_metalis/LEVEL_21_0DFFF8.c	0x68	func_0DF4C0	0xb0
+LEVEL_22.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/22_skyboard_kalidon/LEVEL_22_0F63F0.c	0x68	func_0F58B8	0xb0
+LEVEL_23.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/23_skyboard_challax/LEVEL_23_10D498.c	0x68	func_10C960	0xb0
+LEVEL_24.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/24_treehouse/LEVEL_24_112318.c	0x68	func_1117E0	0xb0

@@ -1,0 +1,240 @@
+"""Validate placement-local calls and data references backed by accepted C."""
+
+from __future__ import annotations
+
+import csv
+import re
+import struct
+from collections import defaultdict
+from pathlib import Path
+from typing import NamedTuple
+
+from c_source_policy import TOKEN
+from level_family_identity import normalized_control
+from rel import HEADER, RELOCATION, iter_packed_relocations, unpack_relocation
+
+FORMAT = "# format: rac5-local-c-call-v1"
+FIELDS = ["module", "caller_source", "symbol", "reference_module",
+          "reference_control", "local_control", "control_call_offset",
+          "control_symbol", "reloc_offsets"]
+CALL_SYMBOL = re.compile(r"func_([0-9A-Fa-f]{6,8})")
+DATA_FORMAT = "# format: rac5-local-c-data-v1"
+DATA_FIELDS = ["module", "caller_source", "symbol", "reference_module",
+               "reference_control", "local_control", "local_symbol"]
+DATA_SYMBOL = re.compile(r"D_([0-9A-Fa-f]{6,8})")
+
+
+class CallControl(NamedTuple):
+    source: str
+    symbol: str
+    object_site: int
+    module_site: int
+
+
+class CallBinding(NamedTuple):
+    symbol: str
+    target: int
+    sites: tuple[int, ...]
+    control: CallControl | None = None
+
+
+def control_signature(path: Path, anchor: str | None = None) -> tuple[str, list[str]]:
+    source = path.read_text(encoding="utf-8")
+    tokens = list(TOKEN.finditer(source))
+    if anchor and not any(match.lastgroup == "word" and match[0] == anchor for match in tokens):
+        raise ValueError("local symbol is not used in its control source")
+    def rewrite(match: re.Match) -> str:
+        if match.lastgroup == "comment":
+            return " "
+        if match.lastgroup == "word" and match[0] == anchor:
+            return "RAC5_reviewed_data_anchor"
+        return match[0]
+    uncommented = TOKEN.sub(rewrite, source)
+    literals = [match[0] for match in TOKEN.finditer(uncommented) if match.lastgroup == "string"]
+    return normalized_control(uncommented.strip()), literals
+
+
+def unique_placements(body_rows: list[dict]) -> dict:
+    by_source = defaultdict(list)
+    for row in body_rows:
+        by_source[row["module"], row["source"]].append(row)
+    return {key: rows[0] for key, rows in by_source.items() if len(rows) == 1}
+
+
+def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
+    placements = unique_placements(body_rows)
+    calls: dict = defaultdict(list)
+    seen = set()
+    with path.open(encoding="utf-8", newline="") as file:
+        if file.readline().rstrip("\r\n") != FORMAT:
+            raise ValueError("unrecognized local C call format")
+        reader = csv.DictReader((line for line in file if not line.startswith("#")),
+                                delimiter="\t")
+        if reader.fieldnames != FIELDS:
+            raise ValueError("invalid local C call fields")
+        for raw in reader:
+            module, caller, symbol = (raw[field] for field in FIELDS[:3])
+            reference_module = raw["reference_module"]
+            reference_source = raw["reference_control"]
+            local_source = raw["local_control"]
+            placement = placements.get((module, caller))
+            reference = placements.get((reference_module, reference_source))
+            local = placements.get((module, local_source))
+            name = CALL_SYMBOL.fullmatch(symbol)
+            if (placement is None or (reference_module, caller) not in placements
+                    or reference is None or local is None or name is None
+                    or local_source == caller or reference_source == caller
+                    or reference["size"] != local["size"]):
+                raise ValueError("invalid local C call placements or symbol")
+            key = module, caller, symbol
+            if key in seen:
+                raise ValueError("duplicate local C call symbol")
+            seen.add(key)
+            sites = tuple(int(site, 0) for site in raw["reloc_offsets"].split(","))
+            if (list(sites) != sorted(set(sites))
+                    or any(site % 4 or not 0 <= site <= placement["size"] - 4 for site in sites)):
+                raise ValueError("invalid local C call sites")
+            control_offset = raw["control_call_offset"]
+            local_symbol = raw["control_symbol"]
+            binding = None
+            if control_offset:
+                site = int(control_offset, 0)
+                target = CALL_SYMBOL.fullmatch(local_symbol or "")
+                if (target is None or site % 4 or not 0 <= site <= local["size"] - 4
+                        or module == reference_module and (local_source != reference_source or local_symbol != symbol)):
+                    raise ValueError("invalid accepted caller control site or symbol")
+                if (control_signature(root / reference_source, symbol)
+                        != control_signature(root / local_source, local_symbol)):
+                    raise ValueError("accepted caller controls differ")
+                target_address = int(target[1], 16)
+                binding = CallControl(local_source, local_symbol, site, local["offset"] + site)
+            else:
+                if local_symbol or reference_module == module or int(name[1], 16) != reference["offset"]:
+                    raise ValueError("invalid local C callee control")
+                if control_signature(root / reference_source) != control_signature(root / local_source):
+                    raise ValueError("local C call controls differ")
+                target_address = local["offset"]
+            calls[module, caller].append(CallBinding(symbol, target_address, sites, binding))
+    return dict(calls)
+
+
+def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
+    placements = unique_placements(body_rows)
+    data: dict = defaultdict(list)
+    seen = set()
+    with path.open(encoding="utf-8", newline="") as file:
+        if file.readline().rstrip("\r\n") != DATA_FORMAT:
+            raise ValueError("unrecognized local C data format")
+        reader = csv.DictReader((line for line in file if not line.startswith("#")),
+                                delimiter="\t")
+        if reader.fieldnames != DATA_FIELDS:
+            raise ValueError("invalid local C data fields")
+        for raw in reader:
+            module, source, symbol, reference_module, reference, local, local_symbol = (
+                raw[field] for field in DATA_FIELDS)
+            key = module, source, symbol
+            target = DATA_SYMBOL.fullmatch(local_symbol)
+            if (key in seen or DATA_SYMBOL.fullmatch(symbol) is None or target is None
+                    or reference_module == module or source in (reference, local)
+                    or (module, source) not in placements
+                    or (reference_module, source) not in placements
+                    or (reference_module, reference) not in placements
+                    or (module, local) not in placements):
+                raise ValueError("invalid local C data placement, scope or symbol")
+            if control_signature(root / reference, symbol) != control_signature(root / local, local_symbol):
+                raise ValueError("local C data role differs in accepted controls")
+            seen.add(key)
+            data[module, source].append((symbol, int(target[1], 16),
+                                         reference, local, local_symbol))
+    return dict(data)
+
+
+def named_sites(module: bytes, header: tuple) -> set[int]:
+    return {unpack_relocation(module, header[1] + i * RELOCATION.size)[0]
+            for i in range(header[2])}
+
+
+def symbol_relocations(obj: dict, symbol: str) -> list[dict]:
+    return [reloc for reloc in obj["relocs"] if obj["symbols"][reloc["sym"]]["name"] == symbol]
+
+
+def check_data_controls(data: dict, body_objects: dict) -> None:
+    controls = {(src, name) for entries in data.values()
+                for symbol, _, reference, local, local_symbol in entries
+                for src, name in ((reference, symbol), (local, local_symbol))}
+    for source, symbol in controls:
+        obj = body_objects[source][1]
+        if {r["type"] for r in symbol_relocations(obj, symbol)} != {5, 6}:
+            raise ValueError("accepted control does not reference its local C data symbol")
+
+
+def check_call_controls(calls: dict, body_objects: dict) -> None:
+    controls = {binding.control for entries in calls.values() for binding in entries if binding.control}
+    for source, symbol, site, _ in controls:
+        obj = body_objects[source][1]
+        uses = symbol_relocations(obj, symbol)
+        if not any(r["offset"] == site and r["type"] == 4 and r["addend"] == 0 for r in uses):
+            raise ValueError("accepted caller does not reference its reviewed control symbol at the call site")
+        if struct.unpack_from("<I", obj["text"], site)[0] != 3 << 26:
+            raise ValueError("accepted caller control is not a compiler-generated call")
+
+
+def apply_local_calls(calls: list, row: dict, obj: dict, module: bytes,
+                      mapping: dict[str, int], origin: dict[str, str]) -> None:
+    """Check packed call identities before applying targets from placement metadata."""
+    header = HEADER.unpack_from(module)
+    packed_calls = {fixup.site for fixup in iter_packed_relocations(module, header[13], header[1])
+                    if fixup.kind == 2}
+    named = named_sites(module, header)
+    for symbol, target, sites, control in calls:
+        if origin.get(symbol) != "name-address":
+            raise ValueError("local C call collides with an import or export, or is unreferenced")
+        if control:
+            site = control.module_site
+            original = struct.unpack_from("<I", module, site)[0]
+            if (site not in packed_calls or site in named or original >> 26 != 3
+                    or (original & 0x03FFFFFF) * 4 != target):
+                raise ValueError("accepted caller control differs from the pinned packed call")
+        uses = symbol_relocations(obj, symbol)
+        if sorted(reloc["offset"] for reloc in uses) != list(sites) or any(
+                reloc["type"] != 4 or reloc["addend"] != 0 for reloc in uses):
+            raise ValueError("object relocations do not match reviewed local C calls")
+        for site in sites:
+            actual = row["offset"] + site
+            original = struct.unpack_from("<I", obj["text"], site)[0]
+            retail = struct.unpack_from("<I", module, actual)[0]
+            if (original != 3 << 26 or actual not in packed_calls or actual in named
+                    or retail >> 26 != 3 or (retail & 0x03FFFFFF) * 4 != target):
+                raise ValueError("local C call site does not match the pinned packed relocation")
+        mapping[symbol] = target
+        origin[symbol] = "qualified-local-c-call"
+
+
+def apply_local_data(data: list, row: dict, obj: dict, module: bytes, code_end: int,
+                     mapping: dict[str, int], origin: dict[str, str]) -> None:
+    """Require object and retail HI/LO sites to agree with an accepted data role."""
+    header = HEADER.unpack_from(module)
+    packed = {fixup.site: fixup for fixup in iter_packed_relocations(module, header[13], header[1])}
+    named = named_sites(module, header)
+    for symbol, target, *_controls in data:
+        if origin.get(symbol) != "name-address" or not code_end <= target < header[1]:
+            raise ValueError("local C data symbol collides or target lies outside module data")
+        sites = {row["offset"] + r["offset"]: r for r in symbol_relocations(obj, symbol)}
+        if {r["type"] for r in sites.values()} != {5, 6}:
+            raise ValueError("local C data symbol needs both HI16 and LO16 relocations")
+        for site, reloc in sites.items():
+            fixup = packed.get(site)
+            kind = 1 if reloc["type"] == 5 else 0
+            if (reloc["addend"] != 0 or site in named or fixup is None or fixup.kind != kind
+                    or (kind == 1 and sites.get(fixup.low_site, {}).get("type") != 6)):
+                raise ValueError("local C data sites do not match packed HI/LO relocations")
+            if kind == 1:
+                high = struct.unpack_from("<I", module, site)[0] & 0xFFFF
+                if high != (target + 0x8000) >> 16:
+                    raise ValueError("packed HI16 differs from reviewed local C data target")
+            else:
+                low = struct.unpack_from("<I", module, site)[0] & 0xFFFF
+                if low != target & 0xFFFF:
+                    raise ValueError("packed LO16 differs from reviewed local C data target")
+        mapping[symbol] = target
+        origin[symbol] = "qualified-local-c-data"

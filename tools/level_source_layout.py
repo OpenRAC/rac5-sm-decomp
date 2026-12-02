@@ -67,6 +67,7 @@ FAMILY_SUMMARY = ROOT / "config/levels/family_identity_summary.json"
 TABLES = ("config/levels/bodies.tsv", "config/levels/body_sources.tsv",
           "config/levels/family_identity_controls.tsv",
           "config/levels/local_link_symbols.tsv",
+          "config/levels/local_c_calls.tsv", "config/levels/local_c_data.tsv",
           "config/levels/compiler_trial.json", "config/cflags.txt")
 DOCUMENT_TREES = ("config", "docs", "progress", "src")
 SHARED = "shared"

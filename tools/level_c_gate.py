@@ -27,6 +27,8 @@ from disc import IsoDisc, verify_disc
 from elf import inspect_elf, read_global_functions
 from level_body_link import (BodyLinkError, defined_functions, read_object,
                              resolve_symbols, undefined_symbols)
+from level_local_symbols import (apply_local_calls, apply_local_data, check_call_controls,
+                                 check_data_controls, read_local_calls, read_local_data)
 from level_program_gate import MEASURED_LOADS, replace_range, sha
 from level_source_layout import valid_source
 from r5900_assembly import LINKER_SHA256, check_tool, run_tool
@@ -41,6 +43,8 @@ BASE_PROFILE = ROOT / "config/boot/compiler_trial.json"
 BODIES = ROOT / "config/levels/bodies.tsv"
 BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
 LOCAL_LIBCALLS = ROOT / "config/levels/local_link_symbols.tsv"
+LOCAL_CALLS = ROOT / "config/levels/local_c_calls.tsv"
+LOCAL_DATA = ROOT / "config/levels/local_c_data.tsv"
 OUTPUT = ROOT / "build/level-c-gate"
 REPORT = OUTPUT / "report.json"
 WORD = struct.Struct("<I")
@@ -361,19 +365,27 @@ def qualify_local_libcall(entry: dict, row: dict, obj: dict, object_sha: str,
 def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
                           module: bytes, code_end: int,
                           imports: dict[str, int], exports: dict[str, int],
-                          qualified: dict[tuple[str, str], dict]
+                          qualified: dict[tuple[str, str], dict], *,
+                          source_calls: dict | None = None,
+                          source_data: dict | None = None,
                           ) -> tuple[dict[str, int], dict[str, str]]:
     """Keep the existing strict resolver unless a reviewed row applies."""
-    entry = qualified.get((row["module"], row["source"]))
-    if entry is None:
-        return resolve_symbols(obj, imports, exports)
-    if entry["symbol"] not in {symbol["name"] for symbol in undefined_symbols(obj)}:
-        raise ValueError("qualified local symbol is not referenced by object")
-    named_sites, local_sites = module_relocation_sites(module)
-    local = qualify_local_libcall(
-        entry, row, obj, object_sha, module, code_end,
-        imports, exports, named_sites, local_sites)
-    return resolve_symbols(obj, imports, exports, local)
+    key = row["module"], row["source"]
+    entry = qualified.get(key)
+    local = None
+    if entry is not None:
+        if entry["symbol"] not in {symbol["name"] for symbol in undefined_symbols(obj)}:
+            raise ValueError("qualified local symbol is not referenced by object")
+        named_sites, local_sites = module_relocation_sites(module)
+        local = qualify_local_libcall(
+            entry, row, obj, object_sha, module, code_end,
+            imports, exports, named_sites, local_sites)
+    mapping, origin = resolve_symbols(obj, imports, exports, local)
+    if source_calls and key in source_calls:
+        apply_local_calls(source_calls[key], row, obj, module, mapping, origin)
+    if source_data and key in source_data:
+        apply_local_data(source_data[key], row, obj, module, code_end, mapping, origin)
+    return mapping, origin
 
 
 def extra_cc1_paths(items: list[str]) -> dict[str, Path]:
@@ -597,7 +609,9 @@ def batch_link_level_bodies(module: str, rows: list[dict],
                             imports: dict[str, int], exports: dict[str, int],
                             module_data: bytes, code_end: int,
                             qualified: dict[tuple[str, str], dict],
-                            linker: Path, maximum: int, jobs: int
+                            linker: Path, maximum: int, jobs: int, *,
+                            source_calls: dict | None = None,
+                            source_data: dict | None = None,
                             ) -> tuple[list[tuple[dict, bytes, dict[str, int]]], int]:
     """Re-link every body, checking each output section's address and extent."""
     prepared = []
@@ -610,7 +624,7 @@ def batch_link_level_bodies(module: str, rows: list[dict],
         try:
             mapping, _origin = resolved_body_mapping(
                 row, obj, object_sha, module_data, code_end,
-                imports, exports, qualified)
+                imports, exports, qualified, source_calls=source_calls, source_data=source_data)
         except (BodyLinkError, ValueError) as error:
             raise ValueError(f"{module} 0x{row['offset']:06X}: {error}") from error
         definitions = defined_global_names(obj)
@@ -975,8 +989,12 @@ def main() -> None:
     body_rows = read_bodies(BODIES, BODY_SOURCES, known, ends,
                             profile.get("extra_assemblers", {}))
     local_libcalls = read_local_libcalls(LOCAL_LIBCALLS, body_rows)
+    source_calls = read_local_calls(LOCAL_CALLS, body_rows, ROOT)
+    source_data = read_local_data(LOCAL_DATA, body_rows, ROOT)
     body_objects = compile_body_sources(body_rows, args, extra_cc1, extra_as,
                                         base_profile, profile)
+    check_call_controls(source_calls, body_objects)
+    check_data_controls(source_data, body_objects)
     bodies_by_module: dict[str, list[dict]] = defaultdict(list)
     for row in body_rows:
         bodies_by_module[row["module"]].append(row)
@@ -1050,7 +1068,8 @@ def main() -> None:
                 linked, invocations = batch_link_level_bodies(
                     name, bodies_by_module.get(name, []), body_objects, imports,
                     exports, source, ends[name], local_libcalls,
-                    args.linker, args.batch_link_size, args.jobs)
+                    args.linker, args.batch_link_size, args.jobs,
+                    source_calls=source_calls, source_data=source_data)
                 batch_linker_invocations += invocations
                 for row, placed, mapping in linked:
                     obj = body_objects[row["source"]][1]
@@ -1068,7 +1087,8 @@ def main() -> None:
                     try:
                         mapping, _origin = resolved_body_mapping(
                             row, obj, object_sha, source, ends[name],
-                            imports, exports, local_libcalls)
+                            imports, exports, local_libcalls,
+                            source_calls=source_calls, source_data=source_data)
                     except (BodyLinkError, ValueError) as error:
                         raise ValueError(f"{name} 0x{row['offset']:06X}: {error}") from error
                     checked = check_import_call_identity(
@@ -1126,7 +1146,8 @@ def main() -> None:
                 "FRONTEND.REL", bodies_by_module.get("FRONTEND.REL", []),
                 body_objects, frontend_imports, frontend_exports,
                 frontend, ends["FRONTEND.REL"], local_libcalls,
-                args.linker, args.batch_link_size, args.jobs)
+                args.linker, args.batch_link_size, args.jobs,
+                source_calls=source_calls, source_data=source_data)
             batch_linker_invocations += invocations
             for row, placed, mapping in linked:
                 obj = body_objects[row["source"]][1]
@@ -1144,7 +1165,8 @@ def main() -> None:
                 try:
                     mapping, _origin = resolved_body_mapping(
                         row, obj, object_sha, frontend, ends["FRONTEND.REL"],
-                        frontend_imports, frontend_exports, local_libcalls)
+                        frontend_imports, frontend_exports, local_libcalls,
+                        source_calls=source_calls, source_data=source_data)
                 except (BodyLinkError, ValueError) as error:
                     raise ValueError(
                         f"FRONTEND.REL 0x{row['offset']:06X}: {error}") from error
