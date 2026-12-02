@@ -11,10 +11,13 @@ typedef struct {
     float pos_08;
 } Ctl;
 
+typedef struct Obj Obj;
+
 typedef struct {
     char pad_00[4];
-    char b_04;
+    signed char kind;
     char pad_05[3];
+    Obj *record;
 } Sub;
 
 typedef struct {
@@ -25,7 +28,6 @@ typedef struct {
 typedef struct {
     char pad_000[0x370];
     Sub sub_370;
-    Ctl *ctl_378;
     char pad_37C[0x220];
     Hook *hook_59C;
 } Owner;
@@ -60,11 +62,11 @@ void func_173718(Self *self)
     if ((self->flags_74 & 0x2000) != 0 && self->count_F0 > 0) {
         o = self->owner_04;
         s = &o->sub_370;
-        if (s->b_04 == -1) {
+        if (s->kind == -1) {
             func_08C138(o->hook_59C->p_48, s);
         }
         func_069DF8(self->owner_04);
-        c = self->owner_04->ctl_378;
+        c = (Ctl *)self->owner_04->sub_370.record;
         if (c == 0) {
             return;
         }

@@ -1,27 +1,38 @@
 /* LEVEL_18:0x158018 -- dispatches an object's update by its mode byte, then latches the pending value. */
-typedef struct {
+typedef struct Vec {
+    float x, y, z;
+} Vec;
+
+typedef struct Aux {
     int pending;
     int latched;
-    char pad8[0x3A];
+    char pad08[0x2C];
+    float phase;
+    float speed;
+    char pad3C[6];
     unsigned char flag;
 } Aux;
 
-typedef struct {
-    char pad0[0x45];
+typedef struct Switcher {
+    char pad0[0x30];
+    Vec position;
+    char pad3C[9];
     unsigned char mode;
-    char pad46[0x12];
+    char pad46;
+    unsigned char direction;
+    char pad48[0x10];
     Aux *aux;
     char pad5C[0x14];
     float timer;
-} Obj;
+} Switcher;
 
-extern int func_158100(Obj *o);
-extern void func_158500(Obj *o);
-extern void func_158518(Obj *o, float dt);
-extern void func_1586A8(Obj *o, float dt);
-extern void func_1581C8(Obj *o);
+extern int func_158100(Switcher *o);
+extern void func_158500(Switcher *o);
+extern void func_158518(Switcher *o, float dt);
+extern void func_1586A8(Switcher *o, float dt);
+extern void func_1581C8(Switcher *o);
 
-void func_158018(Obj *o, float dt)
+void func_158018(Switcher *o, float dt)
 {
     Aux *a;
     unsigned int m;
