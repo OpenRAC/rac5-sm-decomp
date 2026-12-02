@@ -661,6 +661,7 @@
     "src/boot/func_01E9B268.c",
     "src/boot/func_01E9B340.c",
     "src/boot/func_01E9B3E8.c",
+    "src/boot/func_01E9BA80.c",
     "src/boot/func_01EB9760.c",
     "src/boot/func_01EB9870.c",
     "src/boot/func_01EB9A18.c",
@@ -903,6 +904,7 @@
     "src/boot/snd_ContinueSound.c",
     "src/boot/snd_FlushSoundCommands.c",
     "src/boot/snd_GetLastLoadError.c",
+    "src/boot/snd_GotReturns.c",
     "src/boot/snd_PauseAllSoundsInGroup.c",
     "src/boot/snd_PauseSound.c",
     "src/boot/snd_PlaySoundVolPanPMPB_CB.c",
@@ -912,6 +914,7 @@
     "src/boot/snd_PrepareReturnBuffer.c",
     "src/boot/snd_ResolveBankXREFS.c",
     "src/boot/snd_SendCurrentBatch.c",
+    "src/boot/snd_SendIOPCommandAndWait.c",
     "src/boot/snd_SetMasterVolume.c",
     "src/boot/snd_SetPlaybackMode.c",
     "src/boot/snd_SetSFXGlobalReg.c",
@@ -1381,5 +1384,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1064
+  "expected_objects": 1067
 }

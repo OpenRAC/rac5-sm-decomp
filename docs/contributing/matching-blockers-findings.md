@@ -631,6 +631,25 @@ Eight local bindings are corroborated by the corresponding accepted
 render helpers. Both normalized joint helper families retain their
 roles; each accepted declaration correction preserves its object.
 
+#### Boot sound RPC replies (2 December 2026)
+
+The readiness check keeps the original IOP markers, cache operations and
+separate synchronous and batch statuses. The synchronous wait keeps the
+original buffer-size paths and returns the second reply word, including
+after dispatching a pending batch. The original names and data bindings
+are retained. The independently compiled accepted callers preserve their
+complete object hashes after correcting how they declare or forward the
+reply result.
+
+#### Boot REL registry removal (2 December 2026)
+
+The unload path removes the first registry entry for the module and
+returns its signed slot index. The body preserves the registry count and
+its companion check word. The original SN_LOADED_RELMODS name denotes
+the same address as the existing snDllTable binding. The caller, the
+complete 88-byte range and the following initialization entry were
+checked independently against the pinned USA boot.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
