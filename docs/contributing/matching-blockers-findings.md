@@ -492,6 +492,16 @@ argument copy paths. The caller now declares the argument buffer as a
 pointer and compiles to the same accepted object. The complete USA boot
 gate verifies both function extents and the original alias binding.
 
+#### Indexed gadget and level state (2 December 2026)
+
+The gadget upgrade query uses the single-player gadget database in fifteen
+USA modules. The matching multiplayer wrapper shape uses a different
+database and stays outside the scope. Indexed byte clearing shares one C
+body across twenty USA modules. Both functions keep their original signed
+word arguments and results. The call and data bindings were checked at
+each placement. Forty-seven caller declaration changes preserve the
+accepted objects, and the two post-return intervals stay in the baseline.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
