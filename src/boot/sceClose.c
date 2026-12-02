@@ -49,8 +49,9 @@ extern void F_unlock(void);
 extern s32 CreateSema(CloseSema *sema);
 extern s32 DeleteSema(s32 sid);
 extern s32 WaitSema(s32 sid);
-extern s32 F_call_rpc(u8 *send, s32 f1, s32 f2, CloseState *state, s32 n,
-                      u8 *recv, s32 rsize, s32 z1, s32 z2, s32 z3);
+extern int F_call_rpc(void *client, int command, int mode, void *request,
+                      int request_size, void *reply, int reply_size,
+                      void (*completion)(void *), void *argument, int no_retry);
 
 int sceClose(unsigned int fd) {
     CloseSema sema;

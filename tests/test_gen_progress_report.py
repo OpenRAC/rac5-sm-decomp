@@ -62,10 +62,10 @@ class GenProgressReportTests(unittest.TestCase):
         report = self.us
         self.assertEqual(report["version"], 2)
         m = report["measures"]
-        self.assertEqual(m["total_code"], "5171716")
-        self.assertEqual(m["matched_code"], "1387792")
-        self.assertAlmostEqual(m["matched_code_percent"], 26.8343, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (9269, 14489))
+        self.assertEqual(m["total_code"], "5171700")
+        self.assertEqual(m["matched_code"], "1389168")
+        self.assertAlmostEqual(m["matched_code_percent"], 26.8610, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (9279, 14499))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
@@ -75,7 +75,7 @@ class GenProgressReportTests(unittest.TestCase):
         boot = boot_trial_gate.accepted_body_bytes()
         trailing = boot_zero_padding()
         padding = sum(trailing.values()) + sum(interior_alignment(trailing).values())
-        self.assertEqual(padding, 2900)
+        self.assertEqual(padding, 2916)
         self.assertEqual(int(m["total_code"]), 498900 - padding + self.summary["map_bytes"])
         self.assertEqual(self.summary["map_raw_bytes"],
                          self.shape["retained_candidate_interval_bytes"])

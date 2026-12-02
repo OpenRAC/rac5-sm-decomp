@@ -677,6 +677,26 @@ The directory identifier helper preserves the original version suffix and
 trailing-dot checks and their separate length calls. Its named suffix
 binding and four-byte alignment agree with the pinned retail range.
 
+#### USA boot state, graphics and runtime helpers (2 December 2026)
+
+The two boot state entries preserve their separate branch callers and named
+transition. The joint update, render masks and particle texture lookup retain
+their original field and callback order. The clock helper applies the original
+packed-decimal conversion to the unsigned response byte.
+
+The pad snapshot keeps the original interrupt guard, cache range, frame
+selection and optional output. Two accepted caller objects remain identical
+after adopting the packet declaration. The heap constructor preserves its
+priority guard, linker-defined limits and existing registered wrapper.
+
+The variadic formatter uses the measured EE argument area. The filesystem RPC
+wrapper preserves the separate completion payload, bounded retry and delay.
+The existing file RPC aliases keep their original targets. Ten accepted
+formatter and RPC caller objects reproduce their original linked ranges.
+
+The ten compiled bodies cover 1,376 bytes. The six verified alignment words
+are outside their function extents.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
