@@ -941,6 +941,8 @@ ACCEPTED_SOURCES = frozenset({
     "sceIoctl2",
     "__ieee754_asinf",
     "add_separators",
+    "func_01ED7F98",
+    "func_01ED8028",
 })
 
 
@@ -4027,6 +4029,12 @@ REPLACEMENTS = (
     Replacement("sceSifAllocIopHeap", 0x01ED7E10, 0x01ED7E80,
                 "35f3eeba1a3d6709ddad789e8f6f3ba8e1c057e2cae46edb6c89780502389303",
                 "894974f33526ed9d3ccdc6f4351ede5c0c46af968fb05d828de88c7b542bac78"),
+    Replacement("func_01ED7F98", 0x01ED7F98, 0x01ED8028,
+                "c80e3d37b5cbb3819e041b56526b4b7ef8e1d86943258d11554f7c4176f4e05e",
+                "eafbffda0364445b8ac27817db996568bc5579ae0f63ba6033a4c300aad3ced5"),
+    Replacement("func_01ED8028", 0x01ED8028, 0x01ED8230,
+                "4f3d4e71600768a65d57636abdc50f5fe66b5d96ac1858d4d581ef9d9ffd4719",
+                "c4e9f02735ea7a79e7e266107435bdb0215e166b92871fe21701e056ddec96b3"),
     Replacement("sceSifStopModule", 0x01ED8230, 0x01ED8438,
                 "27324d51a55ccc2d75411ed524597b6f08d528cb9184f0112c79f1fe6c7acaef",
                 "5578c58d29e369d50817868214a39ec959338bedebe03da099ce15210a139b16"),
@@ -4037,7 +4045,7 @@ REPLACEMENTS = (
                 "4240bd31fb45a3252b0de15c3241bdc7eb1c27b6cb27b7509e65afb95bf10c11",
                 "c327b62874aabb98478ecabb756c966ecf2c3aa300b3b6cc9da7181cd5baf56f"),
     Replacement("sceSifLoadModuleBuffer", 0x01ED8568, 0x01ED8588,
-                "7c64663373cf2fbc5c4f270b0545410c7ca3ccaae3e361bcdbb73839eb244a2c",
+                "3ac4f4e8faba08941a4dd44781739a0a64c0a4efa1ddd5950063f53cc16ab3f2",
                 "1ff0daf22d80dcb663d4c523caee75156d414edd92d17747f54a1884412b1777"),
     Replacement("sceSifLoadModule", 0x01ED87B8, 0x01ED87D8,
                 "86ef5b65d102461d23636f050218ca78508537e83cc697f00c6e83b43823aaaf",
@@ -4780,7 +4788,6 @@ LINKER_SYMBOLS = (
     "func_01ED3480 = 0x01ED3480;",
     "func_01ED3B90 = 0x01ED3B90;",
     "func_01ED7E98 = 0x01ED7E98;",
-    "func_01ED7F98 = 0x01ED7F98;",
     "func_01ED8F68 = 0x01ED8F68;",
     "func_01ED9080 = 0x01ED9080;",
     "func_01ED94D8 = 0x01ED94D8;",
@@ -5380,6 +5387,10 @@ LINKER_SYMBOLS = (
     "D_01FE1610 = 0x01FE1610;",
     "_sceCd_ncmd_semid = 0x01EFC728;",
     "func_01EC4EC0 = 0x01EC4EC0;",
+    "D_01EFEF3C = 0x01EFEF3C;",
+    "D_01EFEFFC = 0x01EFEFFC;",
+    "D_01FE7528 = 0x01FE7528;",
+    "memcmp = 0x01EC60B8;",
 )
 
 
