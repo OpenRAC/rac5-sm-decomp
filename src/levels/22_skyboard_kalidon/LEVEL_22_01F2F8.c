@@ -1,8 +1,8 @@
 extern int func_0200B8(int, int);
-extern void func_01F2A0(long long, int, long long);
+extern int func_01F2A0(unsigned int slot, unsigned int level, int index);
 
-void func_01F2F8(long long first, long long second)
+void func_01F2F8(int first, int second)
 {
-    int value = ((int (*)(void))func_0200B8)();
+    int value = func_0200B8(first, second);
     func_01F2A0(first, value + 1, second);
 }

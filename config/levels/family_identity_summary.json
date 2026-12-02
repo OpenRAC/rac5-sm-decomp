@@ -3789,7 +3789,7 @@
       "placements": 15,
       "body_bytes": 36,
       "accepted_C_controls": 15,
-      "normalized_C_sha256": "e0118994cf66a348a67785cc9fd4bdc828e5df35191bbeba08f5800b4c33a54a",
+      "normalized_C_sha256": "7b0c5e894b0fbcb6a7b30f402521451b8e449537ad7858b6ca0f9486c9033b38",
       "caller_context_sha256": "38122a4e6634c3e231942041d6a879835f6907bede5222129679e3b906d06a9c",
       "data_window_sha256": {},
       "local_callee_roles": {
@@ -4587,7 +4587,7 @@
       "placements": 15,
       "body_bytes": 36,
       "accepted_C_controls": 15,
-      "normalized_C_sha256": "beb1a19db90e9e845b261269aae2046829ea21fa4cb476579542e8660f96171e",
+      "normalized_C_sha256": "57faa4ef0cbfcc6d4ffd88b496b11f3a6659e91986a603e38238519322a5dd7f",
       "caller_context_sha256": "7248941605a80b26f65f1bd094a3a9e4f02fe7845ab1a55beb144991c1b64931",
       "data_window_sha256": {
         "0": "b0379719ba7f9576c9b986bc8fbed344b7f5e7474a2cf7f45c588de7ef806dbd"
@@ -4606,7 +4606,7 @@
       "placements": 5,
       "body_bytes": 36,
       "accepted_C_controls": 5,
-      "normalized_C_sha256": "beb1a19db90e9e845b261269aae2046829ea21fa4cb476579542e8660f96171e",
+      "normalized_C_sha256": "57faa4ef0cbfcc6d4ffd88b496b11f3a6659e91986a603e38238519322a5dd7f",
       "caller_context_sha256": "c5b1aef88f1877c46d394ce92f3f18e96d35140accf190f11832193749979001",
       "data_window_sha256": {
         "0": "c72c26187c885c2780e3e207cdcfec5154a7f824e910a2d82c14dccfd039a082"

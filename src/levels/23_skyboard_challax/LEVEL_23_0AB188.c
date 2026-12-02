@@ -1,5 +1,5 @@
-extern void *D_001CF708;
-extern void func_0AAA48(void *value);
+extern int D_001CF708;
+extern int func_0AAA48(int index);
 
 void func_0AB188(void) {
     func_0AAA48(D_001CF708);
