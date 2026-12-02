@@ -594,6 +594,19 @@ caller preserves its object and its three named release calls.
 Independent USA links cover 332 bytes across the seven functions
 and five separately checked alignment words.
 
+#### USA actor and effect updates (2 December 2026)
+
+The reviewed callbacks cover actor state changes, point lookup and
+effects, a registered menu action, and the original timer-gated
+command. The Dayni Moon callback retains the measured floating-point
+argument order and division schedule.
+
+The Giant Clank step callback forwards the signed array index to the
+registered handler at both placements. The producer declares the
+installed callback using its original address symbol. Its complete
+two-function object and both linked ranges agree with the accepted
+pins.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
