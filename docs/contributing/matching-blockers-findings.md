@@ -502,6 +502,15 @@ word arguments and results. The call and data bindings were checked at
 each placement. Forty-seven caller declaration changes preserve the
 accepted objects, and the two post-return intervals stay in the baseline.
 
+#### Boot memory-card error correction (2 December 2026)
+
+The ECC generator reads a complete 128-byte block and writes three bytes
+using the original 256-entry parity table. The page checker uses the
+original per-block check, handles complete blocks, and returns the first
+negative result. The two C bodies cover 256 bytes. Each has a separately
+verified trailing alignment word. The complete boot gate verifies the
+parity-table binding, checker call, and complete USA ELF.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

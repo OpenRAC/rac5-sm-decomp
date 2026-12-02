@@ -1795,3 +1795,5 @@ src/boot/__ieee754_asinf.c  sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
 src/boot/add_separators.c  prodg2953 as=ps2eeas -O2 -G0
 src/boot/func_01ED7F98.c  sdk991111 -O2 -G0
 src/boot/func_01ED8028.c  sdk991111 -O2 -G0
+src/boot/func_01EC4FA8.c  sdk991111 -O2 -G0
+src/boot/func_01EC5140.c  sdk991111 -O2 -G0

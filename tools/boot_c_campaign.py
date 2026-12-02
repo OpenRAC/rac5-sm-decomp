@@ -943,6 +943,8 @@ ACCEPTED_SOURCES = frozenset({
     "add_separators",
     "func_01ED7F98",
     "func_01ED8028",
+    "func_01EC4FA8",
+    "func_01EC5140",
 })
 
 
@@ -3651,6 +3653,12 @@ REPLACEMENTS = (
     Replacement("func_01EC4F28", 0x01EC4F28, 0x01EC4FA8,
                 "a94bd2422c7a737b8c00be2f0422de494cce3ecab67366299300e83bd9970cdc",
                 "c3633566b36399fd953fb4a7dbbfa6f150771350b78a6df17e87780686bf8722"),
+    Replacement("func_01EC4FA8", 0x01EC4FA8, 0x01EC5028,
+                "2faed50356a729167bd8ec5ca76787c465f4f4207b054a9f964baa258d37ab86",
+                "890c92ea5beab9b735c0a96267274b925b3b09d96f08610f3ce4862ed4a46b0a"),
+    Replacement("func_01EC5140", 0x01EC5140, 0x01EC51C8,
+                "2cc28b286e1f31ad1d90ad617401cf90764497232bab0239e696073527a7dc69",
+                "5a9db67402f8dca20657925c8250254564b169ee6d09ee3f5adf23c04a365f5b"),
     Replacement("sceSdRemoteInit", 0x01EC5728, 0x01EC57D8,
                 "75998b6073a7d319d2d5439fa8586a2037e6f7270605e3d7b8e1f2aae43a4ad4",
                 "4240e5f56f5028c54b1f13f844aaffb98819708a2ed164d16e39f7e06592586e",
@@ -5391,6 +5399,8 @@ LINKER_SYMBOLS = (
     "D_01EFEFFC = 0x01EFEFFC;",
     "D_01FE7528 = 0x01FE7528;",
     "memcmp = 0x01EC60B8;",
+    "D_01EFE2D8 = 0x01EFE2D8;",
+    "func_01EC5028 = 0x01EC5028;",
 )
 
 
