@@ -626,6 +626,15 @@
     "src/boot/fread.c",
     "src/boot/free.c",
     "src/boot/fstat.c",
+    "src/boot/func_01EBAF60.c",
+    "src/boot/func_01EBEC68.c",
+    "src/boot/func_01EBED60.c",
+    "src/boot/func_01EBFB00.c",
+    "src/boot/func_01EBFC88.c",
+    "src/boot/func_01EBFD88.c",
+    "src/boot/func_01EC1338.c",
+    "src/boot/func_01EC14C8.c",
+    "src/boot/func_01EC1998.c",
     "src/boot/get_psm_from_pixel_mode__Fi.c",
     "src/boot/hddsvcGetFreeSpace.c",
     "src/boot/higIoClose__Fi.c",
@@ -1304,5 +1313,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 987
+  "expected_objects": 996
 }

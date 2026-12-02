@@ -395,6 +395,17 @@ those sources. The full boot gate verifies 987 objects, 498,900 bytes of
 loaded code and the complete 856,120-byte ELF. The promotion audit verifies
 the four new symbol extents and all earlier accepted bodies.
 
+#### Boot disc and file operations (2 December 2026)
+
+Nine distinct routines cover pathname conversion and component lookup,
+CD descriptor release and read retry, directory record conversion,
+memory-card directory synchronization, and HDD partition size requests.
+Original direct caller sites and complete returning extents were checked
+for each entry. The C definitions preserve the storage service, width of
+each field and error or completion path. The nine compiled bodies supply
+1,024 bytes in the pinned USA boot. The complete ELF satisfies the boot
+gate, and the promotion audit records each generated function extent.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

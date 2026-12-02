@@ -1775,3 +1775,8 @@ src/boot/ps2fioReadFileToBuffer.c  sdk991111sq -O2 -G0
 src/boot/sceMcInit.c  sdk991111 -O2 -G0
 src/boot/sceDopen.c  sdk991111 -O2 -G0
 src/boot/sceDevctl.c  sdk991111 -O2 -G0
+src/boot/func_01EBAF60.c  prodg2953 -O2 -G0
+src/boot/func_01EBEC68.c  prodg2953 -O2 -G0
+src/boot/func_01EBFC88.c  prodg2953 -O2 -G0
+src/boot/func_01EC14C8.c  prodg2953 -O2 -G0
+src/boot/func_01EC1998.c  sdk991111sq -O2 -G0
