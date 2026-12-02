@@ -69,6 +69,27 @@ class DocLinkTests(unittest.TestCase):
                 (root / name).write_text('[x](../outside.md)' if name == 'README.md' else '', encoding='utf-8')
             self.assertEqual(checker.audit(root), (1, [('README.md', 1, '../outside.md')]))
 
+    def test_blocker_anchor_requires_one_real_heading(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'LEGAL.md').touch()
+            (root / 'CONTRIBUTING.md').touch()
+            (root / 'README.md').write_text(
+                '[good](docs/register.md#blocker-01)\n'
+                '[misspelled](docs/register.md#blocker-1)\n'
+                '[external](https://example.com/#blocker-05)\n',
+                encoding='utf-8')
+            (root / 'docs/register.md').write_text(
+                '### Blocker 01\n[good](#blocker-01)\n[code only](#blocker-02)\n'
+                '[duplicate](#blocker-03)\n~~~md\n### Blocker 02\n~~~\n'
+                '### Blocker 03\n### Blocker 03\n', encoding='utf-8')
+            self.assertEqual(checker.audit(root), (5, [
+                ('README.md', 2, 'docs/register.md#blocker-1'),
+                ('docs/register.md', 3, '#blocker-02'),
+                ('docs/register.md', 4, '#blocker-03'),
+            ]))
+
 
 if __name__ == '__main__':
     unittest.main()

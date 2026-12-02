@@ -2,7 +2,7 @@
 
 This is a small scanner, not a complete CommonMark parser. It handles inline
 links/images and single-line reference definitions, fenced/indented code and
-inline code. HTML links, heading anchors and external resources are not checked.
+inline code. Stable blocker heading anchors are checked along with file paths.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import argparse
 import html
 import re
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import SplitResult, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -127,15 +127,20 @@ def links(text: str):
         index += 1
 
 
-def relative_path(raw: str) -> str | None:
+def local_url(raw: str) -> SplitResult | None:
     value = html.unescape(unescape(raw))
     try:
         parts = urlsplit(value)
     except ValueError:
         return None
-    if parts.scheme or parts.netloc or not parts.path or parts.path.startswith(("/", "\\")):
+    if parts.scheme or parts.netloc or parts.path.startswith(("/", "\\")):
         return None
-    return unquote(parts.path)
+    return parts
+
+
+def relative_path(raw: str) -> str | None:
+    parts = local_url(raw)
+    return unquote(parts.path) if parts and parts.path else None
 
 
 def documents(root: Path) -> list[Path]:
@@ -143,18 +148,32 @@ def documents(root: Path) -> list[Path]:
 
 
 def audit(root: Path) -> tuple[int, list[tuple[str, int, str]]]:
+    root = root.resolve()
     checked = 0
     missing = []
+    headings = {}
     for document in documents(root):
         for line, raw in links(document.read_text(encoding="utf-8")):
-            path = relative_path(raw)
-            if path is None:
+            parts = local_url(raw)
+            if parts is None:
+                continue
+            fragment = unquote(parts.fragment)
+            blocker_link = re.fullmatch(r"blocker-\d+", fragment) is not None
+            if not parts.path and not blocker_link:
                 continue
             checked += 1
-            # Do not read or report private destinations outside the checkout.
-            target = (document.parent / path).resolve()
-            if not target.is_relative_to(root.resolve()) or not target.exists():
+            target = ((document.parent / unquote(parts.path)).resolve()
+                      if parts.path else document)
+            if not target.is_relative_to(root) or not target.exists():
                 missing.append((document.relative_to(root).as_posix(), line, raw))
+                continue
+            if blocker_link and target.suffix == ".md":
+                if target not in headings:
+                    contents = prose(target.read_text(encoding="utf-8"))
+                    headings[target] = re.findall(r"^ {0,3}#{1,6} +Blocker +(\d{2}) *#* *$",
+                                                   contents, flags=re.MULTILINE)
+                if headings[target].count(fragment.removeprefix("blocker-")) != 1:
+                    missing.append((document.relative_to(root).as_posix(), line, raw))
     return checked, missing
 
 
@@ -164,8 +183,8 @@ def main() -> int:
     args = parser.parse_args()
     checked, missing = audit(args.root)
     for source, line, raw in missing:
-        print(f"{source}:{line}: missing or outside repository: {raw}")
-    print(f"Checked {checked} local destinations; {len(missing)} missing or outside repository.")
+        print(f"{source}:{line}: invalid local destination: {raw}")
+    print(f"Checked {checked} local destinations; {len(missing)} invalid.")
     return int(bool(missing))
 
 
