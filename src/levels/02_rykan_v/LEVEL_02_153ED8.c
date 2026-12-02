@@ -1,4 +1,6 @@
 /* LEVEL_02:0x153ED8 -- placement copy of LEVEL_01_14D660.c: patches the id fields of five cached words from the setup record and creates the three missing handles. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct Setup {
     char pad0[0x30];
     unsigned int f30;
@@ -22,12 +24,12 @@ extern unsigned int D_0021C1F8;
 extern int D_0021C1FC;
 extern int D_0021C200;
 extern int D_0021C204;
-extern int D_0021C1E4;
+extern GDE_Sound *D_0021C1E4;
 
 extern int func_102CB0(unsigned int a);
 extern int func_0ECB18(unsigned int a);
 extern int func_10FF68(unsigned int a);
-extern int func_130418(unsigned int a);
+extern GDE_Sound *func_130418(unsigned int signature);
 
 int func_153ED8(void)
 {

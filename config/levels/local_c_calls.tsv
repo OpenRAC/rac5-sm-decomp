@@ -270,3 +270,55 @@ LEVEL_20.REL	src/levels/shared/LEVEL_16_0158B8.c	func_112E88	LEVEL_16.REL	src/le
 LEVEL_23.REL	src/levels/shared/LEVEL_01_186E10.c	func_09FC18	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_1D3CB0.c	src/levels/23_skyboard_challax/LEVEL_23_1A5648.c	0x28	func_096960	0x1c
 LEVEL_24.REL	src/levels/shared/LEVEL_01_186E10.c	func_09FC18	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_1D3CB0.c	src/levels/24_treehouse/LEVEL_24_1A5A18.c	0x28	func_099498	0x1c
 LEVEL_24.REL	src/levels/shared/LEVEL_04_0F4718.c	func_0F4628	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_0F4628.c	src/levels/24_treehouse/LEVEL_24_0E4D00.c			0xc
+LEVEL_01.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/01_pokitaru/LEVEL_01_0558C8.c	0xa0	func_01F5C8	0x48
+LEVEL_01.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/01_pokitaru/LEVEL_01_195400.c	0x18	func_021F00	0x60
+LEVEL_02.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/02_rykan_v/LEVEL_02_05A7F0.c	0xa0	func_01FF28	0x48
+LEVEL_02.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/02_rykan_v/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_02.c			0x18
+LEVEL_02.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/02_rykan_v/LEVEL_02_1AAAB0.c	0x18	func_022860	0x60
+LEVEL_03.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/03_kalidon/LEVEL_03_053D38.c	0xa0	func_01F330	0x48
+LEVEL_03.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/03_kalidon/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_03.c			0x18
+LEVEL_03.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/03_kalidon/LEVEL_03_19BA60.c	0x18	func_021C68	0x60
+LEVEL_04.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/04_metalis/LEVEL_04_057288.c	0xa0	func_01F248	0x48
+LEVEL_04.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/04_metalis/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_04.c			0x18
+LEVEL_04.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/04_metalis/LEVEL_04_1A06F0.c	0x18	func_021B80	0x60
+LEVEL_05.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/05_medical_outpost/LEVEL_05_0534A0.c	0xa0	func_01E9B8	0x48
+LEVEL_05.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/05_medical_outpost/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_05.c			0x18
+LEVEL_05.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/05_medical_outpost/LEVEL_05_1920F0.c	0x18	func_020E98	0x60
+LEVEL_06.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/06_challax/LEVEL_06_052178.c	0xa0	func_01DDC8	0x48
+LEVEL_06.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/06_challax/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_06.c			0x18
+LEVEL_06.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/06_challax/LEVEL_06_18BDE0.c	0x18	func_0204A0	0x60
+LEVEL_07.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/07_dreamtime/LEVEL_07_0560A8.c	0xa0	func_01FC88	0x48
+LEVEL_07.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/07_dreamtime/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_07.c			0x18
+LEVEL_07.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/07_dreamtime/LEVEL_07_1A7380.c	0x18	func_022360	0x60
+LEVEL_08.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/08_dayni_moon/LEVEL_08_05ABE0.c	0xa0	func_01FF40	0x48
+LEVEL_08.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/08_dayni_moon/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_08.c			0x18
+LEVEL_08.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/08_dayni_moon/LEVEL_08_1C55B0.c	0x18	func_022618	0x60
+LEVEL_09.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/09_inside_clank/LEVEL_09_051FB8.c	0xa0	func_01E9B8	0x48
+LEVEL_09.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/09_inside_clank/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_09.c			0x18
+LEVEL_09.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/09_inside_clank/LEVEL_09_1882F8.c	0x18	func_021090	0x60
+LEVEL_10.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/10_quodrona/LEVEL_10_054180.c	0xa0	func_01EDC8	0x48
+LEVEL_10.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/10_quodrona/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_10.c			0x18
+LEVEL_10.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/10_quodrona/LEVEL_10_1958D0.c	0x18	func_021700	0x60
+LEVEL_15.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/15_giant_clank_metalis/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_15.c			0x18
+LEVEL_16.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/16_multiplayer_01/LEVEL_16_04E340.c	0xa0	func_01D6B8	0x48
+LEVEL_16.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/16_multiplayer_01/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_16.c			0x18
+LEVEL_16.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/16_multiplayer_01/LEVEL_16_15CDC0.c	0x18	func_01FBA0	0x60
+LEVEL_17.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/17_multiplayer_02/LEVEL_17_04DD70.c	0xa0	func_01D038	0x48
+LEVEL_17.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/17_multiplayer_02/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_17.c			0x18
+LEVEL_17.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/17_multiplayer_02/LEVEL_17_156340.c	0x18	func_01F520	0x60
+LEVEL_18.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/18_multiplayer_03/LEVEL_18_04CE48.c	0xa0	func_01CD00	0x48
+LEVEL_18.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/18_multiplayer_03/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_18.c			0x18
+LEVEL_18.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/18_multiplayer_03/LEVEL_18_1629B0.c	0x18	func_01F1E8	0x60
+LEVEL_19.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/19_multiplayer_04/LEVEL_19_04D7A0.c	0xa0	func_01D210	0x48
+LEVEL_19.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/19_multiplayer_04/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_19.c			0x18
+LEVEL_19.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/19_multiplayer_04/LEVEL_19_158528.c	0x18	func_01F500	0x60
+LEVEL_20.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/20_multiplayer_lobby/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_20.c			0x18
+LEVEL_21.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/15_giant_clank_metalis/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_21.c			0x18
+LEVEL_22.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/22_skyboard_kalidon/LEVEL_22_04B0C0.c	0xa0	func_01B300	0x48
+LEVEL_22.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/22_skyboard_kalidon/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_22.c			0x18
+LEVEL_23.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/23_skyboard_challax/LEVEL_23_04EBF0.c	0xa0	func_01DD98	0x48
+LEVEL_23.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/23_skyboard_challax/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_23.c			0x18
+LEVEL_23.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/23_skyboard_challax/LEVEL_23_177700.c	0x18	func_0200A8	0x60
+LEVEL_24.REL	src/levels/shared/LEVEL_01_01F7D0.c	func_01F5C8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0558C8.c	src/levels/24_treehouse/LEVEL_24_04EA08.c	0xa0	func_01DA10	0x48
+LEVEL_24.REL	src/levels/shared/LEVEL_01_084708.c	func_125E78	LEVEL_01.REL	src/levels/01_pokitaru/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_01.c	src/levels/24_treehouse/VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3_LEVEL_24.c			0x18
+LEVEL_24.REL	src/levels/shared/LEVEL_01_1ACA68.c	func_021F00	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_195400.c	src/levels/24_treehouse/LEVEL_24_176C38.c	0x18	func_01FC78	0x60

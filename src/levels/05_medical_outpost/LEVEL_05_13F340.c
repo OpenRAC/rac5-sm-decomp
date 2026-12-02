@@ -1,7 +1,7 @@
 /* LEVEL_05:0x13F340 -- placement copy of LEVEL_01_143950.c: looks up the handles of two fixed keys and keeps them in globals. */
-extern int D_001F6254;
-extern int D_001F6258;
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *D_001F6254;
+extern struct WAD_FILE_SOUND_BLOCK *D_001F6258;
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_13F340(void)
 {

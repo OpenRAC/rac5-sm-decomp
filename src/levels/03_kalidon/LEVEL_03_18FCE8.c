@@ -15,7 +15,8 @@ typedef struct {
 } Obj;
 
 extern void func_01A0B0(float *a0);
-extern int func_084588(int target, float *v);
+struct TriggerVolume;
+extern int func_084588(const struct TriggerVolume *volume, const float *point);
 
 void func_18FCE8(Obj *o)
 {
@@ -25,7 +26,7 @@ void func_18FCE8(Obj *o)
     if ((o->flags & 0x20) == 0) {
         link = o->link;
         func_01A0B0(v);
-        if (func_084588(link->target, v) != 0) {
+        if (func_084588((const struct TriggerVolume *)link->target, v) != 0) {
             o->shade = 0x73;
         } else {
             o->shade = 0x28;

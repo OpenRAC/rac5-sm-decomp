@@ -1,5 +1,5 @@
 /* LEVEL_17:0x1503C0 -- settles the object onto the ground under it: probes from its position (1.4 range), records the unit direction to the hit point as its velocity (zero when nothing is hit), looks up the floor entry below, lifts the target height by the part of 2.2 not covered when that floor type is flagged, and eases the object's height a fifth of the way towards it while snapping x and z. */
-typedef struct { float x, y, z; } Vec3;
+typedef struct Vec3 { float x, y, z; } Vec3;
 
 typedef struct {
     char pad00[0x28];
@@ -19,7 +19,8 @@ typedef struct {
 } Table;
 
 extern float sqrtf(float x);
-extern int func_01D240(float range, Vec3 *from, Vec3 *to, Vec3 *from2, int a, int b);
+extern int func_01D240(struct Vec3 *projected, struct Vec3 *adjusted,
+                       struct Vec3 *position, int a, int b, float radius);
 extern int func_0F1828(Vec3 *from, float *res);
 extern unsigned int func_0F0F30(void);
 
@@ -75,7 +76,7 @@ void func_1503C0(Obj *self)
 
     Copy3(&from, &self->pos);
     st = self->state;
-    if (func_01D240(1.4f, &from, &to, &from, 0x28, 0) != 0) {
+    if (func_01D240(&from, &to, &from, 0x28, 0, 1.4f) != 0) {
         Sub3(&st->vel, &to, &from);
         Normalize3(&st->vel);
     } else {

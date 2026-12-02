@@ -13,7 +13,8 @@ typedef struct {
 
 extern Obj *D_002356D8;
 extern void func_01A2A0(float *a0);
-extern int func_084708(void *entry, float *v);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 
 void func_1B0670(Obj *o)
 {
@@ -22,7 +23,7 @@ void func_1B0670(Obj *o)
 
     if (o->state == 0) {
         func_01A2A0(v);
-        if (func_084708(c->entry, v) != 0)
+        if (func_084708((const struct TriggerVolume *)c->entry, v) != 0)
             D_002356D8 = o;
     }
 }

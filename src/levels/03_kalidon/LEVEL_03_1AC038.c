@@ -1,9 +1,11 @@
 /* LEVEL_03:0x1AC038 -- looks up four fixed ids and stores the handles in four consecutive globals. */
-extern int D_003B2160;
-extern int D_003B2164;
-extern int D_003B2168;
-extern int D_003B216C;
-extern int func_1282D0(unsigned int id);
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_003B2160;
+extern GDE_Sound *D_003B2164;
+extern GDE_Sound *D_003B2168;
+extern GDE_Sound *D_003B216C;
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 void func_1AC038(void)
 {

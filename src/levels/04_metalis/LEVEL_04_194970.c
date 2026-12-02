@@ -22,7 +22,8 @@ struct Obj_194970 {
 
 extern char D_0024F950[];
 
-extern int func_087C38(int a0, char *a1);
+struct TriggerVolume;
+extern int func_087C38(const struct TriggerVolume *volume, const float *point);
 extern void func_194378(struct Obj_194970 *a0, int a1);
 
 int func_194970(struct Obj_194970 *obj)
@@ -37,8 +38,8 @@ int func_194970(struct Obj_194970 *obj)
     g = D_0024F950;
     pair = obj->pair;
     rec = obj->rec;
-    a = func_087C38(pair->lo, g + 0x30);
-    b = func_087C38(pair->hi, g + 0x30);
+    a = func_087C38((const struct TriggerVolume *)pair->lo, (const float *)(g + 0x30));
+    b = func_087C38((const struct TriggerVolume *)pair->hi, (const float *)(g + 0x30));
     ret = 0;
     switch (obj->mode) {
     case 1:

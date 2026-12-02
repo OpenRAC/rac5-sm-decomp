@@ -1,3 +1,5 @@
+struct TriggerVolume;
+
 /* USA LEVEL_02:0x1D4ED0 -- selects a StoneIdol target that is enabled and lies
  * inside the trigger volume. The selection byte holds 0xFF on failure.
  * The pinned GNU EE and SN link reproduce all 188 body bytes with no difference.
@@ -25,7 +27,7 @@ struct Candidate {
 
 typedef struct {
     char pad00[0x10];
-    void *trigger;
+    const struct TriggerVolume *trigger;
     char pad14[0x30 - 0x14];
     CandidateGroup *group;
     char pad34[0x48 - 0x34];
@@ -38,7 +40,7 @@ typedef struct {
 } Object;
 
 extern void *func_1D9570(void *group);
-extern int func_08B060(void *trigger, const float *point);
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 
 static __inline__ unsigned int find_slot(CandidateGroup *group, Candidate *candidate)
 {

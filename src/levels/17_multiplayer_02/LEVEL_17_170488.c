@@ -56,7 +56,8 @@ typedef struct {
 extern World *D_001B1894;
 
 extern int func_037C08(char *object);
-extern int func_076C28(int a, float *pos);
+struct TriggerVolume;
+extern int func_076C28(const struct TriggerVolume *volume, const float *point);
 extern Near *func_111F10(float *pos, float *outDist);
 
 static __inline__ int HasTag(Rec *t)
@@ -156,7 +157,7 @@ int func_170488(Rec *o)
     }
     if (st->target_50 != 0) {
         if (func_037C08(st->target_50->st_58->obj_00) == 0) {
-            if (func_076C28(info->w_2C, &st->target_50->pos_30.x) == 0 || 625.0f < Dist3(&o->pos_30, &st->target_50->pos_30)) {
+            if (func_076C28((const struct TriggerVolume *)info->w_2C, &st->target_50->pos_30.x) == 0 || 625.0f < Dist3(&o->pos_30, &st->target_50->pos_30)) {
                 st->target_50 = 0;
             }
         } else {
@@ -170,7 +171,7 @@ int func_170488(Rec *o)
     near = func_111F10(&o->pos_30.x, &dist);
     if (near != 0) {
         Copy3(&v, &near->pos_30);
-        if (func_076C28(info->w_2C, &v.x) != 0 && dist <= 625.0f) {
+        if (func_076C28((const struct TriggerVolume *)info->w_2C, &v.x) != 0 && dist <= 625.0f) {
             st->target_50 = (Rec *)near->w_59C;
             ret = 1;
             goto done;

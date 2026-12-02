@@ -1,7 +1,8 @@
 /* LEVEL_02:0x1AEBE8 -- chooses a follow-up action from a status word, sets a state byte. */
 
 extern char *func_01ACB0(void);
-extern unsigned int func_08B060(void *a0, unsigned int a1);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern char *func_138860(int a0);
 extern void func_0BBDB8(int mode, const char *text, const char *secondary,
                         void *arg3);
@@ -14,13 +15,13 @@ extern unsigned char D_0024C650[];
 void func_1AEBE8(unsigned char *o)
 {
     unsigned char *s;
-    unsigned int t;
-    unsigned int v;
+    const float *point;
+    int v;
     unsigned int rv;
 
     s = *(unsigned char **)(o + 0x54);
-    t = (unsigned int)func_01ACB0();
-    v = func_08B060(*(void **)(s + 8), t);
+    point = (const float *)func_01ACB0();
+    v = func_08B060(*(const struct TriggerVolume **)(s + 8), point);
     if (v != 0) {
         func_0BBDB8(0, func_138860(0x208), 0, 0);
         rv = func_08E8B8(2);

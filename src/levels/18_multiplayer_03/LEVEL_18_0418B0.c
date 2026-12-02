@@ -14,7 +14,12 @@ extern struct Rec047598 *D_001A35CC;
 extern void func_0366D0(char *o, int a);
 extern int func_0220D8(int value, int other);
 extern int func_020C88(char *o);
-extern void func_072BC8(int a, struct Rec047598 *r, int c, int d, int e, int f, int g, int h, float x, float y, float z, float w);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 extern int func_020B30(char *o);
 extern int func_020B68(char *o);
 extern int func_154D08(char *h);
@@ -62,7 +67,7 @@ void func_0418B0(char *o, int a)
                 r = D_001A35CC;
                 h = *(int *)(o + 0x5A4);
                 if (r != 0) {
-                    func_072BC8(h, r, 0, 0, 0, 0, 0, 1,
+                    func_072BC8((void *)h, (GDE_Sound *)r, 0, 0, 0, 0, 0, 1,
                                 r->f14, r->f18, r->f1C, r->f20);
                 }
             }

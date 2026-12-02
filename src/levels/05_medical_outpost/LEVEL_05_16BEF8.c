@@ -1,8 +1,8 @@
 /* LEVEL_05:0x16BEF8 -- runs the module setup and caches the ids of two named assets. */
 extern void func_072FF8(void);
-extern int func_1259E0(unsigned int);
-extern int D_001F6AA4;
-extern int D_001F6AA8;
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
+extern struct WAD_FILE_SOUND_BLOCK *D_001F6AA4;
+extern struct WAD_FILE_SOUND_BLOCK *D_001F6AA8;
 
 void func_16BEF8(void)
 {

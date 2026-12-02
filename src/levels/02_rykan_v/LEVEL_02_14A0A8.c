@@ -19,7 +19,8 @@ typedef struct {
 } Obj;
 
 extern void func_01AC80(Vec4 *a0);
-extern int func_08B060(void *target, Vec4 *v);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 
 void func_14A0A8(Obj *o)
 {
@@ -29,7 +30,7 @@ void func_14A0A8(Obj *o)
     s = o->sub;
     if (s->target != 0) {
         func_01AC80(&v);
-        if (func_08B060(s->target, &v) != 0)
+        if (func_08B060((const struct TriggerVolume *)s->target, (const float *)(&v)) != 0)
             o->flags &= ~0x20;
         else
             o->flags |= 0x20;

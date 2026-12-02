@@ -8,7 +8,12 @@ extern Info *D_001BF62C;
 extern void func_18F4A8(Loc *l);
 extern void func_0CC258(char *p, int c, float f);
 extern void func_036AD0(Owner *o);
-extern void func_072BC8(Obj *o, Info *i, float a, float b, float c, float d, int e, int f, int g, int h, int j, int k);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 void func_1715B8(Obj *self, int handle)
 {
     Owner *o = (Owner *)handle;
@@ -22,7 +27,8 @@ void func_1715B8(Obj *self, int handle)
     func_0CC258(s0 + 0x28, 0xFF8080, 1.5f);
     func_036AD0(o);
     if (D_001BF62C != 0)
-        func_072BC8(self, D_001BF62C, D_001BF62C->f14, D_001BF62C->f18, D_001BF62C->f1C, D_001BF62C->f20, 0, 0, 0, 0, 0, 1);
+        func_072BC8(self, (GDE_Sound *)D_001BF62C, 0, 0, 0, 0, 0, 1,
+                    D_001BF62C->f14, D_001BF62C->f18, D_001BF62C->f1C, D_001BF62C->f20);
     self->f45 = 5;
     s3->f1C = 36.00071716f;
 }

@@ -1,6 +1,7 @@
 /* LEVEL_04:0x1CE130 -- placement copy of LEVEL_01_1BB270.c: fetches a position, and returns 1 when its squared distance to the object is within a limit. */
 extern void func_019F78(float *a);
-extern int func_087C38(char *a, float *b);
+struct TriggerVolume;
+extern int func_087C38(const struct TriggerVolume *volume, const float *point);
 
 static inline void Sub3(float *out, float *a, float *b)
 {
@@ -18,7 +19,7 @@ int func_1CE130(char *o)
 
     s1 = *(char **)(o + 0x54);
     func_019F78(buf);
-    if (func_087C38(*(char **)(s1 + 0x34), buf) == 0) {
+    if (func_087C38((const struct TriggerVolume *)(*(char **)(s1 + 0x34)), buf) == 0) {
         return 0;
     }
     Sub3(d, buf, (float *)(o + 0x30));

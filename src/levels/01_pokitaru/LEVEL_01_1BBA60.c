@@ -44,7 +44,8 @@ typedef struct Level {
 extern Level *D_00206D90;
 extern int D_00208E80;
 
-extern int func_084708(int a, V3 *p);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 
 static __inline__ float DistSq(V3 *a, V3 *b)
 {
@@ -89,7 +90,7 @@ Ent *func_1BBA60(Ent *self, float *dist)
         if (j == 1) {
             continue;
         }
-        if (func_084708(body->f10, &e->pos) == 0) {
+        if (func_084708((const struct TriggerVolume *)body->f10, (const float *)(&e->pos)) == 0) {
             continue;
         }
         ok.v = 0;

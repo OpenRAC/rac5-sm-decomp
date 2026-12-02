@@ -1,7 +1,8 @@
 /* LEVEL_02:0x1B4470 -- chooses the next behavior state from the held object, a probe result and the distance to the player. */
 
 extern void func_01AC80(float *out);
-extern int func_08B060(int a0, float *a1);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern int func_031B88(void *a0, void *a1, int a2, int a3, float f12, float f13, int t0);
 extern char *func_01ACC0(void);
 
@@ -29,7 +30,7 @@ int func_1B4470(char *a0)
         }
         *(int *)(s0 + 0x3C) = 0;
     }
-    if (func_08B060(*(int *)(s0 + 0x10), v) == 0) {
+    if (func_08B060((const struct TriggerVolume *)(*(int *)(s0 + 0x10)), v) == 0) {
         return 3;
     }
     r = func_031B88(s0, a0, *(int *)(s0 + 0x30), *(unsigned char *)(s2 + 0x54), 0.9f, 1.85f, 0);

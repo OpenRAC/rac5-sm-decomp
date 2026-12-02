@@ -13,7 +13,8 @@ struct Outer10 {
 };
 
 void func_018B30(int *p);
-int func_07D818(void *a, int *b);
+struct TriggerVolume;
+extern int func_07D818(const struct TriggerVolume *volume, const float *point);
 
 int func_14DF10(struct Outer10 *a0)
 {
@@ -22,7 +23,7 @@ int func_14DF10(struct Outer10 *a0)
 
     s0 = a0->p54;
     func_018B30(&tmp);
-    if (func_07D818(s0->f30, &tmp) == 0) {
+    if (func_07D818((const struct TriggerVolume *)s0->f30, (const float *)(&tmp)) == 0) {
         return s0->b3D == 0 ? 3 : 4;
     }
     return s0->b3C == 0 ? 6 : 7;

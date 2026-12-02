@@ -33,7 +33,8 @@ typedef struct Obj {
 
 extern Ent *func_112CE8(int i);
 extern void func_13A010(struct Obj *owner, float *out);
-extern int func_0763F8(int a, float *p);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 extern void func_1394D0(Obj *o, int a, int b);
 extern int func_06FDC0(Obj *o);
 extern int func_06FB50(Obj *o, int a);
@@ -64,9 +65,9 @@ static inline unsigned char search(Obj *o, B *b, S *s)
             if (e->owner == 0)
                 continue;
             func_13A010(e->owner, buf);
-            if (func_0763F8(b->w2C, buf) == 0)
+            if (func_0763F8((const struct TriggerVolume *)b->w2C, buf) == 0)
                 continue;
-            if (b->w34 != 0 && func_0763F8(b->w34, buf) != 0)
+            if (b->w34 != 0 && func_0763F8((const struct TriggerVolume *)b->w34, buf) != 0)
                 continue;
             vsub(d, buf, o->pos);
             if (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] <= 625.0f) {

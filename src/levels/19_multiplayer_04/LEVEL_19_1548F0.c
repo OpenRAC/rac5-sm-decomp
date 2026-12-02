@@ -31,7 +31,8 @@ typedef struct {
 } Obj;
 
 extern float sqrtf(float value);
-extern int func_076698(void *target, void *v);
+struct TriggerVolume;
+extern int func_076698(const struct TriggerVolume *volume, const float *point);
 extern int func_154890(float *face, float *dir, float dot);
 
 static __inline__ float Norm2D(float *d)
@@ -64,7 +65,7 @@ int func_1548F0(Obj *o)
 
     st = o->state_58;
     if (o->link_54->ref_38 != 0) {
-        if (func_076698(o->link_54->ref_38, (char *)st->tgt_40 + 0x30) == 0) {
+        if (func_076698((const struct TriggerVolume *)o->link_54->ref_38, (const float *)((char *)st->tgt_40 + 0x30)) == 0) {
             st->tgt_40 = 0;
             done = 1;
         } else {

@@ -1,6 +1,8 @@
 /* LEVEL_03:0x1C55D8 -- looks up seven records by fixed keys and keeps their handles in a global table. */
-extern int D_003B3440[7];
-extern int func_1282D0(unsigned int value);
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_003B3440[7];
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 void func_1C55D8(void)
 {

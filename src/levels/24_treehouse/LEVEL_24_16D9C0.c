@@ -22,7 +22,8 @@ struct Obj {
     struct Inner *f58;
 };
 extern struct S235140 D_00201040;
-extern int func_07E278(void *a, void *b);
+struct TriggerVolume;
+extern int func_07E278(const struct TriggerVolume *volume, const float *point);
 extern int func_017B48(int a, int b, int c, unsigned char *d);
 
 int func_16D9C0(struct Obj *self)
@@ -42,7 +43,7 @@ int func_16D9C0(struct Obj *self)
     }
     if (r->f4 != 0) {
         struct S235140 *s = &D_00201040;
-        return func_07E278(r->f4, &s->f30);
+        return func_07E278((const struct TriggerVolume *)r->f4, (const float *)(&s->f30));
     }
     if (r->f8 >= 0 && r->fC >= 0) {
         ok = 0;

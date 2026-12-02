@@ -1,7 +1,7 @@
 /* LEVEL_05:0x19EA20 -- placement copy of LEVEL_01_1A3F20.c: runs two setup helpers, then stores the id looked up for a fixed hash into a global. */
-extern int D_001F7C9C;
+extern struct WAD_FILE_SOUND_BLOCK *D_001F7C9C;
 extern void func_0EB888(int index);
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_19EA20(void)
 {

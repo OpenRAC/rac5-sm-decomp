@@ -5,17 +5,29 @@ typedef struct Slot {
     char pad_19[3];
 } Slot;
 
-typedef struct State {
+typedef struct ActorSlots {
     char pad_00[0x58];
     Slot *slots;
-} State;
+} ActorSlots;
 
-typedef struct Owner {
-    char pad_00[0x64];
+typedef struct ActorClass ActorClass;
+typedef struct ActorConfig ActorConfig;
+
+typedef struct Actor {
+    char pad00[0x20];
+    float direction[4];
+    float pos[4];
+    ActorClass *type;
+    char pad44;
+    unsigned char mode;
+    char pad46[0xE];
+    ActorConfig *config;
+    void *state;
+    char pad5C[8];
     int flags;
-} Owner;
+} Actor;
 
-void func_0170C0(Owner *owner, int enabled, State *state, unsigned char index)
+void func_0170C0(Actor *owner, int enabled, ActorSlots *state, unsigned char index)
 {
     if (state != 0 && index != 0xFF) {
         if (enabled != 0) {

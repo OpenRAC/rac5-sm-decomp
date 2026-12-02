@@ -30,7 +30,8 @@ typedef struct {
 } Obj;
 
 extern char *func_019740(void);
-extern int func_0810E8(int a0, char *a1);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 extern void func_11D500(Rec *a0, float a1);
 extern void func_11EAB8(float *o, float *a, float *b);
 extern void func_15F7C8(char *object);
@@ -43,7 +44,7 @@ void func_1809A8(Obj *o)
     Target *t;
 
     if (o->state == 0) {
-        if (func_0810E8(h->f04, func_019740()) != 0) {
+        if (func_0810E8((const struct TriggerVolume *)h->f04, (const float *)(func_019740())) != 0) {
             h->target->flags = h->target->flags & ~0x20;
             o->state = 1;
             o->f70 = 0.0f;

@@ -1,3 +1,5 @@
+typedef struct GDE_Sound GDE_Sound;
+
 /* LEVEL_18:0x134F70 -- placement copy of LEVEL_16_135EC8.c: one-shot trigger: on first use primes shared state, otherwise nudges the object, resets its record and submits a collision query built from the actor bounds and flags. */
 typedef struct { float x, y, z; } V3;
 typedef struct { char pad0[0xC]; int w0C; int w10; int w14; char pad18[0x34 - 0x18]; } E;
@@ -41,11 +43,11 @@ typedef struct {
 } O;
 
 extern unsigned char D_001BEB7C;
-extern int D_001BEB84;
+extern GDE_Sound *D_001BEB84;
 extern T D_001DE778[];
 extern int func_111BB8(void);
 extern void func_135840(void);
-extern int func_105B48(unsigned int key);
+extern GDE_Sound *func_105B48(unsigned int hash);
 extern void func_012E40(A *a, O *o, int x, int y);
 extern void func_0857A0(T *t, A *a, V3 *p, V3 *q, unsigned f);
 

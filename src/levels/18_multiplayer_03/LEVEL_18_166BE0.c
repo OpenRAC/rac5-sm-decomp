@@ -27,7 +27,12 @@ extern void func_0729A8(char *o, float *v, int a, int b);
 extern void func_0D8A50(int a, float *v);
 extern void func_1947B0(int a, int b, Burst *s, int c, float f0, float f1);
 extern Preset *func_0211D8(int id);
-extern void func_072BC8(char *o, Preset *p, int a2, int a3, int t0, int t1, int t2, int t3, float f12, float f13, float f14, float f15);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 extern void func_18D798(int a, char *p, char *q, char *r, char *s);
 extern void func_166D30(char *o, float f);
 
@@ -59,7 +64,8 @@ void func_166BE0(char *o)
     rec = *(char **)(o + 0x58);
     pre = func_0211D8(4);
     if (pre) {
-        func_072BC8(o, pre, 0, 0, 0, 0, 0, 1, pre->f_14, pre->f_18, pre->f_1C, pre->f_20);
+        func_072BC8(o, (GDE_Sound *)pre, 0, 0, 0, 0, 0, 1,
+                    pre->f_14, pre->f_18, pre->f_1C, pre->f_20);
     }
     rec += 4;
     *(unsigned short *)(rec + 0xC) |= 8;

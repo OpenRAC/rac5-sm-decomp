@@ -6,12 +6,24 @@ struct Args {
 
 extern int rand(void);
 extern int sprintf(char *buf, const char *fmt, ...);
-extern char *D_001BF6D4;
 extern char D_002E58F8[];
 
 extern void func_18F4A8(struct Args *a);
 extern void func_0CC258(char *p, int a, float f);
-extern void func_072BC8(char *a0, char *a1, float f12, float f13, float f14, float f15, int a2, int a3, int t0, int t1, int t2, int t3);
+typedef struct GDE_Sound {
+    char pad00[0x14];
+    float volume_ratio;
+    float pitch_ratio;
+    float distance_ratio;
+    float falloff_ratio;
+} GDE_Sound;
+
+extern GDE_Sound *D_001BF6D4;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 extern int func_020CB8(char *s, int i);
 extern int func_111988(int i);
 extern int func_021C28(int i, int j);
@@ -42,7 +54,8 @@ void func_1720C0(char *self, char *st)
     func_18F4A8(&args);
     func_0CC258(d + 4, 0x80FFFF, 1.5f);
     if (D_001BF6D4 != 0) {
-        func_072BC8(self, D_001BF6D4, *(float *)(D_001BF6D4 + 0x14), *(float *)(D_001BF6D4 + 0x18), *(float *)(D_001BF6D4 + 0x1C), *(float *)(D_001BF6D4 + 0x20), 0, 0, 0, 0, 0, 1);
+        func_072BC8(self, D_001BF6D4, 0, 0, 0, 0, 0, 1,
+                    D_001BF6D4->volume_ratio, D_001BF6D4->pitch_ratio, D_001BF6D4->distance_ratio, D_001BF6D4->falloff_ratio);
     }
     n = 0;
     for (i = 1; i < 16; i++) {

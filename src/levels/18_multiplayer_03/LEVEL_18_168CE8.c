@@ -69,13 +69,19 @@ extern void func_036608(struct Obj *o);
 extern unsigned int func_078D08(void);
 extern void func_078CA8(unsigned int value);
 extern void func_035D28(float f, int a, int b, int c, void *d, void *e, void *f2);
-extern void func_072BC8(void *obj, void *rec, int e, int f, int g, int h, int i, int j, float a, float b, float c, float d);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 extern void func_072D30(char *record);
 
 static __inline__ void Spawn(Actor *a, Fx *rec)
 {
     if (rec != 0)
-        func_072BC8(a, rec, 0, 0, 0, 0, 0, 1, rec->v14, rec->v18, rec->v1C, rec->v20);
+        func_072BC8(a, (GDE_Sound *)rec, 0, 0, 0, 0, 0, 1,
+                    rec->v14, rec->v18, rec->v1C, rec->v20);
 }
 
 void func_168CE8(Actor *a, struct Obj *ctx)

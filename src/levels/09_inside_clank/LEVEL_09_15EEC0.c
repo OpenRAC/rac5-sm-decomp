@@ -23,13 +23,14 @@ typedef struct {
 } Obj;
 
 extern char *func_019740(void);
-extern int func_0810E8(void *table, int key);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 
 int func_15EEC0(Obj *obj)
 {
     Context *context = obj->context;
 
-    if (func_0810E8(context->table, (int)func_019740()))
+    if (func_0810E8((const struct TriggerVolume *)context->table, (const float *)((int)func_019740())))
         return 1;
     return context->owner->state->flag != 0;
 }

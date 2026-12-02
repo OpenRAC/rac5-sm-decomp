@@ -2,7 +2,18 @@
 
 extern int D_001D16A0;
 extern unsigned char D_001DFDB0[];
-extern char *D_001BF4DC;
+struct WAD_FILE_SOUND_BLOCK {
+    unsigned int signature;
+    char reserved_04[0xC];
+    unsigned int flags;
+    float value_14;
+    float value_18;
+    float value_1c;
+    float value_20;
+    int cleared_24;
+};
+
+extern struct WAD_FILE_SOUND_BLOCK *D_001BF4DC;
 
 extern int func_021D08(int a0, int a1);
 extern void func_06FE08(void *o, int a1, int a2, int a3, float f12, float f13);
@@ -13,7 +24,7 @@ void func_170830(char *a0)
 {
     char *s0;
     int s1;
-    char *g;
+    struct WAD_FILE_SOUND_BLOCK *g;
 
     s0 = *(char **)(a0 + 0x58);
     s1 = func_021D08(8, *(int *)(*(char **)s0 + 0xF8));
@@ -24,7 +35,7 @@ void func_170830(char *a0)
     *(int *)(s1 + 0x40) = *(int *)(s1 + 0x40) - 1;
     g = D_001BF4DC;
     if (g != 0) {
-        func_073660(a0, g, 0, 0, 0, 0, 0, 1, ((float *)g)[5], ((float *)g)[6], ((float *)g)[7], ((float *)g)[8]);
+        func_073660(a0, g, 0, 0, 0, 0, 0, 1, g->value_14, g->value_18, g->value_1c, g->value_20);
     }
     if (D_001D16A0 == 7 && (D_001DFDB0[0xD] >= 1 && D_001DFDB0[0xD] <= 0x3F)) {
         D_001DFDB0[0xD] = 0x80;

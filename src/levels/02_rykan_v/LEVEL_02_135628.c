@@ -1,4 +1,6 @@
 /* LEVEL_02:0x135628 -- placement copy of LEVEL_01_12F278.c: resolves three cached hashes and resets an object plus its three 0xF8-byte records. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct Rec {
     char pad0[0x68];
     unsigned int flags;
@@ -14,13 +16,13 @@ typedef struct Rec {
     char pad3[0xF8 - 0xA6];
 } Rec;
 
-extern int D_0021BEEC;
-extern int D_0021BEF0;
-extern int D_0021BEF4;
+extern GDE_Sound *D_0021BEEC;
+extern GDE_Sound *D_0021BEF0;
+extern GDE_Sound *D_0021BEF4;
 extern float D_0022CDF8[3];
 extern Rec D_00368EE0[3];
 extern unsigned short D_002AF2C0;
-extern int func_130418(int);
+extern GDE_Sound *func_130418(unsigned int signature);
 extern void *memset(void *, int, unsigned int);
 
 void func_135628(char *o)

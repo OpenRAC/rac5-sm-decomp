@@ -1,3 +1,5 @@
+typedef struct Voice Voice;
+
 /* LEVEL_18:0x155898 -- per-frame update of a looping effect: stops it (and frees its slot) when its owner state check fails, otherwise starts the effect selected by the type record id when no slot is held, and advances the wrapped phase by the step in the direction given by the owner state. */
 typedef struct {
     char pad0[0x20];
@@ -20,7 +22,7 @@ typedef struct {
     float rate;
     float phase;
     char pad10[4];
-    char *slot;
+    Voice *slot;
 } State;
 
 typedef struct {
@@ -49,8 +51,12 @@ extern Fx *D_001BF0CC;
 extern unsigned int func_111BB8(void);
 extern int func_158008(char *a);
 extern unsigned char func_157FF8(char *a);
-extern void func_072D30(char *slot);
-extern void func_072BC8(Obj *o, Fx *fx, char **slot, int a, int b, int c, int d, int e, float f0, float f1, float f2, float f3);
+extern void func_072D30(Voice *slot);
+typedef struct GDE_Sound GDE_Sound;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 
 void func_155898(Obj *o, float dt)
 {
@@ -79,9 +85,11 @@ void func_155898(Obj *o, float dt)
         t = o->type;
         idx = o->idx;
         if (t->recs[idx].id == 0x3B82E9BA && D_001BF0C8 != 0) {
-            func_072BC8(o, D_001BF0C8, &st->slot, 0, 0, 0, 0, 1, D_001BF0C8->f14, D_001BF0C8->f18, D_001BF0C8->f1C, D_001BF0C8->f20);
+            func_072BC8(o, (GDE_Sound *)D_001BF0C8, &st->slot, 0, 0, 0, 0, 1,
+                        D_001BF0C8->f14, D_001BF0C8->f18, D_001BF0C8->f1C, D_001BF0C8->f20);
         } else if (o->type->recs[o->idx].id == 0x97990472 && D_001BF0CC != 0) {
-            func_072BC8(o, D_001BF0CC, &st->slot, 0, 0, 0, 0, 1, D_001BF0CC->f14, D_001BF0CC->f18, D_001BF0CC->f1C, D_001BF0CC->f20);
+            func_072BC8(o, (GDE_Sound *)D_001BF0CC, &st->slot, 0, 0, 0, 0, 1,
+                        D_001BF0CC->f14, D_001BF0CC->f18, D_001BF0CC->f1C, D_001BF0CC->f20);
         }
     }
     if (func_157FF8(in->a) == 0) {

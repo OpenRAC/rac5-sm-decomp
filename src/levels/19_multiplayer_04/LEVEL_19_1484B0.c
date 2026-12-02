@@ -2,10 +2,10 @@
 typedef struct { char pad0[8]; int a; char pad1[0xA4]; int b; } Rec;
 extern int func_0E8B20(unsigned int);
 extern int func_0D20E8(unsigned int);
-extern int func_107538(unsigned int);
+extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
 extern int D_002E526C;
 extern int D_002E5268;
-extern int D_001BEB58;
+extern struct WAD_FILE_SOUND_BLOCK *D_001BEB58;
 extern Rec D_0024E3C0;
 
 void func_1484B0(void)

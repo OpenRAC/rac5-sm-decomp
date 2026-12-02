@@ -1,7 +1,9 @@
 /* LEVEL_03:0x17A350 -- looks up one record by key and precomputes the cosine and sine of a fixed angle into a global pair. */
-extern int D_003B0DE0;
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_003B0DE0;
 extern float D_003B0DD8[2];
-extern int func_1282D0(unsigned int value);
+extern GDE_Sound *func_1282D0(unsigned int signature);
 extern float cosf(float x);
 
 void func_17A350(void)

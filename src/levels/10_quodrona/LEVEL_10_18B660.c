@@ -15,7 +15,8 @@ typedef struct Fx Fx;
 
 extern Fx D_0023E540;
 extern unsigned int func_017918(void);
-extern int func_084D08(int target, char *at);
+struct TriggerVolume;
+extern int func_084D08(const struct TriggerVolume *volume, const float *point);
 extern void func_0A7118(int a, int color, int w, int h, int kind, int z);
 extern int func_0A7150(int a);
 extern void func_04A5B0(Fx *fx, Obj *o);
@@ -31,7 +32,7 @@ void func_18B660(Obj *o)
         if ((func_017918() & 0x4000000) != 0) {
             at = (char *)&D_0023E540;
             at += 0x30;
-            if (func_084D08(link->target, at) != 0) {
+            if (func_084D08((const struct TriggerVolume *)link->target, (const float *)at) != 0) {
                 o->state = 1;
             }
         }

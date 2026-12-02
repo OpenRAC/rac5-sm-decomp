@@ -14,7 +14,8 @@ typedef struct {
     Info *info;
 } Obj;
 extern void func_01A0B0(float *v);
-extern int func_084588(int h, float *v);
+struct TriggerVolume;
+extern int func_084588(const struct TriggerVolume *volume, const float *point);
 
 int func_1D3F88(Obj *o)
 {
@@ -27,7 +28,7 @@ int func_1D3F88(Obj *o)
     w[2] = v[2] - o->z;
     d2 = w[0] * w[0] + w[2] * w[2];
     r2 = info->radius * info->radius;
-    if (func_084588(info->h, v) == 0)
+    if (func_084588((const struct TriggerVolume *)info->h, v) == 0)
         return 0x19;
     if (r2 < d2)
         return 0x19;

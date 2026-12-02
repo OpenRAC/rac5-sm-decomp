@@ -3,7 +3,8 @@
 extern unsigned char D_0021BB9C;
 extern unsigned char D_0024AA40[];
 
-int func_086800(void *a0, void *a1);
+struct TriggerVolume;
+extern int func_086800(const struct TriggerVolume *volume, const float *point);
 
 struct Sub {
     unsigned char pad00[0x04];
@@ -34,7 +35,7 @@ int func_16D1F0(struct Obj *a0)
     }
     if (s->p04 != 0) {
         base = D_0024AA40;
-        if (func_086800(s->p04, base + 0x30) != 0) {
+        if (func_086800((const struct TriggerVolume *)s->p04, (const float *)(base + 0x30)) != 0) {
             return 1;
         }
     }

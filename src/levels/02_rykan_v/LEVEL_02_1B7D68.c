@@ -26,7 +26,8 @@ typedef struct {
     State *state;
 } Actor;
 
-extern int func_08B060(void *probe, float *position);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 
 static __inline__ int target_active(Target *target)
 {
@@ -54,7 +55,7 @@ int func_1B7D68(Actor *actor)
         active = target_active(target);
     if ((active & 0xFF) != 0) {
         copy_position(position, target->position);
-        if (func_08B060(state->probe, position) != 0) {
+        if (func_08B060((const struct TriggerVolume *)state->probe, position) != 0) {
             dx = actor->x - position[0];
             dz = actor->z - position[2];
             if (dx * dx + dz * dz <= 625.0f)

@@ -1,4 +1,6 @@
 /* LEVEL_02:0x023910 -- placement copy of LEVEL_01_022FB0.c: initializes a settings block and resolves its handle table. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct {
     int f0, f4, f8, fC, f10, f14;
     char pad0[4];
@@ -16,10 +18,10 @@ typedef struct {
 typedef struct { char pad0[0x998]; Blk blk; } Obj;
 typedef struct { char pad0[0x13720]; int a, b, c; } Glob;
 extern Glob *D_00208C2C;
-extern int D_00205BCC;
-extern int D_00205BD0[8];
+extern GDE_Sound *D_00205BCC;
+extern GDE_Sound *D_00205BD0[8];
 extern unsigned D_00221708[8];
-extern int func_130418(unsigned key);
+extern GDE_Sound *func_130418(unsigned int signature);
 
 void func_023910(Obj *o)
 {

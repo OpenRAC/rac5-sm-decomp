@@ -1,5 +1,5 @@
-extern int D_001B949C;
-extern int func_107538(unsigned int);
+extern struct WAD_FILE_SOUND_BLOCK *D_001B949C;
+extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
 
 void func_114000(void)
 {

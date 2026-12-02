@@ -1,5 +1,6 @@
 /* LEVEL_18:0x1568D0 -- lets a falling object accelerate downward with a capped step, tests it against the world, and refreshes the pooled bounding box of its record (unlinking the previous registration) until it drops out of range. */
 typedef struct Obj Obj;
+struct Vec3 { float x, y, z; };
 
 typedef struct {
     char pad0[4];
@@ -40,7 +41,7 @@ typedef struct {
 
 struct Obj {
     char pad0[0x30];
-    float pos[3];
+    struct Vec3 pos;
     char pad3C[4];
     Model *model;
     unsigned char b44;
@@ -53,7 +54,8 @@ struct Obj {
 
 extern Pool D_001DE778[];
 
-extern int func_01CF08(float f, float *pos, float *buf, float *pos2, int a, int b);
+extern int func_01CF08(struct Vec3 *projected, struct Vec3 *adjusted,
+                       struct Vec3 *position, int a, int b, float radius);
 extern void func_156620(Obj *o, int mode);
 extern int func_073F50(float *lo, float *hi, Obj *o);
 extern void func_085AA0(Pool *pool, Reg *reg, float *lo, float *hi, unsigned int flags);
@@ -100,7 +102,7 @@ void func_1568D0(float dt, Obj *o)
     float *lp;
     float dx;
     float dz;
-    float buf[4];
+    struct Vec3 buf;
     float lo[4];
     float hi[4];
 
@@ -110,11 +112,11 @@ void func_1568D0(float dt, Obj *o)
     lim = 0.24000001f;
     c = v * dt;
     pf = Sel(&c, &lim);
-    o->pos[1] = o->pos[1] + *pf;
+    o->pos.y = o->pos.y + *pf;
     if (rec->b2C != 0) {
         Mark(&rec->reg);
     }
-    if (func_01CF08(0.5f, o->pos, buf, o->pos, 0x228, 0x200) != 0) {
+    if (func_01CF08(&o->pos, &buf, &o->pos, 0x228, 0x200, 0.5f) != 0) {
         func_156620(o, 0);
     }
     if (rec->b2C != 0) {
@@ -156,7 +158,7 @@ void func_1568D0(float dt, Obj *o)
             Unlink(reg);
         }
     }
-    if (o->pos[1] < -10.0f) {
+    if (o->pos.y < -10.0f) {
         func_156620(o, 4);
     }
 }

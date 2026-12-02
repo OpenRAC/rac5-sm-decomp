@@ -19,7 +19,8 @@ typedef struct O {
 } O;
 extern G D_0023E540;
 extern char D_00001100[];
-extern int func_084D08(int a, char *b);
+struct TriggerVolume;
+extern int func_084D08(const struct TriggerVolume *volume, const float *point);
 extern void func_07CCA0(O *o, int a);
 extern void func_04A5B0(G *g, int a);
 extern int func_0699B0(G *g);
@@ -37,7 +38,7 @@ void func_18CB90(O *o)
         s2 = o->f64 & 7;
         if (s2 == 1) {
             g = &D_0023E540;
-            if (func_084D08(s3->f4, g->f30) == 0) {
+            if (func_084D08((const struct TriggerVolume *)s3->f4, (const float *)g->f30) == 0) {
                 func_07CCA0(o, 1);
                 return;
             }

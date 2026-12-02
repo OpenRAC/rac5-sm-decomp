@@ -46,16 +46,19 @@ typedef struct {
     unsigned int count;
 } Table;
 
-typedef struct {
-    char pad_00[0x14];
-    float v14;
-    float v18;
-    float v1C;
-    float v20;
-} Fx;
+struct WAD_FILE_SOUND_BLOCK {
+    unsigned int signature;
+    char reserved_04[0xC];
+    unsigned int flags;
+    float value_14;
+    float value_18;
+    float value_1c;
+    float value_20;
+    int cleared_24;
+};
 
 extern Table *D_001F5E10[1];
-extern Fx *D_001F7CA4[1];
+extern struct WAD_FILE_SOUND_BLOCK *D_001F7CA4[1];
 extern Vec3 D_00206D88;
 extern int rand(void);
 extern float sqrtf(float x);
@@ -152,7 +155,7 @@ Actor *func_19EAB0(float a, Vec3 *pos, Vec3 *dir, int p4, int p5)
         d->z = dir->z;
         st->w1C = 0;
         if (D_001F7CA4[0] != 0)
-            func_07E070(r, D_001F7CA4[0], D_001F7CA4[0]->v14, D_001F7CA4[0]->v18, D_001F7CA4[0]->v1C, D_001F7CA4[0]->v20, (int)&st->w1C, 0, 0, 0, 0, 1);
+            func_07E070(r, D_001F7CA4[0], D_001F7CA4[0]->value_14, D_001F7CA4[0]->value_18, D_001F7CA4[0]->value_1c, D_001F7CA4[0]->value_20, (int)&st->w1C, 0, 0, 0, 0, 1);
         func_122048((float *)((char *)st + 0x28), (float *)((char *)st + 0x24), &d->x);
         st->f2C = Rnd(24.0f, 36.0f);
         st->w30 = 0;

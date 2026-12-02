@@ -28,7 +28,8 @@ extern int func_150070(struct Obj *o);
 extern void func_150058(struct Obj *o);
 extern int func_084940(int a);
 extern int func_0164F0(char *p, char *q, int a, float f);
-extern int func_0810E8(struct Tgt *a, char *p);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 extern void func_079108(struct Obj *o, int x);
 
 void func_14FEE0(struct Obj *o)
@@ -67,13 +68,13 @@ void func_14FEE0(struct Obj *o)
             return;
         }
         if (s->t_14 != 0) {
-            if (func_0810E8(s->t_14, (char *)s->t_04 + 0x30)) {
+            if (func_0810E8((const struct TriggerVolume *)s->t_14, (const float *)((char *)s->t_04 + 0x30))) {
                 o->state = 1;
             }
         }
     }
     if (s->t_0c != 0) {
-        if (func_0810E8(s->t_0c, (char *)s->t_04 + 0x30)) {
+        if (func_0810E8((const struct TriggerVolume *)s->t_0c, (const float *)((char *)s->t_04 + 0x30))) {
             func_079108(o, 1);
         }
     }

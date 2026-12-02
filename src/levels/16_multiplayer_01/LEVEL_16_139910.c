@@ -19,7 +19,8 @@ struct Obj {
 };
 
 void func_13A010(char *a0, char *a1);
-int func_0763F8(int a0, char *a1);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 
 int func_139910(struct Obj *a0)
 {
@@ -30,8 +31,8 @@ int func_139910(struct Obj *a0)
     r = 0;
     s0 = a0->p_54;
     func_13A010(a0->p_58->w_5C, loc);
-    if (func_0763F8(s0->w_10, loc) != 0) {
-        if (s0->w_34 == 0 || func_0763F8(s0->w_34, loc) == 0) {
+    if (func_0763F8((const struct TriggerVolume *)s0->w_10, (const float *)loc) != 0) {
+        if (s0->w_34 == 0 || func_0763F8((const struct TriggerVolume *)s0->w_34, (const float *)loc) == 0) {
             r = 1;
         }
     }

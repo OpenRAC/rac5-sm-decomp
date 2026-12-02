@@ -5,7 +5,11 @@ typedef struct {
     int id_7C;
 } Bank;
 
-typedef void *(*FixupCb)(void *, unsigned int, int, void *);
+typedef struct WAD_FILE_HEADER WadFileHeader;
+typedef struct WadLocationID WadLocationID;
+typedef WadFileHeader *(*FindWadAsset)(WadLocationID *location, unsigned int signature, int asset_type, int preference);
+
+extern WadFileHeader *func_125E80(WadLocationID *location, unsigned int signature, int asset_type, int preference);
 
 extern char D_00220E40[];
 extern int D_001F5F28[2];
@@ -16,8 +20,7 @@ extern Bank *GLOBALWAD_GetTransitionBank__FUi(unsigned int wad);
 extern void snd_UnloadBank(int h);
 extern void DelayThread(int t);
 extern int snd_FlushSoundCommands(void);
-extern int SND_FixupSoundSignaturesIOP__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADERb(unsigned int *p, int id, FixupCb cb, int flag);
-extern void *func_125E80(void *a, unsigned int b, int c, void *d);
+extern int SND_FixupSoundSignaturesIOP__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADERb(unsigned int *p, void *context, FindWadAsset find_asset, int flag);
 
 void func_125A90(char *sel, unsigned int *out, unsigned int wad)
 {
@@ -48,7 +51,7 @@ void func_125A90(char *sel, unsigned int *out, unsigned int wad)
             DelayThread(800);
         }
     }
-    r = SND_FixupSoundSignaturesIOP__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADERb(out, id, func_125E80, 1);
+    r = SND_FixupSoundSignaturesIOP__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADERb(out, (void *)id, func_125E80, 1);
     D_001F5F18[which][D_001F5F28[which]] = r;
     if (r != 0) {
         D_0033D850[which][D_001F5F28[which]] = id;

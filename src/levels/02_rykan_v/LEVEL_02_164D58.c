@@ -1,7 +1,9 @@
 /* LEVEL_02:0x164D58 -- caches the ids of two named assets in globals. */
-extern int func_130418(unsigned int);
-extern int D_0021C4CC;
-extern int D_0021C4D0;
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *func_130418(unsigned int signature);
+extern GDE_Sound *D_0021C4CC;
+extern GDE_Sound *D_0021C4D0;
 
 void func_164D58(void)
 {

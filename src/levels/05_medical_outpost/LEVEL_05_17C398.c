@@ -1,6 +1,6 @@
 /* LEVEL_05:0x17C398 -- stores the result of a hash lookup in a global. */
-extern int D_001F764C;
-extern int func_1259E0(unsigned int value);
+extern struct WAD_FILE_SOUND_BLOCK *D_001F764C;
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_17C398(void)
 {

@@ -16,10 +16,10 @@ typedef struct {
 typedef struct { char pad0[0x998]; Blk blk; } Obj;
 typedef struct { char pad0[0x13720]; int a, b, c; } Glob;
 extern Glob *D_001E332C;
-extern int D_001E02CC;
-extern int D_001E02D0[8];
+extern struct WAD_FILE_SOUND_BLOCK *D_001E02CC;
+extern struct WAD_FILE_SOUND_BLOCK *D_001E02D0[8];
 extern unsigned D_001FB688[8];
-extern int func_1259E0(unsigned key);
+extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
 
 void func_021F48(Obj *o)
 {

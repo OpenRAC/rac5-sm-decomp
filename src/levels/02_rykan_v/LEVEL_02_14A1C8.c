@@ -1,7 +1,9 @@
 /* LEVEL_02:0x14A1C8 -- placement copy of LEVEL_01_143950.c: looks up the handles of two fixed keys and keeps them in globals. */
-extern int D_0021C1A4;
-extern int D_0021C1A8;
-extern int func_130418(unsigned int value);
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_0021C1A4;
+extern GDE_Sound *D_0021C1A8;
+extern GDE_Sound *func_130418(unsigned int signature);
 
 void func_14A1C8(void)
 {

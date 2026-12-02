@@ -34,7 +34,8 @@ typedef struct {
 } Obj;
 
 extern void func_01AC80(float *v);
-extern int func_08B060(void *a, float *p);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern void func_003888(float f12, int a0, int a1, float f13);
 extern void func_0036E8(float f12, int a0, int a1, float f13);
 extern void func_003718(float f12, int a0, int a1, float f13);
@@ -59,7 +60,7 @@ void func_1C4EF0(Obj *o)
     if (e->flag_25 != 0) {
         if (o->state_45 == 1) {
             func_01AC80(v);
-            if (func_08B060((void *)e->target_00, v) == 0) {
+            if (func_08B060((const struct TriggerVolume *)((void *)e->target_00), v) == 0) {
                 o->state_45 = 0;
                 if (e->link_1C != 0) {
                     e->link_1C->eff_54->flag_25 = 1;
@@ -84,7 +85,7 @@ void func_1C4EF0(Obj *o)
             }
         } else if (e->arm_26 == 0 || e->done_27 == 0) {
             func_01AC80(v);
-            if (func_08B060((void *)e->target_00, v) != 0) {
+            if (func_08B060((const struct TriggerVolume *)((void *)e->target_00), v) != 0) {
                 if (e->link_1C != 0) {
                     e->link_1C->eff_54->flag_25 = 0;
                 }

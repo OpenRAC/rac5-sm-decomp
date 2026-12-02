@@ -1,6 +1,7 @@
 /* LEVEL_01:0x1BB100 -- picks the next state from the distance to the tracked point, looking up a target when it is in range. */
 extern void func_01A2A0(float *out);
-extern int func_084708(int h, float *out);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern char *func_1BBA60(char *o, float *pf);
 extern int func_1BED70(char *object, int value);
 extern void func_1BADE0(char *o, int code);
@@ -31,7 +32,7 @@ void func_1BB100(char *o)
     tgt = *(char **)(o + 0x54);
     ctl = *(char **)(o + 0x58);
     func_01A2A0(buf);
-    if (func_084708(*(int *)(tgt + 0x34), buf) == 0) {
+    if (func_084708((const struct TriggerVolume *)(*(int *)(tgt + 0x34)), buf) == 0) {
         func_1BADE0(o, 0xF);
         return;
     }

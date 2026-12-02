@@ -1,3 +1,5 @@
+typedef struct GDE_Sound GDE_Sound;
+
 /* LEVEL_18:0x156D30 -- initialises a spawned object: relocates its plain and checked links (failing when a checked link is missing or dead), clears its state, creates the two shared sound emitters on first use and picks a random delay. */
 typedef struct {
     char pad_00[0x40];
@@ -40,7 +42,7 @@ extern Snd *D_001BF10C[1];
 extern Snd *D_001BF110[1];
 
 extern int func_111BB8(void);
-extern int func_105B48(unsigned int value);
+extern GDE_Sound *func_105B48(unsigned int hash);
 extern int rand(void);
 
 static __inline__ float RandRange(float base, float range)

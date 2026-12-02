@@ -1,3 +1,5 @@
+struct TriggerVolume;
+
 /* MoviePlayerChange update in USA LEVEL_02. The class dispatcher supplies
  * a frame delta that this callback ignores. The pinned isolated link
  * reproduces all 120 body bytes. Integrate after review of the movie
@@ -8,7 +10,7 @@ typedef void (*MovieCompletion)(void *context);
 
 typedef struct {
     char pad00[4];
-    void *trigger;
+    const struct TriggerVolume *trigger;
 } State;
 
 typedef struct {
@@ -20,7 +22,7 @@ typedef struct {
 } Object;
 
 extern char D_0024C650[];
-extern int func_08B060(void *trigger, const float *point);
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern void func_027080(int slot, int start, MovieCompletion completion, MovieCompletion secondary,
                         void *context, int value, int enabled);
 extern void func_1ABB68(void *context);

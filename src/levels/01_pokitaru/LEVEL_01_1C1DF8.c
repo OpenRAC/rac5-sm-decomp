@@ -22,7 +22,8 @@ typedef struct Obj1C1DF8 {
 
 extern float D_0023541C;
 extern void func_01A2A0(Vec3_1C1DF8 *out);
-extern void *func_084708(void *a, Vec3_1C1DF8 *b);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 
 int func_1C1DF8(Obj1C1DF8 *o) {
     Vec3_1C1DF8 tmp;
@@ -30,7 +31,7 @@ int func_1C1DF8(Obj1C1DF8 *o) {
     float dx;
     float dz;
     float d2;
-    void *v;
+    int v;
 
     s = o->p_54;
     func_01A2A0(&tmp);
@@ -39,7 +40,7 @@ int func_1C1DF8(Obj1C1DF8 *o) {
     d2 = dx * dx + dz * dz;
     tmp.y = D_0023541C;
     if (d2 <= 400.0f) {
-        v = func_084708(s->p_2C, &tmp);
+        v = func_084708((const struct TriggerVolume *)s->p_2C, (const float *)(&tmp));
         if (v != 0) {
             return 1;
         }

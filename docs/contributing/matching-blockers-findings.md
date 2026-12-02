@@ -802,6 +802,26 @@ reader preserves its early failure return, one-byte reads, descriptor
 close and signed date test. The pinned read-only ROM path ignores the
 incidental third argument to the original file-open veneer.
 
+#### USA spatial queries and sound callbacks (2 December 2026)
+
+Three spatial query bodies reproduce at 53 placements. The volume test
+retains the original inclusive bounds and affine transform. The pinned
+GNU assembler moves a branch target past a floating-point hazard word.
+Ps2EeAs preserves the original target and the measured per-source
+four-byte function alignment excludes the extra padding. The displacement
+query and actor-distance query preserve the three vector roles and the
+single-precision radius or distance arguments. Independent accepted
+callers establish each placement-local target.
+
+Six sound-related bodies reproduce at six separate placements. Their
+original call sites, registrations and stored presets establish the two
+multiplayer updates, the multiplayer and Medical Outpost callbacks, and
+the distinct Kalidon Mungo and Rykan V FloatingCamera setup functions.
+The latter two load different presets through the same verified pointer
+contract. The named sound lookup and original callback argument slots
+are preserved. Accepted caller objects remain byte-identical across the
+declaration changes, including the changes combined with earlier reviews.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

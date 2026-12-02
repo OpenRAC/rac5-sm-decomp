@@ -1,6 +1,7 @@
 /* LEVEL_04:0x030460 -- placement copy of LEVEL_05_02E5C8.c: placement copy of LEVEL_01_0309E0.c: checks the optional links, then accepts unless the vector test fails. */
 
-extern int func_087C38(void *a0, void *a1);
+struct TriggerVolume;
+extern int func_087C38(const struct TriggerVolume *volume, const float *point);
 extern int func_1D3E00(void *a0, void *a1);
 extern int func_013E70(void *a0, float *a1, int a2, float f);
 
@@ -10,7 +11,7 @@ int func_030460(unsigned char *o, float *v, int check, float f)
     int r;
 
     if (*(void **)(o + 0x10) != 0) {
-        if (func_087C38(*(void **)(o + 0x10), v) == 0) {
+        if (func_087C38((const struct TriggerVolume *)(*(void **)(o + 0x10)), (const float *)v) == 0) {
             return 0;
         }
     }
