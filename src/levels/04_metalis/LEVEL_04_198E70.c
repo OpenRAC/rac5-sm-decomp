@@ -16,7 +16,11 @@ struct P198E70 {
     struct S198E70 *f58;
 };
 
-extern struct N198E70 *D_0020F858;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0020F858;
 extern void func_09A948(struct N198E70 *n);
 
 void func_198E70(struct P198E70 *p, int a1)
@@ -31,8 +35,8 @@ void func_198E70(struct P198E70 *p, int a1)
     s->b4E = b;
     if (n != 0) {
         if (n->f40 == a1) {
-            if (n == D_0020F858) {
-                D_0020F858 = 0;
+            if (n == D_0020F858.record) {
+                D_0020F858.record = 0;
             } else {
                 func_09A948(n);
             }

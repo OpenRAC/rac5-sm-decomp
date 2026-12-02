@@ -9,7 +9,11 @@ typedef struct {
     Rec *rec;
 } Obj;
 
-extern int *D_0020A698;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0020A698;
 extern void func_099820(int *address);
 
 void func_16B680(Obj *o)
@@ -17,8 +21,8 @@ void func_16B680(Obj *o)
     Rec *r = o->rec;
 
     if (r->item != 0) {
-        if (r->item == D_0020A698) {
-            D_0020A698 = 0;
+        if (r->item == D_0020A698.record) {
+            D_0020A698.record = 0;
         } else {
             func_099820(r->item);
         }

@@ -27,7 +27,7 @@ typedef struct {
 } Fx;
 
 extern Fx *D_001BE2A0;
-extern int func_022890(int h, int key);
+extern int func_022890(unsigned int h, int key);
 extern int func_022AC8(int h, int a, int key, int b);
 extern void func_022A40(int h, int key);
 extern void func_112E88(Ctx *c);

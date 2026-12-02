@@ -26,7 +26,7 @@ extern unsigned int func_0795B8(int value);
 extern int func_0A50B0(int index);
 extern void func_018B98(int a, int b);
 extern int func_0ABF08(int a0);
-extern int func_022890(int category, int selector);
+extern int func_022890(unsigned int category, int selector);
 extern int func_0228B8(int x, int y);
 extern void func_0A1388(struct Obj *obj);
 

@@ -1,6 +1,10 @@
-extern char *func_021D08(void *owner, int id);
+typedef struct {
+    char data[0x54];
+} Cell;
 
-int func_0224D0(void *owner, int id)
+extern Cell *func_021D08(unsigned int row, int column);
+
+int func_0224D0(unsigned int row, int column)
 {
-    return *(int *)(func_021D08(owner, id) + 0x50) != 0;
+    return *(int *)(func_021D08(row, column)->data + 0x50) != 0;
 }

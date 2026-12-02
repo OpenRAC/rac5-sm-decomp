@@ -19,7 +19,7 @@ typedef struct Obj {
     char padA4[0x118 - 0xA4];
     char f118[1];
 } Obj;
-extern Part *func_1A9688(char *a);
+extern char *func_1A9688(char *a);
 extern void func_138660(char *a, char *b, float *c, char *d);
 extern void func_139FF0(char *a, int b, float x, float y, float z);
 
@@ -32,7 +32,7 @@ void func_1A1208(Obj *o, int unused, int n, float scale, float speed)
     float *r;
 
     do {
-        p = func_1A9688(o->f118);
+        p = (Part *)func_1A9688(o->f118);
         if (p == 0)
             break;
         n--;

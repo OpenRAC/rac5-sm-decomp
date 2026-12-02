@@ -1,6 +1,10 @@
 /* LEVEL_23:0x132B30 -- placement copy of LEVEL_01_1413E8.c: clears a five-slot pointer list, releasing each non-null entry through a helper. */
 
-extern int D_001C9798;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_001C9798;
 
 void func_08D1C8(void *a);
 
@@ -11,8 +15,8 @@ static inline void Release(int *slot)
     do {
         p = slot[0];
         if (p != 0) {
-            if (p == D_001C9798) {
-                D_001C9798 = 0;
+            if (p == (int)D_001C9798.record) {
+                D_001C9798.record = 0;
             } else {
                 func_08D1C8((void *)p);
             }

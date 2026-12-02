@@ -1,20 +1,31 @@
 /* LEVEL_18:0x087D80 -- placement copy of LEVEL_01_0978C8.c: walks the active node table and fires each node's callback on its list entries. */
-struct L {
-    int pad0;
-    struct L *next;
-    int pad8;
-    struct L *prev;
-};
+struct Particle;
+
+typedef struct PAR_Group {
+    struct PAR_Group *previous;
+    struct PAR_Group *next;
+    union {
+        struct {
+            struct PAR_Group *outer_next;
+            struct PAR_Group *outer_previous;
+        } head;
+        struct {
+            struct Particle *records;
+            unsigned short first;
+            unsigned short count;
+        } batch;
+    } links;
+} PAR_Group;
 struct Node {
     unsigned int w;
     int pad4[2];
-    void (*fn)(struct L *l);
-    struct L head;
+    void (*fn)(struct PAR_Group *l);
+    struct PAR_Group head;
     char pad20[8];
 };
 extern char D_0024EA8C[];
 extern char D_001A58B4;
-extern void func_087278(struct Node *n, struct L *l);
+extern void func_087278(struct Node *n, struct PAR_Group *l);
 
 void func_087D80(int lo, int hi)
 {
@@ -26,11 +37,11 @@ void func_087D80(int lo, int hi)
     end = p + *(int *)(g + 0x2C04);
     for (; p != end; p++) {
         struct Node *n = (struct Node *)(g + *p * 0x28);
-        struct L *l = &n->head;
+        struct PAR_Group *l = &n->head;
         int type;
         int c1;
         int c2;
-        if (l->next == l && l->prev == l) {
+        if (l->next == l && l->links.head.outer_previous == l) {
             continue;
         }
         type = n->w >> 27;
@@ -40,10 +51,10 @@ void func_087D80(int lo, int hi)
             continue;
         }
         {
-            void (*fn)(struct L *) = n->fn;
-            struct L *stop = l;
+            void (*fn)(struct PAR_Group *) = n->fn;
+            struct PAR_Group *stop = l;
             do {
-                struct L *next = l->prev;
+                struct PAR_Group *next = l->links.head.outer_previous;
                 if (l->next != l) {
                     fn(l);
                     func_087278(n, l);

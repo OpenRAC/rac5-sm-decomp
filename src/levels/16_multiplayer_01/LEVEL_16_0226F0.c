@@ -1,5 +1,5 @@
 /* LEVEL_16:0x0226F0 -- scans 25 slots, returns whether a flagged byte is set. */
-int func_022890(int a, int b);
+int func_022890(unsigned int a, int b);
 int func_022660(int a, void *b, int c);
 int func_0224D0(int a, void *b, int c, int d);
 int func_0220C8(int a, int b);

@@ -12,11 +12,13 @@ typedef struct Obj {
 } Obj;
 
 extern float sqrtf(float x);
-extern int D_002F3E14;
-extern int func_0E1A68(float *a0, float *a1, float *a2, float *a3, float *t0, float *t1,
-                                 float *t2, float *t3, float f12, float f13, float f14);
+extern float *D_002F3E14;
+extern int func_0E1A68(float *mins, float *maxs, float *axis_x,
+                       float *axis_y, float *axis_z, float *translation,
+                       float *origin, float *direction, float travel,
+                       float length_squared, float scaled_radius);
 extern int func_0DB440(void *a0, void *a1, void *a2, void *a3, void *t0,
-                                 float f12, float f13, void *t1, void *t2, int t3);
+                                 float f12, float f13, void *t1, void *t2, float *t3);
 
 unsigned char func_0F99E0(void *a0, void *a1, void *a2, char *sub, float *p5, float *p6,
                           float f12, float f13)

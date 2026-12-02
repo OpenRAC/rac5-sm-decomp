@@ -39,7 +39,7 @@ typedef struct {
 } Target;
 
 extern int func_021710(int, int);
-extern int func_021ED8(int, int);
+extern int func_021ED8(unsigned int, int);
 extern int func_1981B8(float);
 
 int func_16FB78(Obj *obj, Target *tgt)

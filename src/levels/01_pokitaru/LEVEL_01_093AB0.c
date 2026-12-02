@@ -1,15 +1,17 @@
 /* LEVEL_01:0x093AB0 -- packs a level, flags and a 16-bit id into one command word, submits it, and returns a cleared 0x70-byte record obtained for the resulting handle (0 when there is none). */
-extern void func_096948(void *, unsigned int, void *, int, int, int, void *);
+struct PAR_Group;
+
+extern void func_096948(unsigned int *, unsigned int, unsigned int, int, int, int, unsigned int);
 extern int func_096C60(void *);
 extern void *func_097738(int handle);
 extern void *func_097658(int *out, int handle, int one);
 extern void func_093128(void);
-extern void func_091928(void);
+extern void func_091928(struct PAR_Group *);
 extern void *memset(void *, int, unsigned int);
 
 void *func_093AB0(int a, int b, unsigned int c, int kind)
 {
-    char buf[16];
+    unsigned int buf[4];
     int level;
     int flag;
     int handle;
@@ -37,7 +39,7 @@ void *func_093AB0(int a, int b, unsigned int c, int kind)
     bits = ((unsigned int)b << 6) | 0x6000;
     word |= bits;
     word |= 0x21;
-    func_096948(buf, word, func_093128, 0x70, 1, -1, func_091928);
+    func_096948(buf, word, (unsigned int)func_093128, 0x70, 1, -1, (unsigned int)func_091928);
     handle = func_096C60(buf);
     if (handle == -1) {
         return 0;

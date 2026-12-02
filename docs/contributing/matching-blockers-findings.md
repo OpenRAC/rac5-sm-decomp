@@ -758,6 +758,31 @@ callbacks retain their separate class and state-angle producers and the
 original argument order. Replayed declaration changes preserve the
 accepted objects and their linked bytes.
 
+#### USA collision proxies, particles and channel state (2 December 2026)
+
+The 0x1010 and 0x10 collision proxy callbacks preserve their separate
+flag tests, bounds queries, pool selection and unlink behavior. The two
+repeated caller placements in each affected module use the same local
+binding targets. Each placement checks its own packed and named
+relocations. The control sources each have a unique placement in their
+module.
+
+The two registered mesh sweep callbacks preserve the original basis
+scaling, mesh bounds and integer result. The reviewed producer paths
+skip these slots. Both slots and their functions reproduce, and the
+recorded dispatcher fixtures also check the branch that calls the
+callbacks. The particle walker preserves the original 0x70-byte stride,
+post-tested loop, last-record copy and shared active-record slot. The
+particle constructor wrapper preserves its owner write and mode byte
+and leaves the separate trailing instructions under baseline ownership.
+
+The channel refresh keeps its separately owned switch tables and the
+unsigned row query. The original flag update and pickup predicates keep
+their observed results and module-specific bindings. The growth-pad
+initializer keeps its pool selection, conditional pointer dereference
+and final clear, using the measured per-source GCSE setting. Replayed
+declaration corrections preserve their accepted objects and placements.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

@@ -2,8 +2,10 @@
 
 extern float sqrtf(float x);
 extern int func_0182D0(float *mn, float *mx, float *m, float *x, float s, float e);
-extern int func_0E1A68(void *a0, void *a1, float *a2, float *a3, float *t0, float *t1, float *t2,
-                       float *t3, float f12, float f13, float f14);
+extern int func_0E1A68(float *mins, float *maxs, float *axis_x,
+                       float *axis_y, float *axis_z, float *translation,
+                       float *origin, float *direction, float travel,
+                       float length_squared, float scaled_radius);
 
 static __inline__ int Second(void *a0, void *a1, float *m, float *base, float *dir, float p2,
                              float p3)

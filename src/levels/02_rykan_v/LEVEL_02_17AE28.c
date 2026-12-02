@@ -23,7 +23,11 @@ typedef struct {
     float f70;
 } Obj;
 
-extern int D_0020B358;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0020B358;
 extern void func_09DF10(int handle);
 
 static __inline__ void Copy3(float *d, float *s)
@@ -48,8 +52,8 @@ void func_17AE28(Obj *o)
     float t;
 
     if (h->handle != 0) {
-        if (h->handle == D_0020B358) {
-            D_0020B358 = 0;
+        if (h->handle == (int)D_0020B358.record) {
+            D_0020B358.record = 0;
         } else {
             func_09DF10(h->handle);
         }

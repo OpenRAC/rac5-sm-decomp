@@ -8,7 +8,7 @@ typedef struct W { int v; } W;
 extern W D_0010F640;
 extern W D_0010F644;
 extern int D_0019A788;
-extern int func_01F590(int x, int y);
+extern int func_01F590(unsigned int x, int y);
 extern Pr *func_01EE10(int x, int y);
 extern int func_09A8A0(int a, int b);
 
