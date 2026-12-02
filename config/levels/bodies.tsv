@@ -82818,3 +82818,13 @@ LEVEL_15.REL	0x139AB8	676	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMaxiGr
 LEVEL_21.REL	0x139AB8	676	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMaxiGrid/GCS_WaveMaxiGrid/LEVEL_15_139AB8.c
 LEVEL_15.REL	0x13A410	672	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid/LEVEL_15_13A410.c
 LEVEL_21.REL	0x13A410	672	src/levels/15_giant_clank_metalis/MOBYS/GCS_WaveMiniGrid/GCS_WaveMiniGrid/LEVEL_15_13A410.c
+LEVEL_01.REL	0x18AD90	520	src/levels/01_pokitaru/LEVEL_01_18AD90.c
+LEVEL_02.REL	0x1A0928	468	src/levels/02_rykan_v/LEVEL_02_1A0928.c
+LEVEL_02.REL	0x1B3B08	484	src/levels/02_rykan_v/LEVEL_02_1B3B08.c
+LEVEL_03.REL	0x194EB8	528	src/levels/03_kalidon/LEVEL_03_194EB8.c
+LEVEL_05.REL	0x188988	572	src/levels/05_medical_outpost/LEVEL_05_188988.c
+LEVEL_06.REL	0x17C570	484	src/levels/06_challax/LEVEL_06_17C570.c
+LEVEL_15.REL	0x107C20	460	src/levels/15_giant_clank_metalis/LEVEL_15_107C20.c
+LEVEL_21.REL	0x107C20	460	src/levels/15_giant_clank_metalis/LEVEL_15_107C20.c
+LEVEL_15.REL	0x10BB20	504	src/levels/15_giant_clank_metalis/LEVEL_15_10BB20.c
+LEVEL_21.REL	0x10BB20	504	src/levels/15_giant_clank_metalis/LEVEL_15_10BB20.c

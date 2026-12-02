@@ -3115,6 +3115,41 @@ distinct bodies cover 14 placements and 3,344 unique compiled bytes.
 The complete comparison checks 82,819 body placements and 20,267 named
 import sites with zero differences.
 
+The 2 December 2026 object callbacks cover eight distinct bodies and ten
+USA placements, totaling 4,020 unique compiled bytes. The Pokitaru Help
+Manager, Rykan V column, Medical Outpost platform and Challax controller
+use the object initializer slots in their relocated descriptors. Their
+factories consume the success result. The source preserves the order of
+reference fixups and the original failure paths.
+[Help Manager](../../src/levels/01_pokitaru/LEVEL_01_18AD90.c),
+[column](../../src/levels/02_rykan_v/LEVEL_02_1A0928.c),
+[platform](../../src/levels/05_medical_outpost/LEVEL_05_188988.c),
+[controller](../../src/levels/06_challax/LEVEL_06_17C570.c)
+
+The Rykan V event dispatcher supplies a live floating-point damage
+argument after the six integer-class arguments. The default compiler
+differs in 17 entry words. The Kalidon update receives one object
+pointer, and the accepted audio helper corroborates its mixed-bank
+arguments. The default differs in three entry save words. The division-
+padding GNU EE route reproduces each complete body, including both named
+sine calls in the Kalidon update.
+[Rykan V event](../../src/levels/02_rykan_v/LEVEL_02_1B3B08.c),
+[Kalidon update](../../src/levels/03_kalidon/LEVEL_03_194EB8.c)
+
+Two distinct Giant Clank state-entry slots cover the alternate launch
+and the heading update. The launch indexes the preset table through a
+fixed divisor of three. The unchanged source differs in 102 words from
+byte 48 with the default flags. It links exactly at both placements with
+the established `-mno-check-zero-division` option used by the queue
+helpers. The heading entry retains all five named import sites in both
+modules.
+[Alternate launch](../../src/levels/15_giant_clank_metalis/LEVEL_15_107C20.c),
+[heading entry](../../src/levels/15_giant_clank_metalis/LEVEL_15_10BB20.c)
+
+The full pinned reconstruction reproduces all 21 USA modules.
+The complete comparison checks 82,829 body placements and
+20,281 named import sites with zero differences.
+
 Boundary and source-method cases remain separate:
 
 - `LEVEL_01:0x096BE0` was measured at 124 compiled bytes against a 116-byte
