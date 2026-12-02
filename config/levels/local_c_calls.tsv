@@ -48,3 +48,47 @@ LEVEL_21.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/le
 LEVEL_22.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/22_skyboard_kalidon/LEVEL_22_0F63F0.c	0x68	func_0F58B8	0xb0
 LEVEL_23.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/23_skyboard_challax/LEVEL_23_10D498.c	0x68	func_10C960	0xb0
 LEVEL_24.REL	src/levels/shared/LEVEL_01_11C068.c	func_11B748	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_11C280.c	src/levels/24_treehouse/LEVEL_24_112318.c	0x68	func_1117E0	0xb0
+LEVEL_02.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/02_rykan_v/LEVEL_02_17EBD0.c	0x20	func_073880	0x18
+LEVEL_03.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/03_kalidon/LEVEL_03_166618.c	0x20	func_06CD88	0x18
+LEVEL_04.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/04_metalis/LEVEL_04_174C48.c	0x20	func_06FFE0	0x18
+LEVEL_05.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/05_medical_outpost/LEVEL_05_15E0E0.c	0x20	func_06C068	0x18
+LEVEL_06.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/06_challax/LEVEL_06_15A378.c	0x20	func_06B1C0	0x18
+LEVEL_07.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/07_dreamtime/LEVEL_07_16FE60.c	0x20	func_06F280	0x18
+LEVEL_08.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/08_dayni_moon/LEVEL_08_17FFF0.c	0x20	func_073C48	0x18
+LEVEL_09.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/09_inside_clank/LEVEL_09_15C308.c	0x20	func_06B000	0x18
+LEVEL_10.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/10_quodrona/LEVEL_10_162618.c	0x20	func_06D618	0x18
+LEVEL_16.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/16_multiplayer_01/LEVEL_16_147840.c	0x20	func_05EDE8	0x18
+LEVEL_17.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/17_multiplayer_02/LEVEL_17_143250.c	0x20	func_05E7D8	0x18
+LEVEL_18.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/18_multiplayer_03/LEVEL_18_143310.c	0x20	func_05D8F8	0x18
+LEVEL_19.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/19_multiplayer_04/LEVEL_19_1446B8.c	0x20	func_05E208	0x18
+LEVEL_23.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/23_skyboard_challax/LEVEL_23_15C460.c	0x20	func_067BA8	0x18
+LEVEL_24.REL	src/levels/shared/LEVEL_01_1502B0.c	func_06E400	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_16B020.c	src/levels/24_treehouse/LEVEL_24_1548D8.c	0x20	func_067A40	0x18
+LEVEL_02.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_03.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_04.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_05.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_06.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_07.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_08.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_09.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_10.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_16.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_17.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_18.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_19.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_23.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_24.REL	src/levels/shared/LEVEL_01_162180.c	func_06AE40	LEVEL_01.REL	src/levels/shared/LEVEL_01_06AE40.c	src/levels/shared/LEVEL_01_06AE40.c			0x10
+LEVEL_02.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/02_rykan_v/LEVEL_02_15B420.c			0x8
+LEVEL_03.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/03_kalidon/LEVEL_03_154038.c			0x8
+LEVEL_04.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/04_metalis/LEVEL_04_1612F8.c			0x8
+LEVEL_05.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/05_medical_outpost/LEVEL_05_150598.c			0x8
+LEVEL_06.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/06_challax/LEVEL_06_14B2A0.c			0x8
+LEVEL_07.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/07_dreamtime/LEVEL_07_157ED0.c			0x8
+LEVEL_08.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/08_dayni_moon/LEVEL_08_167028.c			0x8
+LEVEL_09.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/09_inside_clank/LEVEL_09_14DB88.c			0x8
+LEVEL_10.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/10_quodrona/LEVEL_10_1536B0.c			0x8
+LEVEL_24.REL	src/levels/shared/LEVEL_01_1556D8.c	func_154BA8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_154BA8.c	src/levels/24_treehouse/LEVEL_24_14B0F8.c			0x8
+LEVEL_08.REL	src/levels/shared/LEVEL_04_166EB0.c	func_1F0A88	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1F0A88.c	src/levels/08_dayni_moon/LEVEL_08_21ADF8.c			0x8
+LEVEL_08.REL	src/levels/shared/LEVEL_04_166EB0.c	func_1E4710	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1E4710.c	src/levels/08_dayni_moon/LEVEL_08_20C2E0.c			0x10
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17CF88.c	func_1E5838	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1E5838.c	src/levels/08_dayni_moon/LEVEL_08_20D408.c			0x8
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17CF88.c	func_1F0A88	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1F0A88.c	src/levels/08_dayni_moon/LEVEL_08_21ADF8.c			0x10
