@@ -378,6 +378,23 @@ where `ps2fioCreatePartition.o` did not. Both observations fit the
 uninitialized-read explanation above. The workaround is a host setting, not a
 change to inputs, pins or objects.
 
+#### Boot file I/O and memory-card setup (2 December 2026)
+
+The USA boot links `ps2fioReadFileToBuffer`, `sceDopen`, `sceDevctl`
+and `sceMcInit` from their complete C definitions. They account for 1,696
+compiled bytes. The memory-card setup preserves both semaphore creations,
+the RPC timeout, and cleanup. The file I/O sources preserve the request
+sizes, slot ownership and read, close and completion return paths.
+
+The exact SDK 2.9 compiler routes use the pinned GNU assembler.
+For the existing SN assembler route, the measured Windows outputs differ
+from 27 earlier whole-object pins only in non-loadable `.mdebug` bits.
+The original pins were independently recovered from those measured
+variations. Both unmodified object hashes are now explicit for each of
+those sources. The full boot gate verifies 987 objects, 498,900 bytes of
+loaded code and the complete 856,120-byte ELF. The promotion audit verifies
+the four new symbol extents and all earlier accepted bodies.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

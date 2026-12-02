@@ -684,6 +684,7 @@
     "src/boot/ps2fioMountPartition.c",
     "src/boot/ps2fioOpen.c",
     "src/boot/ps2fioRead.c",
+    "src/boot/ps2fioReadFileToBuffer.c",
     "src/boot/ps2fioReadPartition.c",
     "src/boot/ps2fioRebootIop.c",
     "src/boot/ps2fioRegisterDevice.c",
@@ -722,6 +723,7 @@
     "src/boot/sceDeci2Open.c",
     "src/boot/sceDeci2Poll.c",
     "src/boot/sceDeci2ReqSend.c",
+    "src/boot/sceDevctl.c",
     "src/boot/sceDisplayGetVcount__Fv.c",
     "src/boot/sceDisplayWaitVblankStart__Fv.c",
     "src/boot/sceDmaGetChan.c",
@@ -729,6 +731,7 @@
     "src/boot/sceDmaPutEnv.c",
     "src/boot/sceDmaReset.c",
     "src/boot/sceDmaSend.c",
+    "src/boot/sceDopen.c",
     "src/boot/sceDread.c",
     "src/boot/sceGetstat.c",
     "src/boot/sceGimPictureCheckFileHeader__FPCvi.c",
@@ -758,6 +761,7 @@
     "src/boot/sceMcGetDir.c",
     "src/boot/sceMcGetInfo.c",
     "src/boot/sceMcGetSlotMax.c",
+    "src/boot/sceMcInit.c",
     "src/boot/sceMcMkdir.c",
     "src/boot/sceMcOpen.c",
     "src/boot/sceMcRead.c",
@@ -1217,7 +1221,88 @@
     ],
     "_d2b": [
       "729eddaa2d038baddf897a9c8c501d96a53b6443aa1179b194bacd474a522fbb"
+    ],
+    "LIGHT_Init__Fv": [
+      "b56a68aa0de719d411968e3abf4426cbd8a193fb59a6c59aa307970e959fbbdc"
+    ],
+    "MATERIAL_RegisterForUpdate__FP12Material_PS2": [
+      "e1b6f5cfe61f1a50c220e0bf0e3787331c083f0528eadc929b5640bd28f3b7d1"
+    ],
+    "_Balloc": [
+      "173d61eead430ea8ebc12caae2f52588a083fc3452a0fd94591fb2ce7f25eb5c"
+    ],
+    "__malloc_lock": [
+      "7a0537d0362f4fda73183a7b509a44f1675a72ac408d3108ed0b3bce00ff7c9f"
+    ],
+    "__sinit": [
+      "80246128103ffe647a49f516326ea20f8745e3b6b298e851ef34082985f27df2"
+    ],
+    "_close_r": [
+      "070c13f96e1e8d27d43838ce28e33529a3ca5b59340377bd83563b30651e4891"
+    ],
+    "_fstat_r": [
+      "200c6f89ecee967d2ff66d516e9d30573921b1c4405f3cb33497422ce5833266"
+    ],
+    "_fwalk": [
+      "34823a86dc2a5a7f7616c096e26012e6c5889e922e723c31374757febf7bddb1"
+    ],
+    "_lseek_r": [
+      "1d5938b51817ce5277f832dc119ae031bb31222595a372ebade06deee9fc4c1d"
+    ],
+    "_ratio": [
+      "406b5fe3fed57accadf77a6062c922c5e19dad868c6a01a4187c94f5bd01c005"
+    ],
+    "_read_r": [
+      "5b0406a908dbf49d8ad0864e25b00287ddbde83b0b7e18d9fc26a5abfca115dd"
+    ],
+    "_sbrk_r": [
+      "624a2520aad9a667d52c867cd6717ee34505ca7f8e8138adb4de53cde5b333b3"
+    ],
+    "_ulp": [
+      "a9cfa0e0b941d82a9629811cfc010694559abc21b5d5780aab45e0821a2fe7fa"
+    ],
+    "_write_r": [
+      "31420da69da799a54cd1a89ce77d6fdf770a16f8853257f312f7cb1f0af27b49"
+    ],
+    "asyncInit": [
+      "843fe43e2e393aef9e84f47d9c7a0e77c644ba9cc75d968fbd0726464a142cf3"
+    ],
+    "itoa": [
+      "afbd432c224290ed2c67b5bf92fd0f2cf204f9dccf0ca5e57260def668b2e188"
+    ],
+    "ps2fioAddSpaceToPartition": [
+      "f89c2129fa192dbe5eb70b4885367bf596f23ed85ca257871edd9c0b847273a5"
+    ],
+    "ps2fioClosePartition": [
+      "e6f090266a2c5f3f6fa118c125e4cf0b78df99e7ca1867d33a7401e770dd8a7e"
+    ],
+    "ps2fioCreatePartition": [
+      "bd4969301c7ebff867bd719e1262144e1c8408e69aaa081026a179604a89e2ad"
+    ],
+    "ps2fioFormatPartition": [
+      "8c92e3c7bd591679dfca7dd6e3dd3ea88f7545e425219035a2125e15d8ab4b7e"
+    ],
+    "ps2fioGetFreeSpaceInMount": [
+      "3003e39b88f75bdaacf5b70763c741e134f86e6635ccd11064d1ae0b721e0958"
+    ],
+    "ps2fioLoadModule": [
+      "72e08e8ee6e5ade9a2fb73d3d95b26f922354d0c5131767bcf9074434329a9cc"
+    ],
+    "ps2fioLoadStartModule": [
+      "5ab56394a433d8aaa474dd69c0bfb4b30c3558c97113a700fc04100b28fa10a1"
+    ],
+    "ps2fioMountPartition": [
+      "6e9837283dab4c0a8348812d69102113f07769b03f2c36663d23c69157a29652"
+    ],
+    "ps2fioRemovePartition": [
+      "f9a18586eb179fdcd2b9c7894da9168723c0295cbf58bc42771e407c2ff6ecb7"
+    ],
+    "snprintf": [
+      "110983abb816d75cd9b032e8b22fedf30d9139bfea460b2f3eb70b3a9bf1d22d"
+    ],
+    "strncasecmp": [
+      "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 983
+  "expected_objects": 987
 }
