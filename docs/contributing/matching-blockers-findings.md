@@ -406,6 +406,19 @@ each field and error or completion path. The nine compiled bodies supply
 1,024 bytes in the pinned USA boot. The complete ELF satisfies the boot
 gate, and the promotion audit records each generated function extent.
 
+#### Boot aligned file helpers (2 December 2026)
+
+Seven file and directory operations reproduce 564 compiler-produced bytes.
+Their independent direct callers and complete returns establish the body
+extents before the next called or named entry. Each original span has one
+untargeted zero word supplied by linker alignment. The promotion catalogue
+and code map exclude those words from the accepted C byte totals.
+
+The memory-card, CD and file service allocation tables use different slot
+sizes and occupancy field offsets. The directory array converter uses the
+same status and record layout as its accepted callee. The complete pinned
+boot gate checks the entry points, object hashes and full USA ELF.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

@@ -13,12 +13,15 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import struct
+from collections import defaultdict
 from pathlib import Path
 
 from boot_assembly import ROOT, TEXT_SIZE, TEXT_START, text_words
 from boot_c_campaign import REPLACEMENTS
 from compare_boot_slice import compare
 from elf import inspect_elf, read_global_functions
+from level_called_boundaries import closed_return_body
 
 OUTPUT = ROOT / "config/boot/witness_boundaries.tsv"
 
@@ -104,6 +107,21 @@ def catalogue_totals(rows: list[tuple[str, int, int, int, str]], replacements=No
             "zero_padding_bytes": sum(nxt - end for _name, _start, end, nxt, _exit in rows)}
 
 
+def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels, code, decoder):
+    """Corroborate a single zero following an unnamed, independently called body."""
+    if (name != f"func_{address:08X}" or address % 8 or next_entry % 8
+            or next_entry - body_end != 4
+            or not any(not address <= site < next_entry for site in calls.get(address, ()))
+            or (next_entry not in labels and next_entry not in calls)):
+        return False
+    if any(not address <= site < body_end for target in range(address + 4, body_end, 4)
+           for site in edges.get(target, ())):
+        return False
+    terminal = struct.unpack_from("<I", code, body_end - 8 - TEXT_START)[0]
+    return terminal == 0x03E00008 and closed_return_body(
+        code, TEXT_START, address, body_end, decoder)["closed"]
+
+
 def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     try:
         import rabbitizer
@@ -128,16 +146,24 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     if candidate_load != reference_load or candidate_raw != reference_raw:
         raise ValueError("linked raw PT_LOAD or program header differs from retail")
 
-    targets: set[int] = set()
+    edges: dict[int, list[int]] = defaultdict(list)
+    calls: dict[int, list[int]] = defaultdict(list)
     for index, word in enumerate(words):
-        insn = rabbitizer.Instruction(word, TEXT_START + 4 * index,
-                                     rabbitizer.InstrCategory.R5900)
+        pc = TEXT_START + 4 * index
+        insn = rabbitizer.Instruction(word, pc, rabbitizer.InstrCategory.R5900)
         if insn.isBranch():
-            targets.add(insn.getBranchVramGeneric())
+            edges[insn.getBranchVramGeneric()].append(pc)
         if insn.isJumpWithAddress():
-            targets.add(insn.getInstrIndexAsVram())
+            target = insn.getInstrIndexAsVram()
+            edges[target].append(pc)
+            if word >> 26 == 3 and insn.isValid():
+                calls[target].append(pc)
     bounds = label_bounds()
     label_starts = {start for start, _end in bounds.values()}
+    code = struct.pack(f"<{len(words)}I", *words)
+    def decoder(word, pc):
+        return rabbitizer.Instruction(word, pc, rabbitizer.InstrCategory.R5900)
+
     rows: list[tuple[str, int, int, int, str]] = []
     for name, address, size, next_label in linked_bodies(linked):
         body_end = address + size
@@ -149,16 +175,16 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
                 raise ValueError(f"linked body does not start at its boot label: {name}")
             if body_end > label_next:
                 raise ValueError(f"body exceeds its boot code interval: {name}")
-        elif body_end != next_label:
-            # Unnamed retail functions must fill their compiled span exactly.
-            raise ValueError(f"unnamed body does not fill its span: {name}")
+        elif body_end != next_label and not unnamed_alignment(
+                name, address, body_end, next_label, edges, calls, label_starts, code, decoder):
+            raise ValueError(f"unnamed body lacks a supported complete span: {name}")
         terminal = words[(body_end - 8 - TEXT_START) // 4]
         # These are compiled extents, not independently proven retail function
         # boundaries. Record the transfer without inventing callee semantics.
         exit_kind = terminal_kind(terminal)
         padding = words[(body_end - TEXT_START) // 4:(next_label - TEXT_START) // 4]
         if (any(padding)
-                or any(body_end <= target < next_label for target in targets)
+                or any(body_end <= target < next_label for target in edges)
                 or any(body_end <= label < next_label for label in label_starts)):
             raise ValueError(f"nonzero or targeted alignment after {name}")
         rows.append((name, address, body_end, next_label, exit_kind))

@@ -1780,3 +1780,9 @@ src/boot/func_01EBEC68.c  prodg2953 -O2 -G0
 src/boot/func_01EBFC88.c  prodg2953 -O2 -G0
 src/boot/func_01EC14C8.c  prodg2953 -O2 -G0
 src/boot/func_01EC1998.c  sdk991111sq -O2 -G0
+src/boot/func_01EBB8C0.c  prodg2953 -O2 -G0
+src/boot/func_01EBB920.c  prodg2953 -O2 -G0
+src/boot/func_01EBECA8.c  prodg2953 -O2 -G0
+src/boot/func_01EBED20.c  prodg2953 -O2 -G0
+src/boot/func_01EBFAB8.c  prodg2953 -O2 -G0
+src/boot/func_01EBFBD8.c  prodg2953 -O2 -G0

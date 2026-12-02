@@ -1,11 +1,13 @@
 """Synthetic exit metadata must preserve the observed transfer, not invent a return."""
+import struct
 import sys
 from pathlib import Path
 import unittest
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from boot_witness_boundaries import render, terminal_kind, catalogue_totals
+from boot_witness_boundaries import (TEXT_START, catalogue_totals, render,
+                                     terminal_kind, unnamed_alignment)
 
 
 class WitnessBoundariesTests(unittest.TestCase):
@@ -32,3 +34,20 @@ class WitnessBoundariesTests(unittest.TestCase):
     def test_non_transfer_cannot_claim_a_body_ending(self):
         with self.assertRaisesRegex(ValueError, "control transfer"):
             terminal_kind(0)
+
+    def test_unnamed_return_requires_external_entry_and_adjacent_function(self):
+        start = TEXT_START
+        end, next_entry = start + 12, start + 16
+        name = f"func_{start:08X}"
+        caller = next_entry + 8
+        code = struct.pack("<4I", 0, 0x03E00008, 0, 0)
+        calls = {start: [caller]}
+        labels = {next_entry}
+        self.assertTrue(unnamed_alignment(name, start, end, next_entry,
+                                          {}, calls, labels, code, None))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                          {}, {start: [start]}, labels, code, None))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                          {}, calls, set(), code, None))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                          {start + 4: [caller]}, calls, labels, code, None))
