@@ -8,6 +8,37 @@ Field meanings follow PSP reference values shared by ✦ Jacky Pendragon ✦, fr
 the game. Every field named in a source was checked against the PS2 modules and against the code that reads
 it. The PSP values themselves are not part of this repository.
 
+## UI message setup
+
+Ten setup routines follow the same call and state pattern in all 21 USA REL
+modules. Each routine calls the same object setup helper, resolves three
+fixed text keys, stores the returned pointers in three adjacent words, writes
+a byte at offset `+0x10` from the first word, then calls the same object
+state helper with step `0x18`. Within each module, the ten routines share
+the helpers and destination addresses.
+
+In `FRONTEND.REL`, the three pointers start at `0x30480` and the byte is
+at `0x30490`. The lookup routine is at `0x1F778`. The final helper at
+`0x22988` writes the supplied step to the object's field at `+0x08`,
+writes 2 to `+0x0C`, and sets its byte at `+0x10`.
+
+| Setup routine in `FRONTEND.REL` | Text keys in call order | State byte |
+| --- | --- | --- |
+| `0x184B0` | `0x0A87`, `0x0327`, `0x0218` | 0 |
+| `0x17D10` | `0x0A5A`, `0x030B`, `0x0218` | 1 |
+
+The consumer at `0x17228` passes the three stored pointers to the message
+handler. It tests the byte to decide whether to run an additional guard
+before making that call.
+
+To find a copy in another REL, follow the three local call relocations to
+the module's text lookup. Check the immediate keys and resolve the packed
+HI16/LO16 relocations on the stores. Confirm that all three pointers and the
+byte land in the shared state and that the final call receives step
+`0x18`. This yields 210 verified placements for the ten key triples.
+The keys can identify the routines while the underlying text table is
+being investigated.
+
 ## Gadget records: `GadgetRecord`, 25 x 0x58 bytes
 
 | Offset | Field | PS2 evidence |
