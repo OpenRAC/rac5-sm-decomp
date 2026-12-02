@@ -13,6 +13,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+struct TtyRing;
+
 struct TtyInitState {
     s32 unk0;
     volatile s32 unk4;
@@ -20,7 +22,7 @@ struct TtyInitState {
     volatile s32 unkC;
     s32 unk10;
     s32 unk14;
-    s32 unk18;
+    struct TtyRing *ring;
 };
 struct TtyMmio {
     u16 unk0;
@@ -37,7 +39,7 @@ extern u8 D_01FE3C00[];   /* 0x01FE3C00: second uncached block */
 extern s32 FlushCache(s32);
 extern s32 sceDeci2Open(s32, void *, void *);
 extern void sceTtyHandler(void);
-extern s32 func_01ED1CD8(s32);
+extern struct TtyRing *func_01ED1CD8(s32 capacity);
 
 s32 sceTtyInit(void) {
     struct TtyInitState *state = &D_01FE3A90;
@@ -61,6 +63,6 @@ s32 sceTtyInit(void) {
     p->unk7 = 0x48;
     p->unk2 = 0;
     p->unk8 = 0;
-    state->unk18 = func_01ED1CD8(0x100);
+    state->ring = func_01ED1CD8(0x100);
     return 1;
 }

@@ -13,13 +13,16 @@ typedef struct {
     int unk24;
 } SifClient;
 
-typedef struct {
-    unsigned char pad_0[0x14];
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-} SifRequest;
+struct SifRequest {
+    unsigned int header[4];
+    unsigned int flags;
+    unsigned int self_address;
+    int request_id;
+    unsigned int client_address;
+    int service;
+    unsigned char payload_24[0x1c];
+};
+typedef struct SifRequest SifRequest;
 
 extern int D_01FE58C0[];
 extern char SIF_BIND_SEMA_NAME[];
@@ -27,7 +30,7 @@ extern int CreateSema(int *);
 extern int DeleteSema(int);
 extern int WaitSema(int);
 extern int func_1ED3F50(int *);
-extern int func_1ED3FF8(SifRequest *);
+extern void func_1ED3FF8(SifRequest *);
 extern int sceSifSendCmd(int, SifRequest *, int, int, int, int);
 
 int sceSifBindRpc(SifClient *client, int fno, int mode) {
@@ -42,11 +45,11 @@ int sceSifBindRpc(SifClient *client, int fno, int mode) {
     if (request == 0) {
         return -1;
     }
-    client->unk4 = request->unk18;
+    client->unk4 = request->request_id;
     client->unk0 = (int)request;
-    request->unk20 = fno;
-    request->unk14 = (int)request;
-    request->unk1C = (int)client;
+    request->service = fno;
+    request->self_address = (unsigned int)request;
+    request->client_address = (unsigned int)client;
     if (!(mode & 1)) {
         sema_param[1] = 1;
         sema_param[2] = 0;
