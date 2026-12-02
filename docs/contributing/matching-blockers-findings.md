@@ -482,6 +482,16 @@ accepted caller objects byte-identical. The three distinct bodies account
 for 1,500 unique C bytes and 5,164 placed bytes. The complete USA gate
 checks the named imports, table contents and all 21 module images.
 
+#### Boot module RPC (2 December 2026)
+
+The module version predicate and the module-buffer request account for
+660 compiled bytes and one separate zero alignment word. The predicate
+checks the original inline and indirect version strings. The request
+preserves both reply words, the module buffer field and the original
+argument copy paths. The caller now declares the argument buffer as a
+pointer and compiles to the same accepted object. The complete USA boot
+gate verifies both function extents and the original alias binding.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
