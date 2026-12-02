@@ -5,7 +5,7 @@ struct fio_dev_s {
     unsigned int pad00[5];
     int (*read)(int, void *, int);   /* +0x14 */
     int (*write)(int, void *, int);  /* +0x18 */
-    int (*lseek)(int, int, int);     /* +0x1C */
+    long (*lseek)(int, long, int);     /* +0x1C */
 };
 
 typedef struct {
@@ -16,7 +16,7 @@ typedef struct {
 
 extern fio_handle_t ps2fio_handles[16];
 
-int ps2fioLseek(int fd, int offset, int whence)
+long ps2fioLseek(int fd, long offset, int whence)
 {
     if (fd < 0 || fd >= 16 || ps2fio_handles[fd].used == 0)
         return -0x9;

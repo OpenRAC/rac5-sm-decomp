@@ -843,6 +843,21 @@ call sites establish their result handling and 64-bit context argument.
 The sound-stop wrapper uses the same callback carrier. Independent level
 entries need their own role and placement evidence before promotion.
 
+#### USA asynchronous seek ABI (2 December 2026)
+
+The 112-byte USA boot entry at `0x01EBD9F0` queues a signed 64-bit
+seek displacement and returns the enqueue status. The worker publishes
+the seek result separately. The target ProDG route uses signed `long`
+for this displacement and for the synchronous result. The existing
+boot dispatcher, read/write device views and directory-read callback
+view use the measured seek signature. A failed lock returns `-1038`.
+An accepted request signals the worker and returns zero.
+
+The four corrected boot objects and two corrected REL wrapper objects
+retain their pinned bytes. Both REL wrappers retain the named seek
+relocations at all 21 USA module placements each. The complete USA
+boot ELF and all 21 USA REL images reproduce under their pinned gates.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
