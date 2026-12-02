@@ -3,9 +3,11 @@ typedef struct State {
     int w0;
 } State;
 
+struct Obj;
+
 typedef struct Handler {
     char pad_00[0xDC];
-    void (*update)(void);
+    void (*update)(struct Obj *);
 } Handler;
 
 typedef struct Obj {
@@ -21,7 +23,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_0024FC54;
-extern void func_1AC538(void);
+extern void func_1AC538(Obj *object);
 
 static __inline__ int Resolve(int *slot)
 {
