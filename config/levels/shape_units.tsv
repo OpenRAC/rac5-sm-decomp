@@ -430,7 +430,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_161DB8	function	1320	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1622E0	function	292	1	0	1	0	1			
 02_rykan_v	LEVEL_02_162408	function	916	1	0	1	0	1			
-02_rykan_v	LEVEL_02_1627A0	function	188	1	0	1	0	1			
+02_rykan_v	LEVEL_02_1627A0	function	188	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1627A0.c		
 02_rykan_v	LEVEL_02_162860	function	52	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_162860.c		
 02_rykan_v	LEVEL_02_162928	function	136	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1629B8	function	276	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1629B8.c		
@@ -773,7 +773,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_1B7948	function	128	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1B7948.c		
 02_rykan_v	LEVEL_02_1B79C8	function	172	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1B79C8.c		
 02_rykan_v	LEVEL_02_1B7C28	function	316	1	0	1	0	1			
-02_rykan_v	LEVEL_02_1B7D68	function	200	1	0	1	0	1			
+02_rykan_v	LEVEL_02_1B7D68	function	200	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1B7D68.c		
 02_rykan_v	LEVEL_02_1BD988	function	184	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1BD988.c		
 02_rykan_v	LEVEL_02_1BDA40	function	584	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1BDC88	function	192	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1BDC88.c		

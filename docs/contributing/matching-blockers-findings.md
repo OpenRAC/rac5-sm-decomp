@@ -262,6 +262,21 @@ campaign on 28 November 2026 (PR stacked on #317).
 form: `p = a2 ? (void *)a2 : (void *)buf;` emits `movn $a0,$a2,$a2`, and
 `if (a2 != 0) p = a2;` also works. Reopen the families recorded then with that form.
 
+On 2 December 2026, two distinct Rykan V position predicates passed the pinned USA level gate.
+The [reference-position predicate](../../src/levels/02_rykan_v/LEVEL_02_1627A0.c) uses the
+accepted four-float position getter and subtracts three components before testing height and
+planar distance. Its 188-byte body ends at `0x16285C`, before a zero alignment word. The
+[linked-target predicate](../../src/levels/02_rykan_v/LEVEL_02_1B7D68.c) passes a region pointer
+and a four-float stack position to the local probe. An explicit low-byte test of the null-and-flag
+predicate reproduces the narrowing that differed in the earlier retained source. Its 200-byte
+body ends at `0x1B7E30`. The accepted `0x1D5660` control uses a different state link and distance
+threshold. Caller, data-role and boundary review supports one placement for each new body.
+
+Both sources use `pinned` / `gnu-ee-trial` with `-quiet -O2 -G0`. The complete gate produced
+65,505 distinct sources at 82,798 placements across all 21 pinned USA modules. The 20,259
+named-import checks passed with zero mismatches. Source and report checks run in the
+[repository workflow](../../.github/workflows/checks.yml).
+
 ### Blocker 11
 
 Non-canonical pages and symbol naming. Measured: an address is `(page << 16) + sext16(low)`;
