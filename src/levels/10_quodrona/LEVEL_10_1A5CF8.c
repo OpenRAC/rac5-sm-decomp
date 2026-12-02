@@ -3,7 +3,7 @@ struct Target;
 
 typedef struct Handlers {
     char pad_00[0x20];
-    void (*hit)(struct Target *target, int kind, int count, char *pos, char *vel, char *source, float strength);
+    int (*hit)(struct Target *target, int kind, int count, char *pos, char *vel, char *source, float strength);
 } Handlers;
 
 typedef struct Target {
@@ -18,8 +18,10 @@ typedef struct Obj {
 } Obj;
 
 extern float D_0022ED40[];
-extern int func_01BA68(Target **out, int max, char *pos, int a, int b, int c, int d, float range);
-extern long long func_027B98(void);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
+extern int func_027B98(void);
 
 void func_1A5CF8(Obj *object)
 {
@@ -28,11 +30,11 @@ void func_1A5CF8(Obj *object)
     unsigned int i;
     Handlers *h;
 
-    count = func_01BA68(targets, 4, object->pos, 0x129, 0x101, 0xAE3E, 1, 2.0f);
+    count = func_01BA68(targets, 4, object->pos, 0x129, 0x101, 2.0f, 0xAE3E, 1);
     for (i = 0; i < count; i++) {
         h = targets[i]->handlers;
         if (h->hit != 0) {
-            h->hit(targets[i], 0, 3, object->pos, object->vel, (char *)object, D_0022ED40[((int (*)(void))func_027B98)()]);
+            h->hit(targets[i], 0, 3, object->pos, object->vel, (char *)object, D_0022ED40[func_027B98()]);
         }
     }
 }

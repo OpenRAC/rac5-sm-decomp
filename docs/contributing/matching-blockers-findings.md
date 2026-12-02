@@ -554,6 +554,27 @@ accepted wrapper with its original call alias. All thirteen wrapper
 objects retain their accepted hashes. The 728 compiled bytes cover
 thirteen functions with separate storage at their original addresses.
 
+#### Registered draw and effect callbacks (2 December 2026)
+
+The Kalidon and Treehouse draw callbacks receive the context and
+captured payload from the original render queues. The Mini Grid
+callback uses the cell configuration and forwards its original
+arguments to the sampler at both reviewed placements. The
+registration field retains the signed cell-index argument.
+
+The Quodrona sweep retains the original points, radius and hitbox
+state changes. Its accepted installer uses a callback declaration
+with the original address label. The target query preserves the
+ordered integer arguments and the forwarded floating-point strength
+at original accepted callers and the class dispatch.
+
+The multiplayer effect predicate retains the two arguments supplied
+by its dispatcher. The Multiplayer 04 point update preserves the
+original renderer callback and its stored context, the two queue
+registrations and the single capacity check for each pair of points.
+Thirty-nine corrected accepted sources reproduce their complete objects
+and the original links for all covered placements.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

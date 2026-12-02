@@ -39,7 +39,9 @@ typedef struct Gl {
 
 extern Gl D_00221CE8;
 
-extern unsigned int func_01BA68(Item **buf, int cap, float *pos, int p6, int p7, int p8, int one);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 extern float func_193DF0(Item *item);
 extern int func_016038(Item *item);
 extern int func_03AA58(int first, int skip);
@@ -59,8 +61,7 @@ void func_197AD8(Own *o, float f)
     float none;
     int result;
 
-    (void)f;
-    n = func_01BA68(buf, 0x20, o->pos, 0x129, 0x101, 2, 1);
+    n = func_01BA68(buf, 0x20, o->pos, 0x129, 0x101, f, 2, 1);
     for (i = 0; i < n; i++) {
         none = -1.0f;
         g = &D_00221CE8;

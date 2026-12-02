@@ -35,7 +35,9 @@ struct Obj {
 
 /* The attack damage table: 259 entries of 16 bytes (kind, damage, element, hit class). */
 extern DamageInfo D_00221CE8[];
-extern int func_01BA68(Obj **out, int a, float *p, int b, int c, int d, int e, float f);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 extern int func_015F60(Root *r, int a, Obj *o, int ret);
 extern float sqrtf(float);
 
@@ -46,7 +48,7 @@ void func_15DB00(Obj *a, float *p)
     unsigned int n;
     unsigned int i;
 
-    n = func_01BA68(list, 0x10, p, 0x129, 0x101, 0x36, 1, 2.0f);
+    n = func_01BA68(list, 0x10, p, 0x129, 0x101, 2.0f, 0x36, 1);
     for (i = 0; i < n; i++) {
         Obj *o = list[i];
         DamageInfo *e;

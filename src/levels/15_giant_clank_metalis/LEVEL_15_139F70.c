@@ -14,8 +14,11 @@ extern void func_139EA0(void *dst, void *src);
 extern long long func_022148(void);
 extern int func_0F5768(Obj *o);
 extern void func_1119C0(int unused, char *s);
-extern void func_139E58(void);
-extern void func_0F5848(void);
+struct GridConfig;
+typedef void (*GridCellCallback)(struct GridConfig *config, int cell_index);
+
+extern void func_139E58(struct GridConfig *config, int cell_index);
+extern void func_0F5848(struct GridConfig *config, int cell_index);
 
 #define AT(p, o) ((void *)((char *)(p) + (o)))
 #define FL(p, o) (*(float *)((char *)(p) + (o)))
@@ -105,9 +108,9 @@ void func_139F70(Obj *self, char *cfg)
     if (v != -1) {
         func_139EC0(&flag2, src + 8);
         ((int *)dims)[3] = flag2 != 0;
-        *(void (**)(void))(cfg + 8) = func_139E58;
+        *(GridCellCallback *)(cfg + 8) = func_139E58;
     } else {
-        *(void (**)(void))(cfg + 8) = func_0F5848;
+        *(GridCellCallback *)(cfg + 8) = func_0F5848;
     }
     func_1119C0(list, out);
 }

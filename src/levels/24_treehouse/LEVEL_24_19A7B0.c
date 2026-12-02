@@ -1,11 +1,11 @@
 /* LEVEL_24:0x19A7B0 -- per-frame update of a proximity prompt: registers the handler while idle, otherwise counts the timer down to re-arm, refreshes the transform and, when the player stands close, shows the prompt text once. */
-typedef struct {
+typedef struct V {
     float x;
     float y;
     float z;
 } Vec3;
 
-typedef struct {
+typedef struct Obj {
     char pad_00[0x30];
     Vec3 pos_30;
     char pad_3C[0x1C];
@@ -32,8 +32,10 @@ extern char D_00362568[];
 
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void func_0FC988(void *a, char *b, int c);
-extern void func_19A760(void);
-extern void func_092430(void (*fn)(void), Obj *o, int a, int b);
+typedef struct DrawContext DrawContext;
+
+extern void func_19A760(DrawContext *context, Obj *object);
+extern void func_092430(int callback_word, int object_word, int flags, int index);
 extern void func_119FD0(float *v, float f);
 extern void func_11AD78(Obj *a, Obj *b, float *v);
 extern int func_022400(int a, int b);
@@ -63,7 +65,8 @@ void func_19A7B0(Obj *o)
     link = o->link_58;
     if ((o->flags_64 & 0x20) == 0) {
         func_0FC988(link, D_001D75A0, 2);
-        func_092430(func_19A760, o, 0, 0);
+        /* The draw queue stores both pointers as 32-bit words. */
+        func_092430((int)func_19A760, (int)o, 0, 0);
     } else {
         o->t_70 = o->t_70 + 1.0f;
         if (!(900.0f < o->t_70)) {

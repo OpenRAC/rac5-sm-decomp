@@ -1,6 +1,12 @@
-extern void func_1052F8(int, int, int, int, int, int, int);
+struct Item;
+struct GridConfig;
+struct Owner;
+struct Config;
 
-void func_105510(int a, int b, int c)
+extern void func_1052F8(struct Owner *owner, int slot, struct Config *config,
+                        int start, int count, int wrap, int tag);
+
+void func_105510(struct Item *object, int slot, struct GridConfig *config)
 {
-    func_1052F8(a, b, c, 0, 0, 0, 0);
+    func_1052F8((struct Owner *)object, slot, (struct Config *)config, 0, 0, 0, 0);
 }

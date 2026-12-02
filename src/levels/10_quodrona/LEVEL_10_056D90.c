@@ -11,7 +11,9 @@ struct Obj_0584D8 {
     struct Cls_0584D8 *cls;
 };
 
-extern int func_01BA68(void *buf, int n, float *pos, int a3, int t0, int t1, int t2);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 
 static __inline__ void init4_0584D8(float *v, float *src, float w)
 {
@@ -31,7 +33,7 @@ void func_056D90(float *pos, int a1, int a2, float f12, float f13, float *dir, i
     struct Obj_0584D8 *o;
     struct Cls_0584D8 *c;
 
-    end = list + func_01BA68(list, 0x10, pos, 0x169, 0x101, 0xAE3E, 1);
+    end = list + func_01BA68(list, 0x10, pos, 0x169, 0x101, f12, 0xAE3E, 1);
     init4_0584D8(p, pos, 1.0f);
     init4_0584D8(d, dir, 0.0f);
     for (pp = list; pp != end; pp++) {

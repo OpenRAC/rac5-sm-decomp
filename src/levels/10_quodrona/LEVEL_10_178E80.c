@@ -30,7 +30,9 @@ typedef struct {
     Type *type;
 } Hit;
 
-extern int func_01BA68(Hit **out, int cap, Rec *r, int a, int b, int c, int d, float x);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 extern void func_17A6D8(Hit *h);
 extern float fabsf(float x);
 
@@ -67,7 +69,7 @@ void func_178E80(Owner *ow)
         end2 = r2 + node2->count;
         for (; r2 != end2; r2++) {
             age = r2->age;
-            pe = buf + func_01BA68(buf, 8, r2, 0x1C7F, 0x1411, 0x10, 0, ((age + 1.0f) - fabsf(1.0f - age)) * 0.5f * 2.5f);
+            pe = buf + func_01BA68(buf, 8, r2, 0x1C7F, 0x1411, ((age + 1.0f) - fabsf(1.0f - age)) * 0.5f * 2.5f, 0x10, 0);
             for (p = buf; p != pe; p++) {
                 if ((*p)->type->kind == 0x663778B5) {
                     func_17A6D8(*p);

@@ -23,7 +23,9 @@ typedef struct {
 extern char D_0023E540[];
 
 extern float sqrtf(float x);
-extern int func_01BA68(Obj **out, int max, Vec3 *pos, int a, int b, float r, int c, int d);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 extern long long func_0747C8(Obj *o);
 extern void func_0749E0(Obj *o, int a1, int a2, int a3, float f12);
 extern void func_0755A8(void *a, Obj *obj, int c, int d, float h);
