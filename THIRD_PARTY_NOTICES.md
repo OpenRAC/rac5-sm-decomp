@@ -20,6 +20,7 @@ verified against the retail boot, not imported from an SDK header.
 | RAC5 source | Public upstream |
 | --- | --- |
 | `nonmatching/boot/__ieee754_acosf.c` | [`newlib/libm/math/ef_acos.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/ef_acos.c) |
+| `src/boot/__ieee754_asinf.c` | [`newlib/libm/math/ef_asin.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/ef_asin.c) |
 | `nonmatching/boot/__ieee754_rem_pio2.c` | [`newlib/libm/math/e_rem_pio2.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/e_rem_pio2.c) |
 | `nonmatching/boot/__ieee754_rem_pio2f.c` | [`newlib/libm/math/ef_rem_pio2.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/ef_rem_pio2.c) |
 | `nonmatching/boot/__ieee754_sqrt.c` | [`newlib/libm/math/e_sqrt.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/e_sqrt.c) |

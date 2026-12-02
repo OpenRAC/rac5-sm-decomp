@@ -359,8 +359,6 @@ nonmatching/boot/scePadGetState.c    sdk991111 -O2 -G0
 nonmatching/boot/sceMcSync.c    sdk991111 -O2 -G0
 src/boot/powf.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/scalbn.c    sdk991111 as=ee-sdk -O2 -G0
-nonmatching/boot/__ieee754_asinf.c    sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
-nonmatching/boot/add_separators.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/scePadEnd.c    sdk991111 -O2 -G0
 src/boot/sceMkdir.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/sceGetstat.c    sdk991111 as=ee-sdk -O2 -G0
@@ -1793,3 +1791,5 @@ src/boot/func_01EC2620.c  sdk991111 as=ee-sdk -O2 -G0
 src/boot/func_01EC4F28.c  sdk991111 -O2 -G0
 src/boot/func_01ED52F8.c  sdk991111 -O2 -G0
 src/boot/sceIoctl2.c  sdk991111 -O2 -G0
+src/boot/__ieee754_asinf.c  sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
+src/boot/add_separators.c  prodg2953 as=ps2eeas -O2 -G0

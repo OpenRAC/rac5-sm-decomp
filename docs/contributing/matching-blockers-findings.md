@@ -462,6 +462,16 @@ and 2,432 placed bytes. The 145 corrected caller declarations preserve
 their pinned objects. The complete USA gate checks the named imports and
 all 21 module images.
 
+#### Boot library math and formatting (2 December 2026)
+
+The single-precision inverse sine core and the original digit-grouping
+helper reproduce 1,356 compiled bytes. The inverse sine uses the Newlib
+1.9.0 single-precision reference with its port credit and permission
+notice. The formatting callers supply an inclusive endpoint for its
+read and exclude that position from the copied length. The gate checks
+their independent caller roles, the layout word following the inverse
+sine and the complete USA ELF.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

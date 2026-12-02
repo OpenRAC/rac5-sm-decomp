@@ -443,6 +443,7 @@
     "src/boot/__get_eh_table_language.c",
     "src/boot/__get_eh_table_version.c",
     "src/boot/__ieee754_acosf.c",
+    "src/boot/__ieee754_asinf.c",
     "src/boot/__ieee754_atan2f.c",
     "src/boot/__ieee754_expf.c",
     "src/boot/__ieee754_fmodf.c",
@@ -569,6 +570,7 @@
     "src/boot/_ulp.c",
     "src/boot/_write_r.c",
     "src/boot/acosf.c",
+    "src/boot/add_separators.c",
     "src/boot/asinf.c",
     "src/boot/asyncInit.c",
     "src/boot/asyncPs2fioOpen.c",
@@ -1343,5 +1345,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1026
+  "expected_objects": 1028
 }
