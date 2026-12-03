@@ -8758,7 +8758,7 @@ shared	LEVEL_01_1C0420	function	140	1	1	1	1	4	src/levels/01_pokitaru/LEVEL_01_1C
 shared	LEVEL_01_1C04B0	function	636	1	0	1	0	3			
 shared	LEVEL_01_1C0B10	function	812	1	0	1	0	4			
 shared	LEVEL_01_1C0E40	function	28	2	2	2	2	4	src/levels/01_pokitaru/LEVEL_01_1C0E40.c		
-shared	LEVEL_01_1C37B0	function	392	1	0	1	0	2			
+shared	LEVEL_01_1C37B0	function	392	1	1	1	1	2	src/levels/shared/LEVEL_01_1C37B0.c		
 shared	LEVEL_01_1C3F30	function	884	2	1	2	1	4	src/levels/01_pokitaru/LEVEL_01_1C3F30.c		
 shared	LEVEL_01_1C4940	function	140	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_1C4940.c		
 shared	LEVEL_01_1C49D0	function	160	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_1C49D0.c		
@@ -11358,7 +11358,7 @@ shared	LEVEL_16_184F70	function	72	1	1	1	1	4	src/levels/16_multiplayer_01/CORE/b
 shared	LEVEL_16_185180	function	908	1	0	1	0	4			
 shared	LEVEL_16_185D08	function	336	1	0	1	0	4			
 shared	LEVEL_16_1864D0	function	88	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_1864D0.c		
-shared	LEVEL_16_186528	function	364	1	0	1	0	4			
+shared	LEVEL_16_186528	function	364	1	1	1	1	4	src/levels/shared/LEVEL_16_186528.c		
 shared	LEVEL_16_186CE8	function	676	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_186CE8.c		
 shared	LEVEL_16_1882E8	function	756	1	0	1	0	4			
 shared	LEVEL_16_1885E0	function	976	1	0	1	0	4			
