@@ -1839,3 +1839,5 @@ src/boot/radfsqrt.c  gnu-ee-trial-divpad -O2 -G0 -ffast-math
 # USA reboot notification and RTC wrapper.
 src/boot/sceSifInitRebootNotify.c  sdk991111 -O2 -G0
 nonmatching/boot/sceScfGetLocalTimefromRTC.c  sdk991111 -O2 -G0
+src/boot/_exit.c    sdk991111 -O2 -G0
+src/boot/kernel_exit.c    sdk991111 -O2 -G0

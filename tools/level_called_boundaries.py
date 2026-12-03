@@ -82,8 +82,11 @@ def transfer(site: int, word: int) -> tuple[str, tuple[int, ...], bool]:
 
 
 def closed_return_body(code: bytes, code_start: int, start: int, end: int,
-                       decoder=None, *, terminal_target: int | None = None) -> dict[str, int | bool]:
+                       decoder=None, *, terminal_target: int | None = None,
+                       terminal_call: bool = False) -> dict[str, int | bool]:
     """Fail closed on escape, unknown control, or nonzero unreachable code."""
+    if terminal_call and terminal_target is None:
+        raise ValueError("a terminal call requires an independently verified target")
     if (not code_start <= start < end <= code_start + len(code)
             or (start | end | code_start) & 3):
         raise ValueError("body falls outside aligned code")
@@ -101,18 +104,22 @@ def closed_return_body(code: bytes, code_start: int, start: int, end: int,
         seen.add(site)
         word = struct.unpack_from("<I", code, site - code_start)[0]
         kind, following, delay = transfer(site, word)
-        if (terminal_target is not None and not start <= terminal_target < end
-                and site == end - 8 and kind == "direct_jump" and following == (terminal_target,)):
-            kind, following = "reviewed_terminal_jump", ()
+        if terminal_target is not None and not start <= terminal_target < end and site == end - 8:
+            if terminal_call and kind == "direct_call":
+                call_target = ((site + 4) & 0xF0000000) | ((word & 0x03FFFFFF) << 2)
+                if call_target == terminal_target:
+                    kind, following = "reviewed_terminal_call", ()
+            elif not terminal_call and kind == "direct_jump" and following == (terminal_target,):
+                kind, following = "reviewed_terminal_jump", ()
         if decoder is not None:
             insn = decoder(word, site)
             if not insn.isValid():
                 counts["invalid_instruction"] += 1
             if ((insn.isBranch() and kind not in ("branch", "branch_call"))
                     or (insn.isJumpWithAddress() and kind not in
-                        ("direct_jump", "direct_call", "reviewed_terminal_jump"))
+                        ("direct_jump", "direct_call", "reviewed_terminal_jump", "reviewed_terminal_call"))
                     or (insn.isFunctionCall() and kind not in
-                        ("direct_call", "indirect_call", "branch_call"))):
+                        ("direct_call", "indirect_call", "branch_call", "reviewed_terminal_call"))):
                 counts["unknown_control_form"] += 1
         counts[kind] += 1
         if delay:
@@ -135,8 +142,10 @@ def closed_return_body(code: bytes, code_start: int, start: int, end: int,
         struct.unpack_from("<I", code, site - code_start)[0] != 0
         for site in range(start, end, 4) if site not in executed)
     counts["unseen_nonzero"] = unseen_nonzero
-    expected_exit = "return" if terminal_target is None else "reviewed_terminal_jump"
-    closed = (counts[expected_exit] > 0 and not any(counts[key] for key in
+    expected_exit = ("reviewed_terminal_call" if terminal_call else
+                     "return" if terminal_target is None else "reviewed_terminal_jump")
+    closed = (counts[expected_exit] > 0 and not (terminal_call and counts["return"])
+              and not any(counts[key] for key in
               ("escape", "invalid_instruction", "unknown_control_form",
                "indirect_jump", "trap", "exception_return", "delay_outside",
                "control_in_delay", "unseen_nonzero")))

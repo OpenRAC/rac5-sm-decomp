@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from boot_assembly import ROOT, TEXT_SIZE, TEXT_START, text_words
-from boot_c_campaign import REPLACEMENTS, terminal_jump_address
+from boot_c_campaign import REPLACEMENTS, terminal_address
 from compare_boot_slice import compare
 from elf import inspect_elf, read_global_functions
 from level_called_boundaries import closed_return_body
@@ -123,6 +123,23 @@ def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels,
         code, TEXT_START, address, body_end, decoder)["closed"])
 
 
+def verify_terminal_calls(code: bytes, bounds: dict[str, tuple[int, int]],
+                          forwards: dict[int, int], targets: set[int]) -> None:
+    """Establish nonreturn through direct links to the EE kernel Exit service."""
+    start, end = bounds.get("_Exit", (0, 0))
+    if (not TEXT_START <= start <= end - 8 <= TEXT_START + len(code) - 8
+            or struct.unpack_from("<2I", code, start - TEXT_START) != (0x24030004, 0x0000000C)):
+        raise ValueError("boot Exit syscall entry differs from the documented EE ABI")
+    nonreturn = {start}
+    while True:
+        next_set = nonreturn | {site for site, target in forwards.items() if target in nonreturn}
+        if next_set == nonreturn:
+            break
+        nonreturn = next_set
+    if not targets <= nonreturn:
+        raise ValueError("reviewed boot terminal call has no verified nonreturn path")
+
+
 def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     try:
         import rabbitizer
@@ -162,8 +179,10 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     bounds = label_bounds()
     label_starts = {start for start, _end in bounds.values()}
     code = struct.pack(f"<{len(words)}I", *words)
-    reviewed_jumps = {item.name: item for item in REPLACEMENTS if item.terminal_jump is not None}
-    functions = read_global_functions(linked) if reviewed_jumps else {}
+    reviewed = {item.name: item for item in REPLACEMENTS if item.terminal_jump or item.terminal_call}
+    functions = read_global_functions(linked) if reviewed else {}
+    no_return_targets: set[int] = set()
+    forwards: dict[int, int] = {}
     def decoder(word, pc):
         return rabbitizer.Instruction(word, pc, rabbitizer.InstrCategory.R5900)
 
@@ -172,22 +191,26 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
         body_end = address + size
         if size < 8 or size % 4 or not address < body_end <= next_label:
             raise ValueError(f"invalid witness body extent: {name}")
-        owner = reviewed_jumps.get(name)
+        owner = reviewed.get(name)
         if owner is not None:
-            target = terminal_jump_address(owner)
-            target_name = owner.terminal_jump
+            target_name = owner.terminal_call or owner.terminal_jump
+            target = terminal_address(owner, target_name)
             if (target != bounds.get(target_name, (None,))[0]
                     and target != functions.get(target_name, (None,))[0]):
-                raise ValueError(f"terminal jump target has no independent entry: {name}")
+                raise ValueError(f"terminal transfer target has no independent entry: {name}")
             flow = closed_return_body(code, TEXT_START, address, body_end, decoder,
-                                      terminal_target=target)
+                                      terminal_target=target, terminal_call=owner.terminal_call is not None)
             if (address != owner.start or next_label != owner.end
                     or (name not in bounds and not any(
                         not address <= site < next_label for site in calls.get(address, ())))
                     or any(not address <= site < body_end
                            for at in range(address + 4, body_end, 4) for site in edges.get(at, ()))
                     or not flow["closed"] or flow["reachable_words"] != size // 4):
-                raise ValueError(f"unsupported reviewed terminal jump boundary: {name}")
+                raise ValueError(f"unsupported reviewed terminal transfer boundary: {name}")
+            if not flow.get("return"):
+                forwards[address] = target
+            if owner.terminal_call is not None:
+                no_return_targets.add(target)
         if name in bounds:
             label_start, label_next = bounds[name]
             if address != label_start:
@@ -196,7 +219,7 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
                 raise ValueError(f"body exceeds its boot code interval: {name}")
         elif body_end != next_label and not unnamed_alignment(
                 name, address, body_end, next_label, edges, calls, label_starts, code, decoder,
-                reviewed_terminal_jump=owner is not None):
+                reviewed_terminal_jump=owner is not None and owner.terminal_jump is not None):
             raise ValueError(f"unnamed body lacks a supported complete span: {name}")
         terminal = words[(body_end - 8 - TEXT_START) // 4]
         # These are compiled extents, not independently proven retail function
@@ -208,8 +231,10 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
                 or any(body_end <= label < next_label for label in label_starts)):
             raise ValueError(f"nonzero or targeted alignment after {name}")
         rows.append((name, address, body_end, next_label, exit_kind))
-    if set(reviewed_jumps) - {name for name, *_rest in rows}:
-        raise ValueError("reviewed terminal jump owner missing from linked function catalogue")
+    if set(reviewed) - {name for name, *_rest in rows}:
+        raise ValueError("reviewed terminal owner missing from linked function catalogue")
+    if no_return_targets:
+        verify_terminal_calls(code, bounds, forwards, no_return_targets)
     return rows
 
 

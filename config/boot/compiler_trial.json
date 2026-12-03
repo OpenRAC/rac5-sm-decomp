@@ -480,6 +480,7 @@
     "src/boot/__8bad_cast.c",
     "src/boot/__9exception.c",
     "src/boot/__9type_infoPCc.c",
+    "src/boot/__assert.c",
     "src/boot/__cp_eh_info.c",
     "src/boot/__cp_exception_info.c",
     "src/boot/__cp_push_exception.c",
@@ -603,6 +604,7 @@
     "src/boot/_cleanup_r.c",
     "src/boot/_close_r.c",
     "src/boot/_d2b.c",
+    "src/boot/_exit.c",
     "src/boot/_fini.c",
     "src/boot/_free_r.c",
     "src/boot/_fstat_r.c",
@@ -631,6 +633,7 @@
     "src/boot/_tolower.c",
     "src/boot/_ulp.c",
     "src/boot/_write_r.c",
+    "src/boot/abort.c",
     "src/boot/acosf.c",
     "src/boot/add_separators.c",
     "src/boot/asinf.c",
@@ -845,6 +848,7 @@
     "src/boot/isnan.c",
     "src/boot/isnanf.c",
     "src/boot/itoa.c",
+    "src/boot/kernel_exit.c",
     "src/boot/kprintf.c",
     "src/boot/litodp.c",
     "src/boot/localeconv.c",
@@ -1081,6 +1085,7 @@
     "src/boot/what__C9exception.c",
     "src/boot/write.c",
     "src/boot/writeTexPSMT8__FiiiiiiPv.c",
+    "src/levels/shared/__default_terminate.c",
     "src/levels/shared/sn_dereg_frame.c",
     "src/levels/shared/sn_reg_frame.c"
   ],
@@ -1593,5 +1598,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1133
+  "expected_objects": 1135
 }

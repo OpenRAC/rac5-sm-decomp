@@ -5058,7 +5058,7 @@ shared	FRONTEND_0241C0	function	8	11	0	11	0	20
 shared	FRONTEND_0241C8	function	16	3	0	3	0	20			
 shared	FRONTEND_0241D8	function	8	1	0	1	0	20			
 shared	FRONTEND_0241E0	function	24	1	0	1	0	20			
-shared	FRONTEND_0241F8	function	16	1	0	1	0	20			
+shared	FRONTEND_0241F8	function	16	1	1	1	1	20	src/levels/shared/__default_terminate.c		
 shared	FRONTEND_024208	function	36	1	1	1	1	20	src/levels/frontend/__terminate_FRONTEND.c	__terminate	
 shared	FRONTEND_024230	function	44	1	1	1	1	20	src/levels/shared/__throw_type_match.c	__throw_type_match	
 shared	FRONTEND_024268	function	84	1	1	1	1	20	src/levels/frontend/FRONTEND_024268.c		
