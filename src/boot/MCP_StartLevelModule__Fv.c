@@ -1,4 +1,4 @@
-extern unsigned int g_level_index;
+extern int g_level_index;
 extern char *g_level_names[];
 extern unsigned int g_mcp_flag;
 extern char *g_level_names_alt[];

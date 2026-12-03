@@ -858,6 +858,21 @@ retain their pinned bytes. Both REL wrappers retain the named seek
 relocations at all 21 USA module placements each. The complete USA
 boot ELF and all 21 USA REL images reproduce under their pinned gates.
 
+### USA player-WAD state and transition emitters
+
+The USA boot RCPM load-state update (164 bytes) now uses an unsigned
+32-bit subtraction for the state range and a signed level index. The
+same index declaration is used by the accepted level-module starter.
+The FALL and DREAM speck updates (456 bytes each) use the camera writer's
+4-by-4 matrix type and a consistent opaque emitter-parameter record.
+They preserve separate camera and particle state with their original
+callers and complete extents.
+
+All four rebuilt objects keep their existing pins. The strict boot
+gate links all 1,097 witnesses and reproduces the complete 856,120-byte
+USA ELF. The alignment word after the RCPM update remains separate from
+its 164-byte body.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
