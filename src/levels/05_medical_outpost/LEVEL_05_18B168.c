@@ -1,11 +1,4 @@
-/*
- * LEVEL_05.REL [0x18B168, 0x18B318).
- * pinned GCC, gnu-ee-trial assembler, -quiet -O2 -G0.
- * The isolated link produced 424 of 432 bytes with 28 differing words. First difference
- * +0x8.
- * Reopen on the saved-FPR prologue and division padding route, then reconcile
- * coordinate pointer lifetime.
- */
+/* LEVEL_05:0x18B168 -- rebase object settings and initialize the motion state. */
 typedef struct Actor Actor;
 
 typedef struct {
@@ -20,12 +13,12 @@ typedef struct {
     unsigned char register_owner;
 } Settings;
 
-typedef struct {
-    unsigned int state;
+typedef struct State {
+    struct State *next;
     unsigned char reserved_04[10];
     unsigned char kind;
     Actor *owner;
-    unsigned int link;
+    struct State *previous;
     unsigned char reserved_18[12];
     unsigned int flags;
     float distance;
@@ -83,6 +76,7 @@ int func_18B168(Actor *actor)
     float distance;
     float range;
     float fraction;
+    const float *coordinates;
 
     state->flags = 0;
     if (!rebase(&settings->parent))
@@ -102,14 +96,15 @@ int func_18B168(Actor *actor)
     if (settings->register_owner) {
         state->owner = actor;
         state->kind = 2;
-        state->link = 0;
-        state->state = 0;
-        state->flags = 0;
+        state->previous = 0;
+        state->next = 0;
     }
+    state->flags = 0;
+    coordinates = actor->displacement;
     settings->speed *= 0.033333335f;
     distance = sqrtf(actor->displacement[0] * actor->displacement[0]
-                     + actor->displacement[1] * actor->displacement[1]
-                     + actor->displacement[2] * actor->displacement[2]);
+                     + coordinates[1] * coordinates[1]
+                     + coordinates[2] * coordinates[2]);
     state->distance = distance;
     settings->inverse_distance = 1.0f / distance;
     actor->model->parts->part->distance = state->distance;

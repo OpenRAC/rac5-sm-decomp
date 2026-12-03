@@ -4621,3 +4621,13 @@ Accepted callers establish the four input arguments and use the returned
 integer. Both wrappers pin the implementation header and have their own
 compiled object pins. The division-only GNU profile matches all sixteen
 916-byte bodies while preserving the named `rand` and `sqrtf` imports.
+
+### Medical Outpost object initialization (3 December 2026)
+
+The [initializer](../../src/levels/05_medical_outpost/LEVEL_05_18B168.c) has a 432-byte body under the measured
+division-only GNU route. It clears the flags after the owner test and keeps
+the displacement base live across the speed update, with the X component
+loaded directly from the object. A relocated callback-table entry identifies
+its start. The neighboring accepted callbacks corroborate the settings
+pointer, list links and nested state fields. Its named `rand` and `sqrtf`
+imports are preserved.

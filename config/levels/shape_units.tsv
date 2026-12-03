@@ -1520,7 +1520,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 05_medical_outpost	LEVEL_05_18AB18	function	440	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18AB18.c		
 05_medical_outpost	LEVEL_05_18ACD0	function	196	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18ACD0.c		
 05_medical_outpost	LEVEL_05_18AD98	function	884	1	0	1	0	1			
-05_medical_outpost	LEVEL_05_18B168	function	432	1	0	1	0	1			
+05_medical_outpost	LEVEL_05_18B168	function	432	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18B168.c		
 05_medical_outpost	LEVEL_05_18B318	function	112	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18B318.c		
 05_medical_outpost	LEVEL_05_18B388	function	2472	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_18BD30	function	124	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_18BD30.c		
