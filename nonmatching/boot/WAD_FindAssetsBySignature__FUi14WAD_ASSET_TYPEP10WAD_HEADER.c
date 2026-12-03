@@ -1,45 +1,43 @@
 /* USA SCUS_976.15 boot: WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER,
- * 0x01E8D160. Observed body: 192 bytes; the rest of the 256-byte named
- * interval is a stack adjustment after the return and the start of the next
- * routine, not claimed.
- * Measured 17 November 2026: all 192 body bytes are exact after independent
- * SN linking at the retail address under the rebuilt default GNU route, with
- * -O2 -G0 and the default GNU assembler (gnu-ee-trial: 71 of 192 bytes).
- * The default tools are rebuilt, not hash-qualified. This is an unaccepted
- * witness: complete-program integration, boundaries, types and qualification
- * require separate review. No promotion or matching credit is claimed here.
- * Reconstructed from the retail boot. Looks an asset up in a WAD header by
- * signature and type: the bucket index is the low 10 bits of the signature
- * xored with the type folded as (type | type << 5), the bucket chain at
- * +0xC0 is walked for an entry with the same signature whose type is the
- * requested one or 0x14, and a type 0x14 entry is a link (+0x84) to the real
- * asset, from which two fields (+0x68, +0x7C and, if still empty, +0x78) are
- * copied into the link entry before the target is returned.
- * Retail tests the walk result for null again after a match and reuses the
- * type read in the loop. Both come from the type kept in a local and from
- * testing a copy of the result rather than the loop variable itself: tested
- * directly, the compiler drops that second test and duplicates part of the
- * loop (236 bytes); without the type local, it reloads the type (196 bytes).
+ * 0x01E8D160..0x01E8D220. The 192-byte body ends at the return delay slot.
+ * The following range contains a stack adjustment and the separately called
+ * initializer at 0x01E8D228.
+ *
+ * Reconstructed from the retail boot. The 17 November 2026 independent SN link
+ * matched all 192 bytes on the default GNU route. The gnu-ee-trial comparison
+ * matched 71 of 192 bytes. An independent pinned -O2 -G0 link on 2 December
+ * reproduced all 192 bytes with the caller-compatible interface and the layout
+ * checked against WAD_OffsetsToPointers and GLOBALWAD_CopyAndFix.
+ *
+ * The bucket number is the low 10 signature bits XORed with the folded asset
+ * type. A type 0x14 entry resolves to its link target. A nonzero target mapping
+ * can populate an unmapped link's mapping and payload size. Its word at +0x78
+ * is copied only when the corresponding link word is zero.
+ *
+ * Using a copy of the walk result and retaining the matched entry type preserve
+ * the retail tests. Testing the walk variable directly produced 236 bytes.
+ * Reloading the matched type produced 196 bytes.
  */
 typedef struct Asset {
     unsigned int signature;
     unsigned char pad04[0x60];
     int type;
-    struct Asset *field68;
+    unsigned int payload_size;
     struct Asset *next;
     unsigned char pad70[8];
-    struct Asset *field78;
-    struct Asset *field7C;
+    unsigned int field78;
+    void *mapped_data;
     unsigned char pad80[4];
     struct Asset *link;
 } tAsset;
 
 typedef struct {
     unsigned char pad[0xC0];
-    tAsset *bucket[1];
+    tAsset *bucket[0x400];
 } tWadHeader;
 
-tAsset *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(unsigned int signature, int type, tWadHeader *wad) {
+void *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(unsigned int signature, int type, void *header) {
+    tWadHeader *wad = header;
     tAsset *asset;
     tAsset *found;
     tAsset *link;
@@ -51,7 +49,7 @@ tAsset *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(unsigned int
     if (signature == 0) {
         return 0;
     }
-    for (asset = wad->bucket[(signature & 0x3FF) ^ (type | (type << 5))]; asset != 0;
+    for (asset = wad->bucket[(signature & 0x3FF) ^ ((unsigned int)type | ((unsigned int)type << 5))]; asset != 0;
          asset = asset->next) {
         if (asset->signature == signature) {
             entry_type = asset->type;
@@ -66,9 +64,9 @@ tAsset *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(unsigned int
     }
     if (entry_type == 0x14) {
         link = asset->link;
-        if (link != 0 && asset->field7C == 0 && link->field7C != 0) {
-            asset->field7C = link->field7C;
-            asset->field68 = link->field68;
+        if (link != 0 && asset->mapped_data == 0 && link->mapped_data != 0) {
+            asset->mapped_data = link->mapped_data;
+            asset->payload_size = link->payload_size;
             if (asset->field78 == 0) {
                 asset->field78 = link->field78;
             }

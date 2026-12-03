@@ -20,6 +20,7 @@
     "src/boot/BinkAudioDecompressClose.c",
     "src/boot/BinkOpenRAD_IOP.c",
     "src/boot/BinkSetMemory.c",
+    "src/boot/BinkSetSoundSystem.c",
     "src/boot/BinkWait.c",
     "src/boot/BlendFunc__Q34scee3Psp2GuQ44scee3Psp2Gu15EBlendOperationQ44scee3Psp2Gu14EBlendFunctionT2UiUi.c",
     "src/boot/BufferCacheInUse__Fv.c",
@@ -70,6 +71,7 @@
     "src/boot/GCSPAR_StreckSetDragMotion__FRC4VEC3.c",
     "src/boot/GDEMESH_GetFreeMeshResourceHandle__Fv.c",
     "src/boot/GDEMESH_GetMesh__FUi.c",
+    "src/boot/GLOBALWAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPE.c",
     "src/boot/GLOBALWAD_FindAssetsByType__F14WAD_ASSET_TYPE.c",
     "src/boot/GLOBALWAD_FindGlobalSound__FUi.c",
     "src/boot/GLOBALWAD_FindSound__FUi.c",
@@ -361,6 +363,7 @@
     "src/boot/VEC_SetVec3__FP4VEC3fff.c",
     "src/boot/VFPU_Quat_ConvertToMatrix__FP7MATRIX4PC4QUAT.c",
     "src/boot/VFPU_Slerp__FP4QUATPC4QUATT1f.c",
+    "src/boot/VID_InitBink__Fv.c",
     "src/boot/VRAM_Alloc__FUi12MEMAssetType.c",
     "src/boot/VRAM_GetOffset__FPiT0.c",
     "src/boot/VRAM_GetViewport__FPiN30.c",
@@ -1469,5 +1472,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1097
+  "expected_objects": 1098
 }

@@ -52,7 +52,7 @@ extern void *MEM_memalign__FUiUi12MEMAssetTypePcUi(unsigned int size, unsigned i
 extern int WAD_Load__FPCcPP10WAD_HEADERPPUc(const char *name, void *header, void *data);
 extern int WAD_Load__FPCcP10WAD_HEADER(const char *name, void *buf);
 extern void *GetBufferCachePtr__Fv(void);
-extern unsigned char *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(
+extern void *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(
     unsigned int signature, int type, void *header);
 extern unsigned int SND_FixupSoundSignatures__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(
     unsigned int *data, void *buffer, void *callback);

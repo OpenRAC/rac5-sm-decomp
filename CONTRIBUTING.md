@@ -8,8 +8,8 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    rebuilt from public sources by `bash tools/compiler/build_gnu_ee.sh`
    ([getting the tools](docs/contributing/toolchain.md),
    [docs/build/building.md](docs/build/building.md)). The pinned USA input and the SNR2 and
-   boot metadata are verified: **1,033** narrowly accepted boot placements
-   (153,868 bytes), one 476-byte frontend function, two shared level
+   boot metadata are verified: **1,036** narrowly accepted boot placements
+   (154,268 bytes), one 476-byte frontend function, two shared level
    functions and, counted separately, 83,634 accepted level-body placements.
    The level compiler profiles, the complete function catalogue and
    the game-wide progress build remain open.

@@ -1,4 +1,4 @@
-extern char *GLOBALWAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPE(unsigned int signature,
+extern void *GLOBALWAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPE(unsigned int signature,
                                                                   int type);
 
 char *GLOBALWAD_FindGlobalSound__FUi(unsigned int signature) {

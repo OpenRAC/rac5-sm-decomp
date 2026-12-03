@@ -1044,6 +1044,21 @@ fields and the shutdown routines use the same positional record type. The
 nine rebuilt objects preserve their existing pins and the complete USA boot
 ELF matches retail.
 
+### USA Bink and global WAD lookup
+
+The Bink initializer registers a factory returning the six-argument sound
+opener used by the video loader. The registration routine keeps the current
+opener when the factory returns zero and rejects a replacement while locked.
+Both recovered Bink bodies reproduce their full ranges with the pinned GNU
+boot profile. The four-byte alignment word after the setter is tracked
+separately.
+
+The global WAD lookup and its callers agree on a pointer result. The lookup
+checks the transition, loaded player and global headers in that order. The
+five packed words resembling interior EE addresses are inside measured DVP
+overlays. The SNR2 registration holds the function's real entry address.
+All existing objects touched by the interface updates keep their pins.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
