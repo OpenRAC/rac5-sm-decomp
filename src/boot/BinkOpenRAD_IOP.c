@@ -1,12 +1,13 @@
-/* Bink RAD IOP entry, retail 0x01EB27C8 (24 bytes):
- *   lui $v1,%hi(handle) ; lui $v0,%hi(entry) ; sw $a0,%lo(handle)($v1) ;
- *   jr $ra ; addiu $v0,$v0,%lo(entry)
- * Stores the opening handle and hands back the IOP side entry address.
- */
+/* Record the IOP opening handle and return the sound entry. */
 extern int rac5_bink_open_handle;          /* 0x01FD4160 */
-extern char rac5_bink_iop_entry[];         /* 0x01EB2920 */
+typedef struct Bink Bink;
+typedef struct BinkSound BinkSound;
+typedef int (*BinkOpenSound)(BinkSound *, unsigned int, unsigned int, unsigned int,
+                             unsigned int, Bink *);
+extern int rac5_bink_iop_entry(BinkSound *, unsigned int, unsigned int,
+                               unsigned int, unsigned int, Bink *);
 
-int BinkOpenRAD_IOP(int handle) {
+BinkOpenSound BinkOpenRAD_IOP(int handle) {
     rac5_bink_open_handle = handle;
-    return (int)rac5_bink_iop_entry;
+    return rac5_bink_iop_entry;
 }

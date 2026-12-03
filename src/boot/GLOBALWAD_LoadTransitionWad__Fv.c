@@ -36,7 +36,7 @@ extern unsigned int D_01EF697C;
 
 extern int WAD_Load__FPCcPP10WAD_HEADERPPUc(const char *name, void *header, void *data);
 extern void *GetBufferCachePtr__Fv(void);
-extern unsigned char *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(
+extern void *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(
     unsigned int signature, int type, void *header);
 extern WAD_HEADER *GLOBALWAD_SplitWadToIOP__FP10WAD_HEADERPvUiRUi(
     WAD_HEADER *header, void *buffer, unsigned int size, unsigned int *used);
