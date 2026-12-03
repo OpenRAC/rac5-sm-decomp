@@ -372,6 +372,7 @@ python3 tools/level_c_gate.py baserom/SCUS_976.15.iso \
   --extra-cc1 gnu-ee-trial-divpad-mulfeed=build/toolchain/gnu-ee-trial-divpad-mulfeed/cc1 \
   --extra-cc1 gnu-ee-trial-move-order=build/toolchain/gnu-ee-trial-move-order/cc1 \
   --extra-cc1 gnu-ee-trial-arg-clear=build/toolchain/gnu-ee-trial-arg-clear/cc1 \
+  --extra-cc1 gnu-ee-trial-p2align=build/toolchain/gnu-ee-trial-p2align/cc1 \
   --extra-cc1 sdk991111=build/toolchain/sdk991111/cc1 \
   --extra-cc1 sdk991111sync=build/toolchain/sdk991111sync/cc1 \
   --extra-as r5900-mfc1=build/toolchain/r5900-mfc1/as \

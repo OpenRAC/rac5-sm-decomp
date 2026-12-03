@@ -1383,6 +1383,27 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-p2align": {
+      "id": "rac5-level-gnu-ee-trial-p2align",
+      "provenance": "The public GNU EE archive with the existing pinned-chain patches 0000 and 0001. The assembler alignment probes from the combined-tree GCC configuration are retained. The compiler emits .p2align before loop bodies so a branch to an earlier entry label can preserve the retail padding. Measured for the four multiplayer targeting roles at sixteen USA placements. The build recipe emits this compiler with the gnu-ee-trial-p2align selector.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "c61f683e2d21be009d7013272bf86a1d6936549309996ba781de11917d2c608b",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "116a036e6c6a43ce4518bf5783f1563d21f4396a83e6fb65469d11e0cbdbc4f3",
+        "cc1": "cc1",
+        "cc1_sha256": "f4e10bb8b93cc67e6554a861a39fe196a3daea1acc47089d85cb90372dfba36d"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

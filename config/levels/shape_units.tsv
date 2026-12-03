@@ -11266,7 +11266,7 @@ shared	LEVEL_16_167F98	function	72	1	1	1	1	2	src/levels/shared/LEVEL_16_167F98.c
 shared	LEVEL_16_16A720	function	72	2	2	2	2	4	src/levels/shared/LEVEL_16_16A720.c		
 shared	LEVEL_16_16A7C0	function	152	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_16A7C0.c		
 shared	LEVEL_16_16AA88	function	1012	1	0	1	0	4			
-shared	LEVEL_16_16BB98	function	148	4	0	4	0	4			
+shared	LEVEL_16_16BB98	function	148	4	4	4	4	4	src/levels/16_multiplayer_01/LEVEL_16_16BB98.c		
 shared	LEVEL_16_16BC30	function	256	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_16BC30.c		
 shared	LEVEL_16_16BE40	function	68	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_16BE40.c		
 shared	LEVEL_16_16C330	function	136	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_16C330.c		

@@ -23,6 +23,8 @@
 #                 the pinned chain with patches/0011-rac5-gpr-move-order.patch
 #   gnu-ee-trial-arg-clear
 #                 the pinned chain with patches/0012-rac5-arg-clear-delay.patch
+#   gnu-ee-trial-p2align
+#                 the pinned sources with the configure-time assembler alignment probes enabled
 #   r5900-mfc1    the level assembler of the same name: the archive + 0000
 #                 + patches/0008-rac5-gas-r5900-mfc1.patch, which gives the assembler sources of
 #                 rac2-decomp's recipe at commit e07c4844,
@@ -58,7 +60,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-move-order gnu-ee-trial-arg-clear r5900-mfc1
+ALL="pinned span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -117,7 +119,7 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
   # The recorded compilers were configured without the assembler alignment probes, so their
   # cc1 writes `.align N`; a combined-tree configure finds the gas sources and selects
   # `.p2align N`, which assembles to other object bytes. The two auto-host.h macros are
-  # therefore turned off after configure.
+  # therefore turned off after configure for the existing profiles.
   local name=$1 b=$W/$1/build; shift
   ensure_bison
   rm -rf "$b" && mkdir "$b"
@@ -126,10 +128,14 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
      && CC="gcc -m32" CFLAGS="$F" bash "$W/$name/src/configure" --target=mips64r5900-sf-elf \
           --host=i686-linux-gnu --build=i686-linux-gnu --disable-nls --enable-languages=c \
           --without-headers \
-     && sed -i -e 's|^#define HAVE_GAS_MAX_SKIP_P2ALIGN 1$|/* #undef HAVE_GAS_MAX_SKIP_P2ALIGN */|' \
-               -e 's|^#define HAVE_GAS_BALIGN_AND_P2ALIGN 1$|/* #undef HAVE_GAS_BALIGN_AND_P2ALIGN */|' \
-               gcc/auto-host.h \
-     && ! grep -q '^#define HAVE_GAS_.*P2ALIGN' gcc/auto-host.h \
+     && if [ "$name" = gnu-ee-trial-p2align ]; then
+          grep -Fxq '#define HAVE_GAS_MAX_SKIP_P2ALIGN 1' gcc/auto-host.h &&
+            grep -Fxq '#define HAVE_GAS_BALIGN_AND_P2ALIGN 1' gcc/auto-host.h
+        else
+          sed -i -e 's|^#define HAVE_GAS_MAX_SKIP_P2ALIGN 1$|/* #undef HAVE_GAS_MAX_SKIP_P2ALIGN */|' \
+                 -e 's|^#define HAVE_GAS_BALIGN_AND_P2ALIGN 1$|/* #undef HAVE_GAS_BALIGN_AND_P2ALIGN */|' \
+                 gcc/auto-host.h && ! grep -q '^#define HAVE_GAS_.*P2ALIGN' gcc/auto-host.h
+        fi \
      && make -j"$J" all-libiberty \
      && make -C gcc -f Makefile -f "$b/host-flags.mk" LANGUAGES=c \
           "CC=gcc -m32" "CFLAGS=$F" BISON="$W/bison/bin/bison" \
@@ -194,22 +200,27 @@ f6e51faa3f727baad7f70a8c45d3c0eca573c367dfc26b11bb09d3b890770d51  gcc/toplev.c'
 
 for selector in $SELECTORS; do
   case $selector in
-  pinned)
-    tree pinned "$P/0000-rac5-pinned-base.patch"
-    sums pinned <<'SUMS'
+  pinned|gnu-ee-trial-p2align)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch"
+    sums "$selector" <<'SUMS'
 c76c0bec5b56c198381ab2a4fc60c161a4287e8312d7d1fdea3d1e6a0e1af614  gcc/config/mips/mips.c
 52f470a043ffbba535582e2f08a8353d23bbf6521b1b63e241847f464891d9e6  gcc/config/mips/mips.h
 b22dfff81e41d3d378b1f35a231d2c11b60700967d6faf70b820f6300caf81d6  gas/config/tc-mips.c
 8d530eb7ccfef3b7f9c11d7bc9ea51e4c76b54afc12ca84e699435a57eabb031  gcc/c-gperf.h
 SUMS
-    (cd "$W/pinned/src" && patch -p1 -s --no-backup-if-mismatch \
+    (cd "$W/$selector/src" && patch -p1 -s --no-backup-if-mismatch \
        < "$P/0001-rac5-short-loop-six.patch")
-    build_gcc pinned cc1 cpp
-    (cd "$W/pinned/build" && make -j"$J" all-gas) >> "$W/pinned.log" 2>&1 \
-      || { tail -30 "$W/pinned.log"; exit 1; }
-    mkdir -p "$OUT/pinned"
-    cp "$W/pinned/build/gcc/cc1" "$W/pinned/build/gcc/cpp" "$OUT/pinned/"
-    cp "$W/pinned/build/gas/as-new" "$OUT/pinned/as"
+    mkdir -p "$OUT/$selector"
+    if [ "$selector" = pinned ]; then
+      build_gcc "$selector" cc1 cpp
+      (cd "$W/$selector/build" && make -j"$J" all-gas) >> "$W/$selector.log" 2>&1 \
+        || { tail -30 "$W/$selector.log"; exit 1; }
+      cp "$W/$selector/build/gcc/cc1" "$W/$selector/build/gcc/cpp" "$OUT/$selector/"
+      cp "$W/$selector/build/gas/as-new" "$OUT/$selector/as"
+    else
+      build_gcc "$selector" cc1 cpp xgcc
+      cp "$W/$selector/build/gcc/cc1" "$W/$selector/build/gcc/cpp" "$W/$selector/build/gcc/xgcc" "$OUT/$selector/"
+    fi
     ;;
   span5)
     tree span5 "$P/lombyte/0020-gas-absolute-unknown-symbol.patch" \
@@ -347,7 +358,7 @@ for selector in selectors:
         rows.append((f"{selector}/{tools['assembler']}", tools["assembler_sha256"]))
     elif selector in ("r5900-mfc1", "ee-frozen"):
         rows.append((f"{selector}/as", level["extra_assemblers"][selector]["tools"]["as_sha256"]))
-    elif selector.startswith("sdk"):
+    elif selector.startswith("sdk") or selector == "gnu-ee-trial-p2align":
         tools = boot["extra_compilers"][selector]["tools"]
         rows += [(f"{selector}/xgcc", tools["driver_sha256"]),
                  (f"{selector}/cpp", tools["cpp_sha256"]), (f"{selector}/cc1", tools["cc1_sha256"])]
