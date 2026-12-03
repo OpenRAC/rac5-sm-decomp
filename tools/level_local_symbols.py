@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import re
 import struct
 from collections import defaultdict
@@ -19,8 +20,10 @@ FIELDS = ["module", "caller_source", "symbol", "reference_module",
           "control_symbol", "reloc_offsets"]
 CALL_SYMBOL = re.compile(r"func_([0-9A-Fa-f]{6,8})")
 DATA_FORMAT = "# format: rac5-local-c-data-v1"
+CONTENT_DATA_FORMAT = "# format: rac5-local-c-data-v2"
 DATA_FIELDS = ["module", "caller_source", "symbol", "reference_module",
                "reference_control", "local_control", "local_symbol"]
+CONTENT_DATA_FIELDS = DATA_FIELDS + ["content_size", "content_sha256"]
 DATA_SYMBOL = re.compile(r"D_([0-9A-Fa-f]{6,8})")
 
 
@@ -131,13 +134,16 @@ def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
 def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
     placements, controls = placement_indexes(body_rows)
     data: dict = defaultdict(list)
+    content_groups = defaultdict(dict)
     seen = set()
     with path.open(encoding="utf-8", newline="") as file:
-        if file.readline().rstrip("\r\n") != DATA_FORMAT:
+        header = file.readline().rstrip("\r\n")
+        fields = {DATA_FORMAT: DATA_FIELDS, CONTENT_DATA_FORMAT: CONTENT_DATA_FIELDS}.get(header)
+        if fields is None:
             raise ValueError("unrecognized local C data format")
         reader = csv.DictReader((line for line in file if not line.startswith("#")),
                                 delimiter="\t")
-        if reader.fieldnames != DATA_FIELDS:
+        if reader.fieldnames != fields:
             raise ValueError("invalid local C data fields")
         for raw in reader:
             module, source, symbol, reference_module, reference, local, local_symbol = (
@@ -145,17 +151,33 @@ def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
             key = module, source, symbol
             target = DATA_SYMBOL.fullmatch(local_symbol)
             if (key in seen or DATA_SYMBOL.fullmatch(symbol) is None or target is None
-                    or reference_module == module or source in (reference, local)
-                    or (module, source) not in placements
-                    or (reference_module, source) not in placements
+                    or (module, source) not in placements or (reference_module, source) not in placements):
+                raise ValueError("invalid local C data placement, scope or symbol")
+            seen.add(key)
+            entry = (symbol, int(target[1], 16), reference, local, local_symbol)
+            size, digest = raw.get("content_size"), raw.get("content_sha256")
+            if size or digest:
+                if (reference or local or not size or not digest
+                        or re.fullmatch(r"[0-9a-f]{64}", digest) is None
+                        or module == reference_module and symbol != local_symbol):
+                    raise ValueError("invalid local C data content proof")
+                width = int(size, 0)
+                if width <= 0 or width % 4 or int(target[1], 16) % 4:
+                    raise ValueError("local C data content proof must cover aligned words")
+                content_groups[source, symbol][module] = (reference_module, width, digest)
+                data[module, source].append((*entry, (width, digest)))
+                continue
+            if (reference_module == module or source in (reference, local)
                     or (reference_module, reference) not in controls
                     or (module, local) not in controls):
                 raise ValueError("invalid local C data placement, scope or symbol")
             if control_signature(root / reference, symbol) != control_signature(root / local, local_symbol):
                 raise ValueError("local C data role differs in accepted controls")
-            seen.add(key)
-            data[module, source].append((symbol, int(target[1], 16),
-                                         reference, local, local_symbol))
+            data[module, source].append(entry)
+    for (source, _symbol), group in content_groups.items():
+        expected = {module for module, name in placements if name == source}
+        if set(group) != expected or len(set(group.values())) != 1:
+            raise ValueError("local C content proof must agree at every placement")
     return dict(data)
 
 
@@ -170,7 +192,8 @@ def symbol_relocations(obj: dict, symbol: str) -> list[dict]:
 
 def check_data_controls(data: dict, body_objects: dict) -> None:
     controls = {(src, name) for entries in data.values()
-                for symbol, _, reference, local, local_symbol in entries
+                for symbol, _, reference, local, local_symbol, *content in entries
+                if not content
                 for src, name in ((reference, symbol), (local, local_symbol))}
     for source, symbol in controls:
         obj = body_objects[source][1]
@@ -226,9 +249,19 @@ def apply_local_data(data: list, row: dict, obj: dict, module: bytes, code_end: 
     header = HEADER.unpack_from(module)
     packed = {fixup.site: fixup for fixup in iter_packed_relocations(module, header[13], header[1])}
     named = named_sites(module, header)
-    for symbol, target, *_controls in data:
+    for symbol, target, _reference, _local, _local_symbol, *content in data:
         if origin.get(symbol) != "name-address" or not code_end <= target < header[1]:
             raise ValueError("local C data symbol collides or target lies outside module data")
+        if content:
+            (size, digest), = content
+            block = module[target:target + size]
+            if target + size > header[1] or hashlib.sha256(block).hexdigest() != digest:
+                raise ValueError("reviewed local C data content differs")
+            hit = module.find(block, code_end, header[1])
+            while hit != -1:
+                if hit % 4 == 0 and hit != target:
+                    raise ValueError("reviewed local C data content is not unique")
+                hit = module.find(block, hit + 1, header[1])
         sites = {row["offset"] + r["offset"]: r for r in symbol_relocations(obj, symbol)}
         if {r["type"] for r in sites.values()} != {5, 6}:
             raise ValueError("local C data symbol needs both HI16 and LO16 relocations")

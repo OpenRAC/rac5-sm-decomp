@@ -150,6 +150,7 @@ def reviewed_bindings(ctx, target):
          ("reference_control", "local_control")),
     )
     controls = set()
+    has_bindings = False
     for path, _, fields in tables:
         if not path.is_file():
             continue
@@ -158,8 +159,9 @@ def reviewed_bindings(ctx, target):
                 (line for line in file if not line.startswith("#")), delimiter="\t")
             for row in rows:
                 if row["caller_source"] == target["source"]:
+                    has_bindings = True
                     controls.update(row[field] for field in fields if row[field])
-    if not controls:
+    if not has_bindings:
         return {}, {}, {}, {}
 
     ends = gate.code_ends()

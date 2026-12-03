@@ -117,7 +117,13 @@ The [local data table](../../config/levels/local_c_data.tsv) records the
 data names used by an independent accepted control in each module. The table
 selects the corresponding reference in otherwise equivalent C. The gate
 checks that the compiled controls use the selected data names in HI16/LO16
-relocations. The reviewed local control name supplies the address.
+relocations. The reviewed local control name supplies the address. For
+a measured word-aligned data block with no independent C reader, the content
+form records the size and SHA-256 instead. The same content proof must cover
+the reference and every placement of the source. In each pinned module the
+identified bytes must match the digest and occur once at an aligned loaded
+data address. The compiler and retail HI16/LO16 checks still apply. Rows backed
+by accepted C may omit the two trailing content fields.
 
 For either table the candidate object must use the reviewed symbol at
 the associated packed relocation sites. Each control source has one
