@@ -29,7 +29,7 @@ extern Record D_002E8670;
 extern void *memset(void *dst, int value, unsigned int size);
 extern float powf(float value, float exponent);
 
-void func_13EF30(void *object, int mode) {
+void func_13EF30(int object, int mode) {
     Record local;
 
     if (mode == 0xFFFF && object != 0) {

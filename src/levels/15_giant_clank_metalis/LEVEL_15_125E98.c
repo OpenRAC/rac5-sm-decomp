@@ -9,7 +9,7 @@ typedef struct {
 
 extern func_000000 D_002F2CE0;
 
-void func_125E98(void *func_000000, unsigned int flag)
+void func_125E98(int func_000000, unsigned int flag)
 {
     if (flag == 0xFFFFu && func_000000 != 0) {
         D_002F2CE0.func_000000 = 0;

@@ -14,7 +14,7 @@ void *func_0C8118(void *x);
 void func_0C8510(void *x, int y);
 void func_0C80F0(void *x, int y);
 
-void func_0C85C0(void *p, int sel)
+void func_0C85C0(int p, int sel)
 {
     if (sel != 0xFFFF)
         return;

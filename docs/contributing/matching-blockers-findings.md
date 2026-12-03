@@ -754,6 +754,14 @@ in Déjà Vu. The driver table entry, relocation, complete function extent,
 and accepted callee role agree at every included location. The normal
 pinned C profile reproduces the entire wrapper at each address.
 
+The follow-up reviewed 144 more dispatcher-and-selector pairs at 147
+USA placements. For the dispatchers declared with a pointer, every native
+entry reference supplies an integer selector from a registered wrapper,
+and the corresponding parameter is only tested as a predicate. The C
+parameter now reflects that integer ABI. Each corrected source rebuilds
+the same accepted object byte for byte. The additional wrappers compile
+with the existing pinned settings and retain the original table entries.
+
 #### Registered draw and effect callbacks (2 December 2026)
 
 The Kalidon and Treehouse draw callbacks receive the context and
