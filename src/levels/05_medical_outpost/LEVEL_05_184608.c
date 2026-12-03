@@ -1,7 +1,3 @@
-/* USA LEVEL_05 0x184608, pinned / gnu-ee-trial, -O2 -G0.
- * One differing word at +0xCC in the effect table address addition.
- * Resume when the wrapper contract and the table-index expression are reconciled. */
-
 typedef struct Obj Obj;
 typedef struct Context Context;
 typedef struct Shape Shape;
@@ -56,7 +52,8 @@ extern void func_121920(float *out, const Obj *matrix, const float *local);
 extern int func_01E7A0(float radius, float *position, Shape *shapes, int count, const float *matrix);
 extern int func_10FA58(float radius, float *position, Box *box, const float *matrix);
 extern int func_0270A8(void);
-extern int func_039890(float duration, int effect, int mode, float *position, float *axis, Obj *obj);
+extern int func_039890(float duration, int effect, int mode, const float *position,
+                       const float *axis, void *object);
 
 void func_184608(Obj *obj, const float *source, float radius)
 {

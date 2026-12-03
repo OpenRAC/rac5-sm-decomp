@@ -60,7 +60,7 @@ class CFlagsTests(unittest.TestCase):
         for key in ("driver_sha256", "cpp_sha256", "cc1_sha256"):
             self.assertEqual(len(pinned["tools"][key]), 64)
         self.assertEqual(cflags.pinned_compilers(),
-                         (cflags.DEFAULT_COMPILER, "gnu-ee-trial", "gnu-ee-trial-arg-clear",
+                         (cflags.DEFAULT_COMPILER, "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-arg-clear",
                           LEVEL_DIVPAD, "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
                           "gnu-ee-trial-move-order", "gnu-ee-trial-p2align",
                           SECOND, DIVPAD, SONY, SQ, "sdk991111sumstore", SYNC))

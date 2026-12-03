@@ -1,11 +1,13 @@
-/* LEVEL_05:0x19B868 -- placement copy of LEVEL_01_19D568.c: forwards five arguments to a handler when the key matches the current one, otherwise reports 1. */
+/* Forward the effect inputs when the key matches the active one. */
 extern int D_002213DC;
-extern void func_039890(long long first, long long second, long long third, long long fourth, long long fifth);
+extern int func_039890(float duration, int effect, int mode, const float *position,
+                       const float *axis, void *object);
 
-int func_19B868(int key, int a, int b, int c, int d, int e)
+int func_19B868(float duration, int key, int effect, int mode, const float *position,
+                const float *axis, void *object)
 {
-    if (key != D_002213DC) {
-        return 1;
+    if (key == D_002213DC) {
+        return func_039890(duration, effect, mode, position, axis, object);
     }
-    func_039890(a, b, c, d, e);
+    return 1;
 }

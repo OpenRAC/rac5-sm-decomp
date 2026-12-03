@@ -462,6 +462,30 @@ object hashes. The 104-byte projection setter is a counterexample for
 using this new rule outside the measured pair and keeps its loadfeed
 profile.
 
+Four Medical Outpost effect-table routines use an opt-in in-place
+addition ordering rule. With the call declarations reconciled, the
+original compiler differs by one commutative integer addition at each
+placement. The selected R5900 route uses the old callee-saved value as
+the first source of the register addition.
+
+- [`1843E0`](../../src/levels/05_medical_outpost/LEVEL_05_1843E0.c)
+- [`184500`](../../src/levels/05_medical_outpost/LEVEL_05_184500.c)
+- [`184608`](../../src/levels/05_medical_outpost/LEVEL_05_184608.c)
+- [`187D88`](../../src/levels/05_medical_outpost/LEVEL_05_187D88.c)
+
+The effect wrapper forwards the float argument, five general-purpose
+arguments and the result. Its object and the gated forwarding wrapper
+retain their earlier hashes with the corrected declarations. Return-value
+additions, immediate additions, 64-bit additions and additions with a
+separate destination reproduce the baseline control objects.
+
+The [DynaGrid state guard](../../src/levels/shared/LEVEL_06_0133A8.c) matches twenty USA
+placements with the pinned compiler. The two byte fields use the same
+layout as the accepted initialization code in each module. Independent
+state-role controls identify the local data address at every placement.
+An explicit result record preserves the boolean value transfer at the
+return.
+
 The [triangle centroid](../../src/levels/shared/LEVEL_01_08FF60.c) uses one SDK profile
 at seventeen USA placements. The standard SDK route links 140 bytes.
 The opt-in sumstore route inserts one padding instruction before
@@ -2062,7 +2086,7 @@ passes. Fifteen other sites keep their C attempts in `nonmatching/levels/`
 without match credit:
 
 - Thirteen boolean-return bodies (for example,
-  [`LEVEL_01:0x0133C0`](../../nonmatching/levels/LEVEL_01_0133C0.c)) link 36
+  [`LEVEL_01:0x0133C0`](../../src/levels/shared/LEVEL_06_0133A8.c)) link 36
   bytes against the 40-byte retail body. The first difference is the branch
   displacement at byte 12; the retail path retains an extra value transfer
   before returning. Natural conditional forms and five qualified `cc1`
