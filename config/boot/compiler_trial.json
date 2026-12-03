@@ -1089,6 +1089,7 @@
     "src/boot/writeTexPSMT8__FiiiiiiPv.c",
     "src/levels/shared/__default_terminate.c",
     "src/levels/shared/__default_unexpected__Fv.c",
+    "src/levels/shared/func_01E7BBE0.c",
     "src/levels/shared/sn_dereg_frame.c",
     "src/levels/shared/sn_reg_frame.c",
     "src/levels/shared/terminate__Fv.c",
@@ -1724,5 +1725,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1135
+  "expected_objects": 1136
 }

@@ -6,7 +6,7 @@ import unittest
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from boot_witness_boundaries import (TEXT_START, catalogue_totals, render,
+from boot_witness_boundaries import (TEXT_START, catalogue_totals, qsort_callback_entries, render,
                                      terminal_kind, unnamed_alignment, verify_terminal_calls)
 from boot_c_campaign import verify_terminal_jump_object, verify_terminal_object
 from level_called_boundaries import closed_return_body
@@ -53,6 +53,25 @@ class WitnessBoundariesTests(unittest.TestCase):
                                           {}, calls, set(), code, None))
         self.assertFalse(unnamed_alignment(name, start, end, next_entry,
                                           {start + 4: [caller]}, calls, labels, code, None))
+
+    def test_qsort_comparator_supplies_an_independent_unnamed_entry(self):
+        start = TEXT_START
+        end, next_entry = start + 12, start + 16
+        qsort = start + 0x100
+        high = (start + 0x8000) >> 16
+        words = [0, 0x03E00008, 0, 0,
+                 0x3C070000 | high, 0x03A0202D, 0x24050004,
+                 0x24E70000 | (start & 0xFFFF), 0x0C000000 | (qsort >> 2), 0x24060008]
+        code = struct.pack(f"<{len(words)}I", *words)
+        call = start + 32
+        registered = qsort_callback_entries(words, qsort, {})
+        self.assertEqual(registered, {start: [call]})
+        self.assertTrue(unnamed_alignment(f"func_{start:08X}", start, end, next_entry,
+                                          {}, {}, {next_entry}, code, None, registered=registered))
+        self.assertFalse(qsort_callback_entries(words, qsort + 4, {}))
+        self.assertFalse(qsort_callback_entries(words, qsort, {call - 4: [start + 80]}))
+        words[5] = 0x24070000
+        self.assertFalse(qsort_callback_entries(words, qsort, {}))
 
     def test_terminal_jump_must_reach_reviewed_entry_at_end_of_body(self):
         target = TEXT_START + 0x40

@@ -108,12 +108,39 @@ def catalogue_totals(rows: list[tuple[str, int, int, int, str]], replacements=No
             "zero_padding_bytes": sum(nxt - end for _name, _start, end, nxt, _exit in rows)}
 
 
+def qsort_callback_entries(words, qsort, edges):
+    """Recognize a complete straight-line qsort call with a constant fourth argument."""
+    entries = defaultdict(list)
+    for index in range(4, len(words) - 1):
+        pc = TEXT_START + index * 4
+        jump = words[index]
+        destination = ((pc + 4) & 0xF0000000) | ((jump & 0x03FFFFFF) << 2)
+        if jump >> 26 != 3 or destination != qsort:
+            continue
+        hi, base, count, lo = words[index - 4:index]
+        size = words[index + 1]
+        if (hi >> 16 != 0x3C07                  # lui a3, high
+                or base != 0x03A0202D           # daddu a0, sp, zero
+                or count >> 16 != 0x2405        # addiu a1, zero, count
+                or lo >> 16 != 0x24E7           # addiu a3, a3, low
+                or size >> 16 != 0x2406):       # addiu a2, zero, size
+            continue
+        if any(edges.get(site) for site in range(pc - 12, pc + 8, 4)):
+            continue
+        low = (lo & 0x7FFF) - (lo & 0x8000)
+        target = ((hi & 0xFFFF) << 16) + low
+        if TEXT_START <= target < TEXT_START + 4 * len(words) and target % 8 == 0:
+            entries[target].append(pc)
+    return entries
+
+
 def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels, code, decoder,
-                      *, reviewed_terminal_jump=False):
-    """Corroborate a single zero following an unnamed, independently called body."""
+                      *, reviewed_terminal_jump=False, registered=None):
+    """Corroborate a single zero following an independently referenced unnamed body."""
+    entries = (*calls.get(address, ()), *(registered or {}).get(address, ()))
     if (name != f"func_{address:08X}" or address % 8 or next_entry % 8
             or next_entry - body_end != 4
-            or not any(not address <= site < next_entry for site in calls.get(address, ()))
+            or not any(not address <= site < next_entry for site in entries)
             or (next_entry not in labels and next_entry not in calls)):
         return False
     if any(not address <= site < body_end for target in range(address + 4, body_end, 4)
@@ -180,6 +207,7 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
                 calls[target].append(pc)
     bounds = label_bounds()
     label_starts = {start for start, _end in bounds.values()}
+    registered = qsort_callback_entries(words, bounds.get("qsort", (None,))[0], edges)
     code = struct.pack(f"<{len(words)}I", *words)
     reviewed = {item.name: item for item in REPLACEMENTS
                 if item.terminal_jump or item.terminal_call or item.terminal_handler}
@@ -242,7 +270,8 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
                 raise ValueError(f"body exceeds its boot code interval: {name}")
         elif body_end != next_label and not unnamed_alignment(
                 name, address, body_end, next_label, edges, calls, label_starts, code, decoder,
-                reviewed_terminal_jump=owner is not None and owner.terminal_jump is not None):
+                reviewed_terminal_jump=owner is not None and owner.terminal_jump is not None,
+                registered=registered):
             raise ValueError(f"unnamed body lacks a supported complete span: {name}")
         terminal = words[(body_end - 8 - TEXT_START) // 4]
         # These are compiled extents, not independently proven retail function

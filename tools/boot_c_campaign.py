@@ -34,6 +34,7 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "func_01E7BBE0",
     "MEMCARD_Saving__Fv",
     "SND_IsATRACPaused__FP13ATRACInstance",
     "__default_unexpected__Fv",
@@ -1136,7 +1137,7 @@ def artifact_stem(name: str) -> str:
 
 def source_path(name: str) -> Path:
     shared = ("sn_reg_frame", "sn_dereg_frame", "__default_terminate", DEFAULT_UNEXPECTED, *HANDLERS)
-    if name in shared and name in ACCEPTED_SOURCES:
+    if (name in shared or name == "func_01E7BBE0") and name in ACCEPTED_SOURCES:
         return ROOT / "src/levels/shared" / f"{name}.c"
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
     return ROOT / folder / f"{artifact_stem(name)}.c"
@@ -1919,6 +1920,9 @@ REPLACEMENTS = (
     Replacement("func_01E7B860", 0x01E7B860, 0x01E7B8A8,
                 "c823c976cd8a231bd3b15b00b2b3802d6b068878265830c346c2a3478b5ac008",
                 "fc2db6472114ed6c8ea33f3b0368866f1c873e1f65a67470a5fb27e8d50a5d8a"),
+    Replacement("func_01E7BBE0", 0x01E7BBE0, 0x01E7BC08,
+                "bcacb074614c888d2561e5e0d3fbefe4690314552edacfb92b5c2846a069fe85",
+                "bf51efb72d23f0535f06d59759520da208688e60800608b49d803c9696605267"),
     Replacement("func_01E7BD00", 0x01E7BD00, 0x01E7BDF0,
                 "463ccdac8bea349f26ff3e15128b4c54a4c0d90fba8b578321e0489aa181fb50",
                 "2e5c464fa9c3e37bde761f824334894e99ddee88c8339ec26753ed541dd037f1"),
@@ -5956,7 +5960,6 @@ LINKER_SYMBOLS = (
     "VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1 = 0x01E76FE0;",
     "_jmsheap_end = 0x01E62500;",
     "_jmsheap_start = 0x00100000;",
-    "func_01E7BBE0 = 0x01E7BBE0;",
     "func_01E7BC08 = 0x01E7BC08;",
     "g_ParticleTextureHandlesInternal = 0x01F69B88;",
     "D_01EFAF84 = 0x01EFAF84;",
