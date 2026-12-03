@@ -1,8 +1,4 @@
-/* USA LEVEL_03.REL:0x177A98, 384-byte candidate (21 November 2026).
- * Measured gnu-ee-trial: 21 differing words; first difference at 0x130.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_03:0x177A98 -- create a record using its type's stored parameters. */
 extern float sqrtf(float x);
 
 typedef struct Vec3 {
@@ -34,16 +30,22 @@ typedef struct Own {
     unsigned char type;
 } Own;
 
+typedef struct {
+    float f_00;
+    float f_04;
+} DirectionPair;
+
 typedef struct Rec {
     char pad_00[0x24];
     Vec3 dir;
     float len;
     Own *owner;
-    char pad_38[8];
+    DirectionPair direction_pair;
     float inv;
 } Rec;
 
-extern Ent *D_003B0D40;
+struct ObjectRecord { char bytes[0xCC]; };
+extern struct ObjectRecord *D_003B0D40;
 
 static __inline__ float Len(Vec4 *v)
 {
@@ -51,8 +53,8 @@ static __inline__ float Len(Vec4 *v)
 }
 
 extern Rec *func_09F9A0(int *n, Ent *e, int k);
-extern void func_1271B8(Rec *r, int a, Own *o, float x, float y, float z);
-extern void func_120068(float *p);
+extern void func_1271B8(Rec *r, void *unused, Own *o, float x, float y, float z);
+extern void func_120068(DirectionPair *p);
 
 Rec *func_177A98(Own *o)
 {
@@ -64,7 +66,7 @@ Rec *func_177A98(Own *o)
     float s;
     Vec4 *ev;
 
-    e = D_003B0D40 + o->type;
+    e = (Ent *)(D_003B0D40 + o->type);
     r = func_09F9A0(&n, e, 1);
     if (n == 0) {
         return 0;
@@ -78,6 +80,6 @@ Rec *func_177A98(Own *o)
     r->len = la * (ev->w + lb);
     r->owner = o;
     r->inv = 1.0f / s;
-    func_120068((float *)((char *)r + 0x38));
+    func_120068(&r->direction_pair);
     return r;
 }

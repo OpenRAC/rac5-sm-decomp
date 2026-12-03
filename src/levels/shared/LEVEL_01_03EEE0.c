@@ -1,10 +1,4 @@
-/* USA LEVEL_01.REL:0x03EEE0, 244-byte body.
- * gnu-ee-trial-divpad / gnu-ee-trial links 252 bytes.
- * 14 differing words, first at +0xC4.
- * The typed layout preserves the complete body up to the square root.
- * Reopen with a qualified divide-only spacing route and a control for the
- * sqrtf fallback.
- */
+/* LEVEL_01:0x03EEE0 -- update the movement delta and horizontal distance. */
 typedef struct {
     float x, y, z;
 } Vec3;

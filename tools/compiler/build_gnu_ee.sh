@@ -21,6 +21,8 @@
 #                 its cc1: gnu-ee-trial-divpad + patches/0004-rac5-blockmove-loopcount.patch
 #   gnu-ee-trial-divpad-loadfeed
 #                 its cc1: gnu-ee-trial-divpad with 0013-rac5-divpad-loadfeed.patch
+#   gnu-ee-trial-divpad-division-only
+#                 its cc1: gnu-ee-trial-divpad with 0017-rac5-divpad-division-only.patch
 #   gnu-ee-trial-divpad-loadwriteback
 #                 its cc1: gnu-ee-trial-divpad-loadfeed with 0014-rac5-divpad-loadwriteback.patch
 #   gnu-ee-trial-addu-inplace
@@ -66,7 +68,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -126,12 +128,16 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
   # cc1 writes `.align N`; a combined-tree configure finds the gas sources and selects
   # `.p2align N`, which assembles to other object bytes. The two auto-host.h macros are
   # therefore turned off after configure for the existing profiles.
-  local name=$1 b=$W/$1/build; shift
+  local name=$1 b=$W/$1/build path_map= host_flags=$F; shift
+  if [ "$name" = gnu-ee-trial-divpad-division-only ]; then
+    path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/division-only"
+    host_flags="$F$path_map"
+  fi
   ensure_bison
   rm -rf "$b" && mkdir "$b"
   (cd "$b" \
-     && printf 'obstack.o gcc.o mkstemp.o: override CFLAGS = -g\n' > host-flags.mk \
-     && CC="gcc -m32" CFLAGS="$F" bash "$W/$name/src/configure" --target=mips64r5900-sf-elf \
+     && printf 'obstack.o gcc.o mkstemp.o: override CFLAGS = -g%s\n' "$path_map" > host-flags.mk \
+     && CC="gcc -m32" CFLAGS="$host_flags" bash "$W/$name/src/configure" --target=mips64r5900-sf-elf \
           --host=i686-linux-gnu --build=i686-linux-gnu --disable-nls --enable-languages=c \
           --without-headers \
      && if [ "$name" = gnu-ee-trial-p2align ]; then
@@ -144,10 +150,10 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
         fi \
      && make -j"$J" all-libiberty \
      && make -C gcc -f Makefile -f "$b/host-flags.mk" LANGUAGES=c \
-          "CC=gcc -m32" "CFLAGS=$F" BISON="$W/bison/bin/bison" \
+          "CC=gcc -m32" "CFLAGS=$host_flags" BISON="$W/bison/bin/bison" \
           insn-flags.h insn-codes.h insn-config.h \
      && make -C gcc -f Makefile -f "$b/host-flags.mk" -j"$J" LANGUAGES=c "CC=gcc -m32" \
-          "CFLAGS=$F" BISON="$W/bison/bin/bison" "$@") > "$W/$name.log" 2>&1 \
+          "CFLAGS=$host_flags" BISON="$W/bison/bin/bison" "$@") > "$W/$name.log" 2>&1 \
     || { tail -30 "$W/$name.log"; exit 1; }
 }
 
@@ -263,6 +269,13 @@ SUMS
       sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed \
         's|^ff5708db[0-9a-f]*  |06428491afd23d48c90d37bba68ef3bdb496d3073ce76437f66c2619406998e0  |')"
     fi
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-divpad-division-only)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0002-rac5-div-pad.patch" "$P/0003-rac5-upstream-saves-divpad.patch" "$P/0017-rac5-divpad-division-only.patch"
+    sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed 's|^ff5708db23c460aa019540b74c650e753d5153a05a46ff179591364e6c82c48b  |d713c5b1a082d2852d9782249140f95e2cf184b89e1bb0e6006b26c5346b15b8  |; s|^00a081d09e8fc9bf3d004cf21760a4f48c68144d0a996c306f17ae09317445d9  |849af4e0700b017c6142dd2ef321e845a7c5ed8f5a8288492ce599d646c11161  |')"
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;

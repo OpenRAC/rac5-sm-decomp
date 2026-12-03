@@ -390,6 +390,7 @@ python3 tools/level_c_gate.py baserom/SCUS_976.15.iso \
   --linker /mnt/c/path/to/ld.exe \
   --extra-cc1 gnu-ee-trial=build/toolchain/gnu-ee-trial/cc1 \
   --extra-cc1 gnu-ee-trial-divpad=build/toolchain/gnu-ee-trial-divpad/cc1 \
+  --extra-cc1 gnu-ee-trial-divpad-division-only=build/toolchain/gnu-ee-trial-divpad-division-only/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-blockmove=build/toolchain/gnu-ee-trial-divpad-blockmove/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-mulfeed=build/toolchain/gnu-ee-trial-divpad-mulfeed/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-loadfeed=build/toolchain/gnu-ee-trial-divpad-loadfeed/cc1 \

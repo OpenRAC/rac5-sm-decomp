@@ -1830,7 +1830,7 @@ provisional where the retail callee has not established them.
 | [`LEVEL_01:0x018848`](../../src/levels/01_pokitaru/LEVEL_01_018848.c) (accepted 22 November 2026), 868 bytes | `gnu-ee-trial`: 844 bytes; first difference at byte 14 in initial register allocation. The two `memcpy` imports remain. | Recover the missing copy and bound-test instructions without losing the measured unaligned moves. | Only the 64-byte block is packed; record layout and source strides remain hypotheses. |
 | [`LEVEL_01:0x01D1E0`](../../nonmatching/levels/LEVEL_01_01D1E0.c), 712 bytes | `gnu-ee-trial-divpad`: 692 bytes; first difference at byte 22 in pointer-register allocation. | Recover pointer and floating-point live ranges, confirm the two local helper prototypes, then relink the pilot. | One `sqrtf` import and two local calls are measured; their record-field roles are provisional. |
 | [`LEVEL_01:0x02ED98`](../../nonmatching/levels/LEVEL_01_02ED98.c), 880 bytes | `gnu-ee-trial-divpad`: 884 bytes; first difference at byte 0 in the stack frame. All four calls keep their order; 20 structural poses were linked and none matched. | Explain the extra 16 bytes of retail local frame and initial float lifetimes before retesting. | Vector fields and the local collision callee's role remain hypotheses. |
-| [`LEVEL_01:0x03EEE0`](../../nonmatching/levels/LEVEL_01_03EEE0.c), 244 bytes | `gnu-ee-trial-divpad`: 232 bytes; first difference at byte 22 in address-register and vector-load scheduling. Twenty structural poses were linked and none matched. | Recover the scalar store order and local-vector layout that account for the missing 12 bytes. | The single named import is `sqrtf`; the local vector source form remains provisional. |
+| [`LEVEL_01:0x03EEE0`](../../src/levels/shared/LEVEL_01_03EEE0.c), 244 bytes | The early `gnu-ee-trial-divpad` attempt was 232 bytes, with its first difference at byte 22. | The typed vector layout and division-only profile now match all twenty placements. | All placements preserve the named `sqrtf` fallback. |
 | [`LEVEL_01:0x048F68`](../../nonmatching/levels/LEVEL_01_048F68.c), 696 bytes | `gnu-ee-trial-divpad`: 656 bytes; first difference at byte 4 in floating-point zero materialization. | Recover vector aliasing and float live ranges, then relink the pilot before other placements. | Both named `sqrtf` calls are retained; the structural relatives remain unproved. |
 | [`LEVEL_01:0x064DF0`](../../src/levels/01_pokitaru/LEVEL_01_064DF0.c) (accepted 22 November 2026), 152 bytes | Pinned GNU EE: 148 bytes; first difference at byte 8 is a branch displacement; first different non-branch code is at byte 32. | Recover the shared float condition and pointer selection for the clamp. | No calls or imports; actor fields and the global fade value remain inferred. |
 | [`LEVEL_01:0x068DB8`](../../src/levels/01_pokitaru/LEVEL_01_068DB8.c) (accepted 22 November 2026), 912 bytes | Pinned GNU EE: 872 bytes; first difference at byte 282 in local float/register scheduling. Eight local calls retain their order. | Recover the two angle temporaries and record-tail pointer lifetime, then the later field stores. | The accepted angle helper's pointer roles are aligned; other record fields and helper prototypes remain provisional. |
@@ -4595,3 +4595,18 @@ An independently accepted setup routine in each module references the list
 header eight bytes after the record pointer. The data resolver checks that
 displacement and both compiled anchor references, alongside the original
 packed HI16/LO16 references to the record pointer.
+
+### Division padding in the USA record consumer (3 December 2026)
+
+The [record consumer](../../src/levels/shared/LEVEL_03_177A98.c) uses the division-only GNU route at
+all seven of its 384-byte placements. The baseline GNU trial omits two
+padding words before its reciprocal. The broader divider route additionally
+pads both square roots and yields 400 bytes. The division-only route matches
+all seven bodies while preserving the named `sqrtf` calls, independently
+reviewed local calls and the record pointer derived from accepted setup code.
+
+The [movement-history update](../../src/levels/shared/LEVEL_01_03EEE0.c) also retains an
+unpadded square root following a padded division. The new route reproduces
+all twenty 244-byte bodies. The already accepted timing controls identify
+the per-module frame-time value, and the packed import retains the named
+`sqrtf` fallback.
