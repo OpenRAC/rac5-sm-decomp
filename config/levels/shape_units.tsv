@@ -4889,7 +4889,7 @@ shared	FRONTEND_01E5C0	function	64	1	1	1	1	20	src/levels/frontend/FRONTEND_01E5C
 shared	FRONTEND_01E600	function	188	1	1	1	1	20	src/levels/frontend/FRONTEND_01E600.c		
 shared	FRONTEND_01EA30	function	336	1	0	1	0	20		VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1	
 shared	FRONTEND_01EBC8	function	252	1	1	1	1	20	src/levels/shared/LEVEL_01_126100.c		
-shared	FRONTEND_01EF10	function	192	1	0	1	0	20			
+shared	FRONTEND_01EF10	function	192	1	1	1	1	20	src/levels/shared/FRONTEND_01EF10.c		
 shared	FRONTEND_01F038	function	76	1	1	1	1	20	src/levels/frontend/LOADER_FindAssetsBySignature__FUi14WAD_ASSET_TYPE.c	LOADER_FindAssetsBySignature__FUi14WAD_ASSET_TYPE	
 shared	FRONTEND_01F140	fragment	12	4	0	0	0	20			
 shared	FRONTEND_01F150	function	76	1	1	1	1	20	src/levels/frontend/FRONTEND_01F150.c		
