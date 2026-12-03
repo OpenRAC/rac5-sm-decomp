@@ -25,8 +25,8 @@ class BootIntervalTests(unittest.TestCase):
     def test_accepted_bodies_inside_a_label_keep_the_unmatched_bytes(self) -> None:
         units = gen_progress_report.boot_interval_units(
             "labeled", 0x100, 0x140, [
-                (0x108, "first", {"symbol": "first", "body_bytes": 16}),
-                (0x124, "second_owner", {"symbol": "second", "body_bytes": 20}),
+                (0x108, "first", {"symbol": "first", "body_bytes": 16, "source_path": "src/boot/first.c"}),
+                (0x124, "second_owner", {"symbol": "second", "body_bytes": 20, "source_path": "src/levels/shared/second_owner.c"}),
             ])
         self.assertEqual([row["name"] for row in units], [
             "boot/labeled", "boot/first", "boot/first.unlabeled_tail",
@@ -34,10 +34,10 @@ class BootIntervalTests(unittest.TestCase):
         ])
         self.assertEqual([code(row) for row in units],
                          [(8, 0), (16, 16), (12, 0), (20, 20), (8, 0)])
-        self.assertEqual(units[3]["metadata"]["source_path"], "src/boot/second_owner.c")
+        self.assertEqual(units[3]["metadata"]["source_path"], "src/levels/shared/second_owner.c")
 
     def test_body_cannot_overlap_another_body_or_the_interval_end(self) -> None:
-        match = {"symbol": "overlap", "body_bytes": 16}
+        match = {"symbol": "overlap", "body_bytes": 16, "source_path": "src/boot/overlap.c"}
         for bodies in ([(0x108, "first", match), (0x114, "second", match)],
                        [(0x118, "late", match)]):
             with self.subTest(bodies=bodies):
@@ -46,7 +46,7 @@ class BootIntervalTests(unittest.TestCase):
 
     def test_verified_alignment_inside_a_label_leaves_the_code_map(self) -> None:
         units = gen_progress_report.boot_interval_units("labeled", 0x100, 0x128, [
-            (0x108, "body", {"symbol": "body", "body_bytes": 12, "interior_alignment": 4}),
+            (0x108, "body", {"symbol": "body", "body_bytes": 12, "interior_alignment": 4, "source_path": "src/boot/body.c"}),
         ])
         self.assertEqual([code(row) for row in units], [(8, 0), (12, 12), (16, 0)])
 
@@ -63,9 +63,9 @@ class GenProgressReportTests(unittest.TestCase):
         self.assertEqual(report["version"], 2)
         m = report["measures"]
         self.assertEqual(m["total_code"], "5171700")
-        self.assertEqual(m["matched_code"], "1424468")
-        self.assertAlmostEqual(m["matched_code_percent"], 27.5435, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (9464, 14542))
+        self.assertEqual(m["matched_code"], "1424532")
+        self.assertAlmostEqual(m["matched_code_percent"], 27.5448, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (9468, 14542))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
@@ -87,8 +87,8 @@ class GenProgressReportTests(unittest.TestCase):
         _by_module, unique_bytes, unique_sources = gen_progress_report.accepted_us_level_bodies(
             json.loads(gen_progress_report.STATUS.read_text(encoding="utf-8"))
         )
-        self.assertEqual(unique_bytes, 9061328)
-        self.assertEqual(unique_sources, 65701)
+        self.assertEqual(unique_bytes, 9061360)
+        self.assertEqual(unique_sources, 65703)
 
     def test_map_tiles_follow_the_source_tree_and_sum_to_the_headline(self) -> None:
         units = self.us["units"]

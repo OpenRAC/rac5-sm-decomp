@@ -90,9 +90,11 @@ class CompileBootTrialTests(unittest.TestCase):
         accepted = boot_c_campaign.accepted_replacements()
         self.assertEqual({item.name for item in accepted},
                          set(boot_c_campaign.ACCEPTED_SOURCES))
+        shared = {"sn_reg_frame", "sn_dereg_frame"}
+        self.assertTrue(shared <= {item.name for item in accepted})
         for item in accepted:
-            self.assertEqual(source_path(item.name),
-                             ROOT / "src/boot" / f"{item.name}.c")
+            directory = "src/levels/shared" if item.name in shared else "src/boot"
+            self.assertEqual(source_path(item.name), ROOT / directory / f"{item.name}.c")
             self.assertFalse((ROOT / "nonmatching/boot" / f"{item.name}.c").exists())
         # Counted bytes are compiled bodies only, excluding any linker padding.
         matches = boot_trial_gate.accepted_matches()

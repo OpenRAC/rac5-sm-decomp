@@ -33,6 +33,8 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "sn_reg_frame",
+    "sn_dereg_frame",
     "SetT2_COMP",
     "SetT2_COUNT",
     "SetT2_MODE",
@@ -1117,6 +1119,8 @@ ACCEPTED_SOURCES = frozenset({
 
 
 def source_path(name: str) -> Path:
+    if name in ("sn_reg_frame", "sn_dereg_frame") and name in ACCEPTED_SOURCES:
+        return ROOT / "src/levels/shared" / f"{name}.c"
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
     return ROOT / folder / f"{name}.c"
 
@@ -4622,8 +4626,11 @@ REPLACEMENTS = (
                 "fe3fb5fed458ea5c301d995f053845bd6712f902ae758871df944fa4e845e9f0",
                 pool=0x01F27E58),
     Replacement("sn_reg_frame", 0x01EDC1B0, 0x01EDC1C8,
-                "d7f777ff7482dc094869279115518e228d772785b2ca3ebe06b76b8809429fba",
-                "868db793aa0291d8ae2b00eab0c70b1379e9a2fc7ac876062e06c889fc1b51ce"),
+                "3e86deabe61a34283194298311900943bd8c797545de34ee4ae102590ef7198d",
+                "e4afb173c660c106a86188deac3f986ec68a5623b21537d81745dc759994973b", terminal_jump="__register_frame_info_table"),
+    Replacement("sn_dereg_frame", 0x01EDC1C8, 0x01EDC1D4,
+                "b546c593916d9147d5aa0334990c08ee0ce56fd277c507072bd90d43f048dad1",
+                "5348097ad777d0da311bbec2b1d137a4297ef9cc8896cfb6aceac44394379966", terminal_jump="__deregister_frame_info"),
 )
 
 
@@ -5607,6 +5614,8 @@ LINKER_SYMBOLS = (
     "memcard_write_header_only = 0x01F4A660;",
     "memcpy = 0x01EC614C;",
     "memset = 0x01EC62F4;",
+    "module_frame_object = 0x01FEAE30;",
+    "module_frame_table = 0x01F006E0;",
     "module_init_01E8F7D8 = 0x01E8F7D8;",
     "module_remove_01E8F878 = 0x01E8F878;",
     "modules = 0x01FBE750;",
@@ -5978,7 +5987,8 @@ def validate_replacements() -> None:
         raise ValueError("C interval owners must be source basenames")
     if any(type(item.start) is not int or type(item.end) is not int
            or not TEXT_START + PREFIX_SIZE <= item.start < item.end <= TEXT_START + TEXT_SIZE
-           or item.start % 8 or item.end % 8 for item in REPLACEMENTS):
+           or item.start % 8 or (item.end % 8 and item.end != TEXT_START + TEXT_SIZE)
+           for item in REPLACEMENTS):
         raise ValueError("C intervals lie outside aligned boot text")
     if any(left.end > right.start for left, right in zip(REPLACEMENTS, REPLACEMENTS[1:])):
         raise ValueError("C intervals overlap or are out of order")
@@ -6162,7 +6172,9 @@ def linker_script(skipped_labels: list[str]) -> str:
     for index, item in enumerate(REPLACEMENTS):
         body = (f"{item.name}.pooltext.o(.text)" if item.pool is not None
                 else f"{item.name}.o(.text)")
-        parts += [f"boot_split_multi.o(.text.seg{index})", body, ". = ALIGN(8);"]
+        parts += [f"boot_split_multi.o(.text.seg{index})", body]
+        if item.end != TEXT_START + TEXT_SIZE:
+            parts.append(". = ALIGN(8);")
     parts.append(f"boot_split_multi.o(.text.seg{len(REPLACEMENTS)})")
     lines = [*LINKER_SYMBOLS,
              *(f"{label} = 0x{label[2:]};" for label in skipped_labels),

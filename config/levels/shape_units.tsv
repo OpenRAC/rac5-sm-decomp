@@ -5157,8 +5157,8 @@ shared	FRONTEND_027408	function	80	1	1	1	1	20	src/levels/frontend/__is_pointer__
 shared	FRONTEND_027478	function	36	1	1	1	1	20	src/levels/frontend/__rtti_attr_FRONTEND.c	__rtti_attr	
 shared	FRONTEND_027520	function	172	1	1	1	1	20	src/levels/frontend/__dynamic_cast_FRONTEND.c	__dynamic_cast	
 shared	FRONTEND_0275D0	function	52	17	17	17	17	20	src/levels/frontend/FRONTEND_0275D0.c		
-shared	FRONTEND_027C94	function	20	1	0	1	0	20			
-shared	FRONTEND_027CAC	function	12	1	0	1	0	20			
+shared	FRONTEND_027C94	function	20	1	1	1	1	20	src/levels/shared/sn_reg_frame.c		
+shared	FRONTEND_027CAC	function	12	1	1	1	1	20	src/levels/shared/sn_dereg_frame.c		
 shared	LEVEL_01_000108	function	56	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_000108.c		
 shared	LEVEL_01_000140	function	80	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_000140.c		
 shared	LEVEL_01_000190	function	24	8	8	8	8	19	src/levels/01_pokitaru/LEVEL_01_000190.c		

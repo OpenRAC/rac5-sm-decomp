@@ -1080,7 +1080,9 @@
     "src/boot/what__C9bad_alloc.c",
     "src/boot/what__C9exception.c",
     "src/boot/write.c",
-    "src/boot/writeTexPSMT8__FiiiiiiPv.c"
+    "src/boot/writeTexPSMT8__FiiiiiiPv.c",
+    "src/levels/shared/sn_dereg_frame.c",
+    "src/levels/shared/sn_reg_frame.c"
   ],
   "status": "qualified_boot_only",
   "scope": "SCUS_976.15 boot only",
@@ -1541,5 +1543,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1132
+  "expected_objects": 1133
 }

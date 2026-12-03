@@ -51,7 +51,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import boot_trial_gate  # noqa: E402
 import versions  # noqa: E402
-from boot_c_campaign import accepted_replacements  # noqa: E402
+from boot_c_campaign import accepted_replacements, source_path  # noqa: E402
 from boot_zero_padding import interior_alignment  # noqa: E402
 from boot_zero_padding import read as boot_zero_padding  # noqa: E402
 from level_accepted_shapes import read_units  # noqa: E402
@@ -166,7 +166,7 @@ def boot_interval_units(label: str, start: int, end: int,
         if address > start:
             units.append(unit(gap_name, address - start, 0, gap_functions, 0, ["boot"]))
         symbol = match["symbol"]
-        units.append(unit(f"boot/{symbol}", size, size, 1, 1, ["boot"], f"src/boot/{owner}.c",
+        units.append(unit(f"boot/{symbol}", size, size, 1, 1, ["boot"], match["source_path"],
                           {"name": symbol, "size": str(size), "fuzzy_match_percent": 100.0}))
         start = next_address
         gap_name, gap_functions = f"boot/{symbol}{BOOT_TAIL}", 0
@@ -181,7 +181,10 @@ def boot_units(v: versions.Version) -> list[dict[str, object]]:
         # The private boot gate and all accepted sources target SCUS; the PAL
         # catalogue has no matching gate yet, so it cannot inherit them.
         return [unit("boot/executable", total, 0, 0, 0, ["boot"])]
-    matches = {match["owner"]: match for match in boot_trial_gate.accepted_matches()}
+    matches = {
+        match["owner"]: {**match, "source_path": source_path(match["owner"]).relative_to(ROOT).as_posix()}
+        for match in boot_trial_gate.accepted_matches()
+    }
     owners = {owner.start: owner for owner in accepted_replacements()}
     starts = sorted(owners)
     # Zero alignment words are not code: they leave the boot total and each

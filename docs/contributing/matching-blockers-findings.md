@@ -926,10 +926,21 @@ The remaining work is the callee-saved register allocation around the
 two timezone queries and the order of the offset arithmetic. The linked
 terminal target already agrees.
 
-The boot frame registration and deregistration sources also match in
-isolated links. Both have corresponding instruction forms at the end of
-all 21 USA SNR2 code intervals. Their level-local data and jump targets
-must be verified before claiming the placements.
+The frame registration and deregistration wrappers each use one shared
+source across the USA boot and all 21 SNR2 modules. An eight-byte function
+alignment in the control build moved the level entry points by four
+bytes. The pinned SDK compiler uses `-malign-functions=2` for these two
+sources and reproduces the original entries and extents. The boot ends
+with the 12-byte deregistration body and adds no alignment within
+`.text` after that final body.
+
+The level replacements check relocated CRT entry pointers, the zero
+initialization of the frame record, CIE/FDE pointer chains and hashes of
+the two local runtime targets. Their terminal jump relocations preserve
+those targets, and a packed high relocation can share the corresponding
+low word with the other wrapper when both refer to the same frame table.
+The strict gate rebuilt the complete USA boot ELF and all 21 SNR2 modules
+with both wrappers linked.
 
 #### USA boot terminal transfers and streaming routines (2 December 2026)
 
@@ -2840,9 +2851,9 @@ complete USA boot rebuild is byte-identical with this source linked.
 At the time, the aligned-owner and return checks also held the frame
 deregistration routine, the wide timer query and three terminal transfers.
 The gate now supports direct, named terminal transfers. The executable loader
-and SIF reboot notification are accepted under that rule. The frame
-deregistration body ends exactly at the four-byte-aligned end of retail
-`.text` and still lacks a supported owner and qualified level placements.
+and SIF reboot notification are accepted under that rule. Frame
+deregistration is also accepted, ending exactly at the four-byte-aligned
+end of retail `.text`.
 The second body from the wider timer label now has its own witness at
 `0x01E863A8`. The RTC conversion wrapper remains a retained comparison. The 34 nonmatching bodies of `0x01EC8400`-`0x01ED0EE0`
 are kernel system-call stubs that no C reproduces. 51 boot near misses within 30

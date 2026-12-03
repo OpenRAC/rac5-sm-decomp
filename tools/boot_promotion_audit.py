@@ -18,6 +18,7 @@ from pathlib import Path
 
 from boot_c_campaign import (ACCEPTED_SOURCES, LINKER_SYMBOLS, REPLACEMENTS, ROOT, source_path,
                              validate_replacements)
+from boot_assembly import TEXT_SIZE, TEXT_START
 from c_source_policy import require_c_source
 
 CATALOGUE = ROOT / "config/boot/witness_boundaries.tsv"
@@ -84,10 +85,11 @@ def verified_linker_alignment(row: dict, owner_end: int) -> bool:
     gap as compiled C and does not replace semantic boundary review.
     """
     padding = row["zero_padding_bytes"]
+    expected = 0 if owner_end == TEXT_START + TEXT_SIZE else (-row["body_end"]) % 8
     return (padding in (0, 4)
             and row["body_end"] + padding == owner_end
             and row["next_label"] == owner_end
-            and padding == (-row["body_end"]) % 8)
+            and padding == expected)
 
 
 def reviewed_exit(row: dict, owner) -> bool:
