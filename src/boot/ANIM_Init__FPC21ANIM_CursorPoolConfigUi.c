@@ -15,10 +15,10 @@ typedef struct {
     Node *next;
 } Group;
 
-typedef struct {
+typedef struct ANIM_CursorPoolConfig {
     int size;
-    unsigned count;
-} Spec;
+    unsigned int count;
+} ANIM_CursorPoolConfig;
 
 typedef struct {
     float m[16];
@@ -34,7 +34,7 @@ extern const char gAnimMemName[];
 extern void *MEM_malloc__FUi12MEMAssetTypePcUi(int, int, const char *, int);
 extern void *MEM_memalign__FUiUi12MEMAssetTypePcUi(int, int, int, const char *, int);
 
-void ANIM_Init__FPC21ANIM_CursorPoolConfigUi(Spec *specs, int n)
+void ANIM_Init__FPC21ANIM_CursorPoolConfigUi(const ANIM_CursorPoolConfig *specs, unsigned int n)
 {
     int i;
     unsigned j;
@@ -59,7 +59,7 @@ void ANIM_Init__FPC21ANIM_CursorPoolConfigUi(Spec *specs, int n)
     D_01EF58E8 = n;
     D_01F7E298 = MEM_malloc__FUi12MEMAssetTypePcUi(n * 12, 7, gAnimMemName, 0x653);
     total = 0;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < (int)n; i++) {
         g = &D_01F7E298[i];
         size = specs[i].size;
         g->size = size;
@@ -84,7 +84,7 @@ void ANIM_Init__FPC21ANIM_CursorPoolConfigUi(Spec *specs, int n)
         }
     }
     block = MEM_memalign__FUiUi12MEMAssetTypePcUi(0x10, total * 0x70, 7, gAnimMemName, 0x679);
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < (int)n; i++) {
         g2 = &D_01F7E298[i];
         size2 = g2->size;
         h2 = (Node *)&g2->prev;
