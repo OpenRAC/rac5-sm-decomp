@@ -99,6 +99,7 @@ Counts are accepted sources on 21 November 2026.
 | `gnu-ee-trial-divpad` | 1,461 level sources | the pinned chain with [`0002`](../../tools/compiler/patches/0002-rac5-div-pad.patch) and [`0003`](../../tools/compiler/patches/0003-rac5-upstream-saves-divpad.patch), which also reverts the ascending-save edit | `build_gnu_ee.sh gnu-ee-trial-divpad` |
 | `gnu-ee-trial-divpad-blockmove` | 250 level sources | `gnu-ee-trial-divpad` with [`0004`](../../tools/compiler/patches/0004-rac5-blockmove-loopcount.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-blockmove` |
 | `gnu-ee-trial-divpad-mulfeed` | 1 level source, measured separately | `gnu-ee-trial-divpad` with [`0010`](../../tools/compiler/patches/0010-rac5-divpad-mulfeed.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-mulfeed` |
+| `gnu-ee-trial-addu-inplace` | 4 level sources | Pinned GNU EE with [`0016`](../../tools/compiler/patches/0016-rac5-addu-inplace.patch) | `build_gnu_ee.sh gnu-ee-trial-addu-inplace` |
 | `gnu-ee-trial-move-order` | 2 level sources, measured separately | the pinned GNU chain with [`0011`](../../tools/compiler/patches/0011-rac5-gpr-move-order.patch) | `build_gnu_ee.sh gnu-ee-trial-move-order` |
 | `gnu-ee-trial-arg-clear` | 1 level source, measured separately | the pinned GNU chain with [`0012`](../../tools/compiler/patches/0012-rac5-arg-clear-delay.patch) | `build_gnu_ee.sh gnu-ee-trial-arg-clear` |
 | `gnu-ee-trial-p2align` | 16 multiplayer level sources | the pinned sources with the assembler alignment probes retained in `auto-host.h` | `build_gnu_ee.sh gnu-ee-trial-p2align` |

@@ -372,6 +372,7 @@ python3 tools/level_c_gate.py baserom/SCUS_976.15.iso \
   --extra-cc1 gnu-ee-trial-divpad-mulfeed=build/toolchain/gnu-ee-trial-divpad-mulfeed/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-loadfeed=build/toolchain/gnu-ee-trial-divpad-loadfeed/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-loadwriteback=build/toolchain/gnu-ee-trial-divpad-loadwriteback/cc1 \
+  --extra-cc1 gnu-ee-trial-addu-inplace=build/toolchain/gnu-ee-trial-addu-inplace/cc1 \
   --extra-cc1 gnu-ee-trial-move-order=build/toolchain/gnu-ee-trial-move-order/cc1 \
   --extra-cc1 gnu-ee-trial-arg-clear=build/toolchain/gnu-ee-trial-arg-clear/cc1 \
   --extra-cc1 gnu-ee-trial-p2align=build/toolchain/gnu-ee-trial-p2align/cc1 \

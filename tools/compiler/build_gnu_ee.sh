@@ -23,6 +23,8 @@
 #                 its cc1: gnu-ee-trial-divpad with 0013-rac5-divpad-loadfeed.patch
 #   gnu-ee-trial-divpad-loadwriteback
 #                 its cc1: gnu-ee-trial-divpad-loadfeed with 0014-rac5-divpad-loadwriteback.patch
+#   gnu-ee-trial-addu-inplace
+#                 its cc1: the pinned GNU source plus 0016-rac5-addu-inplace.patch
 #   gnu-ee-trial-move-order
 #                 the pinned chain with patches/0011-rac5-gpr-move-order.patch
 #   gnu-ee-trial-arg-clear
@@ -64,7 +66,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -285,6 +287,14 @@ SUMS
       "$P/0002-rac5-div-pad.patch" "$P/0003-rac5-upstream-saves-divpad.patch" "$P/0013-rac5-divpad-loadfeed.patch" "$P/0014-rac5-divpad-loadwriteback.patch"
     sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed \
       's|^ff5708db[0-9a-f]*  |1203b48e2af73734388d60a69244831c940a9356038d8b8be1a80753c962a572  |')"
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-addu-inplace)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" "$P/0016-rac5-addu-inplace.patch"
+    sums "$selector" <<'SUMS'
+0e2927e2eb6a49de933128146c3616405251fdd26494138a4f71cb5e34aee4e8  gcc/config/mips/mips.md
+SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;

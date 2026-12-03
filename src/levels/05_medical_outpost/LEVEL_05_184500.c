@@ -1,17 +1,3 @@
-/* USA LEVEL_05:184500, 260-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 260 bytes: 1 differing words; first difference +0xCC. No matching credit.
- * Remaining issue: improved 7 -> 1: the function takes a float in f12 that it passes untouched
- * to both test calls (accepted func_01E7A0(float, Pt *, Shape *, int, float *) and
- * func_10FA58(float, float *, Box *, float *) arities; the 5th/4th argument is D_002213DC, which
- * is why retail keeps it in a3); offset grouped as (idx*16 + 8) + (D_002096F0 - 1)*64 via idx =
- * func_0270A8() * 16 + 8. Left: commutative operand order of the final tbl += off (retail addu
- * s0,s0,v0; cse swaps to v0,s0); func_039890 accepted as five long longs, retail also passes f12
- * (float first) - conflict to align
- * Reopen only when new caller/type evidence or a source hypothesis resolves this measured
- * difference without changing accepted bytes.
- */
-
 /* LEVEL_05:0x184500 -- tests a table entry against a position and, when it passes, starts a timed effect and flags the owner's record. */
 static __inline__ void Copy3(float *dst, float *src)
 {
@@ -69,7 +55,8 @@ extern int D_002096F0;
 extern int func_0270A8(void);
 extern int func_01E7A0(float r, float *p, void *items, int n, struct Ctx_184500 *ctx);
 extern int func_10FA58(float r, float *p, void *box, struct Ctx_184500 *ctx);
-extern void func_039890(float t, int a0, int a1, float *a2, float *a3, struct Owner_184500 *o);
+extern int func_039890(float duration, int effect, int mode, const float *position,
+                       const float *axis, void *object);
 
 void func_184500(float r, struct Owner_184500 *o, float *pos)
 {

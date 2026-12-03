@@ -1470,9 +1470,9 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 05_medical_outpost	LEVEL_05_1839D0	function	2384	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_184320	function	112	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_184320.c		
 05_medical_outpost	LEVEL_05_184390	function	76	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_184390.c		
-05_medical_outpost	LEVEL_05_1843E0	function	288	1	0	1	0	1			
-05_medical_outpost	LEVEL_05_184500	function	260	1	0	1	0	1			
-05_medical_outpost	LEVEL_05_184608	function	264	1	0	1	0	1			
+05_medical_outpost	LEVEL_05_1843E0	function	288	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_1843E0.c		
+05_medical_outpost	LEVEL_05_184500	function	260	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_184500.c		
+05_medical_outpost	LEVEL_05_184608	function	264	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_184608.c		
 05_medical_outpost	LEVEL_05_184710	function	232	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_184710.c		
 05_medical_outpost	LEVEL_05_1847F8	function	456	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_1849C0	function	1084	1	0	1	0	1			
@@ -1498,7 +1498,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 05_medical_outpost	LEVEL_05_1871A8	function	2300	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_187AA8	function	260	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_187AA8.c		
 05_medical_outpost	LEVEL_05_187BB0	function	468	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_187BB0.c		
-05_medical_outpost	LEVEL_05_187D88	function	220	1	0	1	0	1			
+05_medical_outpost	LEVEL_05_187D88	function	220	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_187D88.c		
 05_medical_outpost	LEVEL_05_187E68	function	304	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_187E68.c		
 05_medical_outpost	LEVEL_05_187F98	function	336	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_1880E8	function	208	1	0	1	0	1			
@@ -5340,7 +5340,7 @@ shared	LEVEL_01_012D80	function	464	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_012F50	function	412	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_012F50.c		
 shared	LEVEL_01_0130F0	function	632	1	1	1	1	19	src/levels/01_pokitaru/CORE/DynaGrid/LEVEL_01_0130F0.c		CORE/DynaGrid.cpp
 shared	LEVEL_01_013368	function	84	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_013368.c		
-shared	LEVEL_01_0133C0	function	40	1	0	1	0	19			
+shared	LEVEL_01_0133C0	function	40	1	1	1	1	19	src/levels/shared/LEVEL_06_0133A8.c		
 shared	LEVEL_01_0133E8	function	372	1	1	1	1	13	src/levels/01_pokitaru/LEVEL_01_0133E8.c		
 shared	LEVEL_01_0135B8	function	156	1	1	1	1	19	src/levels/shared/LEVEL_01_0135B8.c		
 shared	LEVEL_01_013658	function	12	4	4	4	4	19	src/levels/01_pokitaru/LEVEL_01_013658.c		

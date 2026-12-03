@@ -1479,6 +1479,31 @@
         "path": "tools/compiler/patches/0015-rac5-sdk-sumstore-padding.patch",
         "sha256_lf": "0eae94a785572b36f8472350daecc3fa1016918549386676481424f18de173e9"
       }
+    },
+    "gnu-ee-trial-addu-inplace": {
+      "id": "rac5-level-gnu-ee-trial-addu-inplace",
+      "provenance": "The pinned GNU EE source plus 0016-rac5-addu-inplace.patch, rebuilt with Debian GCC 12.2.0-14+deb12u1. The R5900 register form of addsi3 places the old callee-saved destination first when it is the second source operand. The two operands are interchangeable. Selected only for four measured level sources.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0016-rac5-addu-inplace.patch",
+        "sha256_lf": "e7bdecf43410aaa76a3ab698c65066f9ee00ffe361dd991e920d3cda516d7ee8"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "21cc2822eed639044da582343742d57afb126c3bab96b4f6107a8037fefbb1b4"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

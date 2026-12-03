@@ -1,0 +1,20 @@
+--- a/gcc/config/mips/mips.md
++++ b/gcc/config/mips/mips.md
+@@ -699,3 +699,16 @@
+        || INTVAL (operands[2]) != -32768)"
+-  "addu\\t%0,%z1,%2"
++  "*
++{
++  /* Preserve the old callee-saved value as the first source of an
++     in-place EE register addition.  The sources are interchangeable.  */
++  if (TARGET_MIPS5900
++      && GET_CODE (operands[0]) == REG
++      && GET_CODE (operands[1]) == REG
++      && GET_CODE (operands[2]) == REG
++      && REGNO (operands[0]) >= 16
++      && REGNO (operands[0]) <= 23
++      && REGNO (operands[0]) == REGNO (operands[2]))
++    return \"addu\\t%0,%2,%1\";
++  return \"addu\\t%0,%z1,%2\";
++}"
+   [(set_attr "type"	"arith")

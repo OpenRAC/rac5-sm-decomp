@@ -1,8 +1,3 @@
-/* USA LEVEL_05.REL:0x1843E0, 288-byte candidate (21 November 2026).
- * Measured pinned: 1 differing words; first difference at 0xE8.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
 typedef struct {
     float x;
     float y;
@@ -70,7 +65,8 @@ extern int D_002096F0;
 extern int func_01E7A0(Vec3 *v, int a, int b);
 extern int func_10FA58(Vec3 *v, int a, Cur *c);
 extern int func_0270A8(void);
-extern void func_039890(float f, int a, int b, Vec3 *p, Vec3 *q, Obj *o);
+extern int func_039890(float duration, int effect, int mode, const float *position,
+                       const float *axis, void *object);
 
 static __inline__ void AddVec(Vec3 *out, Vec3 *a, Vec3 *b)
 {

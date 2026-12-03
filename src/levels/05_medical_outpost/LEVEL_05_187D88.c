@@ -1,8 +1,3 @@
-/* USA LEVEL_05.REL:0x187D88, 220-byte candidate (21 November 2026).
- * Measured pinned: 7 differing words; first difference at 0x58.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
 typedef struct {
     char pad00[0x20];
     float pos20[3];
@@ -27,12 +22,14 @@ extern char D_00208D00[];
 extern int D_002096F0;
 
 extern int func_0270A8(void);
-extern void func_039890(float f, int a, int b, float *p, float *q, Obj *o);
+extern int func_039890(float duration, int effect, int mode, const float *position,
+                       const float *axis, void *object);
 extern void func_079CF8(char *a0, int a1);
 extern void func_1865E8(Obj *o, int a1);
 
-void func_187D88(Obj *o)
+void func_187D88(void *object)
 {
+    Obj *o = object;
     char *base;
     Rec *r;
     int idx;
