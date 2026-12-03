@@ -34,7 +34,7 @@ extern float D_001E07B0;
 
 extern unsigned int func_01A758(Item **buf, int cap, float *pos, int p6, int p7, int p8, int one);
 extern int func_015400(Item *item);
-extern int func_037648(int first, Item *skip);
+extern int func_037648(const void *actor, const void *other);
 extern int func_015320(void *a, int b, Item *item, int result);
 
 static __inline__ void Copy3(float *dst, float *src)
@@ -78,7 +78,7 @@ unsigned int func_10EA40(float *pos, int idx, Item *skip, int x, int y, int p6, 
         p = buf;
         do {
             o = *p;
-            if (o != skip && o->cls->handler != 0 && (func_015400(o) == 0 || func_037648(o->link->first, skip) != 0)) {
+            if (o != skip && o->cls->handler != 0 && (func_015400(o) == 0 || func_037648((const void *)(o->link->first), skip) != 0)) {
                 fwd = o->fwd;
                 Sub3(d, o->pos, pos);
                 d[3] = 0.0f;

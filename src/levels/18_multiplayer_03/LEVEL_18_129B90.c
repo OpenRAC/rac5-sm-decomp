@@ -69,7 +69,7 @@ extern struct ActiveParticle D_001A5848;
 extern const unsigned int D_001D23F4;
 extern Rec *func_035D20(Key *k);
 extern void func_087CF8(int *address);
-extern int func_036BF8(Key *k, Other *other);
+extern int func_036BF8(const void *actor, const void *other);
 extern void func_06F008(int *h);
 
 static __inline__ void Unlink(Link *l)

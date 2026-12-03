@@ -17,7 +17,7 @@ struct Owner {
     char pos[1];
 };
 extern int func_01AA58(struct Item **buf, int max, char *pos, int a, int b, int c, int d);
-extern int func_0383B8(int *p, struct Owner *o);
+extern int func_0383B8(const void *actor, const void *other);
 
 int func_17B908(struct Owner *owner)
 {
