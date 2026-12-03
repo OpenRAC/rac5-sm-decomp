@@ -34,6 +34,7 @@
     "src/boot/CB_ARRAY_Init__FP14tCB_ARRAY_DATA.c",
     "src/boot/CMD_ParseCommandLine__FiPPcPi.c",
     "src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c",
+    "src/boot/ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage.c",
     "src/boot/ClearStencil__Q34scee3Psp2GuUc.c",
     "src/boot/ColorFunc__Q34scee3Psp2GuQ44scee3Psp2Gu13ETestFunctionUiUi.c",
     "src/boot/ColorMaterial__Q34scee3Psp2GuUi.c",
@@ -323,6 +324,7 @@
     "src/boot/ShrinkBeam_RegisterSystems__Fv.c",
     "src/boot/Signal__Q34scee3Psp2GuUs.c",
     "src/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c",
+    "src/boot/SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage.c",
     "src/boot/SpiralSphere_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/Spiral_CreateGroup__FP12Spiral_Groupi.c",
     "src/boot/Spiral_Stop__FP12Spiral_Group.c",
@@ -711,6 +713,8 @@
     "src/boot/func_01E73E28.c",
     "src/boot/func_01E75228.c",
     "src/boot/func_01E794A8.c",
+    "src/boot/func_01E7B818.c",
+    "src/boot/func_01E7B860.c",
     "src/boot/func_01E7BD00.c",
     "src/boot/func_01E81230.c",
     "src/boot/func_01E86EA8.c",
@@ -1504,5 +1508,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1126
+  "expected_objects": 1130
 }
