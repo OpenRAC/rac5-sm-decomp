@@ -1,7 +1,4 @@
-/* RAC5 (2026-10-17, w11/s3) sceSifSetRpcQueue 0x01ED47F0..0x01ED4888 (152 o) — profil sdk (Sony 2.9)
- * Profil mesure : sauvegardes 16 o (s0@0x0 s1@0x10 ra@0x20) et appel frere
- * `j EIntr` avec restauration de trame — le cc1 epingle n'emet ni l'un ni l'autre.
- * Forme : le global est lu dans le test, la boucle reprend la valeur chargee. */
+/* Initialize the queue and add it to the end of the RPC list. */
 typedef struct sceSifRpcQueue {
     unsigned int pad0[5];               /* 0x00 .. 0x13 */
     struct sceSifRpcQueue *link;        /* 0x14 */
@@ -14,7 +11,7 @@ typedef struct sceSifRpcQueueRoot {
 
 extern sceSifRpcQueueRoot D_01FE58C0;   /* 0x01FE58C0 */
 extern int DIntr(void);
-extern void EIntr(void);
+extern int EIntr(void);
 
 void sceSifSetRpcQueue(sceSifRpcQueue *queue, int rpc) {
     sceSifRpcQueue *p;

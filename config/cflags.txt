@@ -97,7 +97,7 @@ src/boot/dpsub.c    sdk991111 -O2 -G0
 src/boot/dptofp.c    sdk991111 -O2 -G0
 src/boot/dptoli.c    sdk991111 -O2 -G0
 src/boot/dptoul.c    sdk991111 -O2 -G0
-nonmatching/boot/exit.c    sdk991111 -O2 -G0
+src/boot/exit.c    sdk991111 -O2 -G0
 src/boot/fptodp.c    sdk991111 -O2 -G0
 src/boot/fptoui.c    sdk991111 -O2 -G0
 src/boot/litodp.c    sdk991111 -O2 -G0
@@ -248,10 +248,10 @@ src/boot/sceCdMmode.c    sdk991111 -O2 -G0
 src/boot/sceCdReadClock.c    sdk991111 -O2 -G0
 src/boot/sceSifInitRpc.c    sdk991111 -O2 -G0
 src/boot/sceClose.c    sdk991111 -O2 -G0
-nonmatching/boot/sceSifSetRpcQueue.c    sdk991111 -O2 -G0
-nonmatching/boot/SetT2_COUNT.c    sdk991111 -O2 -G0
-nonmatching/boot/SetT2_MODE.c    sdk991111 -O2 -G0
-nonmatching/boot/SetT2_COMP.c    sdk991111 -O2 -G0
+src/boot/sceSifSetRpcQueue.c    sdk991111 -O2 -G0
+src/boot/SetT2_COUNT.c    sdk991111 -O2 -G0
+src/boot/SetT2_MODE.c    sdk991111 -O2 -G0
+src/boot/SetT2_COMP.c    sdk991111 -O2 -G0
 nonmatching/boot/sn_reg_frame.c    sdk991111 -O2 -G0
 nonmatching/boot/sn_dereg_frame.c    sdk991111 -O2 -G0
 
@@ -322,7 +322,7 @@ src/boot/ps2fioLoadExec.c    prodg2953 as=ps2eeas -O2 -G0
 # Wave 12 backlog: the libcd/sif/kernel bodies exact under the pinned Sony
 # compiler, and the libgcc throw helper that needs it too.
 src/boot/sceSifRebootIop.c    sdk991111 -O2 -G0
-nonmatching/boot/_InitSys.c    sdk991111 -O2 -G0
+src/boot/_InitSys.c    sdk991111 -O2 -G0
 src/boot/_sceCd_cd_callback.c    sdk991111 -O2 -G0
 src/boot/sceCdNcmdDiskReady.c    sdk991111 -O2 -G0
 src/boot/sceCdSync.c    sdk991111 -O2 -G0
@@ -1835,3 +1835,7 @@ src/boot/SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_Joint
 
 # USA Bink audio uses a hardware-only square root.
 src/boot/radfsqrt.c  gnu-ee-trial-divpad -O2 -G0 -ffast-math
+
+# USA reboot notification and RTC wrapper.
+src/boot/sceSifInitRebootNotify.c  sdk991111 -O2 -G0
+nonmatching/boot/sceScfGetLocalTimefromRTC.c  sdk991111 -O2 -G0

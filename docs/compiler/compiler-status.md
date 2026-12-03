@@ -12,7 +12,7 @@ The boot also retains 1,803 names in its embedded SNR2 table
 ([`boot-symbols.md`](../build/boot-symbols.md)); names and address ranges are useful
 for selecting witnesses but do not prove a compiler profile.
 
-The current catalogue records **174,680 boot `.text` bytes in 1,131 C bodies**
+The current catalogue records **174,716 boot `.text` bytes in 1,132 C bodies**
 across several code areas, built by the locally reconstructed GNU EE chain and,
 for 371 of them, by another pinned per-source compiler profile
 ([witness evidence](compiler-witnesses.md)).
@@ -21,13 +21,13 @@ retail raw `PT_LOAD` bytes and program header
 ([combined witness](../gates/boot-c-witness.md#combined-provisional-c-witness)); the
 generated `config/boot/witness_boundaries.tsv` catalogue lists each linked body
 with its compiled extent, its following zero alignment and the kind of control
-transfer it ends in. 1073 reviewed placements (156,876 bytes,
+transfer it ends in. 1080 reviewed placements (157,240 bytes,
 starting with
 `MEMCARD_Busy__Fv`) are in `src/boot/`; the other bodies remain in
 `nonmatching/` pending their own acceptance reviews.
 The [boot gate](../gates/boot-trial-gate.md) pins the isolated compiler identities,
-rebuilds all 1,131 objects from authored C and checks that full link in one run;
-its machine-readable report accepts 1,073 boot-only placements (156,876 bytes) after
+rebuilds all 1,132 objects from authored C and checks that full link in one run;
+its machine-readable report accepts 1,080 boot-only placements (157,240 bytes) after
 passing, each from its own owned compiled range.
 The original trial compiler missed the `FOG_PreUpdate__Fv` loop by one extra
 `nop`. An [isolated RAC5 short-loop threshold trial](compiler-loop-trial.md)
@@ -41,7 +41,7 @@ families still need controls before qualifying a general compiler profile.
 In particular, RAC2's reconstructed GNU EE-GCC game profile and its Sony SDK
 profile have **not** been qualified for Size Matters. The repository now has
 a [boot-only compiler profile](../../config/boot/compiler_trial.json) accepted
-for its 1,073 reviewed placements and one
+for its 1,080 reviewed placements and one
 [RAC5-only patch](../../tools/compiler/patches/0001-rac5-short-loop-six.patch).
 Its per-source compiler and options live in
 [`config/cflags.txt`](../../config/cflags.txt); it is not a game-wide C/C++
