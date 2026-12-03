@@ -25,6 +25,7 @@ from boot_symbols import read_boot
 from compile_boot_trial import digest, normalized_digest, require_private_output, run
 from disc import IsoDisc, verify_disc
 from elf import inspect_elf, read_global_functions
+from level_exception_handlers import HandlerPlacements, qualify_handler_placement, read_handler_placements
 from level_body_link import (BodyLinkError, defined_functions, read_object,
                              resolve_symbols, undefined_symbols)
 from level_frame_registration import (FRAME_SOURCES, FrameRegistration,
@@ -47,6 +48,7 @@ BODIES = ROOT / "config/levels/bodies.tsv"
 BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
 LOCAL_LIBCALLS = ROOT / "config/levels/local_link_symbols.tsv"
 FRAME_REGISTRATIONS = ROOT / "config/levels/frame_registrations.tsv"
+EXCEPTION_HANDLERS = ROOT / "config/levels/exception_handlers.tsv"
 LOCAL_CALLS = ROOT / "config/levels/local_c_calls.tsv"
 LOCAL_DATA = ROOT / "config/levels/local_c_data.tsv"
 SWITCH_TABLES = ROOT / "config/levels/switch_tables.tsv"
@@ -382,6 +384,8 @@ def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
     local = None
     if isinstance(entry, FrameRegistration):
         local = qualify_frame_registration(entry, row, obj, module, code_end)
+    elif isinstance(entry, HandlerPlacements):
+        local = qualify_handler_placement(entry, row, obj, module, code_end)
     elif entry is not None:
         if entry["symbol"] not in {symbol["name"] for symbol in undefined_symbols(obj)}:
             raise ValueError("qualified local symbol is not referenced by object")
@@ -1018,6 +1022,10 @@ def main() -> None:
     if local_libcalls.keys() & frame_registrations.keys():
         raise ValueError("conflicting qualified level symbols")
     local_libcalls.update(frame_registrations)
+    handler_placements = read_handler_placements(EXCEPTION_HANDLERS, body_rows)
+    if local_libcalls.keys() & handler_placements.keys():
+        raise ValueError("conflicting qualified handler symbols")
+    local_libcalls.update(handler_placements)
     source_calls = read_local_calls(LOCAL_CALLS, body_rows, ROOT)
     source_data = read_local_data(LOCAL_DATA, body_rows, ROOT)
     switch_tables = read_switch_tables(SWITCH_TABLES, body_rows, ends)

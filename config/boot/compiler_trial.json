@@ -1086,8 +1086,11 @@
     "src/boot/write.c",
     "src/boot/writeTexPSMT8__FiiiiiiPv.c",
     "src/levels/shared/__default_terminate.c",
+    "src/levels/shared/__default_unexpected__Fv.c",
     "src/levels/shared/sn_dereg_frame.c",
-    "src/levels/shared/sn_reg_frame.c"
+    "src/levels/shared/sn_reg_frame.c",
+    "src/levels/shared/terminate__Fv.c",
+    "src/levels/shared/unexpected__Fv.c"
   ],
   "status": "qualified_boot_only",
   "scope": "SCUS_976.15 boot only",

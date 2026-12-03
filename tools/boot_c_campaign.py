@@ -23,6 +23,7 @@ from level_body_link import defined_functions, read_object
 from r5900_assembly import (ASSEMBLER_SHA256, LINKER_SHA256, check_tool,
                             render_assembly, run_tool)
 from c_source_policy import require_c_source
+from exception_handlers import DEFAULT_UNEXPECTED, HANDLERS, verify_handler_object
 
 OUTPUT = ROOT / "build/boot-c-campaign"
 
@@ -33,6 +34,9 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "__default_unexpected__Fv",
+    "terminate__Fv",
+    "unexpected__Fv",
     "Exit",
     "__assert",
     "__default_terminate",
@@ -1129,7 +1133,8 @@ def artifact_stem(name: str) -> str:
 
 
 def source_path(name: str) -> Path:
-    if name in ("sn_reg_frame", "sn_dereg_frame", "__default_terminate") and name in ACCEPTED_SOURCES:
+    shared = ("sn_reg_frame", "sn_dereg_frame", "__default_terminate", DEFAULT_UNEXPECTED, *HANDLERS)
+    if name in shared and name in ACCEPTED_SOURCES:
         return ROOT / "src/levels/shared" / f"{name}.c"
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
     return ROOT / folder / f"{artifact_stem(name)}.c"
@@ -1177,6 +1182,7 @@ class Replacement:
     data: int | None = None
     terminal_jump: str | None = None
     terminal_call: str | None = None
+    terminal_handler: str | None = None
 
 
 def object_digest_matches(item: Replacement, observed: str,
@@ -3081,10 +3087,10 @@ REPLACEMENTS = (
                 "717c732ddef4c67873164eb6d354e9de4c59cf2201ac2935fee6d8bd46baa909"),
     Replacement("terminate__Fv", 0x01E97FF8, 0x01E98010,
                 "b134878556b9f3b0e2899c5048c2f66cb3df64eec74adc099ecc0e072cdad748",
-                "6a4efcc8bac80a87ec2ac501b67ceb9b9e6129e30e1ceac9e13c3e02c9a0a561"),
+                "6a4efcc8bac80a87ec2ac501b67ceb9b9e6129e30e1ceac9e13c3e02c9a0a561", terminal_handler="__terminate_handler"),
     Replacement("__default_unexpected__Fv", 0x01E98010, 0x01E98020,
                 "179534bc661cec641031347621d28f8bcb0298345046c50b9223b3d43914bd1e",
-                "947208aab5aed15cf175499bdd9ae3ef24ae650b93d4f5fe5658757b6d3878cd"),
+                "947208aab5aed15cf175499bdd9ae3ef24ae650b93d4f5fe5658757b6d3878cd", terminal_call="terminate__Fv"),
     Replacement("set_terminate__FPFv_v", 0x01E98020, 0x01E98030,
                 "75f99ec5fb6019142b69f1bce24c5a4be667f58c4e3b94986bc87149f4d9d661",
                 "0704e86e38468fa447573a6023b8cf5bcba03c7ac91649fa94947f922e5fe794"),
@@ -3093,7 +3099,7 @@ REPLACEMENTS = (
                 "a1414eaacd90fc20cc21005fc50456924db31020b89de62840b668ccae301c13"),
     Replacement("unexpected__Fv", 0x01E98040, 0x01E98058,
                 "6441c66d285db2b6c8f674fcaa9eca09216b9bc67573d32d04d8aab43dc28d68",
-                "091f51fe952a9ab88294411fbe66f1c2180a167ee46fc80ee853385e67b07d6e"),
+                "091f51fe952a9ab88294411fbe66f1c2180a167ee46fc80ee853385e67b07d6e", terminal_handler="__unexpected_handler"),
     Replacement("__cp_exception_info", 0x01E98058, 0x01E98080,
                 "b12f67249cb4696b31dd4db726c60b4ec3cf5f2cd1d27e645a39762cbf80fb4b",
                 "f6d60912201fd6052b710aac91f49fd5c51f5945cd99ec119814f065e50df845"),
@@ -6025,8 +6031,13 @@ def validate_replacements() -> None:
            for item in REPLACEMENTS):
         raise ValueError("C interval pools must be 4-byte aligned inside the retail .rodata")
     for item in REPLACEMENTS:
-        if item.terminal_jump is not None and item.terminal_call is not None:
+        if sum(mode is not None for mode in (
+                item.terminal_jump, item.terminal_call, item.terminal_handler)) > 1:
             raise ValueError(f"{item.name}: more than one terminal transfer")
+        if item.terminal_handler is not None:
+            contract = HANDLERS.get(item.name)
+            if contract is None or contract.slot != item.terminal_handler:
+                raise ValueError(f"{item.name}: unknown terminal handler contract")
         if item.terminal_jump is not None:
             terminal_jump_address(item)
         if item.terminal_call is not None:
@@ -6051,6 +6062,8 @@ def check_inputs(objects_dir: Path) -> None:
             verify_terminal_jump_object(item, read_object(obj))
         if item.terminal_call is not None:
             verify_terminal_object(item, read_object(obj), item.terminal_call, 3)
+        if item.terminal_handler is not None:
+            verify_handler_object(item.name, read_object(obj))
 
 
 def split_assembly(assembly: str) -> tuple[str, str, list[str]]:

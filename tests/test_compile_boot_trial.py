@@ -90,7 +90,8 @@ class CompileBootTrialTests(unittest.TestCase):
         accepted = boot_c_campaign.accepted_replacements()
         self.assertEqual({item.name for item in accepted},
                          set(boot_c_campaign.ACCEPTED_SOURCES))
-        shared = {"sn_reg_frame", "sn_dereg_frame", "__default_terminate"}
+        shared = {"sn_reg_frame", "sn_dereg_frame", "__default_terminate",
+                  "terminate__Fv", "__default_unexpected__Fv", "unexpected__Fv"}
         self.assertEqual(source_path("Exit"), ROOT / "src/boot/kernel_exit.c")
         self.assertEqual(source_path("exit"), ROOT / "src/boot/exit.c")
         self.assertNotEqual(boot_c_campaign.artifact_stem("Exit").casefold(),
