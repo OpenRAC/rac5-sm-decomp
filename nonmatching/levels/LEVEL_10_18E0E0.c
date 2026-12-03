@@ -1,14 +1,17 @@
-/* USA LEVEL_10.REL:0x18E0E0, 172-byte candidate (14 November 2026).
- * Measured pinned: 2 differing words; first difference at 0x38.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* Quodrona start-state dispatch at 0x18E0E0. The selected table bit
+ * controls the variant. Both branches omit completion callbacks.
+ * The pinned compiler links 172 bytes with two differing words, first
+ * at +0x38. Recheck the delay-slot choice for the index adjustment
+ * and the cleared bit argument before retrying this form. */
 extern int D_00223780;
-extern int func_026E08(int a, int b);
-extern void func_026088(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
-extern void func_07CCA0(void *o, int on);
+extern unsigned int func_026E08(int index, unsigned int bit);
+typedef void (*MovieCompletion)(void *context);
+extern void func_026088(int variant, int mode, MovieCompletion completion,
+                       MovieCompletion secondary, void *context, int a5, int a6);
+struct O07C670;
+extern void func_07CCA0(struct O07C670 *o, int on);
 
-void func_18E0E0(void *o)
+void func_18E0E0(struct O07C670 *o)
 {
     int id = D_00223780;
 

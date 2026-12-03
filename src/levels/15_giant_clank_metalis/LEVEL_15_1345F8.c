@@ -1,8 +1,4 @@
-/* USA LEVEL_15.REL:0x1345F8, 132-byte candidate (14 November 2026).
- * Measured pinned: 14 differing words; first difference at 48.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* Select an entry, blend its pose and store the entry in the shared state. */
 typedef struct Entry {
     float x;
     int y;
@@ -31,11 +27,20 @@ extern State D_002F4F88;
 extern Entry D_00171AF0[];
 extern void func_061910(Inner *inner, float t, unsigned int idx);
 
-void func_1345F8(int idx, float t)
+void func_1345F8(int idx, float time)
 {
-    func_061910(D_002F4F88.inner, t, idx);
+    Target *dst;
+    float pose;
+    int value;
+    float rate;
+
+    func_061910(D_002F4F88.inner, time, idx);
     D_002F4F88.index = idx;
-    D_002F4F88.inner->target->x = D_00171AF0[idx].x;
-    D_002F4F88.z = D_00171AF0[idx].z;
-    D_002F4F88.y = D_00171AF0[idx].y;
+    dst = D_002F4F88.inner->target;
+    pose = D_00171AF0[idx].x;
+    value = D_00171AF0[idx].y;
+    rate = D_00171AF0[idx].z;
+    dst->x = pose;
+    D_002F4F88.y = value;
+    D_002F4F88.z = rate;
 }

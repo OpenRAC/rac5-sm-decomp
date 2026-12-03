@@ -103,6 +103,35 @@ no scheduling flag or register binding is needed. Together with the reviewed
 65,501 complete objects retain their expected hashes. Ghidra's inferred prototype
 alone is not evidence: follow the raw argument data flow and the callee's use.
 
+#### Quodrona post-reload scheduling
+
+The [entry pose selector](../../src/levels/10_quodrona/LEVEL_10_173028.c)
+retains a captured address before reading a single-precision table field.
+The compiler traces show the address move and the floating load ready in
+the same block at equal priority after reload. The default scheduler picks
+the load using its count of later dependents. The opt-in move-order profile
+preserves the earlier general-register move for this tie. It retains the
+normal dependency comparison and generates the complete 116-byte body
+with the pinned linker. The [132-byte shared-state variant](../../src/levels/15_giant_clank_metalis/LEVEL_15_1345F8.c)
+in the two multiplayer modules uses the same pose and two entry fields.
+Recovering the three field lifetimes first leaves the same move/load tie.
+The per-source route resolves it in both placements. This variant reads
+the state from a module global, while the Quodrona body takes an object
+argument. The corrected multiplayer caller prototype retains the exact
+object at both placements. The placement scan found only these three
+occurrences of the two compiled bodies across the USA boot and 21 modules.
+
+The [start-state dispatch](../../nonmatching/levels/LEVEL_10_18E0E0.c)
+and [matrix copy](../../nonmatching/levels/LEVEL_10_1A6C30.c) remain
+two instructions out of order at their one placement each. The former
+uses the completion and context prototypes from the matching callee.
+The latter retains the 188-byte source measured with a separate caller
+stack buffer, improving on the 152-byte attempt. Disabling either
+scheduler or changing the ready-list order globally did not reproduce
+all three. The move-order profile selects only the two entry pose
+selectors. The side-by-side compiler controls for the dispatch and matrix
+copy retain their original objects and linked differences.
+
 ### Blocker 03
 
 Prologue and entry-block ordering. Symptom: `sd $ra`, `lui`, `addiu $sp` and the first argument

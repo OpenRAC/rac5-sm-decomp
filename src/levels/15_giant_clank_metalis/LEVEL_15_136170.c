@@ -50,7 +50,7 @@ extern void func_02F798(void *value);
 extern void func_02F7F0(void *value);
 extern void func_02F848(void *value);
 extern void func_134BA0(void);
-extern void func_1345F8(float f, int n);
+extern void func_1345F8(int n, float f);
 extern void func_136130(void);
 extern void func_135DE8(Vec3 *v);
 extern void func_0F7468(Vec3 *src);
@@ -115,7 +115,7 @@ void func_136170(void)
     big->h102 = 0x39;
     big->h100 = 0x39;
     func_134BA0();
-    func_1345F8(0.0f, 2);
+    func_1345F8(2, 0.0f);
     func_136130();
     Mid3(&mid, &D_00171B30, &D_00171B40);
     func_135DE8(&mid);
