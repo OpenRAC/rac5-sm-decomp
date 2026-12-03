@@ -61,7 +61,8 @@ extern int rand(void);
 extern float sqrtf(float x);
 extern float floorf(float x);
 
-extern Actor *func_07CB88(Entry *e, unsigned int key, Basis *m, int flags);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern void func_081000(void *obj, void *cam, float a, float b, float c, float d, int p6, int p7, int p8, int p9, int p10, int p11);
 extern void func_1244B8(float *a, float *b, float *c);
 extern void func_1AF360(Actor *a);

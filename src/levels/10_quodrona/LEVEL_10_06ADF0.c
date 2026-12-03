@@ -19,7 +19,8 @@ typedef struct {
 extern int D_001FDA5C;
 extern struct L *D_0020F9F0;
 extern int func_129028(unsigned int kind, int count);
-extern Spawned *func_07CB88(struct Rec *e, int a, int b, int c);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 
 static __inline__ struct Rec *Find(unsigned magic)
 {

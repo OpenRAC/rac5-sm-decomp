@@ -29,7 +29,8 @@ typedef struct {
 } Obj_t;
 
 extern Reg_t *D_0020F9F0;
-extern Obj_t *func_07CB88(void *def, unsigned int key, int a, int b);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern void func_1B3768(Obj_t *o);
 
 static __inline__ Def_t *FindDef(Reg_t *r, unsigned int key)

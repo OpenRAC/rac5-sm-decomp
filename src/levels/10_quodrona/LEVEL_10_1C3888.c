@@ -26,7 +26,8 @@ extern List *D_0020F9F0;
 extern int D_00211C90[];
 extern char D_00220D40[];
 
-extern Obj *func_07CB88(Entry *e, unsigned int key, char *tag, int flags);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern int func_1C3A18(Obj *a, Obj *b, int c, int d);
 
 static __inline__ int *MaxRef(int *a, int *b)
