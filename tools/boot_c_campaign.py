@@ -34,6 +34,8 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
+    "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
     "main",
     "snDllLoaded",
     "MATERIAL_RegisterForUpdate__FP12Material_PS2",
@@ -1158,7 +1160,9 @@ def artifact_stem(name: str) -> str:
 
 def source_path(name: str) -> Path:
     shared = ("sn_reg_frame", "sn_dereg_frame", "__default_terminate", DEFAULT_UNEXPECTED,
-              "func_01E7BBE0", "MATERIAL_RegisterForUpdate__FP12Material_PS2", *HANDLERS)
+              "func_01E7BBE0", "MATERIAL_RegisterForUpdate__FP12Material_PS2",
+              "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
+              "TJZIP_ParseDictionaryCode__FPPUcT0PUi", *HANDLERS)
     if name in shared and name in ACCEPTED_SOURCES:
         return ROOT / "src/levels/shared" / f"{name}.c"
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
@@ -1730,10 +1734,10 @@ REPLACEMENTS = (
                 "866792988bdaa529615fdc1351a45adb80b926d5da52743fea715604b64c1637",
                 "21bd440d670891ba848288e0c170ef5158395354aa91c5a94b8832a4fc325d56"),
     Replacement("RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f", 0x01E6E3B0, 0x01E6E680,
-                "7400b4e6379a3b9268fe48a703abbcaa2733675d64666613b430d108d74af7da",
-                "5dff23f564a6144eb3df78e4bcfcb04a2a38ac10854681dfe8fe88ef189b3a9b"),
+                "a213f4f8ecba9556128429936a3a96dcdd58782e16abce20b903a0f4b4810883",
+                "11e35c8b8009919b8e5475bbaa21d1f8b4084736bc738ab43e52eed4d18b1ef7"),
     Replacement("RatchetShipExhaust_EmitParticles__FiUiUiP31RatchetShipExhaust_JointStoragef", 0x01E6E680, 0x01E6E748,
-                "89dfd0bdfda3bd843a9d80cdc6ada5acf7521160c8c48a7e62114b158ada64cf",
+                "dd98ba8d9713810235ebd44f078c69597619c820710a5289bc24dfc5e0ba2fb6",
                 "5c4c3e2c54237384d6cb892e9686b51987973456baf26f870381f05dd3715669"),
     Replacement("func_01E70228", 0x01E70228, 0x01E70260,
                 "bda1a27931453a36207a206bdf73abb92e04164ebd0de6d6942f94bc142b1f40",
@@ -2477,8 +2481,8 @@ REPLACEMENTS = (
                 "80d16071b3292df8355b74b1af02b3eb260a03186b7b195d46a30e08d9c97266",
                 "e0715ed77400f68512e1cea86eb7eb7b6d60b1157d37b951fdded0174b9d0123"),
     Replacement("TJZIP_ParseDictionaryCode__FPPUcT0PUi", 0x01E8D3D0, 0x01E8D780,
-                "04b9b10076daed0c002029c60c349dc94d951ab863c221190c965b2482d5ca33",
-                "614735b0134dd99b0affe108e104e52518a76a0d702a6dfda4620e1373f51d17"),
+                "39d918123e6b649fc5a4e265fd0209237ec1f6e420c077bd3c3062a1e9f64834",
+                "3f46adca5d7a500d1be12dd5e763a4f4f901cfdb9a04b1c69691f36aad9d20ed"),
     Replacement("TJZIP_ParseRawDataBlock__FPPUcT0PUi", 0x01E8D780, 0x01E8D940,
                 "fda004f960d9023531d761fb0d4ab4e86bf1e5ca8761152c4bf11a0a4d15ad2d",
                 "1ba91d858faf24aba14405418f35139c413182bb040c7a71448d4602ed1e9141"),
@@ -4720,6 +4724,10 @@ REPLACEMENTS = (
 
 # Addresses measured in the existing one-function linker witnesses.
 LINKER_SYMBOLS = (
+    "func_10C5C0 = 0x01E6E680;",
+    "D_00217140 = 0x01F1F650;",
+    "D_00206D88 = 0x01EF5CF8;",
+    "D_00206D84 = 0x01EF5CF4;",
     "ClankTransExhaust_EmitParticles__FiUiUiff = 0x01E706B8;",
     "SkyboardTransExhaust_EmitParticles__FiUiUiff = 0x01E72508;",
     "D_01F1E948 = 0x01F1E948;",

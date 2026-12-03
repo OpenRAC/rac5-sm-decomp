@@ -1766,7 +1766,7 @@ src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c  as=ps2eeas
 src/boot/main.c  gnu-ee-trial -O2 -G0
 src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
 src/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
-nonmatching/boot/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c  gnu-ee-trial -O2 -G0
+src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c  gnu-ee-trial -O2 -G0
 src/levels/03_kalidon/LEVEL_03_1970F0.c  -fno-gcse
 src/levels/15_giant_clank_metalis/LEVEL_15_107C20.c  -mno-check-zero-division
 src/boot/ps2fioReadFileToBuffer.c  sdk991111sq -O2 -G0

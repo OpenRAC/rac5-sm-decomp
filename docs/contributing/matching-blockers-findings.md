@@ -4556,3 +4556,17 @@ change only records the observed loop-pass/CSE diagnosis; its C is unchanged.
 Complete-program integration, boundary/type review and explicit promotion
 remain separate work. No complete boot reconstruction was rerun for this
 retention-only change; the qualified accepted boot inputs are unchanged.
+
+### Shared USA dictionary and ship-exhaust bodies (3 December 2026)
+
+The [TJZIP dictionary decoder](../../src/levels/shared/TJZIP_ParseDictionaryCode__FPPUcT0PUi.c) uses the pinned GNU route.
+The twenty accepted raw-data decoders identify the callback, its cursor and
+the signature table in their own modules. The callback returns a pointer in
+both decoders. Recompiling the raw-data controls with that declaration
+preserves their original object hashes.
+
+The [ship-exhaust update](../../src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c) uses the pinned GNU EE trial
+route. Its eight level placements preserve the named `sqrtf` and `memset`
+imports and call the accepted emission overload in each module. The overload
+declarations agree on the joint layout and the existing objects retain their
+hashes. Each shared source also links into the pinned USA boot.

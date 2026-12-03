@@ -1,19 +1,8 @@
-/* 0x01E8D3D0 -- Parse one TJZIP dictionary code: read a two- to six-byte
- * header from the source stream (each byte read runs the read-callback check),
- * decode the copy length, back-reference distance and trailing literal count,
- * then copy len bytes from dst - distance to the destination while updating
- * the CRC. Returns the literal count (0-3) for the caller. Observed body 940
- * bytes (0x01E8D3D0-0x01E8D77C) followed by one zero alignment word inside the
- * 944-byte interval. Measured 28 November 2026: FULL_EXACT for the 940-byte
- * body under the default pinned route and gnu-ee-trial. The third byte of the
- * 0xC0 form needs its own variable; sharing it with the 0xE0 form lets it
- * coalesce with the distance register. */
-
 typedef unsigned char u8;
 
-extern u8 *(*g_pCallback)(u8 *lim);
-extern u8 *g_pCallbackAt;
-extern unsigned g_signatureTable[];
+extern u8 *(*g_pCallback)(u8 *lim) __asm__("D_00206D84");
+extern u8 *g_pCallbackAt __asm__("D_00206D88");
+extern unsigned g_signatureTable[] __asm__("D_00217140");
 
 unsigned TJZIP_ParseDictionaryCode__FPPUcT0PUi(u8 **src, u8 **dst, unsigned *crc)
 {

@@ -92,7 +92,9 @@ class CompileBootTrialTests(unittest.TestCase):
                          set(boot_c_campaign.ACCEPTED_SOURCES))
         shared = {"sn_reg_frame", "sn_dereg_frame", "__default_terminate",
                   "terminate__Fv", "__default_unexpected__Fv", "unexpected__Fv", "func_01E7BBE0",
-                  "MATERIAL_RegisterForUpdate__FP12Material_PS2"}
+                  "MATERIAL_RegisterForUpdate__FP12Material_PS2",
+                  "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
+                  "TJZIP_ParseDictionaryCode__FPPUcT0PUi"}
         self.assertEqual(source_path("Exit"), ROOT / "src/boot/kernel_exit.c")
         self.assertEqual(source_path("exit"), ROOT / "src/boot/exit.c")
         self.assertNotEqual(boot_c_campaign.artifact_stem("Exit").casefold(),

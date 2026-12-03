@@ -7344,7 +7344,7 @@ shared	LEVEL_01_10B0D0	function	2004	1	0	1	0	19
 shared	LEVEL_01_10B8A8	function	96	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_10B8A8.c		
 shared	LEVEL_01_10B908	function	2236	1	0	1	0	19			
 shared	LEVEL_01_10C220	function	208	1	1	1	1	8	src/levels/shared/LEVEL_01_10C220.c		
-shared	LEVEL_01_10C2F0	function	720	1	0	1	0	8		RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f	
+shared	LEVEL_01_10C2F0	function	720	1	1	1	1	8	src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c	RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f	
 shared	LEVEL_01_10C5C0	function	196	1	1	1	1	8	src/levels/01_pokitaru/RatchetShipExhaust_EmitParticles__FiUiUiP31RatchetShipExhaust_JointStoragef_LEVEL_01.c	RatchetShipExhaust_EmitParticles__FiUiUiP31RatchetShipExhaust_JointStoragef	
 shared	LEVEL_01_10C688	function	2288	1	0	1	0	8			
 shared	LEVEL_01_10CF78	function	4452	1	0	1	0	8			
@@ -7359,7 +7359,7 @@ shared	LEVEL_01_10F660	function	64	1	1	1	1	19	src/levels/01_pokitaru/MEM_malloc_
 shared	LEVEL_01_10F6A8	function	68	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_10F6A8.c		
 shared	LEVEL_01_10F7D8	function	80	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_10F7D8.c		
 shared	LEVEL_01_10F85C	fragment	16	1	0	0	0	19			
-shared	LEVEL_01_10F870	function	940	1	0	1	0	19		TJZIP_ParseDictionaryCode__FPPUcT0PUi	
+shared	LEVEL_01_10F870	function	940	1	1	1	1	19	src/levels/shared/TJZIP_ParseDictionaryCode__FPPUcT0PUi.c	TJZIP_ParseDictionaryCode__FPPUcT0PUi	
 shared	LEVEL_01_10FC20	function	444	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_10FC20.c	TJZIP_ParseRawDataBlock__FPPUcT0PUi	
 shared	LEVEL_01_10FDE0	function	592	1	0	1	0	19			
 shared	LEVEL_01_110090	function	1280	1	0	1	0	19			SHARED/BOG/bogFile.cpp

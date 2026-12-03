@@ -1108,6 +1108,8 @@
     "src/boot/writeTexPSMT4__FiiiiiiPv.c",
     "src/boot/writeTexPSMT8__FiiiiiiPv.c",
     "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c",
+    "src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c",
+    "src/levels/shared/TJZIP_ParseDictionaryCode__FPPUcT0PUi.c",
     "src/levels/shared/__default_terminate.c",
     "src/levels/shared/__default_unexpected__Fv.c",
     "src/levels/shared/func_01E7BBE0.c",

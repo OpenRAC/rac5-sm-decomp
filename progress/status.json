@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2920,
-    "accepted_c_bytes": 166420,
+    "accepted_c_bytes": 168080,
     "accepted_functions": [
       "_exit",
       "MEMCARD_Idle__Fv",
@@ -173,6 +173,7 @@
       "MCPTRANS_DREAM_StartSound__Fv",
       "func_1E6E288",
       "_GLOBAL_$I$MCP_mcptrans_dream.cppvacaaa",
+      "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
       "RatchetShipExhaust_EmitParticles__FiUiUiP31RatchetShipExhaust_JointStoragef",
       "func_01E70228",
       "_GLOBAL_$I$particles_RatchetShipExhaust.cppcYbaaa",
@@ -406,6 +407,7 @@
       "func_1E8D228",
       "_GLOBAL_$I$SHARED_WAD_wadLoad.cppKFbaaa",
       "SIG_CalcSignature__FPCci",
+      "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
       "TJZIP_ParseRawDataBlock__FPPUcT0PUi",
       "TJZIP_Decompress__FPUcT0UiPUiT0PFPUc_PUc",
       "func_1E8DB90",
@@ -1124,7 +1126,7 @@
       "sn_reg_frame",
       "sn_dereg_frame"
     ],
-    "scoped_code_percent": 33.35738625
+    "scoped_code_percent": 33.69011826
   },
   "levels": {
     "placements": [
@@ -1291,19 +1293,19 @@
     "accepted_frontend_c_bytes": 476,
     "accepted_c_bytes_per_unique_source": 80,
     "accepted_c_bytes_by_placement": 1600,
-    "accepted_level_body_placements": 84360,
-    "accepted_level_body_unique_sources": 66097,
-    "accepted_level_body_placement_bytes": 10595276,
-    "accepted_level_body_unique_source_bytes": 9079712,
-    "accepted_level_body_masked_shape_bytes": 1273968,
-    "accepted_level_body_masked_shape_units": 8419,
+    "accepted_level_body_placements": 84388,
+    "accepted_level_body_unique_sources": 66099,
+    "accepted_level_body_placement_bytes": 10619836,
+    "accepted_level_body_unique_source_bytes": 9081372,
+    "accepted_level_body_masked_shape_bytes": 1275628,
+    "accepted_level_body_masked_shape_units": 8421,
     "level_map_bytes": 4675336,
     "level_map_zero_padding_bytes": 195536,
     "level_map_functions": 13094,
-    "accepted_level_map_bytes": 1273456,
-    "accepted_level_map_functions": 8445,
+    "accepted_level_map_bytes": 1275116,
+    "accepted_level_map_functions": 8447,
     "accepted_level_body_profiles": {
-      "gnu-ee-trial": 4004,
+      "gnu-ee-trial": 4012,
       "gnu-ee-trial-addu-inplace": 4,
       "gnu-ee-trial-arg-clear": 1,
       "gnu-ee-trial-divpad": 2912,
@@ -1313,14 +1315,14 @@
       "gnu-ee-trial-divpad-mulfeed": 15,
       "gnu-ee-trial-move-order": 3,
       "gnu-ee-trial-p2align": 16,
-      "pinned": 75325,
+      "pinned": 75345,
       "sdk991111": 1662,
       "sdk991111sumstore": 17,
       "sdk991111sync": 42
     },
     "accepted_level_body_assembler_profiles": {
       "ee-frozen": 41,
-      "gnu-ee-trial": 83381,
+      "gnu-ee-trial": 83409,
       "ps2eeas": 623,
       "r5900-mfc1": 315
     },
@@ -1503,8 +1505,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1114,
-      "counted_bytes": 166420,
+      "counted_matches": 1116,
+      "counted_bytes": 168080,
       "accepted_functions": [
         "_exit",
         "MEMCARD_Idle__Fv",
@@ -1670,6 +1672,7 @@
         "MCPTRANS_DREAM_StartSound__Fv",
         "func_1E6E288",
         "_GLOBAL_$I$MCP_mcptrans_dream.cppvacaaa",
+        "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
         "RatchetShipExhaust_EmitParticles__FiUiUiP31RatchetShipExhaust_JointStoragef",
         "func_01E70228",
         "_GLOBAL_$I$particles_RatchetShipExhaust.cppcYbaaa",
@@ -1903,6 +1906,7 @@
         "func_1E8D228",
         "_GLOBAL_$I$SHARED_WAD_wadLoad.cppKFbaaa",
         "SIG_CalcSignature__FPCci",
+        "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
         "TJZIP_ParseRawDataBlock__FPPUcT0PUi",
         "TJZIP_Decompress__FPUcT0UiPUiT0PFPUc_PUc",
         "func_1E8DB90",
@@ -2851,15 +2855,15 @@
       },
       "bodies": {
         "table": "config/levels/bodies.tsv",
-        "table_sha256": "74057fde68aa40024bcaff5e2fd552fb73e99304e6217eae1f3a26105a1c827d",
+        "table_sha256": "1dbe9939dad40343e0c9843d81280a8e50b20807af880752003b71e58f4728e5",
         "sources_table": "config/levels/body_sources.tsv",
-        "sources_table_sha256": "1ad59fe5500fa5b350a9e1f5e16fbcfb2bd5364b0aed3f5418d065a74bd13d96",
-        "placements": 84360,
-        "unique_sources": 66097,
-        "placement_bytes": 10595276,
-        "unique_source_bytes": 9079712,
+        "sources_table_sha256": "e208400ebbd57f1c36f7dc0220238aff7eff0c619b18c2fc257297df1bac2244",
+        "placements": 84388,
+        "unique_sources": 66099,
+        "placement_bytes": 10619836,
+        "unique_source_bytes": 9081372,
         "profiles": {
-          "gnu-ee-trial": 4004,
+          "gnu-ee-trial": 4012,
           "gnu-ee-trial-addu-inplace": 4,
           "gnu-ee-trial-arg-clear": 1,
           "gnu-ee-trial-divpad": 2912,
@@ -2869,7 +2873,7 @@
           "gnu-ee-trial-divpad-mulfeed": 15,
           "gnu-ee-trial-move-order": 3,
           "gnu-ee-trial-p2align": 16,
-          "pinned": 75325,
+          "pinned": 75345,
           "sdk991111": 1662,
           "sdk991111sumstore": 17,
           "sdk991111sync": 42
@@ -2892,7 +2896,7 @@
         },
         "assembler_profiles": {
           "ee-frozen": 41,
-          "gnu-ee-trial": 83381,
+          "gnu-ee-trial": 83409,
           "ps2eeas": 623,
           "r5900-mfc1": 315
         },
@@ -2949,10 +2953,10 @@
           "LEVEL_24.REL": "2feea61ac6fc1dd9b6bdb343b4c0cd1cebcce51b9472ebc8b048dcead6f0ca6e"
         },
         "import_identity": {
-          "body_row_sites": 20433,
+          "body_row_sites": 20457,
           "accepted_witness_sites": 24,
           "accepted_witness_placements_checked": 41,
-          "total_sites": 20457,
+          "total_sites": 20481,
           "mismatches": 0
         },
         "switch_tables": {
@@ -2975,11 +2979,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "8f0b0c0e99921694fa319293b2c93f1939f651e1fb8fa2befff6613be140e174",
-    "per_source_cflags": "1fadad1316afb143ef0ef8d564947897e558c40b6e28715721c55a674a7083c3",
+    "compiler_profile": "d9163d881247321ffdfc1d943e2b6ea9ee855970bdb126c35a7b84b17e9821bb",
+    "per_source_cflags": "6316519421970796273727bc6e035f0a4b426da3f7371807705769a59cad64b1",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "7c74a5f5fd9aeebf067467cf224335cfeaf9a946dcf0eda857d2a43e178ae443",
+    "accepted_boot_c_sources_lf": "0570c6600c3864d1afc85e1f714b4e20ba0fe7b32230185301aebb1c40fddb0f",
     "level_compiler_profile": "0192a85f7714522e2ce6de9a7fa41a1e93a057d848e8a912fcbef548a9ed831f",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",
@@ -2991,7 +2995,7 @@
     "level_full_module_flow": "0a153c6a1fec77a20deed23d52846ccb8ce4f65f8349bceaac56ee969d608352",
     "level_split_dedupe": "b3b2a6e5526b06be3b7fbf1405910f3fa42ba48b444301e1ecc1cf847a08bb85",
     "level_shape_scenario": "0b84a17077582c211603f07ef2a0cf8299774270499681112890d513cdc2fe47",
-    "level_accepted_shapes": "c4b99e0f37795b93d375af741309e6f03ac4b45d1f2f1c99cce51a4d34779663",
+    "level_accepted_shapes": "3748ddbe29947d2996b8a82b1126c01af3ee08004fb7471e3e469c7065f04865",
     "boot_zero_padding": "c2f438947f1b011b53339d08d8aadb8c73383e357bdd6f2bba4b0dc9c9aa2e16",
     "level_switch_body": "e5332627ffa1817ffa79178b85cd03a885c13eeb9721fbe1728d99330c32b0d3",
     "level_context_translation": "b22efea1dc6ee0d0e5661dab312042028fe6c8a213c6f7f260bd4ce00b4eac89",

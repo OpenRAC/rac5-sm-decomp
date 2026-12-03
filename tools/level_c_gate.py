@@ -599,9 +599,10 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         assembler, as_flags = select_body_assembler(
             row["as"], args.gnu_as, extra_as, level_profile)
         entry = cflags.for_source(per_source, source)
-        shared_boot_route = (source_path in FRAME_SOURCES.values()
+        boot_sources = base_profile.get("accepted_sources", ())
+        shared_boot_route = ((source_path in FRAME_SOURCES.values() or source_path in boot_sources)
                              and entry.compiler == profile and row["as"] == BODY_ASSEMBLER)
-        shared_boot_assembler = (source_path in base_profile.get("accepted_sources", ())
+        shared_boot_assembler = (source_path in boot_sources
                                  and entry.compiler == profile and entry.assembler == row["as"])
         if ((not entry.pinned and not shared_boot_route and not shared_boot_assembler)
                 or (not entry.assembler_pinned and not shared_boot_assembler)):
