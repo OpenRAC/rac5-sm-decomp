@@ -10323,7 +10323,7 @@ shared	LEVEL_07_1DC900	function	148	1	1	1	1	3	src/levels/07_dreamtime/LEVEL_07_1
 shared	LEVEL_07_1DC998	function	32	1	1	1	1	3	src/levels/shared/LEVEL_07_1DC998.c		
 shared	LEVEL_07_1DC9B8	function	348	1	0	1	0	3			
 shared	LEVEL_07_1F8B68	function	1904	1	0	1	0	2			
-shared	LEVEL_08_001580	function	16	1	0	1	0	2			
+shared	LEVEL_08_001580	function	16	1	1	1	1	2	src/levels/shared/LEVEL_08_001580.c		
 shared	LEVEL_08_017B90	function	28	1	1	1	1	2	src/levels/08_dayni_moon/LEVEL_08_017B90.c		
 shared	LEVEL_08_03A160	function	508	1	0	1	0	2			CORE/Lightweight/LW_Model.cpp
 shared	LEVEL_08_03A360	function	68	1	1	1	1	2	src/levels/08_dayni_moon/CORE/Lightweight/LW_Model/LEVEL_08_03A360.c		CORE/Lightweight/LW_Model.cpp

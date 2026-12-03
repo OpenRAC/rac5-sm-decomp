@@ -170,3 +170,4 @@ LEVEL_19.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E4090	LEVEL_16.REL	src/lev
 LEVEL_19.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E7A80	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/19_multiplayer_04/LEVEL_19_032E38.c	D_001E7C00
 LEVEL_20.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E4090	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/20_multiplayer_lobby/LEVEL_20_02DE90.c	D_0013BA10
 LEVEL_20.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E7A80	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/20_multiplayer_lobby/LEVEL_20_02DE90.c	D_0013F400
+LEVEL_10.REL	src/levels/shared/LEVEL_08_001580.c	D_00237DC8	LEVEL_08.REL	src/levels/08_dayni_moon/CAMERA_SetSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv_LEVEL_08.c	src/levels/10_quodrona/CAMERA_SetSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv_LEVEL_10.c	D_001F8248

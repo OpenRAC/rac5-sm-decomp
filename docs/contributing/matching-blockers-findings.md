@@ -329,6 +329,25 @@ four additional modules. Seven out of 28 call bindings have potential
 accepted control pairs; the other 21 still need corroboration for the strict
 resolver. Neither the isolated links nor the control search qualify it.
 
+#### USA camera getter and retained local-binding cases
+
+The 16-byte getter at LEVEL_08:001580 and LEVEL_10:001310 returns the float
+at camera offset 0x108. Both retail callers consume a float result. The
+accepted camera setters independently identify the holder in each module.
+The same pinned object reproduces both placements in the strict build.
+
+LEVEL_01:028290 has 20 exact standalone links using reviewed calls and data.
+Changing the result declaration to long long preserves 47 of 56 affected
+caller objects. The remaining nine Quodrona users use the result as a table
+index and gain narrowing instructions. The word-return alternatives tested
+for the callee are 52 or 64 bytes instead of 68. This stays a retained source
+pending an interface that reproduces the callee and the callers together.
+
+FRONTEND:0140E0 was recovered as retained C. The 44-byte dialog wrapper links
+at all 21 measured placements with explicit local targets. The strict
+shared-source build still requires independent accepted controls for those
+call bindings. The following 12-byte interval was excluded from the claim.
+
 ### Blocker 15
 
 The initial route comparison below describes its measured sample. Current routes are per source, including boot objects using Ps2EeAs.
