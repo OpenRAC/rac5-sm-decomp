@@ -365,6 +365,25 @@ struct and array forms produced 100 bytes and first differed at +0x08.
 The second handle's independent retail reader is outside the accepted C
 set. The retained source keeps the two separately measured slots.
 
+#### USA level constructor registration wrappers
+
+The registration-table entries represented by LEVEL_15:0753B0, 0A4B70,
+and 0BBC68 have 20 independently checked level placements each. The loader
+reaches them through relocated table pointers. For each role, two distinct
+neighboring registrations and the sequence between them agree through all
+20 level tables. The frontend does not have the same registration context.
+
+Each 32-byte wrapper calls its local 56-byte initializer with startup
+selector 1 and priority 0xFFFF. The original code tests the selector as
+an integer flag. The initializer controls now use that interface. Of the
+57 recompiled initializer objects, 49 retained their full hashes and
+eight retained their instructions and relocations with an updated local
+function label. Those labels are outside the exported symbol table.
+
+The shared wrappers link all 60 placements using checked local calls.
+The full pinned USA reconstruction validates all 21 modules and the
+existing named import identities.
+
 ### Blocker 15
 
 The initial route comparison below describes its measured sample. Current routes are per source, including boot objects using Ps2EeAs.

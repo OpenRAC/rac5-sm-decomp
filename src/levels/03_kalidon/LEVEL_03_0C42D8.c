@@ -1,6 +1,4 @@
-/* LEVEL_03:0C42D8 -- remet a zero l'enregistrement global D_00344130
-   (trois mots et un flottant) quand le 2e argument vaut 0xFFFF et que le 1er
-   n'est pas nul. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
     int a;
     int b;
@@ -10,16 +8,12 @@ typedef struct {
 
 extern Rec D_00344130;
 
-void func_0C42D8(int a0, int a1)
+void func_0C42D8(int initialize, int priority)
 {
-    Rec *p;
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
-            p = &D_00344130;
-            *(int *)&D_00344130 = 0;
-            p->d = 1.0f;
-            p->c = 0;
-            p->b = 0;
-        }
+    if (priority == 0xFFFF && initialize != 0) {
+        D_00344130.a = 0;
+        D_00344130.d = 1.0f;
+        D_00344130.c = 0;
+        D_00344130.b = 0;
     }
 }

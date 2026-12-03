@@ -1,5 +1,4 @@
-/* LEVEL_10.REL:0x091828 -- resets the shared record: three zero words and a
-   float set to one, when the tag matches and the caller asked for it. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
     int f_00;
     int f_04;
@@ -7,16 +6,16 @@ typedef struct {
     float f_0C;
 } Rec;
 
-extern Rec D_reset __asm__("D_293580");
+extern Rec D_293580;
 
-void func_091828(int a0, int a1)
+void func_091828(int initialize, int priority)
 {
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
-            D_reset.f_00 = 0;
-            D_reset.f_0C = 1.0f;
-            D_reset.f_08 = 0;
-            D_reset.f_04 = 0;
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
+            D_293580.f_00 = 0;
+            D_293580.f_04 = 0;
+            D_293580.f_08 = 0;
+            D_293580.f_0C = 1.0f;
         }
     }
 }

@@ -1,24 +1,21 @@
-/* LEVEL_03:0x0910E8 -- remet l'enregistrement global a zero quand l'appelant
-   fournit l'index 0xFFFF et un pointeur non nul.
-
-   Ordre des magasins retail : +0x00, +0x0C, +0x04, +0x08 (rotation de
-   l'ordre source f00, f0C, f08, f04). */
-
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
-    int f00;
-    int f04;
-    int f08;
-    float f0C;
+    int f_00;
+    int f_04;
+    int f_08;
+    float f_0C;
 } Rec;
 
 extern Rec D_002A5000;
 
-void func_0910E8(int a0, int a1)
+void func_0910E8(int initialize, int priority)
 {
-    if (a1 == 0xFFFF && a0 != 0) {
-        D_002A5000.f00 = 0;
-        D_002A5000.f0C = 1.0f;
-        D_002A5000.f08 = 0;
-        D_002A5000.f04 = 0;
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
+            D_002A5000.f_00 = 0;
+            D_002A5000.f_04 = 0;
+            D_002A5000.f_08 = 0;
+            D_002A5000.f_0C = 1.0f;
+        }
     }
 }

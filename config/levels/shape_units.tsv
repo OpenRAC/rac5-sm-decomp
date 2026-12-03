@@ -4420,7 +4420,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 shared	FRONTEND_000120	function	32	1	1	1	1	20	src/levels/frontend/CAMERA_SetCurrentCamera__FUi_FRONTEND.c	CAMERA_SetCurrentCamera__FUi	
 shared	FRONTEND_000178	function	12	22	22	22	22	20	src/levels/frontend/FRONTEND_000178.c		
 shared	FRONTEND_0002F8	function	56	417	417	417	417	20	src/levels/frontend/FRONTEND_0002F8.c		
-shared	FRONTEND_000330	function	32	490	462	490	462	20	src/levels/frontend/FRONTEND_000330.c		
+shared	FRONTEND_000330	function	32	490	465	490	465	20	src/levels/frontend/FRONTEND_000330.c		
 shared	FRONTEND_000350	function	160	1	1	1	1	20	src/levels/frontend/FRONTEND_000350.c		
 shared	FRONTEND_0003F0	function	36	1	1	1	1	20	src/levels/frontend/FRONTEND_0003F0.c		
 shared	FRONTEND_000418	function	92	1	1	1	1	20	src/levels/frontend/FRONTEND_000418.c		

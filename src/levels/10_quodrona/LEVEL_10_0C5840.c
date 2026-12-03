@@ -1,21 +1,19 @@
-/* LEVEL_10.REL @ 0x0C5840 — 56 octets, swc1 */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
-    int f00;
-    int f04;
-    int f08;
-    float f0C;
+    int a;
+    int b;
+    int c;
+    float d;
 } Rec;
 
 extern Rec D_003326B0;
 
-void func_0C5840(int a0, int a1)
+void func_0C5840(int initialize, int priority)
 {
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
-            D_003326B0.f00 = 0;
-            D_003326B0.f0C = 1.0f;
-            D_003326B0.f08 = 0;
-            D_003326B0.f04 = 0;
-        }
+    if (priority == 0xFFFF && initialize != 0) {
+        D_003326B0.a = 0;
+        D_003326B0.d = 1.0f;
+        D_003326B0.c = 0;
+        D_003326B0.b = 0;
     }
 }
