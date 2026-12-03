@@ -15,6 +15,8 @@
 #   gnu-ee-trial-divpad
 #                 its cc1: the archive + 0000 + 0001 + patches/0002-rac5-div-pad.patch
 #                 + patches/0003-rac5-upstream-saves-divpad.patch
+#   gnu-ee-trial-divpad-mulfeed
+#                 its cc1: gnu-ee-trial-divpad with 0010-rac5-divpad-mulfeed.patch
 #   gnu-ee-trial-divpad-blockmove
 #                 its cc1: gnu-ee-trial-divpad + patches/0004-rac5-blockmove-loopcount.patch
 #   r5900-mfc1    the level assembler of the same name: the archive + 0000
@@ -52,7 +54,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove r5900-mfc1
+ALL="pinned span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -240,6 +242,14 @@ SUMS
       sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed \
         's|^ff5708db[0-9a-f]*  |06428491afd23d48c90d37bba68ef3bdb496d3073ce76437f66c2619406998e0  |')"
     fi
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-divpad-mulfeed)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0002-rac5-div-pad.patch" "$P/0003-rac5-upstream-saves-divpad.patch" "$P/0010-rac5-divpad-mulfeed.patch"
+    sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed \
+      's|^ff5708db[0-9a-f]*  |9ca648f39ccc90d5c58dc3a7794b24ba9877b1e8b8325a48ad42f24e1efb0fc8  |')"
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;

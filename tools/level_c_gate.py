@@ -53,7 +53,8 @@ WORD = struct.Struct("<I")
 BODY_HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
 BODY_PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-divpad",
-                 "gnu-ee-trial-divpad-blockmove", "sdk991111", "sdk991111sync")
+                 "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-mulfeed",
+                 "sdk991111", "sdk991111sync")
 BODY_ASSEMBLER = "gnu-ee-trial"
 LOCAL_LIBCALL_FORMAT = "# format: rac5-local-libcall-v1"
 LOCAL_LIBCALL_HEADER = ["module", "source", "object_sha256", "symbol",

@@ -30,7 +30,8 @@ OWN_GATE_SOURCES = {"src/levels/frontend/func_00002F80.c",
 HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
 PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-divpad",
-            "gnu-ee-trial-divpad-blockmove", "sdk991111", "sdk991111sync")
+            "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-mulfeed",
+                 "sdk991111", "sdk991111sync")
 
 
 def records(path: Path) -> list[dict[str, str]]:

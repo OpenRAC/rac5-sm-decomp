@@ -1106,6 +1106,21 @@ The corresponding level placements were already accepted. The boot
 build now links these four reviewed placements and reproduces the
 complete USA ELF.
 
+### USA level field-of-view conversion
+
+The 140-byte field-of-view calculation has fifteen measured placements.
+It converts the vertical angle through the aspect ratio to a horizontal
+angle. The tanf, atan2f and aspect-ratio references retain their
+named import identities. Five multiplayer modules already have a
+120-byte implementation using a different rounding sequence.
+
+The opt-in gnu-ee-trial-divpad-mulfeed compiler profile preserves the
+two padding words before the first division and emits one after the
+adjacent single-precision multiply feeding the second dividend. Tests
+of an independent division and a multiply feeding the divisor retain
+the original padding and object hashes. The profile is selected for
+this measured source. All 21 USA modules link exactly.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
