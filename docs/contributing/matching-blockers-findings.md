@@ -146,15 +146,22 @@ and [syscall catalogue](https://github.com/ps2dev/ps2sdk/blob/af212628b7a3b4f719
 document the nonreturn contract and service number. The verifier checks
 the game's syscall entry and follows only byte-verified direct
 transfers with no returning path. This covers `abort`, `__assert` and
-`__default_terminate`. The two configurable indirect handlers still
-need separate target evidence.
+`__default_terminate`. The two configurable handlers load distinct
+runtime slots and call the loaded pointer. The accepted setters and the
+relocated initial handlers identify each slot. The
+[1997 WG21 working paper](https://www.open-std.org/jtc1/sc22/wg21/docs/wp/html/nov97-2/lib-support.html)
+specifies that these callbacks have no normal return. The verifier checks
+the initial termination chain, the compiler's slot relocations, and
+the final indirect transfer. The slots remain writable by their setters.
 
-The default termination handler shares one C source between the boot
-and the 21 USA level modules. Each level body's start is backed by a
+The two indirect entries and both default handlers each share one C
+source between the boot and the 21 USA level modules. Each level body's start is backed by a
 packed pointer and its final call retains the named abort import. The
 following accepted function independently bounds the 16-byte handler.
 Continuing function prefixes that share its instruction shape have
-separate extents. The kernel wrapper uses the artifact stem
+separate extents. For the indirect entries, the level manifest binds
+each packed load to the same slot as its accepted setter. The default
+unexpected handler links its final call to the local terminate entry. The kernel wrapper uses the artifact stem
 `kernel_exit` so its files can coexist with libc's `exit` on Windows.
 Its ELF symbol remains `Exit`.
 

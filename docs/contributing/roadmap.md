@@ -52,7 +52,7 @@
    file exactly from the linked load image and numeric metadata.
    The [boot gate](../gates/boot-trial-gate.md) now rebuilds all C objects from
    SHA-pinned local tools and checks the complete load image reproducibly.
-   1,087 reviewed boot placements are accepted under this limited profile;
+   1,090 reviewed boot placements are accepted under this limited profile;
    level programs and the original compiler identity remain open.
    The [VU overlay audit](../build/dvp-overlays.md) privately reproduces the 31 DVP
    sections while preserving the exact load segment. An older direct SN-linker
@@ -97,8 +97,8 @@
    accepted 16-byte boot placement. The
    [level C gate](../gates/level-c-witness.md) accepts two authored C functions,
    8 and 72 bytes, at twenty level placements, plus a 476-byte frontend
-   initializer. Separately, the level-body table accepts 83,716 placements
-   carried by 65,707 sources. Other functions still need reviewed
+   initializer. Separately, the level-body table accepts 83,779 placements
+   carried by 65,710 sources. Other functions still need reviewed
    boundaries, compiler profiles and placement
    checks. The [scoped progress snapshot](../../progress/README.md) records
    measured status without publishing a premature game-wide percentage.

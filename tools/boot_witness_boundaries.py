@@ -18,9 +18,10 @@ from collections import defaultdict
 from pathlib import Path
 
 from boot_assembly import ROOT, TEXT_SIZE, TEXT_START, text_words
-from boot_c_campaign import REPLACEMENTS, terminal_address
+from boot_c_campaign import LINKER_SYMBOLS, REPLACEMENTS, terminal_address
 from compare_boot_slice import compare
 from elf import inspect_elf, read_global_functions
+from exception_handlers import HANDLERS, dispatch_slot, setter_slot
 from level_called_boundaries import closed_return_body
 
 OUTPUT = ROOT / "config/boot/witness_boundaries.tsv"
@@ -157,7 +158,8 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     candidate = inspect_elf(linked)
     reference_load = next(item for item in reference["programs"] if item["type"] == 1)
     candidate_load = next(item for item in candidate["programs"] if item["type"] == 1)
-    reference_raw = boot.read_bytes()[reference_load["file_offset"]:
+    reference_image = boot.read_bytes()
+    reference_raw = reference_image[reference_load["file_offset"]:
                                       reference_load["file_offset"] + reference_load["file_size"]]
     candidate_raw = linked.read_bytes()[candidate_load["file_offset"]:
                                         candidate_load["file_offset"] + candidate_load["file_size"]]
@@ -179,7 +181,11 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     bounds = label_bounds()
     label_starts = {start for start, _end in bounds.values()}
     code = struct.pack(f"<{len(words)}I", *words)
-    reviewed = {item.name: item for item in REPLACEMENTS if item.terminal_jump or item.terminal_call}
+    reviewed = {item.name: item for item in REPLACEMENTS
+                if item.terminal_jump or item.terminal_call or item.terminal_handler}
+    data = next(section for section in reference["sections"] if section["name"] == ".data")
+    data_start = int(data["virtual_address"], 16)
+    assignments = dict(line.rstrip(";").split(" = ") for line in LINKER_SYMBOLS)
     functions = read_global_functions(linked) if reviewed else {}
     no_return_targets: set[int] = set()
     forwards: dict[int, int] = {}
@@ -193,24 +199,41 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
             raise ValueError(f"invalid witness body extent: {name}")
         owner = reviewed.get(name)
         if owner is not None:
-            target_name = owner.terminal_call or owner.terminal_jump
-            target = terminal_address(owner, target_name)
-            if (target != bounds.get(target_name, (None,))[0]
-                    and target != functions.get(target_name, (None,))[0]):
-                raise ValueError(f"terminal transfer target has no independent entry: {name}")
-            flow = closed_return_body(code, TEXT_START, address, body_end, decoder,
-                                      terminal_target=target, terminal_call=owner.terminal_call is not None)
             if (address != owner.start or next_label != owner.end
                     or (name not in bounds and not any(
                         not address <= site < next_label for site in calls.get(address, ())))
                     or any(not address <= site < body_end
-                           for at in range(address + 4, body_end, 4) for site in edges.get(at, ()))
-                    or not flow["closed"] or flow["reachable_words"] != size // 4):
+                           for at in range(address + 4, body_end, 4) for site in edges.get(at, ()))):
                 raise ValueError(f"unsupported reviewed terminal transfer boundary: {name}")
-            if not flow.get("return"):
-                forwards[address] = target
-            if owner.terminal_call is not None:
-                no_return_targets.add(target)
+            if owner.terminal_handler is not None:
+                contract = HANDLERS[name]
+                slot = int(assignments[contract.slot], 16)
+                setter, setter_end = bounds[contract.setter]
+                initial, _ = bounds[contract.default]
+                offset = slot - data_start
+                if (not 0 <= offset <= data["size"] - 4
+                        or dispatch_slot(code[address - TEXT_START:body_end - TEXT_START]) != slot
+                        or setter_slot(code[setter - TEXT_START:setter_end - TEXT_START]) != slot
+                        or struct.unpack_from("<I", reference_image, data["file_offset"] + offset)[0] != initial):
+                    raise ValueError(f"boot handler slot or initial target differs: {name}")
+                # The setter can install any conforming handler. The initial
+                # chain corroborates the C++ contract without freezing the slot.
+                forwards[address] = initial
+                no_return_targets.add(address)
+            else:
+                target_name = owner.terminal_call or owner.terminal_jump
+                target = terminal_address(owner, target_name)
+                if (target != bounds.get(target_name, (None,))[0]
+                        and target != functions.get(target_name, (None,))[0]):
+                    raise ValueError(f"terminal transfer target has no independent entry: {name}")
+                flow = closed_return_body(code, TEXT_START, address, body_end, decoder,
+                                          terminal_target=target, terminal_call=owner.terminal_call is not None)
+                if not flow["closed"] or flow["reachable_words"] != size // 4:
+                    raise ValueError(f"unsupported reviewed terminal transfer flow: {name}")
+                if not flow.get("return"):
+                    forwards[address] = target
+                if owner.terminal_call is not None:
+                    no_return_targets.add(target)
         if name in bounds:
             label_start, label_next = bounds[name]
             if address != label_start:
