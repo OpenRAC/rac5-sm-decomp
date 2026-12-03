@@ -411,6 +411,27 @@ at all 21 measured placements with explicit local targets. The strict
 shared-source build still requires independent accepted controls for those
 call bindings. The following 12-byte interval was excluded from the claim.
 
+#### USA skyboard object checks
+
+The [Kalidon](../../src/levels/22_skyboard_kalidon/LEVEL_22_052938.c)
+and [Challax](../../src/levels/23_skyboard_challax/LEVEL_23_056468.c) checks report whether the stored
+skyboard object pointer is present. Their callers consult the pointer when
+the timer has reached the same state. The accepted consumers read the
+object from offset `0x168` in each stage's corresponding global block.
+The GNU EE profile reproduces the 16-byte body at both local addresses.
+
+The [aspect-ratio setter](../../nonmatching/levels/LEVEL_03_034888.c) links
+56 bytes against the 52-byte retail body with the existing division-padding
+profile. The difference is one padding word before the second division.
+GNU EE, the frozen assembler, the MFC1 variant and SN preserve that same
+difference. Reopen after measuring the adjacent divisor-load case.
+
+The [draw callback registration](../../nonmatching/levels/LEVEL_02_0A0DD0.c)
+links 84 bytes against the 104-byte retail body. The pinned compiler
+reuses the layer offset across accesses. Six pass and optimization
+variants preserved the discrepancy or produced a larger one. Reopen
+after recovering the original layer references and callback interface.
+
 #### USA gadget record lookup
 
 The [84-byte lookup](../../src/levels/shared/LEVEL_02_025030.c) validates the gadget slot and table
