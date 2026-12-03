@@ -32,7 +32,7 @@ SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
 PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-divpad",
             "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
             "gnu-ee-trial-move-order", "gnu-ee-trial-arg-clear", "gnu-ee-trial-p2align",
-                 "sdk991111", "sdk991111sync")
+                 "sdk991111", "sdk991111sumstore", "sdk991111sync")
 
 
 def records(path: Path) -> list[dict[str, str]]:

@@ -462,6 +462,15 @@ object hashes. The 104-byte projection setter is a counterexample for
 using this new rule outside the measured pair and keeps its loadfeed
 profile.
 
+The [triangle centroid](../../src/levels/shared/LEVEL_01_08FF60.c) uses one SDK profile
+at seventeen USA placements. The standard SDK route links 140 bytes.
+The opt-in sumstore route inserts one padding instruction before
+the third division, where an independent floating-point store separates
+the two additions feeding the dividend. Independent divisions,
+uninterrupted additions, and stores outside the measured chain keep
+the SDK object hashes. The caller with typed pointer declarations uses
+the same pointer-to-buffer interface as the shared C body.
+
 The [draw callback registration](../../nonmatching/levels/LEVEL_02_0A0DD0.c)
 links 84 bytes against the 104-byte retail body. The pinned compiler
 reuses the layer offset across accesses. Six pass and optimization

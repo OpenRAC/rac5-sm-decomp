@@ -69,7 +69,7 @@ extern Mat D_0022CD40;
 extern Entry D_00246BF8[];
 
 extern void func_0EEF30(char *emit, int a, int b, int c, int d, float f0, float f1, float f2);
-extern void func_096630(float *a, float *b, int n);
+extern void func_096630(void *a, void *b, int n);
 extern int func_088610(Vec4 *a, Vec4 *b, void *link);
 extern void func_09BC40(Entry *e, Node *n, Vec4 *a, Vec4 *b, unsigned int fl);
 
