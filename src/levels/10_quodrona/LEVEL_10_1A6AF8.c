@@ -19,7 +19,8 @@ struct Res {
     struct Inner *in;
 };
 extern struct Tab *D_0020F9F0;
-extern struct Res *func_07CB88(struct Ent *e, unsigned int tag, int key, int n);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern void func_1A6D00(struct Res *r, int a);
 
 static inline struct Ent *FindEntry(struct Tab *t, unsigned int tag)
@@ -40,7 +41,7 @@ struct Res *func_1A6AF8(int key, int val, float scale, int flag)
     if (e == 0)
         r = 0;
     else
-        r = func_07CB88(e, 0xF1932263, key, 0xFF);
+        r = func_07CB88(e, 0xF1932263, (const void *)(unsigned int)key, 0xFF);
     if (r != 0) {
         in = r->in;
         in->val = val;

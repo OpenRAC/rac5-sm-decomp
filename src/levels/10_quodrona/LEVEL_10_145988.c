@@ -24,7 +24,8 @@ struct Owner {
     struct Spawn *spawn;
 };
 extern struct Table *D_0020F9F0;
-extern struct Spawn *func_07CB88(struct Entry *e, unsigned a, int b, int c);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern void func_023038(char *sub, int a, int ctx, int b);
 
 static inline struct Entry *FindEntry(struct Table *t, int hash)

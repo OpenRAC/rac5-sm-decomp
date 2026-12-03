@@ -20,7 +20,8 @@ struct Ent {
     int w_54;
 };
 
-struct Ent *func_07CB88(struct Mid *a0, int a1, int a2, int a3);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 void func_0268C0(int a0, int a1, unsigned int a2);
 
 struct Ent *func_169A58(struct Top *a0, int a1, int a2)
@@ -31,7 +32,7 @@ struct Ent *func_169A58(struct Top *a0, int a1, int a2)
 
     s1 = a0->p_40;
     it = (char *)(a0->b_44 * 0x34 + s1->w_04);
-    s0 = func_07CB88(s1, *(int *)(it + 0x20), a1, a2);
+    s0 = func_07CB88(s1, *(unsigned int *)(it + 0x20), (const void *)(unsigned int)a1, a2);
     if (s0 != 0) {
         func_0268C0(s0->w_54, a0->w_54, (unsigned int)s1->w_2C >> 4);
     }

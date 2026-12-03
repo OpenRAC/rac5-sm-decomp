@@ -17,7 +17,8 @@ struct Ret {
 };
 
 extern struct Table *D_0020F9F0;
-extern struct Ret *func_07CB88(struct Elem *e, unsigned int key, int val, int code);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 
 static inline struct Elem *find_elem(struct Table *t, unsigned int key)
 {
@@ -38,7 +39,7 @@ static inline struct Ret *call_found(struct Elem *f, unsigned int key, int val)
     if (f == 0) {
         return 0;
     }
-    return func_07CB88(f, key, val, 0xFF);
+    return func_07CB88(f, key, (const void *)(unsigned int)val, 0xFF);
 }
 
 struct Ret *func_1CE008(int val)

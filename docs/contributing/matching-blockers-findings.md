@@ -891,6 +891,21 @@ The VRAM allocator and initializer agree on the unsigned offset and the 19 unsig
 
 Every recompiled object retains its previous pin. The strict gate reproduces the complete USA boot ELF.
 
+#### USA Quodrona effect factory contract (LEVEL_10)
+
+The object factory at 07CB88 takes a class entry, an unsigned variant key,
+a nullable transform pointer, and a full-width alpha argument. Its result
+is an object pointer or null. The accepted callers now declare the same
+contract. Existing word-valued wrappers explicitly carry the returned
+EE address in a 32-bit word. All 27 revised sources keep their prior object
+pins and reproduce their linked bodies.
+
+The 200-byte effect wrapper at 1BBA10 looks up its class, invokes that
+factory and applies the selected settings and duration after a non-null
+result. It has one corroborated USA placement. The complete pinned level
+gate reproduces all 21 modules, including 20,404 named import sites with
+no mismatches.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)

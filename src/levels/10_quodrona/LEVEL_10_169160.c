@@ -13,7 +13,8 @@ typedef struct Obj10_169160 {
 } Obj10_169160;
 
 extern Obj10_169160 *D_0020F9F0;
-extern int func_07CB88(void *p, unsigned int key, int z, int w);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 
 static inline Entry10_169160 *find_entry(Obj10_169160 *o, unsigned int key) {
     Entry10_169160 *cur;
@@ -35,7 +36,7 @@ int func_169160(void) {
     key = 0x1DFB824B;
     found = find_entry(D_0020F9F0, key);
     if (found != 0) {
-        return func_07CB88(found, key, 0, 0xFF);
+        return (int)(unsigned int)func_07CB88(found, key, 0, 0xFF);
     }
     return 0;
 }

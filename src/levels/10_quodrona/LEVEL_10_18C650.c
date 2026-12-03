@@ -38,7 +38,8 @@ typedef struct {
 extern Table *D_0020F9F0;
 extern char D_00238AF8[][0x68];
 
-extern Obj *func_07CB88(Rec44 *rec, int tag, int a, int b);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern int func_0823F0(Vec3 *lo, Vec3 *hi, int w);
 extern void func_0958E0(char *slot, State *st, Vec3 *lo, Vec3 *hi, unsigned int bits);
 
@@ -84,7 +85,7 @@ Obj *func_18C650(int a)
     if (rec == 0)
         obj = 0;
     else
-        obj = func_07CB88(rec, (int)0xDFD6AB7E, a, 0xFF);
+        obj = func_07CB88(rec, 0xDFD6AB7E, (const void *)(unsigned int)a, 0xFF);
     if (obj == 0)
         return 0;
     st = obj->state;
