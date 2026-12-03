@@ -84213,3 +84213,5 @@ LEVEL_15.REL	0x1214F0	88	src/levels/15_giant_clank_metalis/LEVEL_15_1214F0.c
 LEVEL_21.REL	0x1214F0	88	src/levels/15_giant_clank_metalis/LEVEL_15_1214F0.c
 LEVEL_15.REL	0x0FCA58	104	src/levels/15_giant_clank_metalis/LEVEL_15_0FCA58.c
 LEVEL_21.REL	0x0FCA58	104	src/levels/15_giant_clank_metalis/LEVEL_15_0FCA58.c
+LEVEL_15.REL	0x11D580	44	src/levels/15_giant_clank_metalis/LEVEL_15_11D580.c
+LEVEL_21.REL	0x11D580	44	src/levels/15_giant_clank_metalis/LEVEL_15_11D580.c

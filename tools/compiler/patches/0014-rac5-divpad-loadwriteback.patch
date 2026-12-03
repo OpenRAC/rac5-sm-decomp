@@ -1,0 +1,11 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9282,4 +9282,7 @@
+-              emit_insn_before (gen_nop (), insn);
++              if (!adjacent_divisor_load
++                  || !rtx_equal_p (SET_DEST (PATTERN (insn)),
++                                   XEXP (division, 1)))
++                emit_insn_before (gen_nop (), insn);
+               if (!adjacent_divisor_load)
+                 emit_insn_before (gen_nop (), insn);
+             }

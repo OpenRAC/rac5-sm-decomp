@@ -1429,6 +1429,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-divpad-loadwriteback": {
+      "id": "rac5-level-gnu-ee-trial-divpad-loadwriteback",
+      "provenance": "The gnu-ee-trial-divpad-loadfeed compiler plus 0014-rac5-divpad-loadwriteback.patch. An adjacent single-precision divisor load uses no padding word when the division overwrites that divisor register. Other adjacent divisor loads use one padding word. This profile was built with Debian GCC 12.2.0-14+deb12u1 and is selected only for the 44-byte reciprocal pair.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0014-rac5-divpad-loadwriteback.patch",
+        "sha256_lf": "24b88379c559b95e88774f3cab596209bed05600c20c0b1dd49e93e6a10c95ff"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "1dec2173ca0dc4ce3c855100b1c59ccc64e696232275d7bd501d00f647d9364b"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
