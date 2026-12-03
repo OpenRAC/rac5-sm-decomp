@@ -1,8 +1,5 @@
-/* USA LEVEL_01.REL:0x07C0B8, 140-byte candidate (14 November 2026).
- * Measured gnu-ee-trial-divpad: 8 differing words; first difference at 0x70.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* Convert the vertical field of view to a horizontal field of view.
+ * The aspect ratio is scaled before evaluating the second angle. */
 extern int g_AspectRatioID;
 extern float g_AspectRatioMult;
 extern float tanf(float f0);

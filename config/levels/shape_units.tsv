@@ -6292,7 +6292,7 @@ shared	LEVEL_01_07B460	function	432	1	0	1	0	19
 shared	LEVEL_01_07B610	fragment	20	1	0	0	0	13			
 shared	LEVEL_01_07BFE8	function	68	1	1	1	1	19	src/levels/01_pokitaru/DISPLAY_CommitView__Fv_LEVEL_01.c	DISPLAY_CommitView__Fv	
 shared	LEVEL_01_07C030	function	132	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_07C030.c		
-shared	LEVEL_01_07C0B8	function	140	1	0	1	0	14			
+shared	LEVEL_01_07C0B8	function	140	1	1	1	1	14	src/levels/shared/LEVEL_01_07C0B8.c		
 shared	LEVEL_01_07C398	function	444	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_07C398.c		
 shared	LEVEL_01_07C558	function	248	1	0	1	0	19			
 shared	LEVEL_01_07C670	function	348	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_07C670.c		

@@ -1288,6 +1288,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-divpad-mulfeed": {
+      "id": "rac5-level-gnu-ee-trial-divpad-mulfeed",
+      "provenance": "The gnu-ee-trial-divpad compiler plus 0010-rac5-divpad-mulfeed.patch. After delay-slot scheduling, an adjacent single-precision multiply feeding the dividend uses one padding word. A label or another preceding operation retains the baseline pad. The profile is measured per source and selected only for the 140-byte field-of-view calculation.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0010-rac5-divpad-mulfeed.patch",
+        "sha256_lf": "d7cbe72b4b337c17a333fd5d04b012dd5907e269c79131726fb97e63db4c8fff"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "587541c4d1c5ef05dc0d3772b88d1a2b1781c0e4d6168136a2a8d6223baffabf"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
