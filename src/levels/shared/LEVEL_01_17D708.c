@@ -1,25 +1,14 @@
-/* USA LEVEL_01.REL:0x17D708.
- *
- * Initialize the range and effect records and pass packed texture words to
- * the effect helpers. The 156-byte body links exactly at Pokitaru. Reopen
- * after reviewing the live texture word in the existing 1E6CC0 declaration
- * and identifying independent controls for the placement-local references.
- */
+/* Initialize the effect records from the level texture IDs. */
 typedef struct {
-    float low;
-    float high;
-    float low_squared;
-    float scaled_range;
+    float f_00;
+    float f_04;
+    float f_08;
+    float f_0C;
 } SquaredRange;
 
 typedef struct ColorEffect ColorEffect;
 
-typedef struct {
-    float start[7];
-    unsigned int packed;
-    char pad20[0xC];
-    float values[9];
-} Effect;
+typedef struct TextureEffect Effect;
 
 typedef struct Rec1E7A08 Rec1E7A08;
 
@@ -30,7 +19,7 @@ extern Rec1E7A08 D_00208050;
 extern unsigned int D_00297DC0[];
 
 extern void func_1DFE10(SquaredRange *range);
-extern void func_0FDE28(ColorEffect *effect);
+extern void func_0FDE28(void *effect);
 extern void func_1E6CC0(Effect *effect, unsigned int texture);
 extern void func_1E7A08(Rec1E7A08 *effect, unsigned int texture);
 

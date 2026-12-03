@@ -1,25 +1,22 @@
-/* USA LEVEL_05.REL:0x17E828, 92-byte candidate (14 November 2026).
- * Measured gnu-ee-trial: 6 differing words; first difference at 0x28.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL 05_17E828.
+ * Pinned GNU EE and SN ld link 92 bytes with four differing words,
+ * beginning at +0x28. The typed midpoint helper takes a float output vector and a source pointer. Revisit the order of the loads and the first two stores.
  */
-typedef struct {
-    float x;
-    float y;
-    float z;
-} V3;
+extern void func_07FBB8(float *out, void *source);
 
-extern void func_07FBB8(V3 *out, V3 *in);
-
-void func_17E828(V3 *a0, V3 *a1, V3 *a2)
+void func_17E828(float *first, float *second, void *source)
 {
-    V3 t;
+    float vector[3];
+    float x, y, z;
 
-    func_07FBB8(&t, a2);
-    a0->x = t.x;
-    a0->y = t.y;
-    a0->z = t.z;
-    a1->x = t.x;
-    a1->y = t.y;
-    a1->z = t.z;
+    func_07FBB8(vector, source);
+    x = vector[0];
+    z = vector[2];
+    y = vector[1];
+    first[0] = x;
+    first[1] = y;
+    first[2] = z;
+    second[0] = x;
+    second[1] = y;
+    second[2] = z;
 }

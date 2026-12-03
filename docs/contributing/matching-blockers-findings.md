@@ -4670,3 +4670,18 @@ an integer slot explicitly convert it after the lookup when instruction
 scheduling requires a separate source statement. All 681 corrected sources
 preserve their accepted objects. Pinned GNU EE and SN ld reproduce the full
 148-byte body at all twenty USA placements.
+
+### USA effect record initialization
+
+The [initializer](../../src/levels/shared/LEVEL_01_17D708.c) feeds the local texture IDs into
+the effect records. Its twelve full bodies link exactly with pinned GNU EE
+and SN ld. The envelopes have identical unrelocated code in these modules,
+and accepted callers independently establish each local call target.
+Numbered level callers also establish a nearby anchor for the state
+records, whose displacements agree at every placement. The texture
+helper accepts the observed packed word without changing its object.
+
+The position-copy and effect-wrapper C trials retain their recovered call
+types and the four remaining instruction differences in each body.
+[Position copy](../../nonmatching/levels/LEVEL_05_17E828.c),
+[effect wrapper](../../nonmatching/levels/LEVEL_10_1E0320.c).

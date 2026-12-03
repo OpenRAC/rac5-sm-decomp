@@ -8189,7 +8189,7 @@ shared	LEVEL_01_17D448	function	328	1	0	1	0	12
 shared	LEVEL_01_17D590	function	32	2	2	2	2	12	src/levels/01_pokitaru/LEVEL_01_17D590.c		
 shared	LEVEL_01_17D5D0	function	104	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_17D5D0.c		
 shared	LEVEL_01_17D638	function	208	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_17D638.c		
-shared	LEVEL_01_17D708	function	156	1	0	1	0	12			
+shared	LEVEL_01_17D708	function	156	1	1	1	1	12	src/levels/shared/LEVEL_01_17D708.c		
 shared	LEVEL_01_17D7A8	function	1512	1	0	1	0	12			
 shared	LEVEL_01_17DD90	function	104	1	1	1	1	12	src/levels/01_pokitaru/MOBYS/LaserTracer/LaserTracer/LEVEL_01_17DD90.c		MOBYS/LaserTracer/LaserTracer.cpp
 shared	LEVEL_01_17DE20	function	8	1	1	1	1	12	src/levels/shared/LEVEL_01_17DE20.c		
