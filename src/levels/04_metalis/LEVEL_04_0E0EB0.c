@@ -1,4 +1,4 @@
-/* LEVEL_04:0x0E0EB0 -- resets the level's record and flags it alive. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
     int f_00;
     int f_04;
@@ -8,12 +8,14 @@ typedef struct {
 
 extern Rec D_00347E28;
 
-void func_0E0EB0(int a0, int a1)
+void func_0E0EB0(int initialize, int priority)
 {
-    if (a1 == 0xFFFF && a0 != 0) {
-        D_00347E28.f_00 = 0;
-        D_00347E28.f_04 = 0;
-        D_00347E28.f_08 = 0;
-        D_00347E28.f_0C = 1.0f;
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
+            D_00347E28.f_00 = 0;
+            D_00347E28.f_04 = 0;
+            D_00347E28.f_08 = 0;
+            D_00347E28.f_0C = 1.0f;
+        }
     }
 }

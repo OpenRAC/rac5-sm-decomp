@@ -1,22 +1,19 @@
-/* LEVEL_06.REL:0BEDF0 -- resets the global record D_00316030: three zero words
-   and a float set to one, but only when a1 is 0xFFFF and a0 is not zero. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
-    int f_00;
-    int f_04;
-    int f_08;
-    float f_0C;
+    int a;
+    int b;
+    int c;
+    float d;
 } Rec;
 
 extern Rec D_00316030;
 
-void func_0BEDF0(int a0, int a1)
+void func_0BEDF0(int initialize, int priority)
 {
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
-            D_00316030.f_00 = 0;
-            D_00316030.f_0C = 1.0f;
-            D_00316030.f_08 = 0;
-            D_00316030.f_04 = 0;
-        }
+    if (priority == 0xFFFF && initialize != 0) {
+        D_00316030.a = 0;
+        D_00316030.d = 1.0f;
+        D_00316030.c = 0;
+        D_00316030.b = 0;
     }
 }

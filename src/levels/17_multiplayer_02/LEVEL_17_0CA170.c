@@ -1,5 +1,4 @@
-/* LEVEL_17.REL:0x0CA170 -- resets the playback record D_0026C9A8: three int words
-   cleared and the float slot set to one, when the caller asks for it. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
     int f_00;
     int f_04;
@@ -9,14 +8,14 @@ typedef struct {
 
 extern Rec D_0026C9A8;
 
-void func_0CA170(int a0, int a1)
+void func_0CA170(int initialize, int priority)
 {
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
             D_0026C9A8.f_00 = 0;
-            D_0026C9A8.f_0C = 1.0f;
-            D_0026C9A8.f_08 = 0;
             D_0026C9A8.f_04 = 0;
+            D_0026C9A8.f_08 = 0;
+            D_0026C9A8.f_0C = 1.0f;
         }
     }
 }

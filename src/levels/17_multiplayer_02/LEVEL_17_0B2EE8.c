@@ -1,19 +1,19 @@
-/* LEVEL_17:0x0B2EE8 -- resets the record and flags it alive. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
-    int f_00;
-    int f_04;
-    int f_08;
-    float f_0C;
+    int a;
+    int b;
+    int c;
+    float d;
 } Rec;
 
 extern Rec D_002684F0;
 
-void func_0B2EE8(int a0, int a1)
+void func_0B2EE8(int initialize, int priority)
 {
-    if (a1 == 0xFFFF && a0 != 0) {
-        D_002684F0.f_00 = 0;
-        D_002684F0.f_04 = 0;
-        D_002684F0.f_08 = 0;
-        D_002684F0.f_0C = 1.0f;
+    if (priority == 0xFFFF && initialize != 0) {
+        D_002684F0.a = 0;
+        D_002684F0.d = 1.0f;
+        D_002684F0.c = 0;
+        D_002684F0.b = 0;
     }
 }

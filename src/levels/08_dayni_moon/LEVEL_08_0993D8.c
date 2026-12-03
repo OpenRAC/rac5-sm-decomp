@@ -1,26 +1,21 @@
-/* LEVEL_08.REL:0x0x0993D8 -- reinitialises the level's sixteen-byte record
-   (three ints and a float) and leaves the rest of the object alone.
-   The retail order of the stores is +0, +0xC, +4, +8 and the page of the
-   global is materialised in $v0 while the full address lives in $v1. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
-    int a;
-    int b;
-    int c;
-    float d;
+    int f_00;
+    int f_04;
+    int f_08;
+    float f_0C;
 } Rec;
 
 extern Rec D_002D9400;
 
-void func_0x0993D8(void *a0, int a1)
+void func_0993D8(int initialize, int priority)
 {
-    if (a1 != 0xFFFF) {
-        return;
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
+            D_002D9400.f_00 = 0;
+            D_002D9400.f_04 = 0;
+            D_002D9400.f_08 = 0;
+            D_002D9400.f_0C = 1.0f;
+        }
     }
-    if (a0 == 0) {
-        return;
-    }
-    D_002D9400.a = 0;
-    D_002D9400.d = 1.0f;
-    D_002D9400.c = 0;
-    D_002D9400.b = 0;
 }

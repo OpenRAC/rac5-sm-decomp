@@ -1,23 +1,19 @@
-/* LEVEL_05:0C2A98 -- clears the global record D_00315170 (three
-   words and a float) when the second argument is 0xFFFF and the first one
-   is not null. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
-    int f_00;
-    int f_04;
-    int f_08;
-    float f_0C;
+    int a;
+    int b;
+    int c;
+    float d;
 } Rec;
 
 extern Rec D_00315170;
 
-void func_0C2A98(Rec *a0, int a1)
+void func_0C2A98(int initialize, int priority)
 {
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
-            D_00315170.f_00 = 0;
-            D_00315170.f_04 = 0;
-            D_00315170.f_08 = 0;
-            D_00315170.f_0C = 1.0f;
-        }
+    if (priority == 0xFFFF && initialize != 0) {
+        D_00315170.a = 0;
+        D_00315170.d = 1.0f;
+        D_00315170.c = 0;
+        D_00315170.b = 0;
     }
 }
