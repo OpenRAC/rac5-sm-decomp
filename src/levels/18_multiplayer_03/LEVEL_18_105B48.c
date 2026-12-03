@@ -1,11 +1,9 @@
 typedef struct GDE_Sound GDE_Sound;
-typedef struct WAD_FILE_HEADER WAD_FILE_HEADER;
 
-typedef WAD_FILE_HEADER *(*FindAsset)(int *location_out, unsigned int hash, int type, int location);
+typedef void *(*WadLookup)(int *, unsigned int, int, int);
 
-extern WAD_FILE_HEADER *func_105FE8(int *location_out, unsigned int hash, int type, int location);
-extern GDE_Sound *SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(
-    unsigned int hash, FindAsset find);
+extern void *func_105FE8(int *location, unsigned int signature, int type, int preference);
+extern void *SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(unsigned int id, WadLookup find);
 
 GDE_Sound *func_105B48(unsigned int hash)
 {

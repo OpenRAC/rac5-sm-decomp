@@ -1059,6 +1059,25 @@ five packed words resembling interior EE addresses are inside measured DVP
 overlays. The SNR2 registration holds the function's real entry address.
 All existing objects touched by the interface updates keep their pins.
 
+### USA sound WAD fixup and positional sound
+
+The WAD sound fixup calls the location-aware lookup with a writable location
+word, the signature, the sound asset type and the default location. It
+returns the sound block after checking the WAD version. Its existing
+wrappers keep their original result representation for stored address
+words and use the observed four-argument callback signature.
+
+The positional allocator returns the address of a record and can store it
+through the supplied optional slot. The GDE playback overload forwards the
+integer result from the positional playback routine. The definitions and
+callers use opaque pointers at the shared interface and the corresponding
+record types in the boot implementations.
+
+The reviewed bodies are 152, 132 and 176 bytes. The allocator's alignment
+word is tracked separately. The declaration corrections reproduce all
+171 accepted level caller objects and the nine boot objects. The full
+USA boot ELF and all 21 USA modules reproduce exactly.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
@@ -3063,7 +3082,7 @@ until its source shape changed:
 - [`SND_FindVag`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/SND_FindVag__FPCc.c): a second copy of a failure
   constant at the end of the body, jumped over by the normal return, is a guard that wraps the
   whole body (`if (table != 0) { ...; return found; } return -1;`), not an early return.
-- [`SND_Fixup`](../../nonmatching/boot/SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER.c): the result is cleared before the call that
+- [`SND_Fixup`](../../src/boot/SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER.c): the result is cleared before the call that
   precedes its real assignment, and two adjacent stores are written in the opposite order.
 - [`SND_PauseAtrac`](../../nonmatching/boot/SND_PauseAtrac__Fbi.c) is still 160 compiled bytes
   against 168: retail keeps its refusal path in line and one store out of a delay slot. Fifteen

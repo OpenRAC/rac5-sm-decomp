@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2916,
-    "accepted_c_bytes": 154268,
+    "accepted_c_bytes": 154728,
     "accepted_functions": [
       "MEMCARD_Idle__Fv",
       "MEMCARD_Busy__Fv",
@@ -434,12 +434,15 @@
       "SND_SetGlobalSoundRegister__FUiScUi",
       "SND_SetOutputMode__Fi",
       "SND_Play__FP9GDE_SoundffPP14SND_PositionalUi",
+      "SND_CreatePositionalSound__FPP14SND_Positional",
       "SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_PositionalPC4VEC3bT4ffffffUc",
+      "SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi",
       "SND_StopPositionalSound__FP14SND_Positionalb",
       "SND_PausePositionalSound__FP14SND_Positionalb",
       "SND_PausePositionalSounds__Fb",
       "SND_IsLooping__FPC9GDE_Sound",
       "SND_IsPlaying__FPC14SND_Positional",
+      "SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER",
       "SND_FixupSoundSignatures__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER",
       "SND_ResetSoundTimeStamps__FPUi",
       "SND_FindVag__FPCc",
@@ -1046,7 +1049,7 @@
       "__udivdi3",
       "__umoddi3"
     ],
-    "scoped_code_percent": 30.92162758
+    "scoped_code_percent": 31.01383043
   },
   "levels": {
     "placements": [
@@ -1417,8 +1420,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1036,
-      "counted_bytes": 154268,
+      "counted_matches": 1039,
+      "counted_bytes": 154728,
       "accepted_functions": [
         "MEMCARD_Idle__Fv",
         "MEMCARD_Busy__Fv",
@@ -1845,12 +1848,15 @@
         "SND_SetGlobalSoundRegister__FUiScUi",
         "SND_SetOutputMode__Fi",
         "SND_Play__FP9GDE_SoundffPP14SND_PositionalUi",
+        "SND_CreatePositionalSound__FPP14SND_Positional",
         "SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_PositionalPC4VEC3bT4ffffffUc",
+        "SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi",
         "SND_StopPositionalSound__FP14SND_Positionalb",
         "SND_PausePositionalSound__FP14SND_Positionalb",
         "SND_PausePositionalSounds__Fb",
         "SND_IsLooping__FPC9GDE_Sound",
         "SND_IsPlaying__FPC14SND_Positional",
+        "SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER",
         "SND_FixupSoundSignatures__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER",
         "SND_ResetSoundTimeStamps__FPUi",
         "SND_FindVag__FPCc",
@@ -2689,7 +2695,7 @@
         "table": "config/levels/bodies.tsv",
         "table_sha256": "cc99802d3c78ca9588717ec6747824e0cd321024f3fc75d6baca4dcf4cb7b313",
         "sources_table": "config/levels/body_sources.tsv",
-        "sources_table_sha256": "7ff33c7b97bdc4832824e68953708567e506e1eb1fed9416b72e539bfc42752f",
+        "sources_table_sha256": "cb93dc30bc291f2e18a2ae4f9a29cb859e5174aec848bf891953821a45af220a",
         "placements": 83634,
         "unique_sources": 65700,
         "placement_bytes": 10553140,
@@ -2795,11 +2801,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "d1d931a89f1128a150a009b9efd3ad6bf22874961f135fc3e9f9fb243f42875f",
+    "compiler_profile": "8cb52b914afe0888e9b992a6c2d778d34e6b503de2dc41baa13f86f9f326012c",
     "per_source_cflags": "f2a422a495031f0ab4ad7eb64222777ca0beac2d58cd339b50baab8e6110ccc3",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "a2d7ea4d86ab7d0431e3dfab93c8c23c58d1010b7cab4ecdc6f08a52f0714dc0",
+    "accepted_boot_c_sources_lf": "2fc7c3076cafa60acca36001001431d99079b937d796e3a6a646e4778bae35ec",
     "level_compiler_profile": "2bc2f38caeba3f0802c751b951bfbb41d4b78299137759c1a8723faacbd47203",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",

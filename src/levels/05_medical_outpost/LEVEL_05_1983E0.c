@@ -35,7 +35,7 @@ extern char D_0038E5B0[];
 extern void *D_001F7B00;
 extern unsigned int D_001E3338;
 
-extern void SND_PlayPositionalSound(void *snd, float *pos, float f12, void *out, unsigned int id)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 extern void func_0B57E8(unsigned int index, unsigned int value);
 extern void func_0B56F0(int index, int value);

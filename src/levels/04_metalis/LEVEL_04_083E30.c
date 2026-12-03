@@ -21,7 +21,7 @@ typedef struct Obj {
 extern unsigned int D_0020D138;
 extern int func_029E98(unsigned int bit);
 extern void func_086260(int a0, int *a1);
-extern int SND_CreatePositionalSound__FPP14SND_Positional(Voice **out);
+extern void *SND_CreatePositionalSound__FPP14SND_Positional(void *link);
 extern void SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_PositionalPC4VEC3bT4ffffffUc(
     Voice *v, int sound, Voice **out, float *pos, int b0, int b1,
     float f0, float f1, float f2, float f3, float f4, float f5, unsigned char c);

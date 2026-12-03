@@ -4,7 +4,7 @@ typedef struct { char pad_00[0x30]; float pos[3]; char pad_3C[0x58 - 0x3C]; Stat
 
 extern void *D_001B11EC;
 extern unsigned int D_001950E4;
-extern void SND_PlayPositionalSound(void *snd, float *pos, float f12, void *out, unsigned int id)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 extern void func_1523B0(Obj *o);
 
