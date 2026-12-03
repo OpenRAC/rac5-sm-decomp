@@ -398,12 +398,13 @@ at camera offset 0x108. Both retail callers consume a float result. The
 accepted camera setters independently identify the holder in each module.
 The same pinned object reproduces both placements in the strict build.
 
-LEVEL_01:028290 has 20 exact standalone links using reviewed calls and data.
-Changing the result declaration to long long preserves 47 of 56 affected
-caller objects. The remaining nine Quodrona users use the result as a table
-index and gain narrowing instructions. The word-return alternatives tested
-for the callee are 52 or 64 bytes instead of 68. This stays a retained source
-pending an interface that reproduces the callee and the callers together.
+LEVEL_01:028290 now uses a byte-sized aggregate for the 0-or-1 result and
+returns an integer. This reproduces its complete 68-byte body with the
+pinned compiler, including the separate boolean conversion. All 20 links
+use reviewed local call and data controls. The 59 corrected caller sources
+preserve their complete objects, and 56 other accepted callers already
+use the integer signature. The reviewed objects also cover the Quodrona
+table-index users. The full USA level gate includes all 20 placements.
 
 FRONTEND:0140E0 was recovered as retained C. The 44-byte dialog wrapper links
 at all 21 measured placements with explicit local targets. The strict
