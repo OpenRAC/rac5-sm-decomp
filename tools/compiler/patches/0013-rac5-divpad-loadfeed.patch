@@ -1,0 +1,29 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9263,8 +9263,25 @@
+             }
+           if (pad)
+             {
++              rtx producer = PREV_INSN (insn);
++              rtx division = SET_SRC (PATTERN (insn));
++              int adjacent_divisor_load = 0;
++
++              /* Keep labels and control transfers as scheduling boundaries.  */
++              while (producer != 0 && GET_CODE (producer) == NOTE)
++                producer = PREV_INSN (producer);
++              if (GET_CODE (division) == DIV && producer != 0
++                  && GET_CODE (producer) == INSN
++                  && GET_CODE (PATTERN (producer)) == SET
++                  && GET_MODE (SET_DEST (PATTERN (producer))) == SFmode
++                  && GET_CODE (SET_SRC (PATTERN (producer))) == MEM
++                  && rtx_equal_p (SET_DEST (PATTERN (producer)),
++                                  XEXP (division, 1)))
++                adjacent_divisor_load = 1;
++
+               emit_insn_before (gen_nop (), insn);
+-              emit_insn_before (gen_nop (), insn);
++              if (!adjacent_divisor_load)
++                emit_insn_before (gen_nop (), insn);
+             }
+         }
+       insn = next;

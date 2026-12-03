@@ -32,12 +32,23 @@ struct Obj_0FCA58 {
     float inv_50;
 };
 
-void func_0FCA58(struct Obj_0FCA58 *o, struct Src_0FCA58 *s)
+void func_0FCA58(void *object, void *values)
 {
-    o->v_44 = -s->e_28 * s->s_0C;
+    struct Obj_0FCA58 *o = object;
+    struct Src_0FCA58 *s = values;
+    struct Cfg_0FCA58 *cfg = o->cfg;
+    float aspect = s->s_0C;
+    float scale = cfg->scale;
+    float unit = 1.0f;
+    float value;
+    float inverse;
+
     o->src = s;
-    o->inv_3C = 1.0f / s->a_00;
+    value = aspect * scale;
+    inverse = unit / s->a_00;
+    o->v_40 = value;
+    o->inv_3C = inverse;
+    o->v_44 = -s->e_28 * s->s_0C;
     o->v_4C = s->c_14 * s->s_0C;
-    o->v_40 = s->s_0C * o->cfg->scale;
-    o->inv_50 = 1.0f / s->d_24;
+    o->inv_50 = unit / s->d_24;
 }

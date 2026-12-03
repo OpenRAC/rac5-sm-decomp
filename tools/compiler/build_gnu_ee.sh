@@ -19,6 +19,8 @@
 #                 its cc1: gnu-ee-trial-divpad with 0010-rac5-divpad-mulfeed.patch
 #   gnu-ee-trial-divpad-blockmove
 #                 its cc1: gnu-ee-trial-divpad + patches/0004-rac5-blockmove-loopcount.patch
+#   gnu-ee-trial-divpad-loadfeed
+#                 its cc1: gnu-ee-trial-divpad with 0013-rac5-divpad-loadfeed.patch
 #   gnu-ee-trial-move-order
 #                 the pinned chain with patches/0011-rac5-gpr-move-order.patch
 #   gnu-ee-trial-arg-clear
@@ -60,7 +62,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -265,6 +267,14 @@ SUMS
       "$P/0002-rac5-div-pad.patch" "$P/0003-rac5-upstream-saves-divpad.patch" "$P/0010-rac5-divpad-mulfeed.patch"
     sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed \
       's|^ff5708db[0-9a-f]*  |9ca648f39ccc90d5c58dc3a7794b24ba9877b1e8b8325a48ad42f24e1efb0fc8  |')"
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-divpad-loadfeed)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0002-rac5-div-pad.patch" "$P/0003-rac5-upstream-saves-divpad.patch" "$P/0013-rac5-divpad-loadfeed.patch"
+    sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed \
+      's|^ff5708db[0-9a-f]*  |e6063cc19d70ceff8468f6ac910f2d18fe59c0ffa80e6a82a477753dadf0f387  |')"
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;

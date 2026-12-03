@@ -3,7 +3,7 @@
 extern char D_00171C08[];
 extern char D_002F5124[];
 
-void func_1214F0(char *a0, char *a1);
+extern void func_1214F0(void *, void *);
 
 void func_134D00(void)
 {
