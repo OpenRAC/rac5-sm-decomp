@@ -136,6 +136,28 @@ separate stack destination. Disabling delay-slot filling retains the
 mismatch in the first common-row store and load. The alias-qualified and
 row-structured versions of the source were measured separately.
 
+#### Boot termination chain
+
+The two short exit wrappers end in direct transfers to their documented
+callee. The eight-byte `_exit` forwards to the 40-byte `Exit`, which
+restores the kernel memory translation state before transferring to
+syscall 4. The [public PS2SDK declaration](https://github.com/ps2dev/ps2sdk/blob/af212628b7a3b4f7197675c7236d6bec849c883b/ee/kernel/include/kernel.h#L314)
+and [syscall catalogue](https://github.com/ps2dev/ps2sdk/blob/af212628b7a3b4f7197675c7236d6bec849c883b/ee/kernel/include/syscallnr.h#L9)
+document the nonreturn contract and service number. The verifier checks
+the game's syscall entry and follows only byte-verified direct
+transfers with no returning path. This covers `abort`, `__assert` and
+`__default_terminate`. The two configurable indirect handlers still
+need separate target evidence.
+
+The default termination handler shares one C source between the boot
+and the 21 USA level modules. Each level body's start is backed by a
+packed pointer and its final call retains the named abort import. The
+following accepted function independently bounds the 16-byte handler.
+Continuing function prefixes that share its instruction shape have
+separate extents. The kernel wrapper uses the artifact stem
+`kernel_exit` so its files can coexist with libc's `exit` on Windows.
+Its ELF symbol remains `Exit`.
+
 ### Blocker 03
 
 Prologue and entry-block ordering. Symptom: `sd $ra`, `lui`, `addiu $sp` and the first argument

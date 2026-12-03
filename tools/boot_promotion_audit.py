@@ -43,6 +43,7 @@ def input_fingerprint() -> str:
             {"name": item.name, "start": item.start, "end": item.end,
              "source_pin": item.source_sha256, "object_pin": item.object_sha256,
              "terminal_jump": item.terminal_jump,
+             "terminal_call": item.terminal_call,
              "source_sha256": _sha(source_path(item.name).read_bytes()),
              "source_location": source_path(item.name).relative_to(ROOT).as_posix()}
             for item in REPLACEMENTS
@@ -93,6 +94,8 @@ def verified_linker_alignment(row: dict, owner_end: int) -> bool:
 
 
 def reviewed_exit(row: dict, owner) -> bool:
+    if owner.terminal_call is not None:
+        return row["symbol"] == owner.name and row["exit"] == "call"
     if owner.terminal_jump is None:
         return row["exit"] == "jr_ra"
     return row["symbol"] == owner.name and row["exit"] == "jump"

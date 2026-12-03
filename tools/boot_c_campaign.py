@@ -33,6 +33,11 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "Exit",
+    "__assert",
+    "__default_terminate",
+    "_exit",
+    "abort",
     "sn_reg_frame",
     "sn_dereg_frame",
     "SetT2_COMP",
@@ -1118,11 +1123,16 @@ ACCEPTED_SOURCES = frozenset({
 })
 
 
+def artifact_stem(name: str) -> str:
+    """Keep the EE kernel wrapper and libc exit portable on case-folding filesystems."""
+    return "kernel_exit" if name == "Exit" else name
+
+
 def source_path(name: str) -> Path:
-    if name in ("sn_reg_frame", "sn_dereg_frame") and name in ACCEPTED_SOURCES:
+    if name in ("sn_reg_frame", "sn_dereg_frame", "__default_terminate") and name in ACCEPTED_SOURCES:
         return ROOT / "src/levels/shared" / f"{name}.c"
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
-    return ROOT / folder / f"{name}.c"
+    return ROOT / folder / f"{artifact_stem(name)}.c"
 
 
 def accepted_replacements() -> tuple[Replacement, ...]:
@@ -1134,7 +1144,7 @@ def accepted_replacements() -> tuple[Replacement, ...]:
     for item in owners:
         if not source_path(item.name).is_file():
             raise ValueError(f"accepted boot source is missing: {item.name}")
-        if (ROOT / "nonmatching/boot" / f"{item.name}.c").exists():
+        if (ROOT / "nonmatching/boot" / f"{artifact_stem(item.name)}.c").exists():
             raise ValueError(
                 f"accepted boot source is still staged in nonmatching/: {item.name}")
     return owners
@@ -1166,6 +1176,7 @@ class Replacement:
     # measured retail base and its bytes are checked before the body is used.
     data: int | None = None
     terminal_jump: str | None = None
+    terminal_call: str | None = None
 
 
 def object_digest_matches(item: Replacement, observed: str,
@@ -1183,6 +1194,9 @@ def object_digest_matches(item: Replacement, observed: str,
 
 
 REPLACEMENTS = (
+    Replacement("_exit", 0x01E62748, 0x01E62750,
+                "e578b514ba5b301f79cbcdf3261b2cdf1648d8e49d0df2fe086e0df08637ff17",
+                "eadd6027a7ebf324cff449d66356a4048739ff703720cbba18cffeb25e9074c0", terminal_jump="Exit"),
     Replacement("MEMCARD_Idle__Fv", 0x01E627A0, 0x01E627C0,
                 "8bbb9a6336d0e44ffbd2adcff769b3b45b8d2e4053dfcf6dad0c1c431646d8a1",
                 "0e5ed10ee6d258bec835217e9aed1c324883c64a305792b6df0812b9cbbfd8c7"),
@@ -3030,8 +3044,8 @@ REPLACEMENTS = (
                 "dcc86dd170ec93df2f8347ea41e13be2d49498bd6e59c21dc8cb43eecc16cf43",
                 "d54112ed399e9ddb03dcab776c825d79acf463d2752efdbbb55e039944b047ce"),
     Replacement("__default_terminate", 0x01E97088, 0x01E97098,
-                "8965703ef1273ce063a1c6d7e44879b2a8ba888d5000f1916be3b43155495d53",
-                "5649341ec25cf8f91cf34a4d3c4f0da01a1bbab75285519cc563b82a627e51da"),
+                "8c18d0ccae74eaf065b8669665bd4c166e11e549b6d3641aedcbc6ac5aab9c48",
+                "5649341ec25cf8f91cf34a4d3c4f0da01a1bbab75285519cc563b82a627e51da", terminal_call="abort"),
     Replacement("__terminate", 0x01E97098, 0x01E970C0,
                 "4eea472d05f2244bd6cd83f0260ee58dca787c293a3f94eb625715730254239c",
                 "3195a1a6cfa75e0ca951b05576cc6be4bb01a7870cec8e7e12fc63a3f804e084"),
@@ -4147,11 +4161,11 @@ REPLACEMENTS = (
                 "0549dd6cff21fc5b6b5c998056a7bfd8cd7fa76cc3712e34d85585c41de9e1b8",
                 "a807fa5ac8ac4aa244fac45b032e1acf0d0cd6da2729280f8d3b6f88916f0ae0"),
     Replacement("abort", 0x01EC82D8, 0x01EC82E8,
-                "0364ae62c7ade093ec7925b9be122d886c48291463207fa74c0741547ff2dfd7",
-                "a8fc57a93a7c866f47626f452addf84bc662990f738088c6800314e2037e1aa5"),
+                "e94cd9f10a26177dcfafe08029a947b50393611863671234f95dc3c273c3339e",
+                "a8fc57a93a7c866f47626f452addf84bc662990f738088c6800314e2037e1aa5", terminal_call="_exit"),
     Replacement("__assert", 0x01EC82E8, 0x01EC8318,
-                "5dac659aebccf79b1bc6f4ddf0da94a26d70c67c8b38f30e37f42f99ba3a5f8b",
-                "b0c8e0495a20b77deb4f423d6d5cf05af7fa9e1dc72a7af5a5bc2c4c42092947"),
+                "0610e0126f7697527f993bc0220f75696ee16d34aa9c5c009f2907b80369c9d7",
+                "b0c8e0495a20b77deb4f423d6d5cf05af7fa9e1dc72a7af5a5bc2c4c42092947", terminal_call="abort"),
     Replacement("atof", 0x01EC83B8, 0x01EC83D8,
                 "a2832f866787d634211bd21925ca5cb722be4b59be73efc4e84a4a3d22476d3a",
                 "b57668bdb7837d0e3c71ac58e359786a78f6f9f050aac62e97ad2768e95d5d62"),
@@ -4543,6 +4557,9 @@ REPLACEMENTS = (
     Replacement("LoadExecPS2", 0x01ED9088, 0x01ED90D0,
                 "6d193f0bd8a9288691c00842a47b0970bd8cda92f6566186c72e2a26f6754f84",
                 "f3f0dec0e8b0f1b0b59c7d57a553c2977a413543e700728d47305641313c9274", terminal_jump="_LoadExecPS2"),
+    Replacement("Exit", 0x01ED90D0, 0x01ED90F8,
+                "8e518876da92e606b30f0c80dd2e6f5aaee3a3c5bda694f66bc284e1fbe9a82c",
+                "c5a695b023092cc5d0c9139cffdd77278ce4444cdee1772e378f1b987ed8c730", terminal_jump="_Exit"),
     Replacement("InitAlarm", 0x01ED9168, 0x01ED9240,
                 "f19bfd21a4f2f018c71cc9923ef1cc3d74ad9c11a3971fcdd585cffeb1f4d614",
                 "add26b43c96e55e3efdd4ae5381b9046c8c0983434b43050ff2c64ddaf37e6e1"),
@@ -5169,7 +5186,7 @@ LINKER_SYMBOLS = (
     "__tix = 0x01EF79A0;",
     "__unexpected_handler = 0x01EF7184;",
     "_ctype_ = 0x01F27150;",
-    "_exit = 0x01E62748;",
+    "_Exit = 0x01ED0880;",
     "_gp = 0x01F300F0;",
     "_impure_ptr = 0x01EFE72C;",
     "_isceSifSetDma = 0x01ED1030;",
@@ -5950,32 +5967,40 @@ LINKER_SYMBOLS = (
 
 
 def terminal_jump_address(item: Replacement) -> int:
-    target = item.terminal_jump
+    return terminal_address(item, item.terminal_jump)
+
+
+def terminal_address(item: Replacement, target: str | None) -> int:
+    """Resolve a reviewed terminal transfer to a single address outside its owner."""
     addresses = {owner.start for owner in REPLACEMENTS if owner.name == target}
     for assignment in LINKER_SYMBOLS:
         symbol, value = assignment.rstrip(";").split(" = ")
         if symbol == target:
             addresses.add(int(value, 16))
     if len(addresses) != 1:
-        raise ValueError(f"{item.name}: unresolved reviewed terminal jump target {target}")
+        raise ValueError(f"{item.name}: unresolved reviewed terminal transfer target {target}")
     address, = addresses
     if (address % 4 or not TEXT_START <= address < TEXT_START + TEXT_SIZE
             or item.start <= address < item.end):
-        raise ValueError(f"{item.name}: terminal jump target is outside the supported range")
+        raise ValueError(f"{item.name}: terminal transfer target is outside the supported range")
     return address
 
 
 def verify_terminal_jump_object(item: Replacement, obj: dict) -> None:
-    """Require the compiler's own direct jump relocation to the reviewed name."""
+    verify_terminal_object(item, obj, item.terminal_jump, 2)
+
+
+def verify_terminal_object(item: Replacement, obj: dict, target: str | None, opcode: int) -> None:
+    """Require the compiler's own direct relocation to the reviewed symbol."""
     start, size = defined_functions(obj).get(item.name, (-1, 0))
     site = start + size - 8
     if start != 0 or size < 8 or size > len(obj["text"]):
-        raise ValueError(f"{item.name}: missing terminal jump body in compiled object")
+        raise ValueError(f"{item.name}: missing terminal transfer body in compiled object")
     entries = [row for row in obj["relocs"] if row["offset"] == site]
     if (len(entries) != 1 or entries[0]["type"] != 4 or entries[0]["addend"] != 0
-            or obj["symbols"][entries[0]["sym"]]["name"] != item.terminal_jump
-            or struct.unpack_from("<I", obj["text"], site)[0] != 2 << 26):
-        raise ValueError(f"{item.name}: compiled terminal jump lacks the reviewed named relocation")
+            or obj["symbols"][entries[0]["sym"]]["name"] != target
+            or struct.unpack_from("<I", obj["text"], site)[0] != opcode << 26):
+        raise ValueError(f"{item.name}: compiled terminal transfer lacks the reviewed named relocation")
 
 
 def validate_replacements() -> None:
@@ -5983,6 +6008,8 @@ def validate_replacements() -> None:
     names = [item.name for item in REPLACEMENTS]
     if len(set(names)) != len(names):
         raise ValueError("duplicate C interval owner")
+    if len({artifact_stem(name).casefold() for name in names}) != len(names):
+        raise ValueError("C interval artifact names collide")
     if any(not name or name in (".", "..") or "/" in name or "\\" in name for name in names):
         raise ValueError("C interval owners must be source basenames")
     if any(type(item.start) is not int or type(item.end) is not int
@@ -5998,8 +6025,12 @@ def validate_replacements() -> None:
            for item in REPLACEMENTS):
         raise ValueError("C interval pools must be 4-byte aligned inside the retail .rodata")
     for item in REPLACEMENTS:
+        if item.terminal_jump is not None and item.terminal_call is not None:
+            raise ValueError(f"{item.name}: more than one terminal transfer")
         if item.terminal_jump is not None:
             terminal_jump_address(item)
+        if item.terminal_call is not None:
+            terminal_address(item, item.terminal_call)
 
 
 def check_inputs(objects_dir: Path) -> None:
@@ -6012,12 +6043,14 @@ def check_inputs(objects_dir: Path) -> None:
         require_c_source(normalized, item.name)
         if hashlib.sha256(normalized.encode("utf-8")).hexdigest() != item.source_sha256:
             raise ValueError(f"{item.name} source differs from measured trial")
-        obj = objects_dir / f"{item.name}.o"
+        obj = objects_dir / f"{artifact_stem(item.name)}.o"
         if not object_digest_matches(
                 item, hashlib.sha256(obj.read_bytes()).hexdigest(), profile):
             raise ValueError(f"{item.name} object differs from measured GNU EE trial")
         if item.terminal_jump is not None:
             verify_terminal_jump_object(item, read_object(obj))
+        if item.terminal_call is not None:
+            verify_terminal_object(item, read_object(obj), item.terminal_call, 3)
 
 
 def split_assembly(assembly: str) -> tuple[str, str, list[str]]:
@@ -6116,19 +6149,19 @@ def prelink_pool_body(item: Replacement, linker: Path, assembler: Path,
             raise ValueError(f"pool symbol disagrees with the linker script: {other.name}")
         known[other.name] = line
     script = [*known.values(), "SECTIONS {", f"  . = 0x{item.start:08X};",
-              f"  .text : {{ {item.name}.o(.text) }}",
-              f"  .rodata 0x{item.pool:08X} : {{ {item.name}.o(.rodata) }}"]
+              f"  .text : {{ {artifact_stem(item.name)}.o(.text) }}",
+              f"  .rodata 0x{item.pool:08X} : {{ {artifact_stem(item.name)}.o(.rodata) }}"]
     if item.data is not None:
-        script.append(f"  .data 0x{item.data:08X} : {{ {item.name}.o(.data) }}")
+        script.append(f"  .data 0x{item.data:08X} : {{ {artifact_stem(item.name)}.o(.data) }}")
     script.append("}")
-    (output / f"{item.name}.pool.ld").write_text("\n".join(script) + "\n",
+    (output / f"{artifact_stem(item.name)}.pool.ld").write_text("\n".join(script) + "\n",
                                                  encoding="ascii", newline="\n")
-    run_tool([str(linker.resolve()), "-T", f"{item.name}.pool.ld", "-o",
-              f"{item.name}.prelink.elf", f"{item.name}.o"],
-             output, output / f"{item.name}.prelink.log")
+    run_tool([str(linker.resolve()), "-T", f"{artifact_stem(item.name)}.pool.ld", "-o",
+              f"{artifact_stem(item.name)}.prelink.elf", f"{artifact_stem(item.name)}.o"],
+             output, output / f"{artifact_stem(item.name)}.prelink.log")
     # ld.exe reports some layout errors and still exits 0, so the output file
     # and every address are checked instead of trusting the exit status.
-    elf = output / f"{item.name}.prelink.elf"
+    elf = output / f"{artifact_stem(item.name)}.prelink.elf"
     if not elf.is_file() or elf.stat().st_size == 0:
         raise ValueError(f"{item.name}: the pool pre-link wrote no ELF")
     report = inspect_elf(elf)
@@ -6151,18 +6184,18 @@ def prelink_pool_body(item: Replacement, linker: Path, assembler: Path,
         if data_bytes != boot_data_slice(boot, ".data", item.data, data["size"]):
             raise ValueError(f"{item.name}: pre-linked .data differs from the pinned retail .data")
     body = image[int(text["file_offset"]):int(text["file_offset"]) + text["size"]]
-    body_size = object_function_size(output / f"{item.name}.o", item.name)
+    body_size = object_function_size(output / f"{artifact_stem(item.name)}.o", item.name)
     body = body[:body_size]
     source = [".set noat", ".section .text", f".globl {item.name}",
               f".ent {item.name}", f"{item.name}:"]
     source += [f"    .word 0x{int.from_bytes(body[at:at + 4], 'little'):08X}"
                for at in range(0, len(body), 4)]
     source.append(f".end {item.name}")
-    (output / f"{item.name}.pooltext.s").write_text("\n".join(source) + "\n",
+    (output / f"{artifact_stem(item.name)}.pooltext.s").write_text("\n".join(source) + "\n",
                                                     encoding="ascii", newline="\n")
-    run_tool([str(assembler.resolve()), "-o", f"{item.name}.pooltext.o",
-              f"{item.name}.pooltext.s"], output, output / f"{item.name}.pooltext.log")
-    assembled = output / f"{item.name}.pooltext.o"
+    run_tool([str(assembler.resolve()), "-o", f"{artifact_stem(item.name)}.pooltext.o",
+              f"{artifact_stem(item.name)}.pooltext.s"], output, output / f"{artifact_stem(item.name)}.pooltext.log")
+    assembled = output / f"{artifact_stem(item.name)}.pooltext.o"
     if not assembled.is_file() or assembled.stat().st_size == 0:
         raise ValueError(f"{item.name}: the assembler wrote no pool object")
 
@@ -6170,8 +6203,8 @@ def prelink_pool_body(item: Replacement, linker: Path, assembler: Path,
 def linker_script(skipped_labels: list[str]) -> str:
     parts = ["boot_prefix_align.o(.text.align)"]
     for index, item in enumerate(REPLACEMENTS):
-        body = (f"{item.name}.pooltext.o(.text)" if item.pool is not None
-                else f"{item.name}.o(.text)")
+        body = (f"{artifact_stem(item.name)}.pooltext.o(.text)" if item.pool is not None
+                else f"{artifact_stem(item.name)}.o(.text)")
         parts += [f"boot_split_multi.o(.text.seg{index})", body]
         if item.end != TEXT_START + TEXT_SIZE:
             parts.append(". = ALIGN(8);")
@@ -6191,7 +6224,7 @@ def linker_script(skipped_labels: list[str]) -> str:
     # exactly those objects' sections so the retail data keeps its addresses.
     # A pool body never joins the link as an object: only its pre-linked
     # `.pooltext.o` does, and that object carries no data section.
-    discard = " ".join(f"{item.name}.o(.rodata)" for item in REPLACEMENTS
+    discard = " ".join(f"{artifact_stem(item.name)}.o(.rodata)" for item in REPLACEMENTS
                        if item.pool is None)
     lines.append(f"  /DISCARD/ : {{ {discard} }}")
     lines.append("}")
@@ -6227,8 +6260,8 @@ def main() -> None:
     (OUTPUT / "boot_multi.ld").write_text(linker_script(labels),
                                            encoding="ascii", newline="\n")
     for item in REPLACEMENTS:
-        (OUTPUT / f"{item.name}.o").write_bytes(
-            (args.objects_dir / f"{item.name}.o").read_bytes())
+        (OUTPUT / f"{artifact_stem(item.name)}.o").write_bytes(
+            (args.objects_dir / f"{artifact_stem(item.name)}.o").read_bytes())
     for stem in ("boot_prefix_align", "boot_split_multi", "boot_data",
                  "boot_bss", "boot_tail"):
         run_tool([str(args.assembler.resolve()), "-o", f"{stem}.o", f"{stem}.s"],
@@ -6239,8 +6272,8 @@ def main() -> None:
     run_tool([str(args.linker.resolve()), "-N", "-e", "0x01E62508",
               "-T", "boot_multi.ld", "-o",
               "boot_multi.elf", "boot_prefix_align.o", "boot_split_multi.o",
-              *((f"{item.name}.pooltext.o" if item.pool is not None
-                 else f"{item.name}.o") for item in REPLACEMENTS),
+              *((f"{artifact_stem(item.name)}.pooltext.o" if item.pool is not None
+                 else f"{artifact_stem(item.name)}.o") for item in REPLACEMENTS),
               "boot_data.o", "boot_bss.o", "boot_tail.o"],
              OUTPUT, OUTPUT / "linker.log")
     candidate = OUTPUT / "boot_multi.elf"
