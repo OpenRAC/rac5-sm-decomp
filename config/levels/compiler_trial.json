@@ -745,7 +745,8 @@
         "src/levels/23_skyboard_challax/LEVEL_23_042E68.c",
         "src/levels/24_treehouse/LEVEL_24_042A70.c",
         "src/levels/03_kalidon/LEVEL_03_163568.c",
-        "src/levels/shared/LEVEL_16_1167A0.c"
+        "src/levels/shared/LEVEL_16_1167A0.c",
+        "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c"
       ],
       "tools": {
         "assembler": "Ps2EeAs.exe",
@@ -1891,6 +1892,16 @@
       "canonical_object_sha256": "36c720503948bc73d0f3a2ac2fc2ed777e20b6ecee22c61bf8c36abc71d7b9b4",
       "alternates": [
         "8af7bb39ed9eb821e8663ccda613df384a14cce08637fe85970f6f92fb2e2b68"
+      ]
+    },
+    "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c": {
+      "source_sha256_lf": "492460443c4810a76445d41adf4ceb89c496a3679a836a9cf65e3a04b26702d9",
+      "profile": "pinned",
+      "as": "ps2eeas",
+      "canonical_object_sha256": "1ecccb32757e4b3d8c79b717616c8b6ff6fb8a1c8fa384f6402e360cd380a562",
+      "alternates": [
+        "37539ae2d71607159b2afdf4ee489da387f8908102fbef486994fc79b769009f",
+        "a8ea01664987668e72abc888e8535dddbb924bf4a5a484bdc1fecc98e25e86f1"
       ]
     }
   }

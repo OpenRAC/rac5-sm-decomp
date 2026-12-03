@@ -28,8 +28,9 @@ from elf import inspect_elf, read_global_functions
 from level_called_boundaries import closed_return_body
 from level_function_inventory import control_flow, relocations
 from level_exception_handlers import HandlerPlacements, qualify_handler_placement, read_handler_placements
-from level_body_link import (BodyLinkError, defined_functions, read_object,
+from level_body_link import (SOFT_DOUBLE_HELPERS, BodyLinkError, defined_functions, read_object,
                              resolve_symbols, undefined_symbols)
+from level_function_names import NAMES as FUNCTION_NAMES, inputs_note, read_table
 from level_frame_registration import (FRAME_SOURCES, FrameRegistration,
                                       qualify_frame_registration, read_frame_registrations)
 from level_local_symbols import (apply_local_calls, apply_local_data, check_call_controls,
@@ -280,11 +281,14 @@ def read_bodies(path: Path, sources_path: Path, known: dict[str, str],
     return rows
 
 
-def read_local_libcalls(path: Path, body_rows: list[dict]
-                        ) -> dict[tuple[str, str], dict]:
+def read_local_libcalls(path: Path, body_rows: list[dict],
+                        object_alternates: dict[str, tuple[str, ...]] | None = None) -> dict:
     """Load reviewed module-local compiler targets; an empty table is valid."""
     accepted = {(row["module"], row["source"]): row for row in body_rows}
-    found: dict[tuple[str, str], dict] = {}
+    found: dict[tuple[str, str], dict | tuple[dict, ...]] = {}
+    named_helpers: dict[tuple[str, str], dict] = defaultdict(dict)
+    twins = None
+    object_alternates = object_alternates or {}
     with path.open(encoding="utf-8", newline="") as file:
         if file.readline().rstrip("\r\n") != LOCAL_LIBCALL_FORMAT:
             raise ValueError(f"{path.name}: unrecognized local-libcall format")
@@ -298,28 +302,51 @@ def read_local_libcalls(path: Path, body_rows: list[dict]
             row = accepted.get(key)
             if row is None or key in found:
                 raise ValueError(f"{path.name}:{number}: unknown or duplicate placement source")
-            if (raw["symbol"] != "__muldi3" or row["profile"] != "sdk991111"
-                    or row["size"] != 680):
+            symbol = raw["symbol"]
+            legacy = symbol == "__muldi3"
+            if (legacy and (row["profile"] != "sdk991111" or row["size"] != 680
+                            or key in named_helpers)
+                    or not legacy and (symbol not in SOFT_DOUBLE_HELPERS
+                                        or symbol in named_helpers.get(key, {}))):
                 raise ValueError(f"{path.name}:{number}: unqualified libcall or body")
             if (raw["object_sha256"] != row["object_sha256"]
                     or any(not isinstance(raw[key], str) or
                            re.fullmatch(r"[0-9a-f]{64}", raw[key]) is None
                            for key in ("object_sha256", "helper_sha256"))):
                 raise ValueError(f"{path.name}:{number}: invalid object/helper SHA")
-            if raw["reloc_offsets"] != "0x110,0x120,0x130,0x140":
-                raise ValueError(f"{path.name}:{number}: unreviewed libcall sites")
             try:
                 target, helper_size = int(raw["target"], 0), int(raw["helper_size"])
+                sites = tuple(int(site, 0) for site in raw["reloc_offsets"].split(","))
             except (TypeError, ValueError) as error:
-                raise ValueError(f"{path.name}:{number}: bad target or extent") from error
-            if helper_size != 96 or target < CODE_START or target % 4:
+                raise ValueError(f"{path.name}:{number}: bad target, extent or call sites") from error
+            if (target < CODE_START or target % 4
+                    or helper_size != (96 if legacy else SOFT_DOUBLE_HELPERS[symbol])):
                 raise ValueError(f"{path.name}:{number}: invalid helper target or extent")
-            found[key] = {"module": module, "source": source,
-                          "object_sha256": raw["object_sha256"],
-                          "symbol": "__muldi3", "target": target,
-                          "helper_size": helper_size,
-                          "helper_sha256": raw["helper_sha256"],
-                          "reloc_offsets": MULDI3_RELOC_OFFSETS}
+            entry = {"module": module, "source": source, "object_sha256": raw["object_sha256"],
+                     "symbol": symbol, "target": target, "helper_size": helper_size,
+                     "helper_sha256": raw["helper_sha256"], "reloc_offsets": sites}
+            if legacy:
+                if raw["reloc_offsets"] != "0x110,0x120,0x130,0x140":
+                    raise ValueError(f"{path.name}:{number}: unreviewed libcall sites")
+                found[key] = entry
+                continue
+            if sorted(set(sites)) != list(sites) or any(
+                    site % 4 or not 0 <= site <= row["size"] - 4 for site in sites):
+                raise ValueError(f"{path.name}:{number}: unreviewed libcall sites")
+            if twins is None:
+                header, rows = read_table(FUNCTION_NAMES)
+                if header != inputs_note("boot twins"):
+                    raise ValueError("local runtime helpers require a current level function name catalogue")
+                twins = defaultdict(list)
+                for twin in rows:
+                    if twin["symbol"] in SOFT_DOUBLE_HELPERS:
+                        twins[twin["module"], twin["symbol"]].append(
+                            (int(twin["offset"], 16), int(twin["size"])))
+            if twins[module, symbol] != [(target, helper_size)]:
+                raise ValueError(f"{path.name}:{number}: local runtime helper lacks a unique named control")
+            entry["accepted_hashes"] = (row["object_sha256"], *object_alternates.get(source, ()))
+            named_helpers[key][symbol] = entry
+    found.update({key: tuple(entries.values()) for key, entries in named_helpers.items()})
     return found
 
 
@@ -373,6 +400,48 @@ def qualify_local_libcall(entry: dict, row: dict, obj: dict, object_sha: str,
     return {name: target}
 
 
+def qualify_named_libcalls(entries: tuple[dict, ...], row: dict, obj: dict, object_sha: str,
+                           module: bytes, code_end: int, imports: dict, exports: dict) -> dict[str, int]:
+    """Check catalogued compiler helpers and the pinned call relocations that use them."""
+    header = HEADER.unpack_from(module)
+    calls = {r.site for r in iter_packed_relocations(module, header[13], header[1])
+             if r.kind == 2}
+    named = named_sites(module, header)
+    undefined = {symbol["name"] for symbol in undefined_symbols(obj)}
+    mapping = {}
+    for entry in entries:
+        name, target, size = entry["symbol"], entry["target"], entry["helper_size"]
+        if (entry["module"] != row["module"] or entry["source"] != row["source"]
+                or entry["object_sha256"] != row["object_sha256"]
+                or object_sha not in entry["accepted_hashes"]):
+            raise ValueError("named libcall module, source or object differs")
+        if (SOFT_DOUBLE_HELPERS.get(name) != size or name not in undefined
+                or name in imports or name in exports):
+            raise ValueError("named libcall is unqualified, unreferenced or collides")
+        if (target % 4 or not CODE_START <= target <= code_end - size
+                or target < row["offset"] + row["size"] and row["offset"] < target + size):
+            raise ValueError("named libcall helper extent is invalid")
+        body = module[target:target + size]
+        if sha(body) != entry["helper_sha256"] or module.count(body) != 1:
+            raise ValueError("named libcall helper SHA or uniqueness differs")
+        if not closed_return_body(module, 0, target, target + size)["closed"]:
+            raise ValueError("named libcall helper flow is unverified")
+        offsets = entry["reloc_offsets"]
+        uses = [(reloc["offset"], reloc["type"], reloc["addend"]) for reloc in obj["relocs"]
+                if obj["symbols"][reloc["sym"]]["name"] == name]
+        if uses != [(offset, 4, 0) for offset in offsets]:
+            raise ValueError("named libcall object relocations differ")
+        instruction = (3 << 26) | (target >> 2)
+        for offset in offsets:
+            site = row["offset"] + offset
+            if (WORD.unpack_from(obj["text"], offset)[0] != 3 << 26
+                    or site not in calls or site in named
+                    or WORD.unpack_from(module, site)[0] != instruction):
+                raise ValueError("named libcall differs from the packed retail call")
+        mapping[name] = target
+    return mapping
+
+
 def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
                           module: bytes, code_end: int,
                           imports: dict[str, int], exports: dict[str, int],
@@ -388,6 +457,8 @@ def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
         local = qualify_frame_registration(entry, row, obj, module, code_end)
     elif isinstance(entry, HandlerPlacements):
         local = qualify_handler_placement(entry, row, obj, module, code_end)
+    elif isinstance(entry, tuple):
+        local = qualify_named_libcalls(entry, row, obj, object_sha, module, code_end, imports, exports)
     elif entry is not None:
         if entry["symbol"] not in {symbol["name"] for symbol in undefined_symbols(obj)}:
             raise ValueError("qualified local symbol is not referenced by object")
@@ -528,7 +599,10 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         entry = cflags.for_source(per_source, source)
         shared_boot_route = (source_path in FRAME_SOURCES.values()
                              and entry.compiler == profile and row["as"] == BODY_ASSEMBLER)
-        if (not entry.pinned and not shared_boot_route) or not entry.assembler_pinned:
+        shared_boot_assembler = (source_path in base_profile.get("accepted_sources", ())
+                                 and entry.compiler == profile and entry.assembler == row["as"])
+        if ((not entry.pinned and not shared_boot_route and not shared_boot_assembler)
+                or (not entry.assembler_pinned and not shared_boot_assembler)):
             raise ValueError(f"level body tool selectors belong in body_sources.tsv: "
                              f"{source_path}")
         work = output / "bodies" / source.name
@@ -1044,7 +1118,8 @@ def main() -> None:
     known, ends = pinned_modules(), code_ends()
     body_rows = read_bodies(BODIES, BODY_SOURCES, known, ends,
                             profile.get("extra_assemblers", {}))
-    local_libcalls = read_local_libcalls(LOCAL_LIBCALLS, body_rows)
+    local_libcalls = read_local_libcalls(LOCAL_LIBCALLS, body_rows,
+                                        body_object_alternates(body_rows, profile))
     frame_registrations = read_frame_registrations(FRAME_REGISTRATIONS, body_rows)
     if local_libcalls.keys() & frame_registrations.keys():
         raise ValueError("conflicting qualified level symbols")

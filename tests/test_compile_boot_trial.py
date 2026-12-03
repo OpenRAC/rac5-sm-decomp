@@ -91,7 +91,8 @@ class CompileBootTrialTests(unittest.TestCase):
         self.assertEqual({item.name for item in accepted},
                          set(boot_c_campaign.ACCEPTED_SOURCES))
         shared = {"sn_reg_frame", "sn_dereg_frame", "__default_terminate",
-                  "terminate__Fv", "__default_unexpected__Fv", "unexpected__Fv", "func_01E7BBE0"}
+                  "terminate__Fv", "__default_unexpected__Fv", "unexpected__Fv", "func_01E7BBE0",
+                  "MATERIAL_RegisterForUpdate__FP12Material_PS2"}
         self.assertEqual(source_path("Exit"), ROOT / "src/boot/kernel_exit.c")
         self.assertEqual(source_path("exit"), ROOT / "src/boot/exit.c")
         self.assertNotEqual(boot_c_campaign.artifact_stem("Exit").casefold(),

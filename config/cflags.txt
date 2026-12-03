@@ -1762,7 +1762,7 @@ nonmatching/boot/HIT_fread__FPvUiUiPi.c  -mno-check-zero-division
 nonmatching/boot/Spiral_EmitJoint__FP12Spiral_GroupPC12Spiral_Pointb.c  gnu-ee-trial -O2 -G0
 src/boot/MCPTRANS_FALL_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
 src/boot/MCPTRANS_DREAM_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
-nonmatching/boot/MATERIAL_RegisterForUpdate__FP12Material_PS2.c  as=ps2eeas
+src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c  as=ps2eeas
 nonmatching/boot/main.c  gnu-ee-trial -O2 -G0
 src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
 src/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0

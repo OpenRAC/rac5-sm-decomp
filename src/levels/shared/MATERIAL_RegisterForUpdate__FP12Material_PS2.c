@@ -40,8 +40,8 @@ typedef struct {
     MatEntry e[1];
 } Material_PS2;
 
-extern unsigned int material_current;
-extern Material_PS2 *D_01F7E2E0[64];
+extern unsigned int material_current __asm__("D_001F63CC");
+extern Material_PS2 *update_list[64] __asm__("D_00298140");
 
 void MATERIAL_RegisterForUpdate__FP12Material_PS2(Material_PS2 *m) {
     int found = 0;
@@ -56,5 +56,5 @@ void MATERIAL_RegisterForUpdate__FP12Material_PS2(Material_PS2 *m) {
         }
         found = 1;
     }
-    if (found && material_current < 64) D_01F7E2E0[material_current++] = m;
+    if (found && material_current < 64) update_list[material_current++] = m;
 }

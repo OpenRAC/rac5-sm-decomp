@@ -6506,7 +6506,7 @@ shared	LEVEL_01_093988	function	296	1	0	1	0	19
 shared	LEVEL_01_093AB0	function	276	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_093AB0.c		
 shared	LEVEL_01_093BC8	function	276	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_093BC8.c		
 shared	LEVEL_01_093EA8	function	172	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_093EA8.c		
-shared	LEVEL_01_093F58	function	320	1	0	1	0	19		MATERIAL_RegisterForUpdate__FP12Material_PS2	
+shared	LEVEL_01_093F58	function	320	1	1	1	1	19	src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c	MATERIAL_RegisterForUpdate__FP12Material_PS2	
 shared	LEVEL_01_094098	function	280	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_094098.c		
 shared	LEVEL_01_0941B0	function	1472	1	0	1	0	19			
 shared	LEVEL_01_0947C8	function	516	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_0947C8.c		

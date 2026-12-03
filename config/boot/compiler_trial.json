@@ -1105,6 +1105,7 @@
     "src/boot/write.c",
     "src/boot/writeTexPSMT4__FiiiiiiPv.c",
     "src/boot/writeTexPSMT8__FiiiiiiPv.c",
+    "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c",
     "src/levels/shared/__default_terminate.c",
     "src/levels/shared/__default_unexpected__Fv.c",
     "src/levels/shared/func_01E7BBE0.c",
@@ -1665,7 +1666,7 @@
       "b56a68aa0de719d411968e3abf4426cbd8a193fb59a6c59aa307970e959fbbdc"
     ],
     "MATERIAL_RegisterForUpdate__FP12Material_PS2": [
-      "e1b6f5cfe61f1a50c220e0bf0e3787331c083f0528eadc929b5640bd28f3b7d1"
+      "a8ea01664987668e72abc888e8535dddbb924bf4a5a484bdc1fecc98e25e86f1"
     ],
     "_Balloc": [
       "173d61eead430ea8ebc12caae2f52588a083fc3452a0fd94591fb2ce7f25eb5c"

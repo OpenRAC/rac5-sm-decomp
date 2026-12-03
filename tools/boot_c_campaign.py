@@ -34,6 +34,7 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "MATERIAL_RegisterForUpdate__FP12Material_PS2",
     "UMD_ExpandFilename__FPcUiPCcb",
     "MCPFONT_RegisterFontTextures__Fv",
     "MCPTRANS_SHRINK_Animate__Ff",
@@ -1154,8 +1155,9 @@ def artifact_stem(name: str) -> str:
 
 
 def source_path(name: str) -> Path:
-    shared = ("sn_reg_frame", "sn_dereg_frame", "__default_terminate", DEFAULT_UNEXPECTED, *HANDLERS)
-    if (name in shared or name == "func_01E7BBE0") and name in ACCEPTED_SOURCES:
+    shared = ("sn_reg_frame", "sn_dereg_frame", "__default_terminate", DEFAULT_UNEXPECTED,
+              "func_01E7BBE0", "MATERIAL_RegisterForUpdate__FP12Material_PS2", *HANDLERS)
+    if name in shared and name in ACCEPTED_SOURCES:
         return ROOT / "src/levels/shared" / f"{name}.c"
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
     return ROOT / folder / f"{artifact_stem(name)}.c"
@@ -2362,8 +2364,8 @@ REPLACEMENTS = (
                 "77f09d72c4f6401d4f7912907d07a27f891764e80a753daa2d02d10ac2e13f1a",
                 "9c6ae448eff29251f3354f87100e7fc74548fc9eb338f6e2f210ee180643c440"),
     Replacement("MATERIAL_RegisterForUpdate__FP12Material_PS2", 0x01E8A998, 0x01E8AAD8,
-                "99c65e7d909e148eee040054f84b5c32b111a387f6e6ac1477ca6e53419339a0",
-                "9cb78419425a53deee8c9851bd59d8befc8d238fe9e61b49a56ec52c41ddc42b"),
+                "492460443c4810a76445d41adf4ceb89c496a3679a836a9cf65e3a04b26702d9",
+                "37539ae2d71607159b2afdf4ee489da387f8908102fbef486994fc79b769009f"),
     Replacement("func_01E8B098", 0x01E8B098, 0x01E8B0D0,
                 "357dfc2671a71c87331c3045d65fee9adf1c5b4cb058604594bef99bbd149287",
                 "47328e594284eddbdb9a7b4a54f9e47a66b5e8390313067448c76cf96d8eeee1"),
@@ -4917,6 +4919,7 @@ LINKER_SYMBOLS = (
     "D_01F78BD9 = 0x01F78BD9;",
     "D_01F7E298 = 0x01F7E298;",
     "D_01F7E2E0 = 0x01F7E2E0;",
+    "D_00298140 = 0x01F7E2E0;",
     "D_01F7E618 = 0x01F7E618;",
     "D_01FC0810 = 0x01FC0810;",
     "D_01FD1880 = 0x01FD1880;",
@@ -5613,6 +5616,7 @@ LINKER_SYMBOLS = (
     "ln2HI = 0x01F21098;",
     "ln2LO = 0x01F210A0;",
     "material_current = 0x01EF590C;",
+    "D_001F63CC = 0x01EF590C;",
     "mcdrvRegisterDevices = 0x01EC0CA0;",
     "mcp_init_1E65F20 = 0x01E65F20;",
     "mcp_state = 0x01EDDAB4;",

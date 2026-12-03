@@ -5,6 +5,7 @@ import copy
 import csv
 import hashlib
 import io
+import struct
 import sys
 import tempfile
 import unittest
@@ -17,7 +18,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from level_body_link import BodyLinkError, resolve_symbols  # noqa: E402
 from level_c_gate import (LOCAL_LIBCALL_FORMAT, LOCAL_LIBCALL_HEADER,
                           module_relocation_sites, qualify_local_libcall, read_local_libcalls,
-                          resolved_body_mapping)  # noqa: E402
+                          qualify_named_libcalls, resolved_body_mapping)  # noqa: E402
 from rel import HEADER, RELOCATION  # noqa: E402
 
 
@@ -208,6 +209,54 @@ class QualifiedLibcallTests(unittest.TestCase):
                 self.read_table([row])
         with self.assertRaisesRegex(ValueError, "duplicate"):
             self.read_table([self.table_row(), self.table_row()])
+
+    def test_named_helpers_share_one_caller_and_require_the_catalogued_targets(self) -> None:
+        limits = (("fptodp", 0x180, 64), ("dpcmp", 0x200, 76))
+        rows = [dict(self.table_row(), symbol=name, target=hex(target), helper_size=str(size),
+                     reloc_offsets=hex(index * 4))
+                for index, (name, target, size) in enumerate(limits)]
+        twins = [dict(module=self.row["module"], symbol=name, offset=hex(target), size=str(size))
+                 for name, target, size in limits]
+        with (patch("level_c_gate.inputs_note", return_value="boot twin inputs"),
+              patch("level_c_gate.read_table", return_value=("boot twin inputs", twins))):
+            key = self.row["module"], self.row["source"]
+            self.assertEqual([row["symbol"] for row in self.read_table(rows)[key]],
+                             ["fptodp", "dpcmp"])
+            bad = [dict(rows[0], target="0x184"), rows[1]]
+            with self.assertRaisesRegex(ValueError, "unique named control"):
+                self.read_table(bad)
+            with self.assertRaisesRegex(ValueError, "unqualified"):
+                self.read_table([rows[0], rows[0]])
+
+    def test_named_helper_keeps_the_actual_packed_call(self) -> None:
+        target, size, call = 0x180, 64, 0x500
+        body = struct.pack("<16I", 0x24020001, *([0] * 13), 0x03E00008, 0)
+        self.module[target:target + size] = body
+        header = [0] * 15
+        header[1], header[13] = 0x900, 0x900
+        HEADER.pack_into(self.module, 0, *header)
+        struct.pack_into("<BI", self.module, 0x900, 2, call)
+        struct.pack_into("<I", self.module, call, (3 << 26) | (target >> 2))
+        entry = dict(self.entry, symbol="fptodp", target=target, helper_size=size,
+                     helper_sha256=hashlib.sha256(body).hexdigest(), reloc_offsets=(0,),
+                     accepted_hashes=(self.row["object_sha256"], "b" * 64))
+        obj = {"symbols": [{"name": "fptodp", "shndx": 0, "bind": 1}],
+               "relocs": [{"offset": 0, "type": 4, "sym": 0, "addend": 0}],
+               "text": struct.pack("<I", 3 << 26)}
+        with patch("level_c_gate.iter_packed_relocations",
+                   return_value=[SimpleNamespace(site=call, kind=2)]):
+            def qualify(object_sha="b" * 64, imports=None):
+                return qualify_named_libcalls((entry,), self.row, obj, object_sha,
+                                               bytes(self.module), 0x900, imports or {}, {})
+
+            self.assertEqual(qualify(), {"fptodp": target})
+            with self.assertRaisesRegex(ValueError, "object differs"):
+                qualify("0" * 64)
+            with self.assertRaisesRegex(ValueError, "collides"):
+                qualify(imports={"fptodp": 0})
+            struct.pack_into("<I", self.module, call, (3 << 26) | ((target + 4) >> 2))
+            with self.assertRaisesRegex(ValueError, "packed retail call"):
+                qualify()
 
 
 if __name__ == "__main__":

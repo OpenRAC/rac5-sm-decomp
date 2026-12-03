@@ -1469,6 +1469,8 @@ kept in the dated log under
 
 ### Blocker 18
 
+The [material update registration](../../src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c) uses one 320-byte source for the USA boot and nineteen numbered level modules. The pinned Ps2EeAs route emits the comparison constant in integer registers. In the levels, accepted reset and update routines identify the counter and list. The function-name catalogue and body hashes independently identify the module-local `fptodp`, `dpcmp` and `dpsub` helpers. Their packed call sites are checked at every placement.
+
 The [two-slot update](../../src/levels/shared/LEVEL_16_1167A0.c) uses a 276-byte C body at five USA placements. Ps2EeAs appends one zero word; the level gate checks that the word has no incoming reference and leaves it outside counted C. The accepted slot registration identifies the state table and its address-taken callback in each module. The linked sound call preserves the observed integer and floating-register argument order.
 
 Body boundaries, `next_label` and alignment. Measured: a compiled prefix or a `next_label`
