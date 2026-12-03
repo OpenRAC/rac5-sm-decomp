@@ -4582,3 +4582,16 @@ end and `TexOffset` in the numbered levels. The pinned objects are unchanged
 after aligning the control declarations. The named display-list imports
 retain their original symbols and offsets, including the `db_dlist` field
 at offset `0x54`.
+
+### Shared USA record allocation and cleanup (3 December 2026)
+
+The [allocator](../../src/levels/shared/MOBYS/GrindrailBomb/GrindrailBomb/LEVEL_03_177C60.c) and [cleanup](../../src/levels/shared/LEVEL_03_178300.c) link at seven
+placements each under the pinned GNU route. The allocator's parameter and
+record layout agree with its accepted setup caller. The cleanup indexes the
+table entries only when the count permits it. The table's entry pointer is
+loaded after the empty-count branch, as in retail.
+
+An independently accepted setup routine in each module references the list
+header eight bytes after the record pointer. The data resolver checks that
+displacement and both compiled anchor references, alongside the original
+packed HI16/LO16 references to the record pointer.

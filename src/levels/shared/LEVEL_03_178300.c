@@ -1,8 +1,4 @@
-/* USA LEVEL_03.REL:0x178300, 304-byte candidate (21 November 2026).
- * Measured pinned: 8 differing words; first difference at 0x1C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_03:0x178300 -- release the allocated records and linked slots. */
 struct Sub178300 {
     unsigned short id;
     char pad02;
@@ -35,20 +31,19 @@ struct Tab178300 {
     unsigned int count;
 };
 
-struct Obj178300 {
-    char pad00[0xCC];
-};
+struct ObjectRecord { char bytes[0xCC]; };
+struct Obj;
 
 struct Slot178300 {
     char pad00[0x68];
 };
 
 extern struct Tab178300 *D_0021F410;
-extern struct Obj178300 *D_003B0D40;
+extern struct ObjectRecord *D_003B0D40;
 extern struct Slot178300 D_0024A578[];
 
-extern void func_09F8F8(struct Obj178300 *o);
-extern void func_095488(struct Slot178300 *s, int id);
+extern void func_09F8F8(struct Obj *o);
+extern void func_095488(struct Slot178300 *s, unsigned int id);
 
 static __inline__ struct Ent178300 *Find178300(void)
 {
@@ -57,12 +52,11 @@ static __inline__ struct Ent178300 *Find178300(void)
     unsigned int key;
 
     key = 0x663778B5;
-    e = D_0021F410->ents;
     for (i = 0; i < D_0021F410->count; i++) {
+        e = &D_0021F410->ents[i];
         if (e->key == key) {
             return e;
         }
-        e++;
     }
     return 0;
 }
@@ -70,8 +64,8 @@ static __inline__ struct Ent178300 *Find178300(void)
 void func_178300(void)
 {
     struct Ent178300 *e;
-    struct Obj178300 *p;
-    struct Obj178300 *end;
+    struct ObjectRecord *p;
+    struct ObjectRecord *end;
     struct Rec178300 *r;
     struct Rec178300 *rend;
     struct Sub178300 *s;
@@ -81,7 +75,7 @@ void func_178300(void)
     p = D_003B0D40;
     end = p + e->nobjs;
     while (p != end) {
-        func_09F8F8(p);
+        func_09F8F8((struct Obj *)p);
         p++;
     }
     r = e->recs;

@@ -15,9 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from level_c_gate import resolved_body_mapping  # noqa: E402
 from level_local_call_graph import ModuleCode, compare_callee  # noqa: E402
-from level_local_symbols import (CONTENT_DATA_FIELDS, CONTENT_DATA_FORMAT, DATA_FIELDS,
-                                 DATA_FORMAT, FIELDS, FORMAT, CallBinding,
-                                 check_call_controls, read_local_calls, read_local_data)  # noqa: E402
+from level_local_symbols import (ANCHORED_DATA_FIELDS, ANCHORED_DATA_FORMAT, CONTENT_DATA_FIELDS,
+                                 CONTENT_DATA_FORMAT, DATA_FIELDS, DATA_FORMAT, FIELDS, FORMAT,
+                                 CallBinding, DataAnchors, check_call_controls, check_data_controls,
+                                 read_local_calls, read_local_data)  # noqa: E402
 from rel import HEADER, RELOCATION  # noqa: E402
 
 
@@ -231,6 +232,10 @@ class LocalCallTests(unittest.TestCase):
             return resolved_body_mapping(row, obj, "unused", bytes(module),
                                          0x140, {}, {}, {}, source_data=data)
         self.assertEqual(resolve(0x160), ({symbol: 0x160}, {symbol: "qualified-local-c-data"}))
+        self.assertEqual(resolve(0x160, (DataAnchors("D_000158", "D_000168"),))[0],
+                         {symbol: 0x160})
+        with self.assertRaisesRegex(ValueError, "anchor lies outside"):
+            resolve(0x160, (DataAnchors("D_000158", "D_000180"),))
         with self.assertRaisesRegex(ValueError, "LO16 differs"):
             resolve(0x164)
         words = struct.pack("<4I", 7, 11, 25, 3)
@@ -245,6 +250,41 @@ class LocalCallTests(unittest.TestCase):
         obj["relocs"][1]["type"] = 4
         with self.assertRaisesRegex(ValueError, "HI16 and LO16"):
             resolve(0x160)
+
+    def test_relative_data_role_uses_both_compiled_anchors(self):
+        reference = "REF.REL"
+        local = self.row["module"]
+        rows = [self.row, dict(self.row, module=reference),
+                dict(self.row, module=reference, source="ref.c"),
+                dict(self.row, source="local.c")]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for path, name in (("ref.c", "D_000158"), ("local.c", "D_000168")):
+                (root / path).write_text(f"unsigned *get(void) {{ return &{name}; }}\n",
+                                         encoding="utf-8")
+            path = root / "data.tsv"
+
+            def write(target):
+                row = [local, "caller.c", "D_000150", reference, "ref.c", "local.c",
+                       target, "", "", "D_000158", "D_000168"]
+                path.write_text(ANCHORED_DATA_FORMAT + "\n" + "\t".join(ANCHORED_DATA_FIELDS) +
+                                "\n" + "\t".join(row) + "\n", encoding="utf-8")
+
+            write("D_000160")
+            data = read_local_data(path, rows, root)
+            self.assertEqual(data[local, "caller.c"][0][-1], DataAnchors("D_000158", "D_000168"))
+            objects = {
+                name: (None, {"symbols": [{"name": anchor}],
+                              "relocs": [{"type": kind, "sym": 0} for kind in (5, 6)]}, "digest")
+                for name, anchor in (("ref.c", "D_000158"), ("local.c", "D_000168"))
+            }
+            check_data_controls(data, objects)
+            objects["local.c"][1]["symbols"][0]["name"] = "D_000160"
+            with self.assertRaisesRegex(ValueError, "does not reference"):
+                check_data_controls(data, objects)
+            write("D_000164")
+            with self.assertRaisesRegex(ValueError, "displacement differs"):
+                read_local_data(path, rows, root)
 
     def test_data_relocations_can_bind_a_reviewed_function_address(self) -> None:
         symbol = "func_000080"

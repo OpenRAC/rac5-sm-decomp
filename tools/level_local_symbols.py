@@ -21,9 +21,11 @@ FIELDS = ["module", "caller_source", "symbol", "reference_module",
 CALL_SYMBOL = re.compile(r"func_([0-9A-Fa-f]{6,8})")
 DATA_FORMAT = "# format: rac5-local-c-data-v1"
 CONTENT_DATA_FORMAT = "# format: rac5-local-c-data-v2"
+ANCHORED_DATA_FORMAT = "# format: rac5-local-c-data-v3"
 DATA_FIELDS = ["module", "caller_source", "symbol", "reference_module",
                "reference_control", "local_control", "local_symbol"]
 CONTENT_DATA_FIELDS = DATA_FIELDS + ["content_size", "content_sha256"]
+ANCHORED_DATA_FIELDS = CONTENT_DATA_FIELDS + ["reference_anchor", "local_anchor"]
 ADDRESS_SYMBOL = re.compile(r"(D|func)_([0-9A-Fa-f]{6,8})")
 
 
@@ -39,6 +41,11 @@ class CallBinding(NamedTuple):
     target: int
     sites: tuple[int, ...]
     control: CallControl | None = None
+
+
+class DataAnchors(NamedTuple):
+    reference: str
+    local: str
 
 
 def control_signature(path: Path, anchor: str | None = None) -> tuple[str, list[str]]:
@@ -153,7 +160,8 @@ def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
     seen = set()
     with path.open(encoding="utf-8", newline="") as file:
         header = file.readline().rstrip("\r\n")
-        fields = {DATA_FORMAT: DATA_FIELDS, CONTENT_DATA_FORMAT: CONTENT_DATA_FIELDS}.get(header)
+        fields = {DATA_FORMAT: DATA_FIELDS, CONTENT_DATA_FORMAT: CONTENT_DATA_FIELDS,
+                  ANCHORED_DATA_FORMAT: ANCHORED_DATA_FIELDS}.get(header)
         if fields is None:
             raise ValueError("unrecognized local C data format")
         reader = csv.DictReader((line for line in file if not line.startswith("#")),
@@ -172,8 +180,10 @@ def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
             seen.add(key)
             entry = (symbol, int(target[2], 16), reference, local, local_symbol)
             size, digest = raw.get("content_size"), raw.get("content_sha256")
+            reference_anchor, local_anchor = raw.get("reference_anchor"), raw.get("local_anchor")
             if size or digest:
-                if (name[1] != "D" or reference or local or not size or not digest
+                if (name[1] != "D" or reference or local or reference_anchor or local_anchor
+                        or not size or not digest
                         or re.fullmatch(r"[0-9a-f]{64}", digest) is None
                         or module == reference_module and symbol != local_symbol):
                     raise ValueError("invalid local C data content proof")
@@ -187,7 +197,20 @@ def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
                     or (reference_module, reference) not in controls
                     or (module, local) not in controls):
                 raise ValueError("invalid local C data placement, scope or symbol")
-            if control_signature(root / reference, symbol) != control_signature(root / local, local_symbol):
+            reference_control_symbol, local_control_symbol = symbol, local_symbol
+            if reference_anchor or local_anchor:
+                anchor = ADDRESS_SYMBOL.fullmatch(reference_anchor or "")
+                peer = ADDRESS_SYMBOL.fullmatch(local_anchor or "")
+                if anchor is None or peer is None or {name[1], anchor[1], peer[1]} != {"D"}:
+                    raise ValueError("invalid local C data anchor symbols")
+                reference_distance = int(name[2], 16) - int(anchor[2], 16)
+                local_distance = int(target[2], 16) - int(peer[2], 16)
+                if not reference_distance or reference_distance != local_distance:
+                    raise ValueError("local C data anchor displacement differs")
+                reference_control_symbol, local_control_symbol = reference_anchor, local_anchor
+                entry = (*entry, DataAnchors(reference_anchor, local_anchor))
+            if (control_signature(root / reference, reference_control_symbol)
+                    != control_signature(root / local, local_control_symbol)):
                 raise ValueError("local C data role differs in accepted controls")
             data[module, source].append(entry)
     for (source, _symbol), group in content_groups.items():
@@ -207,10 +230,15 @@ def symbol_relocations(obj: dict, symbol: str) -> list[dict]:
 
 
 def check_data_controls(data: dict, body_objects: dict) -> None:
-    controls = {(src, name) for entries in data.values()
-                for symbol, _, reference, local, local_symbol, *content in entries
-                if not content
-                for src, name in ((reference, symbol), (local, local_symbol))}
+    controls = set()
+    for entries in data.values():
+        for symbol, _, reference, local, local_symbol, *evidence in entries:
+            if evidence:
+                proof, = evidence
+                if not isinstance(proof, DataAnchors):
+                    continue
+                symbol, local_symbol = proof
+            controls.update(((reference, symbol), (local, local_symbol)))
     for source, symbol in controls:
         obj = body_objects[source][1]
         if {r["type"] for r in symbol_relocations(obj, symbol)} != {5, 6}:
@@ -265,15 +293,20 @@ def apply_local_data(data: list, row: dict, obj: dict, module: bytes, code_end: 
     header = HEADER.unpack_from(module)
     packed = {fixup.site: fixup for fixup in iter_packed_relocations(module, header[13], header[1])}
     named = named_sites(module, header)
-    for symbol, target, _reference, _local, _local_symbol, *content in data:
+    for symbol, target, _reference, _local, _local_symbol, *evidence in data:
         if CALL_SYMBOL.fullmatch(symbol):
             valid_target = HEADER.size <= target < code_end and target % 4 == 0
         else:
             valid_target = code_end <= target < header[1]
         if origin.get(symbol) != "name-address" or not valid_target:
             raise ValueError("local C symbol collides or target lies outside its module interval")
-        if content:
-            (size, digest), = content
+        proof = evidence[0] if evidence else None
+        if isinstance(proof, DataAnchors):
+            anchor = int(ADDRESS_SYMBOL.fullmatch(proof.local)[2], 16)
+            if not code_end <= anchor < header[1]:
+                raise ValueError("local C data anchor lies outside its module interval")
+        elif proof:
+            size, digest = proof
             block = module[target:target + size]
             if target + size > header[1] or hashlib.sha256(block).hexdigest() != digest:
                 raise ValueError("reviewed local C data content differs")
