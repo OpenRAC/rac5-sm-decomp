@@ -40,6 +40,24 @@ class LevelSourceLayoutTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "pinned header differs"):
                 layout.pinned_headers(source, entry)
 
+    def test_pinned_header_can_be_shared_across_module_directories(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            frontend = root / "src/levels/frontend"
+            shared = root / "src/levels/shared"
+            frontend.mkdir(parents=True)
+            shared.mkdir()
+            source = frontend / "FRONTEND_014180.c"
+            text = b"void window_layout(void);\n"
+            (shared / "window_layout.h").write_bytes(text)
+            pin = hashlib.sha256(text).hexdigest()
+            entry = f'#include "window_layout.h" /* sha256: {pin} */\n'.encode()
+            with patch.object(layout, "ROOT", root):
+                self.assertEqual(layout.pinned_headers(source, entry), {"window_layout.h": text})
+                (frontend / "window_layout.h").write_bytes(b"void other_layout(void);\n")
+                with self.assertRaisesRegex(ValueError, "pinned header differs"):
+                    layout.pinned_headers(source, entry)
+
     def test_directories_follow_the_level_names(self) -> None:
         self.assertEqual(layout.MODULE_DIRS["FRONTEND.REL"], "frontend")
         self.assertEqual(layout.MODULE_DIRS["LEVEL_01.REL"], "01_pokitaru")

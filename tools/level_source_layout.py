@@ -115,13 +115,19 @@ def valid_source(source: str) -> bool:
 
 
 def pinned_headers(source: Path, data: bytes) -> dict[str, bytes]:
-    """Read the local headers explicitly pinned by a C translation unit."""
+    """Read pinned headers from the source directory or the shared level directory."""
+    levels = ROOT / "src/levels"
+    shared = levels / SHARED
     headers = {}
     for raw_name, expected in PINNED_INCLUDE.findall(data):
         name = raw_name.decode("ascii")
-        path = source.with_name(name)
-        if path.resolve().parent != source.parent.resolve():
-            raise ValueError(f"{source}: pinned header escapes its source directory: {name}")
+        directory = source.parent
+        path = directory / name
+        if not path.exists() and source.resolve().is_relative_to(levels.resolve()):
+            directory = shared
+            path = directory / name
+        if path.resolve().parent != directory.resolve():
+            raise ValueError(f"{source}: pinned header escapes its directory: {name}")
         content = path.read_bytes()
         actual = hashlib.sha256(content.replace(b"\r\n", b"\n")).hexdigest()
         if actual != expected.decode("ascii"):

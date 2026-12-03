@@ -83,7 +83,7 @@ frontend	FRONTEND_011768	function	876	1	0	1	0	1			HUD/hud.cpp
 frontend	FRONTEND_0122D8	fragment	12	1	0	0	0	1			
 frontend	FRONTEND_012838	fragment	12	1	0	0	0	1			
 frontend	FRONTEND_013C10	function	684	1	0	1	0	1			
-frontend	FRONTEND_014180	function	984	1	0	1	0	1			
+frontend	FRONTEND_014180	function	984	1	1	1	1	1	src/levels/frontend/FRONTEND_014180.c		
 frontend	FRONTEND_014F24	fragment	48	1	0	0	0	1			
 frontend	FRONTEND_015028	fragment	20	1	0	0	0	1			
 frontend	FRONTEND_015058	fragment	76	1	0	0	0	1			
@@ -7098,7 +7098,7 @@ shared	LEVEL_01_0D63B8	function	248	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_0D6518	function	376	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0D6518.c		
 shared	LEVEL_01_0D66E8	function	40	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0D66E8.c		
 shared	LEVEL_01_0D6A78	function	692	1	0	1	0	19			
-shared	LEVEL_01_0D6FF0	function	984	1	0	1	0	19			
+shared	LEVEL_01_0D6FF0	function	984	1	1	1	1	19	src/levels/shared/LEVEL_01_0D6FF0.c		
 shared	LEVEL_01_0D7680	function	80	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0D7680.c		
 shared	LEVEL_01_0D76D0	function	584	1	0	1	0	19			
 shared	LEVEL_01_0D7930	function	300	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0D7930.c		

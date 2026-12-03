@@ -4528,19 +4528,18 @@ invalidate that evidence if only one member is retyped. Reconcile and measure
 the complete control set, regenerate its evidence, then freeze the sources and
 placement/source tables for the program build.
 
-For the USA window layout, checking the packed table separately narrowed the
-source search to the loop and its startup guard. The retained C grew from 948
-to 984 bytes and now reproduces all seven table entries, with 15 differing
-text words at both representative sites under pinned GNU EE and SN ld.
-The first difference is at byte 268. The remaining differences cluster in
-the global-address setup, the selected-index load, and the fit flag before
-the second bounds pass. The table and a neighboring accepted function locate
-all 21 retail bodies independently of their forwarding calls. Accepted
-graphics callers corroborate both local call roles across the 20 level
-modules. Keep the window layout in the assembly baseline until full text
-and placement qualification passes.
-[Pokitaru candidate](../../nonmatching/levels/LEVEL_01_0D6FF0.c),
-[frontend candidate](../../nonmatching/levels/FRONTEND_014180.c).
+For the USA window layout, separating the packed table check from the text
+comparison narrowed the search to the startup guard and the two bounds
+passes. Initializing the fit result after the optional draw and restoring the
+order of independent state assignments resolves the final text differences.
+The same C implementation covers twenty level placements and a frontend
+placement with its own setup call. Independent accepted callers establish
+the graphics call roles, and accepted window-state references establish the
+data bindings. The isolated pinned links reproduce the 984-byte body and all
+seven packed case targets at each placement.
+[Shared implementation](../../src/levels/shared/window_layout.h),
+[level bindings](../../src/levels/shared/LEVEL_01_0D6FF0.c),
+[frontend bindings](../../src/levels/frontend/FRONTEND_014180.c).
 
 ### Retained USA boot heap, timing and file helpers (30 November 2026)
 
