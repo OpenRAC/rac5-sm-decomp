@@ -199,3 +199,17 @@ LEVEL_21.REL	src/levels/shared/LEVEL_01_028290.c	D_001F3FAC	LEVEL_01.REL	src/lev
 LEVEL_22.REL	src/levels/shared/LEVEL_01_028290.c	D_001F3FAC	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_028300.c	src/levels/22_skyboard_kalidon/LEVEL_22_022B98.c	D_0015332C
 LEVEL_23.REL	src/levels/shared/LEVEL_01_028290.c	D_001F3FAC	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_028300.c	src/levels/23_skyboard_challax/LEVEL_23_026030.c	D_001C73AC
 LEVEL_24.REL	src/levels/shared/LEVEL_01_028290.c	D_001F3FAC	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_028300.c	src/levels/24_treehouse/LEVEL_24_025B38.c	D_001C4C2C
+LEVEL_01.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/01_pokitaru/LEVEL_01_024670.c	D_001F35D8
+LEVEL_03.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/03_kalidon/LEVEL_03_024540.c	D_0020BC58
+LEVEL_04.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/04_metalis/LEVEL_04_0242F0.c	D_0020C758
+LEVEL_05.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/05_medical_outpost/LEVEL_05_023608.c	D_001E2958
+LEVEL_06.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/06_challax/LEVEL_06_022D78.c	D_001E24D8
+LEVEL_07.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/07_dreamtime/LEVEL_07_024C38.c	D_002078D8
+LEVEL_08.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/08_dayni_moon/LEVEL_08_024EF0.c	D_0023C158
+LEVEL_09.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/09_inside_clank/LEVEL_09_023968.c	D_001DD3D8
+LEVEL_10.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/10_quodrona/LEVEL_10_023FD8.c	D_001FC5D8
+LEVEL_15.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/15_giant_clank_metalis/LEVEL_15_01E9D8.c	D_00148258
+LEVEL_22.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/22_skyboard_kalidon/LEVEL_22_01F4A8.c	D_00152958
+LEVEL_23.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/23_skyboard_challax/LEVEL_23_022710.c	D_001C69D8
+LEVEL_24.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/24_treehouse/LEVEL_24_022448.c	D_001C4258
+LEVEL_21.REL	src/levels/shared/LEVEL_02_025030.c	D_00208258	LEVEL_02.REL	src/levels/02_rykan_v/LEVEL_02_024FD0.c	src/levels/15_giant_clank_metalis/LEVEL_21_01E9D8.c	D_00148258

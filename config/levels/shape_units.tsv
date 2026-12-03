@@ -5542,7 +5542,7 @@ shared	LEVEL_01_024468	function	84	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_02
 shared	LEVEL_01_0244C0	function	64	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0244C0.c		
 shared	LEVEL_01_024560	function	92	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_024560.c		
 shared	LEVEL_01_0245C8	function	92	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_0245C8.c		
-shared	LEVEL_01_0246D0	function	84	1	0	1	0	14			
+shared	LEVEL_01_0246D0	function	84	1	1	1	1	14	src/levels/shared/LEVEL_02_025030.c		
 shared	LEVEL_01_024728	function	112	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_024728.c		
 shared	LEVEL_01_024798	function	388	1	0	1	0	14			
 shared	LEVEL_01_024920	function	276	1	0	1	0	19			

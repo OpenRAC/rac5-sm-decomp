@@ -11,7 +11,7 @@ struct Obj023E08 {
 };
 
 extern struct Rec023E08 *func_024540(int cat, int id);
-extern struct Rec023E08 *func_0245A0(int cat, int sel, int id);
+extern void *func_0245A0(int slot, int entry, int table);
 extern char *func_130878(int id);
 extern char *strncpy(char *dst, const char *src, unsigned int n);
 extern int sprintf(char *dst, const char *fmt, ...);

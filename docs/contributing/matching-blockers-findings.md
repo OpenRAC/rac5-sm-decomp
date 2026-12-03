@@ -411,6 +411,19 @@ at all 21 measured placements with explicit local targets. The strict
 shared-source build still requires independent accepted controls for those
 call bindings. The following 12-byte interval was excluded from the claim.
 
+#### USA gadget record lookup
+
+The [84-byte lookup](../../src/levels/shared/LEVEL_02_025030.c) validates the gadget slot and table
+selector before fetching a word from the selected gadget record. The
+accepted neighboring selectors use the same 88-byte record stride and
+identify the table in every module. Their nested layout also preserves
+the independent record offsets in the pinned build. The flat-index
+version changes the compiler's multiplication sequence.
+
+One GNU EE object reproduces all 15 USA placements. The accepted callers
+consume pointer results with several pointee types. All 70 declarations
+now preserve that pointer contract with identical compiled objects.
+
 #### USA multiplayer tag predicate
 
 The retained [100-byte predicate](../../src/levels/shared/LEVEL_16_0383B8.c)
