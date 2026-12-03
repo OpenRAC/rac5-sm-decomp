@@ -411,6 +411,21 @@ at all 21 measured placements with explicit local targets. The strict
 shared-source build still requires independent accepted controls for those
 call bindings. The following 12-byte interval was excluded from the claim.
 
+#### USA multiplayer tag predicate
+
+The retained [100-byte predicate](../../src/levels/shared/LEVEL_16_0383B8.c)
+compares the tag at offset `0xFC` of both actors. The flag getter
+permits the table membership check when the tags agree. The accepted
+table helper compares the original actor word with four entries.
+
+The previously retained scalar result linked at 96 bytes and first
+differed at offset `0x34`. The byte-sized boolean aggregate already used
+by `LEVEL_01:028290` preserves the separate assignment and integer result.
+One pinned GNU EE object reproduces all five USA placements from
+`LEVEL_16.REL` to `LEVEL_20.REL`. The two local calls are bound through
+accepted callee pairs. All 16 updated callers keep their complete object
+hashes.
+
 #### USA player reset and Luna cutscene callbacks
 
 The 56-byte player reset clears the two indexed words and the draw
