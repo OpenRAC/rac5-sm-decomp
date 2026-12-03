@@ -43,7 +43,8 @@ extern int HIT_fclose__FPi(int handle);
 extern void *PS2HEAP_Malloc__FUi(unsigned int size);
 extern void PS2HEAP_Free__FPv(void *p);
 extern void FlushCache(int);
-extern int snDllLoaded(void *base, int reason);
+struct snDllModule;
+extern int snDllLoaded(struct snDllModule *base, int *reason);
 
 int MODULE_LoadModule__FPCc(const char *name) {
     int id;
@@ -76,7 +77,7 @@ int MODULE_LoadModule__FPCc(const char *name) {
     HIT_fread__FPvUiUiPi(base, 1, size, fd);
     HIT_fclose__FPi(fd);
     FlushCache(0);
-    if (snDllLoaded(base, 0) != 0) {
+    if (snDllLoaded((struct snDllModule *)base, 0) != 0) {
         PS2HEAP_Free__FPv(raw);
         return 0x80000005;
     } else {

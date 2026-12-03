@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2920,
-    "accepted_c_bytes": 165644,
+    "accepted_c_bytes": 166420,
     "accepted_functions": [
       "_exit",
       "MEMCARD_Idle__Fv",
@@ -84,6 +84,7 @@
       "HEROSKIN_TermSinglePlayer__Fv",
       "func_01E65C28",
       "_GLOBAL_$I$CORE_heroSkin.cppMzcaaa",
+      "main",
       "func_1E65E48",
       "stopAndUnloadModules__Fv",
       "func_01E65F20",
@@ -720,6 +721,7 @@
       "func_01E9B340",
       "func_01E9B3E8",
       "func_01E9BA80",
+      "snDllLoaded",
       "snDllCacheFlush",
       "sceGsResetGraph",
       "sceGsGetGParam",
@@ -1122,7 +1124,7 @@
       "sn_reg_frame",
       "sn_dereg_frame"
     ],
-    "scoped_code_percent": 33.20184406
+    "scoped_code_percent": 33.35738625
   },
   "levels": {
     "placements": [
@@ -1501,8 +1503,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1112,
-      "counted_bytes": 165644,
+      "counted_matches": 1114,
+      "counted_bytes": 166420,
       "accepted_functions": [
         "_exit",
         "MEMCARD_Idle__Fv",
@@ -1579,6 +1581,7 @@
         "HEROSKIN_TermSinglePlayer__Fv",
         "func_01E65C28",
         "_GLOBAL_$I$CORE_heroSkin.cppMzcaaa",
+        "main",
         "func_1E65E48",
         "stopAndUnloadModules__Fv",
         "func_01E65F20",
@@ -2215,6 +2218,7 @@
         "func_01E9B340",
         "func_01E9B3E8",
         "func_01E9BA80",
+        "snDllLoaded",
         "snDllCacheFlush",
         "sceGsResetGraph",
         "sceGsGetGParam",
@@ -2971,11 +2975,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "a90767a958e1f78304be5b0cd25b61bd4197bd040f62b70204c78c2c416d6bcc",
-    "per_source_cflags": "b33e4743656118984eee6d59540735c037d474ab510c60857fb3cfcb47892828",
+    "compiler_profile": "8f0b0c0e99921694fa319293b2c93f1939f651e1fb8fa2befff6613be140e174",
+    "per_source_cflags": "1fadad1316afb143ef0ef8d564947897e558c40b6e28715721c55a674a7083c3",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "9b0eb841c6f434b377c741c2232d9bdee80328cdaad74437c7000687ff08388a",
+    "accepted_boot_c_sources_lf": "7c74a5f5fd9aeebf067467cf224335cfeaf9a946dcf0eda857d2a43e178ae443",
     "level_compiler_profile": "0192a85f7714522e2ce6de9a7fa41a1e93a057d848e8a912fcbef548a9ed831f",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",

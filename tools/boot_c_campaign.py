@@ -34,6 +34,8 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "main",
+    "snDllLoaded",
     "MATERIAL_RegisterForUpdate__FP12Material_PS2",
     "UMD_ExpandFilename__FPcUiPCcb",
     "MCPFONT_RegisterFontTextures__Fv",
@@ -2550,7 +2552,7 @@ REPLACEMENTS = (
                 "f0ff5f751bb81f06761c87c3999eac804c60549c360cb4fa434b622d2efaefa9",
                 "20f74429e70d618abd291fd4ea11ec5a310eaa4341fff8326e2a0594ab03277f"),
     Replacement("MODULE_LoadModule__FPCc", 0x01E8F218, 0x01E8F3A8,
-                "de090eef4f1b66a1a1a7c1f0d092f55f005020fa459ae3fb56a1b6e28e38b7d1",
+                "330b338ca171a6cbb0785635ce0453762fa90d0feb1a3642d4aa9987f1ba30b7",
                 "b04af43621639b71d3df15a939d8636227ff3d9938ea1644a26a0771d6d694e7"),
     Replacement("MODULE_StartModule__FiiPCvi", 0x01E8F3A8, 0x01E8F570,
                 "f08a461603960853c1cae6978e3f3cc7b82b1c0e3b79419477451a2f13c0013c",

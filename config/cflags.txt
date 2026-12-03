@@ -376,7 +376,7 @@ src/boot/sceGsSetDefDrawEnv.c    sdk991111sync -O2 -G0
 src/boot/VSync.c    sdk991111sync -O2 -G0
 src/boot/VSync2.c    sdk991111sync -O2 -G0
 src/boot/asyncPs2fioLseek.c    prodg2953 as=ee-sdk -O2 -G0
-nonmatching/boot/snDllLoaded.c    sdk991111sq as=ps2eeas -O2 -G0
+src/boot/snDllLoaded.c    sdk991111sq as=ps2eeas -O2 -G0
 
 # Exact 44-byte level integer modulo bodies use the existing opt-in flag.
 src/levels/01_pokitaru/LEVEL_01_15D3A0.c  -mno-check-zero-division
@@ -1763,7 +1763,7 @@ nonmatching/boot/Spiral_EmitJoint__FP12Spiral_GroupPC12Spiral_Pointb.c  gnu-ee-t
 src/boot/MCPTRANS_FALL_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
 src/boot/MCPTRANS_DREAM_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
 src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c  as=ps2eeas
-nonmatching/boot/main.c  gnu-ee-trial -O2 -G0
+src/boot/main.c  gnu-ee-trial -O2 -G0
 src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
 src/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
 nonmatching/boot/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c  gnu-ee-trial -O2 -G0
