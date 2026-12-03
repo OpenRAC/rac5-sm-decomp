@@ -883,6 +883,14 @@ The SHRINK, FALL and DREAM routines each retain their own destination
 matrix and timer. Their 168-byte extents are verified by separate calls,
 the return delay slots and a complete pinned boot reconstruction.
 
+### USA boot mailbox and allocation contracts
+
+The mailbox factory and its caller now use signed IDs, as do the getters and message handlers. The C body owns 124 bytes and retains the original error value and 15-slot search.
+
+The VRAM allocator and initializer agree on the unsigned offset and the 19 unsigned totals. The 180-byte allocator keeps the original limit, signed type comparison, and allocation gap.
+
+Every recompiled object retains its previous pin. The strict gate reproduces the complete USA boot ELF.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
@@ -2870,7 +2878,7 @@ until its source shape changed:
   one-bit signed flag test written as two early returns lose the negation of the flag and move
   the failure return. Written as one condition, `if (index >= 16 || table[index].flag == 0)
   return error;`, the negation stays and the failure return sits in the middle of the body.
-- [`MBOX_Create`](../../nonmatching/boot/MBOX_Create__FPCcUiPv.c): a signed index, a scan loop
+- [`MBOX_Create`](https://github.com/OpenRAC/rac5-sm-decomp/blob/463fa515f6734c76ac3d17eb6e45a1909d4e3856/nonmatching/boot/MBOX_Create__FPCcUiPv.c): a signed index, a scan loop
   with an empty body and a comparison with the bound after it. The result is a signed `int`:
   a pointer or unsigned result loads the failure constant before the return instead of in its
   delay slot. The accepted caller declares a pointer result and compiles identically either way.
