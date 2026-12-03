@@ -454,6 +454,14 @@ a second reciprocal. Keeping the scale calculation live across the first
 division reproduces the original register order. Each body links exactly
 in both corresponding level modules.
 
+The [44-byte reciprocal pair](../../src/levels/15_giant_clank_metalis/LEVEL_15_11D580.c) writes its first result
+back to the divisor register and keeps the second divisor in a separate
+register. The opt-in writeback profile matches both division schedules.
+The ordinary reciprocal and the loaded-dividend controls retain their
+object hashes. The 104-byte projection setter is a counterexample for
+using this new rule outside the measured pair and keeps its loadfeed
+profile.
+
 The [draw callback registration](../../nonmatching/levels/LEVEL_02_0A0DD0.c)
 links 84 bytes against the 104-byte retail body. The pinned compiler
 reuses the layer offset across accesses. Six pass and optimization
@@ -1897,7 +1905,7 @@ The following USA candidate bodies are raw-identical across the listed numbered 
 | [`LEVEL_08:0x20FA38`](../../src/levels/shared/CORE/Lightweight/LW_Anim/LEVEL_08_20FA38.c) (accepted 9 November 2026) | 64 B | 3 | pinned: 64 B, first difference +13 | Recover the original list-initialization loop and end-pointer lifetime before rechecking the shared sites. |
 | [`LEVEL_04:0x165538`](../../src/levels/shared/LEVEL_04_165538.c) (accepted 26 November 2026) | 48 B | 3 | pinned: 44 B, first difference +16 | Retain the second byte comparison's result lifetime and final boolean move without artificial compiler steering. |
 | [`LEVEL_22:0x1311A0`](../../src/levels/shared/LEVEL_22_1311A0.c) (accepted 26 November 2026) | 64 B | 2 | pinned: 64 B, first difference +2 | Recover the selector source and child-pointer register lifetime around the early sentinel return. |
-| [`LEVEL_15:0x11D580`](../../nonmatching/levels/LEVEL_15_11D580.c) | 44 B | 2 | pinned: 40 B, first difference +28; `gnu-ee-trial-divpad`: 56 B | Qualify a source-specific division schedule with controls for prior accepted division bodies. |
+| [`LEVEL_15:0x11D580`](../../src/levels/15_giant_clank_metalis/LEVEL_15_11D580.c) | 44 B | 2 | Earlier pinned source links 40 B; ordinary divpad links 56 B | The writeback variant emits zero padding words at the overwritten divisor and one before the second division. Both placements link exactly. |
 | [`LEVEL_22:0x131218`](../../src/levels/shared/LEVEL_22_131218.c) (accepted 9 November 2026) | 44 B | 2 | pinned: 44 B, first difference +4 | Recover the null and index-bound branch ordering before retrying both sites. |
 | [`LEVEL_08:0x1AE4C0`](../../src/levels/08_dayni_moon/LEVEL_08_1AE4C0.c) (accepted 11 November 2026) | 24 B candidate interval | 1 | pinned empty C: 8 B, first difference +0 | Review the two return sequences and incoming references to establish actual function ownership before C promotion. |
 | [`LEVEL_16:0x0752D0`](../../src/levels/16_multiplayer_01/LEVEL_16_0752D0.c) (accepted 9 November 2026) | 64 B | 1 | pinned: 64 B, first difference +2 | Recover the loop-end pointer and accumulator register lifetimes while retaining the 0x80 record stride. |

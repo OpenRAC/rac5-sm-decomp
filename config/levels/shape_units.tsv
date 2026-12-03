@@ -3414,7 +3414,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_11D218	function	604	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_11D218.c		
 15_giant_clank_metalis	LEVEL_15_11D478	function	196	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_11D478.c		
 15_giant_clank_metalis	LEVEL_15_11D540	function	60	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_11D540.c		
-15_giant_clank_metalis	LEVEL_15_11D580	function	44	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_11D580	function	44	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_11D580.c		
 15_giant_clank_metalis	LEVEL_15_11D5D0	function	1412	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_11DBB0	function	352	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_11DBB0.c		
 15_giant_clank_metalis	LEVEL_15_11DD10	function	136	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS_Laser/LEVEL_15_11DD10.c		MOBYS/GCS/GCS_Laser.cpp
