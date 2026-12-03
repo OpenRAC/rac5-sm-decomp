@@ -1078,6 +1078,20 @@ word is tracked separately. The declaration corrections reproduce all
 171 accepted level caller objects and the nine boot objects. The full
 USA boot ELF and all 21 USA modules reproduce exactly.
 
+### USA translation-unit vector initializers
+
+The named translation-unit wrappers call 29 separate initialization
+entries with arguments 1 and 65535. Each 56-byte body tests the priority
+and the initialization flag before storing the four-float default
+(0, 0, 0, 1) in its own storage. The complete destination ranges are
+disjoint. The entry addresses and the previous return paths were checked
+before promoting the sources.
+
+The shape search found 42 copies in the USA boot, including 13 previously
+accepted entries. The 29 remaining entries link exactly at their original
+addresses and the complete USA ELF rebuild passes with the pinned tools.
+The wrappers retain their registered names and their existing objects.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
