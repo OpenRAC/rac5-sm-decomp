@@ -1,8 +1,10 @@
 /* USA LEVEL_01.REL:0x028290, 68-byte body.
- * Pinned C reproduces the representative. Diagnostic links reproduce
- * all 20 compared placements with their independently identified local
- * callee and data slot. Reopen when the strict resolver can represent
- * those bindings and the callers' return declarations are reconciled.
+ * The pinned compiler and the strict resolver reproduce all 20 placements
+ * with reviewed local call and data bindings. This source is retained.
+ * The routine returns 0 or 1. A common long long declaration preserves
+ * 47 of the 56 changed caller objects; nine Quodrona table-index users
+ * acquire a narrowing sequence. Word-valued callee variants measured
+ * 52 or 64 bytes. Reopen when the return ABI preserves those callers.
  */
 extern int func_0282D8(void);
 extern unsigned char *D_001F3FAC;
