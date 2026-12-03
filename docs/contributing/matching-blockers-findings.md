@@ -873,6 +873,16 @@ gate links all 1,097 witnesses and reproduces the complete 856,120-byte
 USA ELF. The alignment word after the RCPM update remains separate from
 its 164-byte body.
 
+### USA transition camera callback and matrix updates
+
+The camera callback receives two float pointers, a system ID and context.
+It forwards the transition routine's matrix pointer, which the retail
+camera caller stores and reads as a 64-byte matrix. The corrected C
+declaration and returns preserve the complete pinned callback object.
+The SHRINK, FALL and DREAM routines each retain their own destination
+matrix and timer. Their 168-byte extents are verified by separate calls,
+the return delay slots and a complete pinned boot reconstruction.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
