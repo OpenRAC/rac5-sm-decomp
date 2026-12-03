@@ -31,6 +31,7 @@ HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
 PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-divpad",
             "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-mulfeed",
+            "gnu-ee-trial-move-order",
                  "sdk991111", "sdk991111sync")
 
 

@@ -1,0 +1,47 @@
+--- a/gcc/haifa-sched.c
++++ b/gcc/haifa-sched.c
+@@ -4057,1 +4057,29 @@
++/* Distinguish the two moves observed in the EE post-reload ready list.  A
++   32-bit address stays in SImode even when the target emits a 64-bit move.  */
++static int
++ee_gpr_move_p (insn)
++     rtx insn;
++{
++  rtx set = single_set (insn);
++  rtx dest, src;
++  if (set == 0)
++    return 0;
++  dest = SET_DEST (set);
++  src = SET_SRC (set);
++  return (GET_CODE (dest) == REG && GET_CODE (src) == REG
++          && REGNO (dest) < 32 && REGNO (src) < 32
++          && (GET_MODE (dest) == SImode || GET_MODE (dest) == DImode)
++          && GET_MODE (src) == GET_MODE (dest));
++}
++
++static int
++ee_sf_load_p (insn)
++     rtx insn;
++{
++  rtx set = single_set (insn);
++  return (set != 0 && GET_CODE (SET_DEST (set)) == REG
++          && GET_MODE (SET_DEST (set)) == SFmode
++          && GET_CODE (SET_SRC (set)) == MEM);
++}
++
+ /* Returns a positive value if x is preferred; returns a negative value if
+@@ -4139,2 +4167,13 @@
+     }
+-
++
++  /* Keep an earlier address move ahead of an equally ranked floating
++     load when both are ready in the same block.  Do this before counting
++     later dependents, after the dependence and priority comparisons.  */
++  if (reload_completed && INSN_BB (tmp) == INSN_BB (tmp2))
++    {
++      val = INSN_LUID (tmp) - INSN_LUID (tmp2);
++      if ((val < 0 && ee_gpr_move_p (tmp) && ee_sf_load_p (tmp2))
++          || (val > 0 && ee_gpr_move_p (tmp2) && ee_sf_load_p (tmp)))
++        return val;
++    }
++

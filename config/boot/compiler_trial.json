@@ -1323,6 +1323,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-move-order": {
+      "id": "rac5-level-gnu-ee-trial-move-order",
+      "provenance": "The pinned GNU EE compiler sources plus 0011-rac5-gpr-move-order.patch. After reload the scheduler keeps an earlier general-register move ahead of an equally ranked single-precision load in the same ready block, after checking dependencies. The route is selected per source for the measured entry pose selectors.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0011-rac5-gpr-move-order.patch",
+        "sha256_lf": "c3e36cd82592f2a30756bd2dbcec4ce67f821d7aaf9a182f6206841805caeabe"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "988f02a2bfbf067566f36ed9570bf39583af64466df1f73904ae30e835e4ca00"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

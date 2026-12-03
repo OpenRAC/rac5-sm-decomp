@@ -1,13 +1,4 @@
-/* USA LEVEL_10:173028, 116-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 116 bytes: 2 differing words; first difference +0x48. No matching credit.
- * Remaining issue: sched2 tie (was 15 words): float/int/float locals loaded then stored give
- * retail registers and length; only the order of the reload_cse address copy (daddu v0,a2) vs
- * the first lwc1 differs: both priority 9 in sched2, lwc1 wins on dependent count; same 2 words
- * as twin LEVEL_15:1345F8; load/store orders, pointer locals, struct forms, alias flags tried
- * Reopen with new caller/type evidence or a source hypothesis that resolves the recorded
- * difference without changing accepted callers.
- */
+/* Select an entry, blend its pose and retain its index and per-entry values. */
 
 /* LEVEL_10:0x173028 -- selects entry index: notifies the helper, records the index and copies the entry's fields into the target pose and the object. */
 typedef struct Entry {
