@@ -4528,6 +4528,20 @@ invalidate that evidence if only one member is retyped. Reconcile and measure
 the complete control set, regenerate its evidence, then freeze the sources and
 placement/source tables for the program build.
 
+For the USA window layout, checking the packed table separately narrowed the
+source search to the loop and its startup guard. The retained C grew from 948
+to 984 bytes and now reproduces all seven table entries, with 15 differing
+text words at both representative sites under pinned GNU EE and SN ld.
+The first difference is at byte 268. The remaining differences cluster in
+the global-address setup, the selected-index load, and the fit flag before
+the second bounds pass. The table and a neighboring accepted function locate
+all 21 retail bodies independently of their forwarding calls. Accepted
+graphics callers corroborate both local call roles across the 20 level
+modules. Keep the window layout in the assembly baseline until full text
+and placement qualification passes.
+[Pokitaru candidate](../../nonmatching/levels/LEVEL_01_0D6FF0.c),
+[frontend candidate](../../nonmatching/levels/FRONTEND_014180.c).
+
 ### Retained USA boot heap, timing and file helpers (30 November 2026)
 
 [PR #324](https://github.com/OpenRAC/rac5-sm-decomp/pull/324) retains eleven

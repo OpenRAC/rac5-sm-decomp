@@ -1,7 +1,8 @@
-/* USA REL, pinned compiler and linker.
- * 948/984 text bytes, first difference 0x0.
- * Packed table first difference 0x0.
- * Revisit the fixed setup record and the selected-index lifetime across the two bounds passes.
+/* USA REL, pinned GNU EE compiler and linker.
+ * Linked text 984/984 bytes, 15 differing words, first difference +0x10C.
+ * All seven packed switch entries match in the isolated link.
+ * Revisit the selected index across the first draw check and the lifetime of
+ * the measured fit result. The startup branch and adjustment tail now match.
  */
 enum { LEFT, TOP, RIGHT, BOTTOM };
 
@@ -54,30 +55,35 @@ void func_0D6FF0(unsigned int mode, int x, int y, const char *text,
                  const char *line1, const char *line2)
 {
     Bounds bounds;
-    Window *window = &D_0032D0F8;
     int changed = 0;
 
     func_0B2BE8(D_001FCA30, 3, 1);
-    if (window->text != text || strncmp(text, D_0032D0D8, 32) != 0) {
+    if (D_0032D0F8.text != text || strncmp(text, D_0032D0D8, 32) != 0) {
         changed = 1;
         func_0D6D90(x, y);
         strncpy(D_0032D0D8, text, 32);
     }
 
-    if (D_00206664 == 0) {
+    if (D_00206664 != 0) {
+        if (D_00206658 == mode && !changed) {
+            goto done;
+        }
+    } else {
         func_0B6020(6);
-    } else if (D_00206658 == mode && !changed) {
-        goto done;
     }
 
-    D_00206664 = 1;
-    D_00206660 = D_0020665C;
-    D_00206680 = D_00206678;
-    D_00206658 = mode;
-    D_00206678 = 0;
-    D_00206668 = line1;
-    D_0020666C = line2;
-    window->text = text;
+    {
+        unsigned int saved_style = D_0020665C;
+        unsigned int saved_index = D_00206678;
+        D_00206664 = 1;
+        D_00206660 = saved_style;
+        D_0020666C = line2;
+        D_0032D0F8.text = text;
+        D_00206680 = saved_index;
+        D_00206678 = 0;
+        D_00206658 = mode;
+        D_00206668 = line1;
+    }
 
     {
         int first = 1;
@@ -87,9 +93,9 @@ void func_0D6FF0(unsigned int mode, int x, int y, const char *text,
             unsigned int fits = 0;
 
             if (!first) {
-                window->flags |= 0x20;
-                func_0AB500(window);
-                window->flags &= ~0x20U;
+                D_0032D0F8.flags |= 0x20;
+                func_0AB500(&D_0032D0F8);
+                D_0032D0F8.flags &= ~0x20U;
             }
 
             if (D_00206680 < 5) {
@@ -118,17 +124,20 @@ void func_0D6FF0(unsigned int mode, int x, int y, const char *text,
             }
 
             if (!first) {
-                if ((fits || window->bottom <= window->limit) && D_00206680 < 5) {
-                    ++D_00206680;
-                } else {
-                    finished = 1;
+                if (!fits && D_0032D0F8.bottom > D_0032D0F8.limit) {
+                    goto finish_layout;
                 }
+                if (D_00206680 >= 5) {
+                    goto finish_layout;
+                }
+                ++D_00206680;
             }
-            if (!finished) {
+
+            {
                 short center_x, center_y, width, height;
 
-                first = 0;
                 func_0AE708(D_00206688[D_00206680].resource, &bounds, 0.0f);
+                first = 0;
                 D_0020664C = x - func_0A8680(&bounds);
                 D_00206650 = y - func_0A86B0(&bounds);
                 bounds.edges[LEFT] += D_0020664C;
@@ -140,9 +149,14 @@ void func_0D6FF0(unsigned int mode, int x, int y, const char *text,
                 center_y = func_0A86B0(&bounds);
                 width = func_0A86E0(bounds.edges);
                 height = func_0A8798(bounds.edges);
-                func_0AB3E0(window, center_x, center_y, width, height, 0x40602020);
-                window->text = text;
+                func_0AB3E0(&D_0032D0F8, center_x, center_y, width, height, 0x40602020);
+                D_0032D0F8.text = text;
+                goto next_layout;
             }
+finish_layout:
+            finished = 1;
+next_layout:
+            ;
         } while (!finished && D_00206680 < 5);
     }
 
@@ -152,6 +166,6 @@ void func_0D6FF0(unsigned int mode, int x, int y, const char *text,
     func_0B6020(6);
 
 done:
-    window->text = text;
+    D_0032D0F8.text = text;
     func_0D6F88(2);
 }
