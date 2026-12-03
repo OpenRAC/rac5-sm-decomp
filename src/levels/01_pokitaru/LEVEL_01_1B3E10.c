@@ -1,0 +1,41 @@
+struct Rec1B3E10 {
+    char pad00[0x14];
+    float f14;
+    float f18;
+    float f1C;
+    float f20;
+};
+
+struct Sub1B3E10 {
+    char pad00[0x08];
+    int w08;
+    char pad0C[0x0C];
+    float f18;
+};
+
+struct Hdr1B3E10 {
+    char pad00[0x24];
+    int tag24;
+};
+
+struct Obj1B3E10 {
+    char pad00[0x40];
+    struct Hdr1B3E10 *p40;
+    char pad44[0x14];
+    struct Sub1B3E10 *p58;
+};
+
+extern struct Rec1B3E10 *D_00208E00[];
+
+extern int func_1B5030(int a, int b, int c);
+extern void func_0809D0(struct Obj1B3E10 *o, struct Rec1B3E10 *r, int c, int d, int e, int f, int g, int h, float x, float y, float z, float w);
+void func_1B3E10(struct Obj1B3E10 *o, int b){ struct Sub1B3E10 *s; struct Rec1B3E10 *r;
+    if (o->p40->tag24 != 0x63670C2B) {
+        return;
+    }
+    s = o->p58;
+    if (func_1B5030(s->w08, b, 0) == 0) {
+        return;
+    }
+
+    s->f18 = 5.0f; r = D_00208E00[0]; if (r != 0) { func_0809D0(o, r, 0, 0, 0, 0, 0, 1, r->f14, r->f18, r->f1C, r->f20); } }
