@@ -6,7 +6,7 @@ extern void SND_PlayPositionalSound(void *snd, void *pos, float vol, void *pp, u
 extern void *D_001A3844;
 extern unsigned int D_001A2F64;
 
-char *func_111AA0(int idx);
+extern void *func_111AA0(int index);
 void func_0D3560(char *obj);
 
 void func_0533E0(char *obj)

@@ -1,6 +1,6 @@
 /* LEVEL_19:0x17C1C0 -- placement copy of LEVEL_16_160DC0.c: visits two slots, calling a check then an action on the first match. */
 
-void *func_113490(int i);
+extern void *func_113490(int index);
 int func_17C240(char *a, void *b);
 void func_17BA98(char *a, void *b);
 

@@ -1,6 +1,6 @@
 /* LEVEL_17:0x111F10 -- finds the nearer of two candidate objects in the XZ plane. */
 typedef struct Obj { char pad0[0x30]; float x; float y; float z; } Obj;
-extern Obj *func_112478(int i);
+extern void *func_112478(int index);
 extern int func_037C08(Obj *o);
 
 Obj *func_111F10(float *pos, float *outDist)

@@ -26,7 +26,7 @@ typedef struct {
     State *state;
 } Obj;
 
-extern Ent *func_112CE8(unsigned int i);
+extern void *func_112CE8(int index);
 struct TriggerVolume;
 extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 

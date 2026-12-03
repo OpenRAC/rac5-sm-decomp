@@ -17,7 +17,7 @@ struct Obj {
     void *f334;
 };
 
-extern struct Obj *func_112CE8(int i);
+extern void *func_112CE8(int index);
 extern void func_158D60(struct Obj *a, struct Obj *b);
 
 void func_158CC8(struct Obj *a0)

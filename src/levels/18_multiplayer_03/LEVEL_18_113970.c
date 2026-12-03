@@ -19,7 +19,7 @@ typedef struct Slot {
 extern int rand(void);
 extern int func_111C20(void);
 extern int func_113B78(Obj *a, int i);
-extern Obj *func_111AA0(unsigned int j);
+extern void *func_111AA0(int index);
 extern int D_002DFCE0;
 extern Slot D_002DFA08[];
 extern float D_001D0DDC;

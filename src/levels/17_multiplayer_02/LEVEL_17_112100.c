@@ -6,7 +6,7 @@ struct Obj {
     int fFC;
 };
 
-extern struct Obj *func_112478(unsigned int);
+extern void *func_112478(int index);
 extern int func_037C08(struct Obj *);
 
 struct Obj *func_112100(float *pos, float *outDist, int key)

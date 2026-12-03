@@ -25,7 +25,7 @@ extern char D_001E4090[];
 extern int func_1361B0(int value);
 extern int func_037C90(void);
 extern float func_037CE0(void);
-extern int func_112CE8(int i);
+extern void *func_112CE8(int index);
 extern int func_037C60(char *record);
 extern float func_037CB0(char *record);
 
@@ -55,7 +55,7 @@ int func_13B1B0(Obj *o)
                 }
             } else {
                 for (j = 1; j < 2; j++) {
-                    c = (char *)func_112CE8(j);
+                    c = (char *)(int)(unsigned int)func_112CE8(j);
                     if (c != 0 && func_037C60(c) == ids[i]) {
                         d = func_037CB0(c);
                         if (best < d) {

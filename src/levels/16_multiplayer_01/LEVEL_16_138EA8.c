@@ -31,7 +31,7 @@ typedef struct Obj {
     S *s;
 } Obj;
 
-extern Ent *func_112CE8(int i);
+extern void *func_112CE8(int index);
 extern void func_13A010(struct Obj *owner, float *out);
 struct TriggerVolume;
 extern int func_0763F8(const struct TriggerVolume *volume, const float *point);

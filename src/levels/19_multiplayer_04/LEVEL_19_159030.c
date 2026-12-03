@@ -21,7 +21,7 @@ typedef struct {
     Ref *ref;
 } Obj;
 
-extern void *func_113490(int key);
+extern void *func_113490(int index);
 extern Node *func_16A280(void *p);
 extern int func_15AD50(void *p);
 extern int func_177A40(void *p);

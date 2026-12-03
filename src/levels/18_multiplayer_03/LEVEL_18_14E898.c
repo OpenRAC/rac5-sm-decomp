@@ -2,7 +2,7 @@
 struct P { int p0; int key; };
 struct O { char pad[0x30]; float pos[3]; char pad2[0x58 - 0x3C]; struct P *info; };
 struct C { char pad[0x30]; float pos[3]; char pad2[0xFC - 0x3C]; int key; };
-extern struct C *func_111AA0(int i);
+extern void *func_111AA0(int index);
 extern int func_036BE8(struct C *p);
 extern void func_14EA50(struct O *a, struct C *b, int c);
 

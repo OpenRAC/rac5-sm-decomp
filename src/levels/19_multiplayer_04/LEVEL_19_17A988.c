@@ -24,7 +24,7 @@ typedef struct {
     Obj *obj;
 } Player;
 
-extern Player *func_113490(int i);
+extern void *func_113490(int index);
 extern void func_1262A8(void);
 extern int func_01D418(struct Vec3 *projected, struct Vec3 *adjusted,
                        struct Vec3 *position, int a, int b, float radius);

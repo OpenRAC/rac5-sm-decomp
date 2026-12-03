@@ -23,11 +23,11 @@ extern int D_001ABD18[];
 extern float D_001ABEB0[];
 extern float D_001ABEB8[];
 
-extern Obj *func_111AA0(int n);
+extern void *func_111AA0(int index);
 extern int func_025188(int id);
 extern int func_112438(int n);
-extern int func_112450(void);
-extern int func_112488(void);
+extern int func_112450(int index);
+extern int func_112488(int index);
 extern void func_0A4E80(void);
 
 void func_0A4C28(int n)
@@ -35,14 +35,14 @@ void func_0A4C28(int n)
     Vec2 p;
     float y;
 
-    p = func_111AA0(n)->pos;
+    p = ((Obj *)func_111AA0(n))->pos;
     D_001ABD00[n] = p.x;
     D_001ABCF8[n] = p.y;
     func_025188(D_001E4410.id);
     func_025188(D_001E4410.id + 1);
     D_001ABD18[n] = func_112438(n);
-    D_001ABD08[n] = ((int (*)(int))func_112450)(n);
-    D_001ABD10[n] = ((int (*)(int))func_112488)(n);
+    D_001ABD08[n] = func_112450(n);
+    D_001ABD10[n] = func_112488(n);
     if (D_001ABEB0[n] != p.x || D_001ABEB8[n] != p.y) {
         D_001ABD00[n] = p.x;
         D_001ABEB0[n] = p.x;

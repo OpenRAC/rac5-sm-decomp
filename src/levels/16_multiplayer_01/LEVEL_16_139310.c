@@ -51,7 +51,7 @@ typedef struct {
 } Player;
 
 extern char D_001D2078[];
-extern Player *func_112CE8(unsigned int index);
+extern void *func_112CE8(int index);
 extern void func_13A010(Marker *marker, MarkerPoint *point);
 struct TriggerVolume;
 extern int func_0763F8(const struct TriggerVolume *volume, const float *point);

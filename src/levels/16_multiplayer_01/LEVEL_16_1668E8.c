@@ -1,6 +1,6 @@
 /* LEVEL_16:0x1668E8 -- checks two candidates for proximity to the object and interacts with the first close one. */
 struct O { char pad[0x30]; float pos[3]; };
-extern struct O *func_112CE8(int i);
+extern void *func_112CE8(int index);
 extern int func_0381B0(struct O *p);
 extern int func_0383A8(struct O *p);
 extern void func_1669E0(struct O *a, struct O *b);
