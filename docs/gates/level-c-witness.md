@@ -192,6 +192,12 @@ source's own two hashes, its compiler profile and its assembler live once per
 source in `config/levels/body_sources.tsv`, so a body carried by hundreds of
 placements does not repeat them hundreds of times.
 
+If retail placements need different input layouts, thin C sources can
+share the implementation in a local header. The include carries its
+SHA-256 over LF-normalized bytes. The gate checks this pin and copies the
+header into the isolated compiler directory. The source-table digest
+covers the include and its pin, and each layout has its own object pin.
+
 On 20 October 2026 the levels were worked again with a wider queue: 601 bounded
 candidates over the 21 modules, taken from the same
 `level_function_inventory` bounds, ranked by the number of placements that

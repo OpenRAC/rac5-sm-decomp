@@ -1,13 +1,4 @@
-/* USA LEVEL_04.REL:170180. Applies a surface response to actor motion, with a random tangent component.
- * Measured with gnu-ee-trial-divpad and gnu-ee-trial.
- * LEVEL_04.REL:170180: 924/916 linked bytes,
- * 116 differing words, first difference +0x68.
- * LEVEL_08.REL:17B528: 924/916 linked bytes,
- * 116 differing words, first difference +0x68.
- * Reopen when the following can be tested. Recover the original live range
- * around the first sqrtf and identify the common motion member type for the
- * +0x58 and +0x54 forms.
- */
+/* Shared contact response for the two observed level object layouts. */
 
 struct Vector3 {
     float x, y, z;
@@ -16,13 +7,6 @@ struct Vector3 {
 struct Motion {
     struct Vector3 velocity;
     float spin;
-};
-
-struct Obj170518 {
-    char pad00[0x30];
-    float pos30[3];
-    char pad3c[0x1c];
-    struct Motion *motion;
 };
 
 extern float sqrtf(float x);
@@ -54,8 +38,9 @@ static __inline__ float RandRange(float lo, float hi)
     return lo + range * ((float)rand() * 4.656612873077393e-10f);
 }
 
-int func_170180(struct Obj170518 *o, float *hit, float *position, const struct Vector3 *normal)
+static __inline__ int surface_response(struct SURFACE_OBJECT *o, float *hit, float *position, void *surface)
 {
+    const struct Vector3 *normal = surface;
     struct Motion *motion = o->motion;
     struct Vector3 *velocity = &motion->velocity;
     struct Vector3 tangent;

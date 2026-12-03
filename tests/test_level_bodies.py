@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from c_source_policy import policy_errors  # noqa: E402
 import level_function_names  # noqa: E402
 from level_source_layout import (misplaced, original_folders,  # noqa: E402
-                                 repeated_names, valid_source)
+                                 pinned_headers, repeated_names, valid_source)
 
 ROOT = Path(__file__).resolve().parents[1]
 BODIES = ROOT / "config/levels/bodies.tsv"
@@ -126,6 +126,11 @@ class LevelBodyTests(unittest.TestCase):
                 problems.append(f"missing source {source}")
             elif text_digest(text) != row["source_sha256_lf"]:
                 problems.append(f"{source}: source_sha256_lf does not match the file")
+            else:
+                try:
+                    pinned_headers(ROOT / source, text.encode("utf-8"))
+                except (OSError, ValueError) as error:
+                    problems.append(str(error))
             if not digest.match(row["source_sha256_lf"]) or not digest.match(row["object_sha256"]):
                 problems.append(f"{source}: malformed hash column")
             if row["profile"] not in PROFILES:

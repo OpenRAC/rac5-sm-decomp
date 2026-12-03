@@ -4610,3 +4610,14 @@ unpadded square root following a padded division. The new route reproduces
 all twenty 244-byte bodies. The already accepted timing controls identify
 the per-module frame-time value, and the packed import retains the named
 `sqrtf` fallback.
+
+### Shared USA surface response (3 December 2026)
+
+The [surface response](../../src/levels/shared/surface_response.h) has one
+C implementation for two observed object layouts. The motion pointer is at
+`0x54` in [fourteen placements](../../src/levels/shared/LEVEL_01_19C1F8.c)
+and at `0x58` in [two placements](../../src/levels/shared/LEVEL_04_170180.c).
+Accepted callers establish the four input arguments and use the returned
+integer. Both wrappers pin the implementation header and have their own
+compiled object pins. The division-only GNU profile matches all sixteen
+916-byte bodies while preserving the named `rand` and `sqrtf` imports.
