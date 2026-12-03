@@ -411,6 +411,23 @@ at all 21 measured placements with explicit local targets. The strict
 shared-source build still requires independent accepted controls for those
 call bindings. The following 12-byte interval was excluded from the claim.
 
+#### USA alternate state guard and timer update
+
+The [64-byte state guard](../../src/levels/17_multiplayer_02/LEVEL_17_16A720.c) has one direct caller, which
+tests the integer result against zero. The mode byte selects whether
+the primary word alone controls the result or whether either state
+word can allow the inhibition check. With an explicit conditional
+assignment for that last check, the pinned GNU EE compiler reproduces
+the complete body. A comparison assignment of the same value keeps
+the size but changes the last two instructions at offset `0x30`.
+
+The [four-slot timer update](../../nonmatching/levels/LEVEL_04_0B79F0.c)
+adjusts intensity after decrementing each active timer and clamps the
+level to its byte range. The single-record source links to 128 bytes
+against a 172-byte retail body, first differing at offset `0x04`.
+The indexed clamp and the stepping pointers differ in the compiler
+output. Recover the original field aliases before trying another pass.
+
 #### USA skyboard object checks
 
 The [Kalidon](../../src/levels/22_skyboard_kalidon/LEVEL_22_052938.c)
@@ -1873,7 +1890,7 @@ The following USA candidate bodies are raw-identical across the listed numbered 
 | [`LEVEL_22:0x131218`](../../src/levels/shared/LEVEL_22_131218.c) (accepted 9 November 2026) | 44 B | 2 | pinned: 44 B, first difference +4 | Recover the null and index-bound branch ordering before retrying both sites. |
 | [`LEVEL_08:0x1AE4C0`](../../src/levels/08_dayni_moon/LEVEL_08_1AE4C0.c) (accepted 11 November 2026) | 24 B candidate interval | 1 | pinned empty C: 8 B, first difference +0 | Review the two return sequences and incoming references to establish actual function ownership before C promotion. |
 | [`LEVEL_16:0x0752D0`](../../src/levels/16_multiplayer_01/LEVEL_16_0752D0.c) (accepted 9 November 2026) | 64 B | 1 | pinned: 64 B, first difference +2 | Recover the loop-end pointer and accumulator register lifetimes while retaining the 0x80 record stride. |
-| [`LEVEL_17:0x16A720`](../../nonmatching/levels/LEVEL_17_16A720.c) | 64 B | 1 | pinned: 64 B, first difference +12 | Recover the nested boolean branch and result lifetime without shortening the second state test. |
+| [`LEVEL_17:0x16A720`](../../src/levels/17_multiplayer_02/LEVEL_17_16A720.c) | 64 B | 1 | pinned: 64 B, first difference +12 with the original retained source | A mode-specific early result and a conditional assignment in the alternate path reproduce the entire body. |
 | [`LEVEL_10:0x1E2060`](../../src/levels/10_quodrona/LEVEL_10_1E2060.c) (accepted 9 November 2026) | 60 B | 1 | pinned: 68 B, first difference +4 | Establish the virtual callback prototype and saved-register setup before retrying the indirect call. |
 | [`LEVEL_10:0x174150`](../../src/levels/10_quodrona/LEVEL_10_174150.c) (accepted 9 November 2026) | 56 B | 1 | pinned: 56 B, first difference +12 | Recover the subobject pointer and callback-call source shape around the 0x50 record offset. |
 | [`LEVEL_16:0x136178`](../../src/levels/shared/LEVEL_16_136178.c) (accepted 9 November 2026) | 56 B | 1 | pinned: 60 B, first difference +16 | Recover the floating constant store and branch layout while preserving the final child update. |
