@@ -1,5 +1,5 @@
-# format: rac5-local-c-data-v1
-module	caller_source	symbol	reference_module	reference_control	local_control	local_symbol
+# format: rac5-local-c-data-v2
+module	caller_source	symbol	reference_module	reference_control	local_control	local_symbol	content_size	content_sha256
 LEVEL_17.REL	src/levels/shared/LEVEL_16_125030.c	D_001BD3F8	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/17_multiplayer_02/LEVEL_17_1245D8.c	D_001B09F0
 LEVEL_17.REL	src/levels/shared/LEVEL_16_125030.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/17_multiplayer_02/LEVEL_17_1245D8.c	D_001950B4
 LEVEL_18.REL	src/levels/shared/LEVEL_16_125030.c	D_001BD3F8	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/18_multiplayer_03/LEVEL_18_123C68.c	D_001BE878
@@ -171,3 +171,12 @@ LEVEL_19.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E7A80	LEVEL_16.REL	src/lev
 LEVEL_20.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E4090	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/20_multiplayer_lobby/LEVEL_20_02DE90.c	D_0013BA10
 LEVEL_20.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E7A80	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/20_multiplayer_lobby/LEVEL_20_02DE90.c	D_0013F400
 LEVEL_10.REL	src/levels/shared/LEVEL_08_001580.c	D_00237DC8	LEVEL_08.REL	src/levels/08_dayni_moon/CAMERA_SetSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv_LEVEL_08.c	src/levels/10_quodrona/CAMERA_SetSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv_LEVEL_10.c	D_001F8248
+LEVEL_17.REL	src/levels/shared/LEVEL_16_11F7B0.c	D_001B9238	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_11E7A0.c	src/levels/17_multiplayer_02/LEVEL_17_11E1C8.c	D_001AC830
+LEVEL_18.REL	src/levels/shared/LEVEL_16_11F7B0.c	D_001B9238	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_11E7A0.c	src/levels/18_multiplayer_03/LEVEL_18_11D858.c	D_001BA6B8
+LEVEL_19.REL	src/levels/shared/LEVEL_16_11F7B0.c	D_001B9238	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_11E7A0.c	src/levels/19_multiplayer_04/LEVEL_19_11F108.c	D_001BA3B0
+LEVEL_20.REL	src/levels/shared/LEVEL_16_11F7B0.c	D_001B9238	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_11E7A0.c	src/levels/20_multiplayer_lobby/LEVEL_20_0F08A0.c	D_0011B8D8
+LEVEL_16.REL	src/levels/shared/LEVEL_16_11F938.c	D_001B9248	LEVEL_16.REL			D_001B9248	16	95cbff5760c65d8334a69dba3e5a988ac5708575138de7545fcd37a47de6b283
+LEVEL_17.REL	src/levels/shared/LEVEL_16_11F938.c	D_001B9248	LEVEL_16.REL			D_001AC840	16	95cbff5760c65d8334a69dba3e5a988ac5708575138de7545fcd37a47de6b283
+LEVEL_18.REL	src/levels/shared/LEVEL_16_11F938.c	D_001B9248	LEVEL_16.REL			D_001BA6C8	16	95cbff5760c65d8334a69dba3e5a988ac5708575138de7545fcd37a47de6b283
+LEVEL_19.REL	src/levels/shared/LEVEL_16_11F938.c	D_001B9248	LEVEL_16.REL			D_001BA3C0	16	95cbff5760c65d8334a69dba3e5a988ac5708575138de7545fcd37a47de6b283
+LEVEL_20.REL	src/levels/shared/LEVEL_16_11F938.c	D_001B9248	LEVEL_16.REL			D_0011B8E8	16	95cbff5760c65d8334a69dba3e5a988ac5708575138de7545fcd37a47de6b283

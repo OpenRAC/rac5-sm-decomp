@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import struct
 import sys
 import tempfile
@@ -12,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from level_c_gate import resolved_body_mapping  # noqa: E402
-from level_local_symbols import (DATA_FIELDS, DATA_FORMAT, FIELDS, FORMAT, CallBinding,
+from level_local_symbols import (CONTENT_DATA_FIELDS, CONTENT_DATA_FORMAT, DATA_FIELDS,
+                                 DATA_FORMAT, FIELDS, FORMAT, CallBinding,
                                  check_call_controls, read_local_calls, read_local_data)  # noqa: E402
 from rel import HEADER, RELOCATION  # noqa: E402
 
@@ -159,16 +161,49 @@ class LocalCallTests(unittest.TestCase):
                "relocs": [{"offset": offset, "type": kind, "sym": 0, "addend": 0}
                           for offset, kind in ((0, 5), (4, 6))]}
         key = row["module"], row["source"]
-        def resolve(target):
-            data = {key: [(symbol, target, "ref.c", "local.c", "D_000160")]}
+        def resolve(target, content=()):
+            data = {key: [(symbol, target, "ref.c", "local.c", "D_000160", *content)]}
             return resolved_body_mapping(row, obj, "unused", bytes(module),
                                          0x140, {}, {}, {}, source_data=data)
         self.assertEqual(resolve(0x160), ({symbol: 0x160}, {symbol: "qualified-local-c-data"}))
         with self.assertRaisesRegex(ValueError, "LO16 differs"):
             resolve(0x164)
+        words = struct.pack("<4I", 7, 11, 25, 3)
+        module[0x160:0x170] = words
+        content = (16, hashlib.sha256(words).hexdigest())
+        self.assertEqual(resolve(0x160, (content,))[0], {symbol: 0x160})
+        with self.assertRaisesRegex(ValueError, "content differs"):
+            resolve(0x160, ((16, "0" * 64),))
+        module[0x170:0x180] = words
+        with self.assertRaisesRegex(ValueError, "content is not unique"):
+            resolve(0x160, (content,))
         obj["relocs"][1]["type"] = 4
         with self.assertRaisesRegex(ValueError, "HI16 and LO16"):
             resolve(0x160)
+
+    def test_content_proof_includes_the_canonical_and_local_placements(self) -> None:
+        placements = [self.row, dict(self.row, module="REF.REL")]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "proofs.tsv"
+            digest = "1" * 64
+            reference = ["REF.REL", "caller.c", "D_000158", "REF.REL", "", "", "D_000158", "16", digest]
+            local = ["LOCAL.REL", "caller.c", "D_000158", "REF.REL", "", "", "D_000160", "16", digest]
+
+            def write_table(values):
+                with path.open("w", encoding="utf-8", newline="") as file:
+                    file.write(CONTENT_DATA_FORMAT + "\n")
+                    writer = csv.writer(file, delimiter="\t", lineterminator="\n")
+                    writer.writerow(CONTENT_DATA_FIELDS)
+                    writer.writerows(values)
+                return read_local_data(path, placements, root)
+
+            actual = write_table([reference, local])
+            self.assertEqual(actual[("LOCAL.REL", "caller.c")][0][-1], (16, digest))
+            with self.assertRaisesRegex(ValueError, "every placement"):
+                write_table([local])
+            with self.assertRaisesRegex(ValueError, "every placement"):
+                write_table([reference, [*local[:-1], "0" * 64]])
 
     def test_data_control_requires_corresponding_named_role(self) -> None:
         rows = [self.row, dict(self.row, module="REF.REL"),

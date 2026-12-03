@@ -418,6 +418,22 @@ are unchanged. The four callback objects reproduce all eight placements
 using the original packed call sites and the pinned compiler and linker.
 The full USA level gate reproduces all 21 modules.
 
+#### USA multiplayer icon display callbacks
+
+The 48-byte display callbacks at LEVEL_16:11F7B0 and 11F938 reproduce
+their five placements each. Both pass a localized text pointer, integer
+display ID and the address of a four-word icon table to the renderer.
+The display callbacks in the same registration slot use the no-argument
+display interface. The five renderers and their five accepted callers
+keep their complete object hashes after the declaration correction.
+
+The first icon table has paired accepted C readers in all five modules.
+The second table uses an explicit content binding. In each pinned module,
+including the reference, its 16-byte SHA-256 matches and the corresponding
+aligned block occurs once in its loaded data span. Both routes still
+require the compiler and retail HI16/LO16 sites and the pinned whole-level
+comparison. All 21 USA modules reproduce exactly.
+
 ### Blocker 15
 
 The initial route comparison below describes its measured sample. Current routes are per source, including boot objects using Ps2EeAs.
@@ -1158,6 +1174,12 @@ alone would therefore not make this body match. Twenty accepted caller
 sources also declare incompatible argument/return contracts. Reopen with a
 new, measured source or toolchain explanation for the internal join and a
 coherent caller graph; neither equal length nor tail trimming is a remedy.
+
+A subsequent isolated check on LEVEL_16:16BB98 tested the GNU assembler
+modes -g, -O0 and -O with unchanged compiler output. Each kept the 148-byte
+size and the single difference at +0x28. The C do-while and explicit-continue
+forms gave the same result. Removing the loop reduced the body to 120 bytes,
+with 34 differing words.
 
 ## Closed walls
 
