@@ -33,6 +33,7 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "radfsqrt",
     "ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage",
     "SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage",
     "func_01E7B818",
@@ -3715,6 +3716,9 @@ REPLACEMENTS = (
     Replacement("RAD_IOPStartSound", 0x01EAF708, 0x01EAF748,
                 "00f00731f4a0c64493eaaf0172fd6ad4a140222545d510fd26cdefbd5bef26d9",
                 "cd87af6ae794a2db4d6a3a87d91c0efe35ba2f6864675f9c35922f106394895e"),
+    Replacement("radfsqrt", 0x01EB0C70, 0x01EB0C88,
+                "880d00d5df7dce0570ba5775a3dce24447c70be9f83dfe5cd1e4bf5c07fb1a67",
+                "fac538d550d181d62d9377ee50e34f05929edf80eeeffa8943a4a8ef4e61731e"),
     Replacement("BinkOpenRAD_IOP", 0x01EB27C8, 0x01EB27E0,
                 "c824c9d7cdb80b1b79cb3cf68edbd63226576d6a96fb49f10f361b872b49f376",
                 "1bf4604af44ef19ef311b6ee22018dc207ccd87427b1918852232f5da755ed43"),

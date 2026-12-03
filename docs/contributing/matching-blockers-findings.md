@@ -2803,9 +2803,16 @@ accepted caller (mostly an `int` result that the caller declares `void`); one
 representative of 71 of these forms is retained under `nonmatching/levels/` with
 the disagreement in its header, for a prototype reconciliation that edits the
 accepted side. 189 near misses within 30 differing words are retained there too.
-**Boot:** 124 bodies were exact; 118 are accepted. Six stay out:
-`radfsqrt` is exact only with `-ffast-math`, a per-source option without a
-measured cause yet; `sn_dereg_frame` ends 4 bytes past an 8-byte boundary with a
+**Boot:** 124 bodies were exact; 118 are accepted. Six were held at that point.
+`radfsqrt` is now accepted. Its two known Bink audio callers pass a
+single-precision transform size, and its complete 20-byte body is
+followed by a separate four-byte zero alignment word. In a controlled
+GNU EE trial divpad comparison, the default lowering generated hardware
+square root with a `sqrtf` fallback. The per-source `-ffast-math` option
+removed the fallback and kept the retail hardware-only lowering. The
+complete USA boot rebuild is byte-identical with this source linked.
+
+Of the other five bodies, `sn_dereg_frame` ends 4 bytes past an 8-byte boundary with a
 nonzero word after it, so no aligned owner fits; the `sceKernelGetSystemTimeWide__Fv`
 interval holds a second, unnamed body at `0x01E863A8`, and one owner may hold only
 one catalogued body; `sceScfGetLocalTimefromRTC`, `LoadExecPS2` and
