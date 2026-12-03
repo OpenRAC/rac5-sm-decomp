@@ -1828,3 +1828,7 @@ src/boot/func_01ED5380.c  sdk991111 -O2 -G0
 src/boot/func_01ED9080.c  sdk991111 -O2 -G0
 src/boot/LoadExecPS2.c  sdk991111 -O2 -G0
 src/levels/shared/LEVEL_01_084708.c  -malign-functions=2
+
+# USA boot exhaust emitters use the measured GNU EE trial route.
+src/boot/ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage.c  gnu-ee-trial -O2 -G0
+src/boot/SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage.c  gnu-ee-trial -O2 -G0

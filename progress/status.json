@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2916,
-    "accepted_c_bytes": 156352,
+    "accepted_c_bytes": 156856,
     "accepted_functions": [
       "MEMCARD_Idle__Fv",
       "MEMCARD_Busy__Fv",
@@ -171,9 +171,11 @@
       "func_01E70228",
       "_GLOBAL_$I$particles_RatchetShipExhaust.cppcYbaaa",
       "ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2",
+      "ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage",
       "func_01E72078",
       "_GLOBAL_$I$particles_ClankTransExhaust.cppjScaaa",
       "SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2",
+      "SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage",
       "func_01E73E28",
       "_GLOBAL_$I$particles_SkyboardTransExhaust.cppB0caaa",
       "GCSPAR_StreckRegisterParticleSystem__FUi",
@@ -225,6 +227,8 @@
       "PAR_Emit__FPiii",
       "PAR_Emit__FPiP9PAR_Groupi",
       "PAR_UnitDestroy__FPv",
+      "func_01E7B818",
+      "func_01E7B860",
       "func_01E7BD00",
       "PART_Init__Fv",
       "func_1E7BE58",
@@ -1078,7 +1082,7 @@
       "__udivdi3",
       "__umoddi3"
     ],
-    "scoped_code_percent": 31.33934656
+    "scoped_code_percent": 31.44036881
   },
   "levels": {
     "placements": [
@@ -1449,8 +1453,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1068,
-      "counted_bytes": 156352,
+      "counted_matches": 1072,
+      "counted_bytes": 156856,
       "accepted_functions": [
         "MEMCARD_Idle__Fv",
         "MEMCARD_Busy__Fv",
@@ -1614,9 +1618,11 @@
         "func_01E70228",
         "_GLOBAL_$I$particles_RatchetShipExhaust.cppcYbaaa",
         "ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2",
+        "ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage",
         "func_01E72078",
         "_GLOBAL_$I$particles_ClankTransExhaust.cppjScaaa",
         "SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2",
+        "SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage",
         "func_01E73E28",
         "_GLOBAL_$I$particles_SkyboardTransExhaust.cppB0caaa",
         "GCSPAR_StreckRegisterParticleSystem__FUi",
@@ -1668,6 +1674,8 @@
         "PAR_Emit__FPiii",
         "PAR_Emit__FPiP9PAR_Groupi",
         "PAR_UnitDestroy__FPv",
+        "func_01E7B818",
+        "func_01E7B860",
         "func_01E7BD00",
         "PART_Init__Fv",
         "func_1E7BE58",
@@ -2859,11 +2867,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "e46a71f7265104da9cb7fdf575d56c6b832aa579ae379340453f069cf116aa86",
-    "per_source_cflags": "f2a422a495031f0ab4ad7eb64222777ca0beac2d58cd339b50baab8e6110ccc3",
+    "compiler_profile": "7c6ff7c6ddad39ef0ce215cc6bf86192f0e0b2e6589a2ce8b3ca3cb0770c0ca6",
+    "per_source_cflags": "720cbf92665ce0d9a2ac81614baff83fbf91bf652c2f9ce507fb68dbe46b6fa6",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "8cdedaf70adbc94b23aa5fe01a0426e79c433d2af448bf5d8aef619e3c958ebb",
+    "accepted_boot_c_sources_lf": "d2a67329276d020d0facdc1a7f47069289209a4f70b368cf82201837aea1229b",
     "level_compiler_profile": "2bc2f38caeba3f0802c751b951bfbb41d4b78299137759c1a8723faacbd47203",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",

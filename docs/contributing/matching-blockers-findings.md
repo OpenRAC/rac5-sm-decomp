@@ -1092,6 +1092,20 @@ accepted entries. The 29 remaining entries link exactly at their original
 addresses and the complete USA ELF rebuild passes with the pinned tools.
 The wrappers retain their registered names and their existing objects.
 
+### USA particle exhaust and pool allocation
+
+The Clank and skyboard exhaust emitters use their own engine records,
+joint storage and particle emitters. Each body is 180 bytes, with a
+separate four-byte alignment word. Their existing callers supply the
+joint ranges for the corresponding entity. Both sources use the
+measured GNU EE trial route.
+
+The 72-byte pool allocation routines store their requested counts and
+allocate storage using their original record strides of 0x8C and 0x2C.
+The corresponding level placements were already accepted. The boot
+build now links these four reviewed placements and reproduces the
+complete USA ELF.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
