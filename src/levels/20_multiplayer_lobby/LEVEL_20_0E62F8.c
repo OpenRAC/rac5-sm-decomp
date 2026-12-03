@@ -1,7 +1,10 @@
 extern int D_0011A9CC;
-extern int func_0DEBE0(unsigned int);
+extern struct GDE_Sound *func_0DEBE0(unsigned int);
 
 void func_0E62F8(void)
 {
-    D_0011A9CC = func_0DEBE0(0x97A6D9B1u);
+    {
+        struct GDE_Sound *resolved_sound = func_0DEBE0(0x97A6D9B1u);
+        D_0011A9CC = (int)resolved_sound;
+    }
 }

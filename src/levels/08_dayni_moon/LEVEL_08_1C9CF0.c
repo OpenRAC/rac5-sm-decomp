@@ -15,7 +15,7 @@ extern int D_00252064;
 extern int func_22D308(unsigned int value);
 extern int func_22D368(unsigned int value);
 extern int func_110E80(unsigned int value);
-extern int func_13B5A0(unsigned int value);
+extern struct GDE_Sound *func_13B5A0(unsigned int value);
 
 void func_1C9CF0(void)
 {
@@ -25,6 +25,12 @@ void func_1C9CF0(void)
     D_00252054 = func_22D308((s0->w128 << 16) | 0x5800F0C1u);
     D_00252058 = func_22D368((s0->w128 << 16) | 0x580030C1u);
     D_0025205C = func_110E80((s0->wB8 << 16) | 0x500010C1u);
-    D_00252060 = func_13B5A0(0x18454B8Bu);
-    D_00252064 = func_13B5A0(0x18454B8Bu);
+    {
+        struct GDE_Sound *resolved_sound = func_13B5A0(0x18454B8Bu);
+        D_00252060 = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_13B5A0(0x18454B8Bu);
+        D_00252064 = (int)resolved_sound;
+    }
 }

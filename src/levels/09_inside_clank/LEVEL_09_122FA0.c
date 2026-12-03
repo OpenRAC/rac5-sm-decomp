@@ -1,6 +1,6 @@
 /* LEVEL_09:0x122FA0 -- placement copy of LEVEL_01_12A008.c: stores a transformed copy of a counted run of words. */
 
-extern int func_123000(int v);
+extern struct GDE_Sound *func_123000(unsigned int signature);
 
 void func_122FA0(int *dst, int *src, int n)
 {
@@ -10,7 +10,7 @@ void func_122FA0(int *dst, int *src, int n)
         int c = n;
 
         do {
-            *d++ = func_123000(*s++);
+            *d++ = ((int)func_123000(*s++));
             c--;
         } while (c != 0);
     }

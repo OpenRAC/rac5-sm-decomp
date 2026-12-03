@@ -24,7 +24,7 @@ extern void func_105360(char *p);
 extern int func_0F3E68(int a, int b, int c, int d, int e, int f, int g);
 extern void func_0F3EE0(Slot *s, int h, char *t);
 extern void func_0F6C80(int mode);
-extern int func_1364E8(unsigned key);
+extern struct GDE_Sound *func_1364E8(unsigned key);
 
 void func_14BBC8(void)
 {
@@ -39,5 +39,5 @@ void func_14BBC8(void)
         func_0F3EE0(&D_003ABFF0[i], D_00220544, D_002352E0);
     }
     func_0F6C80(2);
-    D_0022054C = func_1364E8(0xE7CB62C6);
+    D_0022054C = ((int)func_1364E8(0xE7CB62C6));
 }

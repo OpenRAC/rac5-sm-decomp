@@ -19,7 +19,7 @@ extern Glob *D_002082AC;
 extern int D_0020524C;
 extern int D_00205250[8];
 extern unsigned D_00221488[8];
-extern int func_12D068(unsigned key);
+extern struct GDE_Sound *func_12D068(unsigned key);
 
 void func_023410(Obj *o)
 {
@@ -53,7 +53,13 @@ void func_023410(Obj *o)
     s->f4 = 0;
     s->b35 = 1;
     s->f4C = 1.0f;
-    D_0020524C = func_12D068(0xE4F93912);
+    {
+        struct GDE_Sound *resolved_sound = func_12D068(0xE4F93912);
+        D_0020524C = (int)resolved_sound;
+    }
     for (i = 0; i < 8; i++)
-        D_00205250[i] = func_12D068(D_00221488[i]);
+        {
+            struct GDE_Sound *resolved_sound = func_12D068(D_00221488[i]);
+            D_00205250[i] = (int)resolved_sound;
+        }
 }

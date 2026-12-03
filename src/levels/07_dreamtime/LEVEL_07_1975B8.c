@@ -6,7 +6,7 @@ typedef struct {
 } Slot;
 
 extern Slot D_0021CF38[7];
-extern int func_12D068(unsigned int value);
+extern struct GDE_Sound *func_12D068(unsigned int value);
 
 void func_1975B8(void)
 {
@@ -15,7 +15,7 @@ void func_1975B8(void)
 
     for (i = 0; i < 7; i++) {
         if (slot[i].key_04 != 0xFFFFFFFFu)
-            slot[i].handle_08 = func_12D068(slot[i].key_04);
+            slot[i].handle_08 = ((int)func_12D068(slot[i].key_04));
         else
             slot[i].handle_08 = 0;
     }

@@ -2,11 +2,20 @@
 extern int D_001BE010;
 extern int D_001BE014;
 extern int D_001BE018;
-extern int func_106E98(unsigned int id);
+extern struct GDE_Sound *func_106E98(unsigned int id);
 
 void func_167E50(void)
 {
-    D_001BE010 = func_106E98(0x7FB8AC9Fu);
-    D_001BE014 = func_106E98(0xA3ADFF1Au);
-    D_001BE018 = func_106E98(0x4DEFC7A5u);
+    {
+        struct GDE_Sound *resolved_sound = func_106E98(0x7FB8AC9Fu);
+        D_001BE010 = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_106E98(0xA3ADFF1Au);
+        D_001BE014 = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_106E98(0x4DEFC7A5u);
+        D_001BE018 = (int)resolved_sound;
+    }
 }

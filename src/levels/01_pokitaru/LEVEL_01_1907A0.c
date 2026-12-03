@@ -5,11 +5,11 @@ typedef struct {
 } Obj;
 
 extern Obj *D_00208724;
-extern int func_12A068(unsigned int value);
+extern struct GDE_Sound *func_12A068(unsigned int value);
 
 void func_1907A0(void)
 {
-    Obj *o = (Obj *)func_12A068(0xCFA43EA2u);
+    Obj *o = (Obj *)((int)func_12A068(0xCFA43EA2u));
 
     D_00208724 = o;
     if (o != 0) {

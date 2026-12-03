@@ -4658,3 +4658,15 @@ The readers convert the indices explicitly when passing them through
 existing pointer-typed declarations. All 35 retyped wrappers and 24 index
 readers preserve their object pins. Pinned GNU EE and SN ld reproduce the
 144-byte initializer at all twelve USA placements.
+
+### USA sound-test initialization
+
+The [shared initializer](../../src/levels/shared/LEVEL_01_02D130.c) stores two resource-cache
+indices and resolves two sound asset IDs. Accepted readers and return
+paths establish the integer and sound-pointer types. The same result slots
+and independently checked nearby state preserve their offsets in each level.
+The sound lookup returns a sound pointer. Callers that hold that pointer in
+an integer slot explicitly convert it after the lookup when instruction
+scheduling requires a separate source statement. All 681 corrected sources
+preserve their accepted objects. Pinned GNU EE and SN ld reproduce the full
+148-byte body at all twenty USA placements.

@@ -19,7 +19,7 @@ extern int D_001B11C0;
 extern int D_001B11C8;
 extern int D_001B11CC;
 
-extern int func_106410(unsigned int value);
+extern struct GDE_Sound *func_106410(unsigned int value);
 
 static __inline__ Record *Find(Table *t, unsigned int key)
 {
@@ -40,6 +40,6 @@ void func_150C60(void)
     rec = Find(D_001A7EA0, 0xC9B607EEU);
     D_001B11BC = rec->base_0C;
     D_001B11C0 = D_001B11BC + *(int *)((char *)rec + 0x30) * 0x80;
-    D_001B11C8 = func_106410(0x49D1AF92U);
-    D_001B11CC = func_106410(0xEBF916E2U);
+    D_001B11C8 = ((int)func_106410(0x49D1AF92U));
+    D_001B11CC = ((int)func_106410(0xEBF916E2U));
 }

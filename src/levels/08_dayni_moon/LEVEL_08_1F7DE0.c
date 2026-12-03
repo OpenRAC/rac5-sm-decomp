@@ -2,11 +2,17 @@
 extern int D_0025277C;
 extern int D_00252780;
 extern void func_0FB190(int index);
-extern int func_13B5A0(unsigned int value);
+extern struct GDE_Sound *func_13B5A0(unsigned int value);
 
 void func_1F7DE0(void)
 {
     func_0FB190(0);
-    D_0025277C = func_13B5A0(0x4E5D6E69U);
-    D_00252780 = func_13B5A0(0xB3CE430FU);
+    {
+        struct GDE_Sound *resolved_sound = func_13B5A0(0x4E5D6E69U);
+        D_0025277C = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_13B5A0(0xB3CE430FU);
+        D_00252780 = (int)resolved_sound;
+    }
 }

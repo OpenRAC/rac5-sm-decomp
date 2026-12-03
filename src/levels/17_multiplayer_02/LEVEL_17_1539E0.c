@@ -31,7 +31,7 @@ extern void func_102CC0(Matrix *m, float angle);
 extern int func_107580(unsigned int a, int b);
 extern int func_0EC910(unsigned int a);
 extern int func_0EEAE8(unsigned int a);
-extern int func_106410(unsigned int a);
+extern struct GDE_Sound *func_106410(unsigned int a);
 
 void func_1539E0(void)
 {
@@ -63,5 +63,5 @@ void func_1539E0(void)
     D_001B1240 = func_0EC910((D_0023F540.f_6C << 16) | 0xA00010C1);
     D_001B1244 = func_0EC910((D_0023F540.f_2C << 16) | 0xA00010C1);
     D_001B1248 = func_0EEAE8((D_0023F540.f_70 << 16) | 0xA00010C1);
-    D_001B124C = func_106410(0xF619F69D);
+    D_001B124C = ((int)func_106410(0xF619F69D));
 }

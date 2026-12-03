@@ -7,7 +7,7 @@ typedef struct Ent {
 extern Ent D_00250718[];
 extern int D_00250758;
 extern void func_0FB190(int index);
-extern int func_13B5A0(unsigned int value);
+extern struct GDE_Sound *func_13B5A0(unsigned int value);
 
 void func_174748(void)
 {
@@ -17,5 +17,5 @@ void func_174748(void)
 
     for (i = 0; i < 4; i++, p += 4)
         func_0FB190(*p);
-    D_00250758 = func_13B5A0(0xF8DC144A);
+    D_00250758 = ((int)func_13B5A0(0xF8DC144A));
 }

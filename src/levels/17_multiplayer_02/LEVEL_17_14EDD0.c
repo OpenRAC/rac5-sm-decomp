@@ -28,7 +28,7 @@ extern Shared D_0023F540;
 
 extern void func_0D40E0(unsigned int value);
 extern void func_0D99D0(int a);
-extern int func_106410(unsigned int value);
+extern struct GDE_Sound *func_106410(unsigned int value);
 
 static __inline__ Record *Find(Table *t, unsigned int key)
 {
@@ -53,6 +53,6 @@ void func_14EDD0(void)
     }
     D_002D63BC = ((int (*)(unsigned int))func_0D40E0)((D_0023F540.w144 << 16) | 0x80007041U);
     func_0D99D0(0);
-    D_001B11AC = func_106410(0x8A78A639U);
-    D_001B11B0 = func_106410(0xA3660141U);
+    D_001B11AC = ((int)func_106410(0x8A78A639U));
+    D_001B11B0 = ((int)func_106410(0xA3660141U));
 }

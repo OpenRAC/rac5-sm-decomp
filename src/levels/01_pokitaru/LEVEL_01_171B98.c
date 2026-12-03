@@ -6,7 +6,7 @@ extern int D_00297EBC;
 extern void func_075420(void);
 extern int func_0ED068(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int t0, unsigned int t1, unsigned int t2);
 extern void func_0EF748(int index);
-extern int func_12A068(unsigned int value);
+extern struct GDE_Sound *func_12A068(unsigned int value);
 
 void func_171B98(void)
 {
@@ -14,5 +14,8 @@ void func_171B98(void)
     D_002077E8 = func_0ED068(0x10, D_00297EBC, 0, 0, 0, 0, 1);
     func_0EF748(1);
     func_0EF748(0xC);
-    D_002077E4 = func_12A068(0xEDBCF6C4u);
+    {
+        struct GDE_Sound *resolved_sound = func_12A068(0xEDBCF6C4u);
+        D_002077E4 = (int)resolved_sound;
+    }
 }

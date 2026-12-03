@@ -8,13 +8,13 @@ struct Rec {
 
 extern struct Rec D_001EE268[];
 extern int D_0035DA28[];
-extern int func_11FB68(int a);
+extern struct GDE_Sound *func_11FB68(unsigned int signature);
 
 void func_14AE40(void)
 {
     int i;
 
     for (i = 0; i != 5; i++) {
-        D_0035DA28[i] = func_11FB68(D_001EE268[i].f10);
+        D_0035DA28[i] = ((int)func_11FB68(D_001EE268[i].f10));
     }
 }

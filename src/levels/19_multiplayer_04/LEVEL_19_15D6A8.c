@@ -23,7 +23,7 @@ extern Settings D_002E57F0;
 
 extern int func_0EC308(int a, int b, int c, int d, int e, int f, void (*cb1)(void), void (*cb2)(void));
 extern int func_0E8B20(unsigned int v);
-extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
+extern struct GDE_Sound *func_107538(unsigned int signature);
 extern void *memset(void *p, int v, unsigned int n);
 extern void func_0EBBD0(void);
 extern void func_0EC2D0(void);
@@ -38,8 +38,20 @@ void func_15D6A8(void)
     D_002E57F0.b_A5 = 0x12;
     D_002E57F0.flags |= 6;
     D_002E57F0.h70 = D_002E57F0.b_A4 = D_002E57F0.w6C = 1;
-    D_001BF04C = func_107538(0x18D9A7CEU);
-    D_001BF048 = func_107538(0x11CD981DU);
-    D_001BF054 = func_107538(0x58B227F9U);
-    D_001BF050 = func_107538(0xA64A563AU);
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0x18D9A7CEU);
+        D_001BF04C = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0x11CD981DU);
+        D_001BF048 = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0x58B227F9U);
+        D_001BF054 = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0xA64A563AU);
+        D_001BF050 = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
 }

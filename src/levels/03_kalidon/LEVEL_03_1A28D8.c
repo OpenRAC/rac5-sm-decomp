@@ -8,12 +8,15 @@
 
 typedef struct WadSoundBlock WadSoundBlock;
 
-extern WadSoundBlock *func_1282D0(unsigned int signature);
+extern struct GDE_Sound *func_1282D0(unsigned int signature);
 extern WadSoundBlock *D_002216F4;
 extern void func_073DB0(void);
 
 void func_1A28D8(void *record)
 {
-    D_002216F4 = func_1282D0(0x6379F7C4u);
+    {
+        struct GDE_Sound *resolved_sound = func_1282D0(0x6379F7C4u);
+        D_002216F4 = (WadSoundBlock *)resolved_sound;
+    }
     func_073DB0();
 }

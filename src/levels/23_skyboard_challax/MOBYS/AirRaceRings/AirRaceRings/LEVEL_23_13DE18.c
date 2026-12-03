@@ -27,7 +27,7 @@ extern int D_00269268;
 extern void func_1EFA98(void);
 extern int func_101F18(int a, int b, int c, void (*cb)(void), int d);
 extern void func_0949F8(float f, int handle, int count, int a, unsigned int b, unsigned int c);
-extern int func_11AEE0(unsigned int value);
+extern struct GDE_Sound *func_11AEE0(unsigned int value);
 
 void func_13DE18(void)
 {
@@ -37,12 +37,12 @@ void func_13DE18(void)
     func_0949F8(0.45999998f, D_00363498.handle_104, D_00363498.count_10C, 8, 0xFFFFFFFFU, 0x80C4C4C4U);
     D_00363498.word_100 = (D_00269268 << 16) | 0x50002451U;
     D_00363498.f_114 = 999.0f;
-    D_00363498.asset_118 = (Asset *)func_11AEE0(0xB7C3765EU);
+    D_00363498.asset_118 = (Asset *)((int)func_11AEE0(0xB7C3765EU));
     if (D_00363498.asset_118 != 0) {
         D_00363498.asset_118->f_14 = 1.3f;
         D_00363498.asset_118->f_1C = 30.0f;
     }
-    D_00363498.asset_11C = (Asset *)func_11AEE0(0x2629B934U);
+    D_00363498.asset_11C = (Asset *)((int)func_11AEE0(0x2629B934U));
     if (D_00363498.asset_11C != 0) {
         D_00363498.asset_11C->f_1C = 40.0f;
         D_00363498.asset_11C->f_18 = 10.0f;
