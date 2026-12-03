@@ -113,6 +113,16 @@ both reference fields empty. This form requires a recorded call site and
 symbol in the accepted caller. The compiled control relocation and the
 packed call at that site must agree with the candidate's packed call.
 
+The [local call graphs](../../config/levels/local_c_call_graphs.json) cover
+calls whose targets lack their own accepted C bodies. The graph compares
+closed callee extents in the two pinned modules. Each local call must lead
+to a reviewed pair or to corresponding calls in independently accepted C.
+Named references retain their symbol and addend. Local data targets require
+matching controls in accepted C. Register calls through object fields must
+have the same instruction sequence, with the target register preserved from
+the field load to the call. The candidate is then linked and compared at all
+recorded placements using those verified call targets.
+
 The [local data table](../../config/levels/local_c_data.tsv) records the
 data names used by an independent accepted control in each module. The table
 selects the corresponding reference in otherwise equivalent C. The gate

@@ -9719,7 +9719,7 @@ shared	LEVEL_04_1768C8	function	80	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1767
 shared	LEVEL_04_176918	function	216	1	0	1	0	2			
 shared	LEVEL_04_1769F0	function	236	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1769F0.c		
 shared	LEVEL_04_176AE0	function	240	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_176AE0.c		
-shared	LEVEL_04_176BD0	function	192	1	0	1	0	2			
+shared	LEVEL_04_176BD0	function	192	1	1	1	1	2	src/levels/shared/LEVEL_04_176BD0.c		
 shared	LEVEL_04_176C90	function	628	1	0	1	0	2			
 shared	LEVEL_04_176F08	function	672	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_176F08.c		
 shared	LEVEL_04_1771A8	function	180	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1771A8.c		
@@ -9825,7 +9825,7 @@ shared	LEVEL_04_19B558	function	296	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_19B
 shared	LEVEL_04_19B680	function	40	1	1	1	1	2	src/levels/shared/LEVEL_04_19B680.c		
 shared	LEVEL_04_19B6A8	function	292	1	1	1	1	2	src/levels/shared/LEVEL_04_19B6A8.c		
 shared	LEVEL_04_19B7D0	function	12	2	1	1	1	2	src/levels/shared/LEVEL_04_19B7D0.c		
-shared	LEVEL_04_19B810	function	180	1	0	1	0	2			
+shared	LEVEL_04_19B810	function	180	1	1	1	1	2	src/levels/shared/LEVEL_04_19B810.c		
 shared	LEVEL_04_19B8C8	function	864	1	0	1	0	2			
 shared	LEVEL_04_19BC38	function	300	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_19BC38.c		
 shared	LEVEL_04_19BD68	function	64	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_19BD68.c		

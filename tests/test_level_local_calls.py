@@ -9,14 +9,53 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from level_c_gate import resolved_body_mapping  # noqa: E402
+from level_local_call_graph import ModuleCode, compare_callee  # noqa: E402
 from level_local_symbols import (CONTENT_DATA_FIELDS, CONTENT_DATA_FORMAT, DATA_FIELDS,
                                  DATA_FORMAT, FIELDS, FORMAT, CallBinding,
                                  check_call_controls, read_local_calls, read_local_data)  # noqa: E402
 from rel import HEADER, RELOCATION  # noqa: E402
+
+
+class CalleeGraphTests(unittest.TestCase):
+    def module(self, start, *, increment=1, edges=()):
+        raw = bytearray(0x200)
+        struct.pack_into("<4I", raw, start, 0x0C000000 | ((start + 0x20) >> 2),
+                         0, 0x03E00008, 0x24420000 | increment)
+        header = [0] * 15
+        header[1], header[13] = 0x180, 0x190
+        HEADER.pack_into(raw, 0, *header)
+        struct.pack_into("<BI", raw, 0x190, 2, start)
+        with patch("level_local_call_graph.control_flow", return_value=(set(), set(), edges)):
+            return ModuleCode(bytes(raw), 0x180)
+
+    def test_local_target_must_be_checked_as_a_dependency(self):
+        modules = self.module(0x80), self.module(0x100)
+        self.assertEqual(compare_callee(modules, (0x80, 0x100), 16, self.fail),
+                         {(0xA0, 0x120)})
+
+    def test_changed_instruction_and_external_entry_fail(self):
+        reference = self.module(0x80)
+        with self.assertRaisesRegex(ValueError, "instruction differs"):
+            compare_callee((reference, self.module(0x100, increment=2)),
+                           (0x80, 0x100), 16, self.fail)
+        with self.assertRaisesRegex(ValueError, "unresolved control flow"):
+            compare_callee((reference, self.module(0x100, edges=((0x90, 0x108),))),
+                           (0x80, 0x100), 16, self.fail)
+
+    def test_indirect_call_requires_a_preserved_receiver_field_load(self):
+        module = self.module(0x80)
+        raw = bytearray(module.raw)
+        struct.pack_into("<3I", raw, 0xA0, 0x8C820004, 0x24050001, 0x0040F809)
+        module.raw = bytes(raw)
+        self.assertTrue(module.checked_dispatch(0xA0, 0xA8))
+        struct.pack_into("<I", raw, 0xA4, 0x24020001)
+        module.raw = bytes(raw)
+        self.assertFalse(module.checked_dispatch(0xA0, 0xA8))
 
 
 class LocalCallTests(unittest.TestCase):

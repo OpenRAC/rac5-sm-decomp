@@ -459,3 +459,8 @@ LEVEL_18.REL	src/levels/shared/LEVEL_16_186528.c	func_086440	LEVEL_16.REL	src/le
 LEVEL_18.REL	src/levels/shared/LEVEL_16_186528.c	func_1863F0	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_1863F0.c	src/levels/18_multiplayer_03/LEVEL_18_186A28.c			0xE4
 LEVEL_19.REL	src/levels/shared/LEVEL_16_186528.c	func_086440	LEVEL_16.REL	src/levels/shared/LEVEL_01_095858.c	src/levels/shared/LEVEL_01_095858.c			0x5C
 LEVEL_19.REL	src/levels/shared/LEVEL_16_186528.c	func_1863F0	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_1863F0.c	src/levels/19_multiplayer_04/LEVEL_19_183088.c			0xE4
+LEVEL_08.REL	src/levels/shared/LEVEL_04_176BD0.c	func_176918			src/levels/08_dayni_moon/LEVEL_08_1821E0.c	0xb4	func_182108	0x58
+LEVEL_08.REL	src/levels/shared/LEVEL_04_176BD0.c	func_080188	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_080188.c	src/levels/08_dayni_moon/LEVEL_08_084C98.c			0x90
+LEVEL_08.REL	src/levels/shared/LEVEL_04_176BD0.c	func_033E88	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_033E88.c	src/levels/08_dayni_moon/LEVEL_08_037100.c			0x9c
+LEVEL_08.REL	src/levels/shared/LEVEL_04_19B810.c	func_0F6E68	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_0F6E68.c	src/levels/08_dayni_moon/LEVEL_08_0FB378.c			0x28
+LEVEL_08.REL	src/levels/shared/LEVEL_04_19B810.c	func_07FAE8	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_07FAE8.c	src/levels/08_dayni_moon/LEVEL_08_0845F8.c			0x90

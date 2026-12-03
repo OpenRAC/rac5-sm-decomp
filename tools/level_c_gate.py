@@ -31,6 +31,7 @@ from level_exception_handlers import HandlerPlacements, qualify_handler_placemen
 from level_body_link import (SOFT_DOUBLE_HELPERS, BodyLinkError, defined_functions, read_object,
                              resolve_symbols, undefined_symbols)
 from level_function_names import NAMES as FUNCTION_NAMES, inputs_note, read_table
+from level_local_call_graph import read_call_graphs
 from level_frame_registration import (FRAME_SOURCES, FrameRegistration,
                                       qualify_frame_registration, read_frame_registrations)
 from level_local_symbols import (apply_local_calls, apply_local_data, check_call_controls,
@@ -53,6 +54,7 @@ LOCAL_LIBCALLS = ROOT / "config/levels/local_link_symbols.tsv"
 FRAME_REGISTRATIONS = ROOT / "config/levels/frame_registrations.tsv"
 EXCEPTION_HANDLERS = ROOT / "config/levels/exception_handlers.tsv"
 LOCAL_CALLS = ROOT / "config/levels/local_c_calls.tsv"
+LOCAL_CALL_GRAPHS = ROOT / "config/levels/local_c_call_graphs.json"
 LOCAL_DATA = ROOT / "config/levels/local_c_data.tsv"
 SWITCH_TABLES = ROOT / "config/levels/switch_tables.tsv"
 OUTPUT = ROOT / "build/level-c-gate"
@@ -1195,10 +1197,22 @@ def main() -> None:
 
     with IsoDisc(args.image) as disc:
         verify_disc(disc, target)
-        for name in names:
+
+        def pinned_level(name):
             source = disc.file_bytes("LVL/" + name)
             if sha(source) != known[name]:
                 raise ValueError(f"{name} differs from pinned USA module")
+            return source
+
+        for key, calls in read_call_graphs(LOCAL_CALL_GRAPHS, pinned_level, ends, body_rows,
+                                           body_objects, ROOT).items():
+            current = source_calls.setdefault(key, [])
+            symbols = [call.symbol for call in current + calls]
+            if len(set(symbols)) != len(symbols):
+                raise ValueError("conflicting qualified local C call bindings")
+            current.extend(calls)
+        for name in names:
+            source = pinned_level(name)
             retail_calls = named_import_calls(source)
             shared_boundary(name, source, ends[name])
             body = bodies["func_00000100"]

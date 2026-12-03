@@ -1,0 +1,235 @@
+[
+  {
+    "modules": [
+      "LEVEL_04.REL",
+      "LEVEL_08.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/LEVEL_04_176BD0.c",
+        "symbol": "func_034278",
+        "peer_target": 226544,
+        "sites": [
+          40
+        ]
+      },
+      {
+        "source": "src/levels/shared/LEVEL_04_176BD0.c",
+        "symbol": "func_033D10",
+        "peer_target": 225160,
+        "sites": [
+          64
+        ]
+      },
+      {
+        "source": "src/levels/shared/LEVEL_04_19B810.c",
+        "symbol": "func_1D5200",
+        "peer_target": 2072960,
+        "sites": [
+          132
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          210552,
+          223472
+        ],
+        "caller_controls": [
+          {
+            "source": "src/levels/04_metalis/LEVEL_04_1DD048.c",
+            "symbol": "func_033678",
+            "offset": 20
+          },
+          {
+            "source": "src/levels/08_dayni_moon/LEVEL_08_203FC0.c",
+            "symbol": "func_0368F0",
+            "offset": 20
+          }
+        ]
+      },
+      {
+        "pair": [
+          212240,
+          225160
+        ],
+        "size": 376
+      },
+      {
+        "pair": [
+          212712,
+          225632
+        ],
+        "size": 908,
+        "data": [
+          {
+            "offset": 56,
+            "controls": [
+              {
+                "source": "src/levels/04_metalis/LEVEL_04_136C18.c",
+                "symbol": "D_002201BC"
+              },
+              {
+                "source": "src/levels/08_dayni_moon/LEVEL_08_13BCD0.c",
+                "symbol": "D_0024FC5C"
+              }
+            ]
+          },
+          {
+            "offset": 168,
+            "controls": [
+              {
+                "source": "src/levels/04_metalis/LEVEL_04_0E5818.c",
+                "symbol": "D_002317F8"
+              },
+              {
+                "source": "src/levels/08_dayni_moon/LEVEL_08_0EAF28.c",
+                "symbol": "D_00261AF8"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "pair": [
+          213624,
+          226544
+        ],
+        "size": 740
+      },
+      {
+        "pair": [
+          215944,
+          228864
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          215952,
+          228872
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          1163992,
+          1185040
+        ],
+        "caller_controls": [
+          {
+            "source": "src/levels/04_metalis/LEVEL_04_122AE0.c",
+            "symbol": "func_11C2D8",
+            "offset": 380
+          },
+          {
+            "source": "src/levels/08_dayni_moon/LEVEL_08_127D18.c",
+            "symbol": "func_121510",
+            "offset": 380
+          }
+        ]
+      },
+      {
+        "pair": [
+          1174968,
+          1196016
+        ],
+        "caller_controls": [
+          {
+            "source": "src/levels/04_metalis/LEVEL_04_122AE0.c",
+            "symbol": "func_11EDB8",
+            "offset": 184
+          },
+          {
+            "source": "src/levels/08_dayni_moon/LEVEL_08_127D18.c",
+            "symbol": "func_123FF0",
+            "offset": 184
+          }
+        ]
+      },
+      {
+        "pair": [
+          1176568,
+          1197616
+        ],
+        "size": 748
+      },
+      {
+        "pair": [
+          1247744,
+          1269288
+        ],
+        "size": 348
+      },
+      {
+        "pair": [
+          1249152,
+          1270352
+        ],
+        "size": 348
+      },
+      {
+        "pair": [
+          1454104,
+          1477976
+        ],
+        "caller_controls": [
+          {
+            "source": "src/levels/04_metalis/LEVEL_04_163D60.c",
+            "symbol": "func_163018",
+            "offset": 40
+          },
+          {
+            "source": "src/levels/08_dayni_moon/LEVEL_08_169AA0.c",
+            "symbol": "func_168D58",
+            "offset": 40
+          }
+        ]
+      },
+      {
+        "pair": [
+          1454952,
+          1478824
+        ],
+        "caller_controls": [
+          {
+            "source": "src/levels/04_metalis/LEVEL_04_0347D0.c",
+            "symbol": "func_163368",
+            "offset": 160
+          },
+          {
+            "source": "src/levels/08_dayni_moon/LEVEL_08_037A48.c",
+            "symbol": "func_1690A8",
+            "offset": 160
+          }
+        ]
+      },
+      {
+        "pair": [
+          1921536,
+          2072960
+        ],
+        "size": 624
+      },
+      {
+        "pair": [
+          1930280,
+          2081704
+        ],
+        "caller_controls": [
+          {
+            "source": "src/levels/04_metalis/LEVEL_04_1E72C8.c",
+            "symbol": "func_1D7428",
+            "offset": 240
+          },
+          {
+            "source": "src/levels/08_dayni_moon/LEVEL_08_20EE98.c",
+            "symbol": "func_1FC3A8",
+            "offset": 240
+          }
+        ]
+      }
+    ]
+  }
+]
