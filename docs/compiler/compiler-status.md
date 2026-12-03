@@ -27,7 +27,7 @@ starting with
 `nonmatching/` pending their own acceptance reviews.
 The [boot gate](../gates/boot-trial-gate.md) pins the isolated compiler identities,
 rebuilds all 1,136 objects from authored C and checks that full link in one run;
-its machine-readable report accepts 1,116 boot-only placements (168,080 bytes) after
+its machine-readable report accepts 1,117 boot-only placements (168,712 bytes) after
 passing, each from its own owned compiled range.
 The original trial compiler missed the `FOG_PreUpdate__Fv` loop by one extra
 `nop`. An [isolated RAC5 short-loop threshold trial](compiler-loop-trial.md)
@@ -41,7 +41,7 @@ families still need controls before qualifying a general compiler profile.
 In particular, RAC2's reconstructed GNU EE-GCC game profile and its Sony SDK
 profile have **not** been qualified for Size Matters. The repository now has
 a [boot-only compiler profile](../../config/boot/compiler_trial.json) accepted
-for its 1,116 reviewed placements and one
+for its 1,117 reviewed placements and one
 [RAC5-only patch](../../tools/compiler/patches/0001-rac5-short-loop-six.patch).
 Its per-source compiler and options live in
 [`config/cflags.txt`](../../config/cflags.txt); it is not a game-wide C/C++

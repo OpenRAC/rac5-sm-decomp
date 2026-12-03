@@ -1,5 +1,5 @@
 /* FRONTEND:0x00E4A8 -- placement copy of LEVEL_01_0AC4B0.c. */
-extern void func_00A150(int, int, int, int, unsigned int, unsigned int);
+extern void func_00A150(short, short, short, short, unsigned int, unsigned int);
 
 void func_00E4A8(short x, short y, short right, short bottom, unsigned int color)
 {

@@ -113,6 +113,13 @@ both reference fields empty. This form requires a recorded call site and
 symbol in the accepted caller. The compiled control relocation and the
 packed call at that site must agree with the candidate's packed call.
 
+A repeated, identical callee can be identified by an independently reviewed
+neighbor. In this form, `control_call_offset` is `after` and `control_symbol`
+names the local callee address. The reference and local controls name the
+accepted bodies immediately before the two callees. The callee in each module
+must begin at the end of its control and use the same accepted C source.
+The candidate's packed call must agree with those addresses.
+
 The [local call graphs](../../config/levels/local_c_call_graphs.json) cover
 calls whose targets lack their own accepted C bodies. The graph compares
 closed callee extents in the two pinned modules. Each local call must lead

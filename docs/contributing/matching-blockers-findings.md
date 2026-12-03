@@ -4570,3 +4570,15 @@ route. Its eight level placements preserve the named `sqrtf` and `memset`
 imports and call the accepted emission overload in each module. The overload
 declarations agree on the joint layout and the existing objects retain their
 hashes. Each shared source also links into the pinned USA boot.
+
+### Shared USA render-target update (3 December 2026)
+
+The [render-target update](../../src/levels/shared/VRAM_RenderTo__FP12RenderTargetUi.c) uses the pinned GNU route for
+the USA boot and all twenty-one REL modules. Each local call has an
+independent accepted callee or caller. The drawing helper is identified
+from an accepted caller in each module. The repeated scissor stub follows
+the last texture-coordinate routine in each module, `TexScale` in the front
+end and `TexOffset` in the numbered levels. The pinned objects are unchanged
+after aligning the control declarations. The named display-list imports
+retain their original symbols and offsets, including the `db_dlist` field
+at offset `0x54`.

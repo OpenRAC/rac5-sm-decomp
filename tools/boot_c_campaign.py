@@ -34,6 +34,7 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "VRAM_RenderTo__FP12RenderTargetUi",
     "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
     "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
     "main",
@@ -1162,7 +1163,7 @@ def source_path(name: str) -> Path:
     shared = ("sn_reg_frame", "sn_dereg_frame", "__default_terminate", DEFAULT_UNEXPECTED,
               "func_01E7BBE0", "MATERIAL_RegisterForUpdate__FP12Material_PS2",
               "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
-              "TJZIP_ParseDictionaryCode__FPPUcT0PUi", *HANDLERS)
+              "TJZIP_ParseDictionaryCode__FPPUcT0PUi", "VRAM_RenderTo__FP12RenderTargetUi", *HANDLERS)
     if name in shared and name in ACCEPTED_SOURCES:
         return ROOT / "src/levels/shared" / f"{name}.c"
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
@@ -2832,8 +2833,8 @@ REPLACEMENTS = (
                 "2e22fb6c4a69d10e0969f17059d34e269aef3cb92dff491183a01fb24fcba9ff",
                 "1fed06c87255ad7e4c79a736957f481f989fb5c56588de3e70179576ffdb6457"),
     Replacement("VRAM_RenderTo__FP12RenderTargetUi", 0x01E93568, 0x01E937E0,
-                "0ee107122262d63918a138fa361cc74c41be6d1d03fb66f9d6ac1e3fd89cbf8b",
-                "f0b355c285c9504a48af05cde27e834a38417c639c26a10f0aee7fb449022678"),
+                "d89a70d41733dd6f0c2c733c75a550111bed87dac9ca176a91227f4bc0af5184",
+                "9b8bec86770ce0efcd6663999f598ed426d7968cbd481596ac5413136277dbb2"),
     Replacement("VRAM_RenderFrom__FP12RenderTargetb", 0x01E937E0, 0x01E93808,
                 "a47ef7921c939b6129caffde0a0db28c78ea05dc3c03e164d46af0e6fd87121e",
                 "9f4e25cd804bf6b8b88ba6cc70af2b46676df09b2bceeb86a8c5b14026dbafc1"),
@@ -4724,6 +4725,16 @@ REPLACEMENTS = (
 
 # Addresses measured in the existing one-function linker witnesses.
 LINKER_SYMBOLS = (
+    "func_00A928 = 0x01E93888;",
+    "func_00A908 = 0x01E93838;",
+    "func_00A150 = 0x01E8BDF0;",
+    "func_007830 = 0x01E85820;",
+    "func_007690 = 0x01E85680;",
+    "func_0074D8 = 0x01E854C8;",
+    "func_005EE0 = 0x01E81968;",
+    "func_005E30 = 0x01E817B8;",
+    "func_005E08 = 0x01E81790;",
+    "func_005D98 = 0x01E81720;",
     "func_10C5C0 = 0x01E6E680;",
     "D_00217140 = 0x01F1F650;",
     "D_00206D88 = 0x01EF5CF8;",

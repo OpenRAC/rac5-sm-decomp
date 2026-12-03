@@ -4581,7 +4581,7 @@ shared	FRONTEND_009340	function	1404	1	0	1	0	20
 shared	FRONTEND_0098C0	function	1124	1	0	1	0	20			
 shared	FRONTEND_009D28	function	1064	1	0	1	0	20			
 shared	FRONTEND_00A150	function	1168	1	0	1	0	20		UTIL_DrawFlatShadedRect__FssssUiUi	
-shared	FRONTEND_00A650	function	632	1	0	1	0	20		VRAM_RenderTo__FP12RenderTargetUi	
+shared	FRONTEND_00A650	function	632	1	1	1	1	20	src/levels/shared/VRAM_RenderTo__FP12RenderTargetUi.c	VRAM_RenderTo__FP12RenderTargetUi	
 shared	FRONTEND_00A8C8	function	36	11	11	11	11	20	src/levels/frontend/FRONTEND_00A8C8.c		MOBYS/AirRacePickupBoost/AirRacePickupBoost.cpp
 shared	FRONTEND_00A908	function	20	3	3	3	3	20	src/levels/frontend/FRONTEND_00A908.c		
 shared	FRONTEND_00A928	function	36	1	1	1	1	20	src/levels/frontend/VRAM_SetViewport__Fiiii_FRONTEND.c	VRAM_SetViewport__Fiiii	

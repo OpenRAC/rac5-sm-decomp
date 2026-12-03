@@ -94,7 +94,8 @@ class CompileBootTrialTests(unittest.TestCase):
                   "terminate__Fv", "__default_unexpected__Fv", "unexpected__Fv", "func_01E7BBE0",
                   "MATERIAL_RegisterForUpdate__FP12Material_PS2",
                   "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
-                  "TJZIP_ParseDictionaryCode__FPPUcT0PUi"}
+                  "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
+                  "VRAM_RenderTo__FP12RenderTargetUi"}
         self.assertEqual(source_path("Exit"), ROOT / "src/boot/kernel_exit.c")
         self.assertEqual(source_path("exit"), ROOT / "src/boot/exit.c")
         self.assertNotEqual(boot_c_campaign.artifact_stem("Exit").casefold(),

@@ -73,6 +73,7 @@ def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
     placements, controls = placement_indexes(body_rows)
     calls: dict = defaultdict(list)
     seen = set()
+    entries = {(row["module"], row["offset"]): row for row in body_rows}
     with path.open(encoding="utf-8", newline="") as file:
         if file.readline().rstrip("\r\n") != FORMAT:
             raise ValueError("unrecognized local C call format")
@@ -109,7 +110,21 @@ def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
             control_offset = raw["control_call_offset"]
             local_symbol = raw["control_symbol"]
             binding = None
-            if control_offset:
+            if control_offset == "after":
+                target = CALL_SYMBOL.fullmatch(local_symbol or "")
+                if local_caller_only or module == reference_module or target is None:
+                    raise ValueError("invalid adjacent callee control")
+                target_address = local["offset"] + local["size"]
+                reference_address = reference["offset"] + reference["size"]
+                local_entry = entries.get((module, target_address))
+                reference_entry = entries.get((reference_module, reference_address))
+                if (target_address != int(target[1], 16) or reference_address != int(name[1], 16)
+                        or local_entry is None or reference_entry is None
+                        or local_entry["source"] != reference_entry["source"]
+                        or local_entry["source"] in (caller, local_source, reference_source)
+                        or local_entry["size"] != reference_entry["size"]):
+                    raise ValueError("adjacent callee does not follow its accepted control")
+            elif control_offset:
                 site = int(control_offset, 0)
                 target = CALL_SYMBOL.fullmatch(local_symbol or "")
                 if (target is None or site % 4 or not 0 <= site <= local["size"] - 4

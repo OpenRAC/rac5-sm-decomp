@@ -146,6 +146,32 @@ class LocalCallTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "controls differ"):
                 read_local_calls(path, rows, root)
 
+    def test_adjacent_callee_requires_its_own_neighbour(self):
+        reference = "REF.REL"
+        peer = self.row["module"]
+        rows = [
+            dict(self.row, module=reference), self.row,
+            {"module": reference, "source": "previous-ref.c", "offset": 0x60, "size": 32},
+            {"module": peer, "source": "previous-peer.c", "offset": 0x80, "size": 32},
+            {"module": reference, "source": "callee.c", "offset": 0x80, "size": 8},
+            {"module": peer, "source": "callee.c", "offset": 0xA0, "size": 8},
+            {"module": peer, "source": "callee.c", "offset": 0xB0, "size": 8},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "calls.tsv"
+
+            def write(target):
+                values = [peer, "caller.c", self.symbol, reference, "previous-ref.c",
+                          "previous-peer.c", "after", target, "0"]
+                path.write_text(FORMAT + "\n" + "\t".join(FIELDS) + "\n" +
+                                "\t".join(values) + "\n", encoding="utf-8")
+
+            write("func_0000A0")
+            self.assertEqual(read_local_calls(path, rows, Path(tmp)), self.calls)
+            write("func_0000B0")
+            with self.assertRaisesRegex(ValueError, "does not follow"):
+                read_local_calls(path, rows, Path(tmp))
+
     def test_accepted_caller_anchors_its_compiled_packed_call(self) -> None:
         local_symbol = "func_0000A0"
         rows = [self.row, dict(self.row, module="REF.REL"),

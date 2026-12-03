@@ -1,10 +1,6 @@
 /* USA SCUS_976.15 boot, VRAM_RenderTo__FP12RenderTargetUi at 0x01E93568.
  * Observed body: 632 bytes (jr ra plus delay slot end the 632-byte interval;
- * no padding word). Reconstructed from the retail program, using the original
- * symbols. Measured 28 November 2026: all 632 body bytes exact (cmp2 resolved
- * against retail symbol addresses, FULL_EXACT True) under the default pinned
- * route and gnu-ee-trial, -O2 -G0, default GNU assembler. Unaccepted witness:
- * no complete-program gate, promotion or C matching credit yet.
+ * no padding word). Reconstructed from the retail program.
  *
  * Makes the target the current render target, builds a GS FRAME_1 register
  * write (address 0x4C; base pointer from the VRAM address >> 13, buffer width
@@ -59,20 +55,20 @@ extern RenderTarget *g_pCurrentRenderTarget;
 extern tDbDlist db_dlist;
 extern DLIB_GIFTAG g_cntTag;
 
-extern void SYSTEM_RefreshTestAndZStates__Fv(void);
+extern void SYSTEM_RefreshTestAndZStates__Fv(void) __asm__("func_007690");
 extern void dlib_displist_direct_begin__FP13DLIB_DISPLIST(DLIB_DISPLIST *dl);
 extern void dlib_displist_add_data_block__FP13DLIB_DISPLISTP6QWdatai(DLIB_DISPLIST *dl, QWdata *data, int count);
 extern void dlib_displist_direct_end__FP13DLIB_DISPLIST(DLIB_DISPLIST *dl);
 extern void dlib_displist_set_blend_state__FP13DLIB_DISPLISTUl(DLIB_DISPLIST *dl, unsigned long state);
-extern void VRAM_SetOffset__Fii(int, int);
-extern void VRAM_SetViewport__Fiiii(int, int, int, int);
-extern void DepthRange__Q34scee3Psp2GuUsUs(unsigned short lo, unsigned short hi);
-extern void Scissor__Q34scee3Psp2GuUsUsUsUs(unsigned short, unsigned short, unsigned short, unsigned short);
-extern void Enable__Q34scee3Psp2GuQ44scee3Psp2Gu13EFunctionName(int bit);
-extern void ClearStencil__Q34scee3Psp2GuUc(unsigned char v);
-extern void SYSTEM_SetDepthTestMode__FbUi(int enable, unsigned int mode);
-extern void SYSTEM_SetDepthWrite__Fb(int flag);
-extern void UTIL_DrawFlatShadedRect__FssssUiUi(short, short, short, short, unsigned int, unsigned int);
+extern void VRAM_SetOffset__Fii(int, int) __asm__("func_00A908");
+extern void VRAM_SetViewport__Fiiii(int, int, int, int) __asm__("func_00A928");
+extern void DepthRange__Q34scee3Psp2GuUsUs(unsigned short lo, unsigned short hi) __asm__("func_005E30");
+extern void Scissor__Q34scee3Psp2GuUsUsUsUs(unsigned short, unsigned short, unsigned short, unsigned short) __asm__("func_005EE0");
+extern void Enable__Q34scee3Psp2GuQ44scee3Psp2Gu13EFunctionName(int bit) __asm__("func_005D98");
+extern void ClearStencil__Q34scee3Psp2GuUc(unsigned char v) __asm__("func_005E08");
+extern void SYSTEM_SetDepthTestMode__FbUi(int enable, unsigned int mode) __asm__("func_0074D8");
+extern void SYSTEM_SetDepthWrite__Fb(int flag) __asm__("func_007830");
+extern void UTIL_DrawFlatShadedRect__FssssUiUi(short, short, short, short, unsigned int, unsigned int) __asm__("func_00A150");
 
 void VRAM_RenderTo__FP12RenderTargetUi(RenderTarget *target, unsigned int flags) {
     QWdata frame;
