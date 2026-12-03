@@ -5,7 +5,7 @@ typedef struct Entry {
 } Entry;
 
 extern int func_0200B8(int mode, int field);
-extern Entry *func_01F508(int a, int b, int c);
+extern void *func_01F508(int slot, int entry, int table);
 
 long long func_01F560(int mode, int field)
 {

@@ -12,7 +12,7 @@ typedef struct {
 } Owner;
 
 extern Entry *func_022448(int key, int table);
-extern Entry *func_0224A8(int key, int mode, int table);
+extern void *func_0224A8(int slot, int entry, int table);
 extern char *func_127FB0(int id);
 extern int sprintf(char *buf, const char *fmt, ...);
 
