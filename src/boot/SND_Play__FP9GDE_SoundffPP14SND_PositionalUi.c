@@ -36,7 +36,7 @@ typedef struct SND_Positional {
     char _pad30[0x28];
 } SND_Positional;
 
-extern SND_Positional *SND_CreatePositionalSound__FPP14SND_Positional(SND_Positional **link);
+extern void *SND_CreatePositionalSound__FPP14SND_Positional(void *link);
 extern int SND_PlayPositionalSound__FP14SND_PositionalUi(SND_Positional *p, unsigned int flags);
 
 int SND_Play__FP9GDE_SoundffPP14SND_PositionalUi(

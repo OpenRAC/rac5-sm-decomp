@@ -42,7 +42,7 @@ extern unsigned int D_0020D138;
 extern void func_0F6E68(int a0, float *a1);
 extern struct Spawn_1D7A28 *func_07F9D0(struct Entry_1D7A28 *a0, int a1, struct Obj_1D7A28 *a2, int a3);
 extern void func_1D7B90(struct Spawn_1D7A28 *a0, int a1, float *a2, int a3, int a4);
-extern void SND_PlayPositionalSound(void *snd, float *pos, float f12, void *out, unsigned int id)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 
 static __inline__ struct Entry_1D7A28 *FindEntry(struct Table_1D7A28 *tab, int id)

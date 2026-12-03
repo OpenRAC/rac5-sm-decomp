@@ -2,7 +2,7 @@
 
 struct SND_Positional;
 
-void SND_CreatePositionalSound__FPP14SND_Positional(struct SND_Positional **out);
+void *SND_CreatePositionalSound__FPP14SND_Positional(void *link);
 void SND_PlayPositionalSound__FP14SND_PositionalUi(struct SND_Positional *s, unsigned int v);
 void func_17D280(struct SND_Positional *s, unsigned char *owner, unsigned int key, int z, float f);
 

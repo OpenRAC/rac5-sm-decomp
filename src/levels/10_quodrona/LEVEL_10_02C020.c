@@ -46,7 +46,7 @@ extern int func_02C980(Menu *m, int a, int b);
 extern void func_023038(void *p, int a, int b, int c);
 extern void func_02C538(unsigned int a, int b, int c);
 extern void func_019EA8(int a, int b);
-extern void SND_PlayPositionalSound(void *snd, float *pos, float f12, void *out, unsigned int id)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 
 void func_02C020(int a)

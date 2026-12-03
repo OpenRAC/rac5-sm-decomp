@@ -1,7 +1,9 @@
-extern void func_12D508(void);
-extern int SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(unsigned int, void (*)(void));
+typedef void *(*WadLookup)(int *, unsigned int, int, int);
+
+extern void *func_12D508(int *location, unsigned int signature, int type, int preference);
+extern void *SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(unsigned int id, WadLookup find);
 
 int func_12D068(unsigned int value)
 {
-    return SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(value, func_12D508);
+    return (int)SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(value, func_12D508);
 }

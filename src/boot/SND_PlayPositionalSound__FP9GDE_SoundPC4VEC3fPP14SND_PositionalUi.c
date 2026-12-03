@@ -1,22 +1,4 @@
-/*
- * Symbol:  SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi
- * Address: 0x01E91BB8
- * Body:    176 bytes
- *
- * Allocates a positional sound record for a sound, copies two of its float
- * parameters, stores the optional 3D position, then starts playback. Returns 0
- * if the sound is null or empty, or if no record is free. The float argument
- * of the mangled name is unused.
- *
- * Profile: pinned chain (cpp, cc1 -quiet -O2 -G0, as) built by
- * tools/compiler/build_gnu_ee.sh. Rebuilt binaries are not hash-identical to the pins.
- * Measured: 176/176 matched bytes (full body, relocations resolved at the
- * retail addresses), 1 compile; pre-screen only, not run through the official gate.
- * Exact but unaccepted witness (USA boot, SCUS_976.15). Missing: the campaign
- * integration and the qualifying gate with pinned tools. The record layout
- * names only the offsets this body uses, inside the 0x58-byte record that
- * src/boot/SND_PausePositionalSounds__Fb.c declares.
- */
+/* Prepare a positional record from a sound asset, then forward the playback result. */
 typedef struct {
     float x;
     float y;
@@ -45,11 +27,13 @@ typedef struct SND_Positional {
     char _pad30[0x28];
 } SND_Positional;
 
-extern SND_Positional *SND_CreatePositionalSound__FPP14SND_Positional(SND_Positional **link);
+extern void *SND_CreatePositionalSound__FPP14SND_Positional(void *link);
 extern int SND_PlayPositionalSound__FP14SND_PositionalUi(SND_Positional *p, unsigned int flags);
 
 int SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi(
-    GDE_Sound *sound, const VEC3 *position, float unused, SND_Positional **link, unsigned int flags) {
+    void *sound_data, const void *position_data, float unused, void *link, unsigned int flags) {
+    GDE_Sound *sound = sound_data;
+    const VEC3 *position = position_data;
     SND_Positional *p;
 
     if (sound == 0) {

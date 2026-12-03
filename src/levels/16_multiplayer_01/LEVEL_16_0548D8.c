@@ -1,6 +1,6 @@
 /* LEVEL_16:0x0548D8 -- resets a timer field, then plays a positional sound when a sound slot is set; a second helper follows. */
 
-extern void SND_PlayPositionalSound(void *snd, void *pos, float vol, void *pp, unsigned int flags)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 
 extern void *D_001A23C4;

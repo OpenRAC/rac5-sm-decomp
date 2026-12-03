@@ -5,7 +5,7 @@ typedef struct { float x, y, z; } VEC3;
 extern SND_Positional *mcptrans_fall_sound;
 extern int g_mcpFrameCount;
 extern int GLOBALWAD_FindSound__FUi(unsigned int);
-extern SND_Positional *SND_CreatePositionalSound__FPP14SND_Positional(SND_Positional **);
+extern void *SND_CreatePositionalSound__FPP14SND_Positional(void *link);
 extern void SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_PositionalPC4VEC3bT4ffffffUc(SND_Positional *, GDE_Sound *, SND_Positional **, const VEC3 *, int, int, float, float, float, float, float, float, unsigned char);
 extern int SND_PlayPositionalSound__FP14SND_PositionalUi(SND_Positional *, unsigned int);
 

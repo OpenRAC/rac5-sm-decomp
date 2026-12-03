@@ -86,7 +86,7 @@ extern void func_1156F8(int index, int value);
 extern void func_000DA0(int index);
 extern void func_072D30(int h);
 extern void func_036858(Owner *o, int v);
-extern int SND_PlayPositionalSound(void *snd, float *pos, float f12, void *out, unsigned int id)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 
 void func_15B878(Obj *o, Owner *ow)

@@ -1,6 +1,7 @@
 /* LEVEL_10:0x172D80 -- formats and shows a count message, then plays a positional sound and a follow-up. */
 extern int sprintf(char *buf, const char *fmt, ...);
-extern void SND_PlayPositionalSound(void *snd, void *pos, float f, void *pp, unsigned int u) __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
+    __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 extern int func_1743B8(int a, int b);
 extern const char *func_130310(int id);
 extern void func_130160(char *s, int n);

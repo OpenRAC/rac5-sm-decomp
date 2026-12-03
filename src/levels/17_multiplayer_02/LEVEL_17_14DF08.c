@@ -6,7 +6,7 @@ extern int D_001950E4;
 extern void func_037A48(char *object, int value);
 extern void func_16A7A8(char *object, int value);
 extern void func_116C28(void *a0);
-extern void SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi(void *snd, void *pos, float f, void *pp, unsigned int u);
+extern int SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi(void *sound, const void *position, float unused, void *link, unsigned int flags);
 
 void func_14DF08(void *a0, void *a1)
 {

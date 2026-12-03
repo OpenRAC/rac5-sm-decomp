@@ -51,7 +51,7 @@ typedef struct Cnt {
 extern Cnt D_00148C38;
 
 extern void func_12B488(Node *n, int idx);
-extern Voice *SND_CreatePositionalSound__FPP14SND_Positional(void *a);
+extern void *SND_CreatePositionalSound__FPP14SND_Positional(void *link);
 extern void SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_PositionalPC4VEC3bT4ffffffUc(
     Voice *v, Snd *s, void *out, void *pos, int b0, int b1,
     float f0, float f1, float f2, float f3, float f4, float f5, unsigned c);
