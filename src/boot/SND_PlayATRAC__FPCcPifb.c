@@ -21,8 +21,8 @@
  * - The base location and the two table words are read into locals before
  *   the playing mark is stored: retail stores that mark after the two table
  *   reads. Reading them inside the call's arguments stores it first.
- * The second parameter is an identifier here; its mangled type is a pointer
- * to int. The two record types are placeholders: the two globals are 8
+ * The second parameter carries the packed stream identifier in a pointer
+ * slot. The two record types are placeholders: the two globals are 8
  * bytes apart and may be members of one record.
  */
 typedef struct {
@@ -61,7 +61,8 @@ extern void snd_PlayVAGStreamByLocEx_CB(int a0, int a1, int a2, int a3, int a4, 
                                         int a6, int a7, int a8, int a9, int a10,
                                         long long a11);
 
-ATRACInstance *SND_PlayATRAC__FPCcPifb(const char *name, unsigned int id, float volume, int loop) {
+ATRACInstance *SND_PlayATRAC__FPCcPifb(const char *name, int *stream_id, float volume, int loop) {
+    unsigned int id = (unsigned int)stream_id;
     ATRACInstance *p;
     ATRACInstance *end;
     ATRACInstance *slot;

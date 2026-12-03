@@ -57,13 +57,13 @@ for a fourth identical trial.
 (1) The declared return type of a callee: when a call's value is unused, a callee declared
 `int` keeps the result register out of reach of the next value computed after the call, where
 a `void` callee lets the compiler reuse it.
-[`GLOBALWAD_LoadPlayerWad`](../../nonmatching/boot/GLOBALWAD_LoadPlayerWad__F13PlayerWadType.c)
+[`GLOBALWAD_LoadPlayerWad`](../../src/boot/GLOBALWAD_LoadPlayerWad__F13PlayerWadType.c)
 goes from 509 to 512 of 512 bytes when `HIT_fclose__FPi` is declared `int`; the accepted source
 defines it `void` around a call whose value stays in the result register, so the prototype needs
 reconciling before integration. (2) One variable per value: giving the "active system" pointer
 of [`CAMERA_Update`](../../nonmatching/boot/CAMERA_Update__Fv.c) its own variable, instead of
 reusing the loop's, lets its address arithmetic share its register as retail does; and in
-[`SND_PlayPositionalSound`](../../nonmatching/boot/SND_PlayPositionalSound__FP14SND_PositionalUi.c)
+[`SND_PlayPositionalSound`](../../src/boot/SND_PlayPositionalSound__FP14SND_PositionalUi.c)
 the order of two independent reads decides which saved register each gets (386 to 392 of 392
 under `gnu-ee-trial`). (3) Naming the object again:
 [`GLOBALWAD_SplitWadToIOP`](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/GLOBALWAD_SplitWadToIOP__FP10WAD_HEADERPvUiRUi.c)
@@ -259,7 +259,7 @@ exact but changes one accepted level body at its 20 placements (a divisor consta
 before a padded division), so that form is refuted.
 
 The existing level profile `gnu-ee-trial-divpad-blockmove` also reproduces
-[`GLOBALWAD_CopyAndFix`](../../nonmatching/boot/GLOBALWAD_CopyAndFix__FP15WAD_FILE_HEADERRP15WAD_FILE_HEADERPvUiRUi.c)
+[`GLOBALWAD_CopyAndFix`](../../src/boot/GLOBALWAD_CopyAndFix__FP15WAD_FILE_HEADERRP15WAD_FILE_HEADERPvUiRUi.c)
 (448 of 448; 230 under the default route, which pads its two record-copy loops), and every
 other boot witness of this date: `CAMERA_PreUpdate`, `CAMERA_Update`, `CAMERA_Reset`,
 `GLOBALWAD_LoadPlayerWad`, `GLOBALWAD_SplitWadToIOP` and the record overload of
@@ -3337,7 +3337,7 @@ local measurements, not qualification or accepted C credit.
 | Source | Default GNU result | Remaining condition |
 | --- | --- | --- |
 | [Ascii2Sjis](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/Ascii2Sjis__FUc.c) | 232/232 body bytes exact; trial agrees | Review the table access views and original caller domain before promotion. |
-| [PAR_PostInit](../../nonmatching/boot/PAR_PostInit__Fv.c) | 248/248 body bytes exact | Storage/capacity, allocation failure and indirect-caller invariants remain. |
+| [PAR_PostInit](../../src/boot/PAR_PostInit__Fv.c) | 248/248 body bytes exact | Storage/capacity, allocation failure and indirect-caller invariants remain. |
 | [SIG_CalcCaseInsensitiveSignature](../../nonmatching/boot/SIG_CalcCaseInsensitiveSignature__FPCc.c) | 216 bytes, 121/216 equal positions, first difference +0x6 | Recover cached-control, raw-byte and cursor lifetimes and generated read scheduling. |
 | [DRAW_BeginUpdate](../../nonmatching/boot/DRAW_BeginUpdate__Fv.c) | 412 bytes, 247/412 equal positions against 420 retail bytes, first difference +0x62 | Reconcile the material-cache word type with its accepted zero writer. |
 
@@ -3423,7 +3423,7 @@ until its source shape changed:
   with an empty body and a comparison with the bound after it. The result is a signed `int`:
   a pointer or unsigned result loads the failure constant before the return instead of in its
   delay slot. The accepted caller declares a pointer result and compiles identically either way.
-- [`GLOBALWAD_FindAssetsInWadBySignature`](../../nonmatching/boot/GLOBALWAD_FindAssetsInWadBySignature__FP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID.c): when retail copies an
+- [`GLOBALWAD_FindAssetsInWadBySignature`](../../src/boot/GLOBALWAD_FindAssetsInWadBySignature__FP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID.c): when retail copies an
   argument into a scratch register and loads small constants into that register only after each
   call, the source has a second variable that starts as the argument and is assigned again
   after every call, so it never lives across one.
