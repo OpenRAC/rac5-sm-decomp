@@ -606,11 +606,13 @@ anchors checked for this level agree.
 | `+0x0C` | Copied to `+0x1C`. The call at `0x07DBA0` updates an active instance and passes the frame delta. |
 | `+0x30` | A second pass after the binding loop calls this optional setup callback at `0x12A93C`. |
 
-These checks recover 2,252 verified records and 604 distinct class names in
-19 RELs. The frontend and `LEVEL_20` did not yield this registry. In
-`LEVEL_16`, the binder's count includes a record at `0x1D0638` whose key
-differs from the CRC computed from its descriptor name. Keep that record
-unlabelled. For a worked example, the `Acidbomb` descriptor at `0x21AE00` in
+These checks recover 2,252 verified records in the 19 numbered level
+registries, plus two in the multiplayer lobby `LEVEL_20`: 2,254 records and
+605 distinct class names, listed with their callback entry points in
+[`config/levels/class_callbacks.tsv`](../../config/levels/class_callbacks.tsv).
+The frontend has none. In `LEVEL_16`, the binder's count includes a record at
+`0x1D0638` whose key differs from the CRC computed from its descriptor name.
+Keep that record unlabelled. For a worked example, the `Acidbomb` descriptor at `0x21AE00` in
 level 01 supplies entry points at `0x1366F0`, `0x136708`, `0x136740` and
 `0x137C80` in the role order above.
 
