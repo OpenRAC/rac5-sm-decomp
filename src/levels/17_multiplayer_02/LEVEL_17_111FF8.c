@@ -4,7 +4,7 @@ struct Obj {
     float pos[3];
 };
 
-extern struct Obj *func_112478(unsigned int);
+extern void *func_112478(int index);
 
 struct Obj *func_111FF8(float *pos, float *outDist, int (*filter)(struct Obj *, int))
 {

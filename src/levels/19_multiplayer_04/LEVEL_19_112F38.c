@@ -10,7 +10,7 @@ typedef struct {
     Vec112898 pos;
 } Obj112898;
 
-extern Obj112898 *func_113490(int i);
+extern void *func_113490(int index);
 extern int func_037638(Obj112898 *o);
 
 int func_112F38(Vec112898 *p, float *out)

@@ -7,7 +7,7 @@ struct Obj {
     struct Vec pos;
 };
 extern float D_001C2A58;
-extern struct Obj *func_112478(unsigned int i);
+extern void *func_112478(int index);
 
 struct Obj *func_111D38(struct Vec *p, float *out)
 {

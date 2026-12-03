@@ -38,7 +38,7 @@ extern void func_090380(int a, int b);
 extern void func_015BF8(void);
 extern char *func_000E30(void);
 extern void func_075240(char *a, int b);
-extern Obj *func_111AA0(unsigned a);
+extern void *func_111AA0(int index);
 extern void func_074E20(char *a, int b, Vec4 *v, int c);
 extern void func_0714D0(void);
 extern void func_081108(int a, int b);

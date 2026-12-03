@@ -158,3 +158,15 @@ LEVEL_23.REL	src/levels/shared/LEVEL_01_027980.c	D_001F3FAC	LEVEL_01.REL	src/lev
 LEVEL_23.REL	src/levels/shared/LEVEL_01_091928.c	D_001F6398	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0E3650.c	src/levels/23_skyboard_challax/LEVEL_23_0D7E68.c	D_001C9798
 LEVEL_24.REL	src/levels/shared/LEVEL_01_027980.c	D_001F3FAC	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_027898.c	src/levels/24_treehouse/LEVEL_24_0251C8.c	D_001C4C2C
 LEVEL_24.REL	src/levels/shared/LEVEL_01_091928.c	D_001F6398	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0E3650.c	src/levels/24_treehouse/LEVEL_24_0DA9A0.c	D_001C7018
+LEVEL_17.REL	src/levels/shared/LEVEL_16_046660.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/17_multiplayer_02/LEVEL_17_1245D8.c	D_001950B4
+LEVEL_18.REL	src/levels/shared/LEVEL_16_046660.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/18_multiplayer_03/LEVEL_18_123C68.c	D_001A2F34
+LEVEL_19.REL	src/levels/shared/LEVEL_16_046660.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/19_multiplayer_04/LEVEL_19_125518.c	D_001A2C34
+LEVEL_20.REL	src/levels/shared/LEVEL_16_046660.c	D_001A1AB4	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_124BB0.c	src/levels/20_multiplayer_lobby/LEVEL_20_0F6CB0.c	D_00104194
+LEVEL_17.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E4090	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/17_multiplayer_02/LEVEL_17_0333F0.c	D_001D5390
+LEVEL_17.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E7A80	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/17_multiplayer_02/LEVEL_17_0333F0.c	D_001D8D80
+LEVEL_18.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E4090	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/18_multiplayer_03/LEVEL_18_032378.c	D_001E4410
+LEVEL_18.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E7A80	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/18_multiplayer_03/LEVEL_18_032378.c	D_001E7E00
+LEVEL_19.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E4090	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/19_multiplayer_04/LEVEL_19_032E38.c	D_001E4210
+LEVEL_19.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E7A80	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/19_multiplayer_04/LEVEL_19_032E38.c	D_001E7C00
+LEVEL_20.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E4090	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/20_multiplayer_lobby/LEVEL_20_02DE90.c	D_0013BA10
+LEVEL_20.REL	src/levels/shared/LEVEL_16_112CE8.c	D_001E7A80	LEVEL_16.REL	src/levels/16_multiplayer_01/LEVEL_16_033AA8.c	src/levels/20_multiplayer_lobby/LEVEL_20_02DE90.c	D_0013F400

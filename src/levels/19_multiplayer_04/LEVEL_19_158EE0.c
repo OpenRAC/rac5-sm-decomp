@@ -1,7 +1,7 @@
 /* LEVEL_19:0x158EE0 -- sets the object's mode byte; leaving mode 0 clears the effect counter, entering mode 4 stops the running effect and announces the target. */
 extern char D_002E5758[];
 extern int sprintf(char *buf, const char *fmt, ...);
-extern char *func_113490(int v);
+extern void *func_113490(int index);
 extern void func_06F9A8(int h);
 extern char *func_10F9D0(int id);
 extern char *func_115AC8(int t);

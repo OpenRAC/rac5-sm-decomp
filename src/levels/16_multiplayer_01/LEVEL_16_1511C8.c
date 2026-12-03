@@ -52,7 +52,7 @@ extern unsigned int D_001BDAD0;
 extern char D_001BDAC8[];
 extern char D_001CCC80[];
 
-extern Player *func_112CE8(unsigned int i);
+extern void *func_112CE8(int index);
 extern int func_115518(int index, int id);
 extern int func_06F830(Rec *rec, int tag, char *data, int mode);
 extern void func_164190(int handle, void *pos, char *data, int kind, int mask);

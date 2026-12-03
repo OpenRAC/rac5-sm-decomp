@@ -16,7 +16,7 @@ typedef struct {
 } Obj;
 
 extern int D_0019C320;
-extern Target *func_111AA0(int id);
+extern void *func_111AA0(int index);
 extern void func_1539D0(char *e);
 
 void func_154B10(Obj *o)

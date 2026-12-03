@@ -311,6 +311,24 @@ address differently at each placement. Keep one file per placement, with the add
 the symbol name; a family is shareable only when the address is identical at every placement.
 This is an authoring rule, not a matching wall.
 
+#### USA multiplayer timer and player records (LEVEL_16–20)
+
+The pinned compiler and GNU EE assembler reproduce the 196-byte multiplayer
+timer update and the 36-byte player-record selector at all five multiplayer
+placements each. The strict link uses the existing accepted options and
+player-record controls for each module's data references. The timer is a
+variant of the single-player update with different constants. The selector
+returns the first player at index zero and the second player when active for
+a nonzero index. The accepted wrappers now forward their incoming index
+explicitly. All 111 recompiled caller sources preserve their object pins.
+
+The 116-byte frame dispatcher at LEVEL_16:1134D0 remains retained C. Isolated
+links reproduce all five placements, using independently measured local
+references. The three guard globals have potential accepted controls in all
+four additional modules. Seven out of 28 call bindings have potential
+accepted control pairs; the other 21 still need corroboration for the strict
+resolver. Neither the isolated links nor the control search qualify it.
+
 ### Blocker 15
 
 The initial route comparison below describes its measured sample. Current routes are per source, including boot objects using Ps2EeAs.

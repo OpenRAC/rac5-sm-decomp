@@ -1,6 +1,6 @@
 /* LEVEL_19:0x113128 -- placement copy of LEVEL_18_111738.c: finds the nearer in the XZ plane of two candidate objects that pass the validity tests and an extra filter on their position. */
 typedef struct Obj { char pad0[0x30]; float x; float y; float z; } Obj;
-extern Obj *func_113490(int i);
+extern void *func_113490(int index);
 extern int func_037638(Obj *o);
 struct TriggerVolume;
 extern int func_076698(const struct TriggerVolume *volume, const float *point);

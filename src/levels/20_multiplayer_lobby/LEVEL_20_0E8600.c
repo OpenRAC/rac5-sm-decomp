@@ -1,6 +1,6 @@
 /* LEVEL_20:0x0E8600 -- placement copy of LEVEL_16_115D00.c: looks up the two entries and resets each one that
    exists. */
-extern void *func_0E5858(unsigned int index);
+extern void *func_0E5858(int index);
 extern void func_032338(void *entry, int value);
 
 void func_0E8600(void)

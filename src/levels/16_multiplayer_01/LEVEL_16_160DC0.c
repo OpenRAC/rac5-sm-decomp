@@ -1,6 +1,6 @@
 /* LEVEL_16:0x160DC0 -- visits two slots, calling a check then an action on the first match. */
 
-void *func_112CE8(int i);
+extern void *func_112CE8(int index);
 int func_160E40(char *a, void *b);
 void func_160F00(char *a, void *b);
 

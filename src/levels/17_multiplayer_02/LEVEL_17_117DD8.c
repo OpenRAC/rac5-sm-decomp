@@ -2,7 +2,7 @@
 extern int D_001ABAE4;
 extern char *func_000DD0(void);
 extern int func_114D40(void);
-extern int func_112478(int i);
+extern void *func_112478(int index);
 extern void func_0A3DE0(int slot, int a, int b, int c, int d, int e);
 extern char D_00117FC0[];
 
@@ -23,7 +23,7 @@ void func_117DD8(void)
         return;
     }
     for (s0 = 0; s0 < 2; s0++) {
-        v = func_112478(s0);
+        v = (int)(unsigned int)func_112478(s0);
         func_0A3DE0(s0, (int)D_00117FC0, v, d, 3, 0x1D6);
     }
 }

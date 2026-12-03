@@ -1,6 +1,6 @@
 /* LEVEL_16:0x139E98 -- finds the first of two candidates whose probe point passes two region tests within range of the object, and records it. */
 
-extern char *func_112CE8(unsigned int a0);
+extern void *func_112CE8(int index);
 extern void func_13A010(void *a0, float *a1);
 struct TriggerVolume;
 extern int func_0763F8(const struct TriggerVolume *volume, const float *point);

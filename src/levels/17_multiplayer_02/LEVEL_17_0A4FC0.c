@@ -16,7 +16,7 @@ extern int D_0019DF30[];
 extern int D_0019E020[];
 extern int D_0019E028[];
 
-extern Player *func_112478(int i);
+extern void *func_112478(int index);
 extern Target *func_021A90(int a, int b);
 extern void func_0A5758(unsigned int index, unsigned int value);
 extern void *func_0218D0(unsigned int a0, int a1);
