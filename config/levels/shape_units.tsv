@@ -3190,7 +3190,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_0FC800	function	120	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0FC800.c		
 15_giant_clank_metalis	LEVEL_15_0FC878	function	232	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0FC878.c		
 15_giant_clank_metalis	LEVEL_15_0FC960	function	244	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0FC960.c		
-15_giant_clank_metalis	LEVEL_15_0FCA58	function	104	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_0FCA58	function	104	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0FCA58.c		
 15_giant_clank_metalis	LEVEL_15_0FCAE0	function	804	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_0FCE60	function	40	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0FCE60.c		
 15_giant_clank_metalis	LEVEL_15_0FCE88	function	156	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0FCE88.c		
@@ -3436,7 +3436,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_120AA8	function	1772	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_121198	function	568	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_1213D0	function	120	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1213D0.c		
-15_giant_clank_metalis	LEVEL_15_1214F0	function	88	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_1214F0	function	88	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1214F0.c		
 15_giant_clank_metalis	LEVEL_15_121568	function	1212	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_121A80	fragment	624	1	0	0	0	1			
 15_giant_clank_metalis	LEVEL_15_121CF0	function	76	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_121CF0.c		
@@ -5783,7 +5783,7 @@ shared	LEVEL_01_0362D8	function	68	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_03
 shared	LEVEL_01_036380	function	28	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_036380.c		
 shared	LEVEL_01_0363A0	function	556	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0363A0.c		
 shared	LEVEL_01_0365D0	function	116	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0365D0.c		
-shared	LEVEL_01_036648	function	52	1	0	1	0	19			
+shared	LEVEL_01_036648	function	52	1	1	1	1	19	src/levels/shared/LEVEL_01_036648.c		
 shared	LEVEL_01_0366A0	function	348	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0366A0.c		
 shared	LEVEL_01_036800	function	760	1	0	1	0	19			
 shared	LEVEL_01_036AF8	function	684	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_036AF8.c		

@@ -29,7 +29,7 @@ typedef struct {
 extern char D_0016F720[];
 extern Rec0FC960 D_002ECD18[];
 extern void func_080488(Obj0FC960 *o, int s);
-extern void func_0FCA58(Obj0FC960 *o, Src0FC960 *s);
+extern void func_0FCA58(void *, void *);
 extern int func_13DF60(int v);
 extern int func_1258D8(int v);
 

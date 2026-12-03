@@ -30,11 +30,22 @@ struct Obj_1214F0 {
     float v_4C;
 };
 
-void func_1214F0(struct Obj_1214F0 *o, struct Src_1214F0 *s)
+void func_1214F0(void *object, void *values)
 {
-    o->v_40 = s->s_0C * o->cfg->scale;
+    struct Obj_1214F0 *o = object;
+    struct Src_1214F0 *s = values;
+    struct Cfg_1214F0 *cfg = o->cfg;
+    float aspect = s->s_0C;
+    float scale = cfg->scale;
+    float unit = 1.0f;
+    float value;
+    float inverse;
+
     o->src = s;
-    o->v_4C = s->c_14 * s->s_0C;
+    value = aspect * scale;
+    inverse = unit / s->a_00;
+    o->v_40 = value;
+    o->inv_3C = inverse;
     o->v_44 = -s->e_28 * s->s_0C;
-    o->inv_3C = 1.0f / s->a_00;
+    o->v_4C = s->c_14 * s->s_0C;
 }

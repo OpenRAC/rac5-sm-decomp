@@ -437,11 +437,22 @@ the timer has reached the same state. The accepted consumers read the
 object from offset `0x168` in each stage's corresponding global block.
 The GNU EE profile reproduces the 16-byte body at both local addresses.
 
-The [aspect-ratio setter](../../nonmatching/levels/LEVEL_03_034888.c) links
-56 bytes against the 52-byte retail body with the existing division-padding
-profile. The difference is one padding word before the second division.
-GNU EE, the frozen assembler, the MFC1 variant and SN preserve that same
-difference. Reopen after measuring the adjacent divisor-load case.
+The [aspect-ratio setter](../../src/levels/shared/LEVEL_01_036648.c) now links the full
+52-byte body at all twenty USA placements. The earlier division-padding
+profile emitted 56 bytes, with one extra padding word before the
+second division. The opt-in loadfeed profile uses one padding word
+after an adjacent load feeding the divisor. Independent divisions,
+loads feeding the dividend, and multiplies feeding the dividend keep
+their original padding and object hashes. The pinned controls were
+compiled with the same source and assembler as the trial.
+
+Two more projection setters use the same profile. The
+[88-byte setter](../../src/levels/15_giant_clank_metalis/LEVEL_15_1214F0.c) computes one
+reciprocal and three scaled values. The
+[104-byte setter](../../src/levels/15_giant_clank_metalis/LEVEL_15_0FCA58.c) also stores
+a second reciprocal. Keeping the scale calculation live across the first
+division reproduces the original register order. Each body links exactly
+in both corresponding level modules.
 
 The [draw callback registration](../../nonmatching/levels/LEVEL_02_0A0DD0.c)
 links 84 bytes against the 104-byte retail body. The pinned compiler
@@ -1878,7 +1889,7 @@ The following USA candidate bodies are raw-identical across the listed numbered 
 | [`0x09FB18`](../../src/levels/shared/LEVEL_01_09FB18.c) (now accepted) | 36 B | 20 | pinned: 36 B, first difference +8 | Recover the self-linked node pointer-store order relative to the four zeroed fields. |
 | [`0x04B4C0`](../../src/levels/01_pokitaru/LEVEL_01_04B4C0.c) (accepted 9 November 2026) | 32 B | 20 | pinned: 44 B, first difference +5 | The 64-bit clear mask materializes too long; test a natural source form or a narrowly qualified opt-in compiler remedy with prior-mask controls. |
 | [`0x06DDE8`](../../src/levels/shared/LEVEL_01_06DDE8.c) (accepted 9 November 2026) | 36 B | 13 | pinned: 44 B, first difference +20 | The compiler inserts a redundant zero-divisor trap before modulo by the constant 12; qualify a narrow source/compiler remedy with controls for accepted division users. |
-| [`0x036648`](../../nonmatching/levels/LEVEL_01_036648.c) | 52 B | 20 | `gnu-ee-trial-divpad`: 56 B, first difference +40 | The profile inserts one more padding word before the second floating division; qualify a source-specific schedule with controls for accepted division users. |
+| [`0x036648`](../../src/levels/shared/LEVEL_01_036648.c) | 52 B | 20 | Earlier divpad links 56 B and first differs at +40 | The opt-in divisor-load rule reproduces the complete body at every placement. |
 | [`0x0B91F0`](../../src/levels/shared/LEVEL_01_0B91F0.c) (accepted 9 November 2026) | 12 B | 20 | pinned: 12 B, first difference +0 | The compiler folds the unsigned constant comparison into a different instruction form; recover the original source or a narrow qualified profile. |
 | [`0x049780`](../../src/levels/shared/LEVEL_01_049780.c) (accepted 9 November 2026) | 12 B | 15 | pinned: 8 B, first difference +0 | The no-op C body drops retail's balanced stack frame; establish the frame's source-level cause or original compiler behavior. |
 | [`LEVEL_03:0x039678`](../../src/levels/shared/LEVEL_03_039678.c) (accepted 9 November 2026) | 64 B | 7 | pinned: 64 B, first difference +22 | Recover the callback ABI or source-level lifetime that assigns the nested pointer loads to the retail temporaries. |

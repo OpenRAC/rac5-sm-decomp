@@ -1404,6 +1404,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-divpad-loadfeed": {
+      "id": "rac5-level-gnu-ee-trial-divpad-loadfeed",
+      "provenance": "The gnu-ee-trial-divpad compiler plus 0013-rac5-divpad-loadfeed.patch. After delay-slot scheduling, a single-precision load that immediately produces the divisor uses one padding word. Other divisions retain the baseline padding. This profile was built with Debian GCC 12.2.0-14+deb12u1 and selected only for three measured projection setters of 52, 88, and 104 bytes.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0013-rac5-divpad-loadfeed.patch",
+        "sha256_lf": "a701aac9d268b7373150762e9eeb3166291e7dbad4d7d650ec692374d6255717"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "8a33a59b213cfbcaf89bbd62ddd18c43ada6a0e65d25cfce0097ca6e7f1eae0d"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
