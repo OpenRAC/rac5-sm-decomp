@@ -1,22 +1,20 @@
-extern int g_mcptrans_current;
-extern void MCPTRANS_UpdateCamera__Ff(float dt);
-extern void MCPTRANS_SHRINK_UpdateCamera__Ff(float dt);
-extern void MCPTRANS_FALL_UpdateCamera__Ff(float dt);
-extern void MCPTRANS_DREAM_UpdateCamera__Ff(float dt);
+typedef struct MATRIX4 MATRIX4;
 
-void MCP_UpdateCameraCB__FPfT014CameraSystemIDPv(float *dt, int id, void *ctx) {
+extern int g_mcptrans_current;
+extern MATRIX4 *MCPTRANS_UpdateCamera__Ff(float dt);
+extern MATRIX4 *MCPTRANS_SHRINK_UpdateCamera__Ff(float dt);
+extern MATRIX4 *MCPTRANS_FALL_UpdateCamera__Ff(float dt);
+extern MATRIX4 *MCPTRANS_DREAM_UpdateCamera__Ff(float dt);
+
+MATRIX4 *MCP_UpdateCameraCB__FPfT014CameraSystemIDPv(float *dt, float *view, int id, void *ctx) {
     switch (g_mcptrans_current) {
     case 0:
-        MCPTRANS_DREAM_UpdateCamera__Ff(0.050000004f);
-        break;
+        return MCPTRANS_DREAM_UpdateCamera__Ff(0.050000004f);
     case 3:
-        MCPTRANS_SHRINK_UpdateCamera__Ff(0.050000004f);
-        break;
+        return MCPTRANS_SHRINK_UpdateCamera__Ff(0.050000004f);
     case 4:
-        MCPTRANS_FALL_UpdateCamera__Ff(0.050000004f);
-        break;
+        return MCPTRANS_FALL_UpdateCamera__Ff(0.050000004f);
     default:
-        MCPTRANS_UpdateCamera__Ff(0.050000004f);
-        break;
+        return MCPTRANS_UpdateCamera__Ff(0.050000004f);
     }
 }
