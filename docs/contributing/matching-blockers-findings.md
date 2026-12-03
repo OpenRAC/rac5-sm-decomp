@@ -121,16 +121,20 @@ argument. The corrected multiplayer caller prototype retains the exact
 object at both placements. The placement scan found only these three
 occurrences of the two compiled bodies across the USA boot and 21 modules.
 
-The [start-state dispatch](../../nonmatching/levels/LEVEL_10_18E0E0.c)
-and [matrix copy](../../nonmatching/levels/LEVEL_10_1A6C30.c) remain
-two instructions out of order at their one placement each. The former
-uses the completion and context prototypes from the matching callee.
-The latter retains the 188-byte source measured with a separate caller
-stack buffer, improving on the 152-byte attempt. Disabling either
-scheduler or changing the ready-list order globally did not reproduce
-all three. The move-order profile selects only the two entry pose
-selectors. The side-by-side compiler controls for the dispatch and matrix
-copy retain their original objects and linked differences.
+The [start-state dispatch](../../src/levels/10_quodrona/LEVEL_10_18E0E0.c)
+has a separate cause. With delay-slot filling disabled, the integer
+argument clear precedes the index adjustment. The standard backward
+scan therefore chooses the adjustment for the call slot. The opt-in
+argument-clear profile checks the adjacent clear against both the call
+and the intervening arithmetic before choosing it. This produces an
+exact 172-byte linked body. Four independent Quodrona control objects
+keep their original hashes and three use call sites.
+
+The [matrix copy](../../nonmatching/levels/LEVEL_10_1A6C30.c) still has
+two words out of order. Its 188-byte source reflects the caller's
+separate stack destination. Disabling delay-slot filling retains the
+mismatch in the first common-row store and load. The alias-qualified and
+row-structured versions of the source were measured separately.
 
 ### Blocker 03
 
