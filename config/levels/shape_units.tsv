@@ -4484,7 +4484,7 @@ shared	FRONTEND_003568	function	36	1	1	1	1	20	src/levels/frontend/FRONTEND_00356
 shared	FRONTEND_003590	function	108	1	1	1	1	20	src/levels/frontend/FRONTEND_003590.c		
 shared	FRONTEND_003600	function	52	1	1	1	1	20	src/levels/frontend/FRONTEND_003600.c		
 shared	FRONTEND_003638	function	152	1	1	1	1	20	src/levels/frontend/FRONTEND_003638.c		
-shared	FRONTEND_0036D8	function	28	94	85	94	85	20	src/levels/frontend/FRONTEND_0036D8.c		MOBYS/GCS/GCS.cpp
+shared	FRONTEND_0036D8	function	28	94	89	94	89	20	src/levels/frontend/FRONTEND_0036D8.c		MOBYS/GCS/GCS.cpp
 shared	FRONTEND_0036F8	function	252	1	1	1	1	15	src/levels/frontend/FRONTEND_0036F8.c		
 shared	FRONTEND_0037F8	function	252	1	1	1	1	15	src/levels/frontend/FRONTEND_0037F8.c		
 shared	FRONTEND_003918	function	48	1	1	1	1	20	src/levels/frontend/FRONTEND_003918.c		
@@ -9636,7 +9636,7 @@ shared	LEVEL_04_165CE0	function	584	1	0	1	0	2
 shared	LEVEL_04_165F28	function	72	1	0	1	0	2			
 shared	LEVEL_04_165F70	function	176	1	0	1	0	2			
 shared	LEVEL_04_166020	function	252	1	0	1	0	2			
-shared	LEVEL_04_166140	function	32	1	0	1	0	2			
+shared	LEVEL_04_166140	function	32	1	1	1	1	2	src/levels/shared/LEVEL_04_166140.c		
 shared	LEVEL_04_166160	function	164	3	3	3	3	2	src/levels/04_metalis/LEVEL_04_166160.c		
 shared	LEVEL_04_166208	function	308	1	0	1	0	2			
 shared	LEVEL_04_166340	function	72	1	1	1	1	2	src/levels/shared/LEVEL_04_166340.c		
@@ -9644,7 +9644,7 @@ shared	LEVEL_04_166638	function	248	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_166
 shared	LEVEL_04_166730	function	136	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_166730.c		
 shared	LEVEL_04_1667B8	function	552	1	0	1	0	2			
 shared	LEVEL_04_1669E0	function	584	1	0	1	0	2			
-shared	LEVEL_04_166ED8	function	32	1	0	1	0	2			
+shared	LEVEL_04_166ED8	function	32	1	1	1	1	2	src/levels/shared/LEVEL_04_166ED8.c		
 shared	LEVEL_04_166EF8	function	176	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_166EF8.c		
 shared	LEVEL_04_166FC8	function	248	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_166FC8.c		
 shared	LEVEL_04_1670C0	function	116	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1670C0.c		
@@ -9653,7 +9653,7 @@ shared	LEVEL_04_167378	function	552	1	0	1	0	2
 shared	LEVEL_04_1675A0	function	72	1	0	1	0	2			
 shared	LEVEL_04_1675E8	function	152	1	0	1	0	2			
 shared	LEVEL_04_167680	function	220	1	0	1	0	2			
-shared	LEVEL_04_167780	function	32	1	0	1	0	2			
+shared	LEVEL_04_167780	function	32	1	1	1	1	2	src/levels/shared/LEVEL_04_167780.c		
 shared	LEVEL_04_1677A0	function	440	1	0	1	0	2			
 shared	LEVEL_04_167BA0	function	460	1	0	1	0	2			
 shared	LEVEL_04_167D78	function	612	1	0	1	0	2			

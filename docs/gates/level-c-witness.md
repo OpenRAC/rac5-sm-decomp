@@ -107,7 +107,11 @@ controls, the local address comes from the callee's accepted placement.
 With caller controls, the row also names a symbol and call offset in the
 accepted caller. Its compiled object must call that symbol at the recorded
 offset, and the module's packed relocation must agree. The C controls
-must match after normalizing their symbol addresses.
+must match after normalizing their symbol addresses. A row can also use
+an accepted caller in its own module as the address control by leaving
+both reference fields empty. This form requires a recorded call site and
+symbol in the accepted caller. The compiled control relocation and the
+packed call at that site must agree with the candidate's packed call.
 
 The [local data table](../../config/levels/local_c_data.tsv) records the
 data names used by an independent accepted control in each module. The table

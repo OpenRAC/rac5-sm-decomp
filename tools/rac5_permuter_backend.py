@@ -158,7 +158,7 @@ def reviewed_bindings(ctx, target):
                 (line for line in file if not line.startswith("#")), delimiter="\t")
             for row in rows:
                 if row["caller_source"] == target["source"]:
-                    controls.update(row[field] for field in fields)
+                    controls.update(row[field] for field in fields if row[field])
     if not controls:
         return {}, {}, {}, {}
 
