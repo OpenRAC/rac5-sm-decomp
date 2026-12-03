@@ -426,6 +426,15 @@ settings record. The two sources preserve the respective call targets
 and settings addresses. Both complete 112-byte bodies reproduce the
 original instructions under the pinned profile.
 
+#### USA pickup focus setup
+
+The 44-byte setup callback appears in the Pokitaru, Rykan V and Dayni
+Moon pickup records. Its relocated entry follows the accepted neighboring
+pickup callback at the same record offset in all three modules. It records
+the active focus and builds the draw packet from the same texture word
+read by the accepted renderer. The pinned GNU EE profile reproduces all
+three complete bodies at their original data addresses.
+
 #### USA WAD bucket lookup across the frontend and levels
 
 The complete 192-byte WAD lookup at FRONTEND:01EF10 is byte-identical to the
