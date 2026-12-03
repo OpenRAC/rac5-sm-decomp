@@ -739,6 +739,21 @@ accepted wrapper with its original call alias. All thirteen wrapper
 objects retain their accepted hashes. The 728 compiled bytes cover
 thirteen functions with separate storage at their original addresses.
 
+#### USA level initialization and cleanup wrappers (3 December 2026)
+
+The original SNR2 constructor and destructor drivers resolve their respective
+pointer tables through packed relocations. Each reviewed 32-byte wrapper is
+registered in one of those tables and calls an already accepted local
+initialization dispatcher with selector 1 (initialization) or 0 (cleanup)
+and priority 65535. The caller declaration uses the measured two-integer
+prototype of its destination.
+
+There are 170 distinct dispatcher-and-selector pairs at 180 locations.
+Ten pairs are shared between Giant Clank Metalis and its identical module
+in Déjà Vu. The driver table entry, relocation, complete function extent,
+and accepted callee role agree at every included location. The normal
+pinned C profile reproduces the entire wrapper at each address.
+
 #### Registered draw and effect callbacks (2 December 2026)
 
 The Kalidon and Treehouse draw callbacks receive the context and
