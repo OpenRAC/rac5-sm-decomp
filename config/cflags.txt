@@ -252,8 +252,8 @@ src/boot/sceSifSetRpcQueue.c    sdk991111 -O2 -G0
 src/boot/SetT2_COUNT.c    sdk991111 -O2 -G0
 src/boot/SetT2_MODE.c    sdk991111 -O2 -G0
 src/boot/SetT2_COMP.c    sdk991111 -O2 -G0
-nonmatching/boot/sn_reg_frame.c    sdk991111 -O2 -G0
-nonmatching/boot/sn_dereg_frame.c    sdk991111 -O2 -G0
+src/levels/shared/sn_reg_frame.c    sdk991111 -O2 -G0 -malign-functions=2
+src/levels/shared/sn_dereg_frame.c    sdk991111 -O2 -G0 -malign-functions=2
 
 # Wave 11, route Q with the SDK assembler: three C++ runtime helpers and the
 # sceSif command body that need the Sony cc1 and `ee-as-sdk -G0`.

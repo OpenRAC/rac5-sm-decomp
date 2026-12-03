@@ -123,7 +123,9 @@ def resolve_symbols(obj: dict, imports: dict[str, int],
                     ) -> tuple[dict[str, int], dict[str, str]]:
     """Resolve imports, exports, address names and reviewed local compiler calls."""
     qualified_local = qualified_local or {}
-    if set(qualified_local) - {"__muldi3"}:
+    if set(qualified_local) - {"__muldi3", "__register_frame_info_table",
+                               "__deregister_frame_info", "module_frame_table",
+                               "module_frame_object"}:
         raise BodyLinkError("unqualified local symbol name")
     referenced = {symbol["name"] for symbol in undefined_symbols(obj)}
     if set(qualified_local) - referenced:

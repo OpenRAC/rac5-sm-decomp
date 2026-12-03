@@ -27,6 +27,8 @@ from disc import IsoDisc, verify_disc
 from elf import inspect_elf, read_global_functions
 from level_body_link import (BodyLinkError, defined_functions, read_object,
                              resolve_symbols, undefined_symbols)
+from level_frame_registration import (FRAME_SOURCES, FrameRegistration,
+                                      qualify_frame_registration, read_frame_registrations)
 from level_local_symbols import (apply_local_calls, apply_local_data, check_call_controls,
                                  check_data_controls, named_sites, read_local_calls, read_local_data)
 from level_program_gate import MEASURED_LOADS, replace_range, sha
@@ -44,6 +46,7 @@ BASE_PROFILE = ROOT / "config/boot/compiler_trial.json"
 BODIES = ROOT / "config/levels/bodies.tsv"
 BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
 LOCAL_LIBCALLS = ROOT / "config/levels/local_link_symbols.tsv"
+FRAME_REGISTRATIONS = ROOT / "config/levels/frame_registrations.tsv"
 LOCAL_CALLS = ROOT / "config/levels/local_c_calls.tsv"
 LOCAL_DATA = ROOT / "config/levels/local_c_data.tsv"
 SWITCH_TABLES = ROOT / "config/levels/switch_tables.tsv"
@@ -376,7 +379,9 @@ def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
     key = row["module"], row["source"]
     entry = qualified.get(key)
     local = None
-    if entry is not None:
+    if isinstance(entry, FrameRegistration):
+        local = qualify_frame_registration(entry, row, obj, module, code_end)
+    elif entry is not None:
         if entry["symbol"] not in {symbol["name"] for symbol in undefined_symbols(obj)}:
             raise ValueError("qualified local symbol is not referenced by object")
         named_sites, local_sites = module_relocation_sites(module)
@@ -514,7 +519,9 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         assembler, as_flags = select_body_assembler(
             row["as"], args.gnu_as, extra_as, level_profile)
         entry = cflags.for_source(per_source, source)
-        if not entry.pinned or not entry.assembler_pinned:
+        shared_boot_route = (source_path in FRAME_SOURCES.values()
+                             and entry.compiler == profile and row["as"] == BODY_ASSEMBLER)
+        if (not entry.pinned and not shared_boot_route) or not entry.assembler_pinned:
             raise ValueError(f"level body tool selectors belong in body_sources.tsv: "
                              f"{source_path}")
         work = output / "bodies" / source.name
@@ -1006,6 +1013,10 @@ def main() -> None:
     body_rows = read_bodies(BODIES, BODY_SOURCES, known, ends,
                             profile.get("extra_assemblers", {}))
     local_libcalls = read_local_libcalls(LOCAL_LIBCALLS, body_rows)
+    frame_registrations = read_frame_registrations(FRAME_REGISTRATIONS, body_rows)
+    if local_libcalls.keys() & frame_registrations.keys():
+        raise ValueError("conflicting qualified level symbols")
+    local_libcalls.update(frame_registrations)
     source_calls = read_local_calls(LOCAL_CALLS, body_rows, ROOT)
     source_data = read_local_data(LOCAL_DATA, body_rows, ROOT)
     switch_tables = read_switch_tables(SWITCH_TABLES, body_rows, ends)
