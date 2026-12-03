@@ -411,6 +411,21 @@ at all 21 measured placements with explicit local targets. The strict
 shared-source build still requires independent accepted controls for those
 call bindings. The following 12-byte interval was excluded from the claim.
 
+#### USA player reset and Luna cutscene callbacks
+
+The 56-byte player reset clears the two indexed words and the draw
+callback. The accepted draw routines identify the callback signature in
+all 20 affected modules. The original reset callers pass an integer
+index. Each placement uses its measured local addresses, and the
+identical Giant Clank Metalis and Déjà Vu placements share a source.
+
+The Luna cutscene update uses the accepted waypoint interface and
+releases the actor at the final waypoint. Pokitaru and Dayni Moon each
+register the update in the same position relative to the matching
+settings record. The two sources preserve the respective call targets
+and settings addresses. Both complete 112-byte bodies reproduce the
+original instructions under the pinned profile.
+
 #### USA WAD bucket lookup across the frontend and levels
 
 The complete 192-byte WAD lookup at FRONTEND:01EF10 is byte-identical to the

@@ -1269,17 +1269,17 @@
     "accepted_frontend_c_bytes": 476,
     "accepted_c_bytes_per_unique_source": 80,
     "accepted_c_bytes_by_placement": 1600,
-    "accepted_level_body_placements": 84126,
-    "accepted_level_body_unique_sources": 66025,
-    "accepted_level_body_placement_bytes": 10569968,
-    "accepted_level_body_unique_source_bytes": 9071976,
-    "accepted_level_body_masked_shape_bytes": 1269108,
-    "accepted_level_body_masked_shape_units": 8379,
+    "accepted_level_body_placements": 84148,
+    "accepted_level_body_unique_sources": 66046,
+    "accepted_level_body_placement_bytes": 10571312,
+    "accepted_level_body_unique_source_bytes": 9073264,
+    "accepted_level_body_masked_shape_bytes": 1269276,
+    "accepted_level_body_masked_shape_units": 8381,
     "level_map_bytes": 4675716,
     "level_map_zero_padding_bytes": 195520,
     "level_map_functions": 13094,
-    "accepted_level_map_bytes": 1268596,
-    "accepted_level_map_functions": 8418,
+    "accepted_level_map_bytes": 1268764,
+    "accepted_level_map_functions": 8420,
     "accepted_level_body_profiles": {
       "gnu-ee-trial": 4002,
       "gnu-ee-trial-arg-clear": 1,
@@ -1287,13 +1287,13 @@
       "gnu-ee-trial-divpad-blockmove": 333,
       "gnu-ee-trial-divpad-mulfeed": 15,
       "gnu-ee-trial-move-order": 3,
-      "pinned": 75156,
+      "pinned": 75178,
       "sdk991111": 1662,
       "sdk991111sync": 42
     },
     "accepted_level_body_assembler_profiles": {
       "ee-frozen": 41,
-      "gnu-ee-trial": 83171,
+      "gnu-ee-trial": 83193,
       "ps2eeas": 599,
       "r5900-mfc1": 315
     },
@@ -2802,13 +2802,13 @@
       },
       "bodies": {
         "table": "config/levels/bodies.tsv",
-        "table_sha256": "d3067ac7771e7c556df2b90793e49d3d97761a5b86a5fff79c936954f12074df",
+        "table_sha256": "1c381cbeacdc3c3571a23a677d8f5f846d3acf80d72bc94ce3f2121b08dc138b",
         "sources_table": "config/levels/body_sources.tsv",
-        "sources_table_sha256": "9e14eb55f6386a0ff64621677fdcc1fbfc6014c67345c2d1d0763ed15e92f2b8",
-        "placements": 84126,
-        "unique_sources": 66025,
-        "placement_bytes": 10569968,
-        "unique_source_bytes": 9071976,
+        "sources_table_sha256": "375bec69a0b6a1903646c45609ee2973aea1504cf39a0d8a935a5edab75f2244",
+        "placements": 84148,
+        "unique_sources": 66046,
+        "placement_bytes": 10571312,
+        "unique_source_bytes": 9073264,
         "profiles": {
           "gnu-ee-trial": 4002,
           "gnu-ee-trial-arg-clear": 1,
@@ -2816,7 +2816,7 @@
           "gnu-ee-trial-divpad-blockmove": 333,
           "gnu-ee-trial-divpad-mulfeed": 15,
           "gnu-ee-trial-move-order": 3,
-          "pinned": 75156,
+          "pinned": 75178,
           "sdk991111": 1662,
           "sdk991111sync": 42
         },
@@ -2833,7 +2833,7 @@
         },
         "assembler_profiles": {
           "ee-frozen": 41,
-          "gnu-ee-trial": 83171,
+          "gnu-ee-trial": 83193,
           "ps2eeas": 599,
           "r5900-mfc1": 315
         },
@@ -2902,7 +2902,7 @@
           "placement_data_bytes": 7756
         },
         "batch_link_size": 25,
-        "body_batch_linker_invocations": 4898
+        "body_batch_linker_invocations": 4899
       },
       "provisional_controls": [
         "LEVEL_01.REL:0x190:24",
@@ -2932,7 +2932,7 @@
     "level_full_module_flow": "0a153c6a1fec77a20deed23d52846ccb8ce4f65f8349bceaac56ee969d608352",
     "level_split_dedupe": "b3b2a6e5526b06be3b7fbf1405910f3fa42ba48b444301e1ecc1cf847a08bb85",
     "level_shape_scenario": "0b84a17077582c211603f07ef2a0cf8299774270499681112890d513cdc2fe47",
-    "level_accepted_shapes": "b340d98be57a4777280bcfd3a712a7cd92d98b380c5fca24c243ef3aa6dc7f14",
+    "level_accepted_shapes": "0f1a5386f235f1089e3b14a399ed9a1eb6eb8a7febdac11cee73631d49c9025d",
     "boot_zero_padding": "c2f438947f1b011b53339d08d8aadb8c73383e357bdd6f2bba4b0dc9c9aa2e16",
     "level_switch_body": "e5332627ffa1817ffa79178b85cd03a885c13eeb9721fbe1728d99330c32b0d3",
     "level_context_translation": "b22efea1dc6ee0d0e5661dab312042028fe6c8a213c6f7f260bd4ce00b4eac89",
