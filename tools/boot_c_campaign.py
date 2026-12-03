@@ -34,6 +34,8 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "MEMCARD_Saving__Fv",
+    "SND_IsATRACPaused__FP13ATRACInstance",
     "__default_unexpected__Fv",
     "terminate__Fv",
     "unexpected__Fv",
@@ -1246,7 +1248,7 @@ REPLACEMENTS = (
                 "3b40f873528d459dec7f48c01029b85e651b1dca954655b2d4ec83b56e6b5be6",
                 "ed4cda03de3ea15edc8ab9e8cf5d82d4e4505d33453a2265bfb9882a1a048728"),
     Replacement("MEMCARD_Saving__Fv", 0x01E62998, 0x01E629D0,
-                "ff51a16b8c3b3580b5cebfcf6d4c4e8d945eaf797b0ea4a1bcef12df75bd4380",
+                "18c97868d73cd7154c5883c802c2667f8449e94e41bf619434cc6ae7277e834d",
                 "0198a1cdddc02adcc6c58b1aeb8e1017e29768bf4f5026c14aafa16b5ac508ae"),
     Replacement("MEMCARD_InitStateNode__FP19tMEMCARD_STATE_NODE", 0x01E629D0, 0x01E629E8,
                 "8d5ebe913bb46715617654ce3f6cc8156e13eef616230ab99e37ad5f69057a90",
@@ -2740,7 +2742,7 @@ REPLACEMENTS = (
                 "fceef8f5e44fb54a8073ef89cebfc740eb1d356a961ff4080034308e6221d010",
                 "fc15e16e6da564bc06a2e015322ec4f8ac1dd46c08829da0d714898926c7ffd4"),
     Replacement("SND_IsATRACPaused__FP13ATRACInstance", 0x01E92528, 0x01E92570,
-                "2b39eb805a2cdf0e7c3717e2b2bb0e87341fce803b4e38bd0e9e368b166aee56",
+                "c14567ce788b91f62659b4f809c8de9f18d8aa0d0be08934453e44177ec8dfbc",
                 "7a8b8b67d2abc0736f85d36907b11241d1e459e1d09e3408c11fcb7b96dda5a5"),
     Replacement("SND_PlayATRAC__FPCcPifb", 0x01E92570, 0x01E92740,
                 "a1289d3ad682df07df91289281f83bf894db955394f92766d7898b1214583734",

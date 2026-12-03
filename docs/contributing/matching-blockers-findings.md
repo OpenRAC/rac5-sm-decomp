@@ -1242,6 +1242,21 @@ of an independent division and a multiply feeding the divisor retain
 the original padding and object hashes. The profile is selected for
 this measured source. All 21 USA modules link exactly.
 
+#### USA boot save and audio pause predicates (3 December 2026)
+
+`MEMCARD_Saving` reads the two bytes written by the memory-card state
+setters. Its owned interval contains 52 bytes of compiler output and a
+separately verified zero alignment word. `SND_IsATRACPaused` checks the
+playing state before reading the pause byte. The accepted caller uses an
+integer return for the predicate and passes the same instance pointer
+used by the playing query.
+
+The byte-sized aggregate models the original boolean result and preserves
+its separate conversion to the integer return value. Both sources retain
+their measured object hashes on the pinned compiler profile. Both bodies
+are linked into the complete USA boot ELF, with no corresponding body
+found in the reviewed SNR2 code intervals.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
@@ -3261,7 +3276,7 @@ until its source shape changed:
   against 168: retail keeps its refusal path in line and one store out of a delay slot. Fifteen
   forms of the refusal test did not change that. Its first parameter is a C++ `bool`.
 
-The [saving query](../../nonmatching/boot/MEMCARD_Saving__Fv.c) is unchanged: retail computes
+The [saving query](../../src/boot/MEMCARD_Saving__Fv.c) is unchanged: retail computes
 the comparison in one register and copies it to the result. About sixty C and C++ spellings of
 the same test (conditional expressions, `switch`, `goto`, inline helpers, `bool`, wider or
 narrower result types) give either the 48-byte form or an early-return form.
