@@ -1,7 +1,7 @@
-/* Candidate only: the full-program build and compiler profile are not qualified. */
-extern char g_vram_state[];
+/* Initialize the linear VRAM allocator and clear its 19 per-type totals. */
+extern unsigned int g_vram_state[19];
 extern int g_vram_field18;
-extern int g_vram_field1C;
+extern unsigned int g_vram_field1C;
 extern void VRAM_InitGraphics__Fv(void);
 extern void *memset(void *dst, int value, unsigned int size);
 

@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2916,
-    "accepted_c_bytes": 152856,
+    "accepted_c_bytes": 153160,
     "accepted_functions": [
       "MEMCARD_Idle__Fv",
       "MEMCARD_Busy__Fv",
@@ -380,6 +380,7 @@
       "readTexPSMCT32__FiiiiiiPv",
       "readTexPSMCT16__FiiiiiiPv",
       "writeTexPSMT8__FiiiiiiPv",
+      "MBOX_Create__FPCcUiPv",
       "MBOX_Send__FiP12HigMsgPacket",
       "MBOX_Receive__FiPP12HigMsgPacketPUi",
       "MBOX_Poll__FiPP12HigMsgPacket",
@@ -453,6 +454,7 @@
       "func_1E92E48",
       "func_1E92E98",
       "_GLOBAL_$I$ENGINE_SndScream.cppbycaaa",
+      "VRAM_Alloc__FUi12MEMAssetType",
       "VRAM_Initialize__Fv",
       "VRAM_InitGraphics__Fv",
       "VRAM_SwapFrameBuffers__Fb",
@@ -1037,7 +1039,7 @@
       "__udivdi3",
       "__umoddi3"
     ],
-    "scoped_code_percent": 30.63860493
+    "scoped_code_percent": 30.69953899
   },
   "levels": {
     "placements": [
@@ -1408,8 +1410,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1027,
-      "counted_bytes": 152856,
+      "counted_matches": 1029,
+      "counted_bytes": 153160,
       "accepted_functions": [
         "MEMCARD_Idle__Fv",
         "MEMCARD_Busy__Fv",
@@ -1782,6 +1784,7 @@
         "readTexPSMCT32__FiiiiiiPv",
         "readTexPSMCT16__FiiiiiiPv",
         "writeTexPSMT8__FiiiiiiPv",
+        "MBOX_Create__FPCcUiPv",
         "MBOX_Send__FiP12HigMsgPacket",
         "MBOX_Receive__FiPP12HigMsgPacketPUi",
         "MBOX_Poll__FiPP12HigMsgPacket",
@@ -1855,6 +1858,7 @@
         "func_1E92E48",
         "func_1E92E98",
         "_GLOBAL_$I$ENGINE_SndScream.cppbycaaa",
+        "VRAM_Alloc__FUi12MEMAssetType",
         "VRAM_Initialize__Fv",
         "VRAM_InitGraphics__Fv",
         "VRAM_SwapFrameBuffers__Fb",
@@ -2777,11 +2781,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "b4d8731fbd7bcd04aeb66a99369f72233ae6b9bc7529ad3b3b58ec13792c5f0d",
+    "compiler_profile": "4ec2e6be04559edf6aa323fe6a6c2940df4da5684702e95ccc4bfa710272f7b9",
     "per_source_cflags": "f2a422a495031f0ab4ad7eb64222777ca0beac2d58cd339b50baab8e6110ccc3",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "109d76e70737b85d9f7671e0e2af01336c2d3fb02137fb5b2d865fb409509ccc",
+    "accepted_boot_c_sources_lf": "5b7d1e9540bef6ece260a8acbd630a147593b5a89093e1853e166c95b2c25f85",
     "level_compiler_profile": "2bc2f38caeba3f0802c751b951bfbb41d4b78299137759c1a8723faacbd47203",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",

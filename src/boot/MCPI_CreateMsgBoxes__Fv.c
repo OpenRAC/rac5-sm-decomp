@@ -1,8 +1,8 @@
-extern void *hig_msgbox1;
-extern void *hig_msgbox2;
+extern int hig_msgbox1;
+extern int hig_msgbox2;
 extern const char hig_msgbox_name1[];
 extern const char hig_msgbox_name2[];
-extern void *MBOX_Create__FPCcUiPv(const char *, unsigned int, void *);
+extern int MBOX_Create__FPCcUiPv(const char *, unsigned int, void *);
 
 void MCPI_CreateMsgBoxes__Fv(void) {
     if (hig_msgbox1 != 0)
