@@ -62,9 +62,9 @@ class GenProgressReportTests(unittest.TestCase):
         report = self.us
         self.assertEqual(report["version"], 2)
         m = report["measures"]
-        self.assertEqual(m["total_code"], "5171700")
-        self.assertEqual(m["matched_code"], "1428740")
-        self.assertAlmostEqual(m["matched_code_percent"], 27.6261, places=4)
+        self.assertEqual(m["total_code"], "5171328")
+        self.assertEqual(m["matched_code"], "1429036")
+        self.assertAlmostEqual(m["matched_code_percent"], 27.6338, places=4)
         self.assertEqual((m["matched_functions"], m["total_functions"]), (9529, 14542))
         self.assertEqual(m["total_units"], len(report["units"]))
 
@@ -87,8 +87,8 @@ class GenProgressReportTests(unittest.TestCase):
         _by_module, unique_bytes, unique_sources = gen_progress_report.accepted_us_level_bodies(
             json.loads(gen_progress_report.STATUS.read_text(encoding="utf-8"))
         )
-        self.assertEqual(unique_bytes, 9077548)
-        self.assertEqual(unique_sources, 66080)
+        self.assertEqual(unique_bytes, 9077704)
+        self.assertEqual(unique_sources, 66085)
 
     def test_map_tiles_follow_the_source_tree_and_sum_to_the_headline(self) -> None:
         units = self.us["units"]
