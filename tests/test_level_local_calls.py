@@ -115,10 +115,23 @@ class LocalCallTests(unittest.TestCase):
             for path, name in (("reference.c", self.symbol), ("local.c", local_symbol)):
                 (root / path).write_text(f"int control(void) {{ return {name}(); }}\n", encoding="utf-8")
             table = root / "calls.tsv"
-            table.write_text(FORMAT + "\n" + "\t".join(FIELDS) + "\n" + "\t".join(
-                ["LOCAL.REL", "caller.c", self.symbol, "REF.REL", "reference.c", "local.c",
-                 "0x4", local_symbol, "0x0"]) + "\n", encoding="utf-8")
+            def write_table(ref_module, ref_source, anchor_offset):
+                table.write_text(FORMAT + "\n" + "\t".join(FIELDS) + "\n" + "\t".join(
+                    ["LOCAL.REL", "caller.c", self.symbol, ref_module, ref_source, "local.c",
+                     anchor_offset, local_symbol, "0x0"]) + "\n", encoding="utf-8")
+
+            write_table("REF.REL", "reference.c", "0x4")
             calls = read_local_calls(table, rows, root)
+            write_table("", "", "0x4")
+            self.assertEqual(read_local_calls(table, rows, root), calls)
+            with self.assertRaisesRegex(ValueError, "placements"):
+                read_local_calls(table, rows[:-1], root)
+            write_table("", "reference.c", "0x4")
+            with self.assertRaisesRegex(ValueError, "placements"):
+                read_local_calls(table, rows, root)
+            write_table("", "", "")
+            with self.assertRaisesRegex(ValueError, "callee control"):
+                read_local_calls(table, rows, root)
         struct.pack_into("<I", self.module, 0x154, (3 << 26) | (0xA0 // 4))
         struct.pack_into("<BI", self.module, 0x195, 2, 0x154)
         control = {"text": struct.pack("<II", 0, 3 << 26),

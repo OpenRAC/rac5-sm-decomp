@@ -83,14 +83,17 @@ def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
             reference_source = raw["reference_control"]
             local_source = raw["local_control"]
             callers = placements.get((module, caller))
-            reference = controls.get((reference_module, reference_source))
             local = controls.get((module, local_source))
             name = CALL_SYMBOL.fullmatch(symbol)
-            if (not callers or (reference_module, caller) not in placements
-                    or reference is None or local is None or name is None
-                    or local_source == caller or reference_source == caller
-                    or reference["size"] != local["size"]):
+            local_caller_only = not reference_module and not reference_source
+            if (not callers or local is None or name is None
+                    or local_source == caller or reference_source == caller):
                 raise ValueError("invalid local C call placements or symbol")
+            if not local_caller_only:
+                reference = controls.get((reference_module, reference_source))
+                if (reference is None or (reference_module, caller) not in placements
+                        or reference["size"] != local["size"]):
+                    raise ValueError("invalid local C call placements or symbol")
             key = module, caller, symbol
             if key in seen:
                 raise ValueError("duplicate local C call symbol")
@@ -109,13 +112,14 @@ def read_local_calls(path: Path, body_rows: list[dict], root: Path) -> dict:
                 if (target is None or site % 4 or not 0 <= site <= local["size"] - 4
                         or module == reference_module and (local_source != reference_source or local_symbol != symbol)):
                     raise ValueError("invalid accepted caller control site or symbol")
-                if (control_signature(root / reference_source, symbol)
-                        != control_signature(root / local_source, local_symbol)):
+                signature = control_signature(root / local_source, local_symbol)
+                if not local_caller_only and control_signature(root / reference_source, symbol) != signature:
                     raise ValueError("accepted caller controls differ")
                 target_address = int(target[1], 16)
                 binding = CallControl(local_source, local_symbol, site, local["offset"] + site)
             else:
-                if local_symbol or reference_module == module or int(name[1], 16) != reference["offset"]:
+                if (local_caller_only or local_symbol or reference_module == module
+                        or int(name[1], 16) != reference["offset"]):
                     raise ValueError("invalid local C callee control")
                 if control_signature(root / reference_source) != control_signature(root / local_source):
                     raise ValueError("local C call controls differ")

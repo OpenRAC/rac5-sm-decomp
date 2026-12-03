@@ -384,6 +384,24 @@ The shared wrappers link all 60 placements using checked local calls.
 The full pinned USA reconstruction validates all 21 modules and the
 existing named import identities.
 
+#### USA torso and arrival callbacks
+
+The resource initializer callback represented by LEVEL_04:166120 has
+eight reviewed registrations in Metalis and Dayni Moon. It ignores the
+class record and uses the paired accepted local callee controls.
+
+Three 32-byte callbacks at LEVEL_04:166140, 166ED8, and 167780 pass the
+state subrecord at +0x11C, +0xAC, or +0x5C and forward the mode. Each has
+one reviewed placement in each module. The Metalis placement keeps the
+canonical numeric setter name. In Dayni Moon the accepted callback
+LEVEL_08:16EED0 provides the local setter control at +0xC. The compiled
+control and its pinned packed call both identify 20F0F0. The resolver
+also verifies each candidate's own compiler-generated call relocation
+and its original packed target before linking.
+
+The pinned compiler and linker reproduce all fourteen placements. The
+full USA level gate reproduces all 21 modules and verifies named imports.
+
 ### Blocker 15
 
 The initial route comparison below describes its measured sample. Current routes are per source, including boot objects using Ps2EeAs.

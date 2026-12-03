@@ -376,3 +376,7 @@ LEVEL_20.REL	src/levels/shared/LEVEL_15_0BBC68.c	func_0BBC30	LEVEL_15.REL	src/le
 LEVEL_22.REL	src/levels/shared/LEVEL_15_0BBC68.c	func_0BBC30	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0BBC30.c	src/levels/22_skyboard_kalidon/LEVEL_22_0C9B30.c			0xC
 LEVEL_23.REL	src/levels/shared/LEVEL_15_0BBC68.c	func_0BBC30	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0BBC30.c	src/levels/23_skyboard_challax/LEVEL_23_0D2420.c			0xC
 LEVEL_24.REL	src/levels/shared/LEVEL_15_0BBC68.c	func_0BBC30	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0BBC30.c	src/levels/24_treehouse/LEVEL_24_0D4F58.c			0xC
+LEVEL_08.REL	src/levels/shared/LEVEL_04_166120.c	func_1F0A88	LEVEL_04.REL	src/levels/04_metalis/LEVEL_04_1F0A88.c	src/levels/08_dayni_moon/LEVEL_08_21ADF8.c			0x8
+LEVEL_08.REL	src/levels/shared/LEVEL_04_166140.c	func_1E7520			src/levels/08_dayni_moon/LEVEL_08_16EED0.c	0xC	func_20F0F0	0xC
+LEVEL_08.REL	src/levels/shared/LEVEL_04_166ED8.c	func_1E7520			src/levels/08_dayni_moon/LEVEL_08_16EED0.c	0xC	func_20F0F0	0xC
+LEVEL_08.REL	src/levels/shared/LEVEL_04_167780.c	func_1E7520			src/levels/08_dayni_moon/LEVEL_08_16EED0.c	0xC	func_20F0F0	0xC
