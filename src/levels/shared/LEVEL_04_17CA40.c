@@ -1,7 +1,4 @@
-/*
- * Wobble callback. The pinned link matches in LEVEL_04.
- * LEVEL_08 differs first at +0x1C and needs reviewed bindings for both local calls.
- */
+/* Update the phase and wobble for the registered actor state. */
 typedef struct Wob {
     char pad_00[0x0C];
     float rate_0C;
@@ -28,8 +25,9 @@ typedef struct {
 extern void func_1F4D40(const float *phase, int mode);
 extern void func_1F4960(Wob *wobble, int frozen);
 
-void func_17CA40(Object *object)
+void func_17CA40(void *actor_ptr)
 {
+    Object *object = actor_ptr;
     ObjectState *state = object->state;
 
     func_1F4D40(&state->phase_input, 0);

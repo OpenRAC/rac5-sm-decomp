@@ -23,7 +23,7 @@ typedef struct Slot {
 typedef struct Handlers {
     char pad00[0xDC];
     void (*h1)(void);
-    void (*h2)(void);
+    void (*h2)(void *actor);
 } Handlers;
 
 typedef struct Obj {
@@ -44,7 +44,7 @@ extern void func_20F168(char *record);
 extern float func_084B98(void *o, unsigned int idx);
 extern void func_1F9D08(void *a0, void *a1, void *a2, int a3);
 extern void func_1871E8(void);
-extern void func_187198(void);
+extern void func_187198(void *actor);
 
 static __inline__ int Resolve(Slot *slot)
 {
