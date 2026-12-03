@@ -26,7 +26,7 @@ typedef struct {
     State *state58;
 } Obj;
 
-extern void *D_00222430;
+extern int D_00222430;
 extern char D_00222410[];
 
 extern int rand(void);
@@ -71,8 +71,8 @@ void func_1BA6E8(Obj *a0)
 
     switch (a0->mode45) {
     case 0:
-        func_202F98(D_00222430, &st->a00, D_00222410, st->p98, st->p9C, 0x8000FFFFu, 0.075f);
-        func_202F98(D_00222430, &st->a38, D_00222410, st->p98, st->p9C, 0x80FFFFFFu, 0.075f);
+        func_202F98((void *)D_00222430, &st->a00, D_00222410, st->p98, st->p9C, 0x8000FFFFu, 0.075f);
+        func_202F98((void *)D_00222430, &st->a38, D_00222410, st->p98, st->p9C, 0x80FFFFFFu, 0.075f);
         func_1BC138(&st->a70, st->p98, st->p9C, 0xFF80FFFFu, 0.2f);
         break;
     case 1:

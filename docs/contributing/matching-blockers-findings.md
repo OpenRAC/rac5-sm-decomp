@@ -4644,3 +4644,14 @@ loaded directly from the object. A relocated callback-table entry identifies
 its start. The neighboring accepted callbacks corroborate the settings
 pointer, list links and nested state fields. Its named `rand` and `sqrtf`
 imports are preserved.
+
+### USA particle cache initialization
+
+The [shared initializer](../../src/levels/shared/LEVEL_01_1AE6F8.c) stores three integer
+indices returned by the particle record cache. The last result slot is one
+word before the first result slot at every reviewed placement. Accepted
+readers and return paths establish the storage types and the local bindings.
+The readers convert the indices explicitly when passing them through
+existing pointer-typed declarations. All 35 retyped wrappers and 24 index
+readers preserve their object pins. Pinned GNU EE and SN ld reproduce the
+144-byte initializer at all twelve USA placements.

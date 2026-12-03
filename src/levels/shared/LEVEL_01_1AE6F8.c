@@ -1,8 +1,4 @@
-/* USA LEVEL_01.REL:0x1AE6F8, 144 bytes. The pinned link reproduces this
- * placement. The other placements first differ at +0x14. Reopen after
- * reconciling the three wrappers' integer returns, the result globals'
- * declarations, and the placement-local bindings for the calls and data.
- */
+/* Resolve the three beam effect records and remember their cache indices. */
 typedef struct {
     unsigned char pad_00[0x34];
     unsigned int key;
