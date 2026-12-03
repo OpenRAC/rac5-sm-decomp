@@ -4712,7 +4712,7 @@ shared	FRONTEND_0138C8	fragment	4	4	0	0	0	20
 shared	FRONTEND_0138D0	function	800	1	0	1	0	20			
 shared	FRONTEND_013EC0	function	96	1	1	1	1	20	src/levels/frontend/FRONTEND_013EC0.c		
 shared	FRONTEND_013F20	function	444	1	1	1	1	20	src/levels/frontend/FRONTEND_013F20.c		
-shared	FRONTEND_0140E0	function	44	1	0	1	0	20			
+shared	FRONTEND_0140E0	function	44	1	1	1	1	20	src/levels/frontend/FRONTEND_0140E0.c		
 shared	FRONTEND_01410C	fragment	8	6	0	0	0	20			
 shared	FRONTEND_014118	function	92	1	1	1	1	20	src/levels/frontend/FRONTEND_014118.c		
 shared	FRONTEND_014174	fragment	8	1	0	0	0	20			

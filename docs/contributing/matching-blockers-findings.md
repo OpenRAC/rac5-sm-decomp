@@ -406,10 +406,13 @@ preserve their complete objects, and 56 other accepted callers already
 use the integer signature. The reviewed objects also cover the Quodrona
 table-index users. The full USA level gate includes all 20 placements.
 
-FRONTEND:0140E0 was recovered as retained C. The 44-byte dialog wrapper links
-at all 21 measured placements with explicit local targets. The strict
-shared-source build still requires independent accepted controls for those
-call bindings. The following 12-byte interval was excluded from the claim.
+The 44-byte dialog relay forwards three text pointers to the accepted
+window layout at the original default coordinates. All 21 USA placements
+link exactly through the independently accepted layout bindings.
+The 451 corrected caller sources preserve their complete objects.
+The following 12-byte interval is outside the body.
+[Frontend entry](../../src/levels/frontend/FRONTEND_0140E0.c),
+[level entry](../../src/levels/shared/LEVEL_01_0D6F50.c).
 
 #### USA alternate state guard and timer update
 

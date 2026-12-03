@@ -5,7 +5,7 @@ extern int D_001AEC7C;
 extern int D_001AEC80;
 extern unsigned int D_001AEC84;
 extern int func_10FC58(int unused);
-extern void func_0C6648(int a0, int a1, int a2, int a3);
+extern void func_0C6648(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0C6680(int a0);
 extern unsigned int func_0C6150(void);
 extern unsigned int func_0C6160(void);
@@ -23,7 +23,7 @@ void func_0B5E98(char *o)
             return;
         }
     }
-    func_0C6648(3, D_001AEC78, D_001AEC7C, D_001AEC80);
+    func_0C6648(3, (const char *)D_001AEC78, (const char *)D_001AEC7C, (const char *)D_001AEC80);
     func_0C6680(10);
     D_001AEC84 = func_0C6150();
     if (func_0C6160() != 0) {
