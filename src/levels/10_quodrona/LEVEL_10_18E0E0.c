@@ -1,8 +1,4 @@
-/* Quodrona start-state dispatch at 0x18E0E0. The selected table bit
- * controls the variant. Both branches omit completion callbacks.
- * The pinned compiler links 172 bytes with two differing words, first
- * at +0x38. Recheck the delay-slot choice for the index adjustment
- * and the cleared bit argument before retrying this form. */
+/* Select the Quodrona starting variant using the configured table bit. */
 extern int D_00223780;
 extern unsigned int func_026E08(int index, unsigned int bit);
 typedef void (*MovieCompletion)(void *context);
