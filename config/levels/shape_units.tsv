@@ -7280,7 +7280,7 @@ shared	LEVEL_01_0FCB00	function	96	1	1	1	1	17	src/levels/01_pokitaru/LEVEL_01_0F
 shared	LEVEL_01_0FCB60	function	1540	2	0	2	0	19			
 shared	LEVEL_01_0FD168	function	1432	2	0	2	0	19			
 shared	LEVEL_01_0FD700	function	1744	1	0	1	0	13			
-shared	LEVEL_01_0FDE28	function	612	1	0	1	0	19			
+shared	LEVEL_01_0FDE28	function	612	1	1	1	1	19	src/levels/shared/LEVEL_01_0FDE28.c		
 shared	LEVEL_01_0FE08C	fragment	224	1	0	0	0	18			
 shared	LEVEL_01_0FE170	function	1756	1	0	1	0	18			
 shared	LEVEL_01_0FE850	function	68	1	1	1	1	18	src/levels/01_pokitaru/LEVEL_01_0FE850.c		

@@ -4685,3 +4685,12 @@ The position-copy and effect-wrapper C trials retain their recovered call
 types and the four remaining instruction differences in each body.
 [Position copy](../../nonmatching/levels/LEVEL_05_17E828.c),
 [effect wrapper](../../nonmatching/levels/LEVEL_10_1E0320.c).
+
+### USA effect color envelope
+
+Writing each base channel beside its delta reproduces the register
+lifetimes and store order of the 612-byte effect envelope on the pinned GNU EE
+division-padding route. The body contains no relocations. The twenty complete
+level placements have identical retail code and link exactly. The pointer
+declarations at the 32 corrected callers preserve all existing object pins.
+[Shared color envelope](../../src/levels/shared/LEVEL_01_0FDE28.c).

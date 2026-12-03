@@ -1,15 +1,11 @@
-/* USA LEVEL_01.REL:0x0FDE28. Measured with gnu-ee-trial-divpad.
- * Linked 612 of 612 bytes with 35 differing words.
- * First difference at +0x1C.
- * Reopen after recovering the ordering and lifetime of the channel conversions.
- */
+/* Prepare the scalar and color interpolation state for an effect. */
 struct ColorEnvelope {
     float duration;
     float scalar_end;
     float scalar_start;
     unsigned int color_end;
     unsigned int color_start;
-    unsigned int unknown_14;
+    char pad_14[4];
     float elapsed;
     float inverse_duration;
     float base_scalar;
@@ -26,8 +22,9 @@ struct ColorEnvelope {
 
 extern float fabsf(float value);
 
-void func_0FDE28(struct ColorEnvelope *envelope)
+void func_0FDE28(void *record)
 {
+    struct ColorEnvelope *envelope = record;
     float inverse_duration = 1.0f / envelope->duration;
     float end_r = (float)(envelope->color_end & 0xffu);
     float end_g = (float)((envelope->color_end >> 8) & 0xffu);
@@ -39,15 +36,15 @@ void func_0FDE28(struct ColorEnvelope *envelope)
     float remaining = 1.0f - envelope->elapsed * inverse_duration;
 
     envelope->inverse_duration = inverse_duration;
-    envelope->delta_r = end_r - start_r;
-    envelope->delta_g = end_g - start_g;
-    envelope->delta_b = end_b - start_b;
     envelope->base_scalar = envelope->scalar_start;
-    envelope->base_r = start_r;
     envelope->scalar_delta = envelope->scalar_end - envelope->scalar_start;
+    envelope->base_r = start_r;
+    envelope->delta_r = end_r - start_r;
     envelope->base_g = start_g;
-    envelope->delta_a = end_a - 0.0f;
+    envelope->delta_g = end_g - start_g;
     envelope->base_b = start_b;
+    envelope->delta_b = end_b - start_b;
+    envelope->delta_a = end_a - 0.0f;
     envelope->inverse_remaining =
         1.0f / ((remaining + 0.01f + fabsf(0.01f - remaining)) * 0.5f);
 }

@@ -20,7 +20,7 @@ extern Slot D_0037E570[4];
 extern char D_0020A6D0[];
 
 extern int func_0F7910(int key);
-extern void func_0F6EE8(char *p);
+extern void func_0F6EE8(void *p);
 extern int func_0E7728(int a, int b, int c, int d, int e, int f, int g);
 extern void func_0E77A0(Slot *s, int h, char *t);
 extern void func_0E8808(int mode);
