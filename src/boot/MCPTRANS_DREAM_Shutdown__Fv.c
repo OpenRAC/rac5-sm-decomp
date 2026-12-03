@@ -1,6 +1,7 @@
 extern unsigned char mcptrans_dream_active;
-extern void *mcptrans_dream_sound;
-extern void SND_StopPositionalSound__FP14SND_Positionalb(void *, int);
+typedef struct SND_Positional SND_Positional;
+extern SND_Positional *mcptrans_dream_sound;
+extern void SND_StopPositionalSound__FP14SND_Positionalb(SND_Positional *, int);
 
 void MCPTRANS_DREAM_Shutdown__Fv(void) {
     if (mcptrans_dream_active != 0)

@@ -1,20 +1,5 @@
-/* USA SCUS_976.15 boot: unnamed function at 0x01E65E48, called from main
- * with argc and argv (both unused here).
- * Observed body is 168 bytes, 0x01E65E48..0x01E65EF0, through the return and
- * its delay slot; no alignment word follows, and the next function starts at
- * 0x01E65EF0.
- * Measured 28 November 2026: gnu-ee-trial and the default pinned route, -O2
- * -G0, default GNU assembler, both reproduce all 168 bytes in an isolated
- * object compare with relocations resolved against retail symbols
- * (FULL_EXACT), provided the anonymous constant for the pool configuration
- * resolves to the retail literal at 0x01F1D3A0 (observed value {7, 1}).
- * The function initialises UMD, the MCP message boxes and the Scream sound
- * system, loads the global WAD (returning 0 if that fails), initialises the
- * MCP state system, then the animation system with one cursor pool, draw and
- * particle systems with their memory reservations, and their post-init
- * steps, and returns 1. The name is an address placeholder, not a recovered
- * symbol. No complete-program gate, acceptance or matching credit claimed.
- */
+/* Initialize game services and the cursor pool. Failure to load the global
+ * WAD stops startup before state, animation, drawing and particles initialize. */
 typedef struct ANIM_CursorPoolConfig {
     int size;
     unsigned int count;

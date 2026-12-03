@@ -1,16 +1,19 @@
-/* Candidate only: the full-program build and compiler profile are not qualified. */
+typedef struct GDE_Sound GDE_Sound;
+
+/* The two positional flags occupy separate argument words. The final
+ * byte argument is unused. The stores retain the low byte of each flag. */
 typedef struct {
     float x;
     float y;
     float z;
 } VEC3;
 
-typedef struct {
+typedef struct SND_Positional {
     int f00;             /* 0x00 */
-    int f04;             /* 0x04 */
+    GDE_Sound *f04;             /* 0x04 */
     int f08;             /* 0x08 */
     char _pad0C[4];
-    int f10;             /* 0x10 */
+    struct SND_Positional **f10;             /* 0x10 */
     float f14;           /* 0x14 */
     float f18;           /* 0x18 */
     unsigned char f1C;   /* 0x1C */
@@ -30,11 +33,11 @@ typedef struct {
 } SND_Positional;
 
 void SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_PositionalPC4VEC3bT4ffffffUc(
-    SND_Positional *self, void *snd, SND_Positional **prev, const VEC3 *pos,
-    int flag, float f1, float f2, float f3, float f4, float f5, float f6,
-    int uc) {
-    self->f04 = (int)snd;
-    self->f10 = (int)prev;
+    SND_Positional *self, GDE_Sound *snd, SND_Positional **prev, const VEC3 *pos,
+    int flag21, int flag22, float f1, float f2, float f3, float f4, float f5, float f6,
+    unsigned char unused) {
+    self->f04 = snd;
+    self->f10 = prev;
     self->f14 = f5;
     self->f18 = f6;
     self->f08 = 0;
@@ -46,8 +49,8 @@ void SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_Position
     } else {
         self->f20 = 0;
     }
-    self->f21 = flag;
-    self->f22 = uc;
+    self->f21 = flag21;
+    self->f22 = flag22;
     self->f3C = f3;
     self->f40 = f4;
     self->f44 = f1;

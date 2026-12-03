@@ -1029,6 +1029,21 @@ result. It has one corroborated USA placement. The complete pinned level
 gate reproduces all 21 modules, including 20,404 named import sites with
 no mismatches.
 
+### USA startup and transition sound interfaces
+
+The 168-byte startup routine now uses the reviewed animation cursor-pool
+interface. The input record has two 32-bit members. The initializer accepts a
+const pointer and unsigned count, and preserves the retail signed bounds on
+its two group loops.
+
+The SHRINK, FALL and DREAM sound starters each own a 180-byte body and one
+separate zero alignment word. They retain their own asset ID, positional slot
+and entry caller. The common constructor receives two flag words, stores their
+low bytes in the record and ignores the final byte argument. Its pointer
+fields and the shutdown routines use the same positional record type. The
+nine rebuilt objects preserve their existing pins and the complete USA boot
+ELF matches retail.
+
 ### Blocker 16
 
 What this toolchain has no spelling for. Measured: 128-bit computed constants (`dsll32`/`or`)
