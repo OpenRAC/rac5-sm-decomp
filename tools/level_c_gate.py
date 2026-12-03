@@ -25,6 +25,8 @@ from boot_symbols import read_boot
 from compile_boot_trial import digest, normalized_digest, require_private_output, run
 from disc import IsoDisc, verify_disc
 from elf import inspect_elf, read_global_functions
+from level_called_boundaries import closed_return_body
+from level_function_inventory import control_flow, relocations
 from level_exception_handlers import HandlerPlacements, qualify_handler_placement, read_handler_placements
 from level_body_link import (BodyLinkError, defined_functions, read_object,
                              resolve_symbols, undefined_symbols)
@@ -589,11 +591,35 @@ def link_level_sections(row: dict, obj: Path, mapping: dict[str, int], linker: P
     return contents
 
 
+def level_body_padding(row: dict, obj: dict, module: bytes, code_end: int) -> int:
+    """Verify a single unowned assembler alignment word after a complete C body."""
+    size = row["size"]
+    if len(obj["text"]) != size + 4:
+        return 0
+    start = row["offset"]
+    end = start + size
+    if (end + 4 > code_end or (end + 4) % 8
+            or list(defined_functions(obj).values()) != [(0, size)]
+            or obj["text"][size:] != bytes(4)
+            or any(reloc["offset"] >= size for reloc in obj["relocs"])
+            or module[end:end + 4] != bytes(4)
+            or not closed_return_body(module, 0, start, end)["closed"]):
+        raise ValueError("extra level object word lacks verified alignment")
+    fixes, pointers = relocations(module, code_end)
+    _, _, edges = control_flow(module, code_end)
+    if end in fixes or end in pointers or any(dest == end for _, dest in edges):
+        raise ValueError("level alignment word has a relocation or incoming reference")
+    return 4
+
+
 def link_level_body(row: dict, obj: Path, mapping: dict[str, int],
-                    linker: Path) -> bytes:
+                    linker: Path, padding: int = 0) -> bytes:
     """Link one body at its placement and return the linked text."""
-    body, = link_level_sections(row, obj, mapping, linker, [(".text", row["offset"], row["size"])])
-    return body
+    size = row["size"]
+    body, = link_level_sections(row, obj, mapping, linker, [(".text", row["offset"], size + padding)])
+    if padding and body[size:] != bytes(padding):
+        raise ValueError("linked level body alignment word is nonzero")
+    return body[:size]
 
 
 def defined_global_names(obj: dict) -> set[str]:
@@ -658,10 +684,11 @@ def batch_link_level_bodies(module: str, rows: list[dict],
             raise ValueError(f"{module} 0x{row['offset']:06X}: {error}") from error
         definitions = defined_global_names(obj)
         safe_name = re.fullmatch(r"[A-Za-z0-9_.-]+", obj_path.name) is not None
+        padding = level_body_padding(row, obj, module_data, code_end)
         prepared.append({"row": row, "obj_path": obj_path,
                          "object_sha": object_sha, "mapping": mapping,
-                         "defined": definitions,
-                         "batchable": safe_name and not definitions & mapping.keys()})
+                         "defined": definitions, "padding": padding,
+                         "batchable": not padding and safe_name and not definitions & mapping.keys()})
     # Verify each distinct object once, in parallel. Batch links themselves are
     # serialized: concurrent multi-object SN links contend on this toolchain.
     unique_objects = {item["obj_path"]: item["object_sha"] for item in prepared}
@@ -678,7 +705,7 @@ def batch_link_level_bodies(module: str, rows: list[dict],
         if len(group) == 1:
             item = group[0]
             return [(item["row"], link_level_body(item["row"], item["obj_path"],
-                                                   item["mapping"], linker),
+                                                   item["mapping"], linker, item["padding"]),
                      item["mapping"])]
         ordered = sorted(group, key=lambda item: item["row"]["offset"])
         assignments = {name: value for item in ordered
@@ -1169,7 +1196,8 @@ def main() -> None:
                         raise ValueError(f"{name} 0x{row['offset']:06X}: {error}") from error
                     checked = check_import_call_identity(
                         obj, retail_calls.within(row["offset"], row["size"]), row, mapping)
-                    return row, link_level_body(row, obj_path, mapping, args.linker), checked
+                    padding = level_body_padding(row, obj, source, ends[name])
+                    return row, link_level_body(row, obj_path, mapping, args.linker, padding), checked
 
                 with ThreadPoolExecutor(max_workers=args.jobs) as pool:
                     for row, placed, checked in pool.map(linked_row, ordinary_by_module.get(name, [])):
@@ -1249,7 +1277,8 @@ def main() -> None:
                         f"FRONTEND.REL 0x{row['offset']:06X}: {error}") from error
                 body_import_sites += check_import_call_identity(
                     obj, frontend_calls.within(row["offset"], row["size"]), row, mapping)
-                placed = link_level_body(row, obj_path, mapping, args.linker)
+                padding = level_body_padding(row, obj, frontend, ends["FRONTEND.REL"])
+                placed = link_level_body(row, obj_path, mapping, args.linker, padding)
                 if placed != frontend[row["offset"]:row["offset"] + row["size"]]:
                     raise ValueError(
                         f"FRONTEND.REL level body differs at 0x{row['offset']:06X}")

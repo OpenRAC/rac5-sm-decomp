@@ -24,7 +24,7 @@ CONTENT_DATA_FORMAT = "# format: rac5-local-c-data-v2"
 DATA_FIELDS = ["module", "caller_source", "symbol", "reference_module",
                "reference_control", "local_control", "local_symbol"]
 CONTENT_DATA_FIELDS = DATA_FIELDS + ["content_size", "content_sha256"]
-DATA_SYMBOL = re.compile(r"D_([0-9A-Fa-f]{6,8})")
+ADDRESS_SYMBOL = re.compile(r"(D|func)_([0-9A-Fa-f]{6,8})")
 
 
 class CallControl(NamedTuple):
@@ -149,20 +149,21 @@ def read_local_data(path: Path, body_rows: list[dict], root: Path) -> dict:
             module, source, symbol, reference_module, reference, local, local_symbol = (
                 raw[field] for field in DATA_FIELDS)
             key = module, source, symbol
-            target = DATA_SYMBOL.fullmatch(local_symbol)
-            if (key in seen or DATA_SYMBOL.fullmatch(symbol) is None or target is None
+            name = ADDRESS_SYMBOL.fullmatch(symbol)
+            target = ADDRESS_SYMBOL.fullmatch(local_symbol)
+            if (key in seen or name is None or target is None or name[1] != target[1]
                     or (module, source) not in placements or (reference_module, source) not in placements):
                 raise ValueError("invalid local C data placement, scope or symbol")
             seen.add(key)
-            entry = (symbol, int(target[1], 16), reference, local, local_symbol)
+            entry = (symbol, int(target[2], 16), reference, local, local_symbol)
             size, digest = raw.get("content_size"), raw.get("content_sha256")
             if size or digest:
-                if (reference or local or not size or not digest
+                if (name[1] != "D" or reference or local or not size or not digest
                         or re.fullmatch(r"[0-9a-f]{64}", digest) is None
                         or module == reference_module and symbol != local_symbol):
                     raise ValueError("invalid local C data content proof")
                 width = int(size, 0)
-                if width <= 0 or width % 4 or int(target[1], 16) % 4:
+                if width <= 0 or width % 4 or int(target[2], 16) % 4:
                     raise ValueError("local C data content proof must cover aligned words")
                 content_groups[source, symbol][module] = (reference_module, width, digest)
                 data[module, source].append((*entry, (width, digest)))
@@ -245,13 +246,17 @@ def apply_local_calls(calls: list, row: dict, obj: dict, module: bytes,
 
 def apply_local_data(data: list, row: dict, obj: dict, module: bytes, code_end: int,
                      mapping: dict[str, int], origin: dict[str, str]) -> None:
-    """Require object and retail HI/LO sites to agree with an accepted data role."""
+    """Require object and retail HI/LO sites to agree with an accepted address role."""
     header = HEADER.unpack_from(module)
     packed = {fixup.site: fixup for fixup in iter_packed_relocations(module, header[13], header[1])}
     named = named_sites(module, header)
     for symbol, target, _reference, _local, _local_symbol, *content in data:
-        if origin.get(symbol) != "name-address" or not code_end <= target < header[1]:
-            raise ValueError("local C data symbol collides or target lies outside module data")
+        if CALL_SYMBOL.fullmatch(symbol):
+            valid_target = HEADER.size <= target < code_end and target % 4 == 0
+        else:
+            valid_target = code_end <= target < header[1]
+        if origin.get(symbol) != "name-address" or not valid_target:
+            raise ValueError("local C symbol collides or target lies outside its module interval")
         if content:
             (size, digest), = content
             block = module[target:target + size]

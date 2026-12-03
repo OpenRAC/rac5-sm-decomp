@@ -1,6 +1,7 @@
 """Grouping and stale-object checks for opt-in level body batch linking."""
 import hashlib
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import unittest
@@ -63,7 +64,7 @@ class BatchPlannerTests(unittest.TestCase):
             obj_path.write_bytes(blob)
             row = {"module": "LEVEL_01.REL", "offset": 0x200,
                    "size": 4, "source": "src/levels/01_pokitaru/qualified.c"}
-            objects = {row["source"]: (obj_path, {"symbols": [], "relocs": []},
+            objects = {row["source"]: (obj_path, {"symbols": [], "relocs": [], "text": b"body"},
                                        hashlib.sha256(blob).hexdigest())}
             qualified = {(row["module"], row["source"]): {"symbol": "__muldi3"}}
             with (patch.object(gate, "OUTPUT", output),
@@ -88,12 +89,30 @@ class BatchPlannerTests(unittest.TestCase):
             expected = hashlib.sha256(b"original").hexdigest()
             row = {"module": "LEVEL_01.REL", "offset": 0x100,
                    "size": 8, "source": "src/levels/01_pokitaru/unit.c"}
-            objects = {row["source"]: (obj, {"symbols": []}, expected)}
+            objects = {row["source"]: (obj, {"symbols": [], "text": bytes(8)}, expected)}
             with patch.object(gate, "OUTPUT", output):
                 with self.assertRaisesRegex(ValueError, "stale level body object"):
                     gate.batch_link_level_bodies("LEVEL_01.REL", [row], objects,
                                                  {}, {}, b"", 0, {},
                                                  Path("ld.exe"), 25, 1)
+
+
+    def test_padding_requires_one_zero_after_a_closed_symbol(self):
+        start = 0x100
+        body = struct.pack("<4I", 0, 0x03E00008, 0, 0)
+        obj = {"text": body,
+               "symbols": [{"name": "f", "value": 0, "size": 12, "type": 2, "shndx": 1}],
+               "relocs": []}
+        row = {"offset": start, "size": 12}
+        module = bytes(start) + body
+        with (patch.object(gate, "relocations", return_value=({}, set())),
+              patch.object(gate, "control_flow", return_value=(set(), set(), [])) as flow):
+            self.assertEqual(gate.level_body_padding(row, obj, module, len(module)), 4)
+            flow.return_value = (set(), set(), [(0x80, start + 12)])
+            with self.assertRaisesRegex(ValueError, "incoming reference"):
+                gate.level_body_padding(row, obj, module, len(module))
+            with self.assertRaisesRegex(ValueError, "lacks verified alignment"):
+                gate.level_body_padding(row, dict(obj, text=body[:-1] + b"\x01"), module, len(module))
 
 
 if __name__ == "__main__":

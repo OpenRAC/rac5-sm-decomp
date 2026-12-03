@@ -744,7 +744,8 @@
         "src/levels/22_skyboard_kalidon/LEVEL_22_03F530.c",
         "src/levels/23_skyboard_challax/LEVEL_23_042E68.c",
         "src/levels/24_treehouse/LEVEL_24_042A70.c",
-        "src/levels/03_kalidon/LEVEL_03_163568.c"
+        "src/levels/03_kalidon/LEVEL_03_163568.c",
+        "src/levels/shared/LEVEL_16_1167A0.c"
       ],
       "tools": {
         "assembler": "Ps2EeAs.exe",
@@ -1881,6 +1882,15 @@
       "canonical_object_sha256": "297f8b505acbf17af61bc7dfff0e9616dfe783b4397a770a2923cc3fe201a01c",
       "alternates": [
         "f1beb9c7db9be7b47e0b7778a289995b12729a3af86fe081116af8f3783eca06"
+      ]
+    },
+    "src/levels/shared/LEVEL_16_1167A0.c": {
+      "source_sha256_lf": "0649444473030b4d1027a391bdc2c6bc2ce54c96308bb68ea4697871f629e9da",
+      "profile": "pinned",
+      "as": "ps2eeas",
+      "canonical_object_sha256": "36c720503948bc73d0f3a2ac2fc2ed777e20b6ecee22c61bf8c36abc71d7b9b4",
+      "alternates": [
+        "8af7bb39ed9eb821e8663ccda613df384a14cce08637fe85970f6f92fb2e2b68"
       ]
     }
   }

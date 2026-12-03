@@ -1469,6 +1469,8 @@ kept in the dated log under
 
 ### Blocker 18
 
+The [two-slot update](../../src/levels/shared/LEVEL_16_1167A0.c) uses a 276-byte C body at five USA placements. Ps2EeAs appends one zero word; the level gate checks that the word has no incoming reference and leaves it outside counted C. The accepted slot registration identifies the state table and its address-taken callback in each module. The linked sound call preserves the observed integer and floating-register argument order.
+
 Body boundaries, `next_label` and alignment. Measured: a compiled prefix or a `next_label`
 interval does not prove a complete function. A body is measured on its declared extent; a body
 that runs into the next function's entry is not a witness for those bytes. An alignment word
