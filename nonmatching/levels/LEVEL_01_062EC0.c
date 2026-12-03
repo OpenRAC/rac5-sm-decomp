@@ -1,9 +1,10 @@
 /* USA LEVEL_01.REL:0x062EC0, 92 bytes.
- * Clears selected global state fields and resolves two sound asset IDs.
- * Pinned GNU EE -O2 -G0 -fno-schedule-insns links the complete
- * representative body exactly. The default route first differs at +0x14
- * in the scheduling of the final state clear before the first call.
- * Reopen after the per-source flag and module-local bindings are reviewed.
+ * Clears selected global state fields and stores two sound handles.
+ * Pinned GNU EE with -fno-schedule-insns reproduces all 20 diagnostic links.
+ * The handle slots are four bytes apart in every module. Struct and array
+ * forms emitted 100 bytes and differed at +0x08. Another retail function
+ * reads the second slot in each module, but those consumers remain unaccepted.
+ * Reopen with reviewed placement-local bindings for both sound handles.
  */
 
 typedef struct {

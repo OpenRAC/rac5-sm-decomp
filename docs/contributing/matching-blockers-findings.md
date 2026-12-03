@@ -348,6 +348,23 @@ at all 21 measured placements with explicit local targets. The strict
 shared-source build still requires independent accepted controls for those
 call bindings. The following 12-byte interval was excluded from the claim.
 
+#### USA WAD bucket lookup across the frontend and levels
+
+The complete 192-byte WAD lookup at FRONTEND:01EF10 is byte-identical to the
+boot witness at 01E8D160 and the 20 level bodies. The level source adapts the
+reviewed boot witness's bounded bucket and entry layout to the frontend
+symbol. The 21 independently bounded level placements need no relocation
+bindings inside the body. The accepted frontend loader now passes a WAD
+pointer and returns the result or the fallback pointer. Its pinned object is
+identical after the declaration correction. The full pinned level gate
+reproduces every USA module. The boot witness retains its existing status.
+
+The separate 92-byte sound setup at LEVEL_01:062EC0 has 20 exact diagnostic
+links. Its two handle slots are adjacent in every placement, but both the
+struct and array forms produced 100 bytes and first differed at +0x08.
+The second handle's independent retail reader is outside the accepted C
+set. The retained source keeps the two separately measured slots.
+
 ### Blocker 15
 
 The initial route comparison below describes its measured sample. Current routes are per source, including boot objects using Ps2EeAs.
