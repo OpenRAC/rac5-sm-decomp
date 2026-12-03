@@ -62,7 +62,7 @@ class CFlagsTests(unittest.TestCase):
         self.assertEqual(cflags.pinned_compilers(),
                          (cflags.DEFAULT_COMPILER, "gnu-ee-trial", "gnu-ee-trial-arg-clear",
                           LEVEL_DIVPAD, "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-mulfeed",
-                          "gnu-ee-trial-move-order",
+                          "gnu-ee-trial-move-order", "gnu-ee-trial-p2align",
                           SECOND, DIVPAD, SONY, SQ, SYNC))
         self.assertTrue(cflags.Entry(SECOND, ("-O2",)).compiler != cflags.DEFAULT_COMPILER)
         self.assertTrue(cflags.DEFAULT_ENTRY.pinned)

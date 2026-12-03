@@ -1408,8 +1408,8 @@ evidence for a shared layout. Promotion requires the qualified complete gate
 and semantic review of the chosen extents and contracts.
 
 **Internal join versus trailing alignment, 13 November 2026.** The retained
-[148-byte body at LEVEL_16:0x16BB98](../../nonmatching/levels/LEVEL_16_16BB98.c)
-still differs at the word at `+0x28` in all sixteen reviewed placements. The
+[148-byte body at LEVEL_16:0x16BB98](../../src/levels/16_multiplayer_01/LEVEL_16_16BB98.c)
+differed at the word at `+0x28` in all sixteen reviewed placements. The
 compiled internal join is at `+0x48`, while retail enters at `+0x44`. Both
 GNU and SN outputs retain that internal difference. SN can additionally
 produce a 148-byte function symbol in a 152-byte text section whose last
@@ -1424,6 +1424,23 @@ modes -g, -O0 and -O with unchanged compiler output. Each kept the 148-byte
 size and the single difference at +0x28. The C do-while and explicit-continue
 forms gave the same result. Removing the loop reduced the body to 120 bytes,
 with 34 differing words.
+
+**Loop entry before alignment padding.** The combined-tree GNU compiler
+configuration retains its assembler alignment probes and emits `.p2align`.
+The GNU assembler then keeps the branch entry before the padding, as in the
+original multiplayer code. A minimal test placed the label at byte 20 with
+`.p2align` and at byte 24 with `.align`. This difference accounts for the
+branch word at `+0x28` in all sixteen placements. Seventy accepted short
+control objects also reproduce with this configuration in an isolated check.
+
+The four roles call separate reproducible predicates and actions. They
+cover proximity fading, distance checking, resource search and pending
+link slots across the four multiplayer modules. Eight native callers
+forward the incoming actor argument without rewriting it. The revised
+callers state that argument explicitly, and all 20 edited caller objects
+and eight edited predicate objects preserve their accepted bytes. The
+pinned USA boot and level gates pass with this compiler selected for the
+sixteen multiplayer placements.
 
 ## Closed walls
 

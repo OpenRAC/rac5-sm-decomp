@@ -1,5 +1,5 @@
-extern void func_162338(void);
+extern int func_162338(void *actor);
 
-void func_1611D0(void) {
-    func_162338();
+void func_1611D0(void *actor) {
+    func_162338(actor);
 }
