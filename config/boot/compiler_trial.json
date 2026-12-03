@@ -319,6 +319,9 @@
     "src/boot/SetMatrixStack__Q34scee3Psp3GumP14ScePspFMatrix4UiUiUiUiUiUi.c",
     "src/boot/SetMatrix__Q34scee3Psp2GuQ44scee3Psp2Gu11EMatrixTypePC14ScePspFMatrix4.c",
     "src/boot/SetMirroring__Q34scee3Psp3Gumb.c",
+    "src/boot/SetT2_COMP.c",
+    "src/boot/SetT2_COUNT.c",
+    "src/boot/SetT2_MODE.c",
     "src/boot/SetTimerAlarm.c",
     "src/boot/SetTimerHandler.c",
     "src/boot/ShrinkBeam_RegisterSystems__Fv.c",
@@ -467,6 +470,7 @@
     "src/boot/_GLOBAL_$I$particles_SkyboardTransExhaust.cppB0caaa.c",
     "src/boot/_GLOBAL_$I$particles_Spiral.cppjdbaaa.c",
     "src/boot/_InitAlarm.c",
+    "src/boot/_InitSys.c",
     "src/boot/__10bad_typeid.c",
     "src/boot/__13bad_exception.c",
     "src/boot/__14__si_type_infoPCcRC16__user_type_info.c",
@@ -674,6 +678,7 @@
     "src/boot/dptofp.c",
     "src/boot/dptoli.c",
     "src/boot/dptoul.c",
+    "src/boot/exit.c",
     "src/boot/expf.c",
     "src/boot/fabs.c",
     "src/boot/fabsf.c",
@@ -991,6 +996,7 @@
     "src/boot/sceSifGetNextRequest.c",
     "src/boot/sceSifGetSreg.c",
     "src/boot/sceSifInitIopHeap.c",
+    "src/boot/sceSifInitRebootNotify.c",
     "src/boot/sceSifInitRpc.c",
     "src/boot/sceSifLoadModule.c",
     "src/boot/sceSifLoadModuleBuffer.c",
@@ -1005,6 +1011,7 @@
     "src/boot/sceSifSendCmd.c",
     "src/boot/sceSifSetCmdBuffer.c",
     "src/boot/sceSifSetDma.c",
+    "src/boot/sceSifSetRpcQueue.c",
     "src/boot/sceSifStopModule.c",
     "src/boot/sceSifSyncIop.c",
     "src/boot/sceSifUnloadModule.c",
@@ -1534,5 +1541,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1131
+  "expected_objects": 1132
 }

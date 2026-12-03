@@ -906,6 +906,31 @@ initializer keeps its pool selection, conditional pointer dereference
 and final clear, using the measured per-source GCSE setting. Replayed
 declaration corrections preserve their accepted objects and placements.
 
+#### USA boot terminal transfer follow-up
+
+Seven boot bodies reproduce their complete instructions under the pinned
+`sdk991111 -O2 -G0` profile. Each ends with a named terminal relocation
+and has an independently delimited entry. No equivalent body was found
+in the 21 USA SNR2 modules. The C startup dispatcher calls the existing
+initializers in order and transfers control to the reboot notification
+routine. That routine clears two status words and a 512-byte buffer.
+The three timer setters have separate hardware register addresses. The
+runtime exit calls destructors and cleanup before transferring to `_exit`.
+The RPC queue append transfers to `EIntr`. The complete USA boot ELF
+rebuild includes all seven functions.
+
+The [RTC wrapper](../../nonmatching/boot/sceScfGetLocalTimefromRTC.c) still
+has 9 differing words in its 72-byte
+body under `sdk991111`, starting at `+0xB84`.
+The remaining work is the callee-saved register allocation around the
+two timezone queries and the order of the offset arithmetic. The linked
+terminal target already agrees.
+
+The boot frame registration and deregistration sources also match in
+isolated links. Both have corresponding instruction forms at the end of
+all 21 USA SNR2 code intervals. Their level-local data and jump targets
+must be verified before claiming the placements.
+
 #### USA boot terminal transfers and streaming routines (2 December 2026)
 
 The RPC register function, file I/O semaphore release, TLB initialization
@@ -2812,12 +2837,14 @@ square root with a `sqrtf` fallback. The per-source `-ffast-math` option
 removed the fallback and kept the retail hardware-only lowering. The
 complete USA boot rebuild is byte-identical with this source linked.
 
-Of the other five bodies, `sn_dereg_frame` ends 4 bytes past an 8-byte boundary with a
-nonzero word after it, so no aligned owner fits; the `sceKernelGetSystemTimeWide__Fv`
-interval holds a second, unnamed body at `0x01E863A8`, and one owner may hold only
-one catalogued body; `sceScfGetLocalTimefromRTC`, `LoadExecPS2` and
-`sceSifInitRebootNotify` end in a tail jump, and the boot gate counts only bodies
-that end in a normal return. The 34 nonmatching bodies of `0x01EC8400`-`0x01ED0EE0`
+At the time, the aligned-owner and return checks also held the frame
+deregistration routine, the wide timer query and three terminal transfers.
+The gate now supports direct, named terminal transfers. The executable loader
+and SIF reboot notification are accepted under that rule. The frame
+deregistration body ends exactly at the four-byte-aligned end of retail
+`.text` and still lacks a supported owner and qualified level placements.
+The second body from the wider timer label now has its own witness at
+`0x01E863A8`. The RTC conversion wrapper remains a retained comparison. The 34 nonmatching bodies of `0x01EC8400`-`0x01ED0EE0`
 are kernel system-call stubs that no C reproduces. 51 boot near misses within 30
 differing words are retained under `nonmatching/boot/`.
 
