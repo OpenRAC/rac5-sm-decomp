@@ -65,7 +65,7 @@ P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
 ALL="pinned span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
-     sdk991111 sdk991111sync sdk991111sq sdk-divpad ee-frozen"
+     sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
 W=${WORK:-/tmp/rac5-gnu-ee}
@@ -319,6 +319,17 @@ SUMS
     sums "$selector" <<'SUMS'
 b1d98424682b11f59b1cd1c539a639cb7874cd3ca78b9cf0806a81dc4d1fd1ac  gcc/c-parse.in
 1cc5a1350be8bb84c1dd4057ad74b5da893359afb20ae6628c2c35f17e2befd5  gcc/config/mips/mips.c
+177caa696e7de5e58515d1500abce727f8783454b4522fd3e5cd3e0630b99acf  gcc/config/mips/mips.md
+SUMS
+    build_sdk "$selector"
+    ;;
+  sdk991111sumstore)
+    sdk_tree "$selector" "$P/0015-rac5-sdk-sumstore-padding.patch"
+    sums "$selector" <<'SUMS'
+b1d98424682b11f59b1cd1c539a639cb7874cd3ca78b9cf0806a81dc4d1fd1ac  gcc/c-parse.in
+6d9dcd7d80347f367a4afabf006253c0ff20440ec7ce7867c2814a6e947c3074  gcc/config/mips/mips.h
+72b4a254b9a7732d15e56a3441bc42d1ecc46679612940662e08d5d1056fe7d7  gcc/toplev.c
+ccd42015922a69bb6bd36695e87ef5f14afb16e096ac512ac9d8aea0d044f18d  gcc/config/mips/mips.c
 177caa696e7de5e58515d1500abce727f8783454b4522fd3e5cd3e0630b99acf  gcc/config/mips/mips.md
 SUMS
     build_sdk "$selector"

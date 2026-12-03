@@ -1454,6 +1454,31 @@
         ],
         "as": []
       }
+    },
+    "sdk991111sumstore": {
+      "id": "rac5-level-sdk991111sumstore",
+      "provenance": "Sony EE-GCC 2.9-ee-991111-01 from the pinned public SDK snapshot, built with Debian GCC 12.2.0-14+deb12u1 and the sumstore scheduling patch. After delay-slot scheduling, emit one padding word for the measured single-precision division fed by two additions separated by a store from an independent register. Selected only for the 144-byte triangle centroid.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4479e95b322c243fcb9e41a00ad196493e3ae18fc7a5624f64ca716262ad730b",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "52a8c9d942277cc9e12f37b79536096fd743bbdc62c7cddc68ed7da943ff4552",
+        "cc1": "cc1",
+        "cc1_sha256": "5cdb459294614fe9cc06e9a7c570dda19b15bf9f75b28ecd750e1aa0c50407e5"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      },
+      "patch": {
+        "path": "tools/compiler/patches/0015-rac5-sdk-sumstore-padding.patch",
+        "sha256_lf": "0eae94a785572b36f8472350daecc3fa1016918549386676481424f18de173e9"
+      }
     }
   },
   "extra_assemblers": {

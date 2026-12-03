@@ -1,0 +1,87 @@
+--- a/gcc/config/mips/mips.h
++++ b/gcc/config/mips/mips.h
+@@ -4842,6 +4842,9 @@
+    PC relative loads that are out of range.  */
+ #define MACHINE_DEPENDENT_REORG(X) machine_dependent_reorg (X)
+
++#define MACHINE_DEPENDENT_REORG_AFTER_DBR(X) rac5_pad_store_separated_additions (X)
++extern void rac5_pad_store_separated_additions ();
++
+ /* We need to use a special set of functions to handle hard floating
+    point code in mips16 mode.  */
+
+--- a/gcc/toplev.c
++++ b/gcc/toplev.c
+@@ -4388,4 +4388,8 @@
+ #endif
+
+   /* Shorten branches.  */
++#ifdef MACHINE_DEPENDENT_REORG_AFTER_DBR
++  MACHINE_DEPENDENT_REORG_AFTER_DBR (insns);
++#endif
++
+   TIMEVAR (shorten_branch_time,
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9386,2 +9386,61 @@
+ }
+ /* END CYGNUS LOCAL */
++
++/* Skip notes without crossing a label or control transfer.  */
++static rtx
++rac5_previous_set (insn)
++     rtx insn;
++{
++  rtx previous = PREV_INSN (insn);
++
++  while (previous != 0 && GET_CODE (previous) == NOTE)
++    previous = PREV_INSN (previous);
++  if (previous == 0 || GET_CODE (previous) != INSN
++      || GET_CODE (PATTERN (previous)) != SET)
++    return 0;
++  return previous;
++}
++
++/* Match the measured SDK case where an intervening FP store separates
++   two dependent additions that produce the dividend.  */
++void
++rac5_pad_store_separated_additions (first)
++     rtx first;
++{
++  rtx insn;
++
++  for (insn = first; insn != 0; insn = NEXT_INSN (insn))
++    {
++      rtx div, last, store, earlier, dividend, add;
++
++      if (GET_CODE (insn) != INSN || GET_CODE (PATTERN (insn)) != SET)
++        continue;
++      div = SET_SRC (PATTERN (insn));
++      if (GET_CODE (div) != DIV || GET_MODE (div) != SFmode)
++        continue;
++      dividend = XEXP (div, 0);
++      last = rac5_previous_set (insn);
++      if (last == 0)
++        continue;
++      add = SET_SRC (PATTERN (last));
++      if (GET_CODE (add) != PLUS || GET_MODE (add) != SFmode
++          || !rtx_equal_p (SET_DEST (PATTERN (last)), dividend))
++        continue;
++      store = rac5_previous_set (last);
++      if (store == 0
++          || GET_CODE (SET_DEST (PATTERN (store))) != MEM
++          || GET_MODE (SET_DEST (PATTERN (store))) != SFmode
++          || GET_CODE (SET_SRC (PATTERN (store))) != REG
++          || rtx_equal_p (SET_SRC (PATTERN (store)), dividend))
++        continue;
++      earlier = rac5_previous_set (store);
++      if (earlier == 0
++          || GET_CODE (SET_SRC (PATTERN (earlier))) != PLUS
++          || GET_MODE (SET_SRC (PATTERN (earlier))) != SFmode
++          || !rtx_equal_p (SET_DEST (PATTERN (earlier)), dividend)
++          || !(rtx_equal_p (XEXP (add, 0), dividend)
++               || rtx_equal_p (XEXP (add, 1), dividend)))
++        continue;
++      emit_insn_before (gen_nop (), insn);
++    }
++}
