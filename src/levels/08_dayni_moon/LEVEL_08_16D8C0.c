@@ -20,8 +20,9 @@ extern int D_00278EA0;
 extern char D_00278F38[];
 extern char D_00278F18[];
 extern float D_002843D0[];
-extern void func_220348(void *p, int a);
-extern void func_21FF68(void *p, int a);
+extern void func_220348(const float *phase, int mode);
+struct Wob;
+extern void func_21FF68(struct Wob *wobble, int frozen);
 extern void func_20ED60(void *p, int a, void *c);
 extern void func_035B08(Ent *e, Obj *o, Res *r, void *p, int t);
 extern void func_21AEB8(float a, float b, void *p, Res *r, Obj *o);
@@ -48,8 +49,8 @@ void func_16D8F0(void *p)
 {
     Obj *o = p;
     Ent *e = o->ent;
-    func_220348(e->m128, 1);
-    func_21FF68(e->m100, o->b45 != 0);
+    func_220348((const float *)e->m128, 1);
+    func_21FF68((struct Wob *)e->m100, o->b45 != 0);
 }
 
 void func_16D938(void *p)

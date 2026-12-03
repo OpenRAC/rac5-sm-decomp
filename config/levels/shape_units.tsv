@@ -8279,7 +8279,7 @@ shared	LEVEL_01_18D538	function	448	1	0	1	0	18
 shared	LEVEL_01_18D750	function	68	1	1	1	1	4	src/levels/01_pokitaru/LEVEL_01_18D750.c		
 shared	LEVEL_01_18DB98	function	292	1	1	1	1	2	src/levels/01_pokitaru/LEVEL_01_18DB98.c		
 shared	LEVEL_01_18DCC8	function	112	1	0	1	0	2			
-shared	LEVEL_01_18DD38	function	68	1	0	1	0	2			
+shared	LEVEL_01_18DD38	function	68	1	1	1	1	2	src/levels/shared/LEVEL_01_18DD38.c		
 shared	LEVEL_01_18DDD8	function	28	1	1	1	1	2	src/levels/01_pokitaru/LEVEL_01_18DDD8.c		
 shared	LEVEL_01_1909C8	function	848	1	0	1	0	5			
 shared	LEVEL_01_190D50	function	2160	1	0	1	0	5			
@@ -9734,7 +9734,7 @@ shared	LEVEL_04_17A1C8	function	344	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17A
 shared	LEVEL_04_17A320	function	144	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17A320.c		
 shared	LEVEL_04_17A3B0	function	904	1	0	1	0	2			
 shared	LEVEL_04_17A738	function	484	1	0	1	0	2			
-shared	LEVEL_04_17A920	function	76	1	0	1	0	2			
+shared	LEVEL_04_17A920	function	76	1	1	1	1	2	src/levels/shared/LEVEL_04_17A920.c		
 shared	LEVEL_04_17A970	function	200	1	0	1	0	2			
 shared	LEVEL_04_17AA38	function	504	1	0	1	0	2			
 shared	LEVEL_04_17AC30	function	424	1	0	1	0	2			
@@ -9749,7 +9749,7 @@ shared	LEVEL_04_17B310	function	344	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17B
 shared	LEVEL_04_17B468	function	156	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17B468.c		
 shared	LEVEL_04_17B508	function	948	1	0	1	0	2			
 shared	LEVEL_04_17B8C0	function	484	1	0	1	0	2			
-shared	LEVEL_04_17BAA8	function	76	1	0	1	0	2			
+shared	LEVEL_04_17BAA8	function	76	1	1	1	1	2	src/levels/shared/LEVEL_04_17BAA8.c		
 shared	LEVEL_04_17BAF8	function	192	1	0	1	0	2			
 shared	LEVEL_04_17BBB8	function	268	1	0	1	0	2			
 shared	LEVEL_04_17BCC8	function	164	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17BCC8.c		
@@ -9763,7 +9763,7 @@ shared	LEVEL_04_17C330	function	304	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17C
 shared	LEVEL_04_17C460	function	136	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_17C460.c		
 shared	LEVEL_04_17C4E8	function	880	1	0	1	0	2			
 shared	LEVEL_04_17C858	function	484	1	0	1	0	2			
-shared	LEVEL_04_17CA40	function	76	1	0	1	0	2			
+shared	LEVEL_04_17CA40	function	76	1	1	1	1	2	src/levels/shared/LEVEL_04_17CA40.c		
 shared	LEVEL_04_17CA90	function	176	1	0	1	0	2			
 shared	LEVEL_04_17CB40	function	368	1	0	1	0	2			
 shared	LEVEL_04_17CCB0	function	532	1	0	1	0	2			

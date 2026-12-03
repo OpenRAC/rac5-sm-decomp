@@ -402,6 +402,22 @@ and its original packed target before linking.
 The pinned compiler and linker reproduce all fourteen placements. The
 full USA level gate reproduces all 21 modules and verifies named imports.
 
+#### USA actor wobble and effect callbacks
+
+Three actor callbacks at LEVEL_04:17A920, 17BAA8, and 17CA40 forward the
+actor's phase and wobble state at their respective 0x128, 0xD8, and 0x88
+subrecord offsets. The independent Dayni Moon caller LEVEL_08:16D8C0
+provides both typed call controls. The separate graphics callback at
+LEVEL_01:18DD38 checks mode bit nine and forwards the float at state
+offset 0x0C. Its Dayni Moon placement uses independently accepted
+call sites for both local targets.
+
+The eight producers now register a callback that receives the actor
+pointer. Their pinned objects and the modified Dayni Moon call control
+are unchanged. The four callback objects reproduce all eight placements
+using the original packed call sites and the pinned compiler and linker.
+The full USA level gate reproduces all 21 modules.
+
 ### Blocker 15
 
 The initial route comparison below describes its measured sample. Current routes are per source, including boot objects using Ps2EeAs.

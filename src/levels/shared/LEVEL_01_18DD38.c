@@ -1,4 +1,4 @@
-/* Update effect time when mode bit nine is set. */
+/* Update effect time for an actor when mode bit nine is set. */
 typedef struct HookRuntime {
     unsigned char reserved_00[0x0c];
     float effect_time;
@@ -10,10 +10,11 @@ typedef struct HookActor {
 } HookActor;
 
 extern int func_02A3F0(unsigned int bit);
-extern void func_0744D8(HookActor *actor, float *time);
+extern void func_0744D8(void *actor, void *state);
 
-void func_18DD38(HookActor *actor)
+void func_18DD38(void *actor_ptr)
 {
+    HookActor *actor = actor_ptr;
     HookRuntime *runtime = actor->runtime;
 
     if (func_02A3F0(9) != 0) {

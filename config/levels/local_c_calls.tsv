@@ -380,3 +380,11 @@ LEVEL_08.REL	src/levels/shared/LEVEL_04_166120.c	func_1F0A88	LEVEL_04.REL	src/le
 LEVEL_08.REL	src/levels/shared/LEVEL_04_166140.c	func_1E7520			src/levels/08_dayni_moon/LEVEL_08_16EED0.c	0xC	func_20F0F0	0xC
 LEVEL_08.REL	src/levels/shared/LEVEL_04_166ED8.c	func_1E7520			src/levels/08_dayni_moon/LEVEL_08_16EED0.c	0xC	func_20F0F0	0xC
 LEVEL_08.REL	src/levels/shared/LEVEL_04_167780.c	func_1E7520			src/levels/08_dayni_moon/LEVEL_08_16EED0.c	0xC	func_20F0F0	0xC
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17A920.c	func_1F4D40			src/levels/08_dayni_moon/LEVEL_08_16D8C0.c	0x4C	func_220348	0x1C
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17A920.c	func_1F4960			src/levels/08_dayni_moon/LEVEL_08_16D8C0.c	0x5C	func_21FF68	0x30
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17BAA8.c	func_1F4D40			src/levels/08_dayni_moon/LEVEL_08_16D8C0.c	0x4C	func_220348	0x1C
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17BAA8.c	func_1F4960			src/levels/08_dayni_moon/LEVEL_08_16D8C0.c	0x5C	func_21FF68	0x30
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17CA40.c	func_1F4D40			src/levels/08_dayni_moon/LEVEL_08_16D8C0.c	0x4C	func_220348	0x1C
+LEVEL_08.REL	src/levels/shared/LEVEL_04_17CA40.c	func_1F4960			src/levels/08_dayni_moon/LEVEL_08_16D8C0.c	0x5C	func_21FF68	0x30
+LEVEL_08.REL	src/levels/shared/LEVEL_01_18DD38.c	func_02A3F0			src/levels/08_dayni_moon/LEVEL_08_1AC538.c	0x18	func_02A968	0x18
+LEVEL_08.REL	src/levels/shared/LEVEL_01_18DD38.c	func_0744D8			src/levels/08_dayni_moon/LEVEL_08_1AC538.c	0x28	func_07B5F0	0x28
