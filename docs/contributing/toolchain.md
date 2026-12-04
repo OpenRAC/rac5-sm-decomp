@@ -86,6 +86,11 @@ an unknown or stale entry fails even during a refresh. The gate uses the real
 observed object and digest, and still requires the pinned tools, named import
 identities and complete retail modules. No object bytes are normalized.
 
+The Pokitaru body `LEVEL_01_1B3E10.c` also keeps its native Windows hash.
+The pinned Ps2EeAs run under Wine 10.0 reproduces a separate recorded hash.
+A direct comparison of both objects found differences only in non-loadable
+`.mdebug`; the code, relocations, symbols and headers are identical.
+
 ## The tools
 
 Counts are accepted sources on 21 November 2026.
