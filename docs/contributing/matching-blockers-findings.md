@@ -4736,3 +4736,12 @@ quaternion and WAD entries end before separately owned initializer code.
 The pinned complete ELF rebuild verifies the three unchanged C objects at
 their boot addresses. The same roles already have accepted level coverage,
 so these placements add boot coverage without a second identity.
+
+### USA multiplayer frame dispatcher
+
+The pinned GNU EE compiler and SN ld reproduce 116 bytes in each of the
+five USA multiplayer modules. [The shared dispatcher](../../src/levels/shared/multiplayer_frame.h)
+keeps the three guards, the first call's float input and the six subsequent
+updates in the same order. The small module sources name their own data
+and function addresses. The packed relocation sites, direct entries and
+fifteen accepted caller declarations were checked for the five placements.
