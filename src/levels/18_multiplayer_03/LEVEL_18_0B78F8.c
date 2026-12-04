@@ -1,7 +1,7 @@
 extern void *func_10F110(void);
 extern void *func_10DFE0(int id);
 extern char *sprintf(char *buffer, const char *format, ...);
-extern void func_0C5620(int a, void *b, void *c, void *d);
+extern void func_0C5620(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0C5658(int a);
 
 extern int D_001B01E4;

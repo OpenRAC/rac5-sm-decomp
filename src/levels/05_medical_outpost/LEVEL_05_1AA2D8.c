@@ -2,7 +2,7 @@
 extern float sqrtf(float x);
 extern void func_1AA198(void *o, void *a);
 extern void func_1AA1D8(void *o, float *t, int z);
-extern void *D_001F7DD4;
+extern int D_001F7DD4;
 
 typedef struct {
     char pad0[0x14];
@@ -25,7 +25,7 @@ void func_1AA2D8(Rec *o, float *p1, float *p0, int v, float f)
     int n;
     int i;
 
-    func_1AA198(o, D_001F7DD4);
+    func_1AA198(o, (void *)D_001F7DD4);
     o->v = v;
     o->f = f;
     o->p1 = (int)p1;

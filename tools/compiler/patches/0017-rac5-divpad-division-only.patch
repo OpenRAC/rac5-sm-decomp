@@ -1,0 +1,12 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9223,2 +9223,2 @@
+   src = SET_SRC (pattern);
+-  return GET_CODE (src) == DIV || GET_CODE (src) == SQRT;
++  return GET_CODE (src) == DIV && GET_CODE (XEXP (src, 0)) != SQRT;
+--- a/gcc/config/mips/mips.md
++++ b/gcc/config/mips/mips.md
+@@ -94,2 +94,2 @@
+   (if_then_else (ior (ior (eq_attr "type" "branch,jump,call,xfer,hilo,fcmp")
+-                          (eq_attr "type" "fdiv,fsqrt,frsqrt"))
++                          (eq_attr "type" "fdiv"))

@@ -21,7 +21,7 @@ struct Obj {
     struct Rec *rec;
 };
 
-extern struct Handle *func_123000(int key);
+extern struct GDE_Sound *func_123000(unsigned int signature);
 
 int func_190978(struct Obj *o)
 {
@@ -30,7 +30,7 @@ int func_190978(struct Obj *o)
     if (r->table != 0) {
         r->table = D_001F0894 + r->table;
     }
-    r->handle = func_123000(r->key);
+    r->handle = ((struct Handle *)func_123000(r->key));
     if (r->handle == 0) {
         return 0;
     }

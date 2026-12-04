@@ -3,14 +3,14 @@
 extern unsigned char D_001A4230;
 extern int D_001A422C;
 
-int func_106E98(int a0);
+struct GDE_Sound *func_106E98(unsigned int signature);
 int func_091C60(void);
 
 void func_0756E0(int a0, int *a1)
 {
     if (D_001A4230 == 0) {
         D_001A4230 = 1;
-        D_001A422C = func_106E98(0x26215A62);
+        D_001A422C = ((int)func_106E98(0x26215A62));
     }
     if ((func_091C60() & 7) == 1) {
         *a1 = D_001A422C;

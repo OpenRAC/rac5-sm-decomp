@@ -22,7 +22,7 @@ extern Rec *D_001F2508;
 extern float sinf(float x);
 extern float cosf(float x);
 extern int func_0E8F48(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int t0, unsigned int t1, unsigned int t2);
-extern Rec *func_123000(unsigned int key);
+extern struct GDE_Sound *func_123000(unsigned int key);
 
 void func_1807B8(void)
 {
@@ -38,7 +38,7 @@ void func_1807B8(void)
     }
     D_001F2504 = func_0E8F48(0xB, D_0027F540.wD4, 0, 0, 1, 1, 3);
     pp = &D_001F2508;
-    *pp = func_123000(0x106152E5);
+    *pp = ((Rec *)func_123000(0x106152E5));
     if (*pp != 0) {
         (*pp)->f1C = 80.0f;
         (*pp)->f18 = 40.0f;

@@ -37,7 +37,7 @@ from level_frame_registration import (FRAME_SOURCES, FrameRegistration,
 from level_local_symbols import (apply_local_calls, apply_local_data, check_call_controls,
                                  check_data_controls, named_sites, read_local_calls, read_local_data)
 from level_program_gate import MEASURED_LOADS, replace_range, sha
-from level_source_layout import valid_source
+from level_source_layout import pinned_headers, valid_source
 from level_switch_tables import read_switch_tables, verify_switch_table
 from r5900_assembly import LINKER_SHA256, check_tool, run_tool
 from rel import (HEADER, RELOCATION, SYMBOL, iter_packed_relocations,
@@ -63,7 +63,7 @@ WORD = struct.Struct("<I")
 BODY_HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
 BODY_PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-divpad",
-                 "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
+                 "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
                  "gnu-ee-trial-move-order", "gnu-ee-trial-arg-clear", "gnu-ee-trial-p2align",
                  "sdk991111", "sdk991111sumstore", "sdk991111sync")
 BODY_ASSEMBLER = "gnu-ee-trial"
@@ -610,7 +610,10 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
                              f"{source_path}")
         work = output / "bodies" / source.name
         work.mkdir(parents=True, exist_ok=True)
-        (work / source.name).write_bytes(source.read_bytes())
+        source_bytes = source.read_bytes()
+        for name, contents in pinned_headers(source, source_bytes).items():
+            (work / name).write_bytes(contents)
+        (work / source.name).write_bytes(source_bytes)
         stem = source.stem
         run([str(args.cpp.resolve()), source.name], work, work / f"{stem}.cpp.log",
             work / f"{stem}.i")

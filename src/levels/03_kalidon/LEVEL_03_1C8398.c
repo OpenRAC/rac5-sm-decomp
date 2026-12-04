@@ -38,7 +38,7 @@ extern Group *D_00221D94;
 
 extern int func_06AA28(void *a, Vec3 *out);
 extern void func_080918(Fx *fx);
-extern GDE_Sound *func_1282D0(unsigned id);
+extern struct GDE_Sound *func_1282D0(unsigned id);
 extern void func_0807B0(Obj *o, GDE_Sound *t, Fx **slot, int a, int b, int c, int d, int e,
                         float f0, float f1, float f2, float f3);
 extern int func_134230(void *p, Vec3 *v);
@@ -67,7 +67,7 @@ void func_1C8398(Obj *o)
     }
     fx = e->fx;
     if (fx == 0) {
-        t = func_1282D0(0x40077AC9);
+        t = ((GDE_Sound *)func_1282D0(0x40077AC9));
         if (t)
             func_0807B0(o, t, &e->fx, 0, 0, 0, 1, 1, t->volume_ratio, t->pitch_ratio, t->distance_ratio, t->falloff_ratio);
         fx = e->fx;

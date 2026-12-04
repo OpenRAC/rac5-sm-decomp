@@ -197,7 +197,7 @@ materialisation **before** the call, in a callee-saved register, as the retail d
 **Boot camera unit, 14 November 2026.** The same remedy applies to the boot's current-camera
 pointer at `0x01EDE330`: declared as the single member of a record, it is reloaded after every
 member store, float stores included, as retail does. With it
-[`CAMERA_PreUpdate`](../../nonmatching/boot/CAMERA_PreUpdate__Fv.c) (114 to 144 of 144 bytes) and
+[`CAMERA_PreUpdate`](../../src/boot/CAMERA_PreUpdate__Fv.c) (114 to 144 of 144 bytes) and
 [`CAMERA_Update`](../../nonmatching/boot/CAMERA_Update__Fv.c) (255 to 444 of 444) are exact local
 witnesses under the rebuilt default route and `gnu-ee-trial`, and
 [`CAMERA_Reset`](../../nonmatching/boot/CAMERA_Reset__Fv.c) and
@@ -406,10 +406,13 @@ preserve their complete objects, and 56 other accepted callers already
 use the integer signature. The reviewed objects also cover the Quodrona
 table-index users. The full USA level gate includes all 20 placements.
 
-FRONTEND:0140E0 was recovered as retained C. The 44-byte dialog wrapper links
-at all 21 measured placements with explicit local targets. The strict
-shared-source build still requires independent accepted controls for those
-call bindings. The following 12-byte interval was excluded from the claim.
+The 44-byte dialog relay forwards three text pointers to the accepted
+window layout at the original default coordinates. All 21 USA placements
+link exactly through the independently accepted layout bindings.
+The 451 corrected caller sources preserve their complete objects.
+The following 12-byte interval is outside the body.
+[Frontend entry](../../src/levels/frontend/FRONTEND_0140E0.c),
+[level entry](../../src/levels/shared/LEVEL_01_0D6F50.c).
 
 #### USA alternate state guard and timer update
 
@@ -1830,7 +1833,7 @@ provisional where the retail callee has not established them.
 | [`LEVEL_01:0x018848`](../../src/levels/01_pokitaru/LEVEL_01_018848.c) (accepted 22 November 2026), 868 bytes | `gnu-ee-trial`: 844 bytes; first difference at byte 14 in initial register allocation. The two `memcpy` imports remain. | Recover the missing copy and bound-test instructions without losing the measured unaligned moves. | Only the 64-byte block is packed; record layout and source strides remain hypotheses. |
 | [`LEVEL_01:0x01D1E0`](../../nonmatching/levels/LEVEL_01_01D1E0.c), 712 bytes | `gnu-ee-trial-divpad`: 692 bytes; first difference at byte 22 in pointer-register allocation. | Recover pointer and floating-point live ranges, confirm the two local helper prototypes, then relink the pilot. | One `sqrtf` import and two local calls are measured; their record-field roles are provisional. |
 | [`LEVEL_01:0x02ED98`](../../nonmatching/levels/LEVEL_01_02ED98.c), 880 bytes | `gnu-ee-trial-divpad`: 884 bytes; first difference at byte 0 in the stack frame. All four calls keep their order; 20 structural poses were linked and none matched. | Explain the extra 16 bytes of retail local frame and initial float lifetimes before retesting. | Vector fields and the local collision callee's role remain hypotheses. |
-| [`LEVEL_01:0x03EEE0`](../../nonmatching/levels/LEVEL_01_03EEE0.c), 244 bytes | `gnu-ee-trial-divpad`: 232 bytes; first difference at byte 22 in address-register and vector-load scheduling. Twenty structural poses were linked and none matched. | Recover the scalar store order and local-vector layout that account for the missing 12 bytes. | The single named import is `sqrtf`; the local vector source form remains provisional. |
+| [`LEVEL_01:0x03EEE0`](../../src/levels/shared/LEVEL_01_03EEE0.c), 244 bytes | The early `gnu-ee-trial-divpad` attempt was 232 bytes, with its first difference at byte 22. | The typed vector layout and division-only profile now match all twenty placements. | All placements preserve the named `sqrtf` fallback. |
 | [`LEVEL_01:0x048F68`](../../nonmatching/levels/LEVEL_01_048F68.c), 696 bytes | `gnu-ee-trial-divpad`: 656 bytes; first difference at byte 4 in floating-point zero materialization. | Recover vector aliasing and float live ranges, then relink the pilot before other placements. | Both named `sqrtf` calls are retained; the structural relatives remain unproved. |
 | [`LEVEL_01:0x064DF0`](../../src/levels/01_pokitaru/LEVEL_01_064DF0.c) (accepted 22 November 2026), 152 bytes | Pinned GNU EE: 148 bytes; first difference at byte 8 is a branch displacement; first different non-branch code is at byte 32. | Recover the shared float condition and pointer selection for the clamp. | No calls or imports; actor fields and the global fade value remain inferred. |
 | [`LEVEL_01:0x068DB8`](../../src/levels/01_pokitaru/LEVEL_01_068DB8.c) (accepted 22 November 2026), 912 bytes | Pinned GNU EE: 872 bytes; first difference at byte 282 in local float/register scheduling. Eight local calls retain their order. | Recover the two angle temporaries and record-tail pointer lifetime, then the later field stores. | The accepted angle helper's pointer roles are aligned; other record fields and helper prototypes remain provisional. |
@@ -3590,7 +3593,7 @@ exact load bytes and the full 856,120-byte ELF exact. The 820 accepted
 bodies stayed unchanged. This used unpinned tools; temporary metadata
 and flags were restored after archiving and no body was promoted.
 
-[`Quat_ConvertToMatrixInternal<MATRIX4>`](../../nonmatching/boot/Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v.c)
+[`Quat_ConvertToMatrixInternal<MATRIX4>`](../../src/boot/Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v.c)
 is now a **local exact candidate, 15 November 2026**. Adapting the explicit
 nine-product order and input snapshot already accepted in
 [`LEVEL_06_119B10.c`](../../src/levels/shared/LEVEL_06_119B10.c), with its
@@ -4528,6 +4531,19 @@ invalidate that evidence if only one member is retyped. Reconcile and measure
 the complete control set, regenerate its evidence, then freeze the sources and
 placement/source tables for the program build.
 
+For the USA window layout, separating the packed table check from the text
+comparison narrowed the search to the startup guard and the two bounds
+passes. Initializing the fit result after the optional draw and restoring the
+order of independent state assignments resolves the final text differences.
+The same C implementation covers twenty level placements and a frontend
+placement with its own setup call. Independent accepted callers establish
+the graphics call roles, and accepted window-state references establish the
+data bindings. The isolated pinned links reproduce the 984-byte body and all
+seven packed case targets at each placement.
+[Shared implementation](../../src/levels/shared/window_layout.h),
+[level bindings](../../src/levels/shared/LEVEL_01_0D6FF0.c),
+[frontend bindings](../../src/levels/frontend/FRONTEND_014180.c).
+
 ### Retained USA boot heap, timing and file helpers (30 November 2026)
 
 [PR #324](https://github.com/OpenRAC/rac5-sm-decomp/pull/324) retains eleven
@@ -4582,3 +4598,179 @@ end and `TexOffset` in the numbered levels. The pinned objects are unchanged
 after aligning the control declarations. The named display-list imports
 retain their original symbols and offsets, including the `db_dlist` field
 at offset `0x54`.
+
+### Shared USA record allocation and cleanup (3 December 2026)
+
+The [allocator](../../src/levels/shared/MOBYS/GrindrailBomb/GrindrailBomb/LEVEL_03_177C60.c) and [cleanup](../../src/levels/shared/LEVEL_03_178300.c) link at seven
+placements each under the pinned GNU route. The allocator's parameter and
+record layout agree with its accepted setup caller. The cleanup indexes the
+table entries only when the count permits it. The table's entry pointer is
+loaded after the empty-count branch, as in retail.
+
+An independently accepted setup routine in each module references the list
+header eight bytes after the record pointer. The data resolver checks that
+displacement and both compiled anchor references, alongside the original
+packed HI16/LO16 references to the record pointer.
+
+### Division padding in the USA record consumer (3 December 2026)
+
+The [record consumer](../../src/levels/shared/LEVEL_03_177A98.c) uses the division-only GNU route at
+all seven of its 384-byte placements. The baseline GNU trial omits two
+padding words before its reciprocal. The broader divider route additionally
+pads both square roots and yields 400 bytes. The division-only route matches
+all seven bodies while preserving the named `sqrtf` calls, independently
+reviewed local calls and the record pointer derived from accepted setup code.
+
+The [movement-history update](../../src/levels/shared/LEVEL_01_03EEE0.c) also retains an
+unpadded square root following a padded division. The new route reproduces
+all twenty 244-byte bodies. The already accepted timing controls identify
+the per-module frame-time value, and the packed import retains the named
+`sqrtf` fallback.
+
+### Shared USA surface response (3 December 2026)
+
+The [surface response](../../src/levels/shared/surface_response.h) has one
+C implementation for two observed object layouts. The motion pointer is at
+`0x54` in [fourteen placements](../../src/levels/shared/LEVEL_01_19C1F8.c)
+and at `0x58` in [two placements](../../src/levels/shared/LEVEL_04_170180.c).
+Accepted callers establish the four input arguments and use the returned
+integer. Both wrappers pin the implementation header and have their own
+compiled object pins. The division-only GNU profile matches all sixteen
+916-byte bodies while preserving the named `rand` and `sqrtf` imports.
+
+### Medical Outpost object initialization (3 December 2026)
+
+The [initializer](../../src/levels/05_medical_outpost/LEVEL_05_18B168.c) has a 432-byte body under the measured
+division-only GNU route. It clears the flags after the owner test and keeps
+the displacement base live across the speed update, with the X component
+loaded directly from the object. A relocated callback-table entry identifies
+its start. The neighboring accepted callbacks corroborate the settings
+pointer, list links and nested state fields. Its named `rand` and `sqrtf`
+imports are preserved.
+
+### USA particle cache initialization
+
+The [shared initializer](../../src/levels/shared/LEVEL_01_1AE6F8.c) stores three integer
+indices returned by the particle record cache. The last result slot is one
+word before the first result slot at every reviewed placement. Accepted
+readers and return paths establish the storage types and the local bindings.
+The readers convert the indices explicitly when passing them through
+existing pointer-typed declarations. All 35 retyped wrappers and 24 index
+readers preserve their object pins. Pinned GNU EE and SN ld reproduce the
+144-byte initializer at all twelve USA placements.
+
+### USA sound-test initialization
+
+The [shared initializer](../../src/levels/shared/LEVEL_01_02D130.c) stores two resource-cache
+indices and resolves two sound asset IDs. Accepted readers and return
+paths establish the integer and sound-pointer types. The same result slots
+and independently checked nearby state preserve their offsets in each level.
+The sound lookup returns a sound pointer. Callers that hold that pointer in
+an integer slot explicitly convert it after the lookup when instruction
+scheduling requires a separate source statement. All 681 corrected sources
+preserve their accepted objects. Pinned GNU EE and SN ld reproduce the full
+148-byte body at all twenty USA placements.
+
+### USA effect record initialization
+
+The [initializer](../../src/levels/shared/LEVEL_01_17D708.c) feeds the local texture IDs into
+the effect records. Its twelve full bodies link exactly with pinned GNU EE
+and SN ld. The envelopes have identical unrelocated code in these modules,
+and accepted callers independently establish each local call target.
+Numbered level callers also establish a nearby anchor for the state
+records, whose displacements agree at every placement. The texture
+helper accepts the observed packed word without changing its object.
+
+The position-copy and effect-wrapper C trials retain their recovered call
+types and the four remaining instruction differences in each body.
+[Position copy](../../nonmatching/levels/LEVEL_05_17E828.c),
+[effect wrapper](../../nonmatching/levels/LEVEL_10_1E0320.c).
+
+### USA effect color envelope
+
+Writing each base channel beside its delta reproduces the register
+lifetimes and store order of the 612-byte effect envelope on the pinned GNU EE
+division-padding route. The body contains no relocations. The twenty complete
+level placements have identical retail code and link exactly. The pointer
+declarations at the 32 corrected callers preserve all existing object pins.
+[Shared color envelope](../../src/levels/shared/LEVEL_01_0FDE28.c).
+
+### USA extent projection
+
+Computing the partial X projection before loading the remaining basis
+components reproduces the original ordering of the float operations.
+The pinned GNU EE compiler and SN ld reproduce all fourteen complete
+160-byte placements. The code has no relocations and the recorded direct
+calls independently establish the entries.
+[Shared extent projection](../../src/levels/shared/LEVEL_01_11B348.c).
+
+### USA segment endpoints and matrix translation
+
+The segment endpoint routine reproduces all thirteen 184-byte placements
+when the final positive scaled component uses separate local operands.
+The matrix translation reproduces all twenty 196-byte placements when the
+three translated components are computed before the basis is copied and the
+homogeneous zero stores follow the measured order. The pinned GNU EE
+compiler and SN linker reproduce the complete bodies with no relocations.
+Direct calls establish the entries for both routines.
+[Segment endpoints](../../src/levels/shared/LEVEL_01_141690.c) and
+[matrix translation](../../src/levels/shared/LEVEL_01_128A88.c).
+
+### USA word test and guarded store placements
+
+The existing word test at object offset 0x5C0 now covers all twenty
+verified placements. Three guarded stores of zero or one reproduce the
+two packed address sites for their destination word. The 36 callers
+with corrected declarations recompile to the same complete object bytes.
+These are additional placements of shapes already represented in USA.
+[Word test](../../src/levels/shared/LEVEL_02_03EB90.c) and
+[guarded store](../../src/levels/15_giant_clank_metalis/LEVEL_15_0AA950.c).
+
+### Boot placements of three matched USA level routines
+
+The camera pre-update loop, quaternion conversion with the MATRIX4 stride,
+and WAD signature lookup keep the previously reviewed boot witnesses
+released for maintainer review by Linkinito. Their return boundaries,
+direct entries and relevant call contracts agree with the USA boot. The
+quaternion and WAD entries end before separately owned initializer code.
+The pinned complete ELF rebuild verifies the three unchanged C objects at
+their boot addresses. The same roles already have accepted level coverage,
+so these placements add boot coverage without a second identity.
+
+### USA multiplayer frame dispatcher
+
+The pinned GNU EE compiler and SN ld reproduce 116 bytes in each of the
+five USA multiplayer modules. [The shared dispatcher](../../src/levels/shared/multiplayer_frame.h)
+keeps the three guards, the first call's float input and the six subsequent
+updates in the same order. The small module sources name their own data
+and function addresses. The packed relocation sites, direct entries and
+fifteen accepted caller declarations were checked for the five placements.
+
+### USA callback registration relay
+
+The pinned GNU EE compiler and SN ld reproduce all 72 bytes at the
+thirteen pointer-table entries. [The shared relay](../../src/levels/shared/registered_update.h) registers
+the local callback with key 1 and preserves the object pointer and original
+float argument across that call. The accepted registration functions corroborate
+the callback prototype. Each module names its own callback and next update routine.
+The latter's LEVEL_19 body has a different extent, so its entry and arguments
+were checked independently of the other twelve modules.
+
+### USA Metalis settings coefficients
+
+The existing GNU EE division load-feed profile reproduces the complete
+152-byte body in LEVEL_15 and LEVEL_21. The two reciprocal calculations and
+the product and difference stores retain their original order. The caller
+declarations, direct entries and relocation-free bodies were checked
+before promotion. [The shared settings helper](../../src/levels/15_giant_clank_metalis/LEVEL_15_1203D8.c).
+
+### USA Metalis forward vector and basis update
+
+The [shared helper](../../src/levels/15_giant_clank_metalis/LEVEL_15_104A40.c) smooths the forward vector, then refreshes
+the right and up vectors. Both USA Metalis placements reproduce their complete
+120-byte bodies. The source uses the typed vector fields and the accepted
+smoothing and basis-building callees. The accepted callers pass the object
+pointer through the same interface. The compiler trace puts the static
+reference-vector address and the other outgoing arguments in the same ready
+list. The opted-in compiler preserves their dependencies and prefers the
+static address when their scheduling priorities tie.

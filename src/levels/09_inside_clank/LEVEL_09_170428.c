@@ -6,7 +6,7 @@ typedef struct {
 } Ent;
 
 extern Ent D_001F17A8[];
-extern int func_123000(unsigned int value);
+extern struct GDE_Sound *func_123000(unsigned int value);
 
 void func_170428(void)
 {
@@ -16,10 +16,10 @@ void func_170428(void)
     do {
         i++;
         if (e->key18 != 0) {
-            e->key18 = func_123000(e->key18);
+            e->key18 = ((int)func_123000(e->key18));
         }
         if (e->key1C != 0) {
-            e->key1C = func_123000(e->key1C);
+            e->key1C = ((int)func_123000(e->key1C));
         }
         e++;
     } while (i < 11);

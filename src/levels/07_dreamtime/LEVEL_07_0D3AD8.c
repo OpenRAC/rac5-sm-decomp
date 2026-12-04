@@ -21,7 +21,7 @@ extern int func_0D37D8(void);
 extern struct Ent0D1A78 *func_025000(unsigned int id);
 extern int func_025260(void *h, void *id, void *n);
 extern char *func_1354B0(int id);
-extern void func_0D8FB0(int a, char *s, char *t, char *u);
+extern void func_0D8FB0(int mode, const char *text, const char *first_option, const char *second_option);
 extern unsigned int func_0D8AB8(void);
 extern int func_024BF0(int h, int n);
 extern void func_0D8D90(int a);

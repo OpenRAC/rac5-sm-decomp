@@ -1,7 +1,7 @@
 extern void func_0018A0(int);
 extern void func_001000(int);
 extern void func_084810(int);
-extern void func_0C75B8(int);
+extern int func_0C75B8(unsigned int value);
 
 void func_0382E0(void *obj)
 {

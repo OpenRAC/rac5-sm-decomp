@@ -1427,7 +1427,7 @@
       ]
     },
     "src/levels/15_giant_clank_metalis/LEVEL_15_12B008.c": {
-      "source_sha256_lf": "ee1634d1be137961e8d073917f1105600c27c80d48471864eef4f1091f9a811d",
+      "source_sha256_lf": "8953a1ffdeb858762cd80e9ae0ec16ce641f7dbf187d63b38857e99f003e3398",
       "profile": "gnu-ee-trial",
       "as": "ps2eeas",
       "canonical_object_sha256": "e3073d2f1a042a0c1162e26e819fe9d00a9439f80238e77fff092022ecf3a042",

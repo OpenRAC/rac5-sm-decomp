@@ -3,7 +3,7 @@ extern unsigned char D_001B00A8;
 
 extern int func_10E728(int arg);
 extern int func_10DFE0(int id);
-extern void func_0C5620(int a, int b, int c, int d);
+extern void func_0C5620(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0C5658(int a);
 extern int func_10E7A8(void);
 extern int func_10E848(void);
@@ -16,7 +16,7 @@ extern void func_110A90(char *record);
 void func_0B6B78(int *o)
 {
     if (func_10E728(1) != 0) {
-        func_0C5620(0, func_10DFE0(0xA57), 0, 0);
+        func_0C5620(0, (const char *)(func_10DFE0(0xA57)), 0, 0);
         func_0C5658(5);
     } else if (func_10E7A8() != 0) {
         if (D_001B00A8 != 0) {

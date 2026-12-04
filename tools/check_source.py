@@ -16,6 +16,7 @@ CHECKS = (
     ("tools/bytematch_estimate.py", "--check"),
     ("tools/level_function_inventory.py", "--check"),
     ("tools/level_function_names.py", "--check"),
+    ("tools/level_class_callbacks.py", "--check"),
     ("tools/level_accepted_shapes.py", "--check"),
     ("tools/level_ghidra_crosscheck.py", "--check"),
     ("tools/level_translation_families.py", "--check"),

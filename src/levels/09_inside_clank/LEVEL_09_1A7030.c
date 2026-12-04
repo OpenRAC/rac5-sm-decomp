@@ -3,7 +3,7 @@ extern unsigned int D_00210560[3];
 extern unsigned int D_001F2B08[3];
 extern void func_1C0038(void);
 extern void func_0EB628(int a);
-extern unsigned int func_123000(unsigned int v);
+extern struct GDE_Sound *func_123000(unsigned int v);
 
 void func_1A7030(void)
 {
@@ -12,5 +12,5 @@ void func_1A7030(void)
     func_1C0038();
     func_0EB628(0x1F);
     for (i = 0; i < 3; i++)
-        D_001F2B08[i] = func_123000(D_00210560[i]);
+        D_001F2B08[i] = ((unsigned int)func_123000(D_00210560[i]));
 }

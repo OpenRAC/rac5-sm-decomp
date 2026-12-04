@@ -2,7 +2,7 @@
 
 extern char D_001EF2AC[];
 extern unsigned int func_128B80(int a0);
-extern void func_0D1850(int a0, unsigned int a1, int a2, int a3);
+extern void func_0D1850(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_024FB8(void);
 extern int func_0B0848(int a);
 extern void func_0D1630(int a0);
@@ -14,7 +14,7 @@ void func_0BEE80(void)
     unsigned int r;
 
     r = func_128B80(0x2F6);
-    func_0D1850(0, r, 0, 0);
+    func_0D1850(0, (const char *)r, 0, 0);
     func_024FB8();
     if (*(unsigned char *)D_001EF2AC != 0) {
         func_0B0848(0);

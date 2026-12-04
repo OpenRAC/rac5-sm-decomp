@@ -6,7 +6,7 @@ extern int D_002E7208;
 extern int D_002E718C;
 extern int func_110E80(int a);
 extern int func_10D720(int a);
-extern int func_13B5A0(int a);
+extern struct GDE_Sound *func_13B5A0(unsigned int signature);
 
 void func_21D9A0(void)
 {
@@ -17,6 +17,6 @@ void func_21D9A0(void)
         D_00253188 = func_10D720((D_002E718C << 16) | 0xC0001041);
     }
     if (D_0025318C == 0) {
-        D_0025318C = func_13B5A0(0x75F6E6DB);
+        D_0025318C = ((int)func_13B5A0(0x75F6E6DB));
     }
 }

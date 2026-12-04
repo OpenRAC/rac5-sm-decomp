@@ -2,12 +2,12 @@
 struct Obj;
 extern void func_12E610(struct Obj *p);
 extern int func_12B448(int id);
-extern void func_0D4200(int a, int b, int c, int d);
+extern void func_0D4200(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0D4238(int a);
 
 void func_0C4D38(struct Obj *p)
 {
     func_12E610(p);
-    func_0D4200(0, func_12B448(0xA6C), 0, 0);
+    func_0D4200(0, (const char *)(func_12B448(0xA6C)), 0, 0);
     func_0D4238(10);
 }

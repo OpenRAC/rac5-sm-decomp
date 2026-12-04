@@ -5,13 +5,13 @@ typedef struct {
 } Entry;
 
 extern Entry D_001D9698[4];
-extern int func_11FB68(unsigned int);
+extern struct GDE_Sound *func_11FB68(unsigned int);
 
 void func_16F108(void)
 {
     unsigned int i;
 
     for (i = 0; i < 4; i++) {
-        D_001D9698[i].value = func_11FB68(D_001D9698[i].key);
+        D_001D9698[i].value = ((int)func_11FB68(D_001D9698[i].key));
     }
 }

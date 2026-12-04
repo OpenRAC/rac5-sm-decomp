@@ -1,17 +1,11 @@
-/* USA LEVEL_10.REL:0x1E0320, 80-byte candidate (14 November 2026).
- * Measured gnu-ee-trial: 8 differing words; first difference at 0x4.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL 10_1E0320.
+ * Pinned GNU EE and SN ld link 80 bytes with four differing words,
+ * beginning at +0x0C. The accepted callers pass an integer handle, a count and a scale. Revisit the allocation of the two saved integer registers.
  */
-extern int func_017798(float f);
-extern void func_1E0170(char *obj, int r, float f, int n);
+extern int func_017798(int *handle, int count);
+extern int func_1E0170(int handle, int index, float scale, int count);
 
-void func_1E0320(char *a0, int a1, float f)
+void func_1E0320(int handle, int count, float scale)
 {
-    float g;
-    int r;
-
-    g = f;
-    r = func_017798(f);
-    func_1E0170(a0, r, g, a1);
+    func_1E0170(handle, func_017798((int *)handle, count), scale, count);
 }

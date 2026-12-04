@@ -15,7 +15,7 @@ extern unsigned char D_001DE79C;
 extern int func_029068(int a);
 extern void func_029128(void);
 extern int func_12DE28(int id);
-extern void func_0D54F8(int a, int b, int c, int d);
+extern void func_0D54F8(int mode, const char *text, const char *first_option, const char *second_option);
 extern int func_0D5000(void);
 extern void func_027678(void);
 extern int func_12E708(void);
@@ -36,7 +36,7 @@ void func_028DD0(void)
         a = func_12DE28(0x2F0);
         b = func_12DE28(0x30A);
         c = func_12DE28(0x219);
-        func_0D54F8(3, a, b, c);
+        func_0D54F8(3, (const char *)a, (const char *)b, (const char *)c);
         r = func_0D5000();
         if (r == 1) {
             D_001E3818 = 0;
@@ -55,7 +55,7 @@ void func_028DD0(void)
 
         a = func_12DE28(0x2F2);
         b = func_12DE28(0x1B7);
-        func_0D54F8(1, a, b, 0);
+        func_0D54F8(1, (const char *)a, (const char *)b, 0);
         r = func_0D5000();
         if (r == 1) {
             D_001E3819 = 0;

@@ -26,7 +26,7 @@ typedef struct {
 } Obj;
 
 extern int SND_IsLooping__FPC9GDE_Sound(void *p) __asm__("SND_IsLooping__FPC9GDE_Sound");
-extern int func_1364E8(unsigned int value);
+extern struct GDE_Sound *func_1364E8(unsigned int value);
 extern float func_1BC6C8(void *a0);
 
 int func_1BC3B0(Obj *o)
@@ -42,7 +42,7 @@ int func_1BC3B0(Obj *o)
 
     rec = o->rec;
     slot = o->slot;
-    info = (Info *)func_1364E8(rec->id);
+    info = (Info *)((int)func_1364E8(rec->id));
     slot->info = (int)info;
     if (info == 0)
         return 0;

@@ -6,13 +6,13 @@ typedef struct {
 
 extern Elem D_0026D178[];
 extern int D_003E6CB8[];
-extern int func_13B5A0(int a0);
+extern struct GDE_Sound *func_13B5A0(unsigned int signature);
 
 void func_195A60(void)
 {
     int i;
 
     for (i = 0; i != 6; i++) {
-        D_003E6CB8[i] = func_13B5A0(D_0026D178[i].f_00);
+        D_003E6CB8[i] = ((int)func_13B5A0(D_0026D178[i].f_00));
     }
 }

@@ -15,7 +15,7 @@ extern unsigned int D_003E855C;
 extern int D_00251E2C;
 
 extern void func_0A8198(char *table, int a, int b, int c);
-extern int func_13B5A0(unsigned int value);
+extern struct GDE_Sound *func_13B5A0(unsigned int value);
 
 void func_1BD620(void)
 {
@@ -24,5 +24,8 @@ void func_1BD620(void)
     D_003E8554 = (D_002E7040.v_1B8 << 16) | 0x4800004DU;
     D_003E8558 = D_003E8550;
     D_003E855C = (D_002E7040.v_1B4 << 16) | 0x4800004DU;
-    D_00251E2C = func_13B5A0(0xFD31BD2CU);
+    {
+        struct GDE_Sound *resolved_sound = func_13B5A0(0xFD31BD2CU);
+        D_00251E2C = (int)resolved_sound;
+    }
 }

@@ -38,7 +38,7 @@ extern int func_0ABF08(int screen);
 extern unsigned int func_0C6150(void);
 extern unsigned int func_0C6160(void);
 extern void func_0C6428(int mode);
-extern void func_0C6648(int mode, char *text, char *first, char *second);
+extern void func_0C6648(int mode, const char *text, const char *first_option, const char *second_option);
 extern char *func_10F330(int text_id);
 
 void func_11E8A8(void)

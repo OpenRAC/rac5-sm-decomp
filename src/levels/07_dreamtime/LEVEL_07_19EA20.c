@@ -11,17 +11,17 @@ extern Obj *D_0021D098[1];
 extern Obj *D_0021D09C[1];
 
 extern int func_103480(unsigned int id);
-extern int func_12D068(unsigned int value);
+extern struct GDE_Sound *func_12D068(unsigned int value);
 
 void func_19EA20(void)
 {
     D_003AC7A0 = func_103480((D_002AD778 << 16) | 0xA00030C1u);
-    D_0021D098[0] = (Obj *)func_12D068(0xACE4C23Bu);
+    D_0021D098[0] = (Obj *)((int)func_12D068(0xACE4C23Bu));
     if (D_0021D098[0] != 0) {
         D_0021D098[0]->f1C = 100000.0f;
         D_0021D098[0]->f18 = 100000.0f;
     }
-    D_0021D09C[0] = (Obj *)func_12D068(0x0439DD69u);
+    D_0021D09C[0] = (Obj *)((int)func_12D068(0x0439DD69u));
     if (D_0021D09C[0] != 0) {
         D_0021D09C[0]->f1C = 100000.0f;
         D_0021D09C[0]->f18 = 100000.0f;
