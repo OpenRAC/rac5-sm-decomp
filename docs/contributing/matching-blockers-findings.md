@@ -197,7 +197,7 @@ materialisation **before** the call, in a callee-saved register, as the retail d
 **Boot camera unit, 14 November 2026.** The same remedy applies to the boot's current-camera
 pointer at `0x01EDE330`: declared as the single member of a record, it is reloaded after every
 member store, float stores included, as retail does. With it
-[`CAMERA_PreUpdate`](../../nonmatching/boot/CAMERA_PreUpdate__Fv.c) (114 to 144 of 144 bytes) and
+[`CAMERA_PreUpdate`](../../src/boot/CAMERA_PreUpdate__Fv.c) (114 to 144 of 144 bytes) and
 [`CAMERA_Update`](../../nonmatching/boot/CAMERA_Update__Fv.c) (255 to 444 of 444) are exact local
 witnesses under the rebuilt default route and `gnu-ee-trial`, and
 [`CAMERA_Reset`](../../nonmatching/boot/CAMERA_Reset__Fv.c) and
@@ -3593,7 +3593,7 @@ exact load bytes and the full 856,120-byte ELF exact. The 820 accepted
 bodies stayed unchanged. This used unpinned tools; temporary metadata
 and flags were restored after archiving and no body was promoted.
 
-[`Quat_ConvertToMatrixInternal<MATRIX4>`](../../nonmatching/boot/Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v.c)
+[`Quat_ConvertToMatrixInternal<MATRIX4>`](../../src/boot/Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v.c)
 is now a **local exact candidate, 15 November 2026**. Adapting the explicit
 nine-product order and input snapshot already accepted in
 [`LEVEL_06_119B10.c`](../../src/levels/shared/LEVEL_06_119B10.c), with its
@@ -4725,3 +4725,14 @@ with corrected declarations recompile to the same complete object bytes.
 These are additional placements of shapes already represented in USA.
 [Word test](../../src/levels/shared/LEVEL_02_03EB90.c) and
 [guarded store](../../src/levels/15_giant_clank_metalis/LEVEL_15_0AA950.c).
+
+### Boot placements of three matched USA level routines
+
+The camera pre-update loop, quaternion conversion with the MATRIX4 stride,
+and WAD signature lookup keep the previously reviewed boot witnesses
+released for maintainer review by Linkinito. Their return boundaries,
+direct entries and relevant call contracts agree with the USA boot. The
+quaternion and WAD entries end before separately owned initializer code.
+The pinned complete ELF rebuild verifies the three unchanged C objects at
+their boot addresses. The same roles already have accepted level coverage,
+so these placements add boot coverage without a second identity.

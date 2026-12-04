@@ -34,6 +34,9 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "CAMERA_PreUpdate__Fv",
+    "Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v",
+    "WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER",
     "VRAM_RenderTo__FP12RenderTargetUi",
     "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
     "TJZIP_ParseDictionaryCode__FPPUcT0PUi",

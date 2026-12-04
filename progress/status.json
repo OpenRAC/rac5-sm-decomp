@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2920,
-    "accepted_c_bytes": 168712,
+    "accepted_c_bytes": 169232,
     "accepted_functions": [
       "_exit",
       "MEMCARD_Idle__Fv",
@@ -128,6 +128,7 @@
       "func_1E685D8",
       "_GLOBAL_$I$MCP_mcpfont.cpp9Icaaa",
       "CAMERA_Init__Fv",
+      "CAMERA_PreUpdate__Fv",
       "CAMERA_SetCurrentCamera__FUi",
       "CAMERA_SetSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv",
       "CAMERA_GetDisplayMatrix__Fv",
@@ -213,6 +214,7 @@
       "VFPU_Slerp__FP4QUATPC4QUATT1f",
       "Quat_ConvertToMatrix__FP7MATRIX4PC4QUAT",
       "VFPU_Quat_ConvertToMatrix__FP7MATRIX4PC4QUAT",
+      "Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v",
       "func_1E77FB8",
       "_GLOBAL_$I$SHARED_Math_quat.cppsFcaaa",
       "DRAW_Reset__Fv",
@@ -404,6 +406,7 @@
       "WAD_Load__FPCcP10WAD_HEADER",
       "WAD_NextAssetByType__FP15WAD_FILE_HEADER",
       "WAD_FindAssetsByType__F14WAD_ASSET_TYPEP10WAD_HEADER",
+      "WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER",
       "func_1E8D228",
       "_GLOBAL_$I$SHARED_WAD_wadLoad.cppKFbaaa",
       "SIG_CalcSignature__FPCci",
@@ -1127,7 +1130,7 @@
       "sn_reg_frame",
       "sn_dereg_frame"
     ],
-    "scoped_code_percent": 33.81679695
+    "scoped_code_percent": 33.92102626
   },
   "levels": {
     "placements": [
@@ -1507,8 +1510,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1117,
-      "counted_bytes": 168712,
+      "counted_matches": 1120,
+      "counted_bytes": 169232,
       "accepted_functions": [
         "_exit",
         "MEMCARD_Idle__Fv",
@@ -1629,6 +1632,7 @@
         "func_1E685D8",
         "_GLOBAL_$I$MCP_mcpfont.cpp9Icaaa",
         "CAMERA_Init__Fv",
+        "CAMERA_PreUpdate__Fv",
         "CAMERA_SetCurrentCamera__FUi",
         "CAMERA_SetSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv",
         "CAMERA_GetDisplayMatrix__Fv",
@@ -1714,6 +1718,7 @@
         "VFPU_Slerp__FP4QUATPC4QUATT1f",
         "Quat_ConvertToMatrix__FP7MATRIX4PC4QUAT",
         "VFPU_Quat_ConvertToMatrix__FP7MATRIX4PC4QUAT",
+        "Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v",
         "func_1E77FB8",
         "_GLOBAL_$I$SHARED_Math_quat.cppsFcaaa",
         "DRAW_Reset__Fv",
@@ -1905,6 +1910,7 @@
         "WAD_Load__FPCcP10WAD_HEADER",
         "WAD_NextAssetByType__FP15WAD_FILE_HEADER",
         "WAD_FindAssetsByType__F14WAD_ASSET_TYPEP10WAD_HEADER",
+        "WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER",
         "func_1E8D228",
         "_GLOBAL_$I$SHARED_WAD_wadLoad.cppKFbaaa",
         "SIG_CalcSignature__FPCci",
@@ -2984,11 +2990,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "05544c807c0c91722a62ff0c2f1a4ae4aeeb35c95b532a5059927036b511b836",
+    "compiler_profile": "d1747a3e81a15836006d7fe30b53fff797f20c6b60e8a7c6d18b7edc977febba",
     "per_source_cflags": "6316519421970796273727bc6e035f0a4b426da3f7371807705769a59cad64b1",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "f47703b11e1f6334956bd60233b9e2120ed549e99484dfb2cb4d3d963a7d331d",
+    "accepted_boot_c_sources_lf": "82c6eaebb9a35ec59e1dc07d086b5d280872bf4e94363a69aba327dd68ae524a",
     "level_compiler_profile": "731b54d4e6f2fab94c46b2b5ef6c9b8d8b7f754c9c2d5aad5ad05cdf11d17a2d",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",
