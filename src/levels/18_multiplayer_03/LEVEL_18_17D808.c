@@ -24,7 +24,7 @@ typedef struct {
     unsigned short st_100;
 } Player;
 
-extern Player *func_111AA0(unsigned int i);
+extern void *func_111AA0(int index);
 extern int func_1134D0(Player *p);
 extern void func_036608(Player *p);
 extern Obj *func_000E40(void);

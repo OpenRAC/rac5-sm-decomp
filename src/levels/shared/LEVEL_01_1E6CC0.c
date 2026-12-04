@@ -1,5 +1,5 @@
 /* LEVEL_01:0x1E6CC0 -- derives scaled deltas, an inverse range factor and unpacked alpha from raw fields. */
-typedef struct {
+typedef struct TextureEffect {
     float f0, f1, f2, f3, f4, f5, f6;
     unsigned packed;
     char pad20[0x2C - 0x20];
@@ -8,9 +8,11 @@ typedef struct {
     float o48, o4C;
 } S;
 
-void func_1E6CC0(S *s)
+void func_1E6CC0(S *s, unsigned int texture)
 {
     float t;
+
+    (void)texture;
     s->o34 = (s->f1 - s->f0) * 4.656612873077393e-10f;
     s->o38 = (s->f3 - s->f2) * 4.656612873077393e-10f;
     s->o3C = s->f5 - s->f6;

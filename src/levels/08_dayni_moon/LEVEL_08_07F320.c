@@ -12,8 +12,10 @@ typedef struct {
     float fC;
 } Params07A7A0;
 
+struct Effect;
+
 typedef struct {
-    void (*fn)(void);
+    void (*fn)(struct Effect *);
     char pad4[4];
     int p8;
     Vec07A7A0 pos;
@@ -27,7 +29,7 @@ typedef struct {
 
 extern unsigned short D_002E7074;
 extern Fx07A7A0 *func_09BAE8(int a, int b, int c, int d);
-extern void func_07F5F0(void);
+extern void func_07F5F0(struct Effect *effect);
 
 static inline void scale3(Vec07A7A0 *d, Vec07A7A0 *s, float k)
 {

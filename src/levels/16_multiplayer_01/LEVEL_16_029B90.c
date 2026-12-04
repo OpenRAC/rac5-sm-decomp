@@ -35,7 +35,7 @@ extern Menu D_001E06B0;
 extern Set D_001C2318[];
 extern unsigned char D_001A208C;
 extern unsigned char D_001A208D;
-extern void *D_001A2090[1];
+extern struct GDE_Sound *D_001A2090[1];
 extern unsigned int D_001A1AE4;
 extern int D_001E4188;
 extern char g_RENDEREFFECT_SWIRLY_Active;
@@ -46,7 +46,7 @@ extern int func_02A4F0(Menu *m, int a, int b);
 extern void func_0211E8(void *p, int a, int b, int c);
 extern void func_02A0A8(unsigned int a, int b, int c);
 extern void func_018B98(int a, int b);
-extern void SND_PlayPositionalSound(void *snd, float *pos, float f12, void *out, unsigned int id)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 
 void func_029B90(int a)

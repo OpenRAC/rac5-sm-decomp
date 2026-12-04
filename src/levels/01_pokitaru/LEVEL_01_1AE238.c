@@ -1,7 +1,7 @@
 /* LEVEL_01:0x1AE238 -- starts the object's effect with unit scale from the record behind it. */
 typedef struct Rec {
     char pad0[0x24];
-    int w24;
+    const void *parameters;
 } Rec;
 
 typedef struct Obj {
@@ -9,9 +9,9 @@ typedef struct Obj {
     Rec *rec;
 } Obj;
 
-extern void func_1CFF28(Obj *o, Rec *rec, int value, float scale);
+extern int func_1CFF28(void *object, void *state, const void *parameters, float scale);
 
 void func_1AE238(Obj *o)
 {
-    func_1CFF28(o, o->rec, o->rec->w24, 1.0f);
+    func_1CFF28(o, o->rec, o->rec->parameters, 1.0f);
 }

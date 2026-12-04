@@ -16,8 +16,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from boot_c_campaign import (ACCEPTED_SOURCES, REPLACEMENTS, ROOT, source_path,
+from boot_c_campaign import (ACCEPTED_SOURCES, LINKER_SYMBOLS, REPLACEMENTS, ROOT, source_path,
                              validate_replacements)
+from boot_assembly import TEXT_SIZE, TEXT_START
 from c_source_policy import require_c_source
 
 CATALOGUE = ROOT / "config/boot/witness_boundaries.tsv"
@@ -37,9 +38,13 @@ def input_fingerprint() -> str:
         "profile_sha256": _sha(PROFILE.read_bytes()),
         "cflags_sha256": _sha(CFLAGS.read_bytes()),
         "catalogue_sha256": _sha(CATALOGUE.read_bytes()),
+        "linker_symbols": LINKER_SYMBOLS,
         "owners": [
             {"name": item.name, "start": item.start, "end": item.end,
              "source_pin": item.source_sha256, "object_pin": item.object_sha256,
+             "terminal_jump": item.terminal_jump,
+             "terminal_call": item.terminal_call,
+             "terminal_handler": item.terminal_handler,
              "source_sha256": _sha(source_path(item.name).read_bytes()),
              "source_location": source_path(item.name).relative_to(ROOT).as_posix()}
             for item in REPLACEMENTS
@@ -82,10 +87,19 @@ def verified_linker_alignment(row: dict, owner_end: int) -> bool:
     gap as compiled C and does not replace semantic boundary review.
     """
     padding = row["zero_padding_bytes"]
+    expected = 0 if owner_end == TEXT_START + TEXT_SIZE else (-row["body_end"]) % 8
     return (padding in (0, 4)
             and row["body_end"] + padding == owner_end
             and row["next_label"] == owner_end
-            and padding == (-row["body_end"]) % 8)
+            and padding == expected)
+
+
+def reviewed_exit(row: dict, owner) -> bool:
+    if owner.terminal_call is not None or owner.terminal_handler is not None:
+        return row["symbol"] == owner.name and row["exit"] == "call"
+    if owner.terminal_jump is None:
+        return row["exit"] == "jr_ra"
+    return row["symbol"] == owner.name and row["exit"] == "jump"
 
 
 def gate_state(gate: dict | None, fingerprint: str,
@@ -147,7 +161,7 @@ def audit(gate: dict | None = None) -> dict:
                 reasons.append("body_or_padding_outside_owner")
             if not verified_linker_alignment(row, owner.end):
                 reasons.append("padding_needs_boundary_review")
-            if row["exit"] != "jr_ra":
+            if not reviewed_exit(row, owner):
                 reasons.append("exit_needs_flow_review")
         if state != "current_exact":
             reasons.append(f"complete_gate_{state}")

@@ -3,7 +3,7 @@ extern int D_00200CE4;
 extern char D_0032BEB8[];
 extern int func_001324B0(int);
 extern int func_001336F8(void);
-extern void func_000D6F50(int, int, int, int);
+extern void func_000D6F50(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_000D6F88(int);
 extern int sprintf(char *buf, const char *fmt, int value);
 
@@ -21,12 +21,12 @@ void func_0C94D8(void)
         sprintf(buf, (char *)b, a);
         a = func_001324B0(0x30A);
         b = func_001324B0(0x218);
-        func_000D6F50(3, (int)buf, a, b);
+        func_000D6F50(3, (const char *)buf, (const char *)a, (const char *)b);
         func_000D6F88(10);
     } else {
         a = func_001324B0(0x214);
         b = func_001324B0(0x30B);
         c = func_001324B0(0x218);
-        func_000D6F50(3, a, b, c);
+        func_000D6F50(3, (const char *)a, (const char *)b, (const char *)c);
     }
 }

@@ -56,7 +56,7 @@ extern void func_06F370(float a, float b, int c, int d, int e, int f);
 extern void func_15C9B8(char *o);
 extern void func_1156F8(int index, int value);
 extern void func_000D58(int index, int a, int b);
-extern void SND_PlayPositionalSound(void *snd, float *pos, float f12, void *out, unsigned int id)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 
 static __inline__ void Copy3(Vec3 *d, Vec3 *s)

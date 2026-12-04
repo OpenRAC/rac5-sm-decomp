@@ -1,16 +1,29 @@
 /* LEVEL_01:0x0DC828 -- spawns a random number of particles whose directions are drawn from the given angle range. */
 
-struct Range_0DC828 {
+typedef struct ParticleRecord {
     int lo;
     int hi;
     float a_lo;
     float a_hi;
-};
+    int w10;
+    int w14;
+    float f18;
+    float f1C;
+    float f20;
+    float f24;
+    float f28;
+    float f2C;
+    float f30;
+    float f34;
+    unsigned char b38;
+    unsigned char b39;
+    unsigned char b3A;
+} ParticleRecord;
 
 extern int rand(void);
 extern float cosf(float x);
 extern float sinf(float x);
-extern void func_0DC998(void *a0, float *a1, struct Range_0DC828 *a2, void *a3);
+extern void func_0DC998(const void *position, const void *direction, const ParticleRecord *particles, int context);
 
 static __inline__ float RandRange(float lo, float hi)
 {
@@ -19,7 +32,7 @@ static __inline__ float RandRange(float lo, float hi)
     return lo + range * ((float)rand() * (1.0f / 2147483648.0f));
 }
 
-void func_0DC828(void *obj, struct Range_0DC828 *r, void *c)
+void func_0DC828(const void *position, const ParticleRecord *r, int context)
 {
     float dir[4];
     float theta;
@@ -43,6 +56,6 @@ void func_0DC828(void *obj, struct Range_0DC828 *r, void *c)
         dir[1] = sinf(theta);
         dir[2] = c1 * sinf(phi);
         dir[3] = 0.0f;
-        func_0DC998(obj, dir, r, c);
+        func_0DC998(position, dir, r, context);
     }
 }

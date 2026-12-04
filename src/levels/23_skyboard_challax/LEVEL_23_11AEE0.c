@@ -1,7 +1,11 @@
-extern void func_11B380(void);
-extern int SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(unsigned int, void (*)(void));
+typedef struct GDE_Sound GDE_Sound;
 
-int func_11AEE0(unsigned int value)
+typedef void *(*WadLookup)(int *, unsigned int, int, int);
+
+extern void *func_11B380(int *location, unsigned int signature, int type, int preference);
+extern void *SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(unsigned int id, WadLookup find);
+
+GDE_Sound *func_11AEE0(unsigned int signature)
 {
-    return SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(value, func_11B380);
+    return SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(signature, func_11B380);
 }

@@ -1,9 +1,9 @@
 extern char D_00220E40[];
-extern void func_0390C8(void *, long long, long long, long long,
-                        long long, long long);
+extern int func_0390C8(void *context, float duration, int effect, int mode,
+                       const float *position, const float *axis, void *object);
 
-void func_039890(long long first, long long second, long long third,
-                 long long fourth, long long fifth)
+int func_039890(float duration, int effect, int mode, const float *position,
+                const float *axis, void *object)
 {
-    func_0390C8(D_00220E40, first, second, third, fourth, fifth);
+    return func_0390C8(D_00220E40, duration, effect, mode, position, axis, object);
 }

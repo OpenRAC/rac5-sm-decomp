@@ -1,4 +1,4 @@
-/* LEVEL_19:0x0CA508 -- resets the record and flags it alive. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
     int f_00;
     int f_04;
@@ -8,12 +8,14 @@ typedef struct {
 
 extern Rec D_0027B828;
 
-void func_0CA508(int a0, int a1)
+void func_0CA508(int initialize, int priority)
 {
-    if (a1 == 0xFFFF && a0 != 0) {
-        D_0027B828.f_00 = 0;
-        D_0027B828.f_04 = 0;
-        D_0027B828.f_08 = 0;
-        D_0027B828.f_0C = 1.0f;
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
+            D_0027B828.f_00 = 0;
+            D_0027B828.f_04 = 0;
+            D_0027B828.f_08 = 0;
+            D_0027B828.f_0C = 1.0f;
+        }
     }
 }

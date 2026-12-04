@@ -2,7 +2,7 @@ typedef struct { int a; int b; int c; float d; } Rec;
 
 extern Rec D_0027F4F8;
 
-void func_0E7BA8(void *p, int q)
+void func_0E7BA8(int p, int q)
 {
     if (q == 0xFFFF && p != 0) {
         D_0027F4F8.a = 0;

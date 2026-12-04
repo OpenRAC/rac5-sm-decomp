@@ -13,13 +13,14 @@ typedef struct {
 } Obj;
 
 extern char *func_019740(void);
-extern int func_0810E8(void *p, char *value);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 
 int func_18B900(Obj *obj)
 {
     Inner *inner = obj->inner;
 
-    if (func_0810E8(inner->p54, func_019740()))
+    if (func_0810E8((const struct TriggerVolume *)inner->p54, (const float *)(func_019740())))
         return 9;
     return obj->state;
 }

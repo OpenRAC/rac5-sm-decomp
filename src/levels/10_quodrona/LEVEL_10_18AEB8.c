@@ -17,7 +17,7 @@ struct Obj {
 extern unsigned char *D_0020F9F4;
 extern int D_00223780;
 extern int D_0021145C;
-extern int func_127EC8(unsigned int value);
+extern struct GDE_Sound *func_127EC8(unsigned int value);
 
 int func_18AEB8(struct Obj *o)
 {
@@ -42,14 +42,32 @@ int func_18AEB8(struct Obj *o)
     rec = o->rec;
     rec->w8 = 0;
     if (D_00223780 == 1) {
-        rec->w4 = func_127EC8(0xBB0A8211u);
-        rec->w8 = func_127EC8(0xCB4B3756u);
+        {
+            struct GDE_Sound *resolved_sound = func_127EC8(0xBB0A8211u);
+            rec->w4 = (int)resolved_sound;
+        }
+        {
+            struct GDE_Sound *resolved_sound = func_127EC8(0xCB4B3756u);
+            rec->w8 = (int)resolved_sound;
+        }
     } else if (D_00223780 == 2) {
-        rec->w4 = func_127EC8(0x9E07166Eu);
-        rec->w8 = func_127EC8(0x436CFFFBu);
-        D_0021145C = func_127EC8(0x45A9B0E7u);
+        {
+            struct GDE_Sound *resolved_sound = func_127EC8(0x9E07166Eu);
+            rec->w4 = (int)resolved_sound;
+        }
+        {
+            struct GDE_Sound *resolved_sound = func_127EC8(0x436CFFFBu);
+            rec->w8 = (int)resolved_sound;
+        }
+        {
+            struct GDE_Sound *resolved_sound = func_127EC8(0x45A9B0E7u);
+            D_0021145C = (int)resolved_sound;
+        }
     } else {
-        rec->w4 = func_127EC8(0xE52F5FC1u);
+        {
+            struct GDE_Sound *resolved_sound = func_127EC8(0xE52F5FC1u);
+            rec->w4 = (int)resolved_sound;
+        }
     }
     if (rec->w4 == 0) {
         return 0;

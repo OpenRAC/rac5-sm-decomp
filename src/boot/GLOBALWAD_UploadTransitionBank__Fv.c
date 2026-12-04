@@ -19,7 +19,8 @@ extern void *WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(
     unsigned int signature, int type, void *header);
 extern int SND_FixupSoundSignaturesIOP__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADERb(
     unsigned int *data, void *buffer, void *callback, int flag);
-extern void GLOBALWAD_FindAssetsInWadBySignature__FP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID(void);
+extern void *GLOBALWAD_FindAssetsInWadBySignature__FP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID(
+    int *location, unsigned int signature, int type, int preference);
 
 int GLOBALWAD_UploadTransitionBank__Fv(void) {
     unsigned char *asset = WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER(

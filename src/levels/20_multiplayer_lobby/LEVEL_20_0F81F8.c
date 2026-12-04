@@ -11,7 +11,7 @@ typedef struct {
 
 extern Rec D_00206048;
 
-void func_0x0F81F8(void *a0, int a1)
+void func_0x0F81F8(int a0, int a1)
 {
     if (a1 != 0xFFFF) {
         return;

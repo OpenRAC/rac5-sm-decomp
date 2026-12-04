@@ -46,7 +46,8 @@ static __inline__ void Vec3_AddScaled(float *r, float *a, float *b, float k)
 extern Glob D_0024AA40;
 extern unsigned int D_002082B8[1];
 
-extern int func_086800(void *key, void *table);
+struct TriggerVolume;
+extern int func_086800(const struct TriggerVolume *volume, const float *point);
 extern void func_1AAEF0(Obj *a, float *p, Obj *b, float *v, float *d, int flag);
 
 void func_1AC590(Obj *o, Src *s, float *out)
@@ -92,7 +93,7 @@ void func_1AC590(Obj *o, Src *s, float *out)
     if (s->key == 0) {
         return;
     }
-    if (func_086800(s->key, g->sub) == 0) {
+    if (func_086800((const struct TriggerVolume *)s->key, (const float *)g->sub) == 0) {
         o->flags |= 0x400;
     } else if (on) {
         k = *(float *)(o->info->tab + o->sel * 0x34 + 0x28) + 0.2f;

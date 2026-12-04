@@ -140,6 +140,46 @@ def qualify(ctx, t):
     return base, cpp, cc1, assembler, as_flags, linker, pins
 
 
+def reviewed_bindings(ctx, target):
+    """Keep accepted placement roles stable during an isolated replay."""
+    gate = ctx.gate
+    tables = (
+        (gate.LOCAL_CALLS, gate.read_local_calls,
+         ("reference_control", "local_control")),
+        (gate.LOCAL_DATA, gate.read_local_data,
+         ("reference_control", "local_control")),
+    )
+    controls = set()
+    has_bindings = False
+    for path, _, fields in tables:
+        if not path.is_file():
+            continue
+        with path.open(encoding="utf-8", newline="") as file:
+            rows = csv.DictReader(
+                (line for line in file if not line.startswith("#")), delimiter="\t")
+            for row in rows:
+                if row["caller_source"] == target["source"]:
+                    has_bindings = True
+                    controls.update(row[field] for field in fields if row[field])
+    if not has_bindings:
+        return {}, {}, {}, {}
+
+    ends = gate.code_ends()
+    profile = json.loads(gate.PROFILE.read_text(encoding="utf-8"))
+    placements = gate.read_bodies(gate.BODIES, gate.BODY_SOURCES, gate.pinned_modules(),
+                                  ends, profile.get("extra_assemblers", {}))
+    source_pins = {row["source"]: row["source_sha256_lf"] for row in placements}
+    for source in controls:
+        if ctx.compiler.normalized_digest(ctx.repo / source) != source_pins[source]:
+            raise ValueError("Accepted local binding control source changed")
+    calls, data = (loader(path, placements, ctx.repo) for path, loader, _ in tables)
+    inputs = {path.relative_to(ctx.repo).as_posix(): sha(path) for path in (
+        gate.LOCAL_CALLS, gate.LOCAL_DATA, gate.BODIES, gate.BODY_SOURCES,
+        ctx.repo / "config/levels/code_intervals.tsv", gate.PROFILE,
+        ctx.repo / "tools/level_local_symbols.py", ctx.repo / "tools/level_c_gate.py")}
+    return calls, data, ends, inputs
+
+
 def compile_candidate(ctx, args):
     started = time.monotonic()
     t = target(ctx, args.function, args.source_key)
@@ -164,6 +204,7 @@ def compile_candidate(ctx, args):
                      stage, stage / 'assembler.log')
     obj = stage / (t['original'].stem + '.o')
     parsed = ctx.read_object(obj)
+    source_calls, source_data, code_ends, binding_inputs = reviewed_bindings(ctx, t)
     functions = ctx.gate.defined_functions(parsed)
     if functions.get(args.function, (None, None))[0] != 0:
         raise ValueError('Assigned function is not at object offset zero')
@@ -189,7 +230,13 @@ def compile_candidate(ctx, args):
             raise ValueError('Module hash differs from reviewed input')
         if p.get('body_sha256') and hashlib.sha256(retail).hexdigest() != p['body_sha256']:
             raise ValueError('Body hash differs from reviewed bounds')
-        mapping, _ = ctx.resolve_symbols(parsed, *ctx.gate.module_symbols(data))
+        imports, exports = ctx.gate.module_symbols(data)
+        if binding_inputs:
+            mapping, _ = ctx.gate.resolved_body_mapping(
+                dict(p, source=t["source"]), parsed, sha(obj), data, code_ends[p["module"]],
+                imports, exports, {}, source_calls=source_calls, source_data=source_data)
+        else:
+            mapping, _ = ctx.resolve_symbols(parsed, imports, exports)
         size_error = None
         try:
             text = ctx.gate.link_level_body(p, linked_obj, mapping, linker)
@@ -227,6 +274,7 @@ def compile_candidate(ctx, args):
         'assembler': t['assembler'], 'flags': flags, 'tool_pins': pins,
         'per_source_flags': t['extra_flags'],
         'source_policy_raw_and_preprocessed': True,
+        'local_binding_inputs': binding_inputs,
         'modules_catalog_sha256': sha(ctx.repo / 'config/levels/modules.tsv'),
         'placements': results, 'exact': all(r['exact'] for r in results),
         'accepted': False, 'qualification': 'isolated placements; full-program promotion not run',
@@ -251,6 +299,9 @@ def check_candidate(ctx, args):
     if sha(ctx.repo / 'config/levels/modules.tsv') != m['modules_catalog_sha256']:
         raise ValueError('Canonical module catalogue changed after measurement')
     current = target(ctx, args.function, str(ctx.repo / m['source_key']))
+    _, _, _, binding_inputs = reviewed_bindings(ctx, current)
+    if m.get("local_binding_inputs", {}) != binding_inputs:
+        raise ValueError("Reviewed placement bindings changed after measurement")
     base, cpp, _, _, _, _, pins = qualify(ctx, current)
     if {k: v['sha256'] for k, v in pins.items()} != {k: v['sha256'] for k, v in m['tool_pins'].items()}:
         raise ValueError('Qualified tools changed after measurement')

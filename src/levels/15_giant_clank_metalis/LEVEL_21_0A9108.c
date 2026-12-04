@@ -4,7 +4,7 @@ extern unsigned char D_00155848;
 extern unsigned char D_00155850;
 extern int func_0F1AC0(int a);
 extern int func_0F1378(int a);
-extern void func_0B7590(int a, int b, int c, int d);
+extern void func_0B7590(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0B75C8(int a);
 extern int func_0F1B70(void);
 extern int func_0F26B0(void);
@@ -20,7 +20,7 @@ extern int func_0B7A80(int key, int state, int arg);
 void func_0A9108(int *self)
 {
     if (func_0F1AC0(1) != 0) {
-        func_0B7590(0, func_0F1378(0xA5D), 0, 0);
+        func_0B7590(0, (const char *)(func_0F1378(0xA5D)), 0, 0);
         func_0B75C8(5);
         return;
     }

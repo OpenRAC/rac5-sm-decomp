@@ -3,7 +3,7 @@
 extern void func_113928(char *p);
 extern void func_112648(char *p);
 extern void func_113210(char *p);
-extern void func_11D580(char *rec, char *arg);
+extern void func_11D580(void *, void *);
 extern void func_13E970(char *p);
 extern char D_002F0A84[];
 extern char D_001702F0[];

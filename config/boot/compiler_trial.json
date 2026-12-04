@@ -11,23 +11,31 @@
     "src/boot/ANIM_SetAllComponentsDefault__FP16GDE_SkeletonInfo.c",
     "src/boot/ANIM_SwapJointMatrixBuffers__Fi.c",
     "src/boot/APP_Init__Fv.c",
+    "src/boot/AdjustDLISTSize__FUiPP6QWdataPUi.c",
     "src/boot/AllocTimerCounter.c",
     "src/boot/AllocateBufferCache__FUi.c",
     "src/boot/AlphaFunc__Q34scee3Psp2GuQ44scee3Psp2Gu13ETestFunctionUcUc.c",
+    "src/boot/Ascii2Sjis__FUc.c",
+    "src/boot/AsciiString2Sjis__FPUcPUs.c",
     "src/boot/BinkAudioDecompressClose.c",
     "src/boot/BinkOpenRAD_IOP.c",
     "src/boot/BinkSetMemory.c",
+    "src/boot/BinkSetSoundSystem.c",
+    "src/boot/BinkWait.c",
     "src/boot/BlendFunc__Q34scee3Psp2GuQ44scee3Psp2Gu15EBlendOperationQ44scee3Psp2Gu14EBlendFunctionT2UiUi.c",
     "src/boot/BufferCacheInUse__Fv.c",
     "src/boot/CAMERA_CommitToDisplay__Fv.c",
     "src/boot/CAMERA_GetDisplayMatrix__Fv.c",
     "src/boot/CAMERA_Init__Fv.c",
+    "src/boot/CAMERA_PreUpdate__Fv.c",
     "src/boot/CAMERA_SetCurrentCamera__FUi.c",
     "src/boot/CAMERA_SetFov__Ff.c",
     "src/boot/CAMERA_SetSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv.c",
     "src/boot/CAMERA_StoreThisFrameLastUpdatedFov__Fv.c",
     "src/boot/CB_ARRAY_Init__FP14tCB_ARRAY_DATA.c",
     "src/boot/CMD_ParseCommandLine__FiPPcPi.c",
+    "src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c",
+    "src/boot/ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage.c",
     "src/boot/ClearStencil__Q34scee3Psp2GuUc.c",
     "src/boot/ColorFunc__Q34scee3Psp2GuQ44scee3Psp2Gu13ETestFunctionUiUi.c",
     "src/boot/ColorMaterial__Q34scee3Psp2GuUi.c",
@@ -53,8 +61,11 @@
     "src/boot/DrawRenderTarget__FUiUiP12RenderTarget.c",
     "src/boot/DrawVLINE__FP6VLINES.c",
     "src/boot/Enable__Q34scee3Psp2GuQ44scee3Psp2Gu13EFunctionName.c",
+    "src/boot/ExpandBink.c",
+    "src/boot/ExpandBundleSizes.c",
     "src/boot/FOG_PreUpdate__Fv.c",
     "src/boot/FOG_SetProperties__FUiffUif.c",
+    "src/boot/FOG_Update__FUi.c",
     "src/boot/FastIDCT8x8.c",
     "src/boot/FastIDCT8x8d.c",
     "src/boot/FastMemCopy__FPvPCvUi.c",
@@ -63,13 +74,20 @@
     "src/boot/GCSPAR_StreckSetDragMotion__FRC4VEC3.c",
     "src/boot/GDEMESH_GetFreeMeshResourceHandle__Fv.c",
     "src/boot/GDEMESH_GetMesh__FUi.c",
+    "src/boot/GLOBALWAD_CopyAndFix__FP15WAD_FILE_HEADERRP15WAD_FILE_HEADERPvUiRUi.c",
+    "src/boot/GLOBALWAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPE.c",
     "src/boot/GLOBALWAD_FindAssetsByType__F14WAD_ASSET_TYPE.c",
+    "src/boot/GLOBALWAD_FindAssetsInWadBySignature__FP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID.c",
     "src/boot/GLOBALWAD_FindGlobalSound__FUi.c",
     "src/boot/GLOBALWAD_FindSound__FUi.c",
     "src/boot/GLOBALWAD_GetTransitionBankIndex__FP15WAD_FILE_HEADER.c",
     "src/boot/GLOBALWAD_GetTransitionBank__FUi.c",
+    "src/boot/GLOBALWAD_LoadPlayerWad__F13PlayerWadType.c",
+    "src/boot/GLOBALWAD_LoadTransitionWad__Fv.c",
+    "src/boot/GLOBALWAD_Load__Fv.c",
     "src/boot/GLOBALWAD_ReleasePlayerWad__Fv.c",
     "src/boot/GLOBALWAD_ReleaseTransitionBank__Fv.c",
+    "src/boot/GLOBALWAD_SplitWadToIOP__FP10WAD_HEADERPvUiRUi.c",
     "src/boot/GLOBALWAD_UploadTransitionBank__Fv.c",
     "src/boot/GetBufferCachePtr__Fv.c",
     "src/boot/GetCenterX__17HUD_BoundingBox16.c",
@@ -77,6 +95,7 @@
     "src/boot/GetWidth__17HUD_BoundingBox16.c",
     "src/boot/GlobalWad_ResetLoadedFlags__Fv.c",
     "src/boot/HEROSKIN_InitSinglePlayer__Fv.c",
+    "src/boot/HEROSKIN_Init__Fv.c",
     "src/boot/HEROSKIN_TermSinglePlayer__Fv.c",
     "src/boot/HIT_fclose__FPi.c",
     "src/boot/HIT_fopen_internal__FPCcT0.c",
@@ -94,14 +113,20 @@
     "src/boot/LIGHT_SetupLightsNearPoint__FPC4VEC314LIGHTING_MODELUiPC9NodeLight.c",
     "src/boot/LOADER_FindAssetsBySignature__FUi14WAD_ASSET_TYPE.c",
     "src/boot/LOADER_LoadTexture__FUi14WAD_ASSET_TYPE.c",
+    "src/boot/LoadExecPS2.c",
     "src/boot/LoadIdentity__Q34scee3Psp3Gumv.c",
     "src/boot/LoadMatrix__Q34scee3Psp3GumPC14ScePspFMatrix4.c",
     "src/boot/LoadMatrix__Q34scee3Psp3GumPC7MATRIX4.c",
     "src/boot/MATERIAL_Init__Fv.c",
+    "src/boot/MBOX_Create__FPCcUiPv.c",
+    "src/boot/MBOX_Poll__FiPP12HigMsgPacket.c",
+    "src/boot/MBOX_Receive__FiPP12HigMsgPacketPUi.c",
     "src/boot/MBOX_Send__FiP12HigMsgPacket.c",
     "src/boot/MCPFONT_FontStringLength__FPCc.c",
     "src/boot/MCPFONT_FontStringPixelLength__FPCc.c",
+    "src/boot/MCPFONT_FontStringPixelLength__FPCcUi.c",
     "src/boot/MCPFONT_GetFontPage__FUc.c",
+    "src/boot/MCPFONT_RegisterFontTextures__Fv.c",
     "src/boot/MCPFONT_SetColor__FUi.c",
     "src/boot/MCPHUD_UpdateViewTransform__FUiP11tHUD_OFFSET.c",
     "src/boot/MCPI_CreateMsgBoxes__Fv.c",
@@ -110,6 +135,7 @@
     "src/boot/MCPI_GetMyMsgBoxId__Fv.c",
     "src/boot/MCPI_GetTheirMsgBoxId__Fv.c",
     "src/boot/MCPI_HandleMessages__Fb.c",
+    "src/boot/MCPI_InitializeMcpGlobals__Fv.c",
     "src/boot/MCPI_PowerLock__Fv.c",
     "src/boot/MCPI_PowerUnlock__Fv.c",
     "src/boot/MCPI_ResetLoadProgress__Fv.c",
@@ -118,16 +144,26 @@
     "src/boot/MCPI_SetGameId__Fi.c",
     "src/boot/MCPI_SetMyMsgBoxId__Fi.c",
     "src/boot/MCPI_SetTheirMsgBoxId__Fi.c",
+    "src/boot/MCPTRANS_DREAM_Animate__Ff.c",
     "src/boot/MCPTRANS_DREAM_Init__Fb.c",
     "src/boot/MCPTRANS_DREAM_Shutdown__Fv.c",
+    "src/boot/MCPTRANS_DREAM_SpeckEmitterUpdate__Fv.c",
+    "src/boot/MCPTRANS_DREAM_StartSound__Fv.c",
+    "src/boot/MCPTRANS_DREAM_UpdateCamera__Ff.c",
     "src/boot/MCPTRANS_FALL_Animate__Ff.c",
     "src/boot/MCPTRANS_FALL_Init__Fb.c",
     "src/boot/MCPTRANS_FALL_Shutdown__Fv.c",
+    "src/boot/MCPTRANS_FALL_SpeckEmitterUpdate__Fv.c",
+    "src/boot/MCPTRANS_FALL_StartSound__Fv.c",
+    "src/boot/MCPTRANS_FALL_UpdateCamera__Ff.c",
     "src/boot/MCPTRANS_Fade_Init__Fv.c",
     "src/boot/MCPTRANS_GetLevel__Fv.c",
     "src/boot/MCPTRANS_IsComplete__Fv.c",
+    "src/boot/MCPTRANS_SHRINK_Animate__Ff.c",
     "src/boot/MCPTRANS_SHRINK_Init__Fb.c",
     "src/boot/MCPTRANS_SHRINK_Shutdown__Fv.c",
+    "src/boot/MCPTRANS_SHRINK_StartSound__Fv.c",
+    "src/boot/MCPTRANS_SHRINK_UpdateCamera__Ff.c",
     "src/boot/MCPTRANS_SetLanding__Fb.c",
     "src/boot/MCPTRANS_SetLevel__F16LEVEL_IDENTIFIER.c",
     "src/boot/MCPTRANS_SetPrevLevel__F16LEVEL_IDENTIFIER.c",
@@ -135,7 +171,9 @@
     "src/boot/MCPTRANS_Shutdown__Fv.c",
     "src/boot/MCPTRANS_TextTransition__Fv.c",
     "src/boot/MCP_DrawRectangleSimpleArea__FssssUi.c",
+    "src/boot/MCP_FontPrintWindowSetStructDefaults__FP20tFontPrintWindowDatassssUi.c",
     "src/boot/MCP_FontStringLength__FPCc.c",
+    "src/boot/MCP_FontStringPixelLength__FPCcUi.c",
     "src/boot/MCP_GetFontPage__FUc.c",
     "src/boot/MCP_GetState__Fv.c",
     "src/boot/MCP_HasLevelBeenSeen__FUi.c",
@@ -144,6 +182,7 @@
     "src/boot/MCP_StartLevelModule__Fv.c",
     "src/boot/MCP_StateSystemInit__Fv.c",
     "src/boot/MCP_UpdateCameraCB__FPfT014CameraSystemIDPv.c",
+    "src/boot/MCP_UpdateRCPMLoadState__Fi.c",
     "src/boot/MCP_Update__Fv.c",
     "src/boot/MC_SetError__Fi.c",
     "src/boot/MEMCARD_GetDanSkinUnlocked__Fv.c",
@@ -154,6 +193,8 @@
     "src/boot/MEMCARD_GetWriteHeaderOnlyModeStatus__Fv.c",
     "src/boot/MEMCARD_Idle__Fv.c",
     "src/boot/MEMCARD_InitStateNode__FP19tMEMCARD_STATE_NODE.c",
+    "src/boot/MEMCARD_ProcessClientRequests__Fv.c",
+    "src/boot/MEMCARD_Saving__Fv.c",
     "src/boot/MEMCARD_SetDanSkinUnlocked__FUi.c",
     "src/boot/MEMCARD_SetErrorIfWeStartedOperationFlow__Fv.c",
     "src/boot/MEMCARD_SetHardcoreModeBit__FUib.c",
@@ -171,10 +212,13 @@
     "src/boot/MEM_malloc__FUi12MEMAssetTypePcUi.c",
     "src/boot/MEM_malloc_uncached__FUi12MEMAssetTypePcUi.c",
     "src/boot/MEM_memalign__FUiUi12MEMAssetTypePcUi.c",
+    "src/boot/MODULE_LoadModule__FPCc.c",
+    "src/boot/MODULE_StartModule__FiiPCvi.c",
     "src/boot/MODULE_StopModule__FiiPCvPiT2.c",
     "src/boot/MODULE_UnloadModule__Fi.c",
     "src/boot/Material__Q34scee3Psp2GuUiUi.c",
     "src/boot/MatrixMode__Q34scee3Psp3GumQ44scee3Psp2Gu11EMatrixType.c",
+    "src/boot/Ortho__Q34scee3Psp3Gumffffff.c",
     "src/boot/PART_Init__Fv.c",
     "src/boot/PAR_ClearGroup__FP9PAR_Group.c",
     "src/boot/PAR_CreateGroup__FP9PAR_Groupi13PAR_BlockMode.c",
@@ -183,13 +227,20 @@
     "src/boot/PAR_Emit__FPiP9PAR_Groupi.c",
     "src/boot/PAR_Emit__FPiii.c",
     "src/boot/PAR_Init__Fv.c",
+    "src/boot/PAR_PostInit__Fv.c",
     "src/boot/PAR_ReserveMemory__Fi.c",
+    "src/boot/PAR_Reset__Fv.c",
     "src/boot/PAR_UnitDestroy__FPv.c",
     "src/boot/PLATSYS_HIGSYS_TranslateLanguageCommonParam__FUi.c",
+    "src/boot/PS2HEAP_Free__FPv.c",
+    "src/boot/PS2HEAP_Malloc__FUi.c",
     "src/boot/PS2HEAP_MaxFreeMemSize__Fv.c",
     "src/boot/PS2HEAP_TotalFreeMemSize__Fv.c",
+    "src/boot/Perspective__Q34scee3Psp3Gumffff.c",
     "src/boot/PopMatrix__Q34scee3Psp3Gumv.c",
     "src/boot/PushMatrix__Q34scee3Psp3Gumv.c",
+    "src/boot/Push__t5Stack2Z19tMEMCARD_STATE_NODEUi8G19tMEMCARD_STATE_NODE.c",
+    "src/boot/Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v.c",
     "src/boot/Quat_ConvertToMatrix__FP7MATRIX4PC4QUAT.c",
     "src/boot/RADCB_allocate_handler.c",
     "src/boot/RADCB_idle_on_callbacks.c",
@@ -217,16 +268,24 @@
     "src/boot/RotateZ__Q34scee3Psp3Gumf.c",
     "src/boot/SIG_CalcSignature__FPCci.c",
     "src/boot/SND_AtracOpen__FPCc.c",
+    "src/boot/SND_ClearListenerData__Fv.c",
     "src/boot/SND_ConstructPositionalSound__FP14SND_PositionalP9GDE_SoundPP14SND_PositionalPC4VEC3bT4ffffffUc.c",
     "src/boot/SND_ContinueSoundsImmediate__Fv.c",
+    "src/boot/SND_CreatePositionalSound__FPP14SND_Positional.c",
     "src/boot/SND_DMAtoIOP__FPvT0Ui.c",
     "src/boot/SND_FadeATRACInstance__FP13ATRACInstanceff.c",
+    "src/boot/SND_FadeAllATRAC__Fff.c",
     "src/boot/SND_FadeAndStopATRACInstance__FP13ATRACInstanceff.c",
+    "src/boot/SND_FindVag__FPCc.c",
     "src/boot/SND_FixupSoundSignatures__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER.c",
+    "src/boot/SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER.c",
     "src/boot/SND_FlushAndSync__FUi.c",
     "src/boot/SND_GetGlobalMusicVolume__Fv.c",
     "src/boot/SND_GetNumPositionalSounds__Fv.c",
     "src/boot/SND_GetPositionalSoundAt__FUi.c",
+    "src/boot/SND_InitScream__Fv.c",
+    "src/boot/SND_Init__Fv.c",
+    "src/boot/SND_IsATRACPaused__FP13ATRACInstance.c",
     "src/boot/SND_IsATRACPlaying__FP13ATRACInstance.c",
     "src/boot/SND_IsATRACPlaying__FPCcPi.c",
     "src/boot/SND_IsAllAtracPaused__Fv.c",
@@ -238,6 +297,10 @@
     "src/boot/SND_PausePositionalSound__FP14SND_Positionalb.c",
     "src/boot/SND_PausePositionalSounds__Fb.c",
     "src/boot/SND_PauseSoundsImmediate__Fv.c",
+    "src/boot/SND_PlayATRAC__FPCcPifb.c",
+    "src/boot/SND_PlayPositionalSound__FP14SND_PositionalUi.c",
+    "src/boot/SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi.c",
+    "src/boot/SND_Play__FP9GDE_SoundffPP14SND_PositionalUi.c",
     "src/boot/SND_ResetSoundTimeStamps__FPUi.c",
     "src/boot/SND_SetGlobalMusicVolume__Ff.c",
     "src/boot/SND_SetGlobalSoundRegister__FUiScUi.c",
@@ -249,9 +312,12 @@
     "src/boot/SND_StopAllATRAC__Fv.c",
     "src/boot/SND_StopPositionalSound__FP14SND_Positionalb.c",
     "src/boot/SND_StopSoundThread__Fv.c",
+    "src/boot/SND_StopSoundsImmediate__Fb.c",
     "src/boot/SND_UnlockPositionalArray__Fv.c",
+    "src/boot/SND_UpdateATRAC__Fv.c",
     "src/boot/SND_UpdateStandard__Fv.c",
     "src/boot/SND_Update__FPC7MATRIX4N30.c",
+    "src/boot/SND_Update__FPC7MATRIX4T0.c",
     "src/boot/STAT_BeginFrame__Fv.c",
     "src/boot/STAT_CPU_DONE__Fv.c",
     "src/boot/STAT_EndFrame__Fv.c",
@@ -271,10 +337,15 @@
     "src/boot/SetMatrixStack__Q34scee3Psp3GumP14ScePspFMatrix4UiUiUiUiUiUi.c",
     "src/boot/SetMatrix__Q34scee3Psp2GuQ44scee3Psp2Gu11EMatrixTypePC14ScePspFMatrix4.c",
     "src/boot/SetMirroring__Q34scee3Psp3Gumb.c",
+    "src/boot/SetT2_COMP.c",
+    "src/boot/SetT2_COUNT.c",
+    "src/boot/SetT2_MODE.c",
     "src/boot/SetTimerAlarm.c",
     "src/boot/SetTimerHandler.c",
     "src/boot/ShrinkBeam_RegisterSystems__Fv.c",
     "src/boot/Signal__Q34scee3Psp2GuUs.c",
+    "src/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c",
+    "src/boot/SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage.c",
     "src/boot/SpiralSphere_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/Spiral_CreateGroup__FP12Spiral_Groupi.c",
     "src/boot/Spiral_Stop__FP12Spiral_Group.c",
@@ -284,22 +355,28 @@
     "src/boot/StoreMatrix__Q34scee3Psp3GumP14ScePspFMatrix4.c",
     "src/boot/TEXMGR_GetHeight__FUi.c",
     "src/boot/TEXMGR_GetWidth__FUi.c",
+    "src/boot/TEXMGR_Initialize__Fv.c",
     "src/boot/TEXMGR_LoadTextureFromMemory__FPCUcUibN22P29tTEXMGR_ALPHA_COLOR_TOLERANCE.c",
     "src/boot/TEXMGR_LoadTexture__FP15WAD_FILE_HEADER.c",
     "src/boot/TEXMGR_Soil__Fv.c",
     "src/boot/TEXMGR_SwizzleTexture__FP13SceGimPicture.c",
+    "src/boot/TJZIP_Decompress__FPUcT0UiPUiT0PFPUc_PUc.c",
     "src/boot/TJZIP_ParseRawDataBlock__FPPUcT0PUi.c",
     "src/boot/TexFilter__Q34scee3Psp2GuQ44scee3Psp2Gu18ETextureFilterModeT1.c",
     "src/boot/TexFunc__Q34scee3Psp2GuQ44scee3Psp2Gu16ETextureFunctionQ44scee3Psp2Gu22ETextureColorComponent.c",
     "src/boot/TexOffset__Q34scee3Psp2Guff.c",
+    "src/boot/TexPerspective__Q34scee3Psp3Gumffffff.c",
     "src/boot/TexScale__Q34scee3Psp2Guff.c",
     "src/boot/TexWrap__Q34scee3Psp2GuQ44scee3Psp2Gu16ETextureWrapModeT1.c",
     "src/boot/TimerUSec2BusClock.c",
     "src/boot/Translate__Q34scee3Psp3GumPC14ScePspFVector3.c",
     "src/boot/UMD_Deinit__Fv.c",
+    "src/boot/UMD_ExpandFilename__FPcUiPCcb.c",
     "src/boot/UMD_Init__Fv.c",
     "src/boot/UMD_checkState__Fb.c",
+    "src/boot/UTIL_GS_WRITE_FIFO__FP11DLIB_GIFTAG.c",
     "src/boot/UTIL_SetupTextureState__Fv.c",
+    "src/boot/UpdateBufferCacheState__Fv.c",
     "src/boot/UpdateMatrix__Q34scee3Psp3Gumv.c",
     "src/boot/VEC_ConstructRotZMat3__FP7MATRIX3f.c",
     "src/boot/VEC_MakeMat3FromYawPitch__FP7MATRIX3ff.c",
@@ -314,8 +391,11 @@
     "src/boot/VEC_SetVec3__FP4VEC3fff.c",
     "src/boot/VFPU_Quat_ConvertToMatrix__FP7MATRIX4PC4QUAT.c",
     "src/boot/VFPU_Slerp__FP4QUATPC4QUATT1f.c",
+    "src/boot/VID_InitBink__Fv.c",
+    "src/boot/VRAM_Alloc__FUi12MEMAssetType.c",
     "src/boot/VRAM_GetOffset__FPiT0.c",
     "src/boot/VRAM_GetViewport__FPiN30.c",
+    "src/boot/VRAM_InitGraphics__Fv.c",
     "src/boot/VRAM_Initialize__Fv.c",
     "src/boot/VRAM_RenderFrom__FP12RenderTargetb.c",
     "src/boot/VRAM_SetOffset__Fii.c",
@@ -323,6 +403,8 @@
     "src/boot/VRAM_SwapFrameBuffers__Fb.c",
     "src/boot/VSync.c",
     "src/boot/VSync2.c",
+    "src/boot/WAD_DecompCallback__FPUc.c",
+    "src/boot/WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER.c",
     "src/boot/WAD_FindAssetsByType__F14WAD_ASSET_TYPEP10WAD_HEADER.c",
     "src/boot/WAD_Load__FPCcP10WAD_HEADER.c",
     "src/boot/WAD_Load__FPCcPP10WAD_HEADERPPUc.c",
@@ -409,6 +491,7 @@
     "src/boot/_GLOBAL_$I$particles_SkyboardTransExhaust.cppB0caaa.c",
     "src/boot/_GLOBAL_$I$particles_Spiral.cppjdbaaa.c",
     "src/boot/_InitAlarm.c",
+    "src/boot/_InitSys.c",
     "src/boot/__10bad_typeid.c",
     "src/boot/__13bad_exception.c",
     "src/boot/__14__si_type_infoPCcRC16__user_type_info.c",
@@ -418,6 +501,7 @@
     "src/boot/__8bad_cast.c",
     "src/boot/__9exception.c",
     "src/boot/__9type_infoPCc.c",
+    "src/boot/__assert.c",
     "src/boot/__cp_eh_info.c",
     "src/boot/__cp_exception_info.c",
     "src/boot/__cp_push_exception.c",
@@ -443,6 +527,7 @@
     "src/boot/__get_eh_table_language.c",
     "src/boot/__get_eh_table_version.c",
     "src/boot/__ieee754_acosf.c",
+    "src/boot/__ieee754_asinf.c",
     "src/boot/__ieee754_atan2f.c",
     "src/boot/__ieee754_expf.c",
     "src/boot/__ieee754_fmodf.c",
@@ -540,6 +625,7 @@
     "src/boot/_cleanup_r.c",
     "src/boot/_close_r.c",
     "src/boot/_d2b.c",
+    "src/boot/_exit.c",
     "src/boot/_fini.c",
     "src/boot/_free_r.c",
     "src/boot/_fstat_r.c",
@@ -568,9 +654,12 @@
     "src/boot/_tolower.c",
     "src/boot/_ulp.c",
     "src/boot/_write_r.c",
+    "src/boot/abort.c",
     "src/boot/acosf.c",
+    "src/boot/add_separators.c",
     "src/boot/asinf.c",
     "src/boot/asyncInit.c",
+    "src/boot/asyncPs2fioLseek.c",
     "src/boot/asyncPs2fioOpen.c",
     "src/boot/asyncPs2fioRead.c",
     "src/boot/atan2f.c",
@@ -603,6 +692,8 @@
     "src/boot/dlib_displist_qw__FP13DLIB_DISPLISTiP6QWdatai.c",
     "src/boot/dlib_displist_set_blend_state__FP13DLIB_DISPLISTUl.c",
     "src/boot/dlib_displist_set_tex_clamp__FP13DLIB_DISPLISTbT1.c",
+    "src/boot/dlib_displist_set_texture_state__FP13DLIB_DISPLISTiUlUlUlUl.c",
+    "src/boot/dlib_ms_screen_matrix__FPfiiiiii.c",
     "src/boot/dpadd.c",
     "src/boot/dpcmp.c",
     "src/boot/dpdiv.c",
@@ -611,6 +702,7 @@
     "src/boot/dptofp.c",
     "src/boot/dptoli.c",
     "src/boot/dptoul.c",
+    "src/boot/exit.c",
     "src/boot/expf.c",
     "src/boot/fabs.c",
     "src/boot/fabsf.c",
@@ -626,6 +718,139 @@
     "src/boot/fread.c",
     "src/boot/free.c",
     "src/boot/fstat.c",
+    "src/boot/func_01E636E0.c",
+    "src/boot/func_01E644B0.c",
+    "src/boot/func_01E647C0.c",
+    "src/boot/func_01E647F8.c",
+    "src/boot/func_01E64CE0.c",
+    "src/boot/func_01E65C28.c",
+    "src/boot/func_01E65F20.c",
+    "src/boot/func_01E66128.c",
+    "src/boot/func_01E66148.c",
+    "src/boot/func_01E66AC8.c",
+    "src/boot/func_01E66B28.c",
+    "src/boot/func_01E66BD8.c",
+    "src/boot/func_01E66C50.c",
+    "src/boot/func_01E66CB8.c",
+    "src/boot/func_01E66D18.c",
+    "src/boot/func_01E66F80.c",
+    "src/boot/func_01E67288.c",
+    "src/boot/func_01E6BEA8.c",
+    "src/boot/func_01E6C368.c",
+    "src/boot/func_01E70228.c",
+    "src/boot/func_01E72078.c",
+    "src/boot/func_01E73E28.c",
+    "src/boot/func_01E75228.c",
+    "src/boot/func_01E794A8.c",
+    "src/boot/func_01E7B818.c",
+    "src/boot/func_01E7B860.c",
+    "src/boot/func_01E7BD00.c",
+    "src/boot/func_01E81230.c",
+    "src/boot/func_01E86EA8.c",
+    "src/boot/func_01E8B098.c",
+    "src/boot/func_01E8DC50.c",
+    "src/boot/func_01E8E458.c",
+    "src/boot/func_01E8FDB8.c",
+    "src/boot/func_01E9AD00.c",
+    "src/boot/func_01E9AD58.c",
+    "src/boot/func_01E9AE08.c",
+    "src/boot/func_01E9B010.c",
+    "src/boot/func_01E9B0A8.c",
+    "src/boot/func_01E9B0C8.c",
+    "src/boot/func_01E9B150.c",
+    "src/boot/func_01E9B268.c",
+    "src/boot/func_01E9B340.c",
+    "src/boot/func_01E9B3E8.c",
+    "src/boot/func_01E9BA80.c",
+    "src/boot/func_01E9C530.c",
+    "src/boot/func_01E9CDB0.c",
+    "src/boot/func_01EA3E08.c",
+    "src/boot/func_01EB9760.c",
+    "src/boot/func_01EB9870.c",
+    "src/boot/func_01EB9A18.c",
+    "src/boot/func_01EB9D60.c",
+    "src/boot/func_01EB9E28.c",
+    "src/boot/func_01EB9F58.c",
+    "src/boot/func_01EBA0A8.c",
+    "src/boot/func_01EBA0E0.c",
+    "src/boot/func_01EBA218.c",
+    "src/boot/func_01EBA318.c",
+    "src/boot/func_01EBAF00.c",
+    "src/boot/func_01EBAF60.c",
+    "src/boot/func_01EBB118.c",
+    "src/boot/func_01EBB8C0.c",
+    "src/boot/func_01EBB920.c",
+    "src/boot/func_01EBB960.c",
+    "src/boot/func_01EBDB10.c",
+    "src/boot/func_01EBDBB0.c",
+    "src/boot/func_01EBDC90.c",
+    "src/boot/func_01EBEC68.c",
+    "src/boot/func_01EBECA8.c",
+    "src/boot/func_01EBECE8.c",
+    "src/boot/func_01EBED20.c",
+    "src/boot/func_01EBED60.c",
+    "src/boot/func_01EBFAB8.c",
+    "src/boot/func_01EBFB00.c",
+    "src/boot/func_01EBFBD8.c",
+    "src/boot/func_01EBFC88.c",
+    "src/boot/func_01EBFD88.c",
+    "src/boot/func_01EC1338.c",
+    "src/boot/func_01EC14C8.c",
+    "src/boot/func_01EC1998.c",
+    "src/boot/func_01EC1A20.c",
+    "src/boot/func_01EC2620.c",
+    "src/boot/func_01EC4F28.c",
+    "src/boot/func_01EC4FA8.c",
+    "src/boot/func_01EC5140.c",
+    "src/boot/func_01EC5CF8.c",
+    "src/boot/func_01ED1CD8.c",
+    "src/boot/func_01ED1D00.c",
+    "src/boot/func_01ED3310.c",
+    "src/boot/func_01ED3FF8.c",
+    "src/boot/func_01ED4018.c",
+    "src/boot/func_01ED4DE0.c",
+    "src/boot/func_01ED52F8.c",
+    "src/boot/func_01ED5350.c",
+    "src/boot/func_01ED5380.c",
+    "src/boot/func_01ED7F98.c",
+    "src/boot/func_01ED8028.c",
+    "src/boot/func_01ED8E00.c",
+    "src/boot/func_01ED9080.c",
+    "src/boot/func_01ED9668.c",
+    "src/boot/func_1E64A38.c",
+    "src/boot/func_1E65930.c",
+    "src/boot/func_1E65E48.c",
+    "src/boot/func_1E67648.c",
+    "src/boot/func_1E685D8.c",
+    "src/boot/func_1E68DD8.c",
+    "src/boot/func_1E6CDE8.c",
+    "src/boot/func_1E6D818.c",
+    "src/boot/func_1E6E288.c",
+    "src/boot/func_1E75450.c",
+    "src/boot/func_1E75600.c",
+    "src/boot/func_1E763F8.c",
+    "src/boot/func_1E77FB8.c",
+    "src/boot/func_1E7A200.c",
+    "src/boot/func_1E7BE58.c",
+    "src/boot/func_1E863A8.c",
+    "src/boot/func_1E86F30.c",
+    "src/boot/func_1E88A18.c",
+    "src/boot/func_1E89828.c",
+    "src/boot/func_1E8A2A0.c",
+    "src/boot/func_1E8A928.c",
+    "src/boot/func_1E8B108.c",
+    "src/boot/func_1E8D228.c",
+    "src/boot/func_1E8DB90.c",
+    "src/boot/func_1E8DCC0.c",
+    "src/boot/func_1E8E808.c",
+    "src/boot/func_1E8F918.c",
+    "src/boot/func_1E90A68.c",
+    "src/boot/func_1E92B40.c",
+    "src/boot/func_1E92DE8.c",
+    "src/boot/func_1E92E48.c",
+    "src/boot/func_1E92E98.c",
+    "src/boot/func_1E932D8.c",
+    "src/boot/func_1E94448.c",
     "src/boot/get_psm_from_pixel_mode__Fi.c",
     "src/boot/hddsvcGetFreeSpace.c",
     "src/boot/higIoClose__Fi.c",
@@ -644,15 +869,18 @@
     "src/boot/isnan.c",
     "src/boot/isnanf.c",
     "src/boot/itoa.c",
+    "src/boot/kernel_exit.c",
     "src/boot/kprintf.c",
     "src/boot/litodp.c",
     "src/boot/localeconv.c",
     "src/boot/logf.c",
     "src/boot/lseek.c",
+    "src/boot/main.c",
     "src/boot/malloc.c",
     "src/boot/matherr.c",
     "src/boot/memcard_busy.c",
     "src/boot/memcpyalpha.c",
+    "src/boot/moduleThreadContainer__FPv.c",
     "src/boot/name__C9type_info.c",
     "src/boot/popmalloc.c",
     "src/boot/popmalloctotal.c",
@@ -684,6 +912,7 @@
     "src/boot/ps2fioMountPartition.c",
     "src/boot/ps2fioOpen.c",
     "src/boot/ps2fioRead.c",
+    "src/boot/ps2fioReadFileToBuffer.c",
     "src/boot/ps2fioReadPartition.c",
     "src/boot/ps2fioRebootIop.c",
     "src/boot/ps2fioRegisterDevice.c",
@@ -699,9 +928,13 @@
     "src/boot/ps2fioWritePartition.c",
     "src/boot/qsort.c",
     "src/boot/radfree.c",
+    "src/boot/radfsqrt.c",
     "src/boot/radmalloc.c",
     "src/boot/rand.c",
+    "src/boot/rdft.c",
     "src/boot/read.c",
+    "src/boot/readTexPSMCT16__FiiiiiiPv.c",
+    "src/boot/readTexPSMCT32__FiiiiiiPv.c",
     "src/boot/rint.c",
     "src/boot/scalbn.c",
     "src/boot/scalbnf.c",
@@ -722,6 +955,7 @@
     "src/boot/sceDeci2Open.c",
     "src/boot/sceDeci2Poll.c",
     "src/boot/sceDeci2ReqSend.c",
+    "src/boot/sceDevctl.c",
     "src/boot/sceDisplayGetVcount__Fv.c",
     "src/boot/sceDisplayWaitVblankStart__Fv.c",
     "src/boot/sceDmaGetChan.c",
@@ -729,6 +963,7 @@
     "src/boot/sceDmaPutEnv.c",
     "src/boot/sceDmaReset.c",
     "src/boot/sceDmaSend.c",
+    "src/boot/sceDopen.c",
     "src/boot/sceDread.c",
     "src/boot/sceGetstat.c",
     "src/boot/sceGimPictureCheckFileHeader__FPCvi.c",
@@ -747,6 +982,7 @@
     "src/boot/sceGsSetDefDrawEnv.c",
     "src/boot/sceGsSyncV.c",
     "src/boot/sceGszbufaddr.c",
+    "src/boot/sceIoctl2.c",
     "src/boot/sceKernelGetSystemTimeLow__Fv.c",
     "src/boot/sceKernelMaxFreeMemSize__Fv.c",
     "src/boot/sceKernelTotalFreeMemSize__Fv.c",
@@ -758,6 +994,7 @@
     "src/boot/sceMcGetDir.c",
     "src/boot/sceMcGetInfo.c",
     "src/boot/sceMcGetSlotMax.c",
+    "src/boot/sceMcInit.c",
     "src/boot/sceMcMkdir.c",
     "src/boot/sceMcOpen.c",
     "src/boot/sceMcRead.c",
@@ -786,11 +1023,13 @@
     "src/boot/sceSifGetNextRequest.c",
     "src/boot/sceSifGetSreg.c",
     "src/boot/sceSifInitIopHeap.c",
+    "src/boot/sceSifInitRebootNotify.c",
     "src/boot/sceSifInitRpc.c",
     "src/boot/sceSifLoadModule.c",
     "src/boot/sceSifLoadModuleBuffer.c",
     "src/boot/sceSifLoadStartModule.c",
     "src/boot/sceSifRebootIop.c",
+    "src/boot/sceSifRegisterRpc.c",
     "src/boot/sceSifRemoveCmdHandler.c",
     "src/boot/sceSifRemoveRpc.c",
     "src/boot/sceSifRemoveRpcQueue.c",
@@ -799,6 +1038,7 @@
     "src/boot/sceSifSendCmd.c",
     "src/boot/sceSifSetCmdBuffer.c",
     "src/boot/sceSifSetDma.c",
+    "src/boot/sceSifSetRpcQueue.c",
     "src/boot/sceSifStopModule.c",
     "src/boot/sceSifSyncIop.c",
     "src/boot/sceSifUnloadModule.c",
@@ -813,6 +1053,7 @@
     "src/boot/sin.c",
     "src/boot/sinf.c",
     "src/boot/snDllCacheFlush.c",
+    "src/boot/snDllLoaded.c",
     "src/boot/sn_floor.c",
     "src/boot/sn_fmod.c",
     "src/boot/sn_log.c",
@@ -822,6 +1063,7 @@
     "src/boot/snd_ContinueSound.c",
     "src/boot/snd_FlushSoundCommands.c",
     "src/boot/snd_GetLastLoadError.c",
+    "src/boot/snd_GotReturns.c",
     "src/boot/snd_PauseAllSoundsInGroup.c",
     "src/boot/snd_PauseSound.c",
     "src/boot/snd_PlaySoundVolPanPMPB_CB.c",
@@ -831,6 +1073,7 @@
     "src/boot/snd_PrepareReturnBuffer.c",
     "src/boot/snd_ResolveBankXREFS.c",
     "src/boot/snd_SendCurrentBatch.c",
+    "src/boot/snd_SendIOPCommandAndWait.c",
     "src/boot/snd_SetMasterVolume.c",
     "src/boot/snd_SetPlaybackMode.c",
     "src/boot/snd_SetSFXGlobalReg.c",
@@ -864,7 +1107,20 @@
     "src/boot/vsnprintf.c",
     "src/boot/what__C9bad_alloc.c",
     "src/boot/what__C9exception.c",
-    "src/boot/write.c"
+    "src/boot/write.c",
+    "src/boot/writeTexPSMT4__FiiiiiiPv.c",
+    "src/boot/writeTexPSMT8__FiiiiiiPv.c",
+    "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c",
+    "src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c",
+    "src/levels/shared/TJZIP_ParseDictionaryCode__FPPUcT0PUi.c",
+    "src/levels/shared/VRAM_RenderTo__FP12RenderTargetUi.c",
+    "src/levels/shared/__default_terminate.c",
+    "src/levels/shared/__default_unexpected__Fv.c",
+    "src/levels/shared/func_01E7BBE0.c",
+    "src/levels/shared/sn_dereg_frame.c",
+    "src/levels/shared/sn_reg_frame.c",
+    "src/levels/shared/terminate__Fv.c",
+    "src/levels/shared/unexpected__Fv.c"
   ],
   "status": "qualified_boot_only",
   "scope": "SCUS_976.15 boot only",
@@ -1080,6 +1336,252 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-divpad-mulfeed": {
+      "id": "rac5-level-gnu-ee-trial-divpad-mulfeed",
+      "provenance": "The gnu-ee-trial-divpad compiler plus 0010-rac5-divpad-mulfeed.patch. After delay-slot scheduling, an adjacent single-precision multiply feeding the dividend uses one padding word. A label or another preceding operation retains the baseline pad. The profile is measured per source and selected only for the 140-byte field-of-view calculation.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0010-rac5-divpad-mulfeed.patch",
+        "sha256_lf": "d7cbe72b4b337c17a333fd5d04b012dd5907e269c79131726fb97e63db4c8fff"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "587541c4d1c5ef05dc0d3772b88d1a2b1781c0e4d6168136a2a8d6223baffabf"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-move-order": {
+      "id": "rac5-level-gnu-ee-trial-move-order",
+      "provenance": "The pinned GNU EE compiler sources plus 0011-rac5-gpr-move-order.patch. After reload the scheduler keeps an earlier general-register move ahead of an equally ranked single-precision load in the same ready block, after checking dependencies. The route is selected per source for the measured entry pose selectors.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0011-rac5-gpr-move-order.patch",
+        "sha256_lf": "c3e36cd82592f2a30756bd2dbcec4ce67f821d7aaf9a182f6206841805caeabe"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "988f02a2bfbf067566f36ed9570bf39583af64466df1f73904ae30e835e4ca00"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-static-arg-order": {
+      "id": "rac5-level-gnu-ee-trial-static-arg-order",
+      "provenance": "Pinned GNU EE sources with 0018-rac5-static-argument-order.patch. After reload, two equally ranked, independently ready outgoing SI arguments prefer the one that materializes a static address. Selected per source for the validated Metalis axis update.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0018-rac5-static-argument-order.patch",
+        "sha256_lf": "c61f0b6f7fc077a8133c48428f00dbd6adb9abf58df96316c7ba217f76f44e96"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "3d8f70f56d1a3485cf2e56118535ac9f4a920def126f3d02642018b9adb7e3b0"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-arg-clear": {
+      "id": "rac5-level-gnu-ee-trial-arg-clear",
+      "provenance": "The pinned GNU EE sources with 0012-rac5-arg-clear-delay.patch. On a one-slot call the backward scan can choose an adjacent argument clear over a self-add of another argument after checking resources and slot eligibility. The rule is selected for the measured Quodrona start-state dispatch.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0012-rac5-arg-clear-delay.patch",
+        "sha256_lf": "b62a832f1470d48fc33797c979ec1e00078cdd10978032f52c269b9567df6676"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "b1f68e28f3b9f636d46f2d63ba99a69480ea862aa74b3154a02d8aff70f12d15"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-p2align": {
+      "id": "rac5-level-gnu-ee-trial-p2align",
+      "provenance": "The public GNU EE archive with the existing pinned-chain patches 0000 and 0001. The assembler alignment probes from the combined-tree GCC configuration are retained. The compiler emits .p2align before loop bodies so a branch to an earlier entry label can preserve the retail padding. Measured for the four multiplayer targeting roles at sixteen USA placements. The build recipe emits this compiler with the gnu-ee-trial-p2align selector.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "c61f683e2d21be009d7013272bf86a1d6936549309996ba781de11917d2c608b",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "116a036e6c6a43ce4518bf5783f1563d21f4396a83e6fb65469d11e0cbdbc4f3",
+        "cc1": "cc1",
+        "cc1_sha256": "f4e10bb8b93cc67e6554a861a39fe196a3daea1acc47089d85cb90372dfba36d"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-divpad-loadfeed": {
+      "id": "rac5-level-gnu-ee-trial-divpad-loadfeed",
+      "provenance": "The gnu-ee-trial-divpad compiler plus 0013-rac5-divpad-loadfeed.patch. After delay-slot scheduling, a single-precision load that immediately produces the divisor uses one padding word. Other divisions retain the baseline padding. This profile was built with Debian GCC 12.2.0-14+deb12u1 and selected only for three measured projection setters of 52, 88, and 104 bytes.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0013-rac5-divpad-loadfeed.patch",
+        "sha256_lf": "a701aac9d268b7373150762e9eeb3166291e7dbad4d7d650ec692374d6255717"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "8a33a59b213cfbcaf89bbd62ddd18c43ada6a0e65d25cfce0097ca6e7f1eae0d"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-divpad-loadwriteback": {
+      "id": "rac5-level-gnu-ee-trial-divpad-loadwriteback",
+      "provenance": "The gnu-ee-trial-divpad-loadfeed compiler plus 0014-rac5-divpad-loadwriteback.patch. An adjacent single-precision divisor load uses no padding word when the division overwrites that divisor register. Other adjacent divisor loads use one padding word. This profile was built with Debian GCC 12.2.0-14+deb12u1 and is selected only for the 44-byte reciprocal pair.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0014-rac5-divpad-loadwriteback.patch",
+        "sha256_lf": "24b88379c559b95e88774f3cab596209bed05600c20c0b1dd49e93e6a10c95ff"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "1dec2173ca0dc4ce3c855100b1c59ccc64e696232275d7bd501d00f647d9364b"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "sdk991111sumstore": {
+      "id": "rac5-level-sdk991111sumstore",
+      "provenance": "Sony EE-GCC 2.9-ee-991111-01 from the pinned public SDK snapshot, built with Debian GCC 12.2.0-14+deb12u1 and the sumstore scheduling patch. After delay-slot scheduling, emit one padding word for the measured single-precision division fed by two additions separated by a store from an independent register. Selected only for the 144-byte triangle centroid.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4479e95b322c243fcb9e41a00ad196493e3ae18fc7a5624f64ca716262ad730b",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "52a8c9d942277cc9e12f37b79536096fd743bbdc62c7cddc68ed7da943ff4552",
+        "cc1": "cc1",
+        "cc1_sha256": "5cdb459294614fe9cc06e9a7c570dda19b15bf9f75b28ecd750e1aa0c50407e5"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      },
+      "patch": {
+        "path": "tools/compiler/patches/0015-rac5-sdk-sumstore-padding.patch",
+        "sha256_lf": "0eae94a785572b36f8472350daecc3fa1016918549386676481424f18de173e9"
+      }
+    },
+    "gnu-ee-trial-addu-inplace": {
+      "id": "rac5-level-gnu-ee-trial-addu-inplace",
+      "provenance": "The pinned GNU EE source plus 0016-rac5-addu-inplace.patch, rebuilt with Debian GCC 12.2.0-14+deb12u1. The R5900 register form of addsi3 places the old callee-saved destination first when it is the second source operand. The two operands are interchangeable. Selected only for four measured level sources.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0016-rac5-addu-inplace.patch",
+        "sha256_lf": "e7bdecf43410aaa76a3ab698c65066f9ee00ffe361dd991e920d3cda516d7ee8"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "21cc2822eed639044da582343742d57afb126c3bab96b4f6107a8037fefbb1b4"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-divpad-division-only": {
+      "id": "rac5-level-gnu-ee-trial-divpad-division-only",
+      "provenance": "The pinned gnu-ee-trial-divpad sources plus the project's division-only patch. The slot constraint and post-delay padding apply to plain single-precision division. Square root and reciprocal square root keep their ordinary slot behavior. The shared record consumer contains two unpadded square roots and a division preceded by two padding words at all seven USA placements. The same rule reproduces the movement-history update in all twenty numbered levels. This route is opt-in and built with tools/compiler/build_gnu_ee.sh.",
+      "status": "measured per source; level bodies only",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0017-rac5-divpad-division-only.patch",
+        "sha256_lf": "a19c2c6606772cb89f0d91d434d07185c9057765d64484cf588bd2ec94103d24"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "77caea64e40d4b8fa8e1e342928f0d4dffbd9caca0cf24f8d3c577a31a720daa"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
@@ -1217,7 +1719,88 @@
     ],
     "_d2b": [
       "729eddaa2d038baddf897a9c8c501d96a53b6443aa1179b194bacd474a522fbb"
+    ],
+    "LIGHT_Init__Fv": [
+      "b56a68aa0de719d411968e3abf4426cbd8a193fb59a6c59aa307970e959fbbdc"
+    ],
+    "MATERIAL_RegisterForUpdate__FP12Material_PS2": [
+      "a8ea01664987668e72abc888e8535dddbb924bf4a5a484bdc1fecc98e25e86f1"
+    ],
+    "_Balloc": [
+      "173d61eead430ea8ebc12caae2f52588a083fc3452a0fd94591fb2ce7f25eb5c"
+    ],
+    "__malloc_lock": [
+      "7a0537d0362f4fda73183a7b509a44f1675a72ac408d3108ed0b3bce00ff7c9f"
+    ],
+    "__sinit": [
+      "80246128103ffe647a49f516326ea20f8745e3b6b298e851ef34082985f27df2"
+    ],
+    "_close_r": [
+      "070c13f96e1e8d27d43838ce28e33529a3ca5b59340377bd83563b30651e4891"
+    ],
+    "_fstat_r": [
+      "200c6f89ecee967d2ff66d516e9d30573921b1c4405f3cb33497422ce5833266"
+    ],
+    "_fwalk": [
+      "34823a86dc2a5a7f7616c096e26012e6c5889e922e723c31374757febf7bddb1"
+    ],
+    "_lseek_r": [
+      "1d5938b51817ce5277f832dc119ae031bb31222595a372ebade06deee9fc4c1d"
+    ],
+    "_ratio": [
+      "406b5fe3fed57accadf77a6062c922c5e19dad868c6a01a4187c94f5bd01c005"
+    ],
+    "_read_r": [
+      "5b0406a908dbf49d8ad0864e25b00287ddbde83b0b7e18d9fc26a5abfca115dd"
+    ],
+    "_sbrk_r": [
+      "624a2520aad9a667d52c867cd6717ee34505ca7f8e8138adb4de53cde5b333b3"
+    ],
+    "_ulp": [
+      "a9cfa0e0b941d82a9629811cfc010694559abc21b5d5780aab45e0821a2fe7fa"
+    ],
+    "_write_r": [
+      "31420da69da799a54cd1a89ce77d6fdf770a16f8853257f312f7cb1f0af27b49"
+    ],
+    "asyncInit": [
+      "843fe43e2e393aef9e84f47d9c7a0e77c644ba9cc75d968fbd0726464a142cf3"
+    ],
+    "itoa": [
+      "afbd432c224290ed2c67b5bf92fd0f2cf204f9dccf0ca5e57260def668b2e188"
+    ],
+    "ps2fioAddSpaceToPartition": [
+      "f89c2129fa192dbe5eb70b4885367bf596f23ed85ca257871edd9c0b847273a5"
+    ],
+    "ps2fioClosePartition": [
+      "e6f090266a2c5f3f6fa118c125e4cf0b78df99e7ca1867d33a7401e770dd8a7e"
+    ],
+    "ps2fioCreatePartition": [
+      "bd4969301c7ebff867bd719e1262144e1c8408e69aaa081026a179604a89e2ad"
+    ],
+    "ps2fioFormatPartition": [
+      "8c92e3c7bd591679dfca7dd6e3dd3ea88f7545e425219035a2125e15d8ab4b7e"
+    ],
+    "ps2fioGetFreeSpaceInMount": [
+      "3003e39b88f75bdaacf5b70763c741e134f86e6635ccd11064d1ae0b721e0958"
+    ],
+    "ps2fioLoadModule": [
+      "72e08e8ee6e5ade9a2fb73d3d95b26f922354d0c5131767bcf9074434329a9cc"
+    ],
+    "ps2fioLoadStartModule": [
+      "5ab56394a433d8aaa474dd69c0bfb4b30c3558c97113a700fc04100b28fa10a1"
+    ],
+    "ps2fioMountPartition": [
+      "6e9837283dab4c0a8348812d69102113f07769b03f2c36663d23c69157a29652"
+    ],
+    "ps2fioRemovePartition": [
+      "f9a18586eb179fdcd2b9c7894da9168723c0295cbf58bc42771e407c2ff6ecb7"
+    ],
+    "snprintf": [
+      "110983abb816d75cd9b032e8b22fedf30d9139bfea460b2f3eb70b3a9bf1d22d"
+    ],
+    "strncasecmp": [
+      "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 983
+  "expected_objects": 1136
 }

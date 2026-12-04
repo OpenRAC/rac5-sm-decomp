@@ -1,6 +1,6 @@
 /* LEVEL_22:0x1063B8 -- bumps a 2-bit field in a byte register, returns 1 on success. */
 extern int func_105800(int *a, int *b);
-extern int func_021D98(int reg, int mask);
+extern int func_021D98(int offset, unsigned char mask);
 extern void func_021E10(int reg, int val, int mask);
 
 int func_1063B8(int a, int b)

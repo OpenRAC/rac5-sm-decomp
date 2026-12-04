@@ -1,12 +1,14 @@
-/* LEVEL_03:0x082B58 -- placement copy of LEVEL_01_082CD8.c: latches a one-time result word into a global, then stores it through the second argument when a status check passes. */
+/* LEVEL_03:0x082B58 -- placement copy of LEVEL_01_082CD8.c: latches a one-time sound lookup result into a global, then stores it through the second argument when a status check passes. */
+
+typedef struct GDE_Sound GDE_Sound;
 
 extern unsigned char D_0020E880;
-extern int D_0020E87C;
+extern GDE_Sound *D_0020E87C;
 
-int func_1282D0(int a0);
+GDE_Sound *func_1282D0(unsigned int signature);
 int func_0A2780(void);
 
-void func_082B58(int a0, int *a1)
+void func_082B58(int a0, GDE_Sound **a1)
 {
     if (D_0020E880 == 0) {
         D_0020E880 = 1;

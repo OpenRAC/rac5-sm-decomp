@@ -17,7 +17,7 @@ typedef struct {
 
 typedef struct {
     char pad00[0xDC];
-    void *hook;
+    void (*hook)(void *actor);
 } Obj;
 
 typedef struct {
@@ -31,7 +31,7 @@ typedef struct {
 extern void func_1CF728(void *a, Owner *o, int offset);
 extern void func_16F930(char *object, char *member, int value);
 extern void func_07CB58(Owner *o, float t, unsigned idx);
-extern void func_18DD38(void);
+extern void func_18DD38(void *actor);
 
 static __inline__ int Fix(int *p)
 {
@@ -80,6 +80,6 @@ int func_18DB98(Owner *o)
         func_07CB58(o, 0.0f, 6);
     }
     p->wC = 0;
-    o->obj->hook = (void *)func_18DD38;
+    o->obj->hook = func_18DD38;
     return 1;
 }

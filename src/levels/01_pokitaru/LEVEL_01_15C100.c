@@ -29,10 +29,11 @@ struct Obj {
 extern char D_0021E9C8[];
 
 extern void func_15D3D0(int *buf);
-extern int func_084708(void *p, int *buf);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern void func_01A2A0(float *v);
 extern int func_16CB60(int a, int b, char *c);
-extern void func_15C260(struct Obj *o, int a, int b);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 
 static __inline__ void SubVec(float *d, float *a, float *b)
 {
@@ -54,10 +55,10 @@ static __inline__ unsigned char IsNear(struct Obj *o)
         return 0;
     }
     func_15D3D0(buf);
-    if (func_084708(c->p_2C, buf) == 0) {
+    if (func_084708((const struct TriggerVolume *)c->p_2C, (const float *)buf) == 0) {
         return 0;
     }
-    if (c->p_48 != 0 && func_084708(c->p_48, buf) != 0) {
+    if (c->p_48 != 0 && func_084708((const struct TriggerVolume *)c->p_48, (const float *)buf) != 0) {
         return 0;
     }
     func_01A2A0(v);

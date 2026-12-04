@@ -3,7 +3,7 @@ extern int func_07CAB8(void *a0, int a1);
 extern int func_07CE40(void *a0);
 extern void func_07CB58(void *a0, float f12, int a1);
 extern int func_1CDDB8(void *a0, float f12, void *a1);
-extern void func_15C260(void *a0, unsigned int a1, int a2);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 
 void func_15B270(char *a0)
 {

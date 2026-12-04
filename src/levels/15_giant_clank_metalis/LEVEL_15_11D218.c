@@ -16,7 +16,7 @@ extern float sqrtf(float);
 extern int rand(void);
 extern float fabsf(float);
 extern void func_080488(Obj *, int);
-extern void func_11D580(Obj *, int);
+extern void func_11D580(void *, void *);
 extern void func_029980(void *, int, int, void *, float);
 extern void func_0294D8(void *, int, int);
 extern void func_0E6620(V3 *, float, float);
@@ -39,7 +39,7 @@ void func_11D218(Obj *o, V6 *v, int a2, int a3, V3 *t0, V3 *t1, float fa, float 
 {
     func_080488(o, (int)D_001709C8);
     o->a = *v;
-    func_11D580(o, a2);
+    func_11D580(o, (void *)a2);
     if (t0)
         func_029980((char *)o + 0x1C, a3, (int)t0, t1, fb);
     else

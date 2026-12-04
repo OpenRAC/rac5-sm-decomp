@@ -38,10 +38,12 @@ extern int func_112E48(void);
 extern void func_0176D8(char *a0);
 extern void func_06F940(int a);
 extern void func_1784C0();
-extern void func_159930(float f, int a, int b, Obj *o, int c, int d, void *fn, int e);
+typedef int (*EffectPredicate)(void *object, int player);
+
+extern void func_159930(float f, int a, int b, Obj *o, int c, int d, EffectPredicate fn, int e);
 extern int func_11DA48(unsigned int a, unsigned int b);
 extern void func_11D978(float a, float b, int h);
-extern void func_177888(void);
+extern int func_177888(void *object, int player);
 
 static __inline__ int Reloc(int *slot)
 {

@@ -75,12 +75,7 @@ typedef struct Link {
     void *w10;
 } Link;
 
-typedef struct Range {
-    int lo;
-    int hi;
-    float a_lo;
-    float a_hi;
-} Range;
+struct ParticleRecord;
 
 typedef struct Owner {
     char pad_00[0x30];
@@ -90,14 +85,14 @@ typedef struct Owner {
     Part *part;
 } Owner;
 
-extern Range D_00229570;
+extern const struct ParticleRecord D_00229570;
 extern Obj D_0022F6F8[];
 
-extern void func_0DC828(void *obj, Range *r, void *c);
+extern void func_0DC828(const void *position, const struct ParticleRecord *particles, int context);
 extern int func_0145D0(float *pos, float *dst, void *w, void *z, float f);
 extern int func_030AB8(Link *link, float *pos, int one);
 extern void func_095858(Obj *o, unsigned int index);
-extern void func_095270(Obj *entry, Sub *sub, float *a, float *b, unsigned int flags);
+extern void func_095270(Obj *entry, unsigned short *handle, float *a, float *b, unsigned int flags);
 extern int func_07CAB8(char *a0, int a1);
 
 static __inline__ void Release(Obj *pool, unsigned short *h)
@@ -174,7 +169,7 @@ void func_1C33F0(Owner *o)
     all = flags | sub->extra;
     Release(&D_0022F6F8[sub->b3], &part->handle);
     sub->b3 = kind;
-    func_095270(&D_0022F6F8[kind], sub, a, b, all);
+    func_095270(&D_0022F6F8[kind], &part->handle, a, b, all);
     if (func_07CAB8((char *)o, 0) != 0) {
         part->b88 = 1;
     }

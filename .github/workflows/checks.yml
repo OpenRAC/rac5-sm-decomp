@@ -44,6 +44,8 @@ jobs:
           python tools/level_split_dedupe.py --check
       - name: Current figures and wording in the documentation
         run: python tools/check_doc_figures.py
+      - name: Check documentation links and blocker anchors
+        run: python tools/check_doc_links.py
       - name: Tracked text is valid UTF-8 without double encoding
         run: python tools/check_text_encoding.py
       - name: No game data or build artifacts in the repository

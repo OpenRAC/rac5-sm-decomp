@@ -1,6 +1,6 @@
 /* LEVEL_19:0x046A20 -- placement copy of LEVEL_16_047790.c: calls a lookup helper with a global handle; when it returns nonzero, calls a helper, or else calls a function pointer stored in a sub-record. */
 extern char *D_0019C020;
-extern char *func_113490(char *g);
+extern void *func_113490(int index);
 extern int func_05CAA0(char *s0);
 extern void func_05CAF8(char *s0);
 
@@ -10,7 +10,7 @@ void func_046A20(void)
     char *q;
     void (*fp)(char *);
 
-    s0 = func_113490(D_0019C020);
+    s0 = func_113490((int)(unsigned int)D_0019C020);
     if (s0 == 0) {
         return;
     }

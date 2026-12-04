@@ -10,7 +10,7 @@ typedef struct {
 
 extern Rec D_002E51A0;
 
-void func_1549F8(Rec *a0, int a1)
+void func_1549F8(int a0, int a1)
 {
     if (a1 == 0xFFFF) {
         if (a0 != 0) {

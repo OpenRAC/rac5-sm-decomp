@@ -14,7 +14,8 @@ struct Obj1AF708 {
 };
 
 void func_018B30(float *out);
-int func_07D818(int a, float *v);
+struct TriggerVolume;
+extern int func_07D818(const struct TriggerVolume *volume, const float *point);
 void func_1AF0A8(struct Obj1AF708 *o, int state);
 int func_1B00B8(struct Obj1AF708 *o, float *out);
 
@@ -37,7 +38,7 @@ void func_1AF708(struct Obj1AF708 *o)
 
     c = o->ctl_54;
     func_018B30(pos);
-    if (func_07D818(c->w_38, pos) == 0) {
+    if (func_07D818((const struct TriggerVolume *)c->w_38, pos) == 0) {
         func_1AF0A8(o, 13);
         return;
     }

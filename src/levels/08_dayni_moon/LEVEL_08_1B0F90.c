@@ -45,8 +45,8 @@ void func_0845F8(void *p, int a);
 void func_1897A0(int w);
 void func_088AA8(void *p);
 void func_1B22A0(struct Obj1B0F90 *o, int b, int c);
-void func_1B31D0(void);
-void func_088BB8(struct Obj1B0F90 *o, void (*cb)(void), int c);
+void func_1B31D0(void *argument);
+int func_088BB8(void *argument, void (*callback)(void *), unsigned int key);
 
 static __inline__ void vadd3(float *d, float *a, float *b)
 {

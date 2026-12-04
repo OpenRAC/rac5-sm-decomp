@@ -23,7 +23,7 @@ typedef struct Link {
 typedef struct Owner {
     char pad_00[0xDC];
     void (*cb_a)(void);
-    void (*cb_b)(void);
+    void (*cb_b)(void *actor);
 } Owner;
 
 typedef struct Obj {
@@ -54,7 +54,7 @@ extern char D_0023A5A8[];
 extern char D_003B0618[];
 extern void *memset(void *, int, unsigned int);
 extern void func_17A970(void);
-extern void func_17A920(void);
+extern void func_17A920(void *actor);
 extern void func_1E13F8(char *d);
 extern void func_1F0B30(char *object);
 extern void func_1E7598(char *record);

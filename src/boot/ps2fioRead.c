@@ -5,7 +5,7 @@ struct fio_dev_s {
     unsigned int pad00[5];
     int (*read)(int, void *, int);   /* +0x14 */
     int (*write)(int, void *, int);  /* +0x18 */
-    int (*lseek)(int, int, int);     /* +0x1C */
+    long (*lseek)(int, long, int);     /* +0x1C */
     unsigned int pad20[11];
     int (*dread)(int, void *, int);  /* +0x4C */
 };

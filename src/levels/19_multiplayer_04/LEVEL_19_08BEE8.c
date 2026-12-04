@@ -19,8 +19,10 @@ extern unsigned int D_001A55C4;
 extern unsigned int D_00254308[2];
 extern Rec *D_00254310[2];
 
-extern void func_08BEA8(void);
-extern void func_08A508(void (*cb)(void), Rec *rec, unsigned int flags, unsigned int slot);
+extern void func_08BEA8(struct RenderWork *work, void *context);
+struct RenderWork;
+typedef void (*RenderCallback)(struct RenderWork *, void *);
+extern void func_08A508(RenderCallback draw, void *context, unsigned int flags, int index);
 
 static __inline__ Rec *PoolTake(unsigned int i)
 {

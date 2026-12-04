@@ -1,9 +1,11 @@
-/* LEVEL_03:0x193F60 -- looks up four named handles and stores them in their globals. */
-extern int D_00221428;
-extern int D_0022142C;
-extern int D_00221430;
-extern int D_00221434;
-extern int func_1282D0(unsigned int key);
+/* LEVEL_03:0x193F60 -- looks up four named sound blocks and stores them in their globals. */
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_00221428;
+extern GDE_Sound *D_0022142C;
+extern GDE_Sound *D_00221430;
+extern GDE_Sound *D_00221434;
+extern GDE_Sound *func_1282D0(unsigned int key);
 
 void func_193F60(void)
 {

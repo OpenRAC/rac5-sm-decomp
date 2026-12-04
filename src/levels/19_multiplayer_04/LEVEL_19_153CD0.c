@@ -46,24 +46,28 @@ typedef struct {
     unsigned char b_51;
 } A;
 
+typedef struct RegistrarOwner RegistrarOwner;
+
 typedef struct {
     char pad_00[0x10];
     int w_10;
     char pad_14[0x15];
     unsigned char b_29;
     char pad_2A[6];
-    void *w_30;
+    RegistrarOwner *w_30;
     unsigned char b_34;
     char pad_35[3];
     int w_38;
 } St;
 
-typedef struct {
-    char pad_00[0xDC];
-    void *hook_DC;
-} Ext;
+struct Actor;
 
 typedef struct {
+    char pad_00[0xDC];
+    void (*hook_DC)(struct Actor *);
+} Ext;
+
+typedef struct Actor {
     char pad_00[0x30];
     V3 pos_30;
     char pad_3C[0xC];
@@ -79,16 +83,22 @@ typedef struct {
     char pad_00[0x68];
 } T;
 
-extern char D_00153CC0[];
-extern char D_00155E68[];
-extern char D_00156668[];
+typedef struct RegistrarTarget RegistrarTarget;
+typedef RegistrarTarget *(*RegistrarGetTarget)(void *actor);
+typedef void (*RegistrarTransition)(void *actor);
+
+extern RegistrarTarget *get_target(void *actor) __asm__("D_00153CC0");
+extern void D_00155E68(struct Actor *actor);
+extern void start_transition(void *actor) __asm__("D_00156668");
 extern float D_001BEF80[1];
 extern T D_001DE578[];
 extern float func_024500(void);
 extern int func_02D588(St *st, O *o);
 extern int func_0138D0(V3 *pos, float *out, int a2, float f);
 extern void func_155D60(O *o);
-extern unsigned char func_1452E0(void *w, O *o, St *st, char *tab0, char *tab1, float f0, float f1);
+extern int func_1452E0(RegistrarOwner *owner, void *actor, void *config,
+                       RegistrarGetTarget get_target, RegistrarTransition transition,
+                       float first, float second);
 extern void func_086308(T *t, A *a, V3 *lo, V3 *hi, unsigned int flags);
 
 static __inline__ void vadd(V3 *d, V3 *s, V3 *t)
@@ -134,7 +144,7 @@ int func_153CD0(O *o)
         st->w_38 = st->w_10;
     }
     func_155D60(o);
-    a->r_50 = func_1452E0(st->w_30, o, st, D_00153CC0, D_00156668, 0.699999988079071f, 0.699999988079071f);
+    a->r_50 = func_1452E0(st->w_30, o, st, get_target, start_transition, 0.699999988079071f, 0.699999988079071f);
     c = a->c_04;
     vadd(&p, &a->v_08, &c->pos_30);
     vadd(&q, &a->v_14, &c->pos_30);

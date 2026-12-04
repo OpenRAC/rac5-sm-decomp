@@ -13,7 +13,8 @@ typedef struct {
     Info *info;
 } Obj;
 extern void func_15D3D0(char *buf);
-extern int func_084708(int key, char *buf);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern void func_01A2A0(V3 *out);
 
 static inline void Sub(V3 *r, V3 *a, V3 *b)
@@ -33,9 +34,9 @@ int func_15D2C0(Obj *o)
     if (!info->key)
         return 0;
     func_15D3D0(buf);
-    if (!func_084708(info->key, buf))
+    if (!func_084708((const struct TriggerVolume *)info->key, (const float *)buf))
         return 0;
-    if (info->alt && func_084708(info->alt, buf))
+    if (info->alt && func_084708((const struct TriggerVolume *)info->alt, (const float *)buf))
         return 0;
     func_01A2A0(&cur);
     Sub(&d, &cur, &o->pos);

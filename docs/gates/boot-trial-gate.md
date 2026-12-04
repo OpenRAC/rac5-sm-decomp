@@ -14,21 +14,21 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 983 compiler-produced C objects. Its verified
-catalogue records 983 bodies (153,164 compiled bytes plus 1,924 zero alignment
-bytes). Of these, 864 reviewed placements supply 119,008 accepted C bytes.
+The current campaign contains 1,136 compiler-produced C objects. Its verified
+catalogue records 1,136 bodies (174,812 compiled bytes plus 2,144 zero alignment
+bytes). Of these, 1,120 reviewed placements supply 169,232 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
 [`config/cflags.txt`](../../config/cflags.txt) and applied by the gate; the profile
-keeps its global flags. Another pinned compiler handles 315 objects: 82 use
+keeps its global flags. Another pinned compiler handles 371 objects: 108 use
 SN ProDG 3.01 `ee-gcc2953` ([route P](../compiler/compiler-status.md#a-second-pinned-compiler-route-p)),
-188 use Sony SDK `2.9-ee-991111` ([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)),
+211 use Sony SDK `2.9-ee-991111` ([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)),
 10 use its division-padding profile, 20 use the pre-patch GNU trial profile,
-three use the SDK synchronization profile and two use the SDK quadword profile.
+three use the SDK synchronization profile and 5 use the SDK quadword profile.
 Ten provisional witnesses use the GNU division-padding level profiles: eight use
 `gnu-ee-trial-divpad` and two use `gnu-ee-trial-divpad-blockmove`.
-Another pinned assembler handles 117 objects.
+Another pinned assembler handles 131 objects.
 
 Both original and preprocessed C inputs must pass `tools/c_source_policy.py`:
 no instruction assembly, fixed registers or raw instruction words. The standalone
@@ -73,14 +73,13 @@ the pinned tools qualifies it.
 
 The command checks the patch and tool identities, copies each public C source
 to the Linux work directory, compiles **every campaign object**, and requires
-their object hashes to match the measured campaign. Twenty-five objects assembled by
-`as=ps2eeas` have two explicitly pinned whole-object SHA-256 values. The 19
-variants added in November 2026 were found in a private 670-object recompilation:
-each differs from its previously pinned object by one or two bytes exclusively
-inside non-loadable `.mdebug`; `.text` and relocations are unchanged. Both
-full-object hashes for each affected source are listed in `config/boot/compiler_trial.json`,
-and any third value is rejected. No
-compiler output is edited or normalized to make this pass. `--extra-bin
+their object hashes to match the measured campaign. Fifty-two objects assembled by
+`as=ps2eeas` have two explicitly pinned whole-object SHA-256 values. The
+December 2 controls reproduced the 27 original pins by comparing the
+bits that vary across measured Windows, Wine and WIBO outputs.
+Every difference was inside non-loadable `.mdebug`. The assembler binary,
+assembly input, code and relocations were identical. The gate uses the
+unmodified objects and accepts only the listed whole-object hashes. `--extra-bin
 SELECTOR=DIRECTORY` gives the directory holding one pinned extra compiler,
 named by the selector that uses it and required exactly when the campaign's
 `config/cflags.txt` selects it; the gate checks that compiler's driver,
@@ -92,7 +91,7 @@ Windows driver: it is staged in the Windows-visible ignored
 front end cannot stat a DrvFs path, so it is staged under `--output-dir`,
 which must therefore be on the Linux filesystem for either route; a pin may
 also name its own staging directory, or `--extra-stage SELECTOR=DIRECTORY`
-overrides it. The pinned GNU assembler handles 866 objects; the remaining 117
+overrides it. The pinned GNU assembler handles 966 objects; the remaining 131
 use their declared, hash-pinned per-source assembler. The compiler step
 exports only the objects to
 ignored `build/boot-compiled-objects/`, then checks the committed boot symbol
@@ -111,12 +110,16 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 864` and `counted_bytes: 119008`.
+`whole_elf_exact: true`, `counted_matches: 1120` and `counted_bytes: 169232`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,
-and that word earns no C credit. A source that covers only a prefix of the
-function or lacks a reviewed normal return keeps no acceptance.
+and that word earns no C credit. An address-named body with this alignment
+requires an independent direct caller, a closed returning extent, and a known
+label or direct call target at the next aligned address. Every observed
+branch into the interior must originate in the body. The progress report
+excludes its verified alignment from the code map. A source that covers only
+a prefix of the function or lacks a reviewed normal return keeps no acceptance.
 It also records a `promotion_input_sha256` fingerprint so the
 [per-body promotion audit](boot-promotion.md) can reject an old receipt after
 source, owner, compiler-profile or boundary changes.

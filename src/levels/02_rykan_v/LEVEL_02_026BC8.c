@@ -9,8 +9,8 @@ extern char D_00247200[];
 extern unsigned char D_00208B50;
 extern unsigned char D_00208B51;
 extern unsigned char D_00208B67;
-extern void (*D_00208BE8)(int);
-extern int D_00208BF0;
+extern void (*D_00208BE8)(void *context);
+extern void *D_00208BF0;
 
 extern unsigned BufferCacheInUse__Fv(void);
 extern void AllocateBufferCache__FUi(unsigned size);

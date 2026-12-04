@@ -1,45 +1,41 @@
-/* USA LEVEL_01.REL:0x024920, 276-byte candidate (21 November 2026).
- * Measured pinned: 27 differing words; first difference at 0x2C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x024920, 276-byte body.
+ * pinned / gnu-ee-trial links 272 bytes.
+ * 13 differing words, first at +0x2C.
+ * The unsigned conversions and all four call sites agree. Reopen when the
+ * single FP division gap and the local getter roles can be represented.
  */
-typedef struct Cur {
+typedef struct {
     char pad00[0x44];
     unsigned int count;
-} Cur;
+} CurrentEntry;
 
-typedef struct Cap {
+typedef struct {
     char pad00[0x20];
     unsigned int capacity;
-} Cap;
+} EntryStats;
 
-extern int func_024728(void *o);
-extern Cur *func_024628(void *o, int k);
-extern int func_0252D8(void *o, int k);
-extern Cap *func_0246D0(void *o, int a, int k);
+extern long long func_024728(int key, int mode);
+extern int func_024628(int key, int mode);
+extern int func_0252D8(int key, int mode);
+extern EntryStats *func_0246D0(int key, int slot, int mode);
 
-float func_024920(void *o, int k)
+float func_024920(int key, int mode)
 {
-    Cur *cur;
-    Cap *cap;
-    float r;
-    unsigned int cv;
-    unsigned int nv;
-    float n;
-    float d;
+    CurrentEntry *current;
+    EntryStats *stats;
+    unsigned int capacity;
+    unsigned int count;
+    float ratio;
 
-    if (func_024728(o) == 0) {
+    if (func_024728(key, mode) == 0)
         return 0.0f;
-    }
-    cur = func_024628(o, k);
-    cap = func_0246D0(o, func_0252D8(o, k), k);
-    cv = cap->capacity;
-    nv = cur->count;
-    n = (float)nv;
-    d = (float)cv;
-    r = (n + n) / (d + d + 9.999999974752427e-07f);
-    if (r > 1.0f) {
-        r = 1.0f;
-    }
-    return r;
+
+    current = (CurrentEntry *)func_024628(key, mode);
+    stats = func_0246D0(key, func_0252D8(key, mode), mode);
+    capacity = stats->capacity;
+    count = current->count;
+    ratio = (float)count / ((float)capacity + 1.0e-6f);
+    if (ratio > 1.0f)
+        ratio = 1.0f;
+    return ratio;
 }

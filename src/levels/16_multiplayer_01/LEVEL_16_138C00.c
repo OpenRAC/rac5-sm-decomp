@@ -10,7 +10,8 @@ struct O {
 };
 extern int func_139910(struct O *a);
 extern void func_1394D0(struct O *a, int b, int c);
-extern int func_0763F8(void *a, void *b);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 
 void func_138C00(struct O *a0)
 {
@@ -25,7 +26,7 @@ void func_138C00(struct O *a0)
     if (s1->f50 > 0) {
         return;
     }
-    if (func_0763F8(s2->f2C, (char *)a0 + 0x30) != 0) {
+    if (func_0763F8((const struct TriggerVolume *)s2->f2C, (const float *)((char *)a0 + 0x30)) != 0) {
         func_1394D0(a0, a0->f45, 4);
     } else {
         func_1394D0(a0, a0->f45, 0xF);

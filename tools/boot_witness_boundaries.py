@@ -13,12 +13,16 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import struct
+from collections import defaultdict
 from pathlib import Path
 
 from boot_assembly import ROOT, TEXT_SIZE, TEXT_START, text_words
-from boot_c_campaign import REPLACEMENTS
+from boot_c_campaign import LINKER_SYMBOLS, REPLACEMENTS, terminal_address
 from compare_boot_slice import compare
 from elf import inspect_elf, read_global_functions
+from exception_handlers import HANDLERS, dispatch_slot, setter_slot
+from level_called_boundaries import closed_return_body
 
 OUTPUT = ROOT / "config/boot/witness_boundaries.tsv"
 
@@ -104,6 +108,66 @@ def catalogue_totals(rows: list[tuple[str, int, int, int, str]], replacements=No
             "zero_padding_bytes": sum(nxt - end for _name, _start, end, nxt, _exit in rows)}
 
 
+def qsort_callback_entries(words, qsort, edges):
+    """Recognize a complete straight-line qsort call with a constant fourth argument."""
+    entries = defaultdict(list)
+    for index in range(4, len(words) - 1):
+        pc = TEXT_START + index * 4
+        jump = words[index]
+        destination = ((pc + 4) & 0xF0000000) | ((jump & 0x03FFFFFF) << 2)
+        if jump >> 26 != 3 or destination != qsort:
+            continue
+        hi, base, count, lo = words[index - 4:index]
+        size = words[index + 1]
+        if (hi >> 16 != 0x3C07                  # lui a3, high
+                or base != 0x03A0202D           # daddu a0, sp, zero
+                or count >> 16 != 0x2405        # addiu a1, zero, count
+                or lo >> 16 != 0x24E7           # addiu a3, a3, low
+                or size >> 16 != 0x2406):       # addiu a2, zero, size
+            continue
+        if any(edges.get(site) for site in range(pc - 12, pc + 8, 4)):
+            continue
+        low = (lo & 0x7FFF) - (lo & 0x8000)
+        target = ((hi & 0xFFFF) << 16) + low
+        if TEXT_START <= target < TEXT_START + 4 * len(words) and target % 8 == 0:
+            entries[target].append(pc)
+    return entries
+
+
+def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels, code, decoder,
+                      *, reviewed_terminal_jump=False, registered=None):
+    """Corroborate a single zero following an independently referenced unnamed body."""
+    entries = (*calls.get(address, ()), *(registered or {}).get(address, ()))
+    if (name != f"func_{address:08X}" or address % 8 or next_entry % 8
+            or next_entry - body_end != 4
+            or not any(not address <= site < next_entry for site in entries)
+            or (next_entry not in labels and next_entry not in calls)):
+        return False
+    if any(not address <= site < body_end for target in range(address + 4, body_end, 4)
+           for site in edges.get(target, ())):
+        return False
+    terminal = struct.unpack_from("<I", code, body_end - 8 - TEXT_START)[0]
+    return reviewed_terminal_jump or (terminal == 0x03E00008 and closed_return_body(
+        code, TEXT_START, address, body_end, decoder)["closed"])
+
+
+def verify_terminal_calls(code: bytes, bounds: dict[str, tuple[int, int]],
+                          forwards: dict[int, int], targets: set[int]) -> None:
+    """Establish nonreturn through direct links to the EE kernel Exit service."""
+    start, end = bounds.get("_Exit", (0, 0))
+    if (not TEXT_START <= start <= end - 8 <= TEXT_START + len(code) - 8
+            or struct.unpack_from("<2I", code, start - TEXT_START) != (0x24030004, 0x0000000C)):
+        raise ValueError("boot Exit syscall entry differs from the documented EE ABI")
+    nonreturn = {start}
+    while True:
+        next_set = nonreturn | {site for site, target in forwards.items() if target in nonreturn}
+        if next_set == nonreturn:
+            break
+        nonreturn = next_set
+    if not targets <= nonreturn:
+        raise ValueError("reviewed boot terminal call has no verified nonreturn path")
+
+
 def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     try:
         import rabbitizer
@@ -121,47 +185,108 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     candidate = inspect_elf(linked)
     reference_load = next(item for item in reference["programs"] if item["type"] == 1)
     candidate_load = next(item for item in candidate["programs"] if item["type"] == 1)
-    reference_raw = boot.read_bytes()[reference_load["file_offset"]:
+    reference_image = boot.read_bytes()
+    reference_raw = reference_image[reference_load["file_offset"]:
                                       reference_load["file_offset"] + reference_load["file_size"]]
     candidate_raw = linked.read_bytes()[candidate_load["file_offset"]:
                                         candidate_load["file_offset"] + candidate_load["file_size"]]
     if candidate_load != reference_load or candidate_raw != reference_raw:
         raise ValueError("linked raw PT_LOAD or program header differs from retail")
 
-    targets: set[int] = set()
+    edges: dict[int, list[int]] = defaultdict(list)
+    calls: dict[int, list[int]] = defaultdict(list)
     for index, word in enumerate(words):
-        insn = rabbitizer.Instruction(word, TEXT_START + 4 * index,
-                                     rabbitizer.InstrCategory.R5900)
+        pc = TEXT_START + 4 * index
+        insn = rabbitizer.Instruction(word, pc, rabbitizer.InstrCategory.R5900)
         if insn.isBranch():
-            targets.add(insn.getBranchVramGeneric())
+            edges[insn.getBranchVramGeneric()].append(pc)
         if insn.isJumpWithAddress():
-            targets.add(insn.getInstrIndexAsVram())
+            target = insn.getInstrIndexAsVram()
+            edges[target].append(pc)
+            if word >> 26 == 3 and insn.isValid():
+                calls[target].append(pc)
     bounds = label_bounds()
     label_starts = {start for start, _end in bounds.values()}
+    registered = qsort_callback_entries(words, bounds.get("qsort", (None,))[0], edges)
+    code = struct.pack(f"<{len(words)}I", *words)
+    reviewed = {item.name: item for item in REPLACEMENTS
+                if item.terminal_jump or item.terminal_call or item.terminal_handler}
+    data = next(section for section in reference["sections"] if section["name"] == ".data")
+    data_start = int(data["virtual_address"], 16)
+    assignments = dict(line.rstrip(";").split(" = ") for line in LINKER_SYMBOLS)
+    functions = read_global_functions(linked) if reviewed else {}
+    no_return_targets: set[int] = set()
+    forwards: dict[int, int] = {}
+    def decoder(word, pc):
+        return rabbitizer.Instruction(word, pc, rabbitizer.InstrCategory.R5900)
+
     rows: list[tuple[str, int, int, int, str]] = []
     for name, address, size, next_label in linked_bodies(linked):
         body_end = address + size
         if size < 8 or size % 4 or not address < body_end <= next_label:
             raise ValueError(f"invalid witness body extent: {name}")
+        owner = reviewed.get(name)
+        if owner is not None:
+            if (address != owner.start or next_label != owner.end
+                    or (name not in bounds and not any(
+                        not address <= site < next_label for site in calls.get(address, ())))
+                    or any(not address <= site < body_end
+                           for at in range(address + 4, body_end, 4) for site in edges.get(at, ()))):
+                raise ValueError(f"unsupported reviewed terminal transfer boundary: {name}")
+            if owner.terminal_handler is not None:
+                contract = HANDLERS[name]
+                slot = int(assignments[contract.slot], 16)
+                setter, setter_end = bounds[contract.setter]
+                initial, _ = bounds[contract.default]
+                offset = slot - data_start
+                if (not 0 <= offset <= data["size"] - 4
+                        or dispatch_slot(code[address - TEXT_START:body_end - TEXT_START]) != slot
+                        or setter_slot(code[setter - TEXT_START:setter_end - TEXT_START]) != slot
+                        or struct.unpack_from("<I", reference_image, data["file_offset"] + offset)[0] != initial):
+                    raise ValueError(f"boot handler slot or initial target differs: {name}")
+                # The setter can install any conforming handler. The initial
+                # chain corroborates the C++ contract without freezing the slot.
+                forwards[address] = initial
+                no_return_targets.add(address)
+            else:
+                target_name = owner.terminal_call or owner.terminal_jump
+                target = terminal_address(owner, target_name)
+                if (target != bounds.get(target_name, (None,))[0]
+                        and target != functions.get(target_name, (None,))[0]):
+                    raise ValueError(f"terminal transfer target has no independent entry: {name}")
+                flow = closed_return_body(code, TEXT_START, address, body_end, decoder,
+                                          terminal_target=target, terminal_call=owner.terminal_call is not None)
+                if not flow["closed"] or flow["reachable_words"] != size // 4:
+                    raise ValueError(f"unsupported reviewed terminal transfer flow: {name}")
+                if not flow.get("return"):
+                    forwards[address] = target
+                if owner.terminal_call is not None:
+                    no_return_targets.add(target)
         if name in bounds:
             label_start, label_next = bounds[name]
             if address != label_start:
                 raise ValueError(f"linked body does not start at its boot label: {name}")
             if body_end > label_next:
                 raise ValueError(f"body exceeds its boot code interval: {name}")
-        elif body_end != next_label:
-            # Unnamed retail functions must fill their compiled span exactly.
-            raise ValueError(f"unnamed body does not fill its span: {name}")
+        elif body_end != next_label and not unnamed_alignment(
+                name, address, body_end, next_label, edges, calls, label_starts, code, decoder,
+                reviewed_terminal_jump=owner is not None and owner.terminal_jump is not None,
+                registered=registered):
+            raise ValueError(f"unnamed body lacks a supported complete span: {name}")
         terminal = words[(body_end - 8 - TEXT_START) // 4]
         # These are compiled extents, not independently proven retail function
         # boundaries. Record the transfer without inventing callee semantics.
         exit_kind = terminal_kind(terminal)
         padding = words[(body_end - TEXT_START) // 4:(next_label - TEXT_START) // 4]
         if (any(padding)
-                or any(body_end <= target < next_label for target in targets)
+                or any(body_end <= target < next_label for target in edges)
                 or any(body_end <= label < next_label for label in label_starts)):
             raise ValueError(f"nonzero or targeted alignment after {name}")
         rows.append((name, address, body_end, next_label, exit_kind))
+    if set(reviewed) - {name for name, *_rest in rows}:
+        raise ValueError("reviewed terminal owner missing from linked function catalogue")
+    if no_return_targets:
+        verify_terminal_calls(code, bounds, forwards, no_return_targets)
     return rows
 
 

@@ -22,7 +22,8 @@ typedef struct {
 
 extern Table *D_0020F9F0;
 extern Params *D_003A02E8;
-extern char *func_07CB88(Entry *e, unsigned int id, int a, int b);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern void func_081000(char *obj, Params *p, int a2, int a3, int t0, int t1, int t2, int t3, float f12, float f13, float f14, float f15);
 extern void func_1A6400(char *obj);
 

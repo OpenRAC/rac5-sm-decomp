@@ -23,7 +23,7 @@ class ProgressStatusTests(unittest.TestCase):
         self.assertFalse(report["bytematch_objdiff_ready"])
         self.assertEqual(report["boot"]["accepted_c_bytes"],
                          accepted_body_bytes())
-        self.assertEqual(report["boot"]["accepted_functions"][0], "MEMCARD_Idle__Fv")
+        self.assertEqual(report["boot"]["accepted_functions"][0], "_exit")
         self.assertEqual(len(report["boot"]["accepted_functions"]),
                          len(boot_c_campaign.ACCEPTED_SOURCES))
         self.assertEqual(report["levels"]["accepted_c_bytes_per_unique_source"], 80)

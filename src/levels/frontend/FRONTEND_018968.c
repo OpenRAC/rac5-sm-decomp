@@ -7,7 +7,7 @@ extern void func_022938(struct Obj *p);
 extern char *func_01F778(int id);
 extern int func_0210B0(void);
 extern int sprintf(char *buf, const char *fmt, ...);
-extern void func_0140E0(int mode, char *buf, char *a, char *b);
+extern void func_0140E0(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_014118(int mode);
 
 void func_018968(struct Obj *p)

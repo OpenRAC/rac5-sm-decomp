@@ -1,5 +1,8 @@
 /* LEVEL_05:0x199C08 -- sets up a world object: wires its handler, links it to its owners, picks the draw flags and registers its bounding box with the pool. */
 typedef struct Obj Obj;
+typedef void (*StateCallback)(char *actor, unsigned char state);
+
+typedef struct V3 { float x, y, z; } V3;
 
 typedef struct {
     char pad0[4];
@@ -37,13 +40,14 @@ typedef struct {
 
 typedef struct {
     char pad0[0xDC];
-    void (*fn)(void);
+    void (*fn)(char *actor);
 } Vt;
 
 struct Obj {
     char pad0[0x20];
-    float v20[4];
-    float pos[3];
+    V3 direction;
+    float direction_w;
+    V3 position;
     char pad3C[4];
     Model *model;
     unsigned char b44;
@@ -83,12 +87,14 @@ extern Pool D_0021B3F8[];
 
 extern void *memset(void *p, int v, unsigned int n);
 extern int func_162B10(Obj *obj, int id, unsigned char *out);
-extern int func_1627D0(Obj *owner, Obj *self, int state, float *pos, float *v, void (*cb)(void), int z);
+extern unsigned char func_1627D0(void *table_owner, void *actor,
+                                 unsigned char state, const V3 *position,
+                                 const V3 *direction, StateCallback cb, int busy);
 extern void func_1632D0(char *object, char *member, int value);
 extern void func_19B718(char *object);
-extern void func_19B170(void);
-extern void func_19AF70(void);
-extern long long func_0270A8(void);
+extern void func_19B170(char *actor);
+extern void func_19AF70(char *actor, unsigned char state);
+extern int func_0270A8(void);
 extern int func_07F460(float *lo, float *hi, Obj *o);
 extern void func_092968(Pool *pool, Rec *rec, float *lo, float *hi, unsigned int flags);
 
@@ -130,7 +136,8 @@ int func_199C08(Obj *o)
     owner = cfg->owner;
     if (owner != 0) {
         if (func_162B10(owner, (int)o, &rec->b38) == 0) {
-            rec->b38 = func_1627D0(owner, o, o->b45, o->pos, o->v20, func_19AF70, 0);
+            rec->b38 = func_1627D0(owner, o, o->b45, &o->position,
+                                    &o->direction, func_19AF70, 0);
         }
     }
     if (cfg->link != 0) {
@@ -139,7 +146,7 @@ int func_199C08(Obj *o)
         func_19B718((char *)o);
     }
     tbl = D_00208D00;
-    off = ((int (*)(void))func_0270A8)() * 16 + 4;
+    off = func_0270A8() * 16 + 4;
     set = (D_002096F0 - 1) * 0x40;
     v = *(float *)(off + set + (int)tbl);
     rec->b2 = 2;

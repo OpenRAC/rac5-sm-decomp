@@ -16,7 +16,7 @@ extern int D_001ABAB0[];
 extern int D_001ABBA0[];
 extern int D_001ABBA8[];
 
-extern Player *func_113490(int i);
+extern void *func_113490(int index);
 extern Target *func_021D50(int a, int b);
 extern void func_0A5AF0(unsigned int index, unsigned int value);
 extern void *func_021B90(unsigned int a0, int a1);

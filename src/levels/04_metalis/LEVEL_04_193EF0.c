@@ -19,7 +19,7 @@ typedef struct {
     Pair *pair;
 } Obj;
 
-extern int func_027098(int id, int arg);
+extern int func_027098(int offset, unsigned char mask);
 extern void func_07FAE8(Obj *o, int arg);
 
 void func_193EF0(Obj *o)

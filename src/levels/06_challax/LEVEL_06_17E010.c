@@ -2,7 +2,8 @@
 struct T { char p0[0x45]; unsigned char f45; char p1[0x54 - 0x46]; void **f54; };
 struct B { char p0[0x50]; struct T *f50; void *f54; };
 struct A { char p0[0x54]; struct B *f54; };
-extern int func_07D818(void *a, void *b);
+struct TriggerVolume;
+extern int func_07D818(const struct TriggerVolume *volume, const float *point);
 
 int func_17E010(struct A *a0)
 {
@@ -23,7 +24,7 @@ int func_17E010(struct A *a0)
     }
     s1 = s2->f45;
     for (i = 0; i < s1; i++) {
-        if (func_07D818(s3, (char *)*(void **)((char *)s2->f54 + (i << 2)) + 0x30) != 0) {
+        if (func_07D818((const struct TriggerVolume *)s3, (const float *)((char *)*(void **)((char *)s2->f54 + (i << 2)) + 0x30)) != 0) {
             return 1;
         }
     }

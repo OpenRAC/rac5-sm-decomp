@@ -27,7 +27,7 @@ extern int D_001D81BC;
 extern int func_0F4710(unsigned int a);
 extern int func_0DD4D8(unsigned int a);
 extern int func_1019C8(unsigned int a);
-extern int func_11FB68(unsigned int a);
+extern struct GDE_Sound *func_11FB68(unsigned int a);
 
 int func_143BB0(void)
 {
@@ -45,6 +45,9 @@ int func_143BB0(void)
     if (D_001D81DC == -1) {
         D_001D81DC = func_1019C8((D_00263C80.f3C << 16) | 0xA0003045);
     }
-    D_001D81BC = func_11FB68(0xBE624601);
+    {
+        struct GDE_Sound *resolved_sound = func_11FB68(0xBE624601);
+        D_001D81BC = (int)resolved_sound;
+    }
     return D_001D81BC;
 }

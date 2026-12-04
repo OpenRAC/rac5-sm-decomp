@@ -12,7 +12,7 @@ extern void func_102BA0(char *p);
 extern void func_0FD820(char *p);
 extern void func_0FD9C8(char *p);
 extern void func_0FDC38(char *p);
-extern void func_11D580(char *p, char *q);
+extern void func_11D580(void *, void *);
 extern void func_13E970(char *p);
 
 void func_101A00(int a0, char *s0)

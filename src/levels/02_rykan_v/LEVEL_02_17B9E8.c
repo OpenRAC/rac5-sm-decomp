@@ -14,10 +14,11 @@ typedef struct Obj {
     Cfg *cfg;
 } Obj;
 
-extern int func_027BF0(int a, int b);
+extern int func_027BF0(int offset, unsigned char mask);
 extern void func_027C68(int a, int b, int c);
 extern int func_01ACB0(void);
-extern int func_08B060(int a, int b);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern void func_08E718(int a);
 extern void func_001088(int a, void (*cb)(void), Obj *o);
 extern void func_001370(void);
@@ -33,7 +34,7 @@ static __inline__ void WaitState(Obj *o, Cfg *cfg)
     if (w == 0) {
         return;
     }
-    if (func_08B060(w, func_01ACB0()) == 0) {
+    if (func_08B060((const struct TriggerVolume *)w, (const float *)(func_01ACB0())) == 0) {
         return;
     }
     if (func_027BF0(0x19, 0xFF) != 1) {

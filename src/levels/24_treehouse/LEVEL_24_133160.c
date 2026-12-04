@@ -28,7 +28,7 @@ extern V3 D_001EC278;
 
 extern float sqrtf(float x);
 extern void func_07AE90(void *obj, V3 *out, int a, int b);
-extern float func_077698(Actor *a, float *m, int n);
+extern float func_077698(void *actor, void *matrix, int index);
 extern int func_137EA0(V3 *dir, V3 *at, Other *o);
 
 static __inline__ void V3Sub(V3 *o, V3 *a, V3 *b)

@@ -60,9 +60,10 @@ class CFlagsTests(unittest.TestCase):
         for key in ("driver_sha256", "cpp_sha256", "cc1_sha256"):
             self.assertEqual(len(pinned["tools"][key]), 64)
         self.assertEqual(cflags.pinned_compilers(),
-                         (cflags.DEFAULT_COMPILER, "gnu-ee-trial", LEVEL_DIVPAD,
-                          "gnu-ee-trial-divpad-blockmove",
-                          SECOND, DIVPAD, SONY, SQ, SYNC))
+                         (cflags.DEFAULT_COMPILER, "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-arg-clear",
+                          LEVEL_DIVPAD, "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
+                          "gnu-ee-trial-move-order", "gnu-ee-trial-p2align", "gnu-ee-trial-static-arg-order",
+                          SECOND, DIVPAD, SONY, SQ, "sdk991111sumstore", SYNC))
         self.assertTrue(cflags.Entry(SECOND, ("-O2",)).compiler != cflags.DEFAULT_COMPILER)
         self.assertTrue(cflags.DEFAULT_ENTRY.pinned)
 

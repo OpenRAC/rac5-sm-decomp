@@ -16,7 +16,7 @@ struct Tbl {
 extern struct Tbl *D_0024FC50;
 extern int D_00252744;
 extern int D_00252748[1];
-extern int func_13B5A0(unsigned int value);
+extern struct GDE_Sound *func_13B5A0(unsigned int value);
 
 void func_1F49E8(void)
 {
@@ -25,7 +25,7 @@ void func_1F49E8(void)
     unsigned int i;
     unsigned int key;
 
-    D_00252748[0] = func_13B5A0(0x534C93F3u);
+    D_00252748[0] = ((int)func_13B5A0(0x534C93F3u));
     key = 0x131380ACu;
     m = D_0024FC50;
     for (i = 0; i < m->count; i++) {

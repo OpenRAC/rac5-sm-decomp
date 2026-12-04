@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from c_source_policy import policy_errors  # noqa: E402
 import level_function_names  # noqa: E402
 from level_source_layout import (misplaced, original_folders,  # noqa: E402
-                                 repeated_names, valid_source)
+                                 pinned_headers, repeated_names, valid_source)
 
 ROOT = Path(__file__).resolve().parents[1]
 BODIES = ROOT / "config/levels/bodies.tsv"
@@ -29,8 +29,11 @@ OWN_GATE_SOURCES = {"src/levels/frontend/func_00002F80.c",
                     "src/levels/shared/func_shared_zero_buffer.c"}
 HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
-PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-divpad",
-            "gnu-ee-trial-divpad-blockmove", "sdk991111", "sdk991111sync")
+PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-divpad",
+            "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
+            "gnu-ee-trial-move-order", "gnu-ee-trial-arg-clear", "gnu-ee-trial-p2align",
+            "gnu-ee-trial-static-arg-order",
+                 "sdk991111", "sdk991111sumstore", "sdk991111sync")
 
 
 def records(path: Path) -> list[dict[str, str]]:
@@ -124,6 +127,11 @@ class LevelBodyTests(unittest.TestCase):
                 problems.append(f"missing source {source}")
             elif text_digest(text) != row["source_sha256_lf"]:
                 problems.append(f"{source}: source_sha256_lf does not match the file")
+            else:
+                try:
+                    pinned_headers(ROOT / source, text.encode("utf-8"))
+                except (OSError, ValueError) as error:
+                    problems.append(str(error))
             if not digest.match(row["source_sha256_lf"]) or not digest.match(row["object_sha256"]):
                 problems.append(f"{source}: malformed hash column")
             if row["profile"] not in PROFILES:

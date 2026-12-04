@@ -24,7 +24,8 @@ typedef struct {
     Link *link;
 } Obj;
 
-extern int func_08B060(int probe, void *at);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern void func_1698B8(Ent *e, int state, int code);
 
 void func_167098(Obj *o)
@@ -38,7 +39,7 @@ void func_167098(Obj *o)
         s = link->holder->slots + (i & 0xFF);
         e = s->e;
         i++;
-        if (e != 0 && e->state == 0x16 && func_08B060(link->probe, (char *)e + 0x30) != 0) {
+        if (e != 0 && e->state == 0x16 && func_08B060((const struct TriggerVolume *)link->probe, (const float *)((char *)e + 0x30)) != 0) {
             func_1698B8(e, e->state, 6);
         }
     } while (i < 8);

@@ -1,5 +1,4 @@
-/* LEVEL_15:0x0A4B38 -- resets one record of the level's object table:
-   a flag byte cleared, a scale set to 1.0, two counters cleared. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
     int a;
     int b;
@@ -9,9 +8,9 @@ typedef struct {
 
 extern Rec D_240AF0;
 
-void func_0A4B38(void *p, unsigned int flag)
+void func_0A4B38(int initialize, int priority)
 {
-    if (flag == 0xFFFF && p != 0) {
+    if (priority == 0xFFFF && initialize != 0) {
         D_240AF0.a = 0;
         D_240AF0.d = 1.0f;
         D_240AF0.c = 0;

@@ -54,7 +54,8 @@ typedef struct {
 
 extern Pool D_00216E78[];
 
-extern int func_0810E8(int a, float *pos);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 extern void func_091FB0(Pool *pool, unsigned int index);
 extern void func_0919C8(Pool *pool, Rec *slot, float *lo, float *hi, unsigned int flags);
 
@@ -82,7 +83,7 @@ void func_1A0298(Obj *o)
     float hi[4];
 
     rec = o->rec;
-    if (o->cfg->b47 != 0 && func_0810E8(o->cfg->w10, o->pos) == 0)
+    if (o->cfg->b47 != 0 && func_0810E8((const struct TriggerVolume *)o->cfg->w10, o->pos) == 0)
         return;
     t = rec->target;
     Add3(lo, rec->v08, t->pos);

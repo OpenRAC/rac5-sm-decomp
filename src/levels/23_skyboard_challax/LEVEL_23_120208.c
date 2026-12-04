@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_23:0x120208 -- placement copy of LEVEL_22_105F60.c: resolves the current checkpoint/finish state of the active race: reads the stage and goal flags, either reports an empty state, or checks the two special stage pairs (unlocking the bonus entries and posting their notices) and the finish text, reporting the stage, flags, a pending-reward value and whether anything was started. */
 extern int sprintf(char *buf, int fmt, int b, int c);
 
@@ -18,7 +20,8 @@ extern int func_120660(int a, int b);
 extern int func_120740(int a, int b);
 extern int func_022F68(int category, int selector);
 extern int func_023168(int a, int b, int c, int d);
-extern void func_0248C8(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3);
+extern void func_0248C8(int a0, int a1, int a2, MovieCompletion completion, MovieCompletion secondary,
+                        void *context, int t2, int t3);
 extern void func_0252A0(int a, int b, int c);
 extern int func_11FC60(int a);
 extern int func_000520(int a0);

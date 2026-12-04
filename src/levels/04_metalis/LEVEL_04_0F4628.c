@@ -16,6 +16,7 @@ typedef struct {
     float f30;
     int w34;
     int w38;
+    unsigned char extended_mode;
 } Rec;
 
 static __inline__ void Copy3(float *d, float *s)

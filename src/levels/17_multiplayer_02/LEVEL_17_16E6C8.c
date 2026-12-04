@@ -28,9 +28,10 @@ typedef struct {
     char pad_40[0x14];
     unsigned char res_54;
 } B;
+typedef struct RegistrarOwner RegistrarOwner;
 typedef struct {
     char pad0[0x30];
-    void *w30;
+    RegistrarOwner *w30;
 } Owner;
 typedef struct {
     char pad0[0x54];
@@ -39,10 +40,16 @@ typedef struct {
 } O;
 
 extern T D_001CF6F8[];
-extern char D_0016DEB8[];
-extern char D_00170790[];
+typedef struct RegistrarTarget RegistrarTarget;
+typedef RegistrarTarget *(*RegistrarGetTarget)(void *actor);
+typedef void (*RegistrarTransition)(void *actor);
+
+extern RegistrarTarget *get_target(void *actor) __asm__("D_0016DEB8");
+extern void func_170790(void *actor) __asm__("D_00170790");
 extern void func_086898(T *t, A *a, V3 *p, V3 *q, unsigned f);
-extern unsigned char func_144050(void *w, O *o, Owner *owner, char *tab0, char *tab1, float f0, float f1);
+extern int func_144050(RegistrarOwner *owner, void *actor, void *config,
+                       RegistrarGetTarget get_target, RegistrarTransition transition,
+                       float first, float second);
 
 static __inline__ void vadd(V3 *d, V3 *s, V3 *t)
 {
@@ -64,7 +71,7 @@ void func_16E6C8(O *o)
     unsigned char k;
 
     b = o->b;
-    b->res_54 = func_144050(o->owner->w30, o, o->owner, D_0016DEB8, D_00170790, 0.5f, 0.5f);
+    b->res_54 = func_144050(o->owner->w30, o, o->owner, get_target, func_170790, 0.5f, 0.5f);
     a = &b->a;
     c = a->c;
     vadd(&p, &a->v8, &c->pos);

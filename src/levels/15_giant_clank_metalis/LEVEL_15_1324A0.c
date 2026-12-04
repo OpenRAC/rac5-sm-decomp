@@ -1,8 +1,8 @@
 /* LEVEL_15:0x1324A0 -- resets the global camera-rig state from a position record and the caller's basis record: copies the position twice, converts it to floats, rebuilds the basis copies, registers the rig with the frame callback table and clears the key slots. */
 typedef struct L3 {
-    long x;
-    long y;
-    long z;
+    double x;
+    double y;
+    double z;
 } L3;
 
 typedef struct V3 {
@@ -44,7 +44,7 @@ typedef struct Tail {
 extern G0 D_002F3D20;
 extern Tail D_002F3DD4;
 
-extern float func_13FD48(long v);
+extern float func_13FD48(double v);
 extern void func_0E97A8(Rec *a0, Rec *a1);
 extern void func_000BE0(int index, int first, int second);
 extern void func_000EB8(void);

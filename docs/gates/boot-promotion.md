@@ -31,7 +31,8 @@ its status:
 - `needs_review_or_gate`: the full gate is missing/stale, or unverified padding,
   multiple bodies or control flow require closer boundary review.
 - `ready_for_semantic_review`: current exact gate, pinned pure C source, one
-  catalogued body starting at its owner, a normal return, and either no trailing
+  catalogued body starting at its owner, a normal return or a reviewed direct
+  terminal jump, and either no trailing
   gap or one verified zero word supplied by the linker's `ALIGN(8)`. The
   generated catalogue checks that this gap is zero in retail and has no direct
   branch, jump or named code-label target. This is a **shortlist**, not accepted
@@ -50,6 +51,14 @@ the **final commit**. Count only the compiled `body_bytes`, never an alignment
 word. The entire owner interval must still be rebuilt exactly without assembly
 fallback. CI checks public metadata and source
 policy, but cannot replace the private gate or semantic review.
+
+For a compiler-generated terminal jump, explicitly name the reviewed target on
+the replacement owner. The gate requires the object's final jump relocation
+to that symbol, an independently identified target entry, and closed flow
+through the compiled body's delay slot. It checks external direct entries into
+the body and into any following alignment word. The review still covers the
+incoming arguments, restored state and the original return address at the
+transfer.
 
 The audit never moves sources, changes accepted counts or publishes private
 bytes. Any span without a global-function extent needs a separate boundary

@@ -44,7 +44,7 @@ typedef struct {
 
 extern Tbl *D_001F5E10;
 
-extern Ent *func_023668(int a, int b, int c);
+extern void *func_023668(int slot, int entry, int table);
 extern void func_0227D0(void *p, int a, int b, int c);
 extern int func_087480(int *a, unsigned int b, int c, void *d);
 extern int func_087508(int a, void *d);

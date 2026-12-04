@@ -43,7 +43,8 @@ typedef struct Owner {
 extern Table *D_0020F9F0;
 extern float D_00220E08[3];
 
-extern Obj *func_07CB88(Entry *e, int a, float *mat, int b);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern Cam *func_023BA0(int a);
 extern void func_081000(void *obj, Cam *cam, float a, float b, float c, float d, int p6, int p7, int p8, int p9, int p10, int p11);
 

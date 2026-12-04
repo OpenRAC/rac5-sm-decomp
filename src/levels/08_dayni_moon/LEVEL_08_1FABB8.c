@@ -1,8 +1,11 @@
 /* LEVEL_08:0x1FABB8 -- placement copy of LEVEL_04_1D5C38.c: calls a helper for each pointer in an array until one reports success. */
 
-int func_17CE60(void *a, void *b, void *c, void *d);
+struct Target;
+typedef void (*ArrivalCallback)(struct Target *target, int mode);
 
-int func_1FABB8(char *a0, void *a1, void *a2, void *a3)
+int func_17CE60(char *record, struct Target *target, ArrivalCallback arrive, int mode);
+
+int func_1FABB8(char *a0, struct Target *target, ArrivalCallback arrive, int mode)
 {
     char *obj;
     char **p;
@@ -16,7 +19,7 @@ int func_1FABB8(char *a0, void *a1, void *a2, void *a3)
     }
     p = (char **)(a0 + 0x50);
     do {
-        if (func_17CE60(*p, a1, a2, a3) != 0) {
+        if (func_17CE60(*p, target, arrive, mode) != 0) {
             return 1;
         }
         i++;

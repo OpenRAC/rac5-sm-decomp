@@ -2,7 +2,7 @@
 
 extern char D_0024926C[];
 extern unsigned int func_1439E8(int a0);
-extern void func_0E1F10(int a0, unsigned int a1, int a2, int a3);
+extern void func_0E1F10(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0271C8(void);
 extern int func_0C0F10(int a);
 extern void func_0E1CF0(int a0);
@@ -14,7 +14,7 @@ void func_0CF4A8(void)
     unsigned int r;
 
     r = func_1439E8(0x2F6);
-    func_0E1F10(0, r, 0, 0);
+    func_0E1F10(0, (const char *)r, 0, 0);
     func_0271C8();
     if (*(unsigned char *)D_0024926C != 0) {
         func_0C0F10(0);

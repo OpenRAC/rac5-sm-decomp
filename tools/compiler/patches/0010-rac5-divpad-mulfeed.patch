@@ -1,0 +1,31 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9263,8 +9263,27 @@
+             }
+           if (pad)
+             {
++              rtx producer = PREV_INSN (insn);
++              rtx dividend = SET_SRC (PATTERN (insn));
++              int adjacent_mul = 0;
++
++              /* Do not look across a label or a control transfer.  A
++                 single-precision multiply that feeds the dividend is
++                 the measured one-nop case for this opt-in profile.  */
++              while (producer != 0 && GET_CODE (producer) == NOTE)
++                producer = PREV_INSN (producer);
++              if (GET_CODE (dividend) == DIV && producer != 0
++                  && GET_CODE (producer) == INSN
++                  && GET_CODE (PATTERN (producer)) == SET
++                  && GET_MODE (SET_DEST (PATTERN (producer))) == SFmode
++                  && GET_CODE (SET_SRC (PATTERN (producer))) == MULT
++                  && rtx_equal_p (SET_DEST (PATTERN (producer)),
++                                  XEXP (dividend, 0)))
++                adjacent_mul = 1;
++
+               emit_insn_before (gen_nop (), insn);
+-              emit_insn_before (gen_nop (), insn);
++              if (!adjacent_mul)
++                emit_insn_before (gen_nop (), insn);
+             }
+         }
+       insn = next;

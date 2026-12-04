@@ -1,5 +1,4 @@
-/* LEVEL_07:0x093340 -- when the marker is 0xFFFF and the pointer is
-   not null, resets the global record D_29FA80 to zero with a unit float. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
     int f_00;
     int f_04;
@@ -9,10 +8,10 @@ typedef struct {
 
 extern Rec D_29FA80;
 
-void func_093340(int a0, int a1)
+void func_093340(int initialize, int priority)
 {
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
             D_29FA80.f_00 = 0;
             D_29FA80.f_04 = 0;
             D_29FA80.f_08 = 0;

@@ -20,7 +20,7 @@ extern int D_0024FDF4;
 extern float D_00261AF8[3];
 extern Rec D_003A0C60[3];
 extern unsigned short D_002E7040;
-extern int func_13B5A0(int);
+extern struct GDE_Sound *func_13B5A0(unsigned int signature);
 extern void *memset(void *, int, unsigned int);
 
 void func_1407B0(char *o)
@@ -30,11 +30,11 @@ void func_1407B0(char *o)
     float *pb;
 
     if (D_0024FDEC == 0)
-        D_0024FDEC = func_13B5A0(0x09B077B5);
+        D_0024FDEC = ((int)func_13B5A0(0x09B077B5));
     if (D_0024FDF0 == 0)
-        D_0024FDF0 = func_13B5A0(0xE2727F03);
+        D_0024FDF0 = ((int)func_13B5A0(0xE2727F03));
     if (D_0024FDF4 == 0)
-        D_0024FDF4 = func_13B5A0(0x64A0B940);
+        D_0024FDF4 = ((int)func_13B5A0(0x64A0B940));
     *(int *)(o + 0xC0) = 0;
     pa = (float *)(o + 0xA8);
     pb = (float *)(o + 0xB4);

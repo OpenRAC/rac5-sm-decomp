@@ -23,11 +23,12 @@ typedef struct {
 } Obj;
 
 extern float D_001E062C;
-extern int func_07A180(Rec *r);
+extern int func_07A180(void *object);
 extern int func_07A1C0(char *record);
 
-int func_06FB50(Obj *o, int flag)
+int func_06FB50(void *actor, int flag)
 {
+    Obj *o = actor;
     Rec *r;
 
     if (flag != 0) {

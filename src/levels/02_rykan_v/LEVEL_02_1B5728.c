@@ -1,7 +1,8 @@
 /* LEVEL_02:0x1B5728 -- clears a pending slot, then tests the distance on the XZ plane against a fixed radius. */
 
 extern int func_01AC80(float *p);
-extern int func_08B060(void *a, float *p);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 
 int func_1B5728(char *o)
 {
@@ -20,7 +21,7 @@ int func_1B5728(char *o)
         *(void **)(s + 0x3C) = 0;
     }
     func_01AC80(p);
-    if (func_08B060(*(void **)(s + 0x2C), p)) {
+    if (func_08B060((const struct TriggerVolume *)(*(void **)(s + 0x2C)), p)) {
         dx = *(float *)(o + 0x30) - p[0];
         dz = *(float *)(o + 0x38) - p[2];
         if (dx * dx + dz * dz <= 625.0f) {

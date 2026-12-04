@@ -51,7 +51,8 @@ extern void func_123D68(Vec3 *out, Mob13E430 *o, Vec3 *off);
 extern void func_0EF270(int flag, Vec3 *pos);
 extern SfxRec *func_023BA0(int id);
 extern void func_081000(Mob13E430 *o, SfxRec *sfx, int a2, int a3, int a4, int a5, int a6, int a7, float f12, float f13, float f14, float f15);
-extern Mob13E430 *func_07CB88(ClassRec44 *cls, int arg1, int a2, int a3);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern float func_07D4E0(Mob13E430 *o, Mob13E430 *m, int arg2);
 extern void func_123238(Mob13E430 *a0, Mob13E430 *a1, Mob13E430 *a2);
 extern void func_1D3FC8(Mob13E430 *m, void *p58, char *name, Vec3 *vel, int arg4);

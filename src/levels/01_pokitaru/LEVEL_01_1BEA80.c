@@ -22,7 +22,8 @@ typedef struct {
 } Obj;
 
 void func_01A2A0(float *out);
-int func_084708(void *a, float *v);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 
 int func_1BEA80(Obj *o)
 {
@@ -35,12 +36,12 @@ int func_1BEA80(Obj *o)
     func_01A2A0((float *)&p);
     t = s->p3C;
     if (t != 0) {
-        if (func_084708(t, (float *)&p) == 0) {
+        if (func_084708((const struct TriggerVolume *)t, (float *)&p) == 0) {
             return 0;
         }
         s->p3C = 0;
     }
-    if (func_084708(s->p38, (float *)&p) == 0) {
+    if (func_084708((const struct TriggerVolume *)s->p38, (float *)&p) == 0) {
         return 0;
     }
     d.x = p.x - o->pos.x;

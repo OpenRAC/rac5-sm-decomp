@@ -38,11 +38,11 @@ typedef struct { char pad[0x68]; } Rec68;
 extern Rec68 D_0022F6F8[];
 extern char D_0021E998[];
 
-extern int func_15C960(void);
+extern int func_15C960(void *context);
 extern int func_030CF8(float f, void *owner, Obj *o, char *tbl, int one);
-extern void func_15C260(Obj *o, int b, int r);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 extern void func_095858(Rec68 *r, unsigned int index);
-extern void func_095270(Rec68 *r, Proxy *p, Vec3 *lo, Vec3 *hi, unsigned int bits);
+extern void func_095270(Rec68 *r, unsigned short *handle, Vec3 *lo, Vec3 *hi, unsigned int bits);
 
 static __inline__ void Add3(Vec3 *d, float *a, float *b)
 {
@@ -70,7 +70,7 @@ void func_15AA38(Obj *obj)
 
     owner = obj->owner;
     st = obj->state;
-    r = func_15C960();
+    r = func_15C960(obj);
     if (r != 0xB || func_030CF8(0.9f, owner, obj, D_0021E998, 1) != 0)
         func_15C260(obj, obj->b45, r & 0xFF);
     p = &st->proxy;
@@ -100,5 +100,5 @@ void func_15AA38(Obj *obj)
         st->proxy.id = 0xFFFF;
     }
     p->b3 = nb;
-    func_095270(&D_0022F6F8[nb], p, &lo, &hi, fl);
+    func_095270(&D_0022F6F8[nb], &p->id, &lo, &hi, fl);
 }

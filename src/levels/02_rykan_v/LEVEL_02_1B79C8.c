@@ -19,7 +19,8 @@ struct Holder {
 };
 
 void *func_1D9570(void *a);
-int func_08B060(void *a, void *b);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 
 static __inline__ int FindSlot(Obj *m, void *key)
 {
@@ -49,7 +50,7 @@ int func_1B79C8(struct Holder *h)
     k = 0;
     do {
         s1 = func_1D9570(o->p60);
-        if (func_08B060(o->p10, (char *)s1 + 0x30) != 0) {
+        if (func_08B060((const struct TriggerVolume *)o->p10, (const float *)((char *)s1 + 0x30)) != 0) {
             o->b69 = FindSlot(o->p60, s1);
             break;
         }

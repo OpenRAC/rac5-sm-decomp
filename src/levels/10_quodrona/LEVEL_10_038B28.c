@@ -30,7 +30,8 @@ struct Owner {
 };
 extern struct Table *D_0020F9F0;
 extern char D_00220D40[];
-extern struct Spawn *func_07CB88(struct Entry *e, int a, char *b, int c);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern void func_038870(struct Owner *o, int idx, int c);
 
 static __inline__ struct Entry *FindEntry(struct Table *t, int hash)

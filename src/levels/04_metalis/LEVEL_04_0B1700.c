@@ -1,4 +1,4 @@
-extern void func_0AA5D0(int, int, int, int, unsigned int, unsigned int);
+extern void func_0AA5D0(short, short, short, short, unsigned int, unsigned int);
 
 void func_0B1700(short x, short y, short right, short bottom, unsigned int color)
 {

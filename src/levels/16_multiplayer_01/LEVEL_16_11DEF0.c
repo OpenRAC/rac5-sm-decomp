@@ -21,7 +21,7 @@ extern int func_10FA78(int a);
 extern int func_10FC58(int a);
 extern int func_10FAF8(void);
 extern void *func_10F330(int id);
-extern void func_0C6648(int a, void *b, void *c, void *d);
+extern void func_0C6648(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0C6680(int a);
 extern int func_0C6150(void);
 extern int func_0C6160(void);

@@ -20,9 +20,10 @@ typedef struct {
 } Obj15A560;
 
 extern void func_01A2A0(int *buf);
-extern int func_084708(void *t, int *buf);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern int func_15D2C0(Obj15A560 *o);
-extern void func_15C260(Obj15A560 *o, int a, int b);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 extern int func_07CE40(Obj15A560 *o);
 extern int func_07CAB8(Obj15A560 *o, int a);
 extern void func_07CD28(Obj15A560 *o, int a, int b, int c, float x, float y);
@@ -35,7 +36,7 @@ void func_15A560(Obj15A560 *o)
     State15A560 *s = o->state;
 
     func_01A2A0(buf);
-    if ((a->target != 0 && func_084708(a->target, buf) != 0) || func_15D2C0(o) != 0) {
+    if ((a->target != 0 && func_084708((const struct TriggerVolume *)a->target, (const float *)buf) != 0) || func_15D2C0(o) != 0) {
         if (a->flag4C)
             func_15C260(o, o->kind, 7);
         else

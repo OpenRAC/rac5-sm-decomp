@@ -34,7 +34,8 @@ struct Self1B48F8 {
 
 extern char D_0023D5D0[];
 extern void func_01AC80(float *v);
-extern int func_08B060(void *a, float *v);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern int func_180D98(void *a, int b, char *tbl);
 extern void func_1B3F68(struct Self1B48F8 *s, int b, int mode);
 
@@ -51,7 +52,7 @@ static __inline__ unsigned char target_near(struct Self1B48F8 *s, struct SubA1B4
         a->p3C = 0;
     }
     func_01AC80(vec);
-    if (func_08B060(a->p2C, vec) == 0) {
+    if (func_08B060((const struct TriggerVolume *)a->p2C, vec) == 0) {
         return 0;
     }
     dx = s->x30 - vec[0];

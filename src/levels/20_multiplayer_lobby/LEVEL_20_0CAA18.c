@@ -1,14 +1,14 @@
 /* LEVEL_20:0x0CAA18 -- placement copy of LEVEL_01_10FC20.c: copies a run of bytes from the input stream while updating a CRC. */
 typedef unsigned char u8;
 
-extern int (*D_00116F74)(u8 *lim);
+extern u8 *(*D_00116F74)(u8 *lim);
 extern u8 *D_00116F78;
 extern unsigned D_0012D080[];
 
 #define REFILL(q) \
     if (D_00116F74 != 0) { \
         if (D_00116F78 != 0 && (q) >= D_00116F78 - 0x20) { \
-            D_00116F78 = (u8 *)D_00116F74(D_00116F78); \
+            D_00116F78 = D_00116F74(D_00116F78); \
         } \
     }
 

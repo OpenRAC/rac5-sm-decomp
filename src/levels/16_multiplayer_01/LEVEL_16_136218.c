@@ -15,7 +15,7 @@ typedef struct Obj {
 } Obj;
 
 extern void func_1368D8(Obj *o);
-extern void *func_112CE8(unsigned i);
+extern void *func_112CE8(int index);
 extern int func_037C60(char *record);
 extern void func_136410(Obj *o);
 extern void func_1365E8(Obj *o);

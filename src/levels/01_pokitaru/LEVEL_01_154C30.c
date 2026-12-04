@@ -11,11 +11,13 @@ typedef struct {
 } Thing;
 
 extern Record D_392014;
-extern Thing *func_099328(void *owner, void *tag);
+typedef struct RenderContext RenderContext;
+
+extern RenderContext *func_099328(unsigned int slot, int alternate);
 
 void func_154C30(void)
 {
-    Thing *thing = func_099328(0, 0);
+    Thing *thing = (Thing *)func_099328(0, 0);
     Record *rec = &D_392014;
 
     *rec = thing->rec;

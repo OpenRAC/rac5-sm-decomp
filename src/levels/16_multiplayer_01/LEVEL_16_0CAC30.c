@@ -1,18 +1,21 @@
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
-    int f00;
-    int f04;
-    int f08;
-    float f0C;
-} S;
+    int f_00;
+    int f_04;
+    int f_08;
+    float f_0C;
+} Rec;
 
-extern S D_0027B6A8;
+extern Rec D_0027B6A8;
 
-void func_0CAC30(void *a0, int a1)
+void func_0CAC30(int initialize, int priority)
 {
-    if (a1 == 0xFFFF && a0 != 0) {
-        D_0027B6A8.f00 = 0;
-        D_0027B6A8.f0C = 1.0f;
-        D_0027B6A8.f08 = 0;
-        D_0027B6A8.f04 = 0;
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
+            D_0027B6A8.f_00 = 0;
+            D_0027B6A8.f_04 = 0;
+            D_0027B6A8.f_08 = 0;
+            D_0027B6A8.f_0C = 1.0f;
+        }
     }
 }

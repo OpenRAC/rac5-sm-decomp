@@ -5,7 +5,7 @@ typedef struct {
     int owner;
 } Obj;
 
-extern int func_0224D0(int id, int owner);
+extern int func_0224D0(unsigned int id, int owner);
 extern int func_113378(int id);
 extern int func_13C488(int *list, int n);
 

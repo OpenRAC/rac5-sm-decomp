@@ -4,7 +4,7 @@ extern int SND_PauseAtrac__Fbi(int pause, int id);
 extern void SND_UpdateATRAC__Fv(void);
 extern void snd_FlushSoundCommands(void);
 extern void DelayThread(int usec);
-extern void snd_StreamSafeCheckCDIdle(int mode);
+extern int snd_StreamSafeCheckCDIdle(int mode);
 
 int SND_PauseAndSyncATRAC__Fi(int id) {
     if (SND_IsAllAtracPaused__Fv()) {

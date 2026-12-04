@@ -19,7 +19,7 @@ typedef struct {
     int key;
 } Holder;
 
-typedef struct {
+typedef struct FadeObject {
     char pad0[0x30];
     float pos[3];
     char pad1[0x46 - 0x3C];
@@ -31,7 +31,7 @@ typedef struct {
     unsigned word68;
 } Obj;
 
-typedef struct {
+typedef struct FadeTarget {
     char pad0[0x30];
     float pos[3];
     char pad1[0xF8 - 0x3C];
@@ -39,7 +39,7 @@ typedef struct {
 } Target;
 
 extern int func_021A48(int, int);
-extern int func_022210(int, int);
+extern int func_022210(unsigned int, int);
 extern int func_18A360(float);
 
 int func_161620(Obj *obj, Target *tgt)

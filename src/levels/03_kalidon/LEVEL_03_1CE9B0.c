@@ -32,7 +32,7 @@ extern float D_00232D00[];
 extern int D_002336F0;
 extern int func_1D0ED8(Obj *o);
 extern int func_168260(int a, Obj *o, void *p, float f0, float f1);
-extern long long func_028170(void);
+extern int func_028170(void);
 
 int func_1CE9B0(Obj *o)
 {
@@ -56,7 +56,7 @@ int func_1CE9B0(Obj *o)
     if (link->w4 == 0)
         return 0;
     base = (char *)D_00232D00;
-    value = ((int (*)(void))func_028170)();
+    value = func_028170();
     rec->f60 = *(float *)(base + ((value << 4) + ((D_002336F0 - 1) << 6)));
     rec->f64 = 1.5f;
     return 1;

@@ -65,11 +65,11 @@ extern Col D_0021EA38;
 extern Pool D_0022F6F8[];
 
 extern int func_07CE40(char *a0);
-extern int func_15C960(Obj *a);
+extern int func_15C960(void *context);
 extern int func_030B38(char *cfg, Obj *o, char *data, Col col, int z);
-extern void func_15C260(Obj *o, int arg, int mode);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 extern void func_095858(Pool *pool, unsigned int index);
-extern void func_095270(Pool *pool, Slot *slot, float *lo, float *hi, unsigned int flags);
+extern void func_095270(Pool *pool, unsigned short *handle, float *lo, float *hi, unsigned int flags);
 
 static __inline__ void Add3(float *d, float *a, float *b)
 {
@@ -144,7 +144,7 @@ void func_15A800(Obj *o)
             rec->h20 = 0xFFFF;
         }
         s->b3 = nb;
-        func_095270(&D_0022F6F8[nb], s, lp, hi, fl);
+        func_095270(&D_0022F6F8[nb], &s->h0, lp, hi, fl);
     } else {
         func_15C260(o, o->b45, r2 & 0xFF);
     }

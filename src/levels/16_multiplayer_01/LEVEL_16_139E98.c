@@ -1,8 +1,9 @@
 /* LEVEL_16:0x139E98 -- finds the first of two candidates whose probe point passes two region tests within range of the object, and records it. */
 
-extern char *func_112CE8(unsigned int a0);
+extern void *func_112CE8(int index);
 extern void func_13A010(void *a0, float *a1);
-extern int func_0763F8(void *a0, float *a1);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 
 static __inline__ void Sub3(float *dst, float *a, float *b)
 {
@@ -27,8 +28,8 @@ int func_139E98(char *obj)
             cand = func_112CE8(i);
             if (cand != 0 && *(void **)(cand + 0x59C) != 0) {
                 func_13A010(*(void **)(cand + 0x59C), vec);
-                if (func_0763F8(*(void **)(info + 0x2C), vec) != 0) {
-                    if (*(void **)(info + 0x34) == 0 || func_0763F8(*(void **)(info + 0x34), vec) == 0) {
+                if (func_0763F8((const struct TriggerVolume *)(*(void **)(info + 0x2C)), vec) != 0) {
+                    if (*(void **)(info + 0x34) == 0 || func_0763F8((const struct TriggerVolume *)(*(void **)(info + 0x34)), vec) == 0) {
                         Sub3(diff, vec, (float *)(obj + 0x30));
                         if (diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2] <= 625.0f) {
                             *(void **)(rec + 0x5C) = *(void **)(cand + 0x59C);

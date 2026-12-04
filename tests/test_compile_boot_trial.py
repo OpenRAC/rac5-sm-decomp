@@ -90,9 +90,21 @@ class CompileBootTrialTests(unittest.TestCase):
         accepted = boot_c_campaign.accepted_replacements()
         self.assertEqual({item.name for item in accepted},
                          set(boot_c_campaign.ACCEPTED_SOURCES))
+        shared = {"sn_reg_frame", "sn_dereg_frame", "__default_terminate",
+                  "terminate__Fv", "__default_unexpected__Fv", "unexpected__Fv", "func_01E7BBE0",
+                  "MATERIAL_RegisterForUpdate__FP12Material_PS2",
+                  "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
+                  "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
+                  "VRAM_RenderTo__FP12RenderTargetUi"}
+        self.assertEqual(source_path("Exit"), ROOT / "src/boot/kernel_exit.c")
+        self.assertEqual(source_path("exit"), ROOT / "src/boot/exit.c")
+        self.assertNotEqual(boot_c_campaign.artifact_stem("Exit").casefold(),
+                            boot_c_campaign.artifact_stem("exit").casefold())
+        self.assertTrue(shared <= {item.name for item in accepted})
         for item in accepted:
-            self.assertEqual(source_path(item.name),
-                             ROOT / "src/boot" / f"{item.name}.c")
+            directory = "src/levels/shared" if item.name in shared else "src/boot"
+            stem = boot_c_campaign.artifact_stem(item.name)
+            self.assertEqual(source_path(item.name), ROOT / directory / f"{stem}.c")
             self.assertFalse((ROOT / "nonmatching/boot" / f"{item.name}.c").exists())
         # Counted bytes are compiled bodies only, excluding any linker padding.
         matches = boot_trial_gate.accepted_matches()

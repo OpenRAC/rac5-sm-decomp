@@ -98,6 +98,65 @@ names, with one file per placement where the address differs, and the original
 batch source is named in a header comment. The byte comparison proves each
 renamed source exactly like the others.
 
+### Placement-local C symbols
+
+The [local call table](../../config/levels/local_c_calls.tsv) binds an
+address-named call through accepted C controls. Each row names the reference
+and local sources and gives the body-relative call sites. With callee
+controls, the local address comes from the callee's accepted placement.
+With caller controls, the row also names a symbol and call offset in the
+accepted caller. Its compiled object must call that symbol at the recorded
+offset, and the module's packed relocation must agree. The C controls
+must match after normalizing their symbol addresses. A row can also use
+an accepted caller in its own module as the address control by leaving
+both reference fields empty. This form requires a recorded call site and
+symbol in the accepted caller. The compiled control relocation and the
+packed call at that site must agree with the candidate's packed call.
+
+A repeated, identical callee can be identified by an independently reviewed
+neighbor. In this form, `control_call_offset` is `after` and `control_symbol`
+names the local callee address. The reference and local controls name the
+accepted bodies immediately before the two callees. The callee in each module
+must begin at the end of its control and use the same accepted C source.
+The candidate's packed call must agree with those addresses.
+
+The [local call graphs](../../config/levels/local_c_call_graphs.json) cover
+calls whose targets lack their own accepted C bodies. The graph compares
+closed callee extents in the two pinned modules. Each local call must lead
+to a reviewed pair or to corresponding calls in independently accepted C.
+Named references retain their symbol and addend. Local data targets require
+matching controls in accepted C. Register calls through object fields must
+have the same instruction sequence, with the target register preserved from
+the field load to the call. The candidate is then linked and compared at all
+recorded placements using those verified call targets.
+
+The [local data table](../../config/levels/local_c_data.tsv) records the
+data names used by an independent accepted control in each module. The table
+selects the corresponding reference in otherwise equivalent C. The gate
+checks that the compiled controls use the selected data names in HI16/LO16
+relocations. The reviewed local control name supplies the address. For
+a measured word-aligned data block with no independent C reader, the content
+form records the size and SHA-256 instead. The same content proof must cover
+the reference and every placement of the source. In each pinned module the
+identified bytes must match the digest and occur once at an aligned loaded
+data address. The compiler and retail HI16/LO16 checks still apply.
+
+The optional anchor columns identify a nearby data symbol used by each
+accepted control. The targets must have the same displacement from their
+anchors in the reference and local modules. The gate checks the compiled
+controls' references to the anchors and the candidate's packed references
+to the target. Rows may omit unused trailing fields.
+
+For either table the candidate object must use the reviewed symbol at
+the associated packed relocation sites. Each control source has one
+placement in its named module. If the caller source has multiple
+placements in a module, every placement must use the same reviewed target
+and pass the relocation checks at its own address. Named module imports and exports
+keep their existing resolution. The gate compares every linked body byte
+and the complete module hashes as before. Isolated replays use the same
+bindings for recorded sources and include those inputs in their cache
+checks.
+
 **A body that carries an absolute address is not portable.** The twelve-byte
 bodies of the shape `lui $v0,hi / jr $ra / sw $a0,lo($v0)` exist at dozens
 of placements, and the retail spells the address differently at each of them:
@@ -132,6 +191,12 @@ complete module hashes still match. The placements name their source; the
 source's own two hashes, its compiler profile and its assembler live once per
 source in `config/levels/body_sources.tsv`, so a body carried by hundreds of
 placements does not repeat them hundreds of times.
+
+If retail placements need different input layouts, thin C sources can
+share the implementation in a local header. The include carries its
+SHA-256 over LF-normalized bytes. The gate checks this pin and copies the
+header into the isolated compiler directory. The source-table digest
+covers the include and its pin, and each layout has its own object pin.
 
 On 20 October 2026 the levels were worked again with a wider queue: 601 bounded
 candidates over the 21 modules, taken from the same
@@ -331,8 +396,17 @@ python3 tools/level_c_gate.py baserom/SCUS_976.15.iso \
   --linker /mnt/c/path/to/ld.exe \
   --extra-cc1 gnu-ee-trial=build/toolchain/gnu-ee-trial/cc1 \
   --extra-cc1 gnu-ee-trial-divpad=build/toolchain/gnu-ee-trial-divpad/cc1 \
+  --extra-cc1 gnu-ee-trial-divpad-division-only=build/toolchain/gnu-ee-trial-divpad-division-only/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-blockmove=build/toolchain/gnu-ee-trial-divpad-blockmove/cc1 \
+  --extra-cc1 gnu-ee-trial-divpad-mulfeed=build/toolchain/gnu-ee-trial-divpad-mulfeed/cc1 \
+  --extra-cc1 gnu-ee-trial-divpad-loadfeed=build/toolchain/gnu-ee-trial-divpad-loadfeed/cc1 \
+  --extra-cc1 gnu-ee-trial-divpad-loadwriteback=build/toolchain/gnu-ee-trial-divpad-loadwriteback/cc1 \
+  --extra-cc1 gnu-ee-trial-addu-inplace=build/toolchain/gnu-ee-trial-addu-inplace/cc1 \
+  --extra-cc1 gnu-ee-trial-move-order=build/toolchain/gnu-ee-trial-move-order/cc1 \
+  --extra-cc1 gnu-ee-trial-arg-clear=build/toolchain/gnu-ee-trial-arg-clear/cc1 \
+  --extra-cc1 gnu-ee-trial-p2align=build/toolchain/gnu-ee-trial-p2align/cc1 \
   --extra-cc1 sdk991111=build/toolchain/sdk991111/cc1 \
+  --extra-cc1 sdk991111sumstore=build/toolchain/sdk991111sumstore/cc1 \
   --extra-cc1 sdk991111sync=build/toolchain/sdk991111sync/cc1 \
   --extra-as r5900-mfc1=build/toolchain/r5900-mfc1/as \
   --extra-as ee-frozen=build/toolchain/ee-frozen/as \
@@ -365,6 +439,18 @@ The complete module hash remains mandatory. The 25-object route reproduced
 all 21 USA modules and 33,620 accepted placements with 2,398 SN link invocations;
 at the 26 November 2026 snapshot it covers 79,703 placements with 4,617 invocations;
 batch links run serially to avoid contention in the pinned linker.
+
+A C function with a compiler-emitted switch table owns two ranges. The
+function's body remains in the normal body catalogue, and
+`config/levels/switch_tables.tsv` records its read-only table at every
+placement. The gate confirms that the original dispatch references its own
+table through a packed HI16/LO16 pair and that each case is a packed local
+pointer inside the function. It links both sections from the same pinned
+object, compares their bytes, substitutes both ranges into the module and
+checks the full image hash. The table contributes to placement data bytes
+in the gate report. Only the compiled function body contributes to C code
+progress.
+
 
 The ignored `build/level-c-gate/report.json` starts as `incomplete` with zero
 matches on every run. A full pass reports the original scope (three accepted

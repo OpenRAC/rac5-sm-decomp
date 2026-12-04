@@ -36,7 +36,12 @@ extern Spawn D_001EB978;
 extern Marker *D_001A35B8;
 
 extern void func_06F370(Obj *o, int a, int b, int c, float x, float y);
-extern void func_072BC8(Obj *o, Marker *m, int e, int f, int g, int h, int i, int j, float a, float b, float c, float d);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 extern void func_020B88(Obj *o, int a);
 
 static __inline__ void Copy4(float *d, float *s)
@@ -61,7 +66,8 @@ void func_04A048(Obj *o)
     anim = o->anim_59C;
     m = D_001A35B8;
     if (m != 0) {
-        func_072BC8(anim, m, 0, 0, 0, 0, 0, 1, m->f_14, m->f_18, m->f_1C, m->f_20);
+        func_072BC8(anim, (GDE_Sound *)m, 0, 0, 0, 0, 0, 1,
+                    m->f_14, m->f_18, m->f_1C, m->f_20);
     }
     D_001EB978.f_28 = zero;
     D_001EB978.f_2C = zero;

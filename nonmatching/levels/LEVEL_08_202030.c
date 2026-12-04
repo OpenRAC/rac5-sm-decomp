@@ -1,7 +1,7 @@
-/* USA LEVEL_08.REL:0x202030, 704-byte candidate (22 November 2026).
- * Measured gnu-ee-trial-divpad: 15 differing words; first difference at 0x100.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_08_202030, 2 December 2026.
+ * gnu-ee-trial-divpad links 704/704 bytes with 13 differing words from +0x100.
+ * All named imports agree. Reopen with a measured original matrix-basis
+ * initializer that corroborates the scalar lifetimes.
  */
 extern int rand(void);
 extern float cosf(float x);
@@ -44,7 +44,10 @@ void func_202030(float *out, Src *src)
     b = RandAngle();
     v[0] = cosf(b);
     v[1] = sinf(b);
+    m[5] = cs;
+    m[9] = 0.0f;
     m[3] = 0.0f;
+    m[4] = sn * v[0];
     m[7] = 0.0f;
     m[6] = sn * v[1];
     m[11] = 0.0f;
@@ -52,10 +55,7 @@ void func_202030(float *out, Src *src)
     m[12] = 0.0f;
     m[13] = 0.0f;
     m[14] = 0.0f;
-    m[4] = sn * v[0];
-    m[5] = cs;
     c = RandAngle();
-    m[9] = 0.0f;
     m[8] = cosf(c);
     m[10] = sinf(c);
     m[0] = m[5] * m[10] - m[6] * m[9];

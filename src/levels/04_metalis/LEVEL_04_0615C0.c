@@ -4,7 +4,7 @@ extern Obj D_0024F950;
 extern Timer D_00253788;
 extern int func_063C80(void);
 extern void func_063298(void *a0, unsigned char a1, int a2);
-extern void func_04F430(void *a0, int a1, int a2, int a3, float f12, float f13);
+extern int func_04F430(void *a0, int a1, int a2, int a3, float f12, float f13);
 void func_0615C0(void)
 {
     Obj *o = &D_0024F950;

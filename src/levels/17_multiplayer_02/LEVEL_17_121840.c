@@ -3,7 +3,7 @@ extern int D_001AFB78;
 extern unsigned int func_07A030(int value);
 extern int func_0A4590(int index);
 extern int func_0AB448(int a0);
-extern void func_121620(void);
+extern void func_121620(unsigned int buttons);
 
 void func_121840(void)
 {
@@ -17,6 +17,6 @@ void func_121840(void)
         func_0A4590(7);
         func_0AB448(0x2C);
     } else {
-        func_121620();
+        func_121620(pad);
     }
 }

@@ -25,10 +25,20 @@ from boot_symbols import read_boot
 from compile_boot_trial import digest, normalized_digest, require_private_output, run
 from disc import IsoDisc, verify_disc
 from elf import inspect_elf, read_global_functions
-from level_body_link import (BodyLinkError, defined_functions, read_object,
+from level_called_boundaries import closed_return_body
+from level_function_inventory import control_flow, relocations
+from level_exception_handlers import HandlerPlacements, qualify_handler_placement, read_handler_placements
+from level_body_link import (SOFT_DOUBLE_HELPERS, BodyLinkError, defined_functions, read_object,
                              resolve_symbols, undefined_symbols)
+from level_function_names import NAMES as FUNCTION_NAMES, inputs_note, read_table
+from level_local_call_graph import read_call_graphs
+from level_frame_registration import (FRAME_SOURCES, FrameRegistration,
+                                      qualify_frame_registration, read_frame_registrations)
+from level_local_symbols import (apply_local_calls, apply_local_data, check_call_controls,
+                                 check_data_controls, named_sites, read_local_calls, read_local_data)
 from level_program_gate import MEASURED_LOADS, replace_range, sha
-from level_source_layout import valid_source
+from level_source_layout import pinned_headers, valid_source
+from level_switch_tables import read_switch_tables, verify_switch_table
 from r5900_assembly import LINKER_SHA256, check_tool, run_tool
 from rel import (HEADER, RELOCATION, SYMBOL, iter_packed_relocations,
                  unpack_relocation)
@@ -41,13 +51,21 @@ BASE_PROFILE = ROOT / "config/boot/compiler_trial.json"
 BODIES = ROOT / "config/levels/bodies.tsv"
 BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
 LOCAL_LIBCALLS = ROOT / "config/levels/local_link_symbols.tsv"
+FRAME_REGISTRATIONS = ROOT / "config/levels/frame_registrations.tsv"
+EXCEPTION_HANDLERS = ROOT / "config/levels/exception_handlers.tsv"
+LOCAL_CALLS = ROOT / "config/levels/local_c_calls.tsv"
+LOCAL_CALL_GRAPHS = ROOT / "config/levels/local_c_call_graphs.json"
+LOCAL_DATA = ROOT / "config/levels/local_c_data.tsv"
+SWITCH_TABLES = ROOT / "config/levels/switch_tables.tsv"
 OUTPUT = ROOT / "build/level-c-gate"
 REPORT = OUTPUT / "report.json"
 WORD = struct.Struct("<I")
 BODY_HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
-BODY_PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-divpad",
-                 "gnu-ee-trial-divpad-blockmove", "sdk991111", "sdk991111sync")
+BODY_PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-divpad",
+                 "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
+                 "gnu-ee-trial-move-order", "gnu-ee-trial-arg-clear", "gnu-ee-trial-p2align",
+                 "sdk991111", "sdk991111sumstore", "sdk991111sync")
 BODY_ASSEMBLER = "gnu-ee-trial"
 LOCAL_LIBCALL_FORMAT = "# format: rac5-local-libcall-v1"
 LOCAL_LIBCALL_HEADER = ["module", "source", "object_sha256", "symbol",
@@ -265,11 +283,14 @@ def read_bodies(path: Path, sources_path: Path, known: dict[str, str],
     return rows
 
 
-def read_local_libcalls(path: Path, body_rows: list[dict]
-                        ) -> dict[tuple[str, str], dict]:
+def read_local_libcalls(path: Path, body_rows: list[dict],
+                        object_alternates: dict[str, tuple[str, ...]] | None = None) -> dict:
     """Load reviewed module-local compiler targets; an empty table is valid."""
     accepted = {(row["module"], row["source"]): row for row in body_rows}
-    found: dict[tuple[str, str], dict] = {}
+    found: dict[tuple[str, str], dict | tuple[dict, ...]] = {}
+    named_helpers: dict[tuple[str, str], dict] = defaultdict(dict)
+    twins = None
+    object_alternates = object_alternates or {}
     with path.open(encoding="utf-8", newline="") as file:
         if file.readline().rstrip("\r\n") != LOCAL_LIBCALL_FORMAT:
             raise ValueError(f"{path.name}: unrecognized local-libcall format")
@@ -283,28 +304,51 @@ def read_local_libcalls(path: Path, body_rows: list[dict]
             row = accepted.get(key)
             if row is None or key in found:
                 raise ValueError(f"{path.name}:{number}: unknown or duplicate placement source")
-            if (raw["symbol"] != "__muldi3" or row["profile"] != "sdk991111"
-                    or row["size"] != 680):
+            symbol = raw["symbol"]
+            legacy = symbol == "__muldi3"
+            if (legacy and (row["profile"] != "sdk991111" or row["size"] != 680
+                            or key in named_helpers)
+                    or not legacy and (symbol not in SOFT_DOUBLE_HELPERS
+                                        or symbol in named_helpers.get(key, {}))):
                 raise ValueError(f"{path.name}:{number}: unqualified libcall or body")
             if (raw["object_sha256"] != row["object_sha256"]
                     or any(not isinstance(raw[key], str) or
                            re.fullmatch(r"[0-9a-f]{64}", raw[key]) is None
                            for key in ("object_sha256", "helper_sha256"))):
                 raise ValueError(f"{path.name}:{number}: invalid object/helper SHA")
-            if raw["reloc_offsets"] != "0x110,0x120,0x130,0x140":
-                raise ValueError(f"{path.name}:{number}: unreviewed libcall sites")
             try:
                 target, helper_size = int(raw["target"], 0), int(raw["helper_size"])
+                sites = tuple(int(site, 0) for site in raw["reloc_offsets"].split(","))
             except (TypeError, ValueError) as error:
-                raise ValueError(f"{path.name}:{number}: bad target or extent") from error
-            if helper_size != 96 or target < CODE_START or target % 4:
+                raise ValueError(f"{path.name}:{number}: bad target, extent or call sites") from error
+            if (target < CODE_START or target % 4
+                    or helper_size != (96 if legacy else SOFT_DOUBLE_HELPERS[symbol])):
                 raise ValueError(f"{path.name}:{number}: invalid helper target or extent")
-            found[key] = {"module": module, "source": source,
-                          "object_sha256": raw["object_sha256"],
-                          "symbol": "__muldi3", "target": target,
-                          "helper_size": helper_size,
-                          "helper_sha256": raw["helper_sha256"],
-                          "reloc_offsets": MULDI3_RELOC_OFFSETS}
+            entry = {"module": module, "source": source, "object_sha256": raw["object_sha256"],
+                     "symbol": symbol, "target": target, "helper_size": helper_size,
+                     "helper_sha256": raw["helper_sha256"], "reloc_offsets": sites}
+            if legacy:
+                if raw["reloc_offsets"] != "0x110,0x120,0x130,0x140":
+                    raise ValueError(f"{path.name}:{number}: unreviewed libcall sites")
+                found[key] = entry
+                continue
+            if sorted(set(sites)) != list(sites) or any(
+                    site % 4 or not 0 <= site <= row["size"] - 4 for site in sites):
+                raise ValueError(f"{path.name}:{number}: unreviewed libcall sites")
+            if twins is None:
+                header, rows = read_table(FUNCTION_NAMES)
+                if header != inputs_note("boot twins"):
+                    raise ValueError("local runtime helpers require a current level function name catalogue")
+                twins = defaultdict(list)
+                for twin in rows:
+                    if twin["symbol"] in SOFT_DOUBLE_HELPERS:
+                        twins[twin["module"], twin["symbol"]].append(
+                            (int(twin["offset"], 16), int(twin["size"])))
+            if twins[module, symbol] != [(target, helper_size)]:
+                raise ValueError(f"{path.name}:{number}: local runtime helper lacks a unique named control")
+            entry["accepted_hashes"] = (row["object_sha256"], *object_alternates.get(source, ()))
+            named_helpers[key][symbol] = entry
+    found.update({key: tuple(entries.values()) for key, entries in named_helpers.items()})
     return found
 
 
@@ -358,22 +402,78 @@ def qualify_local_libcall(entry: dict, row: dict, obj: dict, object_sha: str,
     return {name: target}
 
 
+def qualify_named_libcalls(entries: tuple[dict, ...], row: dict, obj: dict, object_sha: str,
+                           module: bytes, code_end: int, imports: dict, exports: dict) -> dict[str, int]:
+    """Check catalogued compiler helpers and the pinned call relocations that use them."""
+    header = HEADER.unpack_from(module)
+    calls = {r.site for r in iter_packed_relocations(module, header[13], header[1])
+             if r.kind == 2}
+    named = named_sites(module, header)
+    undefined = {symbol["name"] for symbol in undefined_symbols(obj)}
+    mapping = {}
+    for entry in entries:
+        name, target, size = entry["symbol"], entry["target"], entry["helper_size"]
+        if (entry["module"] != row["module"] or entry["source"] != row["source"]
+                or entry["object_sha256"] != row["object_sha256"]
+                or object_sha not in entry["accepted_hashes"]):
+            raise ValueError("named libcall module, source or object differs")
+        if (SOFT_DOUBLE_HELPERS.get(name) != size or name not in undefined
+                or name in imports or name in exports):
+            raise ValueError("named libcall is unqualified, unreferenced or collides")
+        if (target % 4 or not CODE_START <= target <= code_end - size
+                or target < row["offset"] + row["size"] and row["offset"] < target + size):
+            raise ValueError("named libcall helper extent is invalid")
+        body = module[target:target + size]
+        if sha(body) != entry["helper_sha256"] or module.count(body) != 1:
+            raise ValueError("named libcall helper SHA or uniqueness differs")
+        if not closed_return_body(module, 0, target, target + size)["closed"]:
+            raise ValueError("named libcall helper flow is unverified")
+        offsets = entry["reloc_offsets"]
+        uses = [(reloc["offset"], reloc["type"], reloc["addend"]) for reloc in obj["relocs"]
+                if obj["symbols"][reloc["sym"]]["name"] == name]
+        if uses != [(offset, 4, 0) for offset in offsets]:
+            raise ValueError("named libcall object relocations differ")
+        instruction = (3 << 26) | (target >> 2)
+        for offset in offsets:
+            site = row["offset"] + offset
+            if (WORD.unpack_from(obj["text"], offset)[0] != 3 << 26
+                    or site not in calls or site in named
+                    or WORD.unpack_from(module, site)[0] != instruction):
+                raise ValueError("named libcall differs from the packed retail call")
+        mapping[name] = target
+    return mapping
+
+
 def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
                           module: bytes, code_end: int,
                           imports: dict[str, int], exports: dict[str, int],
-                          qualified: dict[tuple[str, str], dict]
+                          qualified: dict[tuple[str, str], dict], *,
+                          source_calls: dict | None = None,
+                          source_data: dict | None = None,
                           ) -> tuple[dict[str, int], dict[str, str]]:
     """Keep the existing strict resolver unless a reviewed row applies."""
-    entry = qualified.get((row["module"], row["source"]))
-    if entry is None:
-        return resolve_symbols(obj, imports, exports)
-    if entry["symbol"] not in {symbol["name"] for symbol in undefined_symbols(obj)}:
-        raise ValueError("qualified local symbol is not referenced by object")
-    named_sites, local_sites = module_relocation_sites(module)
-    local = qualify_local_libcall(
-        entry, row, obj, object_sha, module, code_end,
-        imports, exports, named_sites, local_sites)
-    return resolve_symbols(obj, imports, exports, local)
+    key = row["module"], row["source"]
+    entry = qualified.get(key)
+    local = None
+    if isinstance(entry, FrameRegistration):
+        local = qualify_frame_registration(entry, row, obj, module, code_end)
+    elif isinstance(entry, HandlerPlacements):
+        local = qualify_handler_placement(entry, row, obj, module, code_end)
+    elif isinstance(entry, tuple):
+        local = qualify_named_libcalls(entry, row, obj, object_sha, module, code_end, imports, exports)
+    elif entry is not None:
+        if entry["symbol"] not in {symbol["name"] for symbol in undefined_symbols(obj)}:
+            raise ValueError("qualified local symbol is not referenced by object")
+        named_sites, local_sites = module_relocation_sites(module)
+        local = qualify_local_libcall(
+            entry, row, obj, object_sha, module, code_end,
+            imports, exports, named_sites, local_sites)
+    mapping, origin = resolve_symbols(obj, imports, exports, local)
+    if source_calls and key in source_calls:
+        apply_local_calls(source_calls[key], row, obj, module, mapping, origin)
+    if source_data and key in source_data:
+        apply_local_data(source_data[key], row, obj, module, code_end, mapping, origin)
+    return mapping, origin
 
 
 def extra_cc1_paths(items: list[str]) -> dict[str, Path]:
@@ -469,11 +569,13 @@ def body_object_alternates(rows: list[dict], level_profile: dict
 
 def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
                          extra_as: dict[str, Path], base_profile: dict,
-                         level_profile: dict) -> dict[str, tuple[Path, dict, str]]:
+                         level_profile: dict, *,
+                         export_dir: Path | None = None) -> dict[str, tuple[Path, dict, str]]:
     """Compile one object per bodies.tsv source and verify its two hashes."""
     output = require_private_output(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    export = OUTPUT if export_dir is None else require_private_output(export_dir)
+    export.mkdir(parents=True, exist_ok=True)
     flags = base_profile["flags"]["cc1"]
     per_source = cflags.load()
     by_source = {row["source"]: row for row in rows}
@@ -497,12 +599,21 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         assembler, as_flags = select_body_assembler(
             row["as"], args.gnu_as, extra_as, level_profile)
         entry = cflags.for_source(per_source, source)
-        if not entry.pinned or not entry.assembler_pinned:
+        boot_sources = base_profile.get("accepted_sources", ())
+        shared_boot_route = ((source_path in FRAME_SOURCES.values() or source_path in boot_sources)
+                             and entry.compiler == profile and row["as"] == BODY_ASSEMBLER)
+        shared_boot_assembler = (source_path in boot_sources
+                                 and entry.compiler == profile and entry.assembler == row["as"])
+        if ((not entry.pinned and not shared_boot_route and not shared_boot_assembler)
+                or (not entry.assembler_pinned and not shared_boot_assembler)):
             raise ValueError(f"level body tool selectors belong in body_sources.tsv: "
                              f"{source_path}")
         work = output / "bodies" / source.name
         work.mkdir(parents=True, exist_ok=True)
-        (work / source.name).write_bytes(source.read_bytes())
+        source_bytes = source.read_bytes()
+        for name, contents in pinned_headers(source, source_bytes).items():
+            (work / name).write_bytes(contents)
+        (work / source.name).write_bytes(source_bytes)
         stem = source.stem
         run([str(args.cpp.resolve()), source.name], work, work / f"{stem}.cpp.log",
             work / f"{stem}.i")
@@ -523,7 +634,7 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
                 and object_digest not in alternates.get(source_path, ())
                 and (not args.refresh_bodies or source_path in alternates)):
             raise ValueError(f"level body object differs from bodies.tsv: {source_path}")
-        published = OUTPUT / f"body_{stem}.o"
+        published = export / f"body_{stem}.o"
         shutil.copyfile(obj, published)
         return source_path, (published, read_object(published), object_digest)
 
@@ -534,25 +645,61 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
     return objects
 
 
-def link_level_body(row: dict, obj: Path, mapping: dict[str, int],
-                    linker: Path) -> bytes:
-    """Link one body at its placement and return the linked ``.text`` bytes."""
+def link_level_sections(row: dict, obj: Path, mapping: dict[str, int], linker: Path,
+                        sections: list[tuple[str, int, int]]) -> list[bytes]:
+    """Link the requested object sections at their measured addresses and check their extents."""
     name = f"body_{row['module'].replace('.', '_')}_{row['offset']:06X}"
-    symbols = "\n".join(f"{symbol} = 0x{value:08X};"
-                        for symbol, value in sorted(mapping.items()))
-    script = (f"{symbols}\nSECTIONS {{ . = 0x{row['offset']:08X}; "
-              f".text : {{ {obj.name}(.text) }} }}\n")
-    (OUTPUT / f"{name}.ld").write_text(script, encoding="ascii", newline="\n")
+    lines = [*(f"{symbol} = 0x{value:08X};" for symbol, value in sorted(mapping.items())),
+             "SECTIONS {"]
+    for section, address, _size in sections:
+        lines.append(f"  . = 0x{address:08X}; {section} : {{ {obj.name}({section}) }}")
+    lines.extend(("}", ""))
+    (OUTPUT / f"{name}.ld").write_text("\n".join(lines), encoding="ascii", newline="\n")
     run_tool([str(linker.resolve()), "-T", f"{name}.ld", "-o", f"{name}.elf",
               obj.name], OUTPUT, OUTPUT / f"{name}.link.log")
     elf = OUTPUT / f"{name}.elf"
-    section = next(item for item in inspect_elf(elf)["sections"]
-                   if item["name"] == ".text")
-    if (int(section["virtual_address"], 16) != row["offset"]
-            or section["size"] != row["size"]):
-        raise ValueError(f"linked level body has wrong offset or size: {name}")
+    linked_sections = inspect_elf(elf)["sections"]
     data = elf.read_bytes()
-    return data[section["file_offset"]:section["file_offset"] + section["size"]]
+    contents = []
+    for name_in_elf, address, size in sections:
+        found = [section for section in linked_sections if section["name"] == name_in_elf]
+        if (len(found) != 1 or int(found[0]["virtual_address"], 16) != address
+                or found[0]["size"] != size or found[0]["type"] != 1):
+            raise ValueError(f"linked section has wrong address, size or type: {name} {name_in_elf}")
+        offset = found[0]["file_offset"]
+        contents.append(data[offset:offset + size])
+    return contents
+
+
+def level_body_padding(row: dict, obj: dict, module: bytes, code_end: int) -> int:
+    """Verify a single unowned assembler alignment word after a complete C body."""
+    size = row["size"]
+    if len(obj["text"]) != size + 4:
+        return 0
+    start = row["offset"]
+    end = start + size
+    if (end + 4 > code_end or (end + 4) % 8
+            or list(defined_functions(obj).values()) != [(0, size)]
+            or obj["text"][size:] != bytes(4)
+            or any(reloc["offset"] >= size for reloc in obj["relocs"])
+            or module[end:end + 4] != bytes(4)
+            or not closed_return_body(module, 0, start, end)["closed"]):
+        raise ValueError("extra level object word lacks verified alignment")
+    fixes, pointers = relocations(module, code_end)
+    _, _, edges = control_flow(module, code_end)
+    if end in fixes or end in pointers or any(dest == end for _, dest in edges):
+        raise ValueError("level alignment word has a relocation or incoming reference")
+    return 4
+
+
+def link_level_body(row: dict, obj: Path, mapping: dict[str, int],
+                    linker: Path, padding: int = 0) -> bytes:
+    """Link one body at its placement and return the linked text."""
+    size = row["size"]
+    body, = link_level_sections(row, obj, mapping, linker, [(".text", row["offset"], size + padding)])
+    if padding and body[size:] != bytes(padding):
+        raise ValueError("linked level body alignment word is nonzero")
+    return body[:size]
 
 
 def defined_global_names(obj: dict) -> set[str]:
@@ -597,7 +744,9 @@ def batch_link_level_bodies(module: str, rows: list[dict],
                             imports: dict[str, int], exports: dict[str, int],
                             module_data: bytes, code_end: int,
                             qualified: dict[tuple[str, str], dict],
-                            linker: Path, maximum: int, jobs: int
+                            linker: Path, maximum: int, jobs: int, *,
+                            source_calls: dict | None = None,
+                            source_data: dict | None = None,
                             ) -> tuple[list[tuple[dict, bytes, dict[str, int]]], int]:
     """Re-link every body, checking each output section's address and extent."""
     prepared = []
@@ -610,15 +759,16 @@ def batch_link_level_bodies(module: str, rows: list[dict],
         try:
             mapping, _origin = resolved_body_mapping(
                 row, obj, object_sha, module_data, code_end,
-                imports, exports, qualified)
+                imports, exports, qualified, source_calls=source_calls, source_data=source_data)
         except (BodyLinkError, ValueError) as error:
             raise ValueError(f"{module} 0x{row['offset']:06X}: {error}") from error
         definitions = defined_global_names(obj)
         safe_name = re.fullmatch(r"[A-Za-z0-9_.-]+", obj_path.name) is not None
+        padding = level_body_padding(row, obj, module_data, code_end)
         prepared.append({"row": row, "obj_path": obj_path,
                          "object_sha": object_sha, "mapping": mapping,
-                         "defined": definitions,
-                         "batchable": safe_name and not definitions & mapping.keys()})
+                         "defined": definitions, "padding": padding,
+                         "batchable": not padding and safe_name and not definitions & mapping.keys()})
     # Verify each distinct object once, in parallel. Batch links themselves are
     # serialized: concurrent multi-object SN links contend on this toolchain.
     unique_objects = {item["obj_path"]: item["object_sha"] for item in prepared}
@@ -635,7 +785,7 @@ def batch_link_level_bodies(module: str, rows: list[dict],
         if len(group) == 1:
             item = group[0]
             return [(item["row"], link_level_body(item["row"], item["obj_path"],
-                                                   item["mapping"], linker),
+                                                   item["mapping"], linker, item["padding"]),
                      item["mapping"])]
         ordered = sorted(group, key=lambda item: item["row"]["offset"])
         assignments = {name: value for item in ordered
@@ -974,14 +1124,39 @@ def main() -> None:
     known, ends = pinned_modules(), code_ends()
     body_rows = read_bodies(BODIES, BODY_SOURCES, known, ends,
                             profile.get("extra_assemblers", {}))
-    local_libcalls = read_local_libcalls(LOCAL_LIBCALLS, body_rows)
+    local_libcalls = read_local_libcalls(LOCAL_LIBCALLS, body_rows,
+                                        body_object_alternates(body_rows, profile))
+    frame_registrations = read_frame_registrations(FRAME_REGISTRATIONS, body_rows)
+    if local_libcalls.keys() & frame_registrations.keys():
+        raise ValueError("conflicting qualified level symbols")
+    local_libcalls.update(frame_registrations)
+    handler_placements = read_handler_placements(EXCEPTION_HANDLERS, body_rows)
+    if local_libcalls.keys() & handler_placements.keys():
+        raise ValueError("conflicting qualified handler symbols")
+    local_libcalls.update(handler_placements)
+    source_calls = read_local_calls(LOCAL_CALLS, body_rows, ROOT)
+    source_data = read_local_data(LOCAL_DATA, body_rows, ROOT)
+    switch_tables = read_switch_tables(SWITCH_TABLES, body_rows, ends)
     body_objects = compile_body_sources(body_rows, args, extra_cc1, extra_as,
                                         base_profile, profile)
+    check_call_controls(source_calls, body_objects)
+    check_data_controls(source_data, body_objects)
     bodies_by_module: dict[str, list[dict]] = defaultdict(list)
     for row in body_rows:
         bodies_by_module[row["module"]].append(row)
     for rows in bodies_by_module.values():
         rows.sort(key=lambda row: row["offset"])
+    ordinary_by_module = {}
+    switches_by_module = defaultdict(list)
+    for module, rows in bodies_by_module.items():
+        ordinary = []
+        for row in rows:
+            table = switch_tables.get((module, row["offset"]))
+            if table is None:
+                ordinary.append(row)
+            else:
+                switches_by_module[module].append((row, table))
+        ordinary_by_module[module] = ordinary
     target = json.loads((ROOT / "config/target.json").read_text(encoding="utf-8"))
     boot, boot_symbols = read_boot(args.boot)
     if boot["sha256"] != target["boot_sha256"]:
@@ -997,12 +1172,51 @@ def main() -> None:
     witness_import_sites = 0
     witness_placements_checked = 0
     data_signatures = None
+
+    def place_switches(name, retail, rebuilt, claimed, imports, exports, retail_calls):
+        nonlocal body_import_sites
+        switches = switches_by_module.get(name)
+        if not switches:
+            return rebuilt
+        header = HEADER.unpack_from(retail)
+        packed = {fixup.site: fixup for fixup in iter_packed_relocations(retail, header[13], header[1])}
+        named = named_sites(retail, header)
+        for row, table in switches:
+            start, size = row["offset"], row["size"]
+            obj_path, obj, object_sha = body_objects[row["source"]]
+            verify_switch_table(row, table, obj, retail, packed, named)
+            mapping, _origin = resolved_body_mapping(
+                row, obj, object_sha, retail, ends[name], imports, exports, local_libcalls,
+                source_calls=source_calls, source_data=source_data)
+            body_import_sites += check_import_call_identity(
+                obj, retail_calls.within(start, size), row, mapping)
+            body, pool = link_level_sections(row, obj_path, mapping, args.linker,
+                                            [(".text", start, size), (table.section, table.start, table.size)])
+            table_end = table.start + table.size
+            if body != retail[start:start + size] or pool != retail[table.start:table_end]:
+                raise ValueError(f"{name} C body or switch table differs at 0x{start:06X}")
+            rebuilt = place_body(rebuilt, body, start, start + size, claimed)
+            rebuilt = place_body(rebuilt, pool, table.start, table_end, claimed)
+        return rebuilt
+
     with IsoDisc(args.image) as disc:
         verify_disc(disc, target)
-        for name in names:
+
+        def pinned_level(name):
             source = disc.file_bytes("LVL/" + name)
             if sha(source) != known[name]:
                 raise ValueError(f"{name} differs from pinned USA module")
+            return source
+
+        for key, calls in read_call_graphs(LOCAL_CALL_GRAPHS, pinned_level, ends, body_rows,
+                                           body_objects, ROOT).items():
+            current = source_calls.setdefault(key, [])
+            symbols = [call.symbol for call in current + calls]
+            if len(set(symbols)) != len(symbols):
+                raise ValueError("conflicting qualified local C call bindings")
+            current.extend(calls)
+        for name in names:
+            source = pinned_level(name)
             retail_calls = named_import_calls(source)
             shared_boundary(name, source, ends[name])
             body = bodies["func_00000100"]
@@ -1048,9 +1262,10 @@ def main() -> None:
 
             if args.batch_link_size:
                 linked, invocations = batch_link_level_bodies(
-                    name, bodies_by_module.get(name, []), body_objects, imports,
+                    name, ordinary_by_module.get(name, []), body_objects, imports,
                     exports, source, ends[name], local_libcalls,
-                    args.linker, args.batch_link_size, args.jobs)
+                    args.linker, args.batch_link_size, args.jobs,
+                    source_calls=source_calls, source_data=source_data)
                 batch_linker_invocations += invocations
                 for row, placed, mapping in linked:
                     obj = body_objects[row["source"]][1]
@@ -1068,21 +1283,24 @@ def main() -> None:
                     try:
                         mapping, _origin = resolved_body_mapping(
                             row, obj, object_sha, source, ends[name],
-                            imports, exports, local_libcalls)
+                            imports, exports, local_libcalls,
+                            source_calls=source_calls, source_data=source_data)
                     except (BodyLinkError, ValueError) as error:
                         raise ValueError(f"{name} 0x{row['offset']:06X}: {error}") from error
                     checked = check_import_call_identity(
                         obj, retail_calls.within(row["offset"], row["size"]), row, mapping)
-                    return row, link_level_body(row, obj_path, mapping, args.linker), checked
+                    padding = level_body_padding(row, obj, source, ends[name])
+                    return row, link_level_body(row, obj_path, mapping, args.linker, padding), checked
 
                 with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-                    for row, placed, checked in pool.map(linked_row, bodies_by_module.get(name, [])):
+                    for row, placed, checked in pool.map(linked_row, ordinary_by_module.get(name, [])):
                         body_import_sites += checked
                         if placed != source[row["offset"]:row["offset"] + row["size"]]:
                             raise ValueError(
                                 f"{name} level body differs at 0x{row['offset']:06X}")
                         rebuilt = place_body(rebuilt, placed, row["offset"],
                                              row["offset"] + row["size"], claimed)
+            rebuilt = place_switches(name, source, rebuilt, claimed, imports, exports, retail_calls)
             if sha(rebuilt) != known[name]:
                 raise ValueError(f"{name} complete C-linked module differs")
             if name == "LEVEL_01.REL":
@@ -1123,10 +1341,11 @@ def main() -> None:
         frontend_imports, frontend_exports = module_symbols(frontend)
         if args.batch_link_size:
             linked, invocations = batch_link_level_bodies(
-                "FRONTEND.REL", bodies_by_module.get("FRONTEND.REL", []),
+                "FRONTEND.REL", ordinary_by_module.get("FRONTEND.REL", []),
                 body_objects, frontend_imports, frontend_exports,
                 frontend, ends["FRONTEND.REL"], local_libcalls,
-                args.linker, args.batch_link_size, args.jobs)
+                args.linker, args.batch_link_size, args.jobs,
+                source_calls=source_calls, source_data=source_data)
             batch_linker_invocations += invocations
             for row, placed, mapping in linked:
                 obj = body_objects[row["source"]][1]
@@ -1139,23 +1358,27 @@ def main() -> None:
                 candidate = place_body(candidate, placed, row["offset"],
                                        row["offset"] + row["size"], claimed)
         else:
-            for row in bodies_by_module.get("FRONTEND.REL", []):
+            for row in ordinary_by_module.get("FRONTEND.REL", []):
                 obj_path, obj, object_sha = body_objects[row["source"]]
                 try:
                     mapping, _origin = resolved_body_mapping(
                         row, obj, object_sha, frontend, ends["FRONTEND.REL"],
-                        frontend_imports, frontend_exports, local_libcalls)
+                        frontend_imports, frontend_exports, local_libcalls,
+                        source_calls=source_calls, source_data=source_data)
                 except (BodyLinkError, ValueError) as error:
                     raise ValueError(
                         f"FRONTEND.REL 0x{row['offset']:06X}: {error}") from error
                 body_import_sites += check_import_call_identity(
                     obj, frontend_calls.within(row["offset"], row["size"]), row, mapping)
-                placed = link_level_body(row, obj_path, mapping, args.linker)
+                padding = level_body_padding(row, obj, frontend, ends["FRONTEND.REL"])
+                placed = link_level_body(row, obj_path, mapping, args.linker, padding)
                 if placed != frontend[row["offset"]:row["offset"] + row["size"]]:
                     raise ValueError(
                         f"FRONTEND.REL level body differs at 0x{row['offset']:06X}")
                 candidate = place_body(candidate, placed, row["offset"],
                                        row["offset"] + row["size"], claimed)
+        candidate = place_switches("FRONTEND.REL", frontend, candidate, claimed,
+                                   frontend_imports, frontend_exports, frontend_calls)
         if sha(candidate) != known["FRONTEND.REL"]:
             raise ValueError("FRONTEND complete control module differs")
         base, load_sha, missing = MEASURED_LOADS["FRONTEND.REL"]
@@ -1201,6 +1424,12 @@ def main() -> None:
                             "total_sites": body_import_sites + witness_import_sites,
                             "mismatches": 0},
     }
+    if switch_tables:
+        body_summary["switch_tables"] = {
+            "catalogue_sha256": digest(SWITCH_TABLES),
+            "placements": len(switch_tables),
+            "placement_data_bytes": sum(table.size for table in switch_tables.values()),
+        }
     if args.batch_link_size:
         body_summary["batch_link_size"] = args.batch_link_size
         body_summary["body_batch_linker_invocations"] = batch_linker_invocations

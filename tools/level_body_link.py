@@ -8,8 +8,8 @@ symbol sources that do not depend on the bytes being proved:
 2. the module export table: a declared symbol with a non-zero address;
 3. the name itself: ``func_<address>`` / ``D_<address>`` carries the measured
    module-relative address;
-4. an opt-in, versioned table supplies a qualified module-local ``__muldi3``
-   target after object, helper and relocation identity checks.
+4. an opt-in, versioned table supplies qualified module-local compiler
+   helpers after object, helper and relocation identity checks.
 
 The retail module is the comparison target; it is never a symbol source. A
 source whose placeholder names need the retail relocation sites fails here
@@ -29,6 +29,7 @@ SHT_SYMTAB, SHT_REL, SHT_RELA = 2, 9, 4
 SHN_UNDEF, SHN_COMMON = 0, 0xFFF1
 STB_GLOBAL, STT_FUNC = 1, 2
 ADDRESS_IN_NAME = re.compile(r"^(?:func|D|DAT|d|jtbl|lbl|sub|off)_([0-9A-Fa-f]{6,8})$")
+SOFT_DOUBLE_HELPERS = {"fptodp": 64, "dpcmp": 76, "dpsub": 100}
 
 
 class BodyLinkError(Exception):
@@ -98,7 +99,8 @@ def read_object(path: Path) -> dict:
     relocs.sort(key=lambda item: item["offset"])
 
     return {"text": data[text["offset"]:text["offset"] + text["size"]],
-            "text_addr": text["addr"], "symbols": symbols, "relocs": relocs}
+            "text_addr": text["addr"], "symbols": symbols, "relocs": relocs,
+            "sections": sections}
 
 
 def undefined_symbols(obj: dict) -> list[dict]:
@@ -122,7 +124,10 @@ def resolve_symbols(obj: dict, imports: dict[str, int],
                     ) -> tuple[dict[str, int], dict[str, str]]:
     """Resolve imports, exports, address names and reviewed local compiler calls."""
     qualified_local = qualified_local or {}
-    if set(qualified_local) - {"__muldi3"}:
+    if set(qualified_local) - {*SOFT_DOUBLE_HELPERS, "__muldi3", "__register_frame_info_table",
+                               "__deregister_frame_info", "module_frame_table",
+                               "module_frame_object", "__terminate_handler",
+                               "__unexpected_handler", "terminate__Fv"}:
         raise BodyLinkError("unqualified local symbol name")
     referenced = {symbol["name"] for symbol in undefined_symbols(obj)}
     if set(qualified_local) - referenced:

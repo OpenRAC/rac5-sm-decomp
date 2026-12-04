@@ -19,11 +19,12 @@ typedef struct {
     Inner *f_1C;
 } Obj;
 
-extern void *func_0895E8(void *a0, int a1);
+extern char *func_0895E8(unsigned int index, int enabled);
 
-void func_07A6A8(Rec *a0, float *dst, void *a2)
+void func_07A6A8(void *object, float *dst, int jointIndex)
 {
-    float *p = func_0895E8(a2, 1);
+    Rec *a0 = object;
+    float *p = (float *)func_0895E8((unsigned int)jointIndex, 1);
     float *q = p + 0x0C;
     float a;
     float b;

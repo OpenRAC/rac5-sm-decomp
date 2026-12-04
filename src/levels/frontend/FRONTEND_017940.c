@@ -7,7 +7,7 @@ extern int func_0207B0(int a);
 extern void func_022988(int *p, int v);
 extern void func_0229A0(int *p, int a1);
 extern char *func_01F778(int id);
-extern void func_0140E0(int a, int b, int c, int d);
+extern void func_0140E0(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_014118(int a);
 extern int func_013BF0(void);
 extern int func_013C00(void);
@@ -31,10 +31,10 @@ void func_017940(int *o)
     if (D_000304AC == 1) {
         a = func_01F778(0xA5C);
         b = func_01F778(0x30B);
-        func_0140E0(3, (int)a, (int)b, (int)func_01F778(0x218));
+        func_0140E0(3, (const char *)a, (const char *)b, (const char *)((int)func_01F778(0x218)));
     } else {
         c = func_01F778(0xA5C);
-        func_0140E0(1, (int)c, (int)func_01F778(0x21A), 0);
+        func_0140E0(1, (const char *)c, (const char *)((int)func_01F778(0x21A)), 0);
     }
     func_014118(10);
     kind = func_013BF0();

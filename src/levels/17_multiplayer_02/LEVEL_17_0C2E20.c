@@ -7,7 +7,7 @@ extern void *D_001A5E64;
 extern int D_001A5EC8;
 extern int D_001A5ECC;
 extern int D_0026C0B8;
-extern int func_022210(void *, int);
+extern int func_022210(unsigned int row, int);
 extern int func_022238(void *, int);
 extern R *func_021A90(void *, int);
 extern int func_0C1500(int, int);
@@ -16,7 +16,7 @@ void func_0C2E20(void *s)
     R *r;
     if (!s)
         s = (void *)D_001A5E18[D_001A5E58][D_001A5E54];
-    if (!s || !func_022210(s, -1) || func_022238(s, -1)) {
+    if (!s || !func_022210((unsigned int)s, -1) || func_022238(s, -1)) {
         D_001A5EC8 = 0;
         D_001A5ECC = 0;
         return;

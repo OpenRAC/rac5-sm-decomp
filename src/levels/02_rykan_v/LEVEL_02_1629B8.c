@@ -19,7 +19,8 @@ typedef struct Obj {
 
 extern char D_0024C650[];
 
-extern int func_08B060(int a, void *b);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern void func_082F58(Obj *o, int a);
 extern void func_162BC0(Obj *o);
 extern void func_162AD0(Obj *o);
@@ -33,7 +34,7 @@ void func_1629B8(Obj *o, float dt)
         if (c->trigA != 0) {
             char *base = D_0024C650;
 
-            if (func_08B060(c->trigA, base + 0x30) == 0) {
+            if (func_08B060((const struct TriggerVolume *)c->trigA, (const float *)(base + 0x30)) == 0) {
                 return;
             }
         }
@@ -47,7 +48,7 @@ void func_1629B8(Obj *o, float dt)
     if (c->trigB != 0) {
         char *base = D_0024C650;
 
-        if (func_08B060(c->trigB, base + 0x30) != 0) {
+        if (func_08B060((const struct TriggerVolume *)c->trigB, (const float *)(base + 0x30)) != 0) {
             func_082F58(o, 1);
             return;
         }

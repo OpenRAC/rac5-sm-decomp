@@ -12,7 +12,7 @@ typedef struct {
 } Obj;
 extern char *D_002214A8[][2];
 extern Info *func_024C38(int a, int b);
-extern Info *func_024C98(int a, int b, int c);
+extern void *func_024C98(int slot, int entry, int table);
 extern char *func_1354B0(int a);
 extern int sprintf(char *buf, const char *fmt, ...);
 

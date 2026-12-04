@@ -25,9 +25,10 @@ typedef struct {
 } Obj;
 
 extern float D_00229560[];
-extern char D_00229570[];
+struct ParticleRecord;
+extern const struct ParticleRecord D_00229570;
 extern void func_013878(Obj *o, float *a, float *b, float *c, float *d);
-extern void func_0DC828(void *obj, void *r, void *c);
+extern void func_0DC828(const void *position, const struct ParticleRecord *particles, int context);
 extern int func_07CAB8(Obj *o, int a);
 extern int func_1C3630(Obj *o);
 extern void func_1C1E90(Obj *o, int a, int b);
@@ -43,7 +44,7 @@ void func_1C3210(Obj *o)
     func_013878(o, &cfg->f08, &cfg->f0C, &rec->f34, D_00229560);
     rec->h80 = rec->h80 + 1;
     if (rec->f0C != -1.0f && rec->h80 == 2) {
-        func_0DC828(rec, D_00229570, 0);
+        func_0DC828(rec, &D_00229570, 0);
     }
     if (func_07CAB8(o, 0) != 0) {
         r = func_1C3630(o);

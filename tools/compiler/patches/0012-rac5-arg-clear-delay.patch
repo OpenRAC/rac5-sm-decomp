@@ -1,0 +1,60 @@
+--- a/gcc/reorg.c
++++ b/gcc/reorg.c
+@@ -2023,1 +2023,49 @@
++/* An adjacent argument clear can fill a one-slot call rather than a
++   self-add of another argument.  Test the clear against the resources
++   of the call and of the arithmetic that would remain in front of it.  */
++static int
++ee_prefer_call_argument_clear (call, add, clear, needed, set, flags)
++     rtx call, add, clear;
++     const struct resources *needed, *set;
++     int flags;
++{
++  rtx addition, zero, dest, src, cleared;
++  struct resources between_needed, between_set;
++
++  if (GET_CODE (call) != CALL_INSN || GET_CODE (add) != INSN)
++    return 0;
++  addition = single_set (add);
++  if (addition == 0)
++    return 0;
++  dest = SET_DEST (addition);
++  src = SET_SRC (addition);
++  if (GET_CODE (dest) != REG || ! FUNCTION_ARG_REGNO_P (REGNO (dest))
++      || GET_CODE (src) != PLUS || ! rtx_equal_p (XEXP (src, 0), dest)
++      || GET_CODE (XEXP (src, 1)) != CONST_INT)
++    return 0;
++
++  while (clear && GET_CODE (clear) == INSN
++         && (GET_CODE (PATTERN (clear)) == USE
++             || GET_CODE (PATTERN (clear)) == CLOBBER))
++    clear = prev_nonnote_insn (clear);
++  if (clear == 0 || GET_CODE (clear) != INSN)
++    return 0;
++  zero = single_set (clear);
++  if (zero == 0)
++    return 0;
++  cleared = SET_DEST (zero);
++  if (GET_CODE (cleared) != REG || ! FUNCTION_ARG_REGNO_P (REGNO (cleared))
++      || REGNO (cleared) == REGNO (dest) || SET_SRC (zero) != const0_rtx)
++    return 0;
++
++  between_needed = *needed;
++  between_set = *set;
++  mark_set_resources (add, &between_set, 0, 1);
++  mark_referenced_resources (add, &between_needed, 1);
++  return (! insn_references_resource_p (clear, &between_set, 1)
++          && ! insn_sets_resource_p (clear, &between_set, 1)
++          && ! insn_sets_resource_p (clear, &between_needed, 1)
++          && eligible_for_delay (call, 0, clear, flags));
++}
++
+ static void
+@@ -2169,2 +2217,5 @@
+-		  if (eligible_for_delay (insn, slots_filled, trial, flags))
+-		    {
++		  if (eligible_for_delay (insn, slots_filled, trial, flags)
++		      && (slots_filled != 0 || slots_to_fill != 1
++		          || ! ee_prefer_call_argument_clear
++		                  (insn, trial, next_trial, &needed, &set, flags)))
++		    {

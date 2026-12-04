@@ -1,0 +1,25 @@
+/* USA boot SCUS_976.15 at 0x01E70228 (56 bytes).
+ * Initializes the Ratchet ship exhaust unit's four-float object during default-priority
+ * startup.
+ * Extracted from static_init_01E70228 in the retained RatchetShipExhaust
+ * registration source. The linked code keeps the observed write order.
+ * Isolated pinned GNU -O2 -G0 and SN link reproduce all 56 bytes.
+ */
+typedef struct {
+    float x;
+    float y;
+    float z;
+    float w;
+} InitVector;
+
+extern InitVector D_01F67DB8;
+
+void func_01E70228(int initialize, int priority)
+{
+    if (priority == 0xFFFF && initialize != 0) {
+        D_01F67DB8.x = 0.0f;
+        D_01F67DB8.w = 1.0f;
+        D_01F67DB8.z = 0.0f;
+        D_01F67DB8.y = 0.0f;
+    }
+}

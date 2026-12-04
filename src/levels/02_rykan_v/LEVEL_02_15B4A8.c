@@ -9,7 +9,9 @@ typedef struct {
 } Vec3;
 
 extern Vec3 D_3A9534;
-extern char *func_09F9F8(int a, int b);
+typedef struct RenderContext RenderContext;
+
+extern RenderContext *func_09F9F8(unsigned int slot, int alternate);
 
 void func_15B4A8(void)
 {

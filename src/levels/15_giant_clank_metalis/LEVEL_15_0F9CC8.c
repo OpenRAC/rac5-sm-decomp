@@ -13,10 +13,17 @@ struct Shot {
     float f_4C;
 };
 
+struct CollisionMesh;
+
+struct SweepCallbacks {
+    char pad_00[0x10];
+    int (*sweep)(char *member, float *origin, float *direction, float travel, float radius);
+};
+
 struct Shooter {
     char pad_00[0xE4];
     float f_E4;
-    int w_E8;
+    struct CollisionMesh *mesh;
 };
 
 struct Rec {
@@ -26,8 +33,8 @@ struct Rec {
     float f_40;
     float f_44;
     float f_48;
-    int w_4C;
-    void *p_50;
+    struct CollisionMesh *mesh;
+    struct SweepCallbacks *callbacks;
 };
 
 struct Probe {
@@ -48,8 +55,8 @@ struct Node {
 
 extern struct Glob D_002F3D50;
 extern struct Node *D_002ECCF0;
-extern char D_0016F608[];
-extern char D_0016F5E0[];
+extern struct SweepCallbacks D_0016F608;
+extern struct SweepCallbacks D_0016F5E0;
 
 extern struct Rec *func_080558(struct Probe *pr, struct Shooter *s, int n);
 
@@ -76,8 +83,8 @@ void func_0F9CC8(struct Shooter *s, struct Shot *p)
     r->p_3C = p;
     r->f_44 = p->f_3C;
     r->f_48 = s->f_E4 * p->f_4C;
-    r->w_4C = s->w_E8;
-    r->p_50 = r->w_4C != 0 ? D_0016F608 : D_0016F5E0;
+    r->mesh = s->mesh;
+    r->callbacks = r->mesh != 0 ? &D_0016F608 : &D_0016F5E0;
 }
 
 void func_0F9E38(struct Node *n)

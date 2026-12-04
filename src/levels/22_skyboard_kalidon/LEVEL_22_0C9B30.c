@@ -1,22 +1,21 @@
-/* LEVEL_22.REL:0x0C9B30 -- resets the global record D_002831E8 when the second
-   argument is 0xFFFF and the first is not null. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
-    int i0;
-    int i1;
-    int i2;
-    float f3;
+    int f_00;
+    int f_04;
+    int f_08;
+    float f_0C;
 } Rec;
 
 extern Rec D_002831E8;
 
-void func_0C9B30(Rec *a0, int a1)
+void func_0C9B30(int initialize, int priority)
 {
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
-            D_002831E8.i0 = 0;
-            D_002831E8.f3 = 1.0f;
-            D_002831E8.i2 = 0;
-            D_002831E8.i1 = 0;
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
+            D_002831E8.f_00 = 0;
+            D_002831E8.f_04 = 0;
+            D_002831E8.f_08 = 0;
+            D_002831E8.f_0C = 1.0f;
         }
     }
 }

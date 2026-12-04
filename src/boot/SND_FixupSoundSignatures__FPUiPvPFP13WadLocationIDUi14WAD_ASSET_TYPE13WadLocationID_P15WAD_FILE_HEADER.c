@@ -5,11 +5,10 @@
 extern void snd_BankLoadFromEE_CB(void *wad, void *callback, int *result);
 extern int snd_FlushSoundCommands(void);
 extern void DelayThread(int usec);
-extern void snd_GetLastLoadError(void);
+extern int snd_GetLastLoadError(void);
 extern void snd_ResolveBankXREFS(void);
-extern unsigned int
-SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(
-    unsigned int id, void *callback);
+typedef void *(*WadLookup)(int *, unsigned int, int, int);
+extern void *SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(unsigned int id, WadLookup find);
 extern void snd_LoadBankCallback(void); /* 0x01E91EA8 */
 
 unsigned int
@@ -35,8 +34,8 @@ SND_FixupSoundSignatures__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocatio
         snd_ResolveBankXREFS();
     count = data[0];
     for (i = 0; i < count; i++) {
-            fixed = SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(
-                data[i + 1], callback);
+            fixed = (unsigned int)SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(
+                data[i + 1], (WadLookup)callback);
             if (fixed)
                 *(unsigned int *)(fixed + 0xC) = result;
         data[i + 1] = fixed;

@@ -19,26 +19,31 @@ struct Obj174860 {
     char pad_58[0x18];
     float f_70;
 };
-struct Cam174860 {
-    char pad_00[0x18];
-    float f_18;
-    float f_1C;
+struct WAD_FILE_SOUND_BLOCK {
+    unsigned int signature;
+    char reserved_04[0xC];
+    unsigned int flags;
+    float value_14;
+    float value_18;
+    float value_1c;
+    float value_20;
+    int cleared_24;
 };
 
 extern struct Rec174860 D_0020D728[];
 extern char D_00380B68[];
-extern struct Cam174860 *D_001F6514;
+extern struct WAD_FILE_SOUND_BLOCK *D_001F6514;
 
 int func_1544F8(struct Obj174860 *o, float f, int a, int b, int c, int d, int e);
 void func_1BCE28(char *p, struct Obj174860 *o, unsigned int v);
 void func_1BCE58(char *p, struct Obj174860 *o);
-void func_07E070(struct Obj174860 *o, struct Cam174860 *cam, int a2, int a3, int t0, int t1, int t2, int t3,
+void func_07E070(struct Obj174860 *o, struct WAD_FILE_SOUND_BLOCK *cam, int a2, int a3, int t0, int t1, int t2, int t3,
                  float f12, float f13, float f14, float f15);
 
 void func_154610(struct Obj174860 *o, float dt)
 {
     struct Sub174860 *s;
-    struct Cam174860 *cam;
+    struct WAD_FILE_SOUND_BLOCK *cam;
     struct Rec174860 *rec;
 
     s = o->s_54;
@@ -57,7 +62,7 @@ void func_154610(struct Obj174860 *o, float dt)
         if (D_0020D728[s->b_11].fl_08.b & 1) {
             cam = D_001F6514;
             if (cam != 0) {
-                func_07E070(o, cam, 0, 0, 0, 0, 0, 1, 1.0f, cam->f_18, cam->f_1C, D_0020D728[s->b_11].f_04);
+                func_07E070(o, cam, 0, 0, 0, 0, 0, 1, 1.0f, cam->value_18, cam->value_1c, D_0020D728[s->b_11].f_04);
             }
         }
         s->b_11 = s->b_11 + 1;

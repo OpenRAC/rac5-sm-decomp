@@ -1,4 +1,4 @@
-extern void func_085CB8(int, int, int, int, unsigned int, unsigned int);
+extern void func_085CB8(short, short, short, short, unsigned int, unsigned int);
 
 void func_08CD78(short x, short y, short right, short bottom, unsigned int color)
 {

@@ -13,7 +13,8 @@ typedef struct Obj10_156E20 {
 } Obj10_156E20;
 
 extern Obj10_156E20 *D_0020F9F0;
-extern void func_07CB88(void *p, int y, int z, int w);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 
 static inline Entry10_156E20 *find_entry(Obj10_156E20 *o, unsigned int key) {
     Entry10_156E20 *cur;

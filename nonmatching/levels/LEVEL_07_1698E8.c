@@ -1,7 +1,7 @@
-/* USA LEVEL_07.REL:0x1698E8, 368-byte candidate (21 November 2026).
- * Measured gnu-ee-trial-divpad: 27 differing words; first difference at 0x8.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_07_1698E8, 2 December 2026.
+ * gnu-ee-trial-divpad links 368/368 bytes with 26 differing words from +0x08.
+ * Reopen with evidence for the vector subtraction and normalized component
+ * lifetimes across the collision query.
  */
 extern float sqrtf(float x);
 extern int func_0213A0(float len, float *t, float *hit, float *start, float *dir, int mask, int a, int b);
@@ -20,32 +20,15 @@ typedef struct {
     float o[3];
 } Out;
 
-void func_1698E8(Src *src, Out *out)
+static __inline__ float Normalize3(float *d)
 {
-    float start[4];
-    float d[4];
-    float hit[8];
-    float t;
-    float len;
     float len2;
+    float len;
     float inv;
-    float *p;
-    float *q;
 
-    p = out->p;
-    q = out->o;
-    out->p[0] = src->x_70;
-    p[1] = 26.0f;
-    p[2] = src->z_38;
-    start[0] = q[0];
-    d[0] = out->p[0] - q[0];
-    start[1] = q[1];
-    d[1] = p[1] - q[1];
-    start[2] = q[2];
-    d[2] = p[2] - q[2];
     len2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
     if (len2 < 2.384185791015625e-07f) {
-        len = 0.0f;
+        return 0.0f;
     } else {
         len = sqrtf(len2);
         inv = 1.0f / len;
@@ -53,6 +36,33 @@ void func_1698E8(Src *src, Out *out)
         d[2] = d[2] * inv;
         d[1] = d[1] * inv;
     }
+    return len;
+}
+
+void func_1698E8(Src *src, Out *out)
+{
+    float start[4];
+    float d[4];
+    float hit[8];
+    float t;
+    float len;
+    float z;
+    float *p;
+    float *q;
+
+    p = out->p;
+    q = out->o;
+    out->p[0] = src->x_70;
+    p[1] = 26.0f;
+    z = src->z_38;
+    p[2] = z;
+    start[0] = q[0];
+    d[0] = out->p[0] - start[0];
+    start[1] = q[1];
+    d[1] = 26.0f - start[1];
+    start[2] = q[2];
+    d[2] = z - start[2];
+    len = Normalize3(d);
     t = 0.0f;
     if (func_0213A0(len, &t, hit, start, d, 0x868, 0, 0)) {
         p[0] = start[0] + d[0] * t;

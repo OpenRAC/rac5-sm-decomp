@@ -1,6 +1,6 @@
 /* LEVEL_08:0x028A70 -- placement copy of LEVEL_01_028448.c: derives two table values from a counter and calls three helpers. */
 extern void func_027AF8(int a, int b, int c);
-extern int func_027A30(int a, int b);
+extern int func_027A30(int offset, unsigned char mask);
 extern void func_027AA8(int a, int b, int c);
 
 void func_028A70(unsigned int n, int base)

@@ -1,5 +1,5 @@
-extern void snd_SendIOPCommandAndWait(int command, int length, void *data);
+extern int snd_SendIOPCommandAndWait(unsigned int command, int send_size, const void *data);
 
-void snd_StreamSafeCheckCDIdle(int handle) {
-    snd_SendIOPCommandAndWait(0x36, 4, &handle);
+int snd_StreamSafeCheckCDIdle(int handle) {
+    return snd_SendIOPCommandAndWait(0x36, 4, &handle);
 }

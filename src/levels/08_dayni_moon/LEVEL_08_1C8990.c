@@ -13,12 +13,15 @@ extern unsigned int D_00252040;
 extern unsigned int D_00252044;
 extern unsigned int D_00252048;
 extern unsigned int func_0EE198(unsigned int a);
-extern unsigned int func_13B5A0(unsigned int a);
+extern struct GDE_Sound *func_13B5A0(unsigned int a);
 
 void func_1C8990(void)
 {
     D_0025203C = func_0EE198((D_002E7040.w_5C << 16) | 0xA8007059u);
     D_00252040 = func_0EE198((D_002E7040.w_00 << 16) | 0xB00070D9u);
     D_00252044 = func_0EE198((D_002E7040.w_08 << 16) | 0xA00070D9u);
-    D_00252048 = func_13B5A0(0x1F060C1Eu);
+    {
+        struct GDE_Sound *resolved_sound = func_13B5A0(0x1F060C1Eu);
+        D_00252048 = (unsigned int)resolved_sound;
+    }
 }

@@ -97,7 +97,7 @@ src/boot/dpsub.c    sdk991111 -O2 -G0
 src/boot/dptofp.c    sdk991111 -O2 -G0
 src/boot/dptoli.c    sdk991111 -O2 -G0
 src/boot/dptoul.c    sdk991111 -O2 -G0
-nonmatching/boot/exit.c    sdk991111 -O2 -G0
+src/boot/exit.c    sdk991111 -O2 -G0
 src/boot/fptodp.c    sdk991111 -O2 -G0
 src/boot/fptoui.c    sdk991111 -O2 -G0
 src/boot/litodp.c    sdk991111 -O2 -G0
@@ -248,12 +248,12 @@ src/boot/sceCdMmode.c    sdk991111 -O2 -G0
 src/boot/sceCdReadClock.c    sdk991111 -O2 -G0
 src/boot/sceSifInitRpc.c    sdk991111 -O2 -G0
 src/boot/sceClose.c    sdk991111 -O2 -G0
-nonmatching/boot/sceSifSetRpcQueue.c    sdk991111 -O2 -G0
-nonmatching/boot/SetT2_COUNT.c    sdk991111 -O2 -G0
-nonmatching/boot/SetT2_MODE.c    sdk991111 -O2 -G0
-nonmatching/boot/SetT2_COMP.c    sdk991111 -O2 -G0
-nonmatching/boot/sn_reg_frame.c    sdk991111 -O2 -G0
-nonmatching/boot/sn_dereg_frame.c    sdk991111 -O2 -G0
+src/boot/sceSifSetRpcQueue.c    sdk991111 -O2 -G0
+src/boot/SetT2_COUNT.c    sdk991111 -O2 -G0
+src/boot/SetT2_MODE.c    sdk991111 -O2 -G0
+src/boot/SetT2_COMP.c    sdk991111 -O2 -G0
+src/levels/shared/sn_reg_frame.c    sdk991111 -O2 -G0 -malign-functions=2
+src/levels/shared/sn_dereg_frame.c    sdk991111 -O2 -G0 -malign-functions=2
 
 # Wave 11, route Q with the SDK assembler: three C++ runtime helpers and the
 # sceSif command body that need the Sony cc1 and `ee-as-sdk -G0`.
@@ -322,7 +322,7 @@ src/boot/ps2fioLoadExec.c    prodg2953 as=ps2eeas -O2 -G0
 # Wave 12 backlog: the libcd/sif/kernel bodies exact under the pinned Sony
 # compiler, and the libgcc throw helper that needs it too.
 src/boot/sceSifRebootIop.c    sdk991111 -O2 -G0
-nonmatching/boot/_InitSys.c    sdk991111 -O2 -G0
+src/boot/_InitSys.c    sdk991111 -O2 -G0
 src/boot/_sceCd_cd_callback.c    sdk991111 -O2 -G0
 src/boot/sceCdNcmdDiskReady.c    sdk991111 -O2 -G0
 src/boot/sceCdSync.c    sdk991111 -O2 -G0
@@ -359,8 +359,6 @@ nonmatching/boot/scePadGetState.c    sdk991111 -O2 -G0
 nonmatching/boot/sceMcSync.c    sdk991111 -O2 -G0
 src/boot/powf.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/scalbn.c    sdk991111 as=ee-sdk -O2 -G0
-nonmatching/boot/__ieee754_asinf.c    sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
-nonmatching/boot/add_separators.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/scePadEnd.c    sdk991111 -O2 -G0
 src/boot/sceMkdir.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/sceGetstat.c    sdk991111 as=ee-sdk -O2 -G0
@@ -377,8 +375,8 @@ src/boot/sn_fmod.c    prodg2953 as=span5b -O2 -G0
 src/boot/sceGsSetDefDrawEnv.c    sdk991111sync -O2 -G0
 src/boot/VSync.c    sdk991111sync -O2 -G0
 src/boot/VSync2.c    sdk991111sync -O2 -G0
-nonmatching/boot/asyncPs2fioLseek.c    prodg2953 as=ee-sdk -O2 -G0
-nonmatching/boot/snDllLoaded.c    sdk991111sq as=ps2eeas -O2 -G0
+src/boot/asyncPs2fioLseek.c    prodg2953 as=ee-sdk -O2 -G0
+src/boot/snDllLoaded.c    sdk991111sq as=ps2eeas -O2 -G0
 
 # Exact 44-byte level integer modulo bodies use the existing opt-in flag.
 src/levels/01_pokitaru/LEVEL_01_15D3A0.c  -mno-check-zero-division
@@ -1745,27 +1743,102 @@ src/levels/15_giant_clank_metalis/LEVEL_21_0A8838.c  -fexceptions
 src/levels/22_skyboard_kalidon/LEVEL_22_0B66A0.c  -fexceptions
 src/levels/23_skyboard_challax/LEVEL_23_0BEF90.c  -fexceptions
 src/levels/24_treehouse/LEVEL_24_0C1AB8.c  -fexceptions
-nonmatching/boot/SND_FadeAllATRAC__Fff.c    gnu-ee-trial -O2 -G0
-nonmatching/boot/SND_PlayATRAC__FPCcPifb.c    gnu-ee-trial -O2 -G0
-nonmatching/boot/SND_PlayPositionalSound__FP14SND_PositionalUi.c    gnu-ee-trial -O2 -G0
-nonmatching/boot/SND_Play__FP9GDE_SoundffPP14SND_PositionalUi.c    gnu-ee-trial -O2 -G0
+src/boot/SND_FadeAllATRAC__Fff.c    gnu-ee-trial -O2 -G0
+src/boot/SND_PlayATRAC__FPCcPifb.c    gnu-ee-trial -O2 -G0
+src/boot/SND_PlayPositionalSound__FP14SND_PositionalUi.c    gnu-ee-trial -O2 -G0
+src/boot/SND_Play__FP9GDE_SoundffPP14SND_PositionalUi.c    gnu-ee-trial -O2 -G0
 nonmatching/boot/RIBBON_ClearInactiveJoints__FP20PAR_ParticleIteratorPC9PAR_Groupii.c  -mno-check-zero-division
 nonmatching/boot/CAMERA_Reset__Fv.c  gnu-ee-trial-divpad -O2 -G0
-nonmatching/boot/FOG_Update__FUi.c  gnu-ee-trial-divpad -O2 -G0
-nonmatching/boot/Ortho__Q34scee3Psp3Gumffffff.c  gnu-ee-trial-divpad -O2 -G0
-nonmatching/boot/Perspective__Q34scee3Psp3Gumffff.c  gnu-ee-trial-divpad -O2 -G0
-nonmatching/boot/TexPerspective__Q34scee3Psp3Gumffffff.c  gnu-ee-trial-divpad -O2 -G0
-nonmatching/boot/SND_UpdateATRAC__Fv.c  gnu-ee-trial-divpad -O2 -G0
-nonmatching/boot/dlib_ms_screen_matrix__FPfiiiiii.c  gnu-ee-trial-divpad -O2 -G0
-nonmatching/boot/func_1E92B40.c  gnu-ee-trial-divpad -O2 -G0
-nonmatching/boot/GLOBALWAD_CopyAndFix__FP15WAD_FILE_HEADERRP15WAD_FILE_HEADERPvUiRUi.c  gnu-ee-trial-divpad-blockmove -O2 -G0
-nonmatching/boot/SND_Init__Fv.c  gnu-ee-trial-divpad-blockmove -O2 -G0
+src/boot/FOG_Update__FUi.c  gnu-ee-trial-divpad -O2 -G0
+src/boot/Ortho__Q34scee3Psp3Gumffffff.c  gnu-ee-trial-divpad -O2 -G0
+src/boot/Perspective__Q34scee3Psp3Gumffff.c  gnu-ee-trial-divpad -O2 -G0
+src/boot/TexPerspective__Q34scee3Psp3Gumffffff.c  gnu-ee-trial-divpad -O2 -G0
+src/boot/SND_UpdateATRAC__Fv.c  gnu-ee-trial-divpad -O2 -G0
+src/boot/dlib_ms_screen_matrix__FPfiiiiii.c  gnu-ee-trial-divpad -O2 -G0
+src/boot/func_1E92B40.c  gnu-ee-trial-divpad -O2 -G0
+src/boot/GLOBALWAD_CopyAndFix__FP15WAD_FILE_HEADERRP15WAD_FILE_HEADERPvUiRUi.c  gnu-ee-trial-divpad-blockmove -O2 -G0
+src/boot/SND_Init__Fv.c  gnu-ee-trial-divpad-blockmove -O2 -G0
 nonmatching/boot/HIT_fread__FPvUiUiPi.c  -mno-check-zero-division
 nonmatching/boot/Spiral_EmitJoint__FP12Spiral_GroupPC12Spiral_Pointb.c  gnu-ee-trial -O2 -G0
-nonmatching/boot/MCPTRANS_FALL_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
-nonmatching/boot/MCPTRANS_DREAM_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
-nonmatching/boot/MATERIAL_RegisterForUpdate__FP12Material_PS2.c  as=ps2eeas
-nonmatching/boot/main.c  gnu-ee-trial -O2 -G0
-nonmatching/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
-nonmatching/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
-nonmatching/boot/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c  gnu-ee-trial -O2 -G0
+src/boot/MCPTRANS_FALL_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
+src/boot/MCPTRANS_DREAM_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
+src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c  as=ps2eeas
+src/boot/main.c  gnu-ee-trial -O2 -G0
+src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
+src/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c  gnu-ee-trial -O2 -G0
+src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c  gnu-ee-trial -O2 -G0
+src/levels/03_kalidon/LEVEL_03_1970F0.c  -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_15_107C20.c  -mno-check-zero-division
+src/boot/ps2fioReadFileToBuffer.c  sdk991111sq -O2 -G0
+src/boot/sceMcInit.c  sdk991111 -O2 -G0
+src/boot/sceDopen.c  sdk991111 -O2 -G0
+src/boot/sceDevctl.c  sdk991111 -O2 -G0
+src/boot/func_01EBAF60.c  prodg2953 -O2 -G0
+src/boot/func_01EBEC68.c  prodg2953 -O2 -G0
+src/boot/func_01EBFC88.c  prodg2953 -O2 -G0
+src/boot/func_01EC14C8.c  prodg2953 -O2 -G0
+src/boot/func_01EC1998.c  sdk991111sq -O2 -G0
+src/boot/func_01EBB8C0.c  prodg2953 -O2 -G0
+src/boot/func_01EBB920.c  prodg2953 -O2 -G0
+src/boot/func_01EBECA8.c  prodg2953 -O2 -G0
+src/boot/func_01EBED20.c  prodg2953 -O2 -G0
+src/boot/func_01EBFAB8.c  prodg2953 -O2 -G0
+src/boot/func_01EBFBD8.c  prodg2953 -O2 -G0
+src/boot/func_01EB9760.c  gnu-ee-trial -O2 -G0
+src/boot/func_01EBA0E0.c  gnu-ee-trial-divpad -O2 -G0
+src/boot/func_01E66BD8.c  gnu-ee-trial -O2 -G0
+src/boot/func_01EC2620.c  sdk991111 as=ee-sdk -O2 -G0
+src/boot/func_01EC4F28.c  sdk991111 -O2 -G0
+src/boot/func_01ED52F8.c  sdk991111 -O2 -G0
+src/boot/sceIoctl2.c  sdk991111 -O2 -G0
+src/boot/__ieee754_asinf.c  sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
+src/boot/add_separators.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01ED7F98.c  sdk991111 -O2 -G0
+src/boot/func_01ED8028.c  sdk991111 -O2 -G0
+src/boot/func_01EC4FA8.c  sdk991111 -O2 -G0
+src/boot/func_01EC5140.c  sdk991111 -O2 -G0
+src/boot/func_01E9AD00.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9AD58.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9AE08.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9B010.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9B0A8.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9B0C8.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9B150.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9B268.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9B340.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01E9B3E8.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01ED1D00.c  sdk991111 -O2 -G0
+src/boot/func_01ED8E00.c  sdk991111 -O2 -G0
+src/boot/func_01ED9668.c  sdk991111 -O2 -G0
+src/boot/func_01EBAF00.c  prodg2953 -O2 -G0
+src/boot/func_01EBB118.c  prodg2953 as=ps2eeas -O2 -G0
+src/boot/func_01EBDB10.c  prodg2953 -O2 -G0
+src/boot/func_01EBDBB0.c  prodg2953 -O2 -G0
+src/boot/func_01EC1A20.c  sdk991111sq -O2 -G0
+src/boot/func_01EA3E08.c  sdk991111 -O2 -G0
+src/boot/func_01ED3310.c  sdk991111 -O2 -G0
+src/boot/func_01ED4DE0.c  sdk991111 -O2 -G0
+src/levels/05_medical_outpost/LEVEL_05_18E720.c  -mno-check-zero-division
+src/boot/func_01E9CDB0.c  sdk991111 -O2 -G0
+src/boot/func_01EBDC90.c  prodg2953 -O2 -G0
+src/levels/shared/LEVEL_04_185488.c  -fno-gcse
+src/boot/func_01E9C530.c  sdk991111 -O2 -G0
+src/boot/sceSifRegisterRpc.c  sdk991111 -O2 -G0
+src/boot/func_01ED5380.c  sdk991111 -O2 -G0
+src/boot/func_01ED9080.c  sdk991111 -O2 -G0
+src/boot/LoadExecPS2.c  sdk991111 -O2 -G0
+src/levels/shared/LEVEL_01_084708.c  -malign-functions=2
+
+# USA boot exhaust emitters use the measured GNU EE trial route.
+src/boot/ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage.c  gnu-ee-trial -O2 -G0
+src/boot/SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage.c  gnu-ee-trial -O2 -G0
+
+# USA Bink audio uses a hardware-only square root.
+src/boot/radfsqrt.c  gnu-ee-trial-divpad -O2 -G0 -ffast-math
+
+# USA reboot notification and RTC wrapper.
+src/boot/sceSifInitRebootNotify.c  sdk991111 -O2 -G0
+nonmatching/boot/sceScfGetLocalTimefromRTC.c  sdk991111 -O2 -G0
+src/boot/_exit.c    sdk991111 -O2 -G0
+src/boot/kernel_exit.c    sdk991111 -O2 -G0
+src/levels/shared/LEVEL_16_1167A0.c    -fno-sched-interblock

@@ -27,12 +27,16 @@ typedef struct {
 } Fx;
 
 extern Fx *D_001BF828;
-extern int func_021ED8(int h, int key);
+extern int func_021ED8(unsigned int h, int key);
 extern int func_022110(int h, int a, int key, int b);
 extern void func_022088(int h, int key);
 extern void func_111C40(Ctx *c);
-extern void func_072BC8(Obj *o, Fx *fx, float a, float b, float c, float d,
-                        int i0, int i1, int i2, int i3, int i4, int i5);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 
 void func_173638(Obj *o, Ctx *c)
 {
@@ -52,6 +56,7 @@ void func_173638(Obj *o, Ctx *c)
     }
     fx = D_001BF828;
     if (fx) {
-        func_072BC8(o, fx, fx->f14, fx->f18, fx->f1C, fx->f20, 0, 0, 0, 0, 0, 1);
+        func_072BC8(o, (GDE_Sound *)fx, 0, 0, 0, 0, 0, 1,
+                    fx->f14, fx->f18, fx->f1C, fx->f20);
     }
 }

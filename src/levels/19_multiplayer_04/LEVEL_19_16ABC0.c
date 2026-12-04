@@ -13,14 +13,14 @@ typedef struct Blk {
     unsigned int wEC;
 } Blk;
 
-extern int D_002E5B48;
-extern int D_002E5B4C;
+extern struct WAD_FILE_SOUND_BLOCK *D_002E5B48;
+extern struct WAD_FILE_SOUND_BLOCK *D_002E5B4C;
 extern Slot D_002E5B50[2];
 extern Blk D_0024E3C0;
 extern int D_001BF2AC;
 extern int D_001BF2B0;
 
-extern int func_107538(unsigned int value);
+extern struct GDE_Sound *func_107538(unsigned int signature);
 extern void func_0F0308(unsigned int value);
 
 void func_16ABC0(void)
@@ -28,8 +28,14 @@ void func_16ABC0(void)
     unsigned int i;
     Blk *b;
 
-    D_002E5B48 = func_107538(0xCF9217BAu);
-    D_002E5B4C = func_107538(0x5F65D235u);
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0xCF9217BAu);
+        D_002E5B48 = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0x5F65D235u);
+        D_002E5B4C = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
     for (i = 0; i < 2; i++) {
         D_002E5B50[i].f04 = 0;
         D_002E5B50[i].f08 = 0;

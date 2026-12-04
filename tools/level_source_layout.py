@@ -67,6 +67,7 @@ FAMILY_SUMMARY = ROOT / "config/levels/family_identity_summary.json"
 TABLES = ("config/levels/bodies.tsv", "config/levels/body_sources.tsv",
           "config/levels/family_identity_controls.tsv",
           "config/levels/local_link_symbols.tsv",
+          "config/levels/local_c_calls.tsv", "config/levels/local_c_data.tsv",
           "config/levels/compiler_trial.json", "config/cflags.txt")
 DOCUMENT_TREES = ("config", "docs", "progress", "src")
 SHARED = "shared"
@@ -75,6 +76,9 @@ SOURCE_PATH = re.compile(r"src/levels/(?P<home>[A-Za-z0-9_]+)/(?:[A-Za-z0-9_]+/)
                          r"[A-Za-z0-9_]+\.c")
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+PINNED_INCLUDE = re.compile(
+    rb'(?m)^[ \t]*#[ \t]*include[ \t]+"([A-Za-z0-9_][A-Za-z0-9_.-]*\.h)"'
+    rb'[ \t]*/\*[ \t]*sha256:[ \t]*([0-9a-f]{64})[ \t]*\*/[ \t]*\r?$')
 
 
 def identical_copies() -> dict[str, str]:
@@ -108,6 +112,28 @@ def valid_source(source: str) -> bool:
     """A level body source path: src/levels/<directory>/[<folders>/]<name>.c."""
     match = SOURCE_PATH.fullmatch(source)
     return match is not None and match.group("home") in SOURCE_DIRS
+
+
+def pinned_headers(source: Path, data: bytes) -> dict[str, bytes]:
+    """Read pinned headers from the source directory or the shared level directory."""
+    levels = ROOT / "src/levels"
+    shared = levels / SHARED
+    headers = {}
+    for raw_name, expected in PINNED_INCLUDE.findall(data):
+        name = raw_name.decode("ascii")
+        directory = source.parent
+        path = directory / name
+        if not path.exists() and source.resolve().is_relative_to(levels.resolve()):
+            directory = shared
+            path = directory / name
+        if path.resolve().parent != directory.resolve():
+            raise ValueError(f"{source}: pinned header escapes its directory: {name}")
+        content = path.read_bytes()
+        actual = hashlib.sha256(content.replace(b"\r\n", b"\n")).hexdigest()
+        if actual != expected.decode("ascii"):
+            raise ValueError(f"{source}: pinned header differs: {name}")
+        headers[name] = content
+    return headers
 
 
 def original_folders(rows, labels) -> dict[str, str]:

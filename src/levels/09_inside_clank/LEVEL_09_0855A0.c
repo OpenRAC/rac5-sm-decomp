@@ -1,5 +1,5 @@
 /* LEVEL_09:0x0855A0 -- placement copy of LEVEL_01_088BE8.c: calls a guard, then a helper with a record field when it is set. */
-extern int func_085560(char *record);
+extern int func_085560(void *object);
 extern unsigned int func_085540(char *object);
 
 int func_0855A0(char *record)

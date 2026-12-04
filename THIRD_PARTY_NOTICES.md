@@ -20,6 +20,7 @@ verified against the retail boot, not imported from an SDK header.
 | RAC5 source | Public upstream |
 | --- | --- |
 | `nonmatching/boot/__ieee754_acosf.c` | [`newlib/libm/math/ef_acos.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/ef_acos.c) |
+| `src/boot/__ieee754_asinf.c` | [`newlib/libm/math/ef_asin.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/ef_asin.c) |
 | `nonmatching/boot/__ieee754_rem_pio2.c` | [`newlib/libm/math/e_rem_pio2.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/e_rem_pio2.c) |
 | `nonmatching/boot/__ieee754_rem_pio2f.c` | [`newlib/libm/math/ef_rem_pio2.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/ef_rem_pio2.c) |
 | `nonmatching/boot/__ieee754_sqrt.c` | [`newlib/libm/math/e_sqrt.c`](https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libm/math/e_sqrt.c) |
@@ -258,3 +259,15 @@ The algorithms, runtime, processor extension, generated sources and game
 fragments are not vendored in this repository. See the
 [workflow documentation](docs/contributing/ghidra-structure-recovery.md) for
 pins, declared adaptations and limitations.
+
+## Takuya Ooura FFT reference
+
+The independently reconstructed single-precision boot transform routines
+were compared to `fftsg.c` in the public 2006-12-28 distribution of the
+[FFT package](https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html).
+The upstream package is copyright Takuya Ooura, 1996–2001. It permits
+use, copying, modification and distribution for any purpose without a fee
+and requests a reference to the package for modified versions.
+
+The RAC5 source follows the measured single-precision ABI, coefficient
+layout, specific helper calls and arithmetic order of the USA executable.

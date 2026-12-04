@@ -1,4 +1,4 @@
-/* LEVEL_24:08A2B8 -- resets the global record D_00256040: three zero words and a float set to one. */
+/* Initialize the registration record at startup for priority 0xFFFF. */
 typedef struct {
     int f_00;
     int f_04;
@@ -8,14 +8,14 @@ typedef struct {
 
 extern Rec D_00256040;
 
-void func_08A2B8(int a0, int a1)
+void func_08A2B8(int initialize, int priority)
 {
-    if (a1 == 0xFFFF) {
-        if (a0 != 0) {
+    if (priority == 0xFFFF) {
+        if (initialize != 0) {
             D_00256040.f_00 = 0;
-            D_00256040.f_0C = 1.0f;
-            D_00256040.f_08 = 0;
             D_00256040.f_04 = 0;
+            D_00256040.f_08 = 0;
+            D_00256040.f_0C = 1.0f;
         }
     }
 }

@@ -41,7 +41,9 @@ typedef struct Ent {
 /* The attack damage table: 259 entries of 16 bytes (kind, damage, element, hit class). */
 extern DamageTable D_00221CE8;
 
-extern int func_01BA68(Tgt **buf, int n, float *pos, int a, int b, int c, int d, float r);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 extern Ent *func_023BA0(int a);
 extern void func_081000(Own *o, Ent *e, int a, int b, int c, int d, int e2, int f, float f0, float f1, float f2, float f3);
 extern void func_080DE0(Tgt *t, float *v, int a, int b);
@@ -63,7 +65,7 @@ void func_1ADD90(Own *o)
     float f;
     float h;
 
-    n = func_01BA68(buf, 16, o->pos, 0x129, 0x101, 2, 1, 15.0f);
+    n = func_01BA68(buf, 16, o->pos, 0x129, 0x101, 15.0f, 2, 1);
     e = func_023BA0(5);
     if (e) {
         func_081000(o, e, 0, 0, 0, 0, 0, 1, e->f_14, e->f_18, e->f_1C, e->f_20);

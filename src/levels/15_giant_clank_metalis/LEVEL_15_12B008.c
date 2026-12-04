@@ -14,7 +14,7 @@ struct Src {
 
 extern char D_002F2FE0[];
 extern char D_0015D5C8[];
-extern char *func_0EDE90(char *p);
+extern struct GDE_Sound *func_0EDE90(unsigned int signature);
 
 void func_12B008(void)
 {
@@ -25,7 +25,7 @@ void func_12B008(void)
     e = (struct Ent *)D_002F2FE0;
     s = (struct Src *)D_0015D5C8;
     do {
-        v = func_0EDE90(s->p0);
+        v = ((char *)func_0EDE90((unsigned int)(s->p0)));
         e->p = v;
         if (v != 0) {
             e->f10 = *(float *)(v + 0x1C) * *(float *)(v + 0x1C);

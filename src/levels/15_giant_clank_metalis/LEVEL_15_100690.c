@@ -2,10 +2,13 @@
 extern float sqrtf(float x);
 
 extern char *D_002ED174;
-extern int D_002F3E14;
+extern float *D_002F3E14;
 
-extern int func_0E1A68(float *a, float *b, float *v, float *w, float *x, float *y, float *p4, float *p5, float fa, float sum, float len);
-extern int func_0DB440(void *p0, void *p1, void *p2, void *p4, void *p5, float fa, float fb, void *base, void *v, int tail);
+extern int func_0E1A68(float *mins, float *maxs, float *axis_x,
+                       float *axis_y, float *axis_z, float *translation,
+                       float *origin, float *direction, float travel,
+                       float length_squared, float scaled_radius);
+extern int func_0DB440(void *p0, void *p1, void *p2, void *p4, void *p5, float fa, float fb, void *base, void *v, float *tail);
 
 unsigned char func_100690(void *p0, void *p1, float fa, float fb, void *p2, char *rec, float *p4, float *p5)
 {

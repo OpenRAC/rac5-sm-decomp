@@ -28,9 +28,11 @@ extern int D_001DE318;
 
 extern unsigned int func_0011C8(void);
 extern int func_0FEAC0(int count, int size);
-extern int func_092038(int a, int flag);
+typedef struct RenderContext RenderContext;
+
+extern RenderContext *func_092038(unsigned int slot, int alternate);
 extern Elem *func_0FECD8(Elem *e, int obj, void *tab, int a, V *p,
-                         float f0, float f1, float f2, int b, int c);
+                         float f0, float f1, float f2, int b, RenderContext *context);
 extern void func_0FEB58(int n, unsigned s);
 
 void func_0E4A38(int obj, int idx, V *pos, int arg, float f0, float f1, float f2, float scale)
@@ -50,7 +52,7 @@ void func_0E4A38(int obj, int idx, V *pos, int arg, float f0, float f1, float f2
     Elem *e;
     Elem *end;
     int fl;
-    int r;
+    RenderContext *r;
     int n;
 
     c = (Cam *)func_0011C8();

@@ -1,4 +1,6 @@
 /* LEVEL_03:0x178FE0 -- finds the largest count among the records of a table, allocates a block of twelve-byte entries for it, then runs three setup helpers and caches the lookup result. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct Slot {
     char pad_00[0x14];
     int *counter_14;
@@ -15,12 +17,12 @@ typedef struct Obj {
 extern char D_00220330[];
 extern int D_00220344;
 extern char D_0023B228[];
-extern int D_003B0DB0;
+extern GDE_Sound *D_003B0DB0;
 extern int func_10D3B8(int a, int b, int c, char *file, int line);
 extern void func_1E2520(void *p);
 extern void func_178FB0(void);
 extern void func_0EDFE0(int index);
-extern int func_1282D0(unsigned int key);
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 void func_178FE0(Obj *o)
 {

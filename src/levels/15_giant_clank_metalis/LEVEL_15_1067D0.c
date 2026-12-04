@@ -5,7 +5,7 @@ extern char D_0016FCC0[];
 extern char D_0015C3A0[];
 extern char D_0015C540[];
 void func_107698(char *p);
-void func_11D580(Elem *e, char *q);
+extern void func_11D580(void *, void *);
 void func_13E970(char *p);
 void func_1067D0(int a0, Obj *a1)
 {

@@ -17,11 +17,13 @@ typedef struct {
 
 extern Rec D_379794;
 
-Src *func_095BD8(int a, int b);
+typedef struct RenderContext RenderContext;
+
+extern RenderContext *func_095BD8(unsigned int slot, int alternate);
 
 void func_14DC10(void)
 {
-    Src *src = func_095BD8(0, 0);
+    Src *src = (Src *)func_095BD8(0, 0);
 
     D_379794 = src->rec;
     *(char *)((char *)&D_379794 - 4) = 1;

@@ -1,6 +1,7 @@
 /* LEVEL_02:0x032418 -- placement copy of LEVEL_01_031B80.c: validates two optional checks, then tests a vector against a limit. */
 
-extern int func_08B060(void *a0);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern int func_1DB570(void *a0, void *a1);
 extern int func_014AA0(void *a0, float f, int a1, int a2);
 
@@ -10,7 +11,7 @@ int func_032418(unsigned char *o, float *v)
     int r;
 
     if (*(void **)(o + 0x10) != 0) {
-        if (func_08B060(*(void **)(o + 0x10)) == 0) {
+        if (func_08B060(*(const struct TriggerVolume **)(o + 0x10), v) == 0) {
             return 3;
         }
     }

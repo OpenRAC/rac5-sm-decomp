@@ -1,10 +1,12 @@
 /* LEVEL_03:0x1E3FB8 -- placement copy of LEVEL_01_1D1FB8.c: looks up the resource named by each of the two entries (0 when unnamed). */
-extern int func_1282D0(unsigned int id);
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 typedef struct Entry {
     unsigned int id;
     int pad04[4];
-    int handle;
+    GDE_Sound *handle;
 } Entry;
 
 typedef struct Owner {

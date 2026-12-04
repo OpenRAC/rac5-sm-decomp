@@ -26,8 +26,9 @@ typedef struct {
     State *state;
 } Obj;
 
-extern Ent *func_112CE8(unsigned int i);
-extern int func_0763F8(int a, float *p);
+extern void *func_112CE8(int index);
+struct TriggerVolume;
+extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
 
 static __inline__ void Copy3(float *dst, float *src)
 {
@@ -57,7 +58,7 @@ int func_170290(Obj *o)
     for (i = 0; i < 2; i++) {
         e = func_112CE8(i);
         Copy3(p, e->pos);
-        if (func_0763F8(link->w2C, p) != 0) {
+        if (func_0763F8((const struct TriggerVolume *)link->w2C, p) != 0) {
             Sub3(d, p, o->pos);
             if (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] <= link->range * link->range) {
                 st->w5C = e->handle;

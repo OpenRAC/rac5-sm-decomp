@@ -1,4 +1,4 @@
-extern unsigned int g_level_index;
+extern int g_level_index;
 extern char *g_level_names[];
 extern unsigned int g_mcp_flag;
 extern char *g_level_names_alt[];
@@ -7,7 +7,7 @@ extern int MCPI_GetTheirMsgBoxId__Fv(void);
 extern int MCPI_GetMyMsgBoxId__Fv(void);
 extern int GetThreadId(void);
 extern int MCPI_GetGameId__Fv(void);
-extern void MODULE_StartModule__FiiPCvi(int gameId, int length, char *args, int size);
+extern int MODULE_StartModule__FiiPCvi(int gameId, int length, const char *args, int priority);
 extern char *strcpy(char *dst, const char *src);
 extern unsigned int strlen(const char *s);
 extern int sprintf(char *dst, const char *fmt, ...);

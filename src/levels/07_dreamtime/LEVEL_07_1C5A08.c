@@ -26,7 +26,8 @@ extern Rec D_00246830;
 extern Cam D_0024AA40;
 extern char D_0023DAA8[];
 
-extern int func_086800(void *a, char *b);
+struct TriggerVolume;
+extern int func_086800(const struct TriggerVolume *volume, const float *point);
 extern void func_0BAFC8(void *first, void *second);
 extern void func_027830(int index, unsigned char value, unsigned char bit);
 
@@ -48,12 +49,12 @@ void func_1C5A08(Obj *o)
     case 0:
         break;
     case 1:
-        if (func_086800(h->h[0], cam->f59C + 0x30) != 0) {
+        if (func_086800((const struct TriggerVolume *)(h->h[0]), (const float *)(cam->f59C + 0x30)) != 0) {
             D_00246830.b0D = 2;
         }
         break;
     case 2:
-        if (func_086800(h->h[1], cam->f59C + 0x30) != 0) {
+        if (func_086800((const struct TriggerVolume *)(h->h[1]), (const float *)(cam->f59C + 0x30)) != 0) {
             func_0BAFC8(D_0023DAA8, (void *)0x2B8);
             func_027830(0x7A, 0xFF, 1);
             D_00246830.b0D = 0x40;

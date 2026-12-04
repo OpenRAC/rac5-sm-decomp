@@ -78,7 +78,8 @@ extern DamageTable D_00221CE8;
 
 extern int rand(void);
 extern int func_192E90(Obj *o);
-extern Obj *func_07CB88(Item *item, unsigned int variant, Obj *owner, int alpha);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern unsigned int func_023BA0(unsigned int index);
 extern void func_081000(Obj *fx, Info *info, float a, float b, float c, float d, int e, int f, int g, int h, int i, int j);
 

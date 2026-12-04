@@ -1,17 +1,17 @@
 typedef struct {
     char pad[0x2C0];
-    float a;
-    float b;
-} T;
+    float f_2C0;
+    float f_2C4;
+} Obj;
 
 typedef struct {
-    T *p;
+    Obj *p;
 } Holder;
 
 extern Holder D_0019C15C;
 
-void f(float x, float y)
+void func_0037B0(float a, float b)
 {
-    D_0019C15C.p->a = x;
-    D_0019C15C.p->b = y;
+    D_0019C15C.p->f_2C0 = a;
+    D_0019C15C.p->f_2C4 = b;
 }

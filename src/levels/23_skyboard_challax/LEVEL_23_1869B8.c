@@ -9,7 +9,8 @@ typedef struct {
 } Obj;
 
 extern int func_018F18();
-extern int func_07AF58(int a0, int a1);
+struct TriggerVolume;
+extern int func_07AF58(const struct TriggerVolume *volume, const float *point);
 extern int func_123C28(int a0);
 extern void func_0AC270(void *a0, void *a1, void *a2, void *a3);
 extern int func_07DE48(int a0);
@@ -23,7 +24,7 @@ void func_1869B8(Obj *a0)
 
     s0 = a0->f_54;
     v = func_018F18();
-    if (func_07AF58(s0->f_00, v) == 0) {
+    if (func_07AF58((const struct TriggerVolume *)s0->f_00, (const float *)v) == 0) {
         return;
     }
     w = func_123C28(0x2F3);

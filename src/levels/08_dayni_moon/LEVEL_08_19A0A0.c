@@ -38,7 +38,8 @@ struct Tab19A0A0 {
 };
 
 extern struct Tab19A0A0 D_002843D0;
-extern int func_08C780(int a, void *b);
+struct TriggerVolume;
+extern int func_08C780(const struct TriggerVolume *volume, const float *point);
 extern struct Pos19A0A0 *func_01ACA0(void);
 extern float sqrtf(float x);
 
@@ -54,7 +55,7 @@ int func_19A0A0(struct Obj19A0A0 *o)
 
     s = o->p58;
     g = (char *)&D_002843D0;
-    x = func_08C780(o->p54->w30, g + 0x30);
+    x = func_08C780((const struct TriggerVolume *)o->p54->w30, (const float *)(g + 0x30));
     if (s->h44 != 0) {
         s->h44 = s->h44 - 1;
     } else if (x != 0) {

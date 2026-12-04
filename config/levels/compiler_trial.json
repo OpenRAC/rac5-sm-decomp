@@ -8,6 +8,7 @@
       "status": "qualified per source for USA level bodies only",
       "host": "linux",
       "accepted_sources": [
+        "src/levels/05_medical_outpost/LEVEL_05_18CC60.c",
         "src/levels/shared/LEVEL_01_0639E8.c",
         "src/levels/01_pokitaru/LEVEL_01_1E9DD8.c",
         "src/levels/02_rykan_v/LEVEL_02_1FEA70.c",
@@ -312,6 +313,7 @@
       "status": "qualified per source for USA level bodies only",
       "host": "linux",
       "accepted_sources": [
+        "src/levels/shared/LEVEL_01_084708.c",
         "src/levels/shared/LEVEL_03_0497A0.c",
         "src/levels/shared/LEVEL_02_0023B0.c",
         "src/levels/shared/LEVEL_01_000768.c",
@@ -742,7 +744,9 @@
         "src/levels/22_skyboard_kalidon/LEVEL_22_03F530.c",
         "src/levels/23_skyboard_challax/LEVEL_23_042E68.c",
         "src/levels/24_treehouse/LEVEL_24_042A70.c",
-        "src/levels/03_kalidon/LEVEL_03_163568.c"
+        "src/levels/03_kalidon/LEVEL_03_163568.c",
+        "src/levels/shared/LEVEL_16_1167A0.c",
+        "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c"
       ],
       "tools": {
         "assembler": "Ps2EeAs.exe",
@@ -910,7 +914,7 @@
       ]
     },
     "src/levels/01_pokitaru/LEVEL_01_15A800.c": {
-      "source_sha256_lf": "ed9274d493ea891ee121a31889b1cb334c2afdeeb4b0acbd1143b96f1dd16d94",
+      "source_sha256_lf": "3d7962fa10d4bd03ee6cc4c5620b4ee32cf594a18270260598472e7b172f0a9c",
       "profile": "pinned",
       "as": "ps2eeas",
       "canonical_object_sha256": "8d217416ff01f67154ac235a5bcfd51af0a04323461ac4efb577f961ea689671",
@@ -1423,7 +1427,7 @@
       ]
     },
     "src/levels/15_giant_clank_metalis/LEVEL_15_12B008.c": {
-      "source_sha256_lf": "ee1634d1be137961e8d073917f1105600c27c80d48471864eef4f1091f9a811d",
+      "source_sha256_lf": "8953a1ffdeb858762cd80e9ae0ec16ce641f7dbf187d63b38857e99f003e3398",
       "profile": "gnu-ee-trial",
       "as": "ps2eeas",
       "canonical_object_sha256": "e3073d2f1a042a0c1162e26e819fe9d00a9439f80238e77fff092022ecf3a042",
@@ -1879,6 +1883,25 @@
       "canonical_object_sha256": "297f8b505acbf17af61bc7dfff0e9616dfe783b4397a770a2923cc3fe201a01c",
       "alternates": [
         "f1beb9c7db9be7b47e0b7778a289995b12729a3af86fe081116af8f3783eca06"
+      ]
+    },
+    "src/levels/shared/LEVEL_16_1167A0.c": {
+      "source_sha256_lf": "0649444473030b4d1027a391bdc2c6bc2ce54c96308bb68ea4697871f629e9da",
+      "profile": "pinned",
+      "as": "ps2eeas",
+      "canonical_object_sha256": "36c720503948bc73d0f3a2ac2fc2ed777e20b6ecee22c61bf8c36abc71d7b9b4",
+      "alternates": [
+        "8af7bb39ed9eb821e8663ccda613df384a14cce08637fe85970f6f92fb2e2b68"
+      ]
+    },
+    "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c": {
+      "source_sha256_lf": "492460443c4810a76445d41adf4ceb89c496a3679a836a9cf65e3a04b26702d9",
+      "profile": "pinned",
+      "as": "ps2eeas",
+      "canonical_object_sha256": "1ecccb32757e4b3d8c79b717616c8b6ff6fb8a1c8fa384f6402e360cd380a562",
+      "alternates": [
+        "37539ae2d71607159b2afdf4ee489da387f8908102fbef486994fc79b769009f",
+        "a8ea01664987668e72abc888e8535dddbb924bf4a5a484bdc1fecc98e25e86f1"
       ]
     }
   }

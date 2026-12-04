@@ -26,7 +26,7 @@ extern unsigned int func_1337C8(void);
 extern int func_132DB0(int a);
 extern void func_028038(void);
 extern int func_0A7028(void);
-extern int func_027408(int a, int b);
+extern int func_027408(int offset, unsigned char mask);
 extern int func_132BF8(int a);
 extern unsigned int func_133128(void);
 extern int func_0DB220(void);

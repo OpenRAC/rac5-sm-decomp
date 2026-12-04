@@ -1,15 +1,17 @@
 /* LEVEL_01:0x093BC8 -- builds a packed request word, looks up a slot and returns a cleared entry for it. */
-extern void func_096948(void *, unsigned int, void *, int, int, int, void *);
+struct PAR_Group;
+
+extern void func_096948(unsigned int *, unsigned int, unsigned int, int, int, int, unsigned int);
 extern int func_096C60(void *);
 extern void *func_097738(int handle);
 extern void *func_097658(int *out, int handle, int one);
 extern void *memset(void *p, int c, unsigned int n);
 extern void func_092628(void);
-extern void func_091928(void);
+extern void func_091928(struct PAR_Group *);
 
 void *func_093BC8(int a, int b, unsigned int c, int kind)
 {
-    char buf[16];
+    unsigned int buf[4];
     int level;
     int flag;
     int handle;
@@ -37,7 +39,7 @@ void *func_093BC8(int a, int b, unsigned int c, int kind)
     bits = ((unsigned int)b << 6) | 0x7000;
     word |= bits;
     word |= 0x19;
-    func_096948(buf, word, func_092628, 0x70, 1, -1, func_091928);
+    func_096948(buf, word, (unsigned int)func_092628, 0x70, 1, -1, (unsigned int)func_091928);
     handle = func_096C60(buf);
     if (handle == -1) {
         return 0;

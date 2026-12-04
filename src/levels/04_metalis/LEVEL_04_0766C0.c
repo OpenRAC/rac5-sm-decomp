@@ -1,5 +1,7 @@
-extern int D_0020F578;
-extern int func_1364E8(unsigned int);
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_0020F578;
+extern GDE_Sound *func_1364E8(unsigned int signature);
 
 void func_0766C0(void)
 {

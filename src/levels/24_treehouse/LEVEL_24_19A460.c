@@ -37,7 +37,7 @@ extern char *func_127FB0(int id);
 extern void func_0AED38(int a, void *b, void *c, int d);
 extern int func_0AE8C8(void);
 extern void func_081088(int a);
-extern void func_0D08A8(int a, char *b, char *c, int d);
+extern void func_0D08A8(int mode, const char *text, const char *first_option, const char *second_option);
 extern int func_0D03B0(void);
 
 void func_19A460(Obj *o)

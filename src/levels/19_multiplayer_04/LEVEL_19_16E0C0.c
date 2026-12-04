@@ -2,7 +2,7 @@
 typedef struct {
     float x, y, z;
 } V3;
-typedef struct {
+typedef struct ResourceSearchObject {
     char pad0[0x30];
     V3 pos;
     char pad3C[0xF4 - 0x3C];

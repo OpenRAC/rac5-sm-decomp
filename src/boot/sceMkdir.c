@@ -24,14 +24,15 @@ extern int fs_rpc_client[];
 extern int fs_rpc_result[];
 extern char fs_mkdir_sema_name[];
 
-extern void _sceFsWaitS(int);
+extern int _sceFsWaitS(int);
 extern void sceFsInit(void);
 extern int CreateSema(struct SemaParam *);
 extern int DeleteSema(int);
 extern int WaitSema(int);
 extern int ReadQueueStatus(void);
-extern int fs_call_rpc(void *, int, int, void *, int, void *, int, void *, void *,
-                       void *);
+extern int fs_call_rpc(void *client, int command, int mode, void *request,
+                       int request_size, void *reply, int reply_size,
+                       void (*completion)(void *), void *argument, int no_retry);
 
 int sceMkdir(char *path, int mode) {
     struct FsCallMk *call = &fs_call;

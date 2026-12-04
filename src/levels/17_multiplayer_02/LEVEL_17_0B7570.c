@@ -4,7 +4,7 @@ int func_10FA00(void);
 int func_10F1D0(int a);
 char *func_10E8A8(int a);
 int sprintf(char *buf, const char *fmt, ...);
-void func_0C5B88(int a, char *b, int c, char *d);
+void func_0C5B88(int mode, const char *text, const char *first_option, const char *second_option);
 void func_0C5BC0(int a);
 extern char D_0026B0E8[];
 
@@ -27,6 +27,6 @@ void func_0B7570(void)
     s0 = D_0026B0E8;
     sprintf(s0, func_10E8A8(0x6E6), s1);
     s1 = (int)func_10E8A8(0x30B);
-    ((int (*)(int a, char *b, int c, char *d))func_0C5B88)(3, s0, s1, func_10E8A8(0x218));
+    func_0C5B88(3, s0, (const char *)s1, func_10E8A8(0x218));
     ((int (*)(int a))func_0C5BC0)(10);
 }

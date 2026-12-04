@@ -41,7 +41,8 @@ typedef struct {
 
 extern Table *D_0020F9F0;
 extern int D_00226F50[];
-extern Res *func_07CB88(Slot *s, unsigned int key, Obj *o, int mask);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern void func_07D6C8(int a, Vec3 *out, int b);
 
 static __inline__ void VecCopy(Vec3 *d, Vec3 *s)

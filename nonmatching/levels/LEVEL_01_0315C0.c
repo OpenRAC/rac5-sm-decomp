@@ -1,12 +1,17 @@
-/* USA LEVEL_01.REL:0x0315C0, 384-byte candidate (21 November 2026).
- * Measured gnu-ee-trial-divpad: 19 differing words; first difference at 0x9C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x0315C0, 384-byte body.
+ * gnu-ee-trial-divpad / gnu-ee-trial links 384 bytes.
+ * 16 differing words, first at +0x58.
+ * Reopen with the observed position-base lifetime and the single square-
+ * root gap, while keeping the sqrtf fallback at its retail site.
  */
+typedef struct {
+    float x, y, z;
+} Vec3;
+
 typedef struct {
     char pad00[4];
     char *items;
-    char pad08[0xC];
+    char pad08[0xc];
     unsigned short count;
 } Group;
 
@@ -17,44 +22,37 @@ typedef struct {
 
 typedef struct {
     char pad00[0x30];
-    float pos[3];
+    Vec3 pos;
 } Obj;
 
-extern float sqrtf(float x);
-extern int func_0824E8(float *out, Obj *o);
-extern void func_085168(char *a, float *lo, float *hi);
-extern void func_11B168(float *lo, float *hi, char *item);
+extern float sqrtf(float);
+extern int func_0824E8(Vec3 *out, Obj *o);
+extern void func_085168(char *a, Vec3 *lo, Vec3 *hi);
+extern void func_11B168(Vec3 *lo, Vec3 *hi, char *item);
 
-static __inline__ void SubIn(float *d, float *s)
+int func_0315C0(Vec3 *lo, Vec3 *hi, Obj *o, Rec *r, Group *g)
 {
-    d[0] = d[0] - s[0];
-    d[1] = d[1] - s[1];
-    d[2] = d[2] - s[2];
-}
-
-int func_0315C0(float *lo, float *hi, Obj *o, Rec *r, Group *g)
-{
-    float v[3];
+    Vec3 v;
     float len;
     unsigned int i;
 
-    if (r->link == 0)
+    if (r->link == 0 || func_0824E8(&v, o) == 0)
         return 0;
-    if (func_0824E8(v, o) == 0)
-        return 0;
-    SubIn(v, o->pos);
-    len = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+
+    v.x -= o->pos.x;
+    v.y -= o->pos.y;
+    v.z -= o->pos.z;
+    len = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
     func_085168(r->link, lo, hi);
     if (g != 0) {
-        for (i = 0; i < g->count; i++) {
+        for (i = 0; i < g->count; i++)
             func_11B168(lo, hi, g->items + i * 16);
-        }
     }
-    lo[0] = lo[0] - len;
-    lo[1] = lo[1] - len;
-    lo[2] = lo[2] - len;
-    hi[0] = hi[0] + len;
-    hi[1] = hi[1] + len;
-    hi[2] = hi[2] + len;
+    lo->x -= len;
+    lo->y -= len;
+    lo->z -= len;
+    hi->x += len;
+    hi->y += len;
+    hi->z += len;
     return 1;
 }

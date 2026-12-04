@@ -25,7 +25,8 @@ typedef struct Slots {
     unsigned char released;
 } Slots;
 
-extern int func_084D08(int a, char *pos);
+struct TriggerVolume;
+extern int func_084D08(const struct TriggerVolume *volume, const float *point);
 typedef struct Probe {
     char pad_00[0x30];
     char pos[1];
@@ -34,7 +35,7 @@ typedef struct Probe {
 extern Probe D_0023E540;
 static __inline__ int Probed(int a, Probe *pr)
 {
-    return func_084D08(a, pr->pos);
+    return func_084D08((const struct TriggerVolume *)a, (const float *)pr->pos);
 }
 
 extern void func_169FC8(Obj *o);

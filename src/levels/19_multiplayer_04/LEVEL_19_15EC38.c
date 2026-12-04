@@ -15,7 +15,7 @@ struct Obj {
     float z_38;
 };
 
-extern struct Ent *func_113490(int i);
+extern void *func_113490(int index);
 
 struct Ent *func_15EC38(struct Obj *o)
 {

@@ -1,7 +1,7 @@
 /* LEVEL_16:0x10BF50 -- placement copy of LEVEL_01_12F110.c: placement copy of LEVEL_22_105EC0.c: decodes a two-word state pair, then returns a 2-bit field. */
 
 int func_10BA50(int *a, int *b);
-int func_024EA8(int a0, int a1);
+extern int func_024EA8(int offset, unsigned char mask);
 
 int func_10BF50(int a0, int a1)
 {

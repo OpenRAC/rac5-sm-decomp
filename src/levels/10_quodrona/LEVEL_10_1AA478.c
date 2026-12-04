@@ -7,7 +7,7 @@ typedef struct { char pad00[0x47]; unsigned char b47; Table *table; char pad4C[0
 extern char D_0022F780[];
 extern void func_1AAE30(void);
 extern void func_1E2FB0(void);
-extern int func_1E1988(Obj *o, char *data);
+extern int func_1E1988(void *object, char *spawn_data);
 extern Created *func_1CE008(Obj *o);
 
 int func_1AA478(Obj *o)

@@ -61,11 +61,15 @@ struct Other_Data {
     int *h28;
 };
 
-extern int *D_001A5848;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_001A5848;
 extern const unsigned int D_001D23F4;
 extern Rec *func_035D20(Key *k);
 extern void func_087CF8(int *address);
-extern int func_036BF8(Key *k, Other *other);
+extern int func_036BF8(const void *actor, const void *other);
 extern void func_06F008(int *h);
 
 static __inline__ void Unlink(Link *l)
@@ -89,8 +93,8 @@ static __inline__ void CopyVec(Vec3 *dst, Vec3 *src)
 static __inline__ void Release(int **slot)
 {
     if (*slot != 0) {
-        if (*slot == D_001A5848) {
-            D_001A5848 = 0;
+        if (*slot == D_001A5848.record) {
+            D_001A5848.record = 0;
         } else {
             func_087CF8(*slot);
         }

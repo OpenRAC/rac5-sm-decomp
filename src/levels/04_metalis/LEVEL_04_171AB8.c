@@ -1,10 +1,14 @@
-extern int func_16F7D0(void *, void *, void *, void *);
+struct Target;
+typedef void (*ArrivalCallback)(struct Target *target, int mode);
 
-int func_171AB8(char *record, void *b, void *c, void *d)
+struct Pickup;
+extern int func_16F7D0(struct Pickup *pickup, struct Target *target, ArrivalCallback arrive, int mode);
+
+int func_171AB8(char *record, struct Target *target, ArrivalCallback arrive, int mode)
 {
     char *value = *(char **)(record + 0x58);
-    void *state = *(void **)(value + 100);
-    if (state == 0)
+    struct Pickup *pickup = *(struct Pickup **)(value + 100);
+    if (pickup == 0)
         return 0;
-    return func_16F7D0(state, b, c, d);
+    return func_16F7D0(pickup, target, arrive, mode);
 }

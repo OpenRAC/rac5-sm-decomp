@@ -4,7 +4,7 @@ void func_087530(unsigned int *record, unsigned int first, unsigned int second, 
 int func_087708(void *buf);
 extern unsigned char D_0002ABC0[];
 
-void func_02BC00(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5)
+int func_02BC00(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5)
 {
     unsigned int buf[4];
     unsigned int flags;
@@ -18,5 +18,5 @@ void func_02BC00(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int
     flags |= t;
     flags |= p5 << 6;
     func_087530(buf, flags | 0x5, (unsigned int)D_0002ABC0, 0x38, 0, -1, 0);
-    func_087708(buf);
+    return func_087708(buf);
 }

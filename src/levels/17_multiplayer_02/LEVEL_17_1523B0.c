@@ -16,7 +16,7 @@ typedef struct O {
 } O;
 extern int D_001C3920;
 extern char D_001C7288[];
-extern T *func_112478(int i);
+extern void *func_112478(int index);
 extern int func_1524C0(O *o, T *t);
 extern void func_036DA8(T *t, int a, int b, float *p, int c, O *o, float f);
 extern int func_0A13F8(int a, int b);

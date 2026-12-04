@@ -5,7 +5,7 @@ typedef struct Obj {
     char pad1[0x1C]; Ext *ext;
     char pad2[0xA0]; int link;
 } Obj;
-extern Obj *func_112478(int i);
+extern void *func_112478(int index);
 extern int func_037A50(Obj *o);
 extern int func_037C08(Obj *o);
 extern void func_149300(Obj *self, Obj *other);

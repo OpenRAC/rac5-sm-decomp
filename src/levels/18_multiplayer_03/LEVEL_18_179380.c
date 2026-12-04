@@ -45,7 +45,9 @@ struct Slot {
     unsigned short h;
     char pad2;
     unsigned char b3;
-    char pad4[0xA8];
+    char pad4[0x54];
+    int handles[4];
+    char pad68[0x44];
     unsigned char bAC;
 };
 
@@ -63,7 +65,8 @@ struct P19338 {
 extern Pool D_001DE778[];
 extern void *memset(void *p, int v, unsigned int n);
 extern void func_085D88(Pool *o, unsigned int index);
-extern void func_188C18(int unused, int *p);
+struct Actor;
+extern void func_188C18(struct Actor *actor, int *handles);
 extern void func_016D98(struct P19338 *p);
 
 static __inline__ void Release(Pool *pool, unsigned short *h)
@@ -92,7 +95,7 @@ void func_179380(struct Obj *o)
         memset(e, 0, 0x1C);
         slot->bAC = 0xFF;
     }
-    func_188C18((int)o, (int *)((char *)slot + 0x58));
+    func_188C18((struct Actor *)o, slot->handles);
     Release(&D_001DE778[slot->b3], &slot->h);
     func_016D98((struct P19338 *)o);
 }

@@ -98,7 +98,17 @@ Counts are accepted sources on 21 November 2026.
 | `gnu-ee-trial` | 7 boot sources, 2,725 level sources | the `cc1` of OpenRAC/rac2-decomp's compiler recipe at `7fccf735`: the archive with `0000` and [`0007-rac5-gnu-ee-trial.patch`](../../tools/compiler/patches/0007-rac5-gnu-ee-trial.patch) ([trial chain](../compiler/compiler-status.md#a-third-gnu-chain-the-pre-patch-trial-cc1)) | `build_gnu_ee.sh gnu-ee-trial` |
 | `gnu-ee-trial-divpad` | 1,461 level sources | the pinned chain with [`0002`](../../tools/compiler/patches/0002-rac5-div-pad.patch) and [`0003`](../../tools/compiler/patches/0003-rac5-upstream-saves-divpad.patch), which also reverts the ascending-save edit | `build_gnu_ee.sh gnu-ee-trial-divpad` |
 | `gnu-ee-trial-divpad-blockmove` | 250 level sources | `gnu-ee-trial-divpad` with [`0004`](../../tools/compiler/patches/0004-rac5-blockmove-loopcount.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-blockmove` |
+| `gnu-ee-trial-divpad-division-only` | 2 level sources, measured separately | `gnu-ee-trial-divpad` with [`0017`](../../tools/compiler/patches/0017-rac5-divpad-division-only.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-division-only` |
+| `gnu-ee-trial-divpad-mulfeed` | 1 level source, measured separately | `gnu-ee-trial-divpad` with [`0010`](../../tools/compiler/patches/0010-rac5-divpad-mulfeed.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-mulfeed` |
+| `gnu-ee-trial-addu-inplace` | 4 level sources | Pinned GNU EE with [`0016`](../../tools/compiler/patches/0016-rac5-addu-inplace.patch) | `build_gnu_ee.sh gnu-ee-trial-addu-inplace` |
+| `gnu-ee-trial-move-order` | 2 level sources, measured separately | the pinned GNU chain with [`0011`](../../tools/compiler/patches/0011-rac5-gpr-move-order.patch) | `build_gnu_ee.sh gnu-ee-trial-move-order` |
+| `gnu-ee-trial-static-arg-order` | one measured level source | pinned GNU EE with [0018](../../tools/compiler/patches/0018-rac5-static-argument-order.patch), preferring a static address among equally ranked ready SI argument assignments after reload | `build_gnu_ee.sh gnu-ee-trial-static-arg-order` |
+| `gnu-ee-trial-arg-clear` | 1 level source, measured separately | the pinned GNU chain with [`0012`](../../tools/compiler/patches/0012-rac5-arg-clear-delay.patch) | `build_gnu_ee.sh gnu-ee-trial-arg-clear` |
+| `gnu-ee-trial-p2align` | 16 multiplayer level sources | the pinned sources with the assembler alignment probes retained in `auto-host.h` | `build_gnu_ee.sh gnu-ee-trial-p2align` |
+| `gnu-ee-trial-divpad-loadfeed` | 3 level sources, measured separately | `gnu-ee-trial-divpad` with [`0013`](../../tools/compiler/patches/0013-rac5-divpad-loadfeed.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-loadfeed` |
+| `gnu-ee-trial-divpad-loadwriteback` | 1 level source, measured separately | `gnu-ee-trial-divpad-loadfeed` with [`0014`](../../tools/compiler/patches/0014-rac5-divpad-loadwriteback.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-loadwriteback` |
 | `sdk991111` | 172 boot sources, 1,105 level sources | Sony EE-GCC 2.9-ee-991111-01: the GPL sources of the SDK's GNU toolchain in the public snapshot [SSXModding/ps2-ee-toolchain](https://github.com/SSXModding/ps2-ee-toolchain) at `b595ded`, with [`sdk/bison-grammar.patch`](../../tools/compiler/patches/sdk/bison-grammar.patch), built like OpenRAC/rac2-decomp's `tools/compiler/sdk/build.py` | `build_gnu_ee.sh sdk991111` |
+| `sdk991111sumstore` | 1 level source | `sdk991111` with [`0015`](../../tools/compiler/patches/0015-rac5-sdk-sumstore-padding.patch) | `build_gnu_ee.sh sdk991111sumstore` |
 | `sdk991111sync`, `sdk991111sq`, `sdk-divpad` | 3 boot and 40 level, 2 boot, 10 boot sources | `sdk991111` with [`rac5-sync`](../../tools/compiler/rac5-sync), [`rac5-sq`](../../tools/compiler/rac5-sq) or `0002` | `build_gnu_ee.sh` with that selector |
 | `r5900-mfc1` assembler | 271 level sources | the pinned chain's assembler with [`0008-rac5-gas-r5900-mfc1.patch`](../../tools/compiler/patches/0008-rac5-gas-r5900-mfc1.patch), the assembler of OpenRAC/rac2-decomp's recipe at `e07c4844`, and [`0009-rac5-gas-r5900-generic-dli.patch`](../../tools/compiler/patches/0009-rac5-gas-r5900-generic-dli.patch) | `build_gnu_ee.sh r5900-mfc1` |
 | `ee-sdk` assembler | 59 boot sources | GNU assembler 2.9-ee-991111; the pinned binary is distributed in decomp.me's public `ee-gcc2.9-991111-01` archive. The public source rebuild and `span5` have measured differences and are not interchangeable with it. | extract the exact binary as described below |
@@ -106,6 +116,8 @@ Counts are accepted sources on 21 November 2026.
 | `prodg2953` | 79 boot sources | SN Systems ProDG for PlayStation 2 3.01 | your own copy |
 | `ps2eeas` (Ps2EeAs 1.8.19.316) | 50 boot and 216 level sources, the assembly baselines | SN Systems ProDG 2.0 | your own copy |
 | SN linker (`ee-ld.exe`) | the gates and the assembly baselines | SN Systems | your own copy |
+
+The division-only selector maps its compiler build path to a fixed prefix. Its GCC pin can be reproduced in different build directories with the same host toolchain.
 
 For the boot gate, `--extra-bin gnu-ee-trial=DIR` takes a directory that holds
 `build/toolchain/sdk991111/xgcc`, `build/toolchain/pinned/cpp` and

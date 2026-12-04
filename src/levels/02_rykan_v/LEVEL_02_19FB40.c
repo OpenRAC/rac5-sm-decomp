@@ -1,6 +1,8 @@
 /* LEVEL_02:0x19FB40 -- stores the value looked up for a fixed hash into a global. */
-extern int D_0021D5C4;
-extern int func_130418(unsigned int value);
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_0021D5C4;
+extern GDE_Sound *func_130418(unsigned int signature);
 
 void func_19FB40(void)
 {

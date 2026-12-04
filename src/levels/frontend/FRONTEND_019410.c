@@ -15,7 +15,7 @@ extern void func_019520(void);
 extern void func_01C7B0(void);
 extern void func_002EC8(void);
 extern void SND_LevelInit__Fv(void);
-extern void func_001878(void);
+extern int func_001878(void);
 extern void func_002DD8(int a);
 extern void func_01B3F0(void);
 extern int func_002DC8(void);

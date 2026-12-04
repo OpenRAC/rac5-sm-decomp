@@ -1,7 +1,7 @@
 /* sceOpen — RAC2 src/core/0011E0D8.c func_0011E0D8 (Lombyte sceopen.c),
    adapted to the RAC5 retail 0x01ED5718. Retail facts folded in:
    - the file-system RPC goes through the 10-argument wrapper at 0x01ED4DE0
-     (the 10th word, 0, sits at 0(sp) like sceClose);
+     (the payload and retry flag occupy stack offsets 0 and 8);
    - CreateSema's last field is the semaphore name pointer 0x01F27860;
    - lock 0x01ED5350, unlock 0x01ED5380, slot alloc 0x01ED4D58, check
      0x01ED5680, sceFsInit 0x01ED5478.
@@ -57,7 +57,9 @@ extern int CreateSema(struct SemaphoreParameters *);
 extern int DeleteSema(s32);
 extern int WaitSema(s32);
 extern int SignalSema(s32);
-extern int H_call_rpc(void *, s32, s32, void *, s32, void *, s32, void *, void *, s32);
+extern int H_call_rpc(void *client, int command, int mode, void *request,
+                      int request_size, void *reply, int reply_size,
+                      void (*completion)(void *), void *argument, int no_retry);
 
 s32 sceOpen(const u8 *path, s32 flags, ...) {
     struct SemaphoreParameters semaphore_parameters;

@@ -16,7 +16,7 @@ extern void *func_0C6CD8(int *p);
 extern void func_0C70D0(int *p, int n);
 extern void func_0C6CB0(int *p, int n);
 
-void func_0C7180(Rec *a0, int a1)
+void func_0C7180(int a0, int a1)
 {
     if (a1 == 0xFFFF) {
         if (a0 != 0) {

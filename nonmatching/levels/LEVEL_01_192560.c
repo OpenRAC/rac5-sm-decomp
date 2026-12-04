@@ -1,23 +1,24 @@
-/* USA LEVEL_01:192560, 216-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 216 bytes: 13 differing words; first difference +0x4. No matching credit.
- * Remaining issue: from 18 words: computing n = &r->node before the linked test gives the retail
- * beqz with the node address in its delay slot; left: global-alloc order (retail node v1 / prev
- * a1 / object t1, mine prev v1 / node a1 / object v1: prev priority 3/4 beats node 8/12)
- * Reopen with new caller/type evidence or a source hypothesis that resolves the recorded
- * difference without changing accepted callers.
+/* USA LEVEL_01.REL:0x192560, 216-byte candidate.
+ * pinned / gnu-ee-trial, -quiet -O2 -G0. Linked 216 bytes,
+ * 10 differing words, first at +0x18. No matching credit.
+ * The handler receives the owner as the last argument.
+ * Reopen with a source form that preserves the node, previous link and next link lifetimes while retaining the observed callback arguments.
  */
 
 /* LEVEL_01:0x192560 -- when the record is linked, unlinks its node; otherwise, if the object is idle and its target has a handler in its class, calls it with the global scale (halved in mode 2). */
+typedef struct Target Target;
+typedef struct Obj Obj;
+
 typedef struct Class {
     char pad_00[0x20];
-    void (*fn)(float scale, void *target, int a, int b, int c, int d);
+    int (*fn)(Target *target, int element, int hit_class, const float *source,
+              float scale, const float *direction, Obj *owner);
 } Class;
 
-typedef struct Target {
+struct Target {
     char pad_00[0x40];
     Class *cls;
-} Target;
+};
 
 typedef struct Node {
     struct Node *next;
@@ -33,12 +34,12 @@ typedef struct Rec {
     Target *target;
 } Rec;
 
-typedef struct Obj {
+struct Obj {
     char pad00[0x45];
     unsigned char b45;
     char pad46[0x12];
     Rec *rec;
-} Obj;
+};
 
 typedef struct Sub {
     int mode;
@@ -104,5 +105,5 @@ void func_192560(Obj *o)
     } else {
         f = s->scale;
     }
-    cls->fn(f, t, s->b, s->c, 0, 0);
+    cls->fn(t, s->b, s->c, 0, f, 0, o);
 }

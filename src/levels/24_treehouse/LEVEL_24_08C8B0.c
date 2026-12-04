@@ -1,15 +1,17 @@
 /* LEVEL_24:0x08C8B0 -- placement copy of LEVEL_01_093AB0.c: packs a level, flags and a 16-bit id into one command word, submits it, and returns a cleared 0x70-byte record obtained for the resulting handle (0 when there is none). */
-extern void func_08F748(void *, unsigned int, void *, int, int, int, void *);
+struct PAR_Group;
+
+extern void func_08F748(unsigned int *, unsigned int, unsigned int, int, int, int, unsigned int);
 extern int func_08FA60(void *);
 extern void *func_090690(int handle);
 extern void *func_090580(int *out, int handle, int one);
 extern void func_08BF28(void);
-extern void func_08A728(void);
+extern void func_08A728(struct PAR_Group *);
 extern void *memset(void *, int, unsigned int);
 
 void *func_08C8B0(int a, int b, unsigned int c, int kind)
 {
-    char buf[16];
+    unsigned int buf[4];
     int level;
     int flag;
     int handle;
@@ -37,7 +39,7 @@ void *func_08C8B0(int a, int b, unsigned int c, int kind)
     bits = ((unsigned int)b << 6) | 0x6000;
     word |= bits;
     word |= 0x21;
-    func_08F748(buf, word, func_08BF28, 0x70, 1, -1, func_08A728);
+    func_08F748(buf, word, (unsigned int)func_08BF28, 0x70, 1, -1, (unsigned int)func_08A728);
     handle = func_08FA60(buf);
     if (handle == -1) {
         return 0;

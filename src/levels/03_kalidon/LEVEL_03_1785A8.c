@@ -7,9 +7,11 @@ struct E1785A8 {
     float f10;
 };
 
-extern int D_003B0D78[];
+typedef struct GDE_Sound GDE_Sound;
+
+extern GDE_Sound *D_003B0D78[];
 extern struct E1785A8 D_0023B108[];
-extern void func_0807B0(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3, float x0, float x1, float x2, float x3);
+extern void func_0807B0(int a0, GDE_Sound *a1, int a2, int a3, int t0, int t1, int t2, int t3, float x0, float x1, float x2, float x3);
 
 void func_1785A8(int a0, int a1, int idx)
 {
@@ -18,7 +20,7 @@ void func_1785A8(int a0, int a1, int idx)
     float x1;
     float x2;
     float x3;
-    int t;
+    GDE_Sound *t;
 
     e = &D_0023B108[idx];
     x0 = e->f04;

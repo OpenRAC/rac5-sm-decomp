@@ -14,7 +14,11 @@ typedef struct Data {
     unsigned char flag;
 } Data;
 
-extern int *D_001979C8;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_001979C8;
 extern const unsigned int D_001C42A4;
 extern void func_12A720(char *record);
 extern void func_088DF0(int *address);
@@ -33,8 +37,8 @@ static __inline__ void Unlink(Link *l)
 static __inline__ void Release(int **slot)
 {
     if (*slot != 0) {
-        if (*slot == D_001979C8) {
-            D_001979C8 = 0;
+        if (*slot == D_001979C8.record) {
+            D_001979C8.record = 0;
         } else {
             func_088DF0(*slot);
         }

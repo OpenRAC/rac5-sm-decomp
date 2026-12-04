@@ -11,11 +11,11 @@ extern int D_001F3FB8;
 extern int D_002074B8;
 extern unsigned int D_002074B4;
 extern char *D_002074B0;
-extern char D_0021EDD0[];
+extern const float D_0021EDD0[];
 extern char D_0021EDA0[];
 extern char D_0021EE38[];
 
-extern int func_1CFF28(float f, char *object, char *state, char *table);
+extern int func_1CFF28(void *object, void *state, const void *parameters, float scale);
 extern void func_125E78(Vec3 *dst, struct Mat4 *mat, Vec3 *v);
 extern void func_0E8520(Vec3 *v, char *table);
 
@@ -44,7 +44,7 @@ void func_15DA38(char *object)
         D_002074B0 = object;
     }
     state = *(char **)(object + 0x58);
-    func_1CFF28(*(float *)(state + 0x30), object, state, D_0021EDD0);
+    func_1CFF28(object, state, D_0021EDD0, *(float *)(state + 0x30));
     if ((*(unsigned int *)(object + 0x64) & 6) != 0) {
         if (D_002074B0 == object) {
             D_002074B0 = 0;

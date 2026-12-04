@@ -7,7 +7,7 @@ typedef struct {
 
 extern S D_00270808;
 
-void func_0E7C50(void *a0, int a1)
+void func_0E7C50(int a0, int a1)
 {
     if (a1 == 0xFFFF && a0 != 0) {
         D_00270808.f00 = 0;

@@ -1,8 +1,8 @@
-/* USA LEVEL_10.REL:0x1772D8, 404-byte candidate (22 November 2026).
- * Measured gnu-ee-trial --flag=-fno-gcse: 19 differing words; first difference
- * at 0xC0.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_10.REL at 1772D8, measured 2 December 2026 using gnu-ee-trial.
+ * The linked body is 404 bytes with 18 differing words starting at +0xC0.
+ * The effect wrapper receives and returns the current effect pointer.
+ * Revisit after reviewing the wrapper contract and the vector lifetimes
+ * across the hit callback and effect update.
  */
 struct Obj;
 
@@ -10,11 +10,6 @@ typedef struct Cls {
     char pad00[0x20];
     void (*hit)(struct Obj *t, int a, int b, float *v, float *p, struct Obj *src, float amount);
 } Cls;
-
-typedef struct Vt {
-    char pad00[0x20];
-    int unused;
-} Vt;
 
 typedef struct Target {
     char pad00[0x40];
@@ -36,10 +31,12 @@ typedef struct Mat {
     float a20[4];
 } Mat;
 
+typedef struct Effect Effect;
+
 typedef struct State {
-    int w0;
+    Target *owner;
     char pad04[0x10];
-    int w14;
+    Effect *effect;
     float at18[3];
 } State;
 
@@ -60,7 +57,7 @@ extern void func_0EF270(int a, float *p);
 extern void func_07CCA0(Obj *o, int a);
 extern Mat *func_000F68(void);
 extern void func_124EF8(float *a, float *b, float *c, float *d, float *e);
-extern int func_0F0290(int a, float *b, float *c, float *d);
+extern Effect *func_0F0290(unsigned int index, const float *from, const float *to, const float *axes, Effect *effect);
 
 void func_1772D8(Obj *o)
 {
@@ -83,8 +80,8 @@ void func_1772D8(Obj *o)
     }
     func_177560(o);
     s = o->state;
-    if (s->w0 != 0) {
-        arg = ((Target *)s->w0)->w59C;
+    if (s->owner != 0) {
+        arg = s->owner->w59C;
     } else {
         arg = 0;
     }
@@ -110,7 +107,7 @@ void func_1772D8(Obj *o)
     a[6] = o->at20[0];
     a[7] = o->at20[1];
     a[8] = o->at20[2];
-    s->w14 = func_0F0290(3, s->w14 != 0 ? s->at18 : q, q, a);
+    s->effect = func_0F0290(3, s->effect != 0 ? s->at18 : q, q, a, s->effect);
     s->at18[0] = o->pos[0];
     s->at18[1] = q[1];
     s->at18[2] = q[2];

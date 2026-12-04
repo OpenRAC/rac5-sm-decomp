@@ -11,7 +11,7 @@ typedef struct {
     float m[16];
 } Mat4;
 
-void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(Vec3 *dst, Mat4 *mat, Vec3 *v)
+void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(Vec3 *dst, const Mat4 *mat, const Vec3 *v)
 {
     Vec3 out;
 

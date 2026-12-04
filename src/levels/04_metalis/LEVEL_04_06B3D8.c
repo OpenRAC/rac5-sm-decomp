@@ -18,7 +18,7 @@ typedef struct {
     float fF60;
 } Obj;
 
-extern void func_04F460(Obj *o, int a, float b);
+extern int func_04F460(Obj *o, int a, float b);
 extern void func_08B5E0(int a);
 
 void func_06B3D8(Obj *o)

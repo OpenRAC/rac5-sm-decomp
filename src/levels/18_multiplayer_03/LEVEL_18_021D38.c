@@ -1,5 +1,5 @@
 /* LEVEL_18:0x021D38 -- placement copy of LEVEL_16_0226F0.c: scans 25 slots, returns whether a flagged byte is set. */
-int func_021ED8(int a, int b);
+int func_021ED8(unsigned int a, int b);
 int func_021CA8(int a, void *b, int c);
 int func_021B18(int a, void *b, int c, int d);
 int func_021710(int a, int b);

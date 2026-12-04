@@ -65,7 +65,7 @@ struct Obj {
 
 extern Pool D_001DE578[];
 
-extern Cand *func_113490(unsigned int i);
+extern void *func_113490(int index);
 extern int func_165740(Obj *a, Cand *b);
 extern void func_037058(Cand *o);
 extern char *func_10F9D0(int id);

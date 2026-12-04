@@ -1,4 +1,6 @@
 /* LEVEL_03:0x18F218 -- resolves the record's four offset fields against a global base (clearing the first when its target is unnamed), flags the object, marks the resolved target, clears the nested four-word block and caches the lookup result; returns 1, or 0 when a field was unset. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct {
     int f0;
     int f4;
@@ -24,8 +26,8 @@ typedef struct {
 } Obj;
 
 extern char *D_0021F414;
-extern int D_003B1BE8;
-extern int func_1282D0(unsigned int key);
+extern GDE_Sound *D_003B1BE8;
+extern GDE_Sound *func_1282D0(unsigned int signature);
 
 int func_18F218(Obj *o)
 {

@@ -10,7 +10,11 @@ struct Obj {
     char pad6C[4];
     float timer;
 };
-extern void *D_0020B358;
+struct ActiveParticle {
+    void *record;
+};
+
+extern struct ActiveParticle D_0020B358;
 extern void func_09DF10(void *p);
 extern unsigned int func_1FFF10(float x);
 extern void func_082F58(struct Obj *o, int a);
@@ -23,8 +27,8 @@ void func_17AD18(struct Obj *o)
     float t;
 
     if (h->held) {
-        if (h->held == D_0020B358)
-            D_0020B358 = 0;
+        if (h->held == D_0020B358.record)
+            D_0020B358.record = 0;
         else
             func_09DF10(h->held);
         h->held = 0;

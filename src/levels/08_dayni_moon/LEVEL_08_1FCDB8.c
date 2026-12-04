@@ -47,7 +47,7 @@ extern unsigned int D_0023CB38;
 extern struct List1D7E38 *D_0024FC50;
 
 void func_0FB378(int a, float *p);
-void SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi(struct GDE_Sound *s, const struct VEC3 *p, float f, struct SND_Positional **out, unsigned int v);
+int SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi(void *sound, const void *position, float unused, void *link, unsigned int flags);
 struct Rec1D7E38 *func_0844E0(struct Ent1D7E38 *e, unsigned int key, struct Obj1D7E38 *o, int v);
 void func_1FCF18(struct Rec1D7E38 *r, int a, float *v, int b, int c);
 

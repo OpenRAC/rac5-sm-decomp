@@ -27,7 +27,8 @@ typedef struct {
 } Obj;
 
 extern void func_15D3D0(void *);
-extern int func_084708(int, void *);
+struct TriggerVolume;
+extern int func_084708(const struct TriggerVolume *volume, const float *point);
 extern void func_01A2A0(float *);
 extern int func_07CE40(Obj *);
 extern int func_07CAB8(Obj *, int);
@@ -35,7 +36,7 @@ extern void func_07CD28(Obj *, int, int, int, float, float);
 extern int func_15D3A0(void);
 extern int func_16C950(int, int);
 extern int func_15D610(void *, int);
-extern void func_15C260(Obj *, int, int);
+extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 extern int rand(void);
 
 static inline void sub3(float *d, float *a, float *b)
@@ -59,10 +60,10 @@ static inline unsigned char in_range(Obj *o, Info *info)
     if (!info->target)
         return 0;
     func_15D3D0(buf0);
-    if (!func_084708(info->target, buf0))
+    if (!func_084708((const struct TriggerVolume *)info->target, (const float *)buf0))
         return 0;
     if (info->other) {
-        if (func_084708(info->other, buf0))
+        if (func_084708((const struct TriggerVolume *)info->other, (const float *)buf0))
             return 0;
     }
     func_01A2A0(v);

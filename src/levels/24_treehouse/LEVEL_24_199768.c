@@ -10,7 +10,8 @@ extern char D_00201040[];
 
 extern int func_022CC8(int s, int a);
 extern int func_022EA0(int a, int b, int c, int d);
-extern int func_07E278(void *a, void *p);
+struct TriggerVolume;
+extern int func_07E278(const struct TriggerVolume *volume, const float *point);
 extern char *func_127FB0(int id);
 extern void func_0AED38(int a, void *b, void *c, int d);
 extern int func_0AE8C8(void);
@@ -40,7 +41,7 @@ void func_199768(struct Obj *o)
         }
         o->b_46 = 1;
     }
-    if (func_07E278((void *)p[0], base + 0x30)) {
+    if (func_07E278((const struct TriggerVolume *)((void *)p[0]), (const float *)(base + 0x30))) {
         s = func_127FB0(0x2D3);
         func_0AED38(1, s, 0, 0);
         if (func_0AE8C8() == 1) {

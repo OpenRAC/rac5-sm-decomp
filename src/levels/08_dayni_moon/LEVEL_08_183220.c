@@ -36,7 +36,8 @@ typedef struct {
 } Obj;
 
 extern void func_01AC70(Vec4 *a0);
-extern int func_08C780(void *a, float *p);
+struct TriggerVolume;
+extern int func_08C780(const struct TriggerVolume *volume, const float *point);
 extern void func_0845F8(char *record, int k);
 extern void func_1833E8(Obj *o);
 extern void func_185818(Own *own, Info *info);
@@ -59,7 +60,7 @@ void func_183220(Obj *o, float dt)
     own = o->own;
     if (info->target != 0) {
         func_01AC70(&v);
-        if (func_08C780(info->target, &v.x) != 0) {
+        if (func_08C780((const struct TriggerVolume *)info->target, &v.x) != 0) {
             for (i = 0; i < 12; i++) {
                 if (own->slots[i].rec != 0) {
                     func_0845F8(own->slots[i].rec, 0);

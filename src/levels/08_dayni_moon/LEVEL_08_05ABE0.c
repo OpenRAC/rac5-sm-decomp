@@ -14,7 +14,7 @@ struct Obj {
     char pad16C[0x2F4 - 0x16C];
     struct Vec3 vel;
 };
-extern void func_01FF40(struct Q *p, int a, int b, float w);
+extern void func_01FF40(struct Vec3 *p, int a, int b, float radius);
 
 static __inline__ void Copy3(struct Vec3 *d, struct Vec3 *s)
 {
@@ -56,6 +56,6 @@ void func_05ABE0(struct Obj *o, float t, float h)
     if (o->f168 != 0) {
         p.w = h + 0.2f;
     }
-    func_01FF40(&p, 0x68, 0, p.w);
+    func_01FF40(&p.v, 0x68, 0, p.w);
     Sub3(&o->pos, &p.v, &d);
 }

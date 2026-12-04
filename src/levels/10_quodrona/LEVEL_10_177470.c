@@ -6,7 +6,8 @@ struct L {
     unsigned n;
 };
 extern struct L *D_0020F9F0;
-extern int *func_07CB88(struct Rec *e, unsigned m, int a, int b);
+extern void *func_07CB88(void *class_entry, unsigned int variant,
+                         const void *transform, int alpha);
 extern void func_0EF270(int a, void *p);
 
 static inline struct Rec *find(unsigned magic)
@@ -31,7 +32,7 @@ int *func_177470(int p0, char *obj, int p2)
     if (e == 0) {
         o = 0;
     } else {
-        o = func_07CB88(e, 0xD04860C4, (int)obj, 0xFF);
+        o = func_07CB88(e, 0xD04860C4, obj, 0xFF);
     }
     if (o != 0) {
         d = (int *)o[0x58 / 4];

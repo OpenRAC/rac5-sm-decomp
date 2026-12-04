@@ -1,3 +1,5 @@
+typedef struct GDE_Sound GDE_Sound;
+
 /* LEVEL_18:0x01FFB8 -- placement copy of LEVEL_16_020970.c: initializes a sub-object's defaults and resolves hashed ids into tables. */
 typedef struct {
     int f0;
@@ -27,11 +29,11 @@ typedef struct {
     Sub020970 sub;
 } Obj020970;
 
-extern int D_0019DE6C;
-extern int D_0019DE70[8];
+extern GDE_Sound *D_0019DE6C;
+extern GDE_Sound *D_0019DE70[8];
 extern int D_001C2CE8[8];
 extern int func_111988(int a);
-extern int func_105B48(int a);
+extern GDE_Sound *func_105B48(unsigned int hash);
 
 void func_01FFB8(Obj020970 *o)
 {

@@ -72,7 +72,12 @@ extern Cfg *D_001BF77C;
 
 extern void func_18F4A8(Tag *t);
 extern void func_0CC258(float scale, float *p, unsigned int color);
-extern void func_072BC8(Ent *self, Cfg *cfg, float a, float b, float c, float d, int e, int f, int g, int h, int i, int j);
+typedef struct GDE_Sound GDE_Sound;
+typedef struct Voice Voice;
+
+extern void func_072BC8(void *owner, GDE_Sound *sound, Voice **handle, int loop,
+                        int sound_flags, int positional_flags, unsigned char priority, int active,
+                        float volume_ratio, float pitch_ratio, float distance_ratio, float falloff_ratio);
 extern char *func_020C68(char *item);
 extern int func_020CB8(char *item, void *other);
 extern Cell *func_021710(unsigned int row, int column);
@@ -108,7 +113,8 @@ void func_172E68(Ent *self, struct Owner *own)
     func_0CC258(1.5f, &sub->scale_src[0], 0x80FFFF);
     cfg = D_001BF77C;
     if (cfg != 0)
-        func_072BC8(self, cfg, cfg->f14, cfg->f18, cfg->f1c, cfg->f20, 0, 0, 0, 0, 0, 1);
+        func_072BC8(self, (GDE_Sound *)cfg, 0, 0, 0, 0, 0, 1,
+                    cfg->f14, cfg->f18, cfg->f1c, cfg->f20);
     slot = (Slot *)func_020C68((char *)own);
     state = own->state;
     if (state - 2 >= 14 || slot->level == 2) {

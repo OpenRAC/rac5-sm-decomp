@@ -1,3 +1,5 @@
+typedef struct GDE_Sound GDE_Sound;
+
 /* LEVEL_18:0x13B8D8 -- placement copy of LEVEL_01_162810.c: runs the helper on the four slot ids of the table and stores the hash lookup. */
 typedef struct Ent {
     char pad_00[0xC];
@@ -5,9 +7,9 @@ typedef struct Ent {
 } Ent;
 
 extern Ent D_001BEC00[];
-extern int D_001BEC40;
+extern GDE_Sound *D_001BEC40;
 extern void func_0D8868(int index);
-extern int func_105B48(unsigned int value);
+extern GDE_Sound *func_105B48(unsigned int hash);
 
 void func_13B8D8(void)
 {

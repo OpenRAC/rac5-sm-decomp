@@ -8,9 +8,9 @@
  * available (pinned, ee-sdk, ee-frozen, span5, span5b, r5900-mfc1) one byte
  * differs: the join label of the clamp is bound after the compare/branch
  * hazard nop, so the branch at byte 104 is one word short (611 of 612;
- * matching-blockers "Assembler and alignment together"). The default pinned
+ * see docs/contributing/matching-blockers.md#blocker-15). The default pinned
  * and gnu-ee-trial cc1 lack the two division/square-root pad nops (596
- * bytes). The divpad profile has no boot route yet (proposed in PR #317).
+ * bytes). PR #317 added provisional divpad boot routes for other witnesses.
  * Local exactness with rebuilt tools is not qualification, promotion or C
  * matching credit.
  * Reconstructed from the retail boot. The generic transition camera: dt is
@@ -28,8 +28,8 @@
  * inline pointer helpers (float stores from registers). Helper names are
  * descriptive placeholders; the matrix row layout follows the 0x30 position
  * member used by MCPTRANS_UpdateStarStreaks__Fv.
- * Reopen for promotion when a boot route for gnu-ee-trial-divpad with the
- * ps2eeas assembler is qualified, and after the prototype conflict is resolved.
+ * Reopen after resolving the prototype conflict and qualifying this body's
+ * gnu-ee-trial-divpad and ps2eeas route in the complete pinned boot gate.
  */
 typedef struct { float x, y, z; } VEC3;
 typedef struct { float x, y, z, w; } VEC4;

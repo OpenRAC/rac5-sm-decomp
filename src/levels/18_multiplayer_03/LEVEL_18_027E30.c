@@ -7,7 +7,7 @@ typedef struct {
 
 extern Audio D_001E07F0;
 extern unsigned int D_001A2F64;
-extern int SND_PlayPositionalSound(void *snd, float *pos, float f12, void *out, unsigned int id)
+extern int SND_PlayPositionalSound(void *sound, const void *position, float unused, void *link, unsigned int flags)
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 
 void func_027E30(void *self, float *pos, float *other)

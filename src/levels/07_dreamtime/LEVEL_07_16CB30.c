@@ -31,7 +31,7 @@ extern int func_1EE5F8(void *first, void *second);
 extern void func_1EE170(char *table);
 extern void func_1EE5C8(struct Rec *a0);
 extern void func_0F0548(int index);
-extern int func_12D068(unsigned int value);
+extern struct GDE_Sound *func_12D068(unsigned int value);
 
 void func_16CB30(void)
 {
@@ -46,10 +46,16 @@ void func_16CB30(void)
     func_1EE170(D_0021BB60);
     func_1EE5C8((struct Rec *)D_0021BB80);
     func_0F0548(0x1A);
-    D_0021BB90 = func_12D068(0x9A010B06U);
+    {
+        struct GDE_Sound *resolved_sound = func_12D068(0x9A010B06U);
+        D_0021BB90 = (int)resolved_sound;
+    }
     if (D_0021BB90 != 0) {
         *(float *)(D_0021BB90 + 0x18) = 10000.0f;
         *(float *)(D_0021BB90 + 0x1C) = 10000.0f;
     }
-    D_0021BB94 = func_12D068(0x887EBB51U);
+    {
+        struct GDE_Sound *resolved_sound = func_12D068(0x887EBB51U);
+        D_0021BB94 = (int)resolved_sound;
+    }
 }

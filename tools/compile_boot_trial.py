@@ -35,7 +35,7 @@ from pathlib import Path
 import cflags
 import tool_pins
 from boot_c_campaign import (ACCEPTED_SOURCES, REPLACEMENTS, accepted_replacements,
-                             object_digest_matches, source_path,
+                             artifact_stem, object_digest_matches, source_path,
                              validate_replacements)
 from r5900_assembly import ASSEMBLER_SHA256, LINKER_SHA256
 from c_source_policy import require_c_source
@@ -112,6 +112,33 @@ def check_profile(cpp: Path, cc1: Path, assembler: Path) -> dict[str, object]:
         "_mbtowc_r", "qsort", "_strtoul_r", "_malloc_trim_r",
         "_strtol_r", "sn_floor", "sn_log", "sn_log10", "_i2b",
         "_b2d", "_d2b",
+        "LIGHT_Init__Fv",
+        "MATERIAL_RegisterForUpdate__FP12Material_PS2",
+        "_Balloc",
+        "__malloc_lock",
+        "__sinit",
+        "_close_r",
+        "_fstat_r",
+        "_fwalk",
+        "_lseek_r",
+        "_ratio",
+        "_read_r",
+        "_sbrk_r",
+        "_ulp",
+        "_write_r",
+        "asyncInit",
+        "itoa",
+        "ps2fioAddSpaceToPartition",
+        "ps2fioClosePartition",
+        "ps2fioCreatePartition",
+        "ps2fioFormatPartition",
+        "ps2fioGetFreeSpaceInMount",
+        "ps2fioLoadModule",
+        "ps2fioLoadStartModule",
+        "ps2fioMountPartition",
+        "ps2fioRemovePartition",
+        "snprintf",
+        "strncasecmp",
     }
     if (set(variants) != measured
             or any(not isinstance(variants[name], list)
@@ -274,14 +301,14 @@ def run(command: list[str], cwd: Path, log: Path, stdout: Path | None = None) ->
 def compile_pinned(profile: dict, per_source: dict[str, cflags.Entry], source: Path,
                    output: Path, cpp: Path, cc1: Path, item) -> list[str]:
     """The profile's own chain: cpp, cc1, then the pinned GNU assembler."""
-    preprocessed = output / f"{item.name}.i"
-    assembly = output / f"{item.name}.s"
+    preprocessed = output / f"{artifact_stem(item.name)}.i"
+    assembly = output / f"{artifact_stem(item.name)}.s"
     flags = cc1_flags(profile, per_source, source)
     run([str(cpp.resolve()), *profile["flags"]["cpp"], source.name], output,
-        output / f"{item.name}.cpp.log", preprocessed)
+        output / f"{artifact_stem(item.name)}.cpp.log", preprocessed)
     require_c_source(preprocessed.read_text(encoding="utf-8"), f"{item.name} preprocessed input")
     run([str(cc1.resolve()), *flags, preprocessed.name,
-         "-o", assembly.name], output, output / f"{item.name}.cc1.log")
+         "-o", assembly.name], output, output / f"{artifact_stem(item.name)}.cc1.log")
     return flags
 
 
@@ -296,24 +323,24 @@ def compile_extra(extra: dict, per_source: dict[str, cflags.Entry], source: Path
     cannot smuggle assembly into a routed body either.
     """
     stage = extra["stage"]
-    staged = stage / item.name
+    staged = stage / artifact_stem(item.name)
     staged.mkdir(parents=True, exist_ok=True)
     (staged / source.name).write_bytes(source.read_bytes())
-    assembly = staged / f"{item.name}.s"
+    assembly = staged / f"{artifact_stem(item.name)}.s"
     libexec = (windows_path(extra["libexec"]) if extra["host"] == "windows"
                else str(extra["libexec"]))
     prefix = [str(extra["driver"].resolve()), f"-B{libexec}/"]
     flags = compiler_flags(extra, per_source, source)
     pre = [flag for flag in flags if flag.startswith(("-I", "-D", "-U"))]
-    run([*prefix, *pre, "-E", source.name], staged, output / f"{item.name}.cpp.log",
-        output / f"{item.name}.i")
-    require_c_source((output / f"{item.name}.i").read_text(encoding="utf-8"),
+    run([*prefix, *pre, "-E", source.name], staged, output / f"{artifact_stem(item.name)}.cpp.log",
+        output / f"{artifact_stem(item.name)}.i")
+    require_c_source((output / f"{artifact_stem(item.name)}.i").read_text(encoding="utf-8"),
                      f"{item.name} preprocessed input")
     run([*prefix, *flags, source.name, "-o", assembly.name], staged,
-        output / f"{item.name}.driver.log")
+        output / f"{artifact_stem(item.name)}.driver.log")
     if not assembly.is_file():
         raise ValueError(f"{item.name}: {extra['id']} produced no assembly")
-    shutil.copyfile(assembly, output / f"{item.name}.s")
+    shutil.copyfile(assembly, output / f"{artifact_stem(item.name)}.s")
     return flags
 
 
@@ -352,7 +379,7 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
         if normalized_digest(source) != item.source_sha256:
             raise ValueError(f"C source differs from measured trial: {item.name}")
         (output / source.name).write_bytes(source.read_bytes())
-        obj = output / f"{item.name}.o"
+        obj = output / f"{artifact_stem(item.name)}.o"
         entry = cflags.for_source(per_source, source)
         if entry.pinned:
             flags = compile_pinned(profile, per_source, source, output,
@@ -365,7 +392,7 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
         chosen_flags = (() if entry.assembler_pinned
                         else alt_assemblers[entry.assembler]["flags"]["as"])
         run([str(chosen.resolve()), *chosen_flags, "-o", obj.name,
-             f"{item.name}.s"], output, output / f"{item.name}.as.log")
+             f"{artifact_stem(item.name)}.s"], output, output / f"{artifact_stem(item.name)}.as.log")
         observed_digest = digest(obj)
         if not object_digest_matches(item, observed_digest, profile):
             raise ValueError(f"compiled object differs from measured trial: {item.name}")
@@ -380,7 +407,7 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
     if export is not None:
         export.mkdir(parents=True, exist_ok=True)
         for item in REPLACEMENTS:
-            shutil.copyfile(output / f"{item.name}.o", export / f"{item.name}.o")
+            shutil.copyfile(output / f"{artifact_stem(item.name)}.o", export / f"{artifact_stem(item.name)}.o")
         shutil.copyfile(output / "trial_manifest.json", export / "trial_manifest.json")
     extra_count = sum(row["compiler"] != "pinned" for row in manifest["objects"])
     as_count = sum(row["assembler"] != "pinned" for row in manifest["objects"])

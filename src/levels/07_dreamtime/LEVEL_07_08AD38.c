@@ -33,7 +33,7 @@ typedef struct {
 extern int D_0020A58C[1];
 extern int func_08BC80(void *z, N *y);
 extern void func_08ABF0(X *x, N *y, float f);
-extern int func_08AC78(X *x);
+extern int func_08AC78(void *object);
 extern void func_08AB60(X *x, int a, int b, int c);
 extern void func_08B538(N *n, int a, int b);
 

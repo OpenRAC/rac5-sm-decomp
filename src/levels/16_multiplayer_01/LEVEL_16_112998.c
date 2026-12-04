@@ -1,6 +1,6 @@
 /* LEVEL_16:0x112998 -- placement copy of LEVEL_17_111F10.c: finds the nearer of two candidate objects in the XZ plane. */
 typedef struct Obj { char pad0[0x30]; float x; float y; float z; } Obj;
-extern Obj *func_112CE8(int i);
+extern void *func_112CE8(int index);
 extern int func_0383A8(Obj *o);
 
 Obj *func_112998(float *pos, float *outDist)

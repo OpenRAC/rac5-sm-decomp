@@ -32,7 +32,9 @@ typedef struct DamageInfo {
 /* The attack damage table: 259 entries of 16 bytes (kind, damage, element, hit class). */
 extern DamageInfo D_00221CE8[];
 
-extern unsigned int func_01BA68(Item **buf, int cap, float *pos, int p6, int p7, int p8, int one);
+extern unsigned int func_01BA68(void *out, int capacity, const void *position,
+                               int include, int exclude, float range,
+                               int filter, int shape);
 extern int func_016038(Item *item);
 extern int func_03AA58(int first, Item *skip);
 extern int func_015F60(void *a, int b, Item *item, int result);
@@ -51,7 +53,7 @@ static __inline__ void Sub3(float *out, float *a, float *b)
     out[2] = a[2] - b[2];
 }
 
-unsigned int func_12F3C0(float *pos, int idx, Item *skip, int x, int y, int p6, int p7, int p8)
+unsigned int func_12F3C0(float *pos, int idx, Item *skip, int x, int y, int p6, int p7, int p8, float range)
 {
     Item *buf[16];
     float d[4];
@@ -71,7 +73,7 @@ unsigned int func_12F3C0(float *pos, int idx, Item *skip, int x, int y, int p6, 
     float scale;
     int result;
 
-    n = func_01BA68(buf, 0x10, pos, p6, p7, p8, 1);
+    n = func_01BA68(buf, 0x10, pos, p6, p7, range, p8, 1);
     i = 0;
     if (i < n) {
         off = idx << 4;

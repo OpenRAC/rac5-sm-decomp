@@ -3,7 +3,7 @@
 extern char D_003827B0[];
 extern char D_0020FDE0[];
 
-int func_1259E0(int a0);
+extern struct GDE_Sound *func_1259E0(unsigned int signature);
 
 void func_16EB40(void)
 {
@@ -21,7 +21,7 @@ void func_16EB40(void)
         v = *(int *)src;
         i++;
         src += 0x18;
-        *dst = func_1259E0(v);
+        *dst = (int)((struct WAD_FILE_SOUND_BLOCK *)func_1259E0(v));
         dst++;
     } while (i != 6);
 }

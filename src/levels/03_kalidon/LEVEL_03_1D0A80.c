@@ -10,7 +10,8 @@ typedef struct {
 } Outer;
 
 extern void func_01A0B0(int *a0);
-extern int func_084588(int a0, int *a1);
+struct TriggerVolume;
+extern int func_084588(const struct TriggerVolume *volume, const float *point);
 extern int func_1D0320(Outer *a0);
 
 int func_1D0A80(Outer *a0)
@@ -20,7 +21,7 @@ int func_1D0A80(Outer *a0)
 
     inner = a0->f_54;
     func_01A0B0(buf);
-    if (func_084588(inner->f_04, buf) == 0) {
+    if (func_084588((const struct TriggerVolume *)inner->f_04, (const float *)buf) == 0) {
         return 1;
     }
     return func_1D0320(a0) == 0;

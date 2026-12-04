@@ -41,7 +41,7 @@ extern int func_02F5D0(Rec *r, Obj *o);
 extern void func_013200(char *sub, Obj *o, int a, int b);
 extern void func_1422A8(void);
 extern void func_1CE800(void);
-extern void func_1CED18(Obj *o);
+extern void func_1CED18(void *object);
 
 static __inline__ int FixChecked(int *p)
 {
@@ -65,7 +65,7 @@ int func_1CEE98(Obj *o)
     char *sub;
     Peer *peer;
     int *lp;
-    void (*fn)(Obj *);
+    void (*fn)(void *);
 
     rec = o->rec;
     sub = o->sub;

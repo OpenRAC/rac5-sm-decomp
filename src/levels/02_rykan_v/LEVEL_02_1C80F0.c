@@ -1,4 +1,6 @@
 /* LEVEL_02:0x1C80F0 -- placement copy of LEVEL_01_1AA108.c: creates the module's effect handle and mask word, then resolves four hashed resources into their global slots. */
+typedef struct GDE_Sound GDE_Sound;
+
 typedef struct {
     char pad00[0x94];
     unsigned int f94;
@@ -10,14 +12,14 @@ extern Cfg D_002AF2C0;
 extern int D_0021DC94;
 extern unsigned int D_0021DCD4;
 extern int D_0021DCD0;
-extern int D_003B0190;
-extern int D_003B0194;
-extern int D_003B0198;
-extern int D_003B019C;
+extern GDE_Sound *D_003B0190;
+extern GDE_Sound *D_003B0194;
+extern GDE_Sound *D_003B0198;
+extern GDE_Sound *D_003B019C;
 
 extern int func_0F3290(int a, int b, int c, int d, int e, int f, int g);
 extern int func_0EC160(int a, int b, int c);
-extern int func_130418(unsigned int key);
+extern GDE_Sound *func_130418(unsigned int signature);
 
 void func_1C80F0(void)
 {

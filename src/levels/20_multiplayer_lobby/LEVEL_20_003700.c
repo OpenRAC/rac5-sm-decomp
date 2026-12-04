@@ -1,8 +1,6 @@
-/* LEVEL_20:0x003700 -- stores two floats in the current object. */
 typedef struct {
     char pad[0x2C0];
     float f_2C0;
-    char pad2[0x00];
     float f_2C4;
 } Obj;
 

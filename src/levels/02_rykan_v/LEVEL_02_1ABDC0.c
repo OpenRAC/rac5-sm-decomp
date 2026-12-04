@@ -1,3 +1,5 @@
+typedef void (*MovieCompletion)(void *context);
+
 /* LEVEL_02:0x1ABDC0 -- per-frame state machine: state 0 moves to 1 when a flag bit is set or func_08B060 accepts the record's linked word, state 1 claims the object's slot in the global byte table (state 2, registering the effect through func_027080) or, when taken, goes to state 3; state 3 draws through func_0AC910/func_0AC948 and runs func_1ABEF0 on success, state 4 runs it directly. */
 typedef struct {
     int w0;
@@ -16,11 +18,13 @@ typedef struct O {
 
 extern unsigned char D_0024C650[];
 extern unsigned char D_003AEDF0[];
-extern int func_08B060(int a, unsigned char *b);
-extern void func_027080(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
+struct TriggerVolume;
+extern int func_08B060(const struct TriggerVolume *volume, const float *point);
+extern void func_027080(int a0, int a1, MovieCompletion completion, MovieCompletion secondary,
+                        void *context, int a5, int a6);
 extern void func_0AC910(int a, int b, int c, int d, int e, int f);
 extern int func_0AC948(int a);
-extern void func_1ABEF0(O *o);
+extern void func_1ABEF0(void *context);
 
 void func_1ABDC0(O *o)
 {
@@ -36,13 +40,13 @@ void func_1ABDC0(O *o)
     g = D_0024C650;
     q = g + 0x30;
     if (o->state == 0) {
-        if ((o->flags & 0x200000) != 0 || ((v = rec->w4) != 0 && func_08B060(v, q) != 0))
+        if ((o->flags & 0x200000) != 0 || ((v = rec->w4) != 0 && func_08B060((const struct TriggerVolume *)v, (const float *)q) != 0))
             o->state = 1;
     }
     if (o->state == 1) {
         if (D_003AEDF0[o->b45] == 0) {
             D_003AEDF0[o->b45] = 1;
-            func_027080(o->b45, 1, (int)func_1ABEF0, 0, (int)o, -1, 1);
+            func_027080(o->b45, 1, func_1ABEF0, 0, o, -1, 1);
             next = 2;
         } else {
             next = 3;

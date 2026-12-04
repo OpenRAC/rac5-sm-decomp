@@ -11,7 +11,8 @@ struct Q1A0148 {
 };
 
 extern char *func_019740(void);
-extern int func_0810E8(void *a, int b);
+struct TriggerVolume;
+extern int func_0810E8(const struct TriggerVolume *volume, const float *point);
 
 int func_1A0148(struct P1A0148 *p)
 {
@@ -21,10 +22,10 @@ int func_1A0148(struct P1A0148 *p)
 
     q = p->f54;
     b = func_019740();
-    if (func_0810E8(q->f34, (int)b) != 0) {
+    if (func_0810E8((const struct TriggerVolume *)q->f34, (const float *)((int)b)) != 0) {
         if (q->f38 != 0) {
             b = func_019740();
-            c = func_0810E8(q->f38, (int)b);
+            c = func_0810E8((const struct TriggerVolume *)q->f38, (const float *)((int)b));
             if (c != 0) {
                 return 0;
             }

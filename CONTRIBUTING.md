@@ -8,9 +8,9 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    rebuilt from public sources by `bash tools/compiler/build_gnu_ee.sh`
    ([getting the tools](docs/contributing/toolchain.md),
    [docs/build/building.md](docs/build/building.md)). The pinned USA input and the SNR2 and
-   boot metadata are verified: **864** narrowly accepted boot placements
-   (119,008 bytes), one 476-byte frontend function, two shared level
-   functions and, counted separately, 82,796 accepted level-body placements.
+   boot metadata are verified: **1,120** narrowly accepted boot placements
+   (169,232 bytes), one 476-byte frontend function, two shared level
+   functions and, counted separately, 84,663 accepted level-body placements.
    The level compiler profiles, the complete function catalogue and
    the game-wide progress build remain open.
 2. **Choose a scope.** Check the open issues and pull requests, and keep one
@@ -24,9 +24,8 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    definition per function. Before parking a function, commit its best useful,
    publishable C/C++ body in `nonmatching/` and explain its measured difference
    and reopening condition. A scratch-only copy is not the shared record.
-4. **Check.** Run `python -m unittest discover -s tests -v`,
-   `python tools/check_repository.py`, `python tools/check_text_encoding.py`,
-   `python tools/progress_status.py --check` and `python tools/check_doc_figures.py`.
+4. **Check.** Run `python tools/check_source.py` for the public source and
+   progress checks. It runs without a disc or private tools.
    Regenerate metadata and progress with the relevant tool; never hand-edit
    generated tables or progress claims. After a regenerated snapshot,
    `python tools/check_doc_figures.py --write` carries the new totals into the
@@ -72,6 +71,25 @@ progress from symbol names.
   paths, generated screening output and toolchain experiments stay out of Git.
   Keep useful variants under `nonmatching/` with their provenance, without
   turning them into matching credit.
+
+## Shortlist USA level candidates
+
+Use the tracked shape catalogue to find a few candidates by size, module count
+or symbol lead. This report runs with Python and the public checkout.
+
+```sh
+python tools/level_candidate_report.py --max-size 200 --min-modules 2 --limit 3
+```
+
+The address identifies the catalogue representative. `rep C` flags one that
+already has accepted C when a shape is partially matched. The module count covers all
+modules with that shape, and `left` uses the catalogue's per-module
+multiplicity. Review function bounds, prior attempts in `nonmatching/` and the
+[blocker register](docs/contributing/matching-blockers.md). Check
+[issue #99](https://github.com/OpenRAC/rac5-sm-decomp/issues/99) before reserving work.
+
+Use `--named` to require a symbol lead, `--json` for machine-readable output, or
+`--check-status progress/status.json` to check the totals against the snapshot.
 
 ## Preserve measured properties during corrections
 

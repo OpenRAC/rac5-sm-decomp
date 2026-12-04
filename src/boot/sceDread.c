@@ -48,12 +48,14 @@ extern unsigned char fs_rpc_result[];  /* 0x01FE6580 */
 extern char sceStdioDreadSemaName[];   /* 0x01F27980 */
 
 extern struct FsIob *get_iob(int fd);
-extern void _sceFsWaitS(int);
+extern int _sceFsWaitS(int);
 extern int ReadQueueStatus(void);
 extern int CreateSema(struct SemaParam *);
 extern int DeleteSema(int);
 extern int WaitSema(int);
-extern int fs_call_rpc(void *, int, int, void *, int, void *, int, void *, void *, void *);
+extern int fs_call_rpc(void *client, int command, int mode, void *request,
+                       int request_size, void *reply, int reply_size,
+                       void (*completion)(void *), void *argument, int no_retry);
 
 int sceDread(int fd, void *buf, int size) {
     struct FsCall *call = &fs_call;

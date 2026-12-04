@@ -3,7 +3,7 @@
 extern char D_0019D628[];
 extern void *func_0E2118(int a0);
 extern int sprintf(char *s, const char *fmt, ...);
-extern void func_0B0B78(int a0, void *a1, void *a2, void *a3);
+extern void func_0B0B78(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0B0BB0(int a0);
 
 void func_0A2718(void)

@@ -18,7 +18,8 @@ typedef struct {
 } Obj;
 
 void func_01A0B0(Buf *b);
-int func_084588(int a0, Buf *b);
+struct TriggerVolume;
+extern int func_084588(const struct TriggerVolume *volume, const float *point);
 
 int func_1D3E80(int a0)
 {
@@ -27,7 +28,7 @@ int func_1D3E80(int a0)
     int r;
 
     func_01A0B0(&b);
-    if (func_084588(q->f_40, &b) == 0) {
+    if (func_084588((const struct TriggerVolume *)q->f_40, (const float *)(&b)) == 0) {
         r = 0;
     } else {
         float sx = b.x;

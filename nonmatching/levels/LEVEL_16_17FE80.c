@@ -1,9 +1,11 @@
-/* USA LEVEL_16.REL:0x17FE80, 964-byte candidate (22 November 2026).
- * Measured pinned --flag=-mno-check-zero-division --as: 1 differing words;
- * first difference at 0x3C4.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_16.REL:0x17FE80, 964-byte body.
+ * The pinned compiler with -mno-check-zero-division, -malign-functions=2,
+ * and Ps2EeAs links the representative body exactly. Placement-specific
+ * local calls and data need independently qualified bindings for sharing
+ * this source across LEVEL_17, LEVEL_18 and LEVEL_19.
  */
+typedef struct EffectObject EffectObject;
+
 typedef struct V3 {
     float x, y, z;
 } V3;
@@ -16,7 +18,7 @@ typedef struct Owner {
     char pad102[0x36C - 0x102];
     int w36C;
     char pad370[0x59C - 0x370];
-    void *h59C;
+    EffectObject *h59C;
     char pad5A0[0x5D0 - 0x5A0];
     int w5D0;
     char pad5D4[0x960 - 0x5D4];
@@ -52,14 +54,14 @@ extern char D_001D93C0[];
 
 extern float func_06FB28(void *a0);
 extern void func_10CC80(void *sub, Obj *o, void *h, void *p);
-extern void func_180248(Obj *o, unsigned int color);
+extern void func_180248(Obj *o, int color);
 extern int func_10D038(void *sub, Obj *o, void *h, void *tbl);
-extern void func_06FCA8(void *h, float a, float b, int c, int d, int e);
+extern void func_06FCA8(EffectObject *h, unsigned int index, float a, int b, int c, float d);
 extern void func_18C828(float *src, int flag);
 extern int func_01EBF0(float s, float *len, Probe *pr, float *a, float *b, int c, int d, int e);
-extern void func_18C8C0(float *c, Probe *pr, int z);
+extern void func_18C8C0(int position, int probe, int selector);
 extern void func_05D970(char *object, unsigned int enabled);
-extern void func_1802F8(Obj *o);
+extern void func_1802F8(char *o);
 extern void func_10CE98(void *sub);
 
 static __inline__ void MulAdd(float *d, float *p, float *v, float s)
@@ -108,7 +110,7 @@ void func_17FE80(Obj *o)
                 color = 0xFFC47AAB;
             else if (w == 2 || w == 10)
                 color = 0xFF558C70;
-            func_180248(o, color);
+            func_180248(o, (int)color);
             func_10D038(st->sub, o, own->h59C, D_001D93C0);
         }
         o->state = 2;
@@ -119,7 +121,7 @@ void func_17FE80(Obj *o)
             o->state = 3;
             if (st->f84 < 1.0f) {
                 if (own->w36C == 0x37)
-                    func_06FCA8(own->h59C, 0.2f, 2.6666667f, 0x37, 0, 1);
+                    func_06FCA8(own->h59C, 0x37, 0.2f, 0, 1, 2.6666667f);
             }
         }
         if (own->w5D0 == 2 && D_001A1AE4 % 3 == 0) {
@@ -131,7 +133,7 @@ void func_17FE80(Obj *o)
             func_01EBF0(10.0f, len, &pr, a, b, 0x28, 0, 0);
             if (pr.hit != 0) {
                 MulAdd(c, a, b, len[0]);
-                func_18C8C0(c, &pr, 0);
+                func_18C8C0((int)c, (int)&pr, 0);
             }
         }
         break;
@@ -141,7 +143,7 @@ void func_17FE80(Obj *o)
         own->flags &= ~0x80000000000ULL;
         st->fDC = 30.0f;
         func_05D970((char *)st->own, 0);
-        func_1802F8(o);
+        func_1802F8((char *)o);
         func_10CE98(st->sub);
         break;
     }

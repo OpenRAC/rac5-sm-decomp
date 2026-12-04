@@ -29,7 +29,8 @@ typedef struct {
     B *b;
 } T;
 extern unsigned char D_001DBE34;
-extern int func_07AF58(void *p, float *v);
+struct TriggerVolume;
+extern int func_07AF58(const struct TriggerVolume *volume, const float *point);
 extern int func_17E370(T *t, int a, int b, float f);
 extern int func_05BA28(unsigned char *p);
 extern void func_17DB28(T *t, int idx);
@@ -49,7 +50,7 @@ void func_17DFE8(T *t, unsigned char idx)
     base = b->flag;
     flag = base + idx;
     if (*flag == 0) {
-        if (func_07AF58(a->p8, o->v)) {
+        if (func_07AF58((const struct TriggerVolume *)a->p8, o->v)) {
             *flag = 1;
             if (idx == b->ad) {
                 if (b->b6 == 0) {
@@ -63,7 +64,7 @@ void func_17DFE8(T *t, unsigned char idx)
             }
         }
     } else {
-        if (func_07AF58(a->p4, o->v)) {
+        if (func_07AF58((const struct TriggerVolume *)a->p4, o->v)) {
             if (D_001DBE34 == 0) {
                 b->cnt[idx]++;
             }
