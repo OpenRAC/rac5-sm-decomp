@@ -4694,3 +4694,12 @@ division-padding route. The body contains no relocations. The twenty complete
 level placements have identical retail code and link exactly. The pointer
 declarations at the 32 corrected callers preserve all existing object pins.
 [Shared color envelope](../../src/levels/shared/LEVEL_01_0FDE28.c).
+
+### USA extent projection
+
+Computing the partial X projection before loading the remaining basis
+components reproduces the original ordering of the float operations.
+The pinned GNU EE compiler and SN ld reproduce all fourteen complete
+160-byte placements. The code has no relocations and the recorded direct
+calls independently establish the entries.
+[Shared extent projection](../../src/levels/shared/LEVEL_01_11B348.c).
