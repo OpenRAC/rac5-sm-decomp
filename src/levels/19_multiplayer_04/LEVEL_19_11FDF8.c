@@ -16,7 +16,7 @@ extern int D_001E0228;
 extern int D_002E1F84;
 extern void func_1224F8(void *p);
 extern int func_10F9D0(int id);
-extern void func_0C5F20(int a, int b, int c, int d);
+extern void func_0C5F20(int mode, const char *text, const char *first_option, const char *second_option);
 
 int func_11FDF8(void)
 {
@@ -39,6 +39,6 @@ void func_11FE68(int slot)
 {
     *(int *)(D_001E0228 + 0x174) = slot;
     func_1224F8((char *)D_001A2C38 + (*(int *)(D_001E0228 + 0x174) * 0x5F8 + 4));
-    func_0C5F20(0, func_10F9D0(0x6E1), 0, 0);
+    func_0C5F20(0, (const char *)(func_10F9D0(0x6E1)), 0, 0);
     D_002E1F84 = 0;
 }

@@ -5,7 +5,7 @@ extern int D_001F60A4;
 extern int D_001F60A8;
 extern void func_1B6E88(void);
 extern void func_0E8808(int a);
-extern int func_1206C0(unsigned int key);
+extern struct GDE_Sound *func_1206C0(unsigned int key);
 extern void func_1B7078(void *o);
 extern void func_1B7B90(char *block, char *table, void *o);
 extern void func_1B7E90(char *block);
@@ -16,8 +16,14 @@ void func_1507F8(void *o)
 
     ((void (*)(void *))func_1B6E88)(o);
     func_0E8808(7);
-    D_001F60A4 = func_1206C0(0xC28DA8E0u);
-    D_001F60A8 = func_1206C0(0xFF1208D1u);
+    {
+        struct GDE_Sound *resolved_sound = func_1206C0(0xC28DA8E0u);
+        D_001F60A4 = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_1206C0(0xFF1208D1u);
+        D_001F60A8 = (int)resolved_sound;
+    }
     func_1B7078(o);
     block = D_00381A50;
     func_1B7B90(block, D_0020D930, o);

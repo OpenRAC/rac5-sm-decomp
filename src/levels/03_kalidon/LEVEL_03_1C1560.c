@@ -4,7 +4,7 @@ extern char D_001C0E70[];
 extern void func_096578(unsigned int *record, unsigned int first, unsigned int second, int third, int fourth, int fifth, unsigned int sixth);
 extern int func_096750(char *buf);
 
-void func_1C1560(int a, int b, int c, int d, int e, int f)
+int func_1C1560(int a, int b, int c, int d, int e, int f)
 {
     char buf[16];
     unsigned int v;
@@ -18,5 +18,5 @@ void func_1C1560(int a, int b, int c, int d, int e, int f)
     v = v | (f << 6);
     v = v | 0x21;
     func_096578((unsigned int *)buf, v, (unsigned int)D_001C0E70, 0x14, 0, -1, 0);
-    func_096750(buf);
+    return func_096750(buf);
 }

@@ -1,0 +1,54 @@
+--- a/gcc/haifa-sched.c
++++ b/gcc/haifa-sched.c
+@@ -4049,1 +4049,38 @@
++/* An independent outgoing argument can materialize a static address
++   through a saved register after reload.  REG_EQUAL retains that
++   distinction even when the instruction is a plain register addition.  */
++static int
++ee_outgoing_si_argument_p (insn)
++     rtx insn;
++{
++  rtx set = single_set (insn);
++  rtx dest;
++  if (set == 0)
++    return 0;
++  dest = SET_DEST (set);
++  return (GET_CODE (dest) == REG && GET_MODE (dest) == SImode
++          && FUNCTION_ARG_REGNO_P (REGNO (dest)));
++}
++
++static int
++ee_static_address_argument_p (insn)
++     rtx insn;
++{
++  rtx value = SET_SRC (single_set (insn));
++  rtx note;
++  if (GET_CODE (value) != PLUS
++      || GET_CODE (XEXP (value, 0)) != REG
++      || GET_CODE (XEXP (value, 1)) != CONST_INT)
++    return 0;
++  note = find_reg_note (insn, REG_EQUAL, NULL_RTX);
++  if (note == 0)
++    return 0;
++  value = XEXP (note, 0);
++  if (GET_CODE (value) == CONST)
++    value = XEXP (value, 0);
++  return (GET_CODE (value) == PLUS
++          && GET_CODE (XEXP (value, 0)) == SYMBOL_REF
++          && GET_CODE (XEXP (value, 1)) == CONST_INT);
++}
++
+ /* Returns a positive value if x is preferred; returns a negative value if
+@@ -4105,1 +4142,12 @@
++  if (reload_completed && INSN_BB (tmp) == INSN_BB (tmp2)
++      && ee_outgoing_si_argument_p (tmp) && ee_outgoing_si_argument_p (tmp2))
++    {
++      /* Both instructions are ready and have otherwise tied priorities.
++         Prefer the independent argument that forms a static address.  */
++      val = ee_static_address_argument_p (tmp2)
++            - ee_static_address_argument_p (tmp);
++      if (val)
++        return val;
++    }
++
+   /* compare insns based on their relation to the last-scheduled-insn */

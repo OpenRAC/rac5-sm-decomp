@@ -45,7 +45,7 @@ typedef struct Pool Pool;
 extern int D_002212C8;
 extern int D_002201B4;
 extern Pool D_00249EF8;
-extern int func_1364E8(unsigned int value);
+extern struct GDE_Sound *func_1364E8(unsigned int value);
 extern void func_098668(Pool *pool, Sub *sub, char *a, char *b, unsigned int flags);
 
 static __inline__ int Rebase(int *p)
@@ -67,7 +67,7 @@ int func_187BE0(Obj *o)
     Sub *sub = o->sub;
 
     if (D_002212C8 == 0) {
-        D_002212C8 = func_1364E8(0x8de63d54u);
+        D_002212C8 = ((int)func_1364E8(0x8de63d54u));
     }
     rec->timer = rec->timer * 0.033333335f;
     sub->f18 = rec->radius * rec->radius;

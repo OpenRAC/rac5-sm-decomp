@@ -29,7 +29,7 @@ typedef struct {
     char c1B4;
 } Blk;
 extern Blk D_002063F8;
-extern Res *func_11AEE0(unsigned hash);
+extern struct GDE_Sound *func_11AEE0(unsigned hash);
 
 void func_056328(void)
 {
@@ -40,21 +40,21 @@ void func_056328(void)
     D_002063F8.i168 = 0;
     D_002063F8.c1B4 = 0;
     D_002063F8.i1A8 = 0;
-    D_002063F8.r180 = func_11AEE0(0x5ED91096);
-    D_002063F8.r184 = func_11AEE0(0xE8900CF2);
-    D_002063F8.r188 = func_11AEE0(0x8AB0DADE);
-    D_002063F8.r17C = func_11AEE0(0x3F95B3F2);
-    D_002063F8.r18C = func_11AEE0(0xF19932D9);
+    D_002063F8.r180 = ((Res *)func_11AEE0(0x5ED91096));
+    D_002063F8.r184 = ((Res *)func_11AEE0(0xE8900CF2));
+    D_002063F8.r188 = ((Res *)func_11AEE0(0x8AB0DADE));
+    D_002063F8.r17C = ((Res *)func_11AEE0(0x3F95B3F2));
+    D_002063F8.r18C = ((Res *)func_11AEE0(0xF19932D9));
     if (D_002063F8.r18C) {
         D_002063F8.r18C->f14 = 0.7f;
         D_002063F8.r18C->f28 = 0.5f;
     }
-    D_002063F8.r190 = func_11AEE0(0x327E39BB);
+    D_002063F8.r190 = ((Res *)func_11AEE0(0x327E39BB));
     if (D_002063F8.r190) {
         D_002063F8.r190->f14 = 0.7f;
         D_002063F8.r190->f28 = 0.5f;
     }
-    D_002063F8.r194 = func_11AEE0(0x2971520F);
+    D_002063F8.r194 = ((Res *)func_11AEE0(0x2971520F));
     if (D_002063F8.r194) {
         D_002063F8.r194->f1C = 50.0f;
         D_002063F8.r194->f18 = 50.0f;

@@ -4,7 +4,7 @@ extern unsigned int D_0024E2A8;
 extern int D_002E5368;
 extern char D_001BDE00[];
 extern int func_0E7A98(unsigned int value);
-extern void func_0E6868(char *p);
+extern void func_0E6868(void *p);
 
 void func_161848(void)
 {

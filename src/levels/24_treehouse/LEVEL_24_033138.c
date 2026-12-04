@@ -1,5 +1,5 @@
 extern long long func_0641D0(void *object);
-extern long long func_0331E0(void *object);
+extern int func_0331E0(char *object);
 
 void func_033138(void *object, int enable)
 {

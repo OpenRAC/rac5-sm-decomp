@@ -3,7 +3,7 @@
 extern char D_00396AC0[];
 extern char D_00222A20[];
 
-int func_12A068(int a0);
+struct GDE_Sound *func_12A068(unsigned int signature);
 
 void func_17D1C8(void)
 {
@@ -21,7 +21,7 @@ void func_17D1C8(void)
         v = *(int *)src;
         i++;
         src += 0x18;
-        *dst = func_12A068(v);
+        *dst = ((int)func_12A068(v));
         dst++;
     } while (i != 6);
 }

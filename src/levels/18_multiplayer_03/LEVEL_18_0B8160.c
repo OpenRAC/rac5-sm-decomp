@@ -2,7 +2,7 @@
 extern int D_001B057C;
 extern int D_001B0578;
 extern int D_001B0574;
-extern void func_0C5620(int a0, int a1, int a2, int a3);
+extern void func_0C5620(int mode, const char *text, const char *first_option, const char *second_option);
 extern unsigned int func_0C5128(void);
 extern unsigned int func_0C5138(void);
 extern int func_0A40A8(int index);
@@ -15,7 +15,7 @@ void func_0B8160(void)
 
     status = 0;
     if (D_001B057C == 1) {
-        func_0C5620(1, D_001B0574, D_001B0578, 0);
+        func_0C5620(1, (const char *)D_001B0574, (const char *)D_001B0578, 0);
         status = func_0C5128();
     }
     if (status == 1 || func_0C5138() == 0) {

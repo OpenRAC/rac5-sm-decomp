@@ -17,7 +17,7 @@ extern int D_003B3134;
 
 extern int func_0F28E0(int a, int b, int c, int d, int e, int f, int g);
 extern int func_0EB090(int a, int b, int c);
-extern int func_1364E8(unsigned int key);
+extern struct GDE_Sound *func_1364E8(unsigned int key);
 
 void func_1B60E0(void)
 {
@@ -27,8 +27,20 @@ void func_1B60E0(void)
     *h = func_0F28E0(10, D_002B25C0.fFC, 0, 0, 1, 0, 1);
     D_00222374 = (D_00222374 & 0xF800FFFF) | (D_002B25C0.f94 << 16);
     *g = func_0EB090(0x10, 1, 0x25);
-    D_003B312C = func_1364E8(0x650F1BD8);
-    D_003B3128 = func_1364E8(0x0249FA02);
-    D_003B3130 = func_1364E8(0x84A0DEC0);
-    D_003B3134 = func_1364E8(0x3D3F1EE6);
+    {
+        struct GDE_Sound *resolved_sound = func_1364E8(0x650F1BD8);
+        D_003B312C = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_1364E8(0x0249FA02);
+        D_003B3128 = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_1364E8(0x84A0DEC0);
+        D_003B3130 = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_1364E8(0x3D3F1EE6);
+        D_003B3134 = (int)resolved_sound;
+    }
 }

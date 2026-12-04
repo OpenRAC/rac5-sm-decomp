@@ -31,7 +31,7 @@ extern int D_001F7894;
 extern struct WAD_FILE_SOUND_BLOCK *D_001F78CC;
 
 extern int func_106E40(unsigned int flags);
-extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
+extern struct GDE_Sound *func_1259E0(unsigned int signature);
 
 void func_18A990(void *class_record)
 {
@@ -42,7 +42,7 @@ void func_18A990(void *class_record)
     D_001F7824 = func_106E40((keys->key_90 << 16) | flags);
     D_001F785C = func_106E40((keys->key_90 << 16) | 0xA00030C1U);
     D_001F7894 = func_106E40((keys->key_1c << 16) | flags);
-    config = func_1259E0(0x55AE8E0FU);
+    config = ((struct WAD_FILE_SOUND_BLOCK *)func_1259E0(0x55AE8E0FU));
     D_001F78CC = config;
     if (config != 0) {
         config->value_18 = 45.0f;

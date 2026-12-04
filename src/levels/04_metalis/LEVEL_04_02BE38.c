@@ -35,7 +35,7 @@ extern Menu D_0024C1B0;
 extern Set D_00226CD0[];
 extern unsigned char D_0020D6DC;
 extern unsigned char D_0020D6DD;
-extern void *D_0020D6E0[1];
+extern struct GDE_Sound *D_0020D6E0[1];
 extern unsigned int D_0020D138;
 extern int D_0024FA48;
 extern char g_RENDEREFFECT_SWIRLY_Active;

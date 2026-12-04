@@ -4,12 +4,21 @@ extern struct WAD_FILE_SOUND_BLOCK *D_001BF008;
 extern struct WAD_FILE_SOUND_BLOCK *D_001BF00C;
 extern struct WAD_FILE_SOUND_BLOCK *D_001BF010;
 extern int D_0024E46C;
-extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
+extern struct GDE_Sound *func_107538(unsigned int signature);
 
 void func_15C570(void)
 {
-    D_001BF008 = func_107538(0xE8FFDF58u);
-    D_001BF010 = func_107538(0x729616D7u);
-    D_001BF00C = func_107538(0x845D986Cu);
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0xE8FFDF58u);
+        D_001BF008 = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0x729616D7u);
+        D_001BF010 = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_107538(0x845D986Cu);
+        D_001BF00C = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
     D_001BF004 = (D_001BF004 & 0xF800FFFFu) | (D_0024E46C << 16);
 }

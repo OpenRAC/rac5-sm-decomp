@@ -10,7 +10,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern void func_146BB0(struct Obj *p);
-extern void func_0E1F10(int a, int b, int c, int d);
+extern void func_0E1F10(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0E1F48(int value);
 
 void func_0D2240(Obj2 *o)
@@ -19,6 +19,6 @@ void func_0D2240(Obj2 *o)
 
     func_146BB0((struct Obj *)o);
     *p = 0;
-    func_0E1F10(3, D_00249AD8, D_00249ADC, D_00249AE0);
+    func_0E1F10(3, (const char *)D_00249AD8, (const char *)D_00249ADC, (const char *)D_00249AE0);
     func_0E1F48(0xA);
 }

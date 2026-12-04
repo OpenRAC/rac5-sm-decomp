@@ -14,34 +14,67 @@ extern A *D_0020DAD8;
 extern A *D_0020DAE0[3];
 extern A *D_0020DAEC;
 
-extern A *func_1364E8(unsigned hash);
+extern struct GDE_Sound *func_1364E8(unsigned hash);
 
 void func_038B88(void)
 {
     if (!D_0020DABC)
-        D_0020DABC = func_1364E8(0x1298E61B);
+        {
+            struct GDE_Sound *resolved_sound = func_1364E8(0x1298E61B);
+            D_0020DABC = (A *)resolved_sound;
+        }
     if (!D_0020DAC0)
-        D_0020DAC0 = func_1364E8(0xF4F95945);
+        {
+            struct GDE_Sound *resolved_sound = func_1364E8(0xF4F95945);
+            D_0020DAC0 = (A *)resolved_sound;
+        }
     if (!D_0020DAC4)
-        D_0020DAC4 = func_1364E8(0x090979AC);
+        {
+            struct GDE_Sound *resolved_sound = func_1364E8(0x090979AC);
+            D_0020DAC4 = (A *)resolved_sound;
+        }
     if (!D_0020DACC)
-        D_0020DACC = func_1364E8(0xF5F63C3D);
+        {
+            struct GDE_Sound *resolved_sound = func_1364E8(0xF5F63C3D);
+            D_0020DACC = (A *)resolved_sound;
+        }
     if (!D_0020DAD0)
-        D_0020DAD0 = func_1364E8(0x5B9C5FD5);
+        {
+            struct GDE_Sound *resolved_sound = func_1364E8(0x5B9C5FD5);
+            D_0020DAD0 = (A *)resolved_sound;
+        }
     if (!D_0020DAD4)
-        D_0020DAD4 = func_1364E8(0x4DABDBB6);
+        {
+            struct GDE_Sound *resolved_sound = func_1364E8(0x4DABDBB6);
+            D_0020DAD4 = (A *)resolved_sound;
+        }
     if (!D_0020DAD8)
-        D_0020DAD8 = func_1364E8(0xB84BF700);
-    D_0020DAE0[0] = func_1364E8(0xC8DA3575);
+        {
+            struct GDE_Sound *resolved_sound = func_1364E8(0xB84BF700);
+            D_0020DAD8 = (A *)resolved_sound;
+        }
+    {
+        struct GDE_Sound *resolved_sound = func_1364E8(0xC8DA3575);
+        D_0020DAE0[0] = (A *)resolved_sound;
+    }
     if (D_0020DAE0[0])
         D_0020DAE0[0]->scale *= 0.7f;
-    D_0020DAE0[1] = func_1364E8(0x23ED8E76);
+    {
+        struct GDE_Sound *resolved_sound = func_1364E8(0x23ED8E76);
+        D_0020DAE0[1] = (A *)resolved_sound;
+    }
     if (D_0020DAE0[1])
         D_0020DAE0[1]->scale *= 0.7f;
-    D_0020DAE0[2] = func_1364E8(0xCC2FE548);
+    {
+        struct GDE_Sound *resolved_sound = func_1364E8(0xCC2FE548);
+        D_0020DAE0[2] = (A *)resolved_sound;
+    }
     if (D_0020DAE0[2])
         D_0020DAE0[2]->scale *= 0.7f;
-    D_0020DAEC = func_1364E8(0x8569B635);
+    {
+        struct GDE_Sound *resolved_sound = func_1364E8(0x8569B635);
+        D_0020DAEC = (A *)resolved_sound;
+    }
     if (D_0020DAEC)
         D_0020DAEC->scale *= 0.7f;
 }

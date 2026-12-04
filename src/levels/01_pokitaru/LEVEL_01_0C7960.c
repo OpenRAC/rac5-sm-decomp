@@ -7,7 +7,7 @@ extern int func_132DE0(int a);
 extern void func_1356C8(void *o, int state);
 extern void func_1356E0(void *o, int state);
 extern int func_1324B0(int id);
-extern void func_0D6F50(int a, int b, int c, int d);
+extern void func_0D6F50(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0D6F88(int a);
 extern int func_0D6A58(void);
 extern int func_0D6A68(void);
@@ -28,7 +28,7 @@ void func_0C7960(void *o)
     }
     a = func_1324B0(0xA5C);
     b = func_1324B0(0x21A);
-    func_0D6F50(1, a, b, 0);
+    func_0D6F50(1, (const char *)a, (const char *)b, 0);
     func_0D6F88(0xA);
     a = func_0D6A58();
     if (func_0D6A68() != 0) {

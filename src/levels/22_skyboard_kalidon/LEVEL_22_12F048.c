@@ -20,7 +20,7 @@ extern Blk D_001ED980;
 extern int D_00166894;
 extern int D_00166898;
 
-extern int func_100C58(unsigned int value);
+extern struct GDE_Sound *func_100C58(unsigned int value);
 extern void func_0EAE50(unsigned int value);
 
 void func_12F048(void)
@@ -28,8 +28,14 @@ void func_12F048(void)
     unsigned int i;
     Blk *b;
 
-    D_002E8000 = func_100C58(0xCF9217BAu);
-    D_002E8004 = func_100C58(0x5F65D235u);
+    {
+        struct GDE_Sound *resolved_sound = func_100C58(0xCF9217BAu);
+        D_002E8000 = (int)resolved_sound;
+    }
+    {
+        struct GDE_Sound *resolved_sound = func_100C58(0x5F65D235u);
+        D_002E8004 = (int)resolved_sound;
+    }
     for (i = 0; i < 2; i++) {
         D_002E8008[i].f04 = 0;
         D_002E8008[i].f08 = 0;

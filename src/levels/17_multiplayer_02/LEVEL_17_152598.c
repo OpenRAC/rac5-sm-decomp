@@ -10,11 +10,11 @@ typedef struct Holder {
 } Holder;
 
 extern Holder D_001B11EC;
-extern int func_106410(unsigned int value);
+extern struct GDE_Sound *func_106410(unsigned int value);
 
 void func_152598(void)
 {
-    D_001B11EC.rec = (Rec *)func_106410(0xA76B39EAu);
+    D_001B11EC.rec = (Rec *)((int)func_106410(0xA76B39EAu));
     if (D_001B11EC.rec != 0) {
         D_001B11EC.rec->scale_a = 8.0f;
         D_001B11EC.rec->scale_b = 45.0f;

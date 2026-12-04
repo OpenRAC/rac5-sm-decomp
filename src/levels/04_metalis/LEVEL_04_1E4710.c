@@ -11,7 +11,7 @@ extern int D_00244858;
 
 extern int func_10B078(int key);
 extern int func_105D88(int key);
-extern void func_105360(int *p);
+extern void func_105360(void *p);
 extern int func_10C970(int key);
 extern void func_136488(int *p, int *q, int n);
 

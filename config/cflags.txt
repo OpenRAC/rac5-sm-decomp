@@ -1842,3 +1842,5 @@ nonmatching/boot/sceScfGetLocalTimefromRTC.c  sdk991111 -O2 -G0
 src/boot/_exit.c    sdk991111 -O2 -G0
 src/boot/kernel_exit.c    sdk991111 -O2 -G0
 src/levels/shared/LEVEL_16_1167A0.c    -fno-sched-interblock
+src/levels/15_giant_clank_metalis/LEVEL_15_140EF0.c  -fexceptions
+src/levels/frontend/FRONTEND_01CA60.c  -fno-gcse

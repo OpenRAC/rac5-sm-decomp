@@ -45,7 +45,7 @@ extern int D_001BD704;
 extern T D_001DE3F8[];
 extern int func_112E00(void);
 extern void func_1367F8(void);
-extern int func_106E98(unsigned int key);
+extern struct GDE_Sound *func_106E98(unsigned int key);
 extern void func_012DD0(A *a, O *o, int x, int y);
 extern void func_085E58(T *t, A *a, V3 *p, V3 *q, unsigned f);
 
@@ -76,7 +76,7 @@ int func_135EC8(O *o)
         return -1;
     }
     if (D_001BD704 == 0) {
-        D_001BD704 = func_106E98(0x49209707);
+        D_001BD704 = ((int)func_106E98(0x49209707));
     }
     o->f34 += 0.25f;
     b = o->b;
