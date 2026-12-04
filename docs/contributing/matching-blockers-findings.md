@@ -4763,3 +4763,14 @@ The existing GNU EE division load-feed profile reproduces the complete
 the product and difference stores retain their original order. The caller
 declarations, direct entries and relocation-free bodies were checked
 before promotion. [The shared settings helper](../../src/levels/15_giant_clank_metalis/LEVEL_15_1203D8.c).
+
+### USA Metalis forward vector and basis update
+
+The [shared helper](../../src/levels/15_giant_clank_metalis/LEVEL_15_104A40.c) smooths the forward vector, then refreshes
+the right and up vectors. Both USA Metalis placements reproduce their complete
+120-byte bodies. The source uses the typed vector fields and the accepted
+smoothing and basis-building callees. The accepted callers pass the object
+pointer through the same interface. The compiler trace puts the static
+reference-vector address and the other outgoing arguments in the same ready
+list. The opted-in compiler preserves their dependencies and prefers the
+static address when their scheduling priorities tie.

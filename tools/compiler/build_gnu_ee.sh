@@ -29,6 +29,8 @@
 #                 its cc1: the pinned GNU source plus 0016-rac5-addu-inplace.patch
 #   gnu-ee-trial-move-order
 #                 the pinned chain with patches/0011-rac5-gpr-move-order.patch
+#   gnu-ee-trial-static-arg-order
+#                 the pinned chain with patches/0018-rac5-static-argument-order.patch
 #   gnu-ee-trial-arg-clear
 #                 the pinned chain with patches/0012-rac5-arg-clear-delay.patch
 #   gnu-ee-trial-p2align
@@ -68,7 +70,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -131,6 +133,9 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
   local name=$1 b=$W/$1/build path_map= host_flags=$F; shift
   if [ "$name" = gnu-ee-trial-divpad-division-only ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/division-only"
+    host_flags="$F$path_map"
+  elif [ "$name" = gnu-ee-trial-static-arg-order ]; then
+    path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/static-arg-order"
     host_flags="$F$path_map"
   fi
   ensure_bison
@@ -316,6 +321,15 @@ SUMS
       "$P/0011-rac5-gpr-move-order.patch"
     sums "$selector" <<'SUMS'
 30eef88cf369096f6beb101d37c73492803df73d3a546d62f2accb8238ab23fa  gcc/haifa-sched.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-static-arg-order)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0018-rac5-static-argument-order.patch"
+    sums "$selector" <<'SUMS'
+b091baeb1887e3371e6ad5a7ecd5c44efe44bfbe6c79841ab81a8c9506800968  gcc/haifa-sched.c
 SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
