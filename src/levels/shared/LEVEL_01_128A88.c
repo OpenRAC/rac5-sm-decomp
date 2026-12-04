@@ -1,7 +1,3 @@
-/* LEVEL_01.REL:0x128A88: Ghidra body 196 bytes.
- * Pinned pure C links 196 bytes and first differs at +2.
- * Recheck matrix source load order and floating-point register lifetimes. No matching credit.
- */
 void func_128A88(float x, float y, float z, float *out,
                  long long unused, const float *matrix)
 {
@@ -17,8 +13,11 @@ void func_128A88(float x, float y, float z, float *out,
     float m12 = matrix[12];
     float m13 = matrix[13];
     float m14 = matrix[14];
-    out[0] = m0;
+    float t0 = x * m0 + y * m4 + z * m8 + m12;
+    float t1 = x * m1 + y * m5 + z * m9 + m13;
+    float t2 = x * m2 + y * m6 + z * m10 + m14;
     out[15] = 1.0f;
+    out[0] = m0;
     out[1] = m1;
     out[2] = m2;
     out[4] = m4;
@@ -27,10 +26,10 @@ void func_128A88(float x, float y, float z, float *out,
     out[8] = m8;
     out[9] = m9;
     out[10] = m10;
-    out[12] = x * m0 + y * m4 + z * m8 + m12;
-    out[13] = x * m1 + y * m5 + z * m9 + m13;
-    out[14] = x * m2 + y * m6 + z * m10 + m14;
-    out[3] = 0.0f;
-    out[7] = 0.0f;
-    out[11] = 0.0f;
+    out[12] = t0;
+    out[13] = t1;
+    out[14] = t2;
+    out[7] = (float)0;
+    out[11] = (float)0;
+    out[3] = (float)0;
 }

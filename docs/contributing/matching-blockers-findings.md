@@ -4703,3 +4703,25 @@ The pinned GNU EE compiler and SN ld reproduce all fourteen complete
 160-byte placements. The code has no relocations and the recorded direct
 calls independently establish the entries.
 [Shared extent projection](../../src/levels/shared/LEVEL_01_11B348.c).
+
+### USA segment endpoints and matrix translation
+
+The segment endpoint routine reproduces all thirteen 184-byte placements
+when the final positive scaled component uses separate local operands.
+The matrix translation reproduces all twenty 196-byte placements when the
+three translated components are computed before the basis is copied and the
+homogeneous zero stores follow the measured order. The pinned GNU EE
+compiler and SN linker reproduce the complete bodies with no relocations.
+Direct calls establish the entries for both routines.
+[Segment endpoints](../../src/levels/shared/LEVEL_01_141690.c) and
+[matrix translation](../../src/levels/shared/LEVEL_01_128A88.c).
+
+### USA word test and guarded store placements
+
+The existing word test at object offset 0x5C0 now covers all twenty
+verified placements. Three guarded stores of zero or one reproduce the
+two packed address sites for their destination word. The 36 callers
+with corrected declarations recompile to the same complete object bytes.
+These are additional placements of shapes already represented in USA.
+[Word test](../../src/levels/shared/LEVEL_02_03EB90.c) and
+[guarded store](../../src/levels/15_giant_clank_metalis/LEVEL_15_0AA950.c).
