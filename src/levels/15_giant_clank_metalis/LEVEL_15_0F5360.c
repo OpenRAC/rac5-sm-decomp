@@ -24,7 +24,7 @@ extern int func_0001A8(int a);
 extern int func_000200(int a);
 extern int func_0F1378(int a);
 extern int func_089608(char *p, int id, int a, int b, int c);
-extern void func_0B7590(int a, char *p, int b, int c);
+extern void func_0B7590(int mode, const char *text, const char *first_option, const char *second_option);
 extern int func_0B7098(void);
 extern void func_0868C8(int a, unsigned int b, unsigned char c, int d, int e, int f);
 extern void func_0F5310(void);
@@ -36,7 +36,7 @@ void func_0F5360(void)
     case 2:
         func_1372F0();
         func_089608(D_002A8AC0, 0x40B, func_0F1378(func_0001A8(D_002A8B58.q->w24)), func_0F1378(func_000200(D_002A8B58.q->w24)), 0);
-        func_0B7590(1, D_002A8AC0, func_0F1378(0x21A), 0);
+        func_0B7590(1, D_002A8AC0, (const char *)(func_0F1378(0x21A)), 0);
         if (func_0B7098() == 1) {
             D_002A8B58.state = 0;
         }

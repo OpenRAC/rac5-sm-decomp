@@ -2,7 +2,7 @@
 extern int D_001D464C;
 extern int D_001D4654;
 extern char D_001D4658;
-extern void func_0CDD80(int a, int b, int c, int d);
+extern void func_0CDD80(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0CDDB8(int a);
 extern int func_019378(int value);
 extern int func_0B2AC8(void);
@@ -12,7 +12,7 @@ extern int func_0B3198(int a, int b);
 void func_0C0B58(int mode, int arg)
 {
     D_001D464C = mode;
-    func_0CDD80(1, mode, arg, 0);
+    func_0CDD80(1, (const char *)mode, (const char *)arg, 0);
     D_001D4654 = 1;
     D_001D4658 = 0;
     func_0CDDB8(10);

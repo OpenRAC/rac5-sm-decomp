@@ -20,7 +20,7 @@ struct Obj {
     struct Rec *rec;
 };
 
-extern GDE_Sound *func_1282D0(unsigned int signature);
+extern struct GDE_Sound *func_1282D0(unsigned int signature);
 
 int func_1AE218(struct Obj *o)
 {
@@ -29,7 +29,7 @@ int func_1AE218(struct Obj *o)
     if (r->table != 0) {
         r->table = D_0021F414 + r->table;
     }
-    r->handle = func_1282D0(r->key);
+    r->handle = ((GDE_Sound *)func_1282D0(r->key));
     if (r->handle == 0) {
         return 0;
     }

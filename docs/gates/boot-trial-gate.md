@@ -16,7 +16,7 @@ that reason; a Windows checkout without it cannot reproduce the gate.
 
 The current campaign contains 1,136 compiler-produced C objects. Its verified
 catalogue records 1,136 bodies (174,812 compiled bytes plus 2,144 zero alignment
-bytes). Of these, 1,117 reviewed placements supply 168,712 accepted C bytes.
+bytes). Of these, 1,120 reviewed placements supply 169,232 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
@@ -110,7 +110,7 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 1117` and `counted_bytes: 168712`.
+`whole_elf_exact: true`, `counted_matches: 1120` and `counted_bytes: 169232`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,

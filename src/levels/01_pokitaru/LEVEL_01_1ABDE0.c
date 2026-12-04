@@ -3,11 +3,14 @@ extern unsigned int D_00208D00;
 extern unsigned int D_00208D04;
 extern int D_00208CFC;
 extern int D_00297E40;
-extern int func_12A068(unsigned int value);
+extern struct GDE_Sound *func_12A068(unsigned int value);
 
 void func_1ABDE0(void)
 {
     D_00208D00 = (D_00208D00 & 0xF800FFFF) | (D_00297E40 << 16);
     D_00208D04 = (D_00208D04 & 0xF800FFFF) | (D_00297E40 << 16);
-    D_00208CFC = func_12A068(0x9D12A611u);
+    {
+        struct GDE_Sound *resolved_sound = func_12A068(0x9D12A611u);
+        D_00208CFC = (int)resolved_sound;
+    }
 }

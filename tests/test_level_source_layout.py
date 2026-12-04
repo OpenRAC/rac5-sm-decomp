@@ -27,6 +27,37 @@ def twin(module: str, offset: int, symbol: str, size: int = 8) -> dict[str, str]
 
 
 class LevelSourceLayoutTest(unittest.TestCase):
+    def test_pinned_header_rejects_changed_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "body.c"
+            header = source.with_name("shared.h")
+            text = b"void body(void);\n"
+            header.write_bytes(text.replace(b"\n", b"\r\n"))
+            pin = hashlib.sha256(text).hexdigest()
+            entry = f'#include "shared.h" /* sha256: {pin} */\n'.encode()
+            self.assertEqual(layout.pinned_headers(source, entry), {"shared.h": header.read_bytes()})
+            header.write_bytes(b"int body(void);\n")
+            with self.assertRaisesRegex(ValueError, "pinned header differs"):
+                layout.pinned_headers(source, entry)
+
+    def test_pinned_header_can_be_shared_across_module_directories(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            frontend = root / "src/levels/frontend"
+            shared = root / "src/levels/shared"
+            frontend.mkdir(parents=True)
+            shared.mkdir()
+            source = frontend / "FRONTEND_014180.c"
+            text = b"void window_layout(void);\n"
+            (shared / "window_layout.h").write_bytes(text)
+            pin = hashlib.sha256(text).hexdigest()
+            entry = f'#include "window_layout.h" /* sha256: {pin} */\n'.encode()
+            with patch.object(layout, "ROOT", root):
+                self.assertEqual(layout.pinned_headers(source, entry), {"window_layout.h": text})
+                (frontend / "window_layout.h").write_bytes(b"void other_layout(void);\n")
+                with self.assertRaisesRegex(ValueError, "pinned header differs"):
+                    layout.pinned_headers(source, entry)
+
     def test_directories_follow_the_level_names(self) -> None:
         self.assertEqual(layout.MODULE_DIRS["FRONTEND.REL"], "frontend")
         self.assertEqual(layout.MODULE_DIRS["LEVEL_01.REL"], "01_pokitaru")

@@ -139,8 +139,13 @@ a measured word-aligned data block with no independent C reader, the content
 form records the size and SHA-256 instead. The same content proof must cover
 the reference and every placement of the source. In each pinned module the
 identified bytes must match the digest and occur once at an aligned loaded
-data address. The compiler and retail HI16/LO16 checks still apply. Rows backed
-by accepted C may omit the two trailing content fields.
+data address. The compiler and retail HI16/LO16 checks still apply.
+
+The optional anchor columns identify a nearby data symbol used by each
+accepted control. The targets must have the same displacement from their
+anchors in the reference and local modules. The gate checks the compiled
+controls' references to the anchors and the candidate's packed references
+to the target. Rows may omit unused trailing fields.
 
 For either table the candidate object must use the reviewed symbol at
 the associated packed relocation sites. Each control source has one
@@ -186,6 +191,12 @@ complete module hashes still match. The placements name their source; the
 source's own two hashes, its compiler profile and its assembler live once per
 source in `config/levels/body_sources.tsv`, so a body carried by hundreds of
 placements does not repeat them hundreds of times.
+
+If retail placements need different input layouts, thin C sources can
+share the implementation in a local header. The include carries its
+SHA-256 over LF-normalized bytes. The gate checks this pin and copies the
+header into the isolated compiler directory. The source-table digest
+covers the include and its pin, and each layout has its own object pin.
 
 On 20 October 2026 the levels were worked again with a wider queue: 601 bounded
 candidates over the 21 modules, taken from the same
@@ -385,6 +396,7 @@ python3 tools/level_c_gate.py baserom/SCUS_976.15.iso \
   --linker /mnt/c/path/to/ld.exe \
   --extra-cc1 gnu-ee-trial=build/toolchain/gnu-ee-trial/cc1 \
   --extra-cc1 gnu-ee-trial-divpad=build/toolchain/gnu-ee-trial-divpad/cc1 \
+  --extra-cc1 gnu-ee-trial-divpad-division-only=build/toolchain/gnu-ee-trial-divpad-division-only/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-blockmove=build/toolchain/gnu-ee-trial-divpad-blockmove/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-mulfeed=build/toolchain/gnu-ee-trial-divpad-mulfeed/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-loadfeed=build/toolchain/gnu-ee-trial-divpad-loadfeed/cc1 \

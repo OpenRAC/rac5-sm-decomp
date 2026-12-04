@@ -31,7 +31,7 @@ extern int D_0019C9EC;
 extern int D_0019C9F0[8];
 extern int D_001C1768[8];
 extern int func_112BD0(int a);
-extern int func_106E98(int a);
+extern struct GDE_Sound *func_106E98(unsigned int signature);
 
 void func_020970(Obj020970 *o)
 {
@@ -54,7 +54,13 @@ void func_020970(Obj020970 *o)
     s->f4 = 0;
     s->f35 = 1;
     s->f4C = 1.0f;
-    D_0019C9EC = func_106E98(0xE4F93912);
+    {
+        struct GDE_Sound *resolved_sound = func_106E98(0xE4F93912);
+        D_0019C9EC = (int)resolved_sound;
+    }
     for (i = 0; i < 8; i++)
-        D_0019C9F0[i] = func_106E98(D_001C1768[i]);
+        {
+            struct GDE_Sound *resolved_sound = func_106E98(D_001C1768[i]);
+            D_0019C9F0[i] = (int)resolved_sound;
+        }
 }

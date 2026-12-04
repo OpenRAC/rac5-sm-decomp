@@ -38,7 +38,7 @@ extern Group *D_001F7E74;
 
 extern int func_069D08(void *a, Vec3 *out);
 extern void func_07E1D8(Fx *fx);
-extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
+extern struct GDE_Sound *func_1259E0(unsigned int signature);
 extern void func_07E070(Obj *o, Tmpl *t, Fx **slot, int a, int b, int c, int d, int e,
                         float f0, float f1, float f2, float f3);
 extern int func_15FA68(void *p, Vec3 *v);
@@ -67,7 +67,7 @@ void func_1AF630(Obj *o)
     }
     fx = e->fx;
     if (fx == 0) {
-        t = (void *)func_1259E0(0x40077AC9);
+        t = (void *)((struct WAD_FILE_SOUND_BLOCK *)func_1259E0(0x40077AC9));
         if (t)
             func_07E070(o, t, &e->fx, 0, 0, 0, 1, 1, t->a, t->b, t->c, t->d);
         fx = e->fx;

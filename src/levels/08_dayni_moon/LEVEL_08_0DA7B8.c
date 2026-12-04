@@ -22,7 +22,7 @@ extern int func_024EA8(int h, int n);
 extern int func_0DA468(struct Obj0CF810 *o);
 extern void func_024520(char *a, char *buf, int h, int n, int m);
 extern char *func_1439E8(int id);
-extern void func_0E1F10(int a, char *s, char *t, char *u);
+extern void func_0E1F10(int mode, const char *text, const char *first_option, const char *second_option);
 extern unsigned int func_0E1A18(void);
 extern void func_0E1CF0(int a);
 extern void func_0DA5E8(void);

@@ -7,7 +7,7 @@ struct R175C50 {
 };
 
 extern char D_0022A5C0[];
-extern struct R175C50 *func_127EC8(void *a);
+extern struct GDE_Sound *func_127EC8(unsigned int signature);
 
 void func_175C50(void)
 {
@@ -21,7 +21,7 @@ void func_175C50(void)
     lo = 150.0f;
     arr = (void **)D_0022A5C0;
     for (i = 0; i < 12; i++) {
-        r = func_127EC8(arr[i]);
+        r = ((struct R175C50 *)func_127EC8((unsigned int)(arr[i])));
         if (r != 0) {
             r->f18 = hi;
             r->f1C = lo;

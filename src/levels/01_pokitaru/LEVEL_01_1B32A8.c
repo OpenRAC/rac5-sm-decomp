@@ -38,7 +38,7 @@ extern Group *D_00208DD4;
 
 extern int func_06C0A0(void *a, Vec3 *out);
 extern void func_080B38(Fx *fx);
-extern Tmpl *func_12A068(unsigned id);
+extern struct GDE_Sound *func_12A068(unsigned id);
 extern void func_0809D0(Obj *o, Tmpl *t, Fx **slot, int a, int b, int c, int d, int e,
                         float f0, float f1, float f2, float f3);
 extern int func_135E68(void *p, Vec3 *v);
@@ -67,7 +67,7 @@ void func_1B32A8(Obj *o)
     }
     fx = e->fx;
     if (fx == 0) {
-        t = func_12A068(0x40077AC9);
+        t = ((Tmpl *)func_12A068(0x40077AC9));
         if (t)
             func_0809D0(o, t, &e->fx, 0, 0, 0, 1, 1, t->a, t->b, t->c, t->d);
         fx = e->fx;

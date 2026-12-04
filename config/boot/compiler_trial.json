@@ -27,6 +27,7 @@
     "src/boot/CAMERA_CommitToDisplay__Fv.c",
     "src/boot/CAMERA_GetDisplayMatrix__Fv.c",
     "src/boot/CAMERA_Init__Fv.c",
+    "src/boot/CAMERA_PreUpdate__Fv.c",
     "src/boot/CAMERA_SetCurrentCamera__FUi.c",
     "src/boot/CAMERA_SetFov__Ff.c",
     "src/boot/CAMERA_SetSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv.c",
@@ -239,6 +240,7 @@
     "src/boot/PopMatrix__Q34scee3Psp3Gumv.c",
     "src/boot/PushMatrix__Q34scee3Psp3Gumv.c",
     "src/boot/Push__t5Stack2Z19tMEMCARD_STATE_NODEUi8G19tMEMCARD_STATE_NODE.c",
+    "src/boot/Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v.c",
     "src/boot/Quat_ConvertToMatrix__FP7MATRIX4PC4QUAT.c",
     "src/boot/RADCB_allocate_handler.c",
     "src/boot/RADCB_idle_on_callbacks.c",
@@ -402,6 +404,7 @@
     "src/boot/VSync.c",
     "src/boot/VSync2.c",
     "src/boot/WAD_DecompCallback__FPUc.c",
+    "src/boot/WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER.c",
     "src/boot/WAD_FindAssetsByType__F14WAD_ASSET_TYPEP10WAD_HEADER.c",
     "src/boot/WAD_Load__FPCcP10WAD_HEADER.c",
     "src/boot/WAD_Load__FPCcPP10WAD_HEADERPPUc.c",
@@ -1384,6 +1387,31 @@
         "as": []
       }
     },
+    "gnu-ee-trial-static-arg-order": {
+      "id": "rac5-level-gnu-ee-trial-static-arg-order",
+      "provenance": "Pinned GNU EE sources with 0018-rac5-static-argument-order.patch. After reload, two equally ranked, independently ready outgoing SI arguments prefer the one that materializes a static address. Selected per source for the validated Metalis axis update.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0018-rac5-static-argument-order.patch",
+        "sha256_lf": "c61f0b6f7fc077a8133c48428f00dbd6adb9abf58df96316c7ba217f76f44e96"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "3d8f70f56d1a3485cf2e56118535ac9f4a920def126f3d02642018b9adb7e3b0"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-arg-clear": {
       "id": "rac5-level-gnu-ee-trial-arg-clear",
       "provenance": "The pinned GNU EE sources with 0012-rac5-arg-clear-delay.patch. On a one-slot call the backward scan can choose an adjacent argument clear over a self-add of another argument after checking resources and slot eligibility. The rule is selected for the measured Quodrona start-state dispatch.",
@@ -1522,6 +1550,31 @@
         "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
         "cc1": "cc1",
         "cc1_sha256": "21cc2822eed639044da582343742d57afb126c3bab96b4f6107a8037fefbb1b4"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-divpad-division-only": {
+      "id": "rac5-level-gnu-ee-trial-divpad-division-only",
+      "provenance": "The pinned gnu-ee-trial-divpad sources plus the project's division-only patch. The slot constraint and post-delay padding apply to plain single-precision division. Square root and reciprocal square root keep their ordinary slot behavior. The shared record consumer contains two unpadded square roots and a division preceded by two padding words at all seven USA placements. The same rule reproduces the movement-history update in all twenty numbered levels. This route is opt-in and built with tools/compiler/build_gnu_ee.sh.",
+      "status": "measured per source; level bodies only",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0017-rac5-divpad-division-only.patch",
+        "sha256_lf": "a19c2c6606772cb89f0d91d434d07185c9057765d64484cf588bd2ec94103d24"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "77caea64e40d4b8fa8e1e342928f0d4dffbd9caca0cf24f8d3c577a31a720daa"
       },
       "flags": {
         "driver": [

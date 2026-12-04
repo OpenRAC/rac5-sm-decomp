@@ -20,11 +20,11 @@ extern Slot D_0037D6B0[4];
 extern char D_0020A730[];
 
 extern int func_0FA990(int key);
-extern void func_0F9F68(char *p);
+extern void func_0F9F68(void *p);
 extern int func_0EA7A8(int a, int b, int c, int d, int e, int f, int g);
 extern void func_0EA820(Slot *s, int h, char *t);
 extern void func_0EB888(int mode);
-extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
+extern struct GDE_Sound *func_1259E0(unsigned int signature);
 
 void func_13B120(void)
 {
@@ -39,5 +39,5 @@ void func_13B120(void)
         func_0EA820(&D_0037D6B0[i], D_001F61A4, D_0020A730);
     }
     func_0EB888(2);
-    D_001F61AC = (int)func_1259E0(0xE7CB62C6);
+    D_001F61AC = (int)((struct WAD_FILE_SOUND_BLOCK *)func_1259E0(0xE7CB62C6));
 }

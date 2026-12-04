@@ -3,11 +3,14 @@ extern unsigned int D_001F7DA0;
 extern unsigned int D_001F7DA4;
 extern struct WAD_FILE_SOUND_BLOCK *D_001F7D9C;
 extern int D_00283D00;
-extern struct WAD_FILE_SOUND_BLOCK *func_1259E0(unsigned int signature);
+extern struct GDE_Sound *func_1259E0(unsigned int signature);
 
 void func_1A63E0(void)
 {
     D_001F7DA0 = (D_001F7DA0 & 0xF800FFFF) | (D_00283D00 << 16);
     D_001F7DA4 = (D_001F7DA4 & 0xF800FFFF) | (D_00283D00 << 16);
-    D_001F7D9C = func_1259E0(0x9D12A611u);
+    {
+        struct GDE_Sound *resolved_sound = func_1259E0(0x9D12A611u);
+        D_001F7D9C = (struct WAD_FILE_SOUND_BLOCK *)resolved_sound;
+    }
 }

@@ -6,7 +6,7 @@ extern char *func_13E930(int id);
 extern void func_141B48(void *o, int page);
 extern void func_141B60(void *o, int page);
 extern void func_141B90(void *o);
-extern void func_0DC800(int a, int b, char *s, int c);
+extern void func_0DC800(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0DC838(int a);
 extern int func_0DC308(void);
 extern int func_0DC318(void);
@@ -27,7 +27,7 @@ void func_0CCCD8(void *o)
         func_141B60(o, 0x1D);
         return;
     }
-    func_0DC800(1, D_0021A0E4, func_13E930(0x21A), 0);
+    func_0DC800(1, (const char *)D_0021A0E4, func_13E930(0x21A), 0);
     func_0DC838(10);
     sel = func_0DC308();
     if (func_0DC318() && sel == 1) {

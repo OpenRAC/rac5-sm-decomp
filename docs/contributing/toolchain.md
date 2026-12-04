@@ -86,6 +86,11 @@ an unknown or stale entry fails even during a refresh. The gate uses the real
 observed object and digest, and still requires the pinned tools, named import
 identities and complete retail modules. No object bytes are normalized.
 
+The Pokitaru body `LEVEL_01_1B3E10.c` also keeps its native Windows hash.
+The pinned Ps2EeAs run under Wine 10.0 reproduces a separate recorded hash.
+A direct comparison of both objects found differences only in non-loadable
+`.mdebug`; the code, relocations, symbols and headers are identical.
+
 ## The tools
 
 Counts are accepted sources on 21 November 2026.
@@ -98,9 +103,11 @@ Counts are accepted sources on 21 November 2026.
 | `gnu-ee-trial` | 7 boot sources, 2,725 level sources | the `cc1` of OpenRAC/rac2-decomp's compiler recipe at `7fccf735`: the archive with `0000` and [`0007-rac5-gnu-ee-trial.patch`](../../tools/compiler/patches/0007-rac5-gnu-ee-trial.patch) ([trial chain](../compiler/compiler-status.md#a-third-gnu-chain-the-pre-patch-trial-cc1)) | `build_gnu_ee.sh gnu-ee-trial` |
 | `gnu-ee-trial-divpad` | 1,461 level sources | the pinned chain with [`0002`](../../tools/compiler/patches/0002-rac5-div-pad.patch) and [`0003`](../../tools/compiler/patches/0003-rac5-upstream-saves-divpad.patch), which also reverts the ascending-save edit | `build_gnu_ee.sh gnu-ee-trial-divpad` |
 | `gnu-ee-trial-divpad-blockmove` | 250 level sources | `gnu-ee-trial-divpad` with [`0004`](../../tools/compiler/patches/0004-rac5-blockmove-loopcount.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-blockmove` |
+| `gnu-ee-trial-divpad-division-only` | 2 level sources, measured separately | `gnu-ee-trial-divpad` with [`0017`](../../tools/compiler/patches/0017-rac5-divpad-division-only.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-division-only` |
 | `gnu-ee-trial-divpad-mulfeed` | 1 level source, measured separately | `gnu-ee-trial-divpad` with [`0010`](../../tools/compiler/patches/0010-rac5-divpad-mulfeed.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-mulfeed` |
 | `gnu-ee-trial-addu-inplace` | 4 level sources | Pinned GNU EE with [`0016`](../../tools/compiler/patches/0016-rac5-addu-inplace.patch) | `build_gnu_ee.sh gnu-ee-trial-addu-inplace` |
 | `gnu-ee-trial-move-order` | 2 level sources, measured separately | the pinned GNU chain with [`0011`](../../tools/compiler/patches/0011-rac5-gpr-move-order.patch) | `build_gnu_ee.sh gnu-ee-trial-move-order` |
+| `gnu-ee-trial-static-arg-order` | one measured level source | pinned GNU EE with [0018](../../tools/compiler/patches/0018-rac5-static-argument-order.patch), preferring a static address among equally ranked ready SI argument assignments after reload | `build_gnu_ee.sh gnu-ee-trial-static-arg-order` |
 | `gnu-ee-trial-arg-clear` | 1 level source, measured separately | the pinned GNU chain with [`0012`](../../tools/compiler/patches/0012-rac5-arg-clear-delay.patch) | `build_gnu_ee.sh gnu-ee-trial-arg-clear` |
 | `gnu-ee-trial-p2align` | 16 multiplayer level sources | the pinned sources with the assembler alignment probes retained in `auto-host.h` | `build_gnu_ee.sh gnu-ee-trial-p2align` |
 | `gnu-ee-trial-divpad-loadfeed` | 3 level sources, measured separately | `gnu-ee-trial-divpad` with [`0013`](../../tools/compiler/patches/0013-rac5-divpad-loadfeed.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-loadfeed` |
@@ -114,6 +121,8 @@ Counts are accepted sources on 21 November 2026.
 | `prodg2953` | 79 boot sources | SN Systems ProDG for PlayStation 2 3.01 | your own copy |
 | `ps2eeas` (Ps2EeAs 1.8.19.316) | 50 boot and 216 level sources, the assembly baselines | SN Systems ProDG 2.0 | your own copy |
 | SN linker (`ee-ld.exe`) | the gates and the assembly baselines | SN Systems | your own copy |
+
+The division-only selector maps its compiler build path to a fixed prefix. Its GCC pin can be reproduced in different build directories with the same host toolchain.
 
 For the boot gate, `--extra-bin gnu-ee-trial=DIR` takes a directory that holds
 `build/toolchain/sdk991111/xgcc`, `build/toolchain/pinned/cpp` and

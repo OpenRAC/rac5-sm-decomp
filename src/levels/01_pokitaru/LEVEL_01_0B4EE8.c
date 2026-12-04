@@ -6,7 +6,7 @@ extern int D_001FC680[];
 extern int D_001FC698[];
 
 void func_0B5210(int slot, void *arg);
-int func_0CA308(unsigned int slot);
+int func_0CA308(unsigned int value);
 void func_0CA018(unsigned char arg);
 void func_0477C0(void);
 int func_0B6020(int arg);

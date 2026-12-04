@@ -1428,7 +1428,7 @@
       ]
     },
     "src/levels/15_giant_clank_metalis/LEVEL_15_12B008.c": {
-      "source_sha256_lf": "ee1634d1be137961e8d073917f1105600c27c80d48471864eef4f1091f9a811d",
+      "source_sha256_lf": "8953a1ffdeb858762cd80e9ae0ec16ce641f7dbf187d63b38857e99f003e3398",
       "profile": "gnu-ee-trial",
       "as": "ps2eeas",
       "canonical_object_sha256": "e3073d2f1a042a0c1162e26e819fe9d00a9439f80238e77fff092022ecf3a042",
@@ -1903,6 +1903,15 @@
       "alternates": [
         "37539ae2d71607159b2afdf4ee489da387f8908102fbef486994fc79b769009f",
         "a8ea01664987668e72abc888e8535dddbb924bf4a5a484bdc1fecc98e25e86f1"
+      ]
+    },
+    "src/levels/01_pokitaru/LEVEL_01_1B3E10.c": {
+      "source_sha256_lf": "e396dd5353e03ccdaf0aeeb1fcf646cdd868d48ff72a9d54c9071bc10031cfab",
+      "profile": "pinned",
+      "as": "ps2eeas",
+      "canonical_object_sha256": "c951b02a95759030aeae69bf74af02cab795dad468193722885cd6474909b3ff",
+      "alternates": [
+        "3cb88fc0f3c5dbc06004f49677103787ccdea3d33937432acdfc9e5aca40bdb6"
       ]
     }
   }

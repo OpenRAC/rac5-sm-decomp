@@ -14,7 +14,7 @@ extern char D_003EB420[];
 extern char D_002791E8[];
 extern int func_10D720(unsigned int a);
 extern int func_114908(unsigned int a);
-extern int func_13B5A0(unsigned int a);
+extern struct GDE_Sound *func_13B5A0(unsigned int a);
 extern void func_13B540(void *a, void *b, int c);
 
 void func_20D408(void)
@@ -24,7 +24,7 @@ void func_20D408(void)
         D_00252A5C = func_114908((D_002E7040.w_2c << 16) | 0xC00010C1);
     }
     if (D_00252A54 == 0) {
-        D_00252A54 = func_13B5A0(0x7108A363);
+        D_00252A54 = ((int)func_13B5A0(0x7108A363));
         func_13B540(D_003EB420, D_002791E8, 2);
     }
 }

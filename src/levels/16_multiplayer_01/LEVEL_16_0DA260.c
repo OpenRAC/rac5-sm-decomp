@@ -1,4 +1,4 @@
-extern void func_0E6868(char *);
+extern void func_0E6868(void *);
 
 void func_0DA260(char *item, long enabled)
 {

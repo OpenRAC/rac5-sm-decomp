@@ -26,7 +26,7 @@ struct Obj {
     struct Rec *rec;
 };
 
-extern struct WAD_FILE_SOUND_BLOCK *func_107538(unsigned int signature);
+extern struct GDE_Sound *func_107538(unsigned int signature);
 
 int func_16B488(struct Obj *o)
 {
@@ -35,7 +35,7 @@ int func_16B488(struct Obj *o)
     if (r->table != 0) {
         r->table = D_001B5A24 + r->table;
     }
-    r->handle = func_107538(r->key);
+    r->handle = ((struct WAD_FILE_SOUND_BLOCK *)func_107538(r->key));
     if (r->handle == 0) {
         return 0;
     }

@@ -20,7 +20,7 @@ extern int func_1066F0(int a, int b, int c, char *file, int line);
 extern void func_1A2288(void *p);
 extern void func_15F070(void);
 extern void func_0E7358(int index);
-extern int func_11FB68(unsigned int key);
+extern struct GDE_Sound *func_11FB68(unsigned int key);
 
 void func_15F0A0(Obj *o)
 {
@@ -53,5 +53,8 @@ void func_15F0A0(Obj *o)
     func_1A2288(D_001D8B58);
     func_15F070();
     func_0E7358(0x1B);
-    D_0035FF50 = func_11FB68(0x928266F2);
+    {
+        struct GDE_Sound *resolved_sound = func_11FB68(0x928266F2);
+        D_0035FF50 = (int)resolved_sound;
+    }
 }

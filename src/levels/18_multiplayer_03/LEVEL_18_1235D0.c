@@ -26,7 +26,7 @@ extern long long func_0783B0(void);
 extern void func_0C5400(int a);
 extern unsigned int func_0C5128(void);
 extern char *func_10DFE0(int id);
-extern void func_0C5620(int a, int b, int c, int d);
+extern void func_0C5620(int mode, const char *text, const char *first_option, const char *second_option);
 extern unsigned int func_078F38(int value);
 extern int func_0A8430(void *p);
 extern int func_0A40A8(int index);
@@ -54,7 +54,7 @@ void func_1235D0(void)
         return;
     }
     if (func_0783B0() == 0) {
-        func_0C5620(2, (int)func_10DFE0(0x326), (int)func_10DFE0(0x218), 0);
+        func_0C5620(2, (const char *)((int)func_10DFE0(0x326)), (const char *)((int)func_10DFE0(0x218)), 0);
         return;
     }
     pressed = func_078F38(0x6B10);

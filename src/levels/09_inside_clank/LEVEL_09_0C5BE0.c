@@ -6,7 +6,7 @@ extern int sprintf(char *buf, const char *fmt, ...);
 extern void func_12E610(struct Obj *p);
 extern char *func_12B448(int id);
 extern int func_12C6B8(void);
-extern void func_0D4200(int a, char *text, char *title, int c);
+extern void func_0D4200(int mode, const char *text, const char *first_option, const char *second_option);
 extern void func_0D4238(int a);
 
 void func_0C5BE0(struct Obj *p)

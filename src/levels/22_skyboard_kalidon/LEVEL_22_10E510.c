@@ -10,19 +10,19 @@ typedef struct {
 } Pair;
 
 extern Pair D_002E7240;
-extern Obj *func_100C58(unsigned int value);
+extern struct GDE_Sound *func_100C58(unsigned int value);
 
 void func_10E510(void)
 {
     Obj *a;
     Obj *b;
 
-    a = func_100C58(0x4B853E31u);
+    a = ((Obj *)func_100C58(0x4B853E31u));
     D_002E7240.second = a;
     if (a != 0) {
         a->f1C = 50.0f;
     }
-    b = func_100C58(0x243F987Bu);
+    b = ((Obj *)func_100C58(0x243F987Bu));
     D_002E7240.first = b;
     if (b != 0) {
         b->f1C = 50.0f;
