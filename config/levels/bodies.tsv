@@ -84682,3 +84682,9 @@ LEVEL_23.REL	0x0E3BD8	32796	src/levels/23_skyboard_challax/LEVEL_23_0E3BD8.c
 LEVEL_24.REL	0x0E8900	32796	src/levels/24_treehouse/LEVEL_24_0E8900.c
 LEVEL_01.REL	0x0F0CF0	32796	src/levels/01_pokitaru/LEVEL_01_0F0CF0.c
 LEVEL_21.REL	0x0C3AB0	32796	src/levels/15_giant_clank_metalis/LEVEL_15_0C3AB0.c
+LEVEL_15.REL	0x0D4F30	140	src/levels/15_giant_clank_metalis/LEVEL_15_0D4F30.c
+LEVEL_15.REL	0x0EE2E0	76	src/levels/15_giant_clank_metalis/LEVEL_15_0EE2E0.c
+LEVEL_15.REL	0x140EF0	484	src/levels/15_giant_clank_metalis/LEVEL_15_140EF0.c
+LEVEL_21.REL	0x0D4F30	140	src/levels/15_giant_clank_metalis/LEVEL_15_0D4F30.c
+LEVEL_21.REL	0x0EE2E0	76	src/levels/15_giant_clank_metalis/LEVEL_15_0EE2E0.c
+LEVEL_21.REL	0x140EF0	484	src/levels/15_giant_clank_metalis/LEVEL_15_140EF0.c
