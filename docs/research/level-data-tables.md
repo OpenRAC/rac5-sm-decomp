@@ -114,12 +114,24 @@ For example, the `Acidbomb` descriptor at `0x21AE00` points to activation at
 `0x1366F0`, deactivation at `0x136708`, update at `0x136740` and level setup
 at `0x137C80`. These names describe the observed call sites.
 
-The same registry and binding checks found 2,252 verified records across
-19 USA RELs covering 604 distinct class names. The activation, deactivation
-and level-setup dispatch paths were corroborated in all 19 modules. In
-`LEVEL_16.REL`, the loader's extent includes one record at `0x1D0638` with
-a key that differs from the computed CRC for its descriptor name. Leave
-that record unlabelled pending further evidence.
+[`tools/level_class_callbacks.py`](../../tools/level_class_callbacks.py) records
+every verified record in
+[`config/levels/class_callbacks.tsv`](../../config/levels/class_callbacks.tsv).
+A record is kept only when its key equals the CRC32 of the uppercase name its
+descriptor reaches, so `--check` can verify each row without the disc. It
+lists 2,254 records in 20 USA RELs covering 605 distinct class names, with
+7,932 callback fields at 7,889 distinct entry points. Besides the 2,252
+records in the 19 numbered level registries, the multiplayer lobby
+`LEVEL_20.REL` holds two at `0x131570`: `NetworkedRatchet` and
+`WhatsInTheBox`. The frontend has none. The activation, deactivation and
+level-setup dispatch paths were corroborated in the 19 numbered levels. In
+`LEVEL_16.REL`, the loader's extent includes one record at `0x1D0638` with a
+key that differs from the computed CRC for its descriptor name; the table
+leaves it out.
+
+A callback row names an entry point by the class and the role of the
+descriptor field that points to it. It does not establish the function's
+extent, and a few entry points serve several classes.
 
 ## Not carried over
 
