@@ -4755,3 +4755,11 @@ float argument across that call. The accepted registration functions corroborate
 the callback prototype. Each module names its own callback and next update routine.
 The latter's LEVEL_19 body has a different extent, so its entry and arguments
 were checked independently of the other twelve modules.
+
+### USA Metalis settings coefficients
+
+The existing GNU EE division load-feed profile reproduces the complete
+152-byte body in LEVEL_15 and LEVEL_21. The two reciprocal calculations and
+the product and difference stores retain their original order. The caller
+declarations, direct entries and relocation-free bodies were checked
+before promotion. [The shared settings helper](../../src/levels/15_giant_clank_metalis/LEVEL_15_1203D8.c).

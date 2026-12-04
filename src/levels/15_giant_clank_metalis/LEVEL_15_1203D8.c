@@ -1,14 +1,4 @@
-/*
- * Binds the settings and derives the scale, reciprocal and product
- * coefficients.
- *
- * USA LEVEL_15 and LEVEL_21 at 0x1203D8. pinned with gnu-ee-trial (-quiet -O2
- * -G0) linked 144 of 152 body bytes at each placement, with 30 differing
- * words and the first at +0x20.
- *
- * Reopen with a qualified schedule that contributes one padding word before
- * each of the two divisions while preserving the aligned operations.
- */
+/* Bind the settings and derive the scale, reciprocal and product coefficients. */
 typedef struct {
     char pad_00[0x2C];
     float scale;

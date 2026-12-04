@@ -3429,7 +3429,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_120070	function	568	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_1202A8	function	132	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1202A8.c		
 15_giant_clank_metalis	LEVEL_15_120330	function	164	2	2	2	2	1	src/levels/15_giant_clank_metalis/LEVEL_15_120330.c		
-15_giant_clank_metalis	LEVEL_15_1203D8	function	152	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_1203D8	function	152	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1203D8.c		
 15_giant_clank_metalis	LEVEL_15_120490	function	1520	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_120A80	function	40	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_120A80.c		
 15_giant_clank_metalis	LEVEL_15_120AA8	function	1772	1	0	1	0	1			
