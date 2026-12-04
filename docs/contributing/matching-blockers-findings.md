@@ -4745,3 +4745,13 @@ keeps the three guards, the first call's float input and the six subsequent
 updates in the same order. The small module sources name their own data
 and function addresses. The packed relocation sites, direct entries and
 fifteen accepted caller declarations were checked for the five placements.
+
+### USA callback registration relay
+
+The pinned GNU EE compiler and SN ld reproduce all 72 bytes at the
+thirteen pointer-table entries. [The shared relay](../../src/levels/shared/registered_update.h) registers
+the local callback with key 1 and preserves the object pointer and original
+float argument across that call. The accepted registration functions corroborate
+the callback prototype. Each module names its own callback and next update routine.
+The latter's LEVEL_19 body has a different extent, so its entry and arguments
+were checked independently of the other twelve modules.
