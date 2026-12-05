@@ -1,4 +1,3 @@
-/* Update the object's animation matrix and its attached effects. */
 typedef struct Actor Actor;
 typedef struct AnimatedMatrix AnimatedMatrix;
 
@@ -54,14 +53,3 @@ extern void func_1E5E58(ActorState *state, Actor *actor);
 extern void func_1F0B48(EffectBlend *blend, AnimatedMatrix *matrix, Actor *actor,
                         float ratio, float height);
 extern void func_1E7190(ModeEffect *effect, Actor *actor, EffectPreset *preset);
-
-void func_1675E8(Actor *actor)
-{
-    ActorState *state = actor->state;
-
-    func_032890(state, actor, state->matrix, &state->rotation_velocity, D_00244A38);
-    func_1E5E58(state, actor);
-    func_1F0B48(&state->blend, state->matrix, actor,
-                D_0024F950.blend_weight / D_0024F950.reference_weight, actor->height);
-    func_1E7190(&state->mode_effect, actor, &D_00244AA0);
-}

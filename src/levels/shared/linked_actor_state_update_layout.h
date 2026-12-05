@@ -1,8 +1,3 @@
-/* USA LEVEL_04:0x165F70 and LEVEL_08:0x16CD00, 176 bytes each.
- * The +0xDC callback applies the private actor state to the linked actor.
- * Names in this attempt carry the Metalis addresses. Dayni Moon requires
- * reviewed local bindings. The pinned links are pending WSL transport.
- */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -64,15 +59,3 @@ extern void func_1F0B48(void *blend, LinkedTransform *linked, Actor *actor,
                        float ratio, float height);
 extern void func_1E1530(State *state, Actor *actor, char *params, int index);
 extern void func_1E2520(State *state, Actor *actor);
-
-void func_165F70(Actor *actor)
-{
-    State *state = actor->state;
-
-    func_1E7190(&state->effect, (int)actor, &D_002444F0);
-    func_032890(state, (int)actor, state->linked, &state->velocity, D_00244488);
-    func_1F0B48(state->blend, state->linked, actor,
-                D_0024F950.amount / D_0024F950.duration, actor->y);
-    func_1E1530(state, actor, D_00237D50, 0);
-    func_1E2520(state, actor);
-}

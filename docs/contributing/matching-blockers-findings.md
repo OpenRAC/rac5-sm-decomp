@@ -5056,3 +5056,33 @@ The relocated address is stored at offset 0xDC in the actor descriptor
 in each registration path. Both families keep their individual local
 calls and data symbols. The full scans found no boot copy of these five
 bodies.
+
+
+### Actor descriptor update registrations
+
+Each of these callbacks has a closed interval and a measured entry.
+For entries without a direct call or full-width pointer relocation,
+the relocated address reaches the update field at descriptor offset
+0xDC. Both the address register and the descriptor base remain live
+through the store. The local calls were compared across the observed
+placements before linking the shared bodies.
+
+The [shadow transform update](../../src/levels/01_pokitaru/LEVEL_01_19FA20.c) reproduces eight
+420-byte placements with the pinned block-move profile. Its row table
+bindings retain the transform at offset eight.
+
+Four callbacks shared by Metalis and Dayni Moon reproduce
+[one-time initialization](../../src/levels/04_metalis/LEVEL_04_164CD8.c) at 68 bytes,
+[linked actor state](../../src/levels/04_metalis/LEVEL_04_165F70.c) and
+[effect state](../../src/levels/04_metalis/LEVEL_04_17CA90.c) at 176 bytes each,
+and the [animation matrix update](../../src/levels/04_metalis/LEVEL_04_1675E8.c) at 152 bytes.
+The [joint update](../../src/levels/06_challax/LEVEL_06_199748.c) reproduces two 480-byte
+placements, and the [multiplayer setup](../../src/levels/16_multiplayer_01/LEVEL_16_171A90.c)
+reproduces two 172-byte placements.
+
+The [Clank effect window](../../src/levels/09_inside_clank/LEVEL_09_1A0468.c) reproduces 368 bytes
+with separate position temporaries and the measured preset store order.
+The [attached actor callback](../../src/levels/10_quodrona/LEVEL_10_1AAE30.c) reproduces 52
+bytes using the observed state test and the existing floating-point
+callee return declaration. The scans found no boot copies of these
+nine bodies.
