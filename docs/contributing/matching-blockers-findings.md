@@ -2256,10 +2256,11 @@ without match credit:
   at byte 12; retail keeps an additional boolean transfer. Wide-return and
   local-result forms and five qualified `cc1` routes did not reproduce it.
 - Twenty table setters (for example,
-  [`LEVEL_01:0x0CB260`](../../nonmatching/levels/LEVEL_01_0CB260.c)) link 48
-  bytes but first differ at byte 6 in stride, count and address registers.
-  The retained C models the entry pointer left in the retail result
-  register; typed records and five qualified `cc1` routes did not match.
+  [`LEVEL_01:0x0CB260`](../../src/levels/01_pokitaru/LEVEL_01_0CB260.c))
+  initially linked to 48 bytes with register differences. At these
+  call sites the result register is overwritten immediately after
+  return. The void signature and record layout now reproduce all
+  twenty placements with the pinned compiler.
 - Two floating-point condition bodies (for example,
   [`LEVEL_22:0x0571F8`](../../src/levels/22_skyboard_kalidon/LEVEL_22_0571F8.c) (accepted 14 November 2026)) link 44
   bytes against 48 retail bytes and first differ at byte 4. Retail has a
@@ -5114,3 +5115,20 @@ at fourteen placements. The measured float temporary lifetimes preserve
 the absolute-difference and addition order before the stores. The
 [complex rotation attempt](../../nonmatching/levels/LEVEL_24_0FC988.c)
 retains its measured 168-byte size and differing pointer sequence.
+
+
+### Display record setter and short helper measurements
+
+The [display record setter](../../src/levels/01_pokitaru/LEVEL_01_0CB260.c) reproduces 48
+bytes at twenty USA placements. Each direct caller overwrites the
+result register immediately after the delay slot. The void signature
+follows that observed use. The count and record-table references are
+bound in each module, and the identical LEVEL_15 and LEVEL_21
+placements use the same source and object.
+
+The [midpoint copy](../../nonmatching/levels/LEVEL_05_17E828.c) now
+links to all 92 bytes with two differing words in the final stores.
+The [packed-action helper](../../nonmatching/levels/LEVEL_03_030ED0.c)
+uses the four-byte argument type of the known callee and records the
+remaining instruction differences around the argument copy and the
+shared return.
