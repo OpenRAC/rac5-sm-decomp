@@ -670,6 +670,8 @@ terminator both fall in the section's text region.
 | `0x0A83` through `0x0A87` | Autosave failure, failed save retry, cancel confirmation, create retry, and format retry. |
 | `0x0A88`, `0x0A89`, `0x0A8A` | Insufficient space, corrupt-save deletion, and deletion retry. |
 
+The [front-end state machine](../../src/levels/frontend/FRONTEND_019860.c) at `0x019860` drives the boot checks and the save-game dialogs with these keys. `0x0A54` is the autosave notice shown once on the first visit. `0x032D` reports a missing controller in port 1. `0x0A6C`, `0x0A56`, `0x0A55` and `0x0A8D` are the boot card check, its no-card and insufficient-space prompts and its card error. `0x02F4` is the title-screen prompt, and `0x024F` confirms a new game from the main menu. The new-game save path uses `0x0A19`, `0x0A1A`, `0x0A1B`, `0x0A1C` and `0x06E6`. In the USA PS2 file, `0x0A19`, `0x0A1A`, `0x0A1C` and `0x06E6` still carry the handheld version's storage wording. The format, create-save, formatting, creating and not-enough-space prompts of that path are English strings kept in the module itself rather than localization keys.
+
 The routine at frontend offset `0x186C0` formats the insufficient-space
 message with two numeric arguments. The one at `0x17DF8` chooses between
 the two continue-without-saving keys and publishes its format buffer.

@@ -117,7 +117,7 @@ frontend	FRONTEND_019688	function	44	2	2	2	2	1	src/levels/frontend/FRONTEND_0196
 frontend	FRONTEND_0196E8	function	88	1	1	1	1	1	src/levels/frontend/FRONTEND_0196E8.c		
 frontend	FRONTEND_019788	function	112	1	1	1	1	1	src/levels/frontend/FRONTEND_019788.c		
 frontend	FRONTEND_019830	function	44	1	1	1	1	1	src/levels/frontend/FRONTEND_019830.c		
-frontend	FRONTEND_019860	function	6392	1	0	1	0	1			
+frontend	FRONTEND_019860	function	6392	1	1	1	1	1	src/levels/frontend/FRONTEND_019860.c		
 frontend	FRONTEND_01B158	function	228	1	1	1	1	1	src/levels/frontend/FRONTEND_01B158.c		
 frontend	FRONTEND_01B240	function	236	1	1	1	1	1	src/levels/frontend/FRONTEND_01B240.c		
 frontend	FRONTEND_01B368	function	68	4	4	4	4	1	src/levels/frontend/FRONTEND_01B368.c		

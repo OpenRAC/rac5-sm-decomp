@@ -13,7 +13,7 @@ extern void func_128AB8(void);
 extern void func_12B1E0(int *p, int a);
 extern void func_128B10(int a);
 extern void func_025998(void);
-extern int func_128C80(int a);
+extern int func_128C80(int a, int unused);
 extern int func_128890(void);
 extern void func_025320(void);
 extern int func_025570(void);
@@ -34,7 +34,7 @@ void func_0C26C0(int *p)
         func_128B10(1);
     } else {
         func_025998();
-        ((int (*)(int, int))func_128C80)(0, 1);
+        func_128C80(0, 1);
         D_001C009C = 0;
         func_128890();
         func_025320();

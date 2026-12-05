@@ -1,7 +1,7 @@
 extern int D_00032814;
 extern int MEMCARD_SetMultiplayerSave__Fb(int);
 
-int func_020B40(int a)
+int func_020B40(int a, int unused)
 {
     int *p = (int *)D_00032814;
 

@@ -3,7 +3,7 @@ extern char D_00120000[];
 
 int func_00AC90(void *);
 
-void func_00ABD8(int a)
+int func_00ABD8(int a)
 {
-    func_00AC90(&D_00120000[0x30C8 + a * 0x18]);
+    return func_00AC90(&D_00120000[0x30C8 + a * 0x18]);
 }

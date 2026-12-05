@@ -8,7 +8,7 @@ extern void func_0140E0(int mode, const char *text, const char *first_option, co
 extern void func_014118(int a);
 extern int func_020668(void);
 extern int func_021188(void);
-extern void func_020750(void);
+extern int func_020750(void);
 extern int func_0158B0(void);
 extern int func_001B40(int a0, int a1);
 extern int func_0145C8(int index);
