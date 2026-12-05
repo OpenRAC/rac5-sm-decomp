@@ -4906,3 +4906,19 @@ The [pose update](../../src/levels/15_giant_clank_metalis/LEVEL_15_134680.c) rev
 arguments for the local blend call before updating the selected entry.
 Both bodies reproduce their full Metalis placements in LEVEL_15 and
 LEVEL_21. The exhaustive address search found no additional USA occurrence.
+
+
+### Two-record loop and Quodrona pose call
+
+The [two-record update](../../src/levels/01_pokitaru/LEVEL_01_1D1448.c) uses the same states and callbacks
+as the accepted Pokitaru three-record control. Its activity field follows
+the second 0x68-byte record and its setup call carries count three. The
+full USA search found four further multiplayer entries beyond the initial
+thirteen. Each has a relocated call, a closed 188-byte extent and no
+overlap with accepted C. All seventeen link exactly with the pinned tools.
+
+The [alternate Quodrona pose call](../../src/levels/10_quodrona/LEVEL_10_1730A0.c) passes the incoming
+interpolation floats in reverse order and uses the local six-argument
+blend entry. It retains the accepted table update and pose store order.
+The move-order profile links the complete 136-byte body at its only USA
+placement.
