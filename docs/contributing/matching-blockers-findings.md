@@ -5132,3 +5132,7 @@ The [packed-action helper](../../nonmatching/levels/LEVEL_03_030ED0.c)
 uses the four-byte argument type of the known callee and records the
 remaining instruction differences around the argument copy and the
 shared return.
+
+### Hero per-frame state update
+
+The retained [LEVEL_01 attempt](../../nonmatching/levels/LEVEL_01_042078.c) rebuilds the whole 21,792-byte state switch (79 cases) in plain C. With the `gnu-ee-trial-divpad` compiler and the `r5900-mfc1` assembler it links 21,808 bytes; 61 of the 66 jump-table regions, prologue included, are exact and 5,269 of 5,448 region words match. Three of the five remaining regions depend on the assembler: case 35 needs the 64-bit mask `~(1 << 37)` in four instructions where the pinned GNU assembler emits seven (the SN assembler emits four but moves the square-root padding elsewhere), case 58 differs in one branch target around a hazard `nop`, and case 59 gains one loop-alignment `nop` after case 35. Cases 75 and 78 still schedule the table loads at `D_0020E3E0` ahead of the hero stores. Useful shapes found along the way: hold a copy source pointer in an `int` to keep load/store program order against a local buffer, materialise byte flags through a `long` temporary, and declare zero floats locally where they are first stored.
