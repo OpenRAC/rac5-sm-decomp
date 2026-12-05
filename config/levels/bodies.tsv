@@ -84837,3 +84837,10 @@ LEVEL_17.REL	0x1734C8	964	src/levels/17_multiplayer_02/LEVEL_17_1734C8.c
 LEVEL_18.REL	0x1804B8	964	src/levels/18_multiplayer_03/LEVEL_18_1804B8.c
 LEVEL_19.REL	0x17CB18	964	src/levels/19_multiplayer_04/LEVEL_19_17CB18.c
 LEVEL_09.REL	0x15F4C8	768	src/levels/09_inside_clank/LEVEL_09_15F4C8.c
+LEVEL_02.REL	0x16A910	388	src/levels/02_rykan_v/LEVEL_02_16A910.c
+LEVEL_02.REL	0x1D4C30	456	src/levels/02_rykan_v/LEVEL_02_1D4C30.c
+LEVEL_16.REL	0x03AB90	920	src/levels/16_multiplayer_01/LEVEL_16_03AB90.c
+LEVEL_17.REL	0x03A3F0	920	src/levels/17_multiplayer_02/LEVEL_17_03A3F0.c
+LEVEL_18.REL	0x0393D0	920	src/levels/18_multiplayer_03/LEVEL_18_0393D0.c
+LEVEL_19.REL	0x039E20	920	src/levels/19_multiplayer_04/LEVEL_19_039E20.c
+LEVEL_20.REL	0x034CB0	920	src/levels/20_multiplayer_lobby/LEVEL_20_034CB0.c

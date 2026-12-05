@@ -1,7 +1,8 @@
-/* USA LEVEL_06.REL:0x17FB18, 508-byte candidate (22 November 2026).
- * Measured gnu-ee-trial-divpad: 3 differing words; first difference at 0x2C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_06.REL:0x17FB18, 508-byte function.
+ * Isolated link with gnu-ee-trial-divpad: 508/508 bytes, 3 differing words,
+ * first difference at +0x84.
+ * Reopen: Recover the two floating-point load lifetimes around the first anchor X
+ * update: the retained C keeps the operands in the opposite registers.
  */
 typedef struct V3 { float x; float y; float z; } V3;
 
