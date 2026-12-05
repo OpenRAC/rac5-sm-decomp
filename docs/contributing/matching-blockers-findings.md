@@ -4890,3 +4890,19 @@ compare the older and newer SN links against the same retail extent.
 - [LEVEL_08_1AC5D8_accepted_control](../../nonmatching/levels/alternatives/LEVEL_08_1AC5D8_accepted_control.c) has 53 differing words (previously 99), with 412 linked bytes against 408 retail bytes.
 - [LEVEL_07_1B7600_accepted_control](../../nonmatching/levels/alternatives/LEVEL_07_1B7600_accepted_control.c) has 15 differing words (previously 19), with 284 linked bytes against 284 retail bytes.
 - [LEVEL_01_1A4C08_accepted_control](../../nonmatching/levels/alternatives/LEVEL_01_1A4C08_accepted_control.c) has 2 differing words (previously 72), with 320 linked bytes against 320 retail bytes.
+
+
+### Attached-object and Metalis control variants
+
+The [attached-object update](../../src/levels/19_multiplayer_04/LEVEL_19_155138.c) reuses the target probe
+from its [adjacent accepted handler](../../src/levels/19_multiplayer_04/LEVEL_19_155398.c).
+The probe records the nonzero field at 0x59C before choosing the next
+state. The existing Dayni Moon control supplies the shared collision proxy
+updates. The USA multiplayer body links exactly at 604 bytes.
+
+The [alternate Metalis collision query](../../src/levels/15_giant_clank_metalis/LEVEL_15_100158.c)
+uses the separately bound mesh and the matrix at member minus 0x180.
+The [pose update](../../src/levels/15_giant_clank_metalis/LEVEL_15_134680.c) reverses the two incoming floating-point
+arguments for the local blend call before updating the selected entry.
+Both bodies reproduce their full Metalis placements in LEVEL_15 and
+LEVEL_21. The exhaustive address search found no additional USA occurrence.

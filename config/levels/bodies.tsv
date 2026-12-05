@@ -84784,3 +84784,8 @@ LEVEL_17.REL	0x089AB0	484	src/levels/17_multiplayer_02/ENGINE/draw/LEVEL_17_089A
 LEVEL_18.REL	0x0889B8	484	src/levels/18_multiplayer_03/ENGINE/draw/LEVEL_18_0889B8.c
 LEVEL_19.REL	0x089520	484	src/levels/19_multiplayer_04/ENGINE/draw/LEVEL_19_089520.c
 LEVEL_20.REL	0x076810	484	src/levels/20_multiplayer_lobby/ENGINE/draw/LEVEL_20_076810.c
+LEVEL_19.REL	0x155138	604	src/levels/19_multiplayer_04/LEVEL_19_155138.c
+LEVEL_15.REL	0x100158	320	src/levels/15_giant_clank_metalis/LEVEL_15_100158.c
+LEVEL_21.REL	0x100158	320	src/levels/15_giant_clank_metalis/LEVEL_15_100158.c
+LEVEL_15.REL	0x134680	152	src/levels/15_giant_clank_metalis/LEVEL_15_134680.c
+LEVEL_21.REL	0x134680	152	src/levels/15_giant_clank_metalis/LEVEL_15_134680.c

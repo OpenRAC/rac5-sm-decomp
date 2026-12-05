@@ -3231,7 +3231,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_0FFDB8	function	240	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS_Enemy/LEVEL_15_0FFDB8.c		MOBYS/GCS/GCS_Enemy.cpp
 15_giant_clank_metalis	LEVEL_15_0FFF00	function	372	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_100078	function	220	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_100078.c		
-15_giant_clank_metalis	LEVEL_15_100158	function	320	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_100158	function	320	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_100158.c		
 15_giant_clank_metalis	LEVEL_15_100298	function	408	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_100430	function	244	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_100430.c		
 15_giant_clank_metalis	LEVEL_15_100528	function	360	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_100528.c		
@@ -3561,7 +3561,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_133E90	function	1340	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_134500	function	232	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS_Ship/GCS_Ship/LEVEL_15_134500.c		MOBYS/GCS_Ship/GCS_Ship.cpp
 15_giant_clank_metalis	LEVEL_15_1345F8	function	132	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1345F8.c		
-15_giant_clank_metalis	LEVEL_15_134680	function	152	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_134680	function	152	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_134680.c		
 15_giant_clank_metalis	LEVEL_15_134718	function	68	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_134718.c		
 15_giant_clank_metalis	LEVEL_15_134760	function	80	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_134760.c		
 15_giant_clank_metalis	LEVEL_15_1347B0	function	60	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1347B0.c		
@@ -4226,7 +4226,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 19_multiplayer_04	LEVEL_19_1548F0	function	412	1	1	1	1	1	src/levels/19_multiplayer_04/LEVEL_19_1548F0.c		
 19_multiplayer_04	LEVEL_19_154A90	function	1048	1	0	1	0	1			
 19_multiplayer_04	LEVEL_19_154EA8	function	656	1	0	1	0	1			
-19_multiplayer_04	LEVEL_19_155138	function	604	1	0	1	0	1			
+19_multiplayer_04	LEVEL_19_155138	function	604	1	1	1	1	1	src/levels/19_multiplayer_04/LEVEL_19_155138.c		
 19_multiplayer_04	LEVEL_19_155398	function	556	1	1	1	1	1	src/levels/19_multiplayer_04/LEVEL_19_155398.c		
 19_multiplayer_04	LEVEL_19_1555C8	function	248	1	0	1	0	1			
 19_multiplayer_04	LEVEL_19_1556C0	function	1220	1	0	1	0	1			
