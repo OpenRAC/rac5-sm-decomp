@@ -4794,3 +4794,19 @@ wrapper also produces the instruction order in these callbacks. The
 Flamethrower loop clears the visited slot after the guard, which preserves
 the retail store on the null-particle path. Plain statement order in the
 retained source had left two instructions out of order.
+
+### MicroBotSurvival and MobyIce deactivation
+
+The class registry identifies the entry points for
+[MicroBotSurvival](../../src/levels/04_metalis/LEVEL_04_198F78.c) and
+[MobyIce](../../src/levels/01_pokitaru/LEVEL_01_192560.c). The pinned compiler
+and assembler reproduce three and 13 complete USA placements respectively.
+Every entry is backed by a relocated descriptor pointer. Both bodies
+have closed control flow, no external interior targets and no USA boot twin.
+
+MicroBotSurvival clears two particle slots and resets its state word. The
+second slot has its own statement scope, preserving the original cleanup
+branch layout. MobyIce unlinks a linked record or calls the target class
+handler with the owner as the last argument. In its unlink path, forming
+the embedded node pointer inside the guard preserves the separate record
+and link lifetimes. The retained form had ten differing instructions.
