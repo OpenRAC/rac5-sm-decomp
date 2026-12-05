@@ -5033,3 +5033,26 @@ The [particle cache-key wrapper](../../src/levels/01_pokitaru/LEVEL_01_06E420.c)
 address at offset +0x60, and the two cache helpers retain their respective
 placement-local bindings. The complete searches found no boot copies
 of these five bodies.
+
+
+### Collision query and registered update callbacks
+
+The [mesh contact query](../../src/levels/01_pokitaru/LEVEL_01_020CE0.c) reproduces the closed
+208-byte body at twenty USA placements. Both local callees were checked
+at every placement. The identical LEVEL_15 and LEVEL_21 placements share
+a source and object.
+
+The [particle loop](../../src/levels/01_pokitaru/LEVEL_01_075DA8.c) and the
+[timed particle update](../../src/levels/01_pokitaru/LEVEL_01_0768A0.c) reproduce 84 and 156
+bytes respectively at thirteen placements each. Their relocated high and
+low address instructions pass the callback in the seventh argument of
+the descriptor builder, which stores it in the fourth word of the
+descriptor.
+
+The [attachment effect callback](../../src/levels/04_metalis/LEVEL_04_197F80.c) and the
+[radius query callback](../../src/levels/04_metalis/LEVEL_04_1C8940.c) reproduce 496 bytes
+at two placements and 248 bytes at three placements, respectively.
+The relocated address is stored at offset 0xDC in the actor descriptor
+in each registration path. Both families keep their individual local
+calls and data symbols. The full scans found no boot copy of these five
+bodies.
