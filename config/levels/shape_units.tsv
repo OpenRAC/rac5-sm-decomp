@@ -911,7 +911,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 03_kalidon	LEVEL_03_162B90	function	448	1	0	1	0	1			
 03_kalidon	LEVEL_03_162D80	function	48	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_162D80.c		
 03_kalidon	LEVEL_03_162E08	function	740	1	0	1	0	1			
-03_kalidon	LEVEL_03_1630F0	function	164	1	0	1	0	1			
+03_kalidon	LEVEL_03_1630F0	function	164	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_1630F0.c		
 03_kalidon	LEVEL_03_163198	function	976	1	0	1	0	1			
 03_kalidon	LEVEL_03_163568	function	236	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_163568.c		
 03_kalidon	LEVEL_03_163710	function	776	1	0	1	0	1			
@@ -2860,7 +2860,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_1A74E8	function	80	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1A74E8.c		
 10_quodrona	LEVEL_10_1A8550	function	108	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1A8550.c		
 10_quodrona	LEVEL_10_1A85C0	function	204	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1A85C0.c		
-10_quodrona	LEVEL_10_1A8690	function	160	1	0	1	0	1			
+10_quodrona	LEVEL_10_1A8690	function	160	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1A8690.c		
 10_quodrona	LEVEL_10_1A8730	function	212	1	0	1	0	1			
 10_quodrona	LEVEL_10_1A8804	function	16	1	0	1	0	1			
 10_quodrona	LEVEL_10_1A8814	function	20	1	0	1	0	1			

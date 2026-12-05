@@ -4822,3 +4822,18 @@ relocated activation entry and the accepted implementations of the slot
 check and sound fixup establish the call roles. Both 332-byte placements
 in LEVEL_16 and LEVEL_19 reproduce exactly under the pinned toolchain.
 The bounded code search found no additional USA copy or boot counterpart.
+
+### Cleanup body variants across object classes
+
+The [Drone01Shot deactivation callback](../../src/levels/03_kalidon/LEVEL_03_1630F0.c)
+uses the same particle-release protocol as the accepted
+[AgentsLaser callback](../../src/levels/01_pokitaru/LEVEL_01_1413E8.c).
+Its five-slot list starts immediately after the first particle slot. The
+retained scalar cleanup omitted twelve bytes. Reusing the verified helper
+and changing the slot stride reproduces all 164 bytes.
+
+The [RatchetCloneBlaster deactivation callback](../../src/levels/10_quodrona/LEVEL_10_1A8690.c)
+has the same field accesses and call order as the accepted
+[RatchetCloneWrench callback](../../src/levels/10_quodrona/LEVEL_10_1AA518.c).
+Its two effect calls use 0.2 and group 0x20. Both new bodies have verified
+class registry entries, exact pinned links and one USA placement each.
