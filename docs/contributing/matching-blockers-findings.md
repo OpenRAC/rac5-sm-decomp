@@ -4977,3 +4977,31 @@ still needs the shared forwarding path. The
 [Challax spray routine](../../nonmatching/levels/LEVEL_06_17FB18.c)
 links to the right length with three differing words after the first
 anchor load, where the floating-point operand registers differ.
+
+
+### Campaign crate grid, debris and ring placement
+
+The [campaign grid initializer](../../src/levels/01_pokitaru/CORE/behaviors/CrateShared/LEVEL_01_1CB728.c) uses the maximum
+occupancy for each group. The shared C with per-level bindings links
+exactly at ten 688-byte placements. The tables, source-path pointer and
+allocation, grid, load and group callees were rebound from each module.
+
+The [debris routine](../../src/levels/01_pokitaru/LEVEL_01_1C0B10.c) chooses from four pieces,
+with a flag that skips the second piece. The compiler's pinned division
+profile reproduces the copied frame, class lookup and math imports at all
+four 812-byte placements. The search found no additional boot copy of
+either body.
+
+The [Rykan V ring placement](../../src/levels/02_rykan_v/LEVEL_02_16D728.c) checks the angular
+separation and updates the chosen position. The placement check at
+[0346E8](../../src/levels/02_rykan_v/LEVEL_02_0346E8.c) returns its final
+cell-test result in the retail program. Correcting the return type
+preserves its entire 68-byte body and permits the new caller to use the
+result. The ring placement is exact at its single 788-byte placement.
+The position helpers use the spatial coordinates; the copy inside the
+update path spans the four-word vector slot.
+
+The [weighted channel variant](../../nonmatching/levels/LEVEL_01_104EC0.c)
+has a retained 400-byte implementation. The product and weight pointer
+remain live across the channel-start call, where their lifetimes differ
+from the retail function.

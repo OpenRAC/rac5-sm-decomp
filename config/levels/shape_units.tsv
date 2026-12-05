@@ -558,7 +558,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_16CBD8	function	624	1	0	1	0	1			
 02_rykan_v	LEVEL_02_16CE48	function	1448	1	0	1	0	1			
 02_rykan_v	LEVEL_02_16D3F0	function	824	1	0	1	0	1			
-02_rykan_v	LEVEL_02_16D728	function	788	1	0	1	0	1			
+02_rykan_v	LEVEL_02_16D728	function	788	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_16D728.c		
 02_rykan_v	LEVEL_02_16DA40	function	1104	1	0	1	0	1			
 02_rykan_v	LEVEL_02_16DE90	function	620	1	0	1	0	1			
 02_rykan_v	LEVEL_02_16E178	function	108	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_16E178.c		
@@ -8758,7 +8758,7 @@ shared	LEVEL_01_1BFF20	function	212	1	1	1	1	4	src/levels/01_pokitaru/LEVEL_01_1B
 shared	LEVEL_01_1BFFF8	function	1060	1	0	1	0	4			
 shared	LEVEL_01_1C0420	function	140	1	1	1	1	4	src/levels/01_pokitaru/LEVEL_01_1C0420.c		
 shared	LEVEL_01_1C04B0	function	636	1	0	1	0	3			
-shared	LEVEL_01_1C0B10	function	812	1	0	1	0	4			
+shared	LEVEL_01_1C0B10	function	812	1	1	1	1	4	src/levels/01_pokitaru/LEVEL_01_1C0B10.c		
 shared	LEVEL_01_1C0E40	function	28	2	2	2	2	4	src/levels/01_pokitaru/LEVEL_01_1C0E40.c		
 shared	LEVEL_01_1C37B0	function	392	1	1	1	1	2	src/levels/shared/LEVEL_01_1C37B0.c		
 shared	LEVEL_01_1C3F30	function	884	2	1	2	1	4	src/levels/01_pokitaru/LEVEL_01_1C3F30.c		
@@ -8832,7 +8832,7 @@ shared	LEVEL_01_1CAC80	function	1116	1	0	1	0	14
 shared	LEVEL_01_1CB0DC	fragment	32	1	0	0	0	6			
 shared	LEVEL_01_1CB100	function	1168	1	0	1	0	14			CORE/behaviors/CrateShared.cpp
 shared	LEVEL_01_1CB590	function	404	1	1	1	1	14	src/levels/01_pokitaru/CORE/behaviors/CrateShared/LEVEL_01_1CB590.c		CORE/behaviors/CrateShared.cpp
-shared	LEVEL_01_1CB728	function	688	1	0	1	0	10			CORE/behaviors/CrateShared.cpp
+shared	LEVEL_01_1CB728	function	688	1	1	1	1	10	src/levels/01_pokitaru/CORE/behaviors/CrateShared/LEVEL_01_1CB728.c		CORE/behaviors/CrateShared.cpp
 shared	LEVEL_01_1CB9D8	function	80	1	1	1	1	14	src/levels/01_pokitaru/CORE/behaviors/CrateShared/LEVEL_01_1CB9D8.c		CORE/behaviors/CrateShared.cpp
 shared	LEVEL_01_1CBA28	function	24	1	1	1	1	10	src/levels/01_pokitaru/CORE/behaviors/CrateShared/LEVEL_01_1CBA28.c		CORE/behaviors/CrateShared.cpp
 shared	LEVEL_01_1CBA40	function	20	1	1	1	1	14	src/levels/shared/CORE/behaviors/CrateShared/LEVEL_01_1CBA40.c		CORE/behaviors/CrateShared.cpp
