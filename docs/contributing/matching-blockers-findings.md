@@ -4847,3 +4847,20 @@ with 90 differing words for the 416-byte activation body. The previous
 form produces 412 bytes with 103 differing words. Both attempts remain
 available. The guarded form still needs the rebasing result and object
 register lifetimes recovered across the mode check and registration stores.
+
+
+### Immediate-field variants of accepted USA level bodies
+
+A comparison at proved function boundaries finds three variants of existing
+C. The [Quodrona movement response](../../src/levels/10_quodrona/LEVEL_10_177788.c)
+uses collision mask 0x68 where its Pokitaru control uses 0x28.
+The [collision proxy](../../src/levels/01_pokitaru/LEVEL_01_191860.c)
+uses registration flag 0x2000 across five levels, while the accepted
+FlyingHypo control uses 0x1010. The local bounds routines are checked
+against their accepted forwarding implementations.
+
+The [multiplayer hero animation update](../../src/levels/16_multiplayer_01/LEVEL_16_043AA0.c)
+retains the single-player control flow and changes the rates for states
+15 and 73 to 0.06 and 0.12. Its five placements preserve the named
+sqrtf import. The selected compiler and SN link reproduce all eleven
+placements, with no additional matching USA level or boot body.
