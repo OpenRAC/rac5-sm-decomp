@@ -585,7 +585,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_16FF90	function	1804	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1706A0	function	4132	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1706A0.c		
 02_rykan_v	LEVEL_02_17A7C0	function	68	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_17A7C0.c		
-02_rykan_v	LEVEL_02_17A808	function	84	1	0	1	0	1			
+02_rykan_v	LEVEL_02_17A808	function	84	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_17A808.c		
 02_rykan_v	LEVEL_02_17A860	function	92	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_17A860.c		
 02_rykan_v	LEVEL_02_17A8C0	function	92	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_17A8C0.c		
 02_rykan_v	LEVEL_02_17A920	function	1016	1	0	1	0	1			
@@ -7784,7 +7784,7 @@ shared	LEVEL_01_141B80	function	188	1	0	1	0	12
 shared	LEVEL_01_141C40	function	564	1	0	1	0	12			
 shared	LEVEL_01_141E78	function	44	4	3	3	3	14	src/levels/01_pokitaru/LEVEL_01_141E78.c		
 shared	LEVEL_01_141F00	function	172	1	1	1	1	12	src/levels/shared/LEVEL_01_141F00.c		
-shared	LEVEL_01_141FB0	function	116	1	0	1	0	12			
+shared	LEVEL_01_141FB0	function	116	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_141FB0.c		
 shared	LEVEL_01_142028	function	916	1	0	1	0	12			
 shared	LEVEL_01_1423C0	function	700	1	0	1	0	12			
 shared	LEVEL_01_1426A0	function	512	1	0	1	0	12			
@@ -8106,7 +8106,7 @@ shared	LEVEL_01_1720F8	function	264	1	0	1	0	2
 shared	LEVEL_01_172200	function	304	1	1	1	1	2	src/levels/01_pokitaru/LEVEL_01_172200.c		
 shared	LEVEL_01_172350	function	292	1	0	1	0	12			
 shared	LEVEL_01_172478	function	80	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_172478.c		
-shared	LEVEL_01_1724C8	function	148	1	0	1	0	16			
+shared	LEVEL_01_1724C8	function	148	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_1724C8.c		
 shared	LEVEL_01_172560	function	812	1	0	1	0	16			
 shared	LEVEL_01_172890	function	1948	1	0	1	0	16			
 shared	LEVEL_01_173030	function	1740	1	0	1	0	16			

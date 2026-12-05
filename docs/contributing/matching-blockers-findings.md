@@ -4774,3 +4774,23 @@ pointer through the same interface. The compiler trace puts the static
 reference-vector address and the other outgoing arguments in the same ready
 list. The opted-in compiler preserves their dependencies and prefers the
 static address when their scheduling priorities tie.
+
+### Particle cleanup callbacks in the USA class registries
+
+The class registry establishes the callback entries for
+[AgentsRocket](../../src/levels/01_pokitaru/LEVEL_01_141FB0.c),
+[Dart](../../src/levels/02_rykan_v/LEVEL_02_17A808.c) and
+[Flamethrower](../../src/levels/01_pokitaru/LEVEL_01_1724C8.c).
+Each entry has an independent function boundary, closed control flow and
+no external transfer into its interior. A search of the pinned modules
+found 12, one and 16 placements respectively, with no USA boot counterpart.
+All 29 link exactly with the pinned compiler and assembler, using the
+measured module-local active-particle record and particle destructor.
+
+The accepted five-slot cleanup at
+[`LEVEL_01:0x1413E8`](../../src/levels/01_pokitaru/LEVEL_01_1413E8.c)
+shows the guarded particle-release helper. Its single-iteration statement
+wrapper also produces the instruction order in these callbacks. The
+Flamethrower loop clears the visited slot after the guard, which preserves
+the retail store on the null-particle path. Plain statement order in the
+retained source had left two instructions out of order.
