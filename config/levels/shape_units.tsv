@@ -6189,7 +6189,7 @@ shared	LEVEL_01_06DE88	function	64	1	1	1	1	15	src/levels/01_pokitaru/LEVEL_01_06
 shared	LEVEL_01_06DEC8	function	12	1	1	1	1	14	src/levels/shared/LEVEL_01_06DEC8.c		
 shared	LEVEL_01_06DED8	function	172	1	1	1	1	17	src/levels/01_pokitaru/LEVEL_01_06DED8.c		
 shared	LEVEL_01_06DF88	function	1144	1	0	1	0	17			
-shared	LEVEL_01_06E420	function	92	1	0	1	0	17			
+shared	LEVEL_01_06E420	function	92	1	1	1	1	17	src/levels/01_pokitaru/LEVEL_01_06E420.c		
 shared	LEVEL_01_06E480	function	4152	1	0	1	0	17			
 shared	LEVEL_01_06F4B8	function	960	1	1	1	1	17	src/levels/01_pokitaru/LEVEL_01_06F4B8.c		
 shared	LEVEL_01_06F878	function	1328	1	0	1	0	17			
@@ -6350,7 +6350,7 @@ shared	LEVEL_01_080CD8	function	244	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_080DD0	function	188	1	1	1	1	13	src/levels/01_pokitaru/LEVEL_01_080DD0.c		
 shared	LEVEL_01_080E90	function	336	1	1	1	1	13	src/levels/01_pokitaru/LEVEL_01_080E90.c		
 shared	LEVEL_01_080FE0	function	208	1	1	1	1	13	src/levels/01_pokitaru/LEVEL_01_080FE0.c		
-shared	LEVEL_01_0810B0	function	364	1	0	1	0	13			
+shared	LEVEL_01_0810B0	function	364	1	1	1	1	13	src/levels/01_pokitaru/LEVEL_01_0810B0.c		
 shared	LEVEL_01_081220	function	2928	1	0	1	0	19			
 shared	LEVEL_01_081D90	function	28	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_081D90.c		
 shared	LEVEL_01_081DAC	fragment	16	1	0	0	0	13			
@@ -7182,7 +7182,7 @@ shared	LEVEL_01_0E3650	function	372	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_0E3820	function	708	1	0	1	0	19			
 shared	LEVEL_01_0E3AE8	function	600	1	0	1	0	19			
 shared	LEVEL_01_0E3D40	function	2896	1	0	1	0	19			
-shared	LEVEL_01_0E4890	function	180	1	0	1	0	19			
+shared	LEVEL_01_0E4890	function	180	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0E4890.c		
 shared	LEVEL_01_0E4950	function	756	1	0	1	0	19			
 shared	LEVEL_01_0E4C48	function	264	1	0	1	0	19			
 shared	LEVEL_01_0E4D50	function	496	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0E4D50.c		
@@ -7776,7 +7776,7 @@ shared	LEVEL_01_140C28	function	652	1	0	1	0	12
 shared	LEVEL_01_140ED8	function	500	1	0	1	0	12			
 shared	LEVEL_01_141128	function	704	1	0	1	0	12			
 shared	LEVEL_01_1413E8	function	164	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_1413E8.c		
-shared	LEVEL_01_141490	function	508	1	0	1	0	12			
+shared	LEVEL_01_141490	function	508	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_141490.c		
 shared	LEVEL_01_141690	function	184	2	2	2	2	12	src/levels/shared/LEVEL_01_141690.c		
 shared	LEVEL_01_141748	function	412	1	0	1	0	12			
 shared	LEVEL_01_1418E8	function	660	1	0	1	0	12			
@@ -7860,7 +7860,7 @@ shared	LEVEL_01_1500E8	function	436	1	0	1	0	16
 shared	LEVEL_01_1502B0	function	44	1	1	1	1	16	src/levels/shared/LEVEL_01_1502B0.c		
 shared	LEVEL_01_1502E0	function	92	1	0	1	0	16			
 shared	LEVEL_01_150340	function	2904	1	0	1	0	16			
-shared	LEVEL_01_150E98	function	280	1	0	1	0	16			
+shared	LEVEL_01_150E98	function	280	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_150E98.c		
 shared	LEVEL_01_150FB0	function	344	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_150FB0.c		
 shared	LEVEL_01_151190	function	180	1	1	1	1	11	src/levels/01_pokitaru/LEVEL_01_151190.c		
 shared	LEVEL_01_151248	function	284	1	1	1	1	11	src/levels/01_pokitaru/MOBYS/BoltController/BoltActor/LEVEL_01_151248.c		MOBYS/BoltController/BoltActor.cpp

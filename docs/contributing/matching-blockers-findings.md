@@ -5005,3 +5005,31 @@ The [weighted channel variant](../../nonmatching/levels/LEVEL_01_104EC0.c)
 has a retained 400-byte implementation. The product and weight pointer
 remain live across the channel-start call, where their lifetimes differ
 from the retail function.
+
+
+### Collision bounds, laser updates and particle descriptor bindings
+
+The [collision bounds dispatcher](../../src/levels/01_pokitaru/LEVEL_01_0810B0.c) reproduces
+364 bytes at thirteen placements. The shape-five helper is the same
+208-byte routine at each observed binding. The two square-root calls
+retain their named imports.
+
+The [laser update](../../src/levels/01_pokitaru/LEVEL_01_141490.c) reproduces 508 bytes at twelve
+placements. The four local callees were checked against their
+corresponding bodies before sharing the update.
+
+The [Blitz Gun shot descriptor](../../src/levels/01_pokitaru/LEVEL_01_150E98.c) reproduces
+280 bytes at sixteen placements. Its request helpers preserve the
+integer return used by the caller, and the texture and cache addresses
+are bound per module.
+
+The [particle request descriptor](../../src/levels/01_pokitaru/LEVEL_01_0E4890.c) has a closed
+180-byte body at twenty placements. The bytes after the return remain
+outside the replacement. The identical body and relocations in LEVEL_15
+and LEVEL_21 share one source and object.
+
+The [particle cache-key wrapper](../../src/levels/01_pokitaru/LEVEL_01_06E420.c) reproduces
+92 bytes at seventeen placements. Its callback field holds the entry
+address at offset +0x60, and the two cache helpers retain their respective
+placement-local bindings. The complete searches found no boot copies
+of these five bodies.
