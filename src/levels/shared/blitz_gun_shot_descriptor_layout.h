@@ -1,0 +1,10 @@
+extern int D_00297DC0[];
+extern int D_00391AFC;
+extern int D_00391B00;
+extern unsigned int D_002073A0;
+extern unsigned int D_002073A4;
+extern int D_00207308;
+extern int D_00207340[2];
+extern int func_0E57D0(unsigned int a, unsigned int b, unsigned int c);
+extern int func_06E420(unsigned int value);
+extern int func_0FCB00(unsigned int value);

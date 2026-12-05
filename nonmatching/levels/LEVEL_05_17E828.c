@@ -1,6 +1,7 @@
-/* USA LEVEL 05_17E828.
- * Pinned GNU EE and SN ld link 92 bytes with four differing words,
- * beginning at +0x28. The typed midpoint helper takes a float output vector and a source pointer. Revisit the order of the loads and the first two stores.
+/* USA LEVEL_05.REL:0x17E828 (92 bytes).
+ * Pinned compiler and GNU EE assembler: 92/92 linked bytes,
+ * 2 differing words, first at +0x40.
+ * Reopen with the final X and Y stores on the second destination in retail order.
  */
 extern void func_07FBB8(float *out, void *source);
 
@@ -11,12 +12,12 @@ void func_17E828(float *first, float *second, void *source)
 
     func_07FBB8(vector, source);
     x = vector[0];
-    z = vector[2];
     y = vector[1];
+    z = vector[2];
     first[0] = x;
     first[1] = y;
     first[2] = z;
-    second[0] = x;
     second[1] = y;
+    second[0] = x;
     second[2] = z;
 }
