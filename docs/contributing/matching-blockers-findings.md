@@ -4837,3 +4837,13 @@ has the same field accesses and call order as the accepted
 [RatchetCloneWrench callback](../../src/levels/10_quodrona/LEVEL_10_1AA518.c).
 Its two effect calls use 0.2 and group 0x20. Both new bodies have verified
 class registry entries, exact pinned links and one USA placement each.
+
+### Cowverter configuration rebasing
+
+The retained [guarded form](../../nonmatching/levels/alternatives/LEVEL_19_15BDE0_guarded_rebase.c)
+leaves a zero configuration offset untouched and returns zero before the
+multiplayer-mode query. The pinned USA LEVEL_19 link produces 424 bytes
+with 90 differing words for the 416-byte activation body. The previous
+form produces 412 bytes with 103 differing words. Both attempts remain
+available. The guarded form still needs the rebasing result and object
+register lifetimes recovered across the mode check and registration stores.
