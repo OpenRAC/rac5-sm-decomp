@@ -5114,3 +5114,16 @@ at fourteen placements. The measured float temporary lifetimes preserve
 the absolute-difference and addition order before the stores. The
 [complex rotation attempt](../../nonmatching/levels/LEVEL_24_0FC988.c)
 retains its measured 168-byte size and differing pointer sequence.
+
+### Front-end boot and save-game state machine
+
+The [front-end state machine](../../src/levels/frontend/FRONTEND_019860.c) reproduces the largest FRONTEND function, 6,392 bytes and its 54-entry jump table, with the `gnu-ee-trial-divpad-blockmove` profile and the default assembler. Only that profile emits the 76-byte structure copy the way retail does, with the alignment test, the unaligned loop and the aligned loop and no `nop` in the loop delay slots. The body was rebuilt case by case: each case region was compared on its own, modulo stack offsets and saved registers, until the whole function existed and the register choices settled.
+
+Shapes that closed the last regions:
+
+- The common tail stores through a local copy of the object address, not a direct field access. That one change moved the register allocation of the whole function and fixed 20 regions at once.
+- The previous state is copied after the test that raises the redraw flag (`if (a != b) flag = 1; a = b;`). Retail's branch skips into the middle of the store pair.
+- `func_020750` and `func_00ABD8` are declared `int`: retail keeps or uses their return value, even where the source ignores it. `func_0208A8`, `func_020B40`, `func_019668` and `func_019678` each receive one argument more than their accepted definitions declare.
+- In a retry loop, the top-tested form is `do { r = f(); if (r == 0) g(); } while (r == 0);`. In the first loop of case 12, the pointer is re-read from the global inside the body, which gives retail's copy of the loop bound register.
+- A string held in a local before the first text lookup is loaded early, as in retail.
+- Three flags are imported from the boot executable through named relocations: `MCP_BypassBootMoviesOnComingBack`, `MCP_BypassMemcardCheckOnComingBack` and `MCP_WideScreenMaster`. Their `lui 0` placeholders look like references to address zero until those relocations are read.
