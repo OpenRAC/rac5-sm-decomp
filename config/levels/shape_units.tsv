@@ -4636,7 +4636,7 @@ shared	FRONTEND_00C190	function	248	1	1	1	1	20	src/levels/frontend/FRONTEND_00C1
 shared	FRONTEND_00C288	function	168	1	1	1	1	20	src/levels/frontend/MCP_InitMaxCharDrop__Fv_FRONTEND.c	MCP_InitMaxCharDrop__Fv	
 shared	FRONTEND_00C330	fragment	4	4	0	0	0	20			
 shared	FRONTEND_00C338	function	272	1	1	1	1	20	src/levels/frontend/FRONTEND_00C338.c		
-shared	FRONTEND_00C448	function	128	1	0	1	0	20			
+shared	FRONTEND_00C448	function	128	1	1	1	1	20	src/levels/frontend/FRONTEND_00C448.c		
 shared	FRONTEND_00C4C8	function	68	1	1	1	1	20	src/levels/frontend/MCPFONT_FontStringPixelLength__FPCc_FRONTEND.c	MCPFONT_FontStringPixelLength__FPCc	
 shared	FRONTEND_00C510	function	660	1	0	1	0	20			
 shared	FRONTEND_00C7A8	function	848	1	0	1	0	20			
@@ -4900,7 +4900,7 @@ shared	FRONTEND_01F2C0	function	72	1	1	1	1	20	src/levels/frontend/FRONTEND_01F2C
 shared	FRONTEND_01F308	function	48	1	1	1	1	20	src/levels/frontend/FRONTEND_01F308.c		
 shared	FRONTEND_01F338	function	88	1	1	1	1	20	src/levels/frontend/FRONTEND_01F338.c		
 shared	FRONTEND_01F390	function	204	1	1	1	1	20	src/levels/frontend/FRONTEND_01F390.c		
-shared	FRONTEND_01F460	function	236	1	0	1	0	20			
+shared	FRONTEND_01F460	function	236	1	1	1	1	20	src/levels/frontend/FRONTEND_01F460.c		
 shared	FRONTEND_01F550	function	412	1	0	1	0	20			
 shared	FRONTEND_01F6F0	function	12	1	1	1	1	20	src/levels/shared/FRONTEND_01F6F0.c		
 shared	FRONTEND_01F700	function	112	1	1	1	1	20	src/levels/shared/FRONTEND_01F700.c		
