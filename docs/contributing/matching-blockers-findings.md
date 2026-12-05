@@ -4936,3 +4936,13 @@ and takes the transform origin at offset 0x30. The initial catalogue
 presented two placements. The exhaustive search found eighteen more
 with independent entries and closed 868-byte spans. All twenty rebuild
 exactly from the shared C and their measured local transform calls.
+
+
+### Multiplayer effect state handler
+
+The [effect state handler](../../src/levels/16_multiplayer_01/LEVEL_16_17FE80.c) uses a shared C body
+with module-specific calls and records. The pinned compiler uses
+-mno-check-zero-division and -malign-functions=2 for these four sources.
+The pinned Windows-native Ps2EeAs and SN links reproduce each complete
+964-byte placement. The exhaustive search confirms the four USA
+locations with closed bounds and no additional boot copy.

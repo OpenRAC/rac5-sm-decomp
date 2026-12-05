@@ -1,0 +1,20 @@
+#define EFFECT_LAST_POSITION D_001EB878
+#define EFFECT_FRAME_COUNTER D_001A2F64
+#define EFFECT_TEMPLATE D_001D9690
+#define READ_EFFECT_WEIGHT func_06F1F0
+#define PREPARE_EFFECT func_10B930
+#define SET_EFFECT_COLOR func_180880
+#define STEP_EFFECT func_10BCE8
+#define UPDATE_EFFECT_BLEND func_06F370
+#define RECORD_EFFECT_POSITION func_18DCC8
+#define QUERY_EFFECT_PATH func_01E238
+#define QUEUE_EFFECT_PROBE func_18DD60
+#define SET_OWNER_EFFECT_ENABLED func_05C478
+#define FINISH_EFFECT func_180930
+#define RESET_EFFECT func_10BB48
+#include "mp_effect_handler_layout.h" /* sha256: 5eec529e72d0be9d944d7ffca3cede6f1318aed62dd251e8a45bd90d956cea92 */
+
+void func_1804B8(Obj *o)
+{
+#include "mp_effect_handler.h" /* sha256: 98e4dbf5c2713f3cda7548184227c11afc1b09d9681705aaa4f9f0368217fad1 */
+}

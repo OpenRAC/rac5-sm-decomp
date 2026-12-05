@@ -1844,3 +1844,7 @@ src/boot/kernel_exit.c    sdk991111 -O2 -G0
 src/levels/shared/LEVEL_16_1167A0.c    -fno-sched-interblock
 src/levels/15_giant_clank_metalis/LEVEL_15_140EF0.c  -fexceptions
 src/levels/frontend/FRONTEND_01CA60.c  -fno-gcse
+src/levels/16_multiplayer_01/LEVEL_16_17FE80.c  -mno-check-zero-division -malign-functions=2
+src/levels/17_multiplayer_02/LEVEL_17_1734C8.c  -mno-check-zero-division -malign-functions=2
+src/levels/18_multiplayer_03/LEVEL_18_1804B8.c  -mno-check-zero-division -malign-functions=2
+src/levels/19_multiplayer_04/LEVEL_19_17CB18.c  -mno-check-zero-division -malign-functions=2
