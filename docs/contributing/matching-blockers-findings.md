@@ -4922,3 +4922,17 @@ interpolation floats in reverse order and uses the local six-argument
 blend entry. It retains the accepted table update and pose store order.
 The move-order profile links the complete 136-byte body at its only USA
 placement.
+
+
+### Guarded particle update and padded sphere transform
+
+The [particle update](../../src/levels/01_pokitaru/LEVEL_01_17B288.c) shares the accepted particle-sampling
+control. In this variant the local state update must succeed before
+processing either option path. The five 892-byte USA links preserve
+the measured sqrtf, cosf and rand imports.
+
+The [padded-transform sphere query](../../src/levels/15_giant_clank_metalis/LEVEL_15_0D75C8.c) uses 16-byte axes
+and takes the transform origin at offset 0x30. The initial catalogue
+presented two placements. The exhaustive search found eighteen more
+with independent entries and closed 868-byte spans. All twenty rebuild
+exactly from the shared C and their measured local transform calls.
