@@ -5158,3 +5158,16 @@ Shapes that closed the last regions:
 - In a retry loop, the top-tested form is `do { r = f(); if (r == 0) g(); } while (r == 0);`. In the first loop of case 12, the pointer is re-read from the global inside the body, which gives retail's copy of the loop bound register.
 - A string held in a local before the first text lookup is loaded early, as in retail.
 - Three flags are imported from the boot executable through named relocations: `MCP_BypassBootMoviesOnComingBack`, `MCP_BypassMemcardCheckOnComingBack` and `MCP_WideScreenMaster`. Their `lui 0` placeholders look like references to address zero until those relocations are read.
+
+
+### Multiplayer display notice and jump alignment
+
+The [display callback](../../src/levels/16_multiplayer_01/LEVEL_16_143168.c) reproduces its 188-byte
+body at four USA multiplayer placements. Each module has a relocated
+data pointer to the full function entry. The named sprintf import
+and the per-module calls and data references were checked at every link.
+
+The pinned compiler with default options emits 184 bytes for the
+reviewed buffer-pointer form. The per-source -malign-jumps=3 option
+aligns the target of the local conditional path and reproduces the
+original 188 bytes. The option applies to these four placements.
