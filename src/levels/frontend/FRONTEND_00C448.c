@@ -1,19 +1,7 @@
-extern int func_01F550(unsigned char *, int *);
+#define DECODE_TEXT_SEQUENCE func_01F550
+#include "encoded_text_length_layout.h" /* sha256: 7e8fdc9c525c3eeb073d5ebedfd3c477d8f1da6f3c5b69203cd4360c6a367ea2 */
+
 int func_00C448(char *text)
 {
-    int length;
-    int extra;
-    if (!text) return 0;
-    length = 0;
-    while (text[length]) {
-        if (((unsigned char)text[length] ^ 0x95) == 0) {
-            ++length;
-            extra = 0;
-            func_01F550((unsigned char *)(text + length), &extra);
-            length += extra;
-        } else {
-            ++length;
-        }
-    }
-    return length;
+#include "encoded_text_length.h" /* sha256: f2183604d40f99e4663db8cc02ccf0e08b245fa0f71a4c7c2927e7465e0906ab */
 }
