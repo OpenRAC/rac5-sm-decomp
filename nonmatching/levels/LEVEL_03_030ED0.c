@@ -1,9 +1,11 @@
-/* USA LEVEL_03.REL:0x030ED0 (180 bytes).
- * Pinned compiler and GNU EE assembler: 188/180 linked bytes,
- * 34 differing words, first at +0x24.
- * The known callee takes four bytes by value and unsigned long flags. Reopen with
- * the packed action copy and zero-extension before the call, then the common return.
+/* USA LEVEL_03.REL:0x030ED0 (180 bytes), representative placement.
+ * Pinned compiler and GNU EE assembler: 184/180 linked bytes,
+ * 21 differing words, first at +0x38. No matching credit.
+ * All direct callers of this placement supply 0, 1 or 0x40 in the flags register.
+ * The 32-bit incoming flag keeps the combined options in one immediate operation.
+ * Reopen with the by-value argument copy and the shared bounds-check return.
  */
+
 typedef struct {
     unsigned char b0, b1, b2, b3;
 } Bytes;
@@ -31,20 +33,19 @@ typedef struct {
 extern int func_02FE48(Motion *, void *, float *, Bytes, unsigned long);
 
 int func_030ED0(Motion *motion, void *actor, float *other, PointList *path,
-                unsigned char *index, Bytes action, unsigned long flags)
+                unsigned char *index, Bytes action, int flags)
 {
     Bytes current = action;
 
-
-    if (func_02FE48(motion, actor, other, current, flags | 3) != 0)
-        return 0;
-    *index = *index + 1;
-    if (*index >= path->count)
+    if (func_02FE48(motion, actor, other, current, (unsigned long)(flags | 3)) == 0) {
+        *index = *index + 1;
+        if (*index < path->count) {
+            const Point *point = &path->points[*index];
+            motion->result_x = point->x;
+            motion->result_z = point->z;
+            return 0;
+        }
         return 1;
-    {
-        const Point *point = &path->points[*index];
-        motion->result_x = point->x;
-        motion->result_z = point->z;
     }
     return 0;
 }

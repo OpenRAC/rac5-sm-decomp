@@ -5129,9 +5129,18 @@ placements use the same source and object.
 The [midpoint copy](../../nonmatching/levels/LEVEL_05_17E828.c) now
 links to all 92 bytes with two differing words in the final stores.
 The [packed-action helper](../../nonmatching/levels/LEVEL_03_030ED0.c)
-uses the four-byte argument type of the known callee and records the
-remaining instruction differences around the argument copy and the
-shared return.
+uses the four-byte action argument of the known callee. At the reviewed
+placement, the direct callers pass 0, 1 or 0x40 as flags. The 32-bit
+incoming flags reduce the isolated link to 184 bytes for a 180-byte
+body, with 21 differing words beginning at +0x38. The remaining
+differences involve the argument copy and the shared return.
+
+The retained [position transform](../../nonmatching/levels/LEVEL_07_198960.c)
+uses the known matrix and vector pointer types. Its representative link
+covers all 156 bytes with seven differing words in the loads and stores
+before the multiply. The retained [three-byte predicate](../../nonmatching/levels/LEVEL_01_0A69B8.c)
+uses the accepted unsigned callee type. Its 84-byte representative link
+differs at seven words around the last conditional branch and the return.
 
 ### Hero per-frame state update
 
