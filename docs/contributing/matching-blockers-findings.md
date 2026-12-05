@@ -5086,3 +5086,31 @@ The [attached actor callback](../../src/levels/10_quodrona/LEVEL_10_1AAE30.c) re
 bytes using the observed state test and the existing floating-point
 callee return declaration. The scans found no boot copies of these
 nine bodies.
+
+
+### Registered challenge, particle, sound and motion callbacks
+
+The [challenge award callback](../../src/levels/01_pokitaru/LEVEL_01_027EF8.c) reproduces 104
+bytes at fifteen USA placements. The relocated entry is passed in the
+delay slot of the callback setter. Each placement uses its own timer
+binding, whose target was checked against the other modules.
+
+The [particle ring trim](../../src/levels/01_pokitaru/LEVEL_01_0EBEF8.c) reproduces 140 bytes
+at seventeen placements. Its entry is written into the particle
+descriptor by the existing constructor. The trim and displacement
+calls were checked at every linked placement.
+
+The [sound WAD lookup](../../src/levels/01_pokitaru/LEVEL_01_12A508.c) reproduces 144 bytes
+at twenty placements. Its address is passed to the named sound fixup
+import. The local bank and global lookup paths preserve their measured
+return values.
+
+The [motion enable callback](../../src/levels/04_metalis/LEVEL_04_17C128.c) reproduces
+200 bytes at both Metalis and Dayni Moon. The typed initializer stores
+the relocated address in its first motion-handler slot.
+
+The [point bounds update](../../src/levels/08_dayni_moon/LEVEL_08_12BAA0.c) reproduces 192 bytes
+at fourteen placements. The measured float temporary lifetimes preserve
+the absolute-difference and addition order before the stores. The
+[complex rotation attempt](../../nonmatching/levels/LEVEL_24_0FC988.c)
+retains its measured 168-byte size and differing pointer sequence.
