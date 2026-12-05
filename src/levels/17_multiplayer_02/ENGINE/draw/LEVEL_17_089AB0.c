@@ -1,0 +1,13 @@
+#define DRAW_CONTEXTS D_00242638
+#define DRAW_CONTEXT_END D_00245468
+#define DRAW_ALLOC_LABEL D_001B8B78
+#define ALLOCATE_DRAW_BUFFER func_0EF888
+#define ALLOCATE_DRAW_LIST func_0EF918
+#define INIT_DRAW_SUBSYSTEM func_089C98
+#define RESET_DRAW_CONTEXT_GLOBALS func_0899F0
+#include "mp_draw_context_layout.h" /* sha256: 4fca5b31e291cd00dd717b581a616db939398d78fc9e27c23fa16f19b5117709 */
+
+void func_089AB0(void)
+{
+#include "mp_init_draw_contexts.h" /* sha256: 240524322affd98b12019cce0368192190a02883922d46e452658ac74241ff64 */
+}

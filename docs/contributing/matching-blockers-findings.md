@@ -4864,3 +4864,29 @@ retains the single-player control flow and changes the rates for states
 15 and 73 to 0.06 and 0.12. Its five placements preserve the named
 sqrtf import. The selected compiler and SN link reproduce all eleven
 placements, with no additional matching USA level or boot body.
+
+
+### Multiplayer options rows and display contexts
+
+The [options-row body](../../src/levels/16_multiplayer_01/LEVEL_16_0AFC20.c)
+retains the two page layouts from the accepted
+[Pokitaru menu routine](../../src/levels/01_pokitaru/LEVEL_01_0C0770.c).
+Row six reads the multiplayer flags block at offset 0x50. The shared
+C reproduces five 680-byte bodies through the measured local menu-row
+setters.
+
+The [display initializer](../../src/levels/16_multiplayer_01/ENGINE/draw/LEVEL_16_089070.c)
+uses two contexts, while its accepted
+[single-player control](../../src/levels/01_pokitaru/ENGINE/draw/LEVEL_01_0984F8.c)
+uses one. The local uncacheable allocator returns the buffer consumed by
+the initializer. The named memset import and all five 484-byte links
+agree with retail. The candidate boundary search found no other placement
+or USA boot counterpart for either body.
+
+Four related attempts remain nonmatching. The following measurements
+compare the older and newer SN links against the same retail extent.
+
+- [LEVEL_16_158A98_accepted_control](../../nonmatching/levels/alternatives/LEVEL_16_158A98_accepted_control.c) has 77 differing words (previously 107), with 436 linked bytes against 432 retail bytes.
+- [LEVEL_08_1AC5D8_accepted_control](../../nonmatching/levels/alternatives/LEVEL_08_1AC5D8_accepted_control.c) has 53 differing words (previously 99), with 412 linked bytes against 408 retail bytes.
+- [LEVEL_07_1B7600_accepted_control](../../nonmatching/levels/alternatives/LEVEL_07_1B7600_accepted_control.c) has 15 differing words (previously 19), with 284 linked bytes against 284 retail bytes.
+- [LEVEL_01_1A4C08_accepted_control](../../nonmatching/levels/alternatives/LEVEL_01_1A4C08_accepted_control.c) has 2 differing words (previously 72), with 320 linked bytes against 320 retail bytes.

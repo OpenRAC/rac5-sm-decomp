@@ -10649,7 +10649,7 @@ shared	LEVEL_16_0877C4	fragment	8	1	0	0	0	6			ENGINE/par.cpp
 shared	LEVEL_16_088558	function	1488	1	0	1	0	5			ENGINE/par.cpp
 shared	LEVEL_16_088FB8	function	56	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_088FB8.c		
 shared	LEVEL_16_088FF0	function	124	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_088FF0.c		
-shared	LEVEL_16_089070	function	484	1	0	1	0	5			ENGINE/draw.cpp
+shared	LEVEL_16_089070	function	484	1	1	1	1	5	src/levels/16_multiplayer_01/ENGINE/draw/LEVEL_16_089070.c		ENGINE/draw.cpp
 shared	LEVEL_16_089258	function	664	1	0	1	0	5			ENGINE/draw.cpp
 shared	LEVEL_16_089810	function	424	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_089810.c		
 shared	LEVEL_16_0899B8	function	48	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_0899B8.c		
@@ -10749,7 +10749,7 @@ shared	LEVEL_16_0AF658	function	48	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_
 shared	LEVEL_16_0AF688	function	52	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_0AF688.c		
 shared	LEVEL_16_0AF718	function	736	1	0	1	0	5			
 shared	LEVEL_16_0AF9F8	function	548	1	0	1	0	5			
-shared	LEVEL_16_0AFC20	function	680	1	0	1	0	5			
+shared	LEVEL_16_0AFC20	function	680	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_0AFC20.c		
 shared	LEVEL_16_0AFEC8	function	44	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_0AFEC8.c		
 shared	LEVEL_16_0B3CF0	function	260	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_0B3CF0.c		
 shared	LEVEL_16_0B3E48	function	268	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_0B3E48.c		

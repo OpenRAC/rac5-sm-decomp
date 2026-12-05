@@ -84774,3 +84774,13 @@ LEVEL_17.REL	0x043300	592	src/levels/17_multiplayer_02/LEVEL_17_043300.c
 LEVEL_18.REL	0x0422E0	592	src/levels/18_multiplayer_03/LEVEL_18_0422E0.c
 LEVEL_19.REL	0x042D30	592	src/levels/19_multiplayer_04/LEVEL_19_042D30.c
 LEVEL_20.REL	0x03DBC0	592	src/levels/20_multiplayer_lobby/LEVEL_20_03DBC0.c
+LEVEL_16.REL	0x0AFC20	680	src/levels/16_multiplayer_01/LEVEL_16_0AFC20.c
+LEVEL_17.REL	0x0AF160	680	src/levels/17_multiplayer_02/LEVEL_17_0AF160.c
+LEVEL_18.REL	0x0AEBF8	680	src/levels/18_multiplayer_03/LEVEL_18_0AEBF8.c
+LEVEL_19.REL	0x0AF4F8	680	src/levels/19_multiplayer_04/LEVEL_19_0AF4F8.c
+LEVEL_20.REL	0x09A150	680	src/levels/20_multiplayer_lobby/LEVEL_20_09A150.c
+LEVEL_16.REL	0x089070	484	src/levels/16_multiplayer_01/ENGINE/draw/LEVEL_16_089070.c
+LEVEL_17.REL	0x089AB0	484	src/levels/17_multiplayer_02/ENGINE/draw/LEVEL_17_089AB0.c
+LEVEL_18.REL	0x0889B8	484	src/levels/18_multiplayer_03/ENGINE/draw/LEVEL_18_0889B8.c
+LEVEL_19.REL	0x089520	484	src/levels/19_multiplayer_04/ENGINE/draw/LEVEL_19_089520.c
+LEVEL_20.REL	0x076810	484	src/levels/20_multiplayer_lobby/ENGINE/draw/LEVEL_20_076810.c
