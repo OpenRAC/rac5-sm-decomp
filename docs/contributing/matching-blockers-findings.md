@@ -4946,3 +4946,12 @@ with module-specific calls and records. The pinned compiler uses
 The pinned Windows-native Ps2EeAs and SN links reproduce each complete
 964-byte placement. The exhaustive search confirms the four USA
 locations with closed bounds and no additional boot copy.
+
+
+### Inside Clank spawn position correction
+
+[The sampler](../../src/levels/09_inside_clank/LEVEL_09_15F4C8.c) shares its sampling structure with
+the multiplayer routine but uses a different record slot and performs a
+second position correction. The pinned GNU profile with `-fno-gcse`
+reproduces the complete 768-byte scope and preserves the measured import
+names. The search found one USA placement and no boot duplicate.

@@ -2395,7 +2395,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 09_inside_clank	LEVEL_09_15EEC0	function	72	1	1	1	1	1	src/levels/09_inside_clank/LEVEL_09_15EEC0.c		
 09_inside_clank	LEVEL_09_15EF08	function	220	1	0	1	0	1			
 09_inside_clank	LEVEL_09_15F008	function	152	2	2	2	2	1	src/levels/09_inside_clank/LEVEL_09_15F008.c		
-09_inside_clank	LEVEL_09_15F4C8	function	768	1	0	1	0	1			
+09_inside_clank	LEVEL_09_15F4C8	function	768	1	1	1	1	1	src/levels/09_inside_clank/LEVEL_09_15F4C8.c		
 09_inside_clank	LEVEL_09_17C340	function	144	1	1	1	1	1	src/levels/09_inside_clank/LEVEL_09_17C340.c		
 09_inside_clank	LEVEL_09_17DFC0	function	436	1	0	1	0	1			
 09_inside_clank	LEVEL_09_17E1B8	function	1012	1	0	1	0	1			

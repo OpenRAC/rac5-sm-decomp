@@ -84836,3 +84836,4 @@ LEVEL_16.REL	0x17FE80	964	src/levels/16_multiplayer_01/LEVEL_16_17FE80.c
 LEVEL_17.REL	0x1734C8	964	src/levels/17_multiplayer_02/LEVEL_17_1734C8.c
 LEVEL_18.REL	0x1804B8	964	src/levels/18_multiplayer_03/LEVEL_18_1804B8.c
 LEVEL_19.REL	0x17CB18	964	src/levels/19_multiplayer_04/LEVEL_19_17CB18.c
+LEVEL_09.REL	0x15F4C8	768	src/levels/09_inside_clank/LEVEL_09_15F4C8.c
