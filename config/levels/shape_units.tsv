@@ -522,7 +522,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_16A570	function	556	1	0	1	0	1			
 02_rykan_v	LEVEL_02_16A7A0	function	144	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_16A7A0.c		
 02_rykan_v	LEVEL_02_16A830	function	220	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_16A830.c		
-02_rykan_v	LEVEL_02_16A910	function	388	1	0	1	0	1			
+02_rykan_v	LEVEL_02_16A910	function	388	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_16A910.c		
 02_rykan_v	LEVEL_02_16AA98	function	588	1	0	1	0	1			
 02_rykan_v	LEVEL_02_16ACE8	function	52	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_16ACE8.c		
 02_rykan_v	LEVEL_02_16AD20	function	64	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_16AD20.c		
@@ -840,7 +840,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_1D4908	function	236	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D4908.c		
 02_rykan_v	LEVEL_02_1D49F8	function	308	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1D4B30	function	252	1	0	1	0	1			
-02_rykan_v	LEVEL_02_1D4C30	function	456	1	0	1	0	1			
+02_rykan_v	LEVEL_02_1D4C30	function	456	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D4C30.c		
 02_rykan_v	LEVEL_02_1D4DF8	function	128	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D4DF8.c		
 02_rykan_v	LEVEL_02_1D4E78	function	88	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D4E78.c		
 02_rykan_v	LEVEL_02_1D4ED0	function	188	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1D4ED0.c		
@@ -10548,7 +10548,7 @@ shared	LEVEL_16_0385E0	function	164	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL
 shared	LEVEL_16_0388E0	function	5728	1	0	1	0	5			
 shared	LEVEL_16_03A0A8	function	648	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_03A0A8.c		
 shared	LEVEL_16_03A998	function	504	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_03A998.c		
-shared	LEVEL_16_03AB90	function	920	1	0	1	0	5			
+shared	LEVEL_16_03AB90	function	920	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_03AB90.c		
 shared	LEVEL_16_03B028	function	464	1	0	1	0	5			
 shared	LEVEL_16_03B1F8	function	7700	1	0	1	0	5			
 shared	LEVEL_16_03DA70	function	1320	1	0	1	0	5			

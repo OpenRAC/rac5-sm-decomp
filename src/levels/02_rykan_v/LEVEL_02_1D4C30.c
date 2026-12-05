@@ -1,8 +1,3 @@
-/* USA LEVEL_02.REL:0x16A910, 388-byte candidate (21 November 2026).
- * Measured pinned: 24 differing words; first difference at 0x24.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
 typedef struct {
     float x;
     float y;
@@ -36,16 +31,13 @@ typedef struct Node {
 } Node;
 
 typedef struct {
-    char pad_00[4];
-    Node node_04;
-} State;
-
-typedef struct {
     char pad_00[0x40];
     Cfg *cfg_40;
     unsigned char idx_44;
-    char pad_45[0x13];
-    State *state_58;
+    unsigned char state_45;
+    char pad_46[0xE];
+    void *info_54;
+    Node *node_58;
     char pad_5C[8];
     unsigned int flags_64;
 } Obj;
@@ -55,8 +47,12 @@ typedef struct {
 } Entry;
 
 extern Entry D_00246BF8[];
+extern char D_00240330[];
 extern int func_088610(Vec4 *a, Vec4 *b, int c);
 extern void func_09BC40(Entry *e, Node *n, Vec4 *a, Vec4 *b, unsigned int fl);
+extern int func_1D4908(Obj *o);
+extern void func_1D4568(Obj *o, int state, int code);
+extern int func_031288(void *info, Obj *o, char *tab, int z);
 
 static __inline__ void unlinkNode(Node *n)
 {
@@ -87,21 +83,31 @@ static __inline__ int isFar(Vec4 *a, Vec4 *b)
     return 0;
 }
 
-void func_16A910(Obj *o)
+void func_1D4C30(Obj *o)
 {
     Node *n;
     Rec *rec;
     Vec4 p0;
     Vec4 p1;
     unsigned int fl;
-    unsigned int attr;
+    unsigned int base;
+    unsigned int alt;
+    unsigned int fl2;
     int bit;
+    int r;
 
-    n = &o->state_58->node_04;
+    r = func_1D4908(o);
+    if (r != 6)
+        goto forward;
+    if (func_031288(o->info_54, o, D_00240330, 0) != 0) {
+        func_1D4568(o, o->state_45, 7);
+    }
     rec = &o->cfg_40->recs_04[o->idx_44];
-    fl = (o->flags_64 & 0x1420) | 0x81;
+    base = o->flags_64 & 0x1420;
+    alt = base | 1;
+    fl = base | 0x81;
     if (rec->a_0C == 0) {
-        fl = (o->flags_64 & 0x1420) | 1;
+        fl = alt;
     }
     if (rec->b_10 != 0) {
         fl |= 0x100;
@@ -116,10 +122,15 @@ void func_16A910(Obj *o)
     if (bit != 0) {
         fl |= 0x400;
     }
-    attr = fl | 0x10;
+    fl2 = fl | 0x10;
+    n = o->node_58;
     if (func_088610(&p0, &p1, n->arg_10)) {
-        spawn(n, &p0, &p1, attr, isFar(&p0, &p1));
+        spawn(n, &p0, &p1, fl2, isFar(&p0, &p1));
     } else {
         unlinkNode(n);
     }
+    return;
+
+forward:
+    func_1D4568(o, o->state_45, (unsigned char)r);
 }

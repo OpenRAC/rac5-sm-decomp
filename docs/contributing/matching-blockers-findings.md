@@ -4955,3 +4955,25 @@ the multiplayer routine but uses a different record slot and performs a
 second position correction. The pinned GNU profile with `-fno-gcse`
 reproduces the complete 768-byte scope and preserves the measured import
 names. The search found one USA placement and no boot duplicate.
+
+
+### Player update and collision proxy variants
+
+The [multiplayer player-frame update](../../src/levels/16_multiplayer_01/LEVEL_16_03AB90.c) omits four
+solo callbacks and uses its own state gate and part synchronization calls.
+A shared C body with per-module bindings reproduces all five 920-byte
+placements. With the same compiler output, GNU as expands the 64-bit flag
+mask differently. The pinned Ps2EeAs reproduces the five complete bodies.
+
+Two related C forms at Rykan V use the pinned compiler and GNU assembler:
+[the embedded collision grid node](../../src/levels/02_rykan_v/LEVEL_02_16A910.c) keeps its
+back-link as a pointer to a link slot, and
+[the state-six dispatch](../../src/levels/02_rykan_v/LEVEL_02_1D4C30.c) forwards the other states
+after that branch. The independent scan found one placement of each and
+no boot duplicates.
+
+The [state-nine proxy update](../../nonmatching/levels/LEVEL_17_16F840.c)
+still needs the shared forwarding path. The
+[Challax spray routine](../../nonmatching/levels/LEVEL_06_17FB18.c)
+links to the right length with three differing words after the first
+anchor load, where the floating-point operand registers differ.
