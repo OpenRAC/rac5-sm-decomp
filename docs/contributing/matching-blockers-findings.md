@@ -2256,10 +2256,11 @@ without match credit:
   at byte 12; retail keeps an additional boolean transfer. Wide-return and
   local-result forms and five qualified `cc1` routes did not reproduce it.
 - Twenty table setters (for example,
-  [`LEVEL_01:0x0CB260`](../../nonmatching/levels/LEVEL_01_0CB260.c)) link 48
-  bytes but first differ at byte 6 in stride, count and address registers.
-  The retained C models the entry pointer left in the retail result
-  register; typed records and five qualified `cc1` routes did not match.
+  [`LEVEL_01:0x0CB260`](../../src/levels/01_pokitaru/LEVEL_01_0CB260.c))
+  initially linked to 48 bytes with register differences. At these
+  call sites the result register is overwritten immediately after
+  return. The void signature and record layout now reproduce all
+  twenty placements with the pinned compiler.
 - Two floating-point condition bodies (for example,
   [`LEVEL_22:0x0571F8`](../../src/levels/22_skyboard_kalidon/LEVEL_22_0571F8.c) (accepted 14 November 2026)) link 44
   bytes against 48 retail bytes and first differ at byte 4. Retail has a
@@ -5115,6 +5116,27 @@ the absolute-difference and addition order before the stores. The
 [complex rotation attempt](../../nonmatching/levels/LEVEL_24_0FC988.c)
 retains its measured 168-byte size and differing pointer sequence.
 
+
+### Display record setter and short helper measurements
+
+The [display record setter](../../src/levels/01_pokitaru/LEVEL_01_0CB260.c) reproduces 48
+bytes at twenty USA placements. Each direct caller overwrites the
+result register immediately after the delay slot. The void signature
+follows that observed use. The count and record-table references are
+bound in each module, and the identical LEVEL_15 and LEVEL_21
+placements use the same source and object.
+
+The [midpoint copy](../../nonmatching/levels/LEVEL_05_17E828.c) now
+links to all 92 bytes with two differing words in the final stores.
+The [packed-action helper](../../nonmatching/levels/LEVEL_03_030ED0.c)
+uses the four-byte argument type of the known callee and records the
+remaining instruction differences around the argument copy and the
+shared return.
+
+### Hero per-frame state update
+
+The retained [LEVEL_01 attempt](../../nonmatching/levels/LEVEL_01_042078.c) rebuilds the whole 21,792-byte state switch (79 cases) in plain C. With the `gnu-ee-trial-divpad` compiler and the `r5900-mfc1` assembler it links 21,808 bytes; 61 of the 66 jump-table regions, prologue included, are exact and 5,269 of 5,448 region words match. Three of the five remaining regions depend on the assembler: case 35 needs the 64-bit mask `~(1 << 37)` in four instructions where the pinned GNU assembler emits seven (the SN assembler emits four but moves the square-root padding elsewhere), case 58 differs in one branch target around a hazard `nop`, and case 59 gains one loop-alignment `nop` after case 35. Cases 75 and 78 still schedule the table loads at `D_0020E3E0` ahead of the hero stores. Useful shapes found along the way: hold a copy source pointer in an `int` to keep load/store program order against a local buffer, materialise byte flags through a `long` temporary, and declare zero floats locally where they are first stored.
+
 ### Front-end boot and save-game state machine
 
 The [front-end state machine](../../src/levels/frontend/FRONTEND_019860.c) reproduces the largest FRONTEND function, 6,392 bytes and its 54-entry jump table, with the `gnu-ee-trial-divpad-blockmove` profile and the default assembler. Only that profile emits the 76-byte structure copy the way retail does, with the alignment test, the unaligned loop and the aligned loop and no `nop` in the loop delay slots. The body was rebuilt case by case: each case region was compared on its own, modulo stack offsets and saved registers, until the whole function existed and the register choices settled.
@@ -5123,7 +5145,7 @@ Shapes that closed the last regions:
 
 - The common tail stores through a local copy of the object address, not a direct field access. That one change moved the register allocation of the whole function and fixed 20 regions at once.
 - The previous state is copied after the test that raises the redraw flag (`if (a != b) flag = 1; a = b;`). Retail's branch skips into the middle of the store pair.
-- `func_020750` and `func_00ABD8` are declared `int`: retail keeps or uses their return value, even where the source ignores it. `func_0208A8`, `func_020B40`, `func_019668` and `func_019678` each receive one argument more than their accepted definitions declare.
+- The state machine branches on the value returned by `func_00ABD8`. The wrapper forwards the result of `func_00AC90`. Callers pass a register argument that each of `func_0208A8`, `func_020B40`, `func_019668` and `func_019678` leaves unread; the declarations and definitions preserve that call interface.
 - In a retry loop, the top-tested form is `do { r = f(); if (r == 0) g(); } while (r == 0);`. In the first loop of case 12, the pointer is re-read from the global inside the body, which gives retail's copy of the loop bound register.
 - A string held in a local before the first text lookup is loaded early, as in retail.
 - Three flags are imported from the boot executable through named relocations: `MCP_BypassBootMoviesOnComingBack`, `MCP_BypassMemcardCheckOnComingBack` and `MCP_WideScreenMaster`. Their `lui 0` placeholders look like references to address zero until those relocations are read.

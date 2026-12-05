@@ -2,7 +2,7 @@
 extern char D_00027E50;
 extern void func_0211F0(void);
 extern void func_020988(void);
-extern void func_020750(void);
+extern int func_020750(void);
 extern int func_001B40(int a0, int a1);
 
 void func_018178(void)
