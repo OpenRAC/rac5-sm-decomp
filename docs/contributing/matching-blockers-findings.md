@@ -4810,3 +4810,15 @@ branch layout. MobyIce unlinks a linked record or calls the target class
 handler with the owner as the last argument. In its unlink path, forming
 the embedded node pointer inside the guard preserves the separate record
 and link lifetimes. The retained form had ten differing instructions.
+
+### Hookshot activation in the multiplayer modules
+
+The [multiplayer Hookshot activation callback](../../src/levels/16_multiplayer_01/LEVEL_16_1580A0.c)
+shares its initialization with the accepted
+[LEVEL_02 callback](../../src/levels/02_rykan_v/LEVEL_02_191B78.c).
+The multiplayer version also queries the three configuration bytes for the
+current slot and returns minus one when that slot disables the object. The
+relocated activation entry and the accepted implementations of the slot
+check and sound fixup establish the call roles. Both 332-byte placements
+in LEVEL_16 and LEVEL_19 reproduce exactly under the pinned toolchain.
+The bounded code search found no additional USA copy or boot counterpart.
