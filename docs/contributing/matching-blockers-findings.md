@@ -5730,4 +5730,6 @@ The callers of the pack routine declare it with three different prototypes (no r
 
 A sweep of every profile and assembler over a retained attempt costs about a minute and should come before any source change.
 
+The [range lookup](../../src/levels/frontend/FRONTEND_014838.c) at 0x014838 reads the loop bound from memory rather than from a cached local, which lets the compiler hoist the load and keep the copy of the bound that retail has. Inside the loop the next item address is computed before the lower index is incremented; that order gives retail's branch-likely compare with the item assignment in its delay slot.
+
 The [memory card menu setup](../../src/levels/frontend/FRONTEND_016988.c) at 0x016988 needed two source changes. Its mode test is a switch on the mode cast to `unsigned`, which removes the range check and gives the retail compare chain 1, 0, 3 with no jump table. One arm stores the constant 1 through a block-scoped `int one = 1;`: the constant then lives in one register for both the compare and the store, as in retail, instead of being loaded again.
