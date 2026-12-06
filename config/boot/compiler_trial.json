@@ -2421,6 +2421,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-static-arg-save-order": {
+      "id": "rac5-level-static-arg-save-order",
+      "provenance": "Pinned GNU EE with the existing 0018-rac5-static-argument-order.patch and 0050-rac5-second-saved-register-order.patch. Prefer the other order for two interchangeable saved registers while retaining static argument scheduling. Measured per source and built twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0050-rac5-second-saved-register-order.patch",
+        "sha256_lf": "4a494f50d83c0be74af6b02a5780b381de1a92e4c6399999356d6942a0bdbaf2"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "0552446cbc0e2219e6ba8b505edfd2ca6b1ccfbcd97089d6767a165b7cb3b42d"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

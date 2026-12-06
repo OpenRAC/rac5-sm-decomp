@@ -6036,3 +6036,15 @@ conditional backward branch. It skips non-emitting RTL use markers when
 checking the preceding call. Two compiler builds agree. The 164-byte
 body matches at its original USA entry, and 24 controls retain their
 object hashes with both default and eight-byte jump alignment.
+
+### Giant Clank target direction and saved-register order
+
+Both observed callers of the [targeting helper](../../src/levels/15_giant_clank_metalis/LEVEL_15_10D440.c) pass
+the actor and a target vector. Forwarding both arguments preserves the
+direction calculation before smoothing and rebuilding the right and up
+vectors. The existing static-address argument scheduling leaves the
+basis and forward pointers allocated to the opposite saved registers.
+The source-selected `gnu-ee-trial-static-arg-save-order` profile keeps that scheduler and changes
+the allocation preference for the two saved registers. The resulting
+128-byte source links exactly in both USA module copies. Both tool
+builds agree, and the parent profile keeps its original accepted object.
