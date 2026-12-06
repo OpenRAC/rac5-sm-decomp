@@ -1,0 +1,161 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,149 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+ 
++/* Use the result register for the static base until both equivalent
++   indexed addresses are ready.  The second address supplies the floating
++   store and the pointer result; the first dies after the initial store. */
++static void
++mips_ee_prefer_returned_slot_address (first)
++     rtx first;
++{
++  rtx insn;
++
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx ops[14], sets[14], base, idx, first_ptr, returned, low;
++      rtx a, b, fp_addr, final_addr, death_first, death_second;
++      int i;
++
++      ops[0] = insn;
++      for (i = 0; i < 14; i++)
++        {
++          if (i)
++            ops[i] = next_nonnote_insn (ops[i - 1]);
++          if (!ops[i] || GET_CODE (ops[i]) != INSN)
++            break;
++          if (i != 1 && GET_CODE (PATTERN (ops[i])) != SET)
++            break;
++          sets[i] = single_set (ops[i]);
++          if (!sets[i])
++            break;
++          if (i == 0 && GET_CODE (SET_SRC (sets[i])) != HIGH)
++            break;
++        }
++      if (i != 14 || GET_CODE (SET_DEST (sets[0])) != REG
++          || GET_CODE (SET_DEST (sets[1])) != REG
++          || GET_CODE (SET_SRC (sets[1])) != MULT
++          || GET_CODE (SET_SRC (sets[2])) != LO_SUM
++          || GET_CODE (SET_DEST (sets[5])) != REG
++          || GET_CODE (SET_SRC (sets[5])) != PLUS
++          || GET_CODE (SET_SRC (sets[6])) != PLUS
++          || GET_CODE (SET_DEST (sets[9])) != REG
++          || GET_MODE (SET_DEST (sets[9])) != SImode)
++        continue;
++      {
++        rtx pattern = PATTERN (ops[1]);
++        if (GET_CODE (pattern) != PARALLEL || XVECLEN (pattern, 0) != 4
++            || XVECEXP (pattern, 0, 0) != sets[1])
++          continue;
++        for (i = 1; i < 4; i++)
++          {
++            rtx effect = XVECEXP (pattern, 0, i);
++            if (GET_CODE (effect) != CLOBBER || GET_CODE (XEXP (effect, 0)) != REG
++                || REGNO (XEXP (effect, 0)) < 32)
++              break;
++          }
++        if (i != 4)
++          continue;
++      }
++      base = SET_DEST (sets[0]);
++      idx = SET_DEST (sets[1]);
++      low = SET_SRC (sets[2]);
++      first_ptr = SET_DEST (sets[5]);
++      returned = SET_DEST (sets[9]);
++      a = SET_SRC (sets[5]);
++      b = SET_SRC (sets[6]);
++      if (REGNO (returned) != GP_RETURN
++          || REGNO (base) == REGNO (returned)
++          || REGNO (idx) == REGNO (returned)
++          || REGNO (first_ptr) == REGNO (returned)
++          || REGNO (first_ptr) == REGNO (base)
++          || REGNO (idx) == REGNO (first_ptr)
++          || REGNO (idx) == REGNO (base)
++          || !rtx_equal_p (SET_DEST (sets[2]), base)
++          || !rtx_equal_p (XEXP (low, 0), base)
++          || !rtx_equal_p (XEXP (low, 1), XEXP (SET_SRC (sets[0]), 0))
++          || !rtx_equal_p (XEXP (a, 0), idx)
++          || !rtx_equal_p (XEXP (a, 1), base)
++          || !rtx_equal_p (SET_DEST (sets[6]), base)
++          || !rtx_equal_p (XEXP (b, 0), base)
++          || !rtx_equal_p (XEXP (b, 1), idx)
++          || !rtx_equal_p (SET_SRC (sets[9]), first_ptr))
++        continue;
++
++      /* The page address can be renamed only across unrelated operations. */
++      if (reg_overlap_mentioned_p (base, sets[1])
++          || reg_overlap_mentioned_p (base, sets[3])
++          || reg_overlap_mentioned_p (base, sets[4]))
++        continue;
++      for (i = 1; i <= 8; i++)
++        if (reg_overlap_mentioned_p (returned, sets[i]))
++          break;
++      if (i <= 8 || GET_CODE (SET_DEST (sets[7])) != MEM
++          || !rtx_equal_p (XEXP (SET_DEST (sets[7]), 0), first_ptr)
++          || reg_overlap_mentioned_p (base, sets[7])
++          || GET_CODE (SET_DEST (sets[8])) != MEM
++          || GET_MODE (SET_DEST (sets[8])) != SFmode
++          || reg_overlap_mentioned_p (base, sets[8])
++          || GET_CODE (SET_DEST (sets[13])) != MEM
++          || GET_MODE (SET_DEST (sets[13])) != SImode
++          || reg_overlap_mentioned_p (returned, sets[13]))
++        continue;
++
++      fp_addr = XEXP (SET_DEST (sets[8]), 0);
++      final_addr = XEXP (SET_DEST (sets[13]), 0);
++      if (GET_CODE (fp_addr) != PLUS || GET_CODE (final_addr) != PLUS
++          || !rtx_equal_p (XEXP (fp_addr, 0), first_ptr)
++          || !rtx_equal_p (XEXP (final_addr, 0), base)
++          || GET_CODE (XEXP (fp_addr, 1)) != CONST_INT
++          || GET_CODE (XEXP (final_addr, 1)) != CONST_INT
++          || reg_overlap_mentioned_p (base, SET_SRC (sets[13])))
++        continue;
++      for (i = 10; i < 13; i++)
++        if (GET_CODE (SET_DEST (sets[i])) != REG || GET_CODE (SET_SRC (sets[i])) != MEM
++            || reg_overlap_mentioned_p (base, sets[i])
++            || reg_overlap_mentioned_p (returned, sets[i]))
++          break;
++      if (i != 13)
++        continue;
++
++      death_first = find_regno_note (ops[8], REG_DEAD, REGNO (first_ptr));
++      death_second = find_regno_note (ops[13], REG_DEAD, REGNO (base));
++      if (!death_first || !death_second)
++        continue;
++
++      validate_change (ops[0], &SET_DEST (sets[0]), returned, 1);
++      validate_change (ops[2], &SET_DEST (sets[2]), returned, 1);
++      validate_change (ops[2], &XEXP (low, 0), returned, 1);
++      validate_change (ops[5], &XEXP (a, 1), returned, 1);
++      validate_change (ops[6], &XEXP (b, 0), returned, 1);
++      validate_change (ops[8], &XEXP (fp_addr, 0), base, 1);
++      validate_change (ops[9], &SET_SRC (sets[9]), base, 1);
++      validate_change (ops[13], &XEXP (final_addr, 0), returned, 1);
++      if (!apply_change_group ())
++        continue;
++
++      remove_note (ops[8], death_first);
++      REG_NOTES (ops[7])
++        = gen_rtx (EXPR_LIST, REG_DEAD, first_ptr, REG_NOTES (ops[7]));
++      remove_note (ops[13], death_second);
++      REG_NOTES (ops[8])
++        = gen_rtx (EXPR_LIST, REG_DEAD, base, REG_NOTES (ops[8]));
++      reorder_insns (ops[9], ops[9], PREV_INSN (ops[8]));
++    }
++}
++
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9150,8 @@
+ 
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_returned_slot_address (first);
+ 
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;

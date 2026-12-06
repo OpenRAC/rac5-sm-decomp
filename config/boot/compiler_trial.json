@@ -2321,6 +2321,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-returned-slot-address": {
+      "id": "rac5-level-returned-slot-address",
+      "provenance": "Pinned GNU EE trial source and 0046-rac5-returned-slot-address.patch. Keep the two equivalent indexed addresses while selecting their store and return registers. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0046-rac5-returned-slot-address.patch",
+        "sha256_lf": "86474dc52676c083c147df2887826c76acc8566f1a4bc8dde16a0fd520ea3930"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "27d228966f62e6d98f1e760fa6febdee21701fb13cb74f8bb2816c5ea766b7f6"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
