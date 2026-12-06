@@ -34,6 +34,10 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "SkyboardTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode",
+    "ClankTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode",
+    "RatchetShipExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode",
+    "FlushTexTransform__Q34scee3Psp2Guv",
     "copytoflat256format",
     "dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG",
     "func_025908",
@@ -1793,6 +1797,9 @@ REPLACEMENTS = (
     Replacement("RatchetShipExhaust_EmitParticles__FiUiUiP31RatchetShipExhaust_JointStoragef", 0x01E6E680, 0x01E6E748,
                 "dd98ba8d9713810235ebd44f078c69597619c820710a5289bc24dfc5e0ba2fb6",
                 "5c4c3e2c54237384d6cb892e9686b51987973456baf26f870381f05dd3715669"),
+    Replacement("RatchetShipExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode", 0x01E701B8, 0x01E70228,
+                "3ddf0df07edf8e5118d5bbbfe0c08b998c1dbf3f85e057a73d214bec95ebb83a",
+                "31ffa55074e94f8ba256e18331c1ec22baa40e26ca4fc73dceec7d18195b69e8"),
     Replacement("func_01E70228", 0x01E70228, 0x01E70260,
                 "bda1a27931453a36207a206bdf73abb92e04164ebd0de6d6942f94bc142b1f40",
                 "0c41b89ea97790ea9f6336cd8f1d5df42946511f25de163a6ee5928765838b10"),
@@ -1805,6 +1812,9 @@ REPLACEMENTS = (
     Replacement("ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage", 0x01E70600, 0x01E706B8,
                 "053a2889f3aa5538d41948c85b8524050d65a04279383797d51897a8d79efe6a",
                 "33ac51133d0dc9f60c8c71f4f7bdaf76e3d101d90bff82fa53458741da419a92"),
+    Replacement("ClankTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode", 0x01E72008, 0x01E72078,
+                "b0b44f8095e0d86ca1fb46920f89b3a4e7d8c53070a3157ca7bae0aabab27a03",
+                "9ebe5d431e299ff2e94d0d98b7aaa9502b5b60794bb8d3d9f39e858a4aa4983a"),
     Replacement("func_01E72078", 0x01E72078, 0x01E720B0,
                 "5cc0abdaecf16ab755624e7e91e7ed61e0deb7ecfcf53ff77133c4909e21b89b",
                 "fcce6bded4840f69fa5b95ac47a98788690c367f861eaf7efc2bf5fb64e02972"),
@@ -1817,6 +1827,9 @@ REPLACEMENTS = (
     Replacement("SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage", 0x01E72450, 0x01E72508,
                 "7a4fed30422342ff76f1452e3ed063f218c99ac05655efadc6366aefe33ee3a1",
                 "5400c4752ba081a2a52444a0956961762b60941c0cd929a69d8789d67b7d1c38"),
+    Replacement("SkyboardTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode", 0x01E73DB8, 0x01E73E28,
+                "bf9c444575d0ae72f7c2f40c331ddeeea2f6f6e00e21a57a77b5390996ec38bb",
+                "1d2371d61ac2ec90b302f661f1515f5c3ba2bbc28a437b36e8b418c9c4f749db"),
     Replacement("func_01E73E28", 0x01E73E28, 0x01E73E60,
                 "3a45292e4464db9498c3b4395f7b487031a365956388f8cae5f55f9e60544470",
                 "d1150286945734b4667d15e17caf58e7f8bd04030078a4db0fd9b37fa94a3dae"),
@@ -2162,6 +2175,9 @@ REPLACEMENTS = (
     Replacement("TexScale__Q34scee3Psp2Guff", 0x01E81870, 0x01E81890,
                 "f7a8780787ab574ce2e96f7de58f3a7bf2e3d6d836dec693c34189920f0104fd",
                 "a4233f07ec31153aa2de10d0dd1b8087259d930554a4a9011638ec91b3042b98"),
+    Replacement("FlushTexTransform__Q34scee3Psp2Guv", 0x01E81890, 0x01E81948,
+                "62377454aee997b9dc007e9a1091529b9021ba81119a3b23b24c5dbf006e657b",
+                "5c078a521699788ac769e9c8a5d8649947c87d9f8a83a187790def612a2c5a09"),
     Replacement("TexOffset__Q34scee3Psp2Guff", 0x01E81948, 0x01E81968,
                 "879d83c1dfc4a16e07cee43171f40739fa9f5a6c66a7713557e6f2945323e9e5",
                 "414c1f635bace892d6f24f74b00d4dc9a83e552d8ff8ad9bd5ac05f6de0d8cd2"),
@@ -4871,6 +4887,9 @@ REPLACEMENTS = (
 
 # Addresses measured in the existing one-function linker witnesses.
 LINKER_SYMBOLS = (
+    "func_1E72D48 = 0x01E72D48;",
+    "func_1E70F98 = 0x01E70F98;",
+    "func_1E6F050 = 0x01E6F050;",
     "D_01EFF01C = 0x01EFF01C;",
     "D_01F27AB0 = 0x01F27AB0;",
     "D_01F27AC0 = 0x01F27AC0;",

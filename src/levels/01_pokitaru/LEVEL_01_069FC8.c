@@ -37,7 +37,7 @@ extern char D_0020EE70[];
 extern void func_068CF0(G *g, float *v, float a, float b);
 extern void func_0694A0(G *g, int b, char *tab);
 extern void func_06A470(void);
-extern void func_09A700(int a, void (*fn)(void), G *g, int b);
+extern void func_09A700(int a, void (*fn)(void), void *context, int b);
 extern void func_069420(G *g, int a);
 
 void func_069FC8(G *g, int b)

@@ -4419,11 +4419,11 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 shared	FRONTEND_000120	function	32	1	1	1	1	20	src/levels/frontend/CAMERA_SetCurrentCamera__FUi_FRONTEND.c	CAMERA_SetCurrentCamera__FUi	
 shared	FRONTEND_000178	function	12	22	22	22	22	20	src/levels/frontend/FRONTEND_000178.c		
 shared	FRONTEND_0002F8	function	56	417	417	417	417	20	src/levels/frontend/FRONTEND_0002F8.c		
-shared	FRONTEND_000330	function	32	490	489	490	489	20	src/levels/frontend/FRONTEND_000330.c		
+shared	FRONTEND_000330	function	32	490	490	490	490	20	src/levels/frontend/FRONTEND_000330.c		
 shared	FRONTEND_000350	function	160	1	1	1	1	20	src/levels/frontend/FRONTEND_000350.c		
 shared	FRONTEND_0003F0	function	36	1	1	1	1	20	src/levels/frontend/FRONTEND_0003F0.c		
 shared	FRONTEND_000418	function	92	1	1	1	1	20	src/levels/frontend/FRONTEND_000418.c		
-shared	FRONTEND_000478	function	88	1	0	1	0	20			
+shared	FRONTEND_000478	function	88	1	1	1	1	20	src/levels/frontend/FRONTEND_000478.c		
 shared	FRONTEND_0004D0	fragment	4	2	0	0	0	20			
 shared	FRONTEND_0004D8	function	44	1	1	1	1	20	src/levels/frontend/FRONTEND_0004D8.c		
 shared	FRONTEND_000508	function	528	1	0	1	0	20			
@@ -6540,7 +6540,7 @@ shared	LEVEL_01_096C60	function	352	1	0	1	0	19			ENGINE/par.cpp
 shared	LEVEL_01_096DC0	function	1096	1	0	1	0	19			ENGINE/par.cpp
 shared	LEVEL_01_097208	function	152	1	1	1	1	13	src/levels/01_pokitaru/ENGINE/par/LEVEL_01_097208.c		ENGINE/par.cpp
 shared	LEVEL_01_0972A0	function	516	1	0	1	0	19			ENGINE/par.cpp
-shared	LEVEL_01_0974A8	function	88	1	0	1	0	19		PAR_CreateGroup__FP9PAR_Groupi13PAR_BlockMode	ENGINE/par.cpp
+shared	LEVEL_01_0974A8	function	88	1	1	1	1	19	src/levels/01_pokitaru/ENGINE/par/LEVEL_01_0974A8.c	PAR_CreateGroup__FP9PAR_Groupi13PAR_BlockMode	ENGINE/par.cpp
 shared	LEVEL_01_097500	function	288	1	1	1	1	19	src/levels/01_pokitaru/ENGINE/par/PAR_ClearGroup__FP9PAR_Group_LEVEL_01.c	PAR_ClearGroup__FP9PAR_Group	ENGINE/par.cpp
 shared	LEVEL_01_097620	function	52	1	1	1	1	19	src/levels/01_pokitaru/ENGINE/par/LEVEL_01_097620.c		ENGINE/par.cpp
 shared	LEVEL_01_097658	function	56	1	1	1	1	19	src/levels/01_pokitaru/ENGINE/par/PAR_Emit__FPiii_LEVEL_01.c	PAR_Emit__FPiii	ENGINE/par.cpp
@@ -6580,7 +6580,7 @@ shared	LEVEL_01_0999B0	function	2932	1	0	1	0	19
 shared	LEVEL_01_09A528	function	64	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_09A528.c		
 shared	LEVEL_01_09A568	function	88	1	1	1	1	19	src/levels/01_pokitaru/DRAW_RenderBegin__FUi_LEVEL_01.c	DRAW_RenderBegin__FUi	
 shared	LEVEL_01_09A5C0	function	316	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_09A5C0.c		
-shared	LEVEL_01_09A700	function	104	1	0	1	0	19			
+shared	LEVEL_01_09A700	function	104	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_09A700.c		
 shared	LEVEL_01_09A7C0	function	1784	1	0	1	0	19			
 shared	LEVEL_01_09AEB8	function	1108	1	0	1	0	12			
 shared	LEVEL_01_09B310	function	64	1	0	1	0	16			
@@ -6627,7 +6627,7 @@ shared	LEVEL_01_0A08F0	fragment	20	1	0	0	0	19
 shared	LEVEL_01_0A0950	function	20	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A0950.c		
 shared	LEVEL_01_0A0964	fragment	32	1	0	0	0	19			
 shared	LEVEL_01_0A09C8	function	44	1	1	1	1	19	src/levels/01_pokitaru/DepthOffset__Q34scee3Psp2Gui_LEVEL_01.c	DepthOffset__Q34scee3Psp2Gui	
-shared	LEVEL_01_0A0AC0	function	184	1	0	1	0	19		FlushTexTransform__Q34scee3Psp2Guv	
+shared	LEVEL_01_0A0AC0	function	184	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A0AC0.c	FlushTexTransform__Q34scee3Psp2Guv	
 shared	LEVEL_01_0A0B78	function	32	1	1	1	1	19	src/levels/01_pokitaru/TexOffset__Q34scee3Psp2Guff_LEVEL_01.c	TexOffset__Q34scee3Psp2Guff	
 shared	LEVEL_01_0A0DF0	function	104	2	2	2	2	19	src/levels/01_pokitaru/LEVEL_01_0A0DF0.c		
 shared	LEVEL_01_0A0F30	function	96	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A0F30.c		

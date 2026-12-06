@@ -37,6 +37,7 @@
     "src/boot/CheckAddress.c",
     "src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c",
     "src/boot/ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage.c",
+    "src/boot/ClankTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/ClearStencil__Q34scee3Psp2GuUc.c",
     "src/boot/ColorFunc__Q34scee3Psp2GuQ44scee3Psp2Gu13ETestFunctionUiUi.c",
     "src/boot/ColorMaterial__Q34scee3Psp2GuUi.c",
@@ -71,6 +72,7 @@
     "src/boot/FastIDCT8x8.c",
     "src/boot/FastIDCT8x8d.c",
     "src/boot/FastMemCopy__FPvPCvUi.c",
+    "src/boot/FlushTexTransform__Q34scee3Psp2Guv.c",
     "src/boot/FreeYUVGlobalMemory.c",
     "src/boot/GCSPAR_StreckRegisterParticleSystem__FUi.c",
     "src/boot/GCSPAR_StreckSetDragMotion__FRC4VEC3.c",
@@ -265,6 +267,7 @@
     "src/boot/RENDEREFFECT_RestoreScreenEffectsState__Fv.c",
     "src/boot/RENDEREFFECT_SaveScreenEffectsState__Fv.c",
     "src/boot/RatchetShipExhaust_EmitParticles__FiUiUiP31RatchetShipExhaust_JointStoragef.c",
+    "src/boot/RatchetShipExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/ReleaseBufferCache__Fv.c",
     "src/boot/Reset__t5Queue2Z14tHUDPROMQ_NODEUi8.c",
     "src/boot/Reset__t5Stack2Z19tMEMCARD_STATE_NODEUi8.c",
@@ -351,6 +354,7 @@
     "src/boot/Signal__Q34scee3Psp2GuUs.c",
     "src/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c",
     "src/boot/SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage.c",
+    "src/boot/SkyboardTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/SpiralSphere_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/Spiral_CreateGroup__FP12Spiral_Groupi.c",
     "src/boot/Spiral_Stop__FP12Spiral_Group.c",
@@ -2043,6 +2047,56 @@
         "as": []
       }
     },
+    "gnu-ee-trial-call-field-base": {
+      "id": "rac5-level-call-field-base",
+      "provenance": "Pinned GNU EE source chain with 0035-rac5-call-field-base.patch. Before delayed-branch scheduling it materializes the static object base separately from an aligned word-field load into the first direct-call argument. Rebuilt twice with 32-bit Linux GCC 3.3.5 and WORK=/tmp/rac5-short-followup.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0035-rac5-call-field-base.patch",
+        "sha256_lf": "e45be842086bb6c6cdd7c648852141b272fd4bc23da9916c757a58db6c7ccc9f"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "ec5c22db2d5c78115051d7dde25de94772fb8546feffc2ede7b9831f2ec5e923"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-stride-cse": {
+      "id": "rac5-level-stride-cse",
+      "provenance": "Pinned GNU EE source chain with 0036-rac5-stride-cse.patch. Do not reuse products with an aligned non-power-of-two stride in local CSE when this profile is selected. Rebuilt twice with 32-bit Linux GCC 3.3.5 and WORK=/tmp/rac5-short-followup.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0036-rac5-stride-cse.patch",
+        "sha256_lf": "a2517689b37efa07690a6d8a529a6e7a7c5a1c7a1c2facca258864d12cbaee14"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "ad05fcc776592018d417f16fac107ff2f1aee03948d7545509dec0bb50c18436"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-entry-address": {
       "id": "rac5-level-entry-address",
       "provenance": "GNU EE pinned source chain plus 0037-rac5-entry-address.patch. After delay scheduling, use the first argument register for a short-lived symbolic address in a no-argument void entry. Two identical builds with 32-bit Linux GCC 3.3.5 and WORK=/tmp/rac5-short-followup. Only the reviewed USA level sources select this route.",
@@ -2287,5 +2341,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1168
+  "expected_objects": 1172
 }

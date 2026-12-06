@@ -504,11 +504,18 @@ uninterrupted additions, and stores outside the measured chain keep
 the SDK object hashes. The caller with typed pointer declarations uses
 the same pointer-to-buffer interface as the shared C body.
 
-The [draw callback registration](../../nonmatching/levels/LEVEL_02_0A0DD0.c)
-links 84 bytes against the 104-byte retail body. The pinned compiler
-reuses the layer offset across accesses. Six pass and optimization
-variants preserved the discrepancy or produced a larger one. Reopen
-after recovering the original layer references and callback interface.
+The [draw callback registration](../../src/levels/01_pokitaru/LEVEL_01_09A700.c)
+reproduces 104 bytes at twenty USA placements. The original code evaluates
+the layer stride three times. The pinned compiler's first common
+subexpression pass reduces those to one. The opt-in `gnu-ee-trial-stride-cse`
+profile preserves the products. The C evaluates the layer check, free-list
+address, and draw-queue address independently, and sums the layer and slot
+offsets before adding the table base. All 24 control objects keep their
+original SHA-256 under the trial.
+
+The third argument is the registered callback's context pointer. Updating
+the declarations in 33 accepted callers to use an opaque context pointer
+preserves the original object bytes.
 
 #### USA gadget record lookup
 
@@ -2621,9 +2628,10 @@ modules remain exact, and previous source and placement pins are unchanged.
 
 Fourteen other representative C attempts remain in `nonmatching/levels/`
 with measured first differences and reopening conditions. The
-[88-byte packed-table initializer](../../nonmatching/levels/LEVEL_01_0974A8.c)
-requires the source-specific `-mno-check-zero-division` flag to reach the
-correct length but still differs at byte 2. The
+[88-byte packed-table initializer](../../src/levels/01_pokitaru/ENGINE/par/LEVEL_01_0974A8.c)
+originally reached the correct length with the source-specific
+`-mno-check-zero-division` flag and differed at byte 2. Computing the block
+address before the first store reproduces all twenty level placements. The
 [80-byte frontend state guard](../../src/levels/frontend/FRONTEND_021438.c) (accepted 9 November 2026)
 links 72 bytes and first differs at byte 32; the retail retains a redundant
 state check that must not be introduced as purposeless C. The other 277
@@ -5754,6 +5762,41 @@ Five more FRONTEND functions link exactly. Each started from a retained attempt 
 - The [progress meters](../../src/levels/frontend/FRONTEND_01BFE8.c) at 0x01BFE8 draw both sprites through a small inline wrapper. Retail copies the first and third float arguments into the second and fourth argument registers; only the inlined wrapper's separate parameters reproduce those copies. It needs the `gnu-ee-trial-divpad` profile and the `r5900-mfc1` assembler, and is listed among that assembler's accepted sources.
 - The [module header check](../../src/levels/frontend/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
 - The [class dynamic cast](../../src/levels/frontend/FRONTEND_0269E8.c) at 0x0269E8 is the C++ runtime's `__class_type_info::dcast` adapted from public GCC 2.95.3 `gcc/cp/tinfo.cc`. The plain loop over the base table matches under `sdk991111`: the compiler derives the stride-8 offset itself and keeps the object and the index on the stack because it runs out of saved registers. An earlier attempt emulated those stack slots with `volatile` and a hand-stepped offset; neither is needed.
+
+### Texture transform stack saves and display-list bindings
+
+[`FlushTexTransform`](../../src/boot/FlushTexTransform__Q34scee3Psp2Guv.c) uses a tag structure assignment
+and scalar 128-bit assignments for the aligned display-list data. In the
+184-byte USA body the pinned ProDG 2.95.3 compiler's default frame differs in
+six words. The source-specific `-fopt-stack` option produces the original
+16-byte frame and register saves. One shared C implementation reproduces
+the boot entry and [all twenty level bodies](../../src/levels/01_pokitaru/LEVEL_01_0A0AC0.c).
+The level objects preserve `db_dlist+0x54` and `g_cntTag` as named imports
+alongside their local state, flag and matrix update.
+
+### Exhaust particle registration argument preparation
+
+The three 112-byte USA boot registrations share the sequence for packing
+the fields passed to the particle descriptor constructor. Applying the
+step-by-step flag calculations from the [matched level registration](../../src/levels/01_pokitaru/LEVEL_01_10E0E0.c)
+preserves the order of the independent stride and mode preparations under
+the pinned ProDG compiler. Both inputs are unchanged and the boot callers
+retain the registered system index.
+
+The ship callback uses a 68-byte stride and has corresponding level
+placements. The Clank and Skyboard registrations use a 64-byte stride
+and bind identical update code at two addresses.
+
+### File-request cleanup descriptor address
+
+The [file-request cleanup](../../src/levels/frontend/FRONTEND_000478.c) cancels an active
+request and closes its descriptor when the close flag is set. The pinned
+compiler folds the descriptor field displacement into a symbolic load
+inside the call's delay slot. The per-source `gnu-ee-trial-call-field-base` route computes
+the object address first and keeps the original field load in the slot.
+This reproduces all 88 bytes at each of the 21 USA placements and preserves
+each module's flag, descriptor and call bindings. The 24 accepted control
+objects from Rykan V retain their original SHA-256 under the trial.
 
 ### Waiting for the asynchronous state change
 

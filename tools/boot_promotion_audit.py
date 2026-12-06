@@ -20,6 +20,7 @@ from boot_c_campaign import (ACCEPTED_SOURCES, LINKER_SYMBOLS, REPLACEMENTS, ROO
                              validate_replacements)
 from boot_assembly import TEXT_SIZE, TEXT_START
 from c_source_policy import require_c_source
+from level_source_layout import pinned_headers
 
 CATALOGUE = ROOT / "config/boot/witness_boundaries.tsv"
 PROFILE = ROOT / "config/boot/compiler_trial.json"
@@ -34,6 +35,9 @@ def _sha(data: bytes) -> str:
 
 def input_fingerprint() -> str:
     """Bind a gate receipt to source bytes, owners, profile, per-source flags and catalogue."""
+    for item in REPLACEMENTS:
+        source = source_path(item.name)
+        pinned_headers(source, source.read_bytes())
     inputs = {
         "profile_sha256": _sha(PROFILE.read_bytes()),
         "cflags_sha256": _sha(CFLAGS.read_bytes()),

@@ -39,6 +39,7 @@ from boot_c_campaign import (ACCEPTED_SOURCES, REPLACEMENTS, accepted_replacemen
                              validate_replacements)
 from r5900_assembly import ASSEMBLER_SHA256, LINKER_SHA256
 from c_source_policy import require_c_source
+from level_source_layout import pinned_headers
 
 ROOT = Path(__file__).resolve().parent.parent
 PROFILE = ROOT / "config/boot/compiler_trial.json"
@@ -328,6 +329,8 @@ def compile_extra(extra: dict, per_source: dict[str, cflags.Entry], source: Path
     staged = stage / artifact_stem(item.name)
     staged.mkdir(parents=True, exist_ok=True)
     (staged / source.name).write_bytes(source.read_bytes())
+    for name, contents in pinned_headers(source, source.read_bytes()).items():
+        (staged / name).write_bytes(contents)
     assembly = staged / f"{artifact_stem(item.name)}.s"
     libexec = (windows_path(extra["libexec"]) if extra["host"] == "windows"
                else str(extra["libexec"]))
@@ -386,6 +389,8 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
         obj = output / f"{artifact_stem(item.name)}.o"
         entry = boot_entries[item.name]
         if entry.pinned:
+            for name, contents in pinned_headers(source, source.read_bytes()).items():
+                (output / name).write_bytes(contents)
             flags = compile_pinned(profile, per_source, source, output,
                                    cpp, cc1, item)
         else:

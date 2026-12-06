@@ -62,10 +62,10 @@ REPORT = OUTPUT / "report.json"
 WORD = struct.Struct("<I")
 BODY_HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
-BODY_PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-call-range-order", "gnu-ee-trial-callback-load", "gnu-ee-trial-divpad",
-                 "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-stride-split", "gnu-ee-trial-callback-result", "gnu-ee-trial-counter-order", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
+BODY_PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-call-field-base", "gnu-ee-trial-call-range-order", "gnu-ee-trial-callback-load", "gnu-ee-trial-divpad",
+                 "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-stride-cse", "gnu-ee-trial-stride-split", "gnu-ee-trial-callback-result", "gnu-ee-trial-counter-order", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
                  "gnu-ee-trial-leaf-return-split", "gnu-ee-trial-mixed-arg-clear", "gnu-ee-trial-move-order", "gnu-ee-trial-entry-address", "gnu-ee-trial-epilogue-store", "gnu-ee-trial-fp-join-store", "gnu-ee-trial-fp-mul-order", "gnu-ee-trial-fp-store-base", "gnu-ee-trial-indexed-bound", "gnu-ee-trial-latch-increment", "gnu-ee-trial-loop-cursor-first", "gnu-ee-trial-arg-clear", "gnu-ee-trial-branch-immediates", "gnu-ee-trial-p2align", "gnu-ee-trial-scaled-load-address",
-                 "sdk991111", "sdk991111sumstore", "sdk991111sync")
+                 "prodg2953", "sdk991111", "sdk991111sumstore", "sdk991111sync")
 BODY_ASSEMBLER = "gnu-ee-trial"
 LOCAL_LIBCALL_FORMAT = "# format: rac5-local-libcall-v1"
 LOCAL_LIBCALL_HEADER = ["module", "source", "object_sha256", "symbol",
