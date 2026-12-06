@@ -5746,3 +5746,14 @@ retain the registered system index.
 The ship callback uses a 68-byte stride and has corresponding level
 placements. The Clank and Skyboard registrations use a 64-byte stride
 and bind identical update code at two addresses.
+
+### File-request cleanup descriptor address
+
+The [file-request cleanup](../../src/levels/frontend/FRONTEND_000478.c) cancels an active
+request and closes its descriptor when the close flag is set. The pinned
+compiler folds the descriptor field displacement into a symbolic load
+inside the call's delay slot. The per-source `gnu-ee-trial-call-field-base` route computes
+the object address first and keeps the original field load in the slot.
+This reproduces all 88 bytes at each of the 21 USA placements and preserves
+each module's flag, descriptor and call bindings. The 24 accepted control
+objects from Rykan V retain their original SHA-256 under the trial.
