@@ -1,0 +1,87 @@
+--- a/gcc/local-alloc.c
++++ b/gcc/local-alloc.c
+@@ -1388,6 +1388,57 @@
+ 
+     default:
+       qsort (qty_order, next_qty, sizeof (int), qty_compare_1);
++    }
++
++  /* Give the longer-lived immediate the first choice when two overlapping
++     integer quantities have one use and no fixed register.  */
++    {
++      int pos, next;
++      char *constant_qty = (char *) alloca (next_qty);
++      rtx scan;
++      bzero (constant_qty, next_qty);
++      for (scan = BLOCK_HEAD (b); scan; scan = NEXT_INSN (scan))
++        {
++          if (GET_CODE (scan) == INSN)
++            {
++              rtx set = single_set (scan);
++              if (set && GET_CODE (SET_DEST (set)) == REG
++                  && GET_CODE (SET_SRC (set)) == CONST_INT)
++                {
++                  int reg = REGNO (SET_DEST (set));
++                  if (reg >= FIRST_PSEUDO_REGISTER && reg_qty[reg] >= 0
++                      && reg_qty[reg] < next_qty && REG_N_SETS (reg) == 1)
++                    constant_qty[reg_qty[reg]] = 1;
++                }
++            }
++          if (scan == BLOCK_END (b))
++            break;
++        }
++      for (pos = 0; pos < next_qty; ++pos)
++        {
++          int first = qty_order[pos];
++          if (qty_phys_reg[first] >= 0 || qty_n_calls_crossed[first] != 0
++              || qty_n_refs[first] != 2 || qty_mode[first] != SImode
++              || qty_min_class[first] != GR_REGS
++              || !constant_qty[first])
++            continue;
++          for (next = pos + 1; next < next_qty; ++next)
++            {
++              int second = qty_order[next];
++              if (qty_phys_reg[second] >= 0 || qty_n_calls_crossed[second] != 0
++                  || qty_n_refs[second] != 2 || qty_mode[second] != SImode
++                  || qty_min_class[second] != GR_REGS
++                  || !constant_qty[second]
++                  || qty_birth[first] >= qty_death[second]
++                  || qty_birth[second] >= qty_death[first]
++                  || qty_death[first] - qty_birth[first]
++                     >= qty_death[second] - qty_birth[second])
++                continue;
++              qty_order[pos] = second;
++              qty_order[next] = first;
++              break;
++            }
++        }
+     }
+ 
+   /* Now for each qty that is not a hardware register,
+--- a/gcc/config/mips/mips.md
++++ b/gcc/config/mips/mips.md
+@@ -1997,8 +1997,22 @@
+ 	      (clobber (match_dup 4))
+ 	      (clobber (match_dup 5))
+ 	      (clobber (match_dup 6))])
+-   (set (match_dup 0) (plus:SI (match_dup 7) (match_dup 3)))]
+-  "")
++   (set (match_dup 0) (plus:SI (match_dup 8) (match_dup 9)))]
++  "
++{
++  /* When the multiply input is also the final destination, reuse that
++     register for the product if the addend lives elsewhere.  */
++  operands[8] = operands[7];
++  operands[9] = operands[3];
++  if (TARGET_MIPS5900
++      && true_regnum (operands[0]) == true_regnum (operands[1])
++      && true_regnum (operands[0]) != true_regnum (operands[3]))
++    {
++      operands[7] = operands[0];
++      operands[8] = operands[3];
++      operands[9] = operands[0];
++    }
++}")
+ 
+ ;; This can be created by register elimination if operand3 is an
+ ;; eliminable register or has reg_equiv_constant set.

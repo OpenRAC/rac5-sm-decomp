@@ -1517,6 +1517,31 @@
         "as": []
       }
     },
+    "gnu-ee-trial-stride-split": {
+      "id": "rac5-level-gnu-ee-trial-stride-split",
+      "provenance": "Pinned GNU EE source chain with 0022-rac5-stride-temporaries.patch. Orders overlapping single-use integer constant quantities by live range and uses the final register for the split R5900 multiply when it already holds a multiplicand and does not hold the addend. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment. Selected for the effect slot update.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0022-rac5-stride-temporaries.patch",
+        "sha256_lf": "b3c73a08ee3273a707ccd9d7d9f4598befaefb778594616d7afa8d7e14efca83"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "c8dc36974316e96a5d69002465f7d6945a3d0d304f51c2c6334789ca7ed0bbb0"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-arg-clear": {
       "id": "rac5-level-gnu-ee-trial-arg-clear",
       "provenance": "The pinned GNU EE sources with 0012-rac5-arg-clear-delay.patch. On a one-slot call the backward scan can choose an adjacent argument clear over a self-add of another argument after checking resources and slot eligibility. The rule is selected for the measured Quodrona start-state dispatch.",

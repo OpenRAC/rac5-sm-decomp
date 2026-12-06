@@ -27,6 +27,8 @@
 #                 its cc1: gnu-ee-trial-divpad-loadfeed with 0014-rac5-divpad-loadwriteback.patch
 #   gnu-ee-trial-addu-inplace
 #                 its cc1: the pinned GNU source plus 0016-rac5-addu-inplace.patch
+#   gnu-ee-trial-stride-split
+#                 the pinned compiler with patches/0022-rac5-stride-temporaries.patch
 #   gnu-ee-trial-call-range-order
 #                 the pinned compiler with patches/0021-rac5-local-call-range-order.patch
 #   gnu-ee-trial-leaf-return-split
@@ -76,7 +78,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -270,6 +272,16 @@ SUMS
   gnu-ee-trial)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch"
     sums "$selector" <<< "$TRIAL_SUMS"
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-stride-split)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0022-rac5-stride-temporaries.patch"
+    sums "$selector" <<'SUMS'
+40e334c3980e2e7dbc102f4613aa3aee940122d0390798fab342c40521f85335  gcc/local-alloc.c
+7256f8b7d3707050f1a2872737e507515d32b76bb0d189797e72cee1cb6f8bcd  gcc/config/mips/mips.md
+SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;

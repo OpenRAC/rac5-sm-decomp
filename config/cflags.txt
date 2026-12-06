@@ -1942,3 +1942,6 @@ src/levels/20_multiplayer_lobby/LEVEL_20_07A288.c -fno-schedule-insns
 src/levels/22_skyboard_kalidon/LEVEL_22_08EF48.c -fno-schedule-insns
 src/levels/23_skyboard_challax/LEVEL_23_097610.c -fno-schedule-insns
 src/levels/24_treehouse/LEVEL_24_09A148.c -fno-schedule-insns
+
+# The effect slot update preserves the measured order of its two stride calculations.
+src/levels/16_multiplayer_01/LEVEL_16_159930.c -fno-schedule-insns

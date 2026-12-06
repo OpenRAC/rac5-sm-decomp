@@ -17,3 +17,4 @@ LICENSE text eol=lf
 tools/compiler/patches/0019-rac5-fp-multiply-ready-order.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0020-rac5-leaf-return-split.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0021-rac5-local-call-range-order.patch whitespace=-blank-at-eol,-space-before-tab
+tools/compiler/patches/0022-rac5-stride-temporaries.patch whitespace=-blank-at-eol,-space-before-tab

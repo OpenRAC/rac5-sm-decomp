@@ -5437,9 +5437,27 @@ their respective saved registers, and the linked body matches at its
 sole USA placement. Twelve independent object controls retain their
 exact hashes.
 
-The [indexed slot update](../../nonmatching/levels/LEVEL_16_159930.c)
-links 116 bytes with five differing words after keeping the original
+The [indexed slot update](../../src/levels/16_multiplayer_01/LEVEL_16_159930.c)
+previously linked 116 bytes with five differing words after keeping the original
 index address for the maximum calculation. The
 [graphics record update](../../nonmatching/levels/LEVEL_01_08CD10.c)
 now links 168 bytes at the representative placement, using the
 original count reload after the first record copy.
+
+
+### Multiplayer effect slot update
+
+The [effect slot update](../../src/levels/16_multiplayer_01/LEVEL_16_159930.c) reproduces all 116
+linked bytes at its sole USA placement. It writes the position,
+object, callback and other record fields, then updates the highest slot
+index. The accepted caller supplies the queue pointer, position and
+callback under their verified types. Its recompiled object keeps the
+original SHA-256.
+
+The scoped compiler route recovers the two constant registers and the
+multiply-add split. The local allocator gives the longer-lived of two
+overlapping single-use integer constants first choice of a register.
+The EE backend reuses the final register for the product when it
+already holds a multiplicand and the addend stays in a separate
+register. The body uses `-fno-schedule-insns` for its measured
+instruction order.

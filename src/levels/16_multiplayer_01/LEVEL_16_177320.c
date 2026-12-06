@@ -40,7 +40,10 @@ extern void func_06F940(int a);
 extern void func_1784C0();
 typedef int (*EffectPredicate)(void *object, int player);
 
-extern void func_159930(float f, int a, int b, Obj *o, int c, int d, EffectPredicate fn, int e);
+struct EffectRecordQueue;
+extern void func_159930(float scale, struct EffectRecordQueue *queue, unsigned int group_index,
+                         void *object, const float *position, unsigned int control,
+                         EffectPredicate callback, unsigned int slot_index);
 extern int func_11DA48(unsigned int a, unsigned int b);
 extern void func_11D978(float a, float b, int h);
 extern int func_177888(void *object, int player);
@@ -108,7 +111,7 @@ int func_177320(Obj *self)
             if (rec->w1C != 0)
                 goto done;
         }
-        func_159930(1.2f, rec->w4C, rec->w1C, self, rec->first + 0x30, 0x50, func_177888, rec->w20);
+        func_159930(1.2f, (struct EffectRecordQueue *)rec->w4C, rec->w1C, self, (const float *)(rec->first + 0x30), 0x50, func_177888, rec->w20);
         rec->w48 = func_11DA48(rec->w1C, 3);
         func_11D978(0.0f, 1.0f, rec->w48);
     }
