@@ -79,6 +79,11 @@ the general purpose registers first and every single-precision division is
 preceded by two nops (cc1 SHA-256 `d7f3fb64…`). The opt-in
 `gnu-ee-trial-divpad-blockmove` also qualifies 32-byte block-move loop
 padding.
+`prodg2953` uses the ProDG 3.01 `cc1.exe` already pinned by the boot profile.
+Pass it as `--extra-cc1 prodg2953=path/to/cc1.exe`. On Linux the same Windows
+executable compatibility layer used for the SN linker can run this compiler.
+The level gate uses the pinned GNU preprocessor and assembler.
+
 `sdk991111` and `sdk991111sync` are the Sony EE-GCC 2.9-ee-991111 builds the
 boot trial profile already pins (cc1 SHA-256 `1305725c…` and `eaf94d2a…`); a few
 level bodies only match under them — the game compiler of the sibling
