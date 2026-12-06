@@ -5872,3 +5872,22 @@ The [timer guard alternative](../../nonmatching/levels/alternatives/LEVEL_01_04A
 196-byte interval with the standard profile, with thirteen differing
 words beginning at +0x8. Revisit the timer-base lifetime and the shared
 zero-return path before retrying it.
+
+### Free-list initialization with a scaled record extent
+
+The [free-list initializer](../../src/levels/shared/LEVEL_01_0F0998.c) and the
+[alternate link field](../../src/levels/08_dayni_moon/LEVEL_08_203390.c) share a C implementation with
+a layout-specific next-pointer offset. The original near matches covered
+all 88 bytes while still differing in nine words. Splitting the layout
+reads from count adjustment and pointer arithmetic left seven differing
+words near the entry.
+
+The source-selected `gnu-ee-trial-affine-preheader` compiler lets the independent
+layout reads precede the address calculations and reuses the dead
+offset register for the product. The transformation checks ordinary
+non-volatile loads, distinct registers and their last uses. The first
+instruction scheduler is disabled only for these two C sources. Two
+compiler builds produced the same binary, and 24 unchanged source
+controls matched with the transformation both disabled and enabled.
+The normal link reproduces 98 placements of the first layout and one
+of the alternate layout in the USA release.

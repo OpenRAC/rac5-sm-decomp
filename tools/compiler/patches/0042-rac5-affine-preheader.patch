@@ -1,0 +1,151 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,139 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+ 
++/* Keep the two independent layout reads on either side of the count
++   adjustment.  Compute the starting pointer before multiplying the count,
++   so the offset register can also hold the product.  This only acts on a
++   straight-line sequence of plain loads and integer operations.  */
++static void
++mips_ee_prefer_affine_preheader (first)
++     rtx first;
++{
++  rtx cursor;
++
++  if (flag_schedule_insns)
++    return;
++
++  for (cursor = first; cursor; cursor = NEXT_INSN (cursor))
++    {
++      rtx insns[7], sets[7], regs[7], stride_src, offset_src, header_src;
++      rtx product, adjust, initial, finish, addr, base_dead, count_dead, offset_dead;
++      unsigned int seen = 0;
++      int i;
++
++      insns[0] = cursor;
++      for (i = 0; i < 7; i++)
++        {
++          if (i)
++            insns[i] = NEXT_INSN (insns[i - 1]);
++          if (!insns[i] || GET_CODE (insns[i]) != INSN
++              || (i != 3 && GET_CODE (PATTERN (insns[i])) != SET)
++              || !(sets[i] = single_set (insns[i]))
++              || GET_CODE (SET_DEST (sets[i])) != REG
++              || GET_MODE (SET_DEST (sets[i])) != SImode)
++            break;
++        }
++      if (i != 7)
++        continue;
++
++      /* The multiply may clobber the HI/LO accumulators.  Keep its
++         other effects out of the address registers.  */
++      {
++        rtx pattern = PATTERN (insns[3]);
++        if (GET_CODE (pattern) != PARALLEL || XVECLEN (pattern, 0) != 4
++            || XVECEXP (pattern, 0, 0) != sets[3])
++          continue;
++        for (i = 1; i < 4; i++)
++          {
++            rtx effect = XVECEXP (pattern, 0, i);
++            if (GET_CODE (effect) != CLOBBER || GET_CODE (XEXP (effect, 0)) != REG
++                || REGNO (XEXP (effect, 0)) < 32)
++              break;
++          }
++        if (i != 4)
++          continue;
++      }
++
++      stride_src = SET_SRC (sets[0]);
++      adjust = SET_SRC (sets[1]);
++      offset_src = SET_SRC (sets[2]);
++      product = SET_SRC (sets[3]);
++      header_src = SET_SRC (sets[4]);
++      initial = SET_SRC (sets[5]);
++      finish = SET_SRC (sets[6]);
++      if (GET_CODE (stride_src) != MEM || MEM_VOLATILE_P (stride_src)
++          || GET_CODE (offset_src) != MEM || MEM_VOLATILE_P (offset_src)
++          || GET_CODE (header_src) != MEM || MEM_VOLATILE_P (header_src)
++          || GET_CODE (adjust) != PLUS || GET_CODE (product) != MULT
++          || GET_CODE (initial) != PLUS || GET_CODE (finish) != PLUS)
++        continue;
++
++      addr = XEXP (stride_src, 0);
++      if (GET_CODE (addr) != PLUS || GET_CODE (XEXP (addr, 1)) != CONST_INT
++          || !rtx_equal_p (XEXP (addr, 0), XEXP (offset_src, 0)))
++        continue;
++      regs[0] = SET_DEST (sets[0]);
++      regs[1] = SET_DEST (sets[1]);
++      regs[2] = SET_DEST (sets[2]);
++      regs[3] = SET_DEST (sets[4]);
++      regs[4] = SET_DEST (sets[5]);
++      regs[5] = SET_DEST (sets[6]);
++      regs[6] = XEXP (addr, 0);
++      for (i = 0; i < 7; i++)
++        {
++          if (GET_CODE (regs[i]) != REG || REGNO (regs[i]) >= 32
++              || (seen & (1U << REGNO (regs[i]))))
++            break;
++          seen |= 1U << REGNO (regs[i]);
++        }
++      if (i != 7)
++        continue;
++
++      addr = XEXP (header_src, 0);
++      if (GET_CODE (addr) != PLUS || GET_CODE (XEXP (addr, 1)) != CONST_INT
++          || !rtx_equal_p (XEXP (addr, 0), regs[4])
++          || !rtx_equal_p (XEXP (adjust, 0), regs[1])
++          || XEXP (adjust, 1) != constm1_rtx
++          || !rtx_equal_p (SET_DEST (sets[3]), regs[1])
++          || !rtx_equal_p (XEXP (product, 0), regs[0])
++          || !rtx_equal_p (XEXP (product, 1), regs[1])
++          || !rtx_equal_p (XEXP (initial, 0), regs[3])
++          || !rtx_equal_p (XEXP (initial, 1), regs[2])
++          || !rtx_equal_p (XEXP (finish, 0), regs[4])
++          || !rtx_equal_p (XEXP (finish, 1), regs[1]))
++        continue;
++
++      base_dead = find_regno_note (insns[2], REG_DEAD, REGNO (regs[6]));
++      offset_dead = find_regno_note (insns[5], REG_DEAD, REGNO (regs[2]));
++      count_dead = find_regno_note (insns[6], REG_DEAD, REGNO (regs[1]));
++      if (!base_dead || !offset_dead || !count_dead)
++        continue;
++
++      validate_change (insns[3], &SET_DEST (sets[3]), regs[2], 1);
++      validate_change (insns[6], &SET_SRC (sets[6]),
++                       gen_rtx (PLUS, SImode, regs[2], regs[4]), 1);
++      if (!apply_change_group ())
++        continue;
++
++      remove_note (insns[2], base_dead);
++      REG_NOTES (insns[0])
++        = gen_rtx (EXPR_LIST, REG_DEAD, regs[6], REG_NOTES (insns[0]));
++      remove_note (insns[6], count_dead);
++      REG_NOTES (insns[3])
++        = gen_rtx (EXPR_LIST, REG_DEAD, regs[1], REG_NOTES (insns[3]));
++      REG_NOTES (insns[6])
++        = gen_rtx (EXPR_LIST, REG_DEAD, regs[2], REG_NOTES (insns[6]));
++
++      reorder_insns (insns[2], insns[2], PREV_INSN (insns[0]));
++      reorder_insns (insns[4], insns[4], insns[2]);
++      reorder_insns (insns[1], insns[1], insns[4]);
++      reorder_insns (insns[3], insns[3], insns[5]);
++      cursor = insns[6];
++    }
++}
++
++
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9140,8 @@
+ 
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_affine_preheader (first);
+ 
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;

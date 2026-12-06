@@ -2005,3 +2005,7 @@ src/boot/SkyboardTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_Color
 # Arrival mode setter: preserve the retail second scheduling decision.
 src/levels/04_metalis/LEVEL_04_1E7520.c    -fno-schedule-insns2
 src/levels/08_dayni_moon/LEVEL_08_20F0F0.c    -fno-schedule-insns2
+
+# Free-list setup: keep the first scheduler disabled for both local layouts.
+src/levels/shared/LEVEL_01_0F0998.c    -fno-schedule-insns
+src/levels/08_dayni_moon/LEVEL_08_203390.c    -fno-schedule-insns
