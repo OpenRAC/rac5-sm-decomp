@@ -5869,7 +5869,7 @@ until it is copied to the saved return value. Two compiler builds produced
 the same binary, all 24 stock control objects remained unchanged, and
 the resulting function links exactly in all twenty USA placements.
 
-The [timer guard alternative](../../nonmatching/levels/alternatives/LEVEL_01_04AA58_guard_tail.c) links its complete
+The retained form of the [timer guard](../../src/levels/01_pokitaru/LEVEL_01_04AA58.c) linked its complete
 196-byte interval with the standard profile, with thirteen differing
 words beginning at +0x8. Revisit the timer-base lifetime and the shared
 zero-return path before retrying it.
@@ -5966,3 +5966,20 @@ the original accepted termination implementation.
 The pinned GNU EE compiler reproduces this body with its existing
 `-mastra-sibcall` option selected only for the relay sources.
 All 21 USA placements link exactly through the shared C implementation.
+
+### Phase-2 timer guard and returned slot address
+
+The [timer guard](../../src/levels/01_pokitaru/LEVEL_01_04AA58.c) ticks the timer after the
+initial phase and timer checks. Using the observed phase in the mode
+comparison and keeping the mask tests in separate branches reproduces
+all 196 bytes at its twenty USA placements with the pinned compiler.
+
+The [slot initializer](../../src/levels/01_pokitaru/LEVEL_01_0B4BB8.c) checks the indexed slot,
+writes its value, amount and level, and returns the slot address.
+The source-selected `gnu-ee-trial-returned-slot-address` compiler uses the result register
+for the static base until both equivalent addresses are computed, then
+reuses the second address for the floating store and the pointer result.
+The three stores keep their original order. Both compiler builds
+produced the same binary, 24 GNU EE trial controls were unchanged and
+all sixteen USA placements link exactly. Their C callers now declare
+the common pointer result and parameter types with identical objects.

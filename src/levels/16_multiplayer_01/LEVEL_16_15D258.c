@@ -19,7 +19,8 @@ typedef struct Obj {
     State *state;
 } Obj;
 
-extern void func_0A3A98(int a0, int a1, float f);
+struct Slot;
+extern struct Slot *func_0A3A98(int index, unsigned char value, float amount);
 
 void func_15D258(Obj *o, Owner **other)
 {
