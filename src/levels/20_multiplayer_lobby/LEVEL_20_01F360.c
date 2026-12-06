@@ -5,7 +5,7 @@ struct Rec {
     unsigned char b_48[3];
 };
 
-int func_01F1D0(void *a0, int a1, int a2, int a3);
+extern int func_01F1D0(int first, int second, unsigned int index, int fourth);
 struct Rec *func_01EDC8(void *a0, int a1);
 
 int func_01F360(void *a0, int a1, int a2)
@@ -13,7 +13,7 @@ int func_01F360(void *a0, int a1, int a2)
     unsigned int i;
 
     for (i = 0; i < 3; i++) {
-        if (func_01F1D0(a0, a1, i, a2) != 0) {
+        if (func_01F1D0((int)a0, a1, i, a2) != 0) {
             return func_01EDC8(a0, a2)->b_48[i] != 0;
         }
     }

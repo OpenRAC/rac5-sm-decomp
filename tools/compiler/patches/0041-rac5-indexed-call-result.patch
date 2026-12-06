@@ -1,0 +1,140 @@
+--- a/gcc/reorg.c
++++ b/gcc/reorg.c
+@@ -2020,6 +2020,61 @@
+    or not.  `final' knows how to deal with this, by communicating
+    through FINAL_SEQUENCE.  */
+
++/* Prefer two safe producers seen in the EE delay scheduler.  The
++   ordinary resource and liveness tests below still decide whether an
++   instruction can fill a slot.  */
++static int
++ee_saved_register_p (reg)
++     rtx reg;
++{
++  return (GET_CODE (reg) == REG && REGNO (reg) >= 16 && REGNO (reg) <= 23
++          && ! call_used_regs[REGNO (reg)]);
++}
++
++static int
++ee_saved_argument_move_p (insn)
++     rtx insn;
++{
++  rtx set;
++  if (insn == 0 || GET_CODE (insn) != INSN || (set = single_set (insn)) == 0)
++    return 0;
++  return (GET_CODE (SET_DEST (set)) == REG && REGNO (SET_DEST (set)) == 4
++          && ee_saved_register_p (SET_SRC (set)));
++}
++
++static int
++ee_prefer_saved_add_after_call (insn)
++     rtx insn;
++{
++  rtx after, set, value;
++  if (! TARGET_MIPS5900 || flag_exceptions || GET_CODE (insn) != CALL_INSN
++      || ! ee_saved_argument_move_p (prev_nonnote_insn (insn)))
++    return 0;
++  after = next_nonnote_insn (insn);
++  if (after == 0 || GET_CODE (after) != INSN || (set = single_set (after)) == 0)
++    return 0;
++  value = SET_SRC (set);
++  return (ee_saved_register_p (SET_DEST (set)) && GET_CODE (value) == PLUS
++          && rtx_equal_p (XEXP (value, 0), SET_DEST (set))
++          && ee_saved_register_p (XEXP (value, 1)));
++}
++
++static int
++ee_prefer_first_call_argument (fallthrough, target)
++     rtx fallthrough, target;
++{
++  rtx call, set;
++  if (! TARGET_MIPS5900 || ! ee_saved_argument_move_p (fallthrough)
++      || target == 0 || GET_CODE (target) != INSN
++      || (set = single_set (target)) == 0 || GET_CODE (SET_DEST (set)) != REG
++      || REGNO (SET_DEST (set)) != 2 || ! ee_saved_register_p (SET_SRC (set)))
++    return 0;
++  call = next_nonnote_insn (fallthrough);
++  if (call && GET_CODE (call) == INSN && GET_CODE (PATTERN (call)) == SEQUENCE)
++    call = XVECEXP (PATTERN (call), 0, 0);
++  return call && GET_CODE (call) == CALL_INSN;
++}
++
+ static void
+ fill_simple_delay_slots (non_jumps_p)
+      int non_jumps_p;
+@@ -2133,7 +2188,8 @@
+ 	 (in which case the called routine, not the insn itself, is doing
+ 	 the setting).  */
+
+-      if (slots_filled < slots_to_fill)
++      if (slots_filled < slots_to_fill
++          && ! ee_prefer_saved_add_after_call (insn))
+ 	{
+ 	  CLEAR_RESOURCE (&needed);
+ 	  CLEAR_RESOURCE (&set);
+@@ -2985,6 +3041,10 @@
+ 	 target, then our fallthrough insns.  If it is not, expected to branch,
+ 	 try the other order.  */
+
++      if (slots_to_fill == 1 && own_fallthrough
++          && ee_prefer_first_call_argument (fallthrough_insn, insn_at_target))
++        prediction = 0;
++
+       if (prediction > 0)
+ 	{
+ 	  delay_list
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,43 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+
++/* Keep the zero-test result in its dead input temporary before
++   copying it into the saved result expected by a shared epilogue. */
++static void
++mips_ee_prefer_saved_predicate_copy (first)
++     rtx first;
++{
++  rtx insn;
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx set, expr, dest, temp, next, returned, death, move;
++      if (GET_CODE (insn) != INSN || !(set = single_set (insn)))
++        continue;
++      dest = SET_DEST (set);
++      expr = SET_SRC (set);
++      if (GET_CODE (dest) != REG || GET_MODE (dest) != SImode
++          || call_used_regs[REGNO (dest)] || GET_CODE (expr) != LTU
++          || XEXP (expr, 1) != const1_rtx)
++        continue;
++      temp = XEXP (expr, 0);
++      if (GET_CODE (temp) != REG || GET_MODE (temp) != SImode
++          || REGNO (temp) != GP_RETURN + 1)
++        continue;
++      next = next_active_insn (insn);
++      if (!next || GET_CODE (next) != INSN || !(returned = single_set (next))
++          || GET_CODE (SET_DEST (returned)) != REG
++          || REGNO (SET_DEST (returned)) != GP_RETURN
++          || !rtx_equal_p (SET_SRC (returned), dest))
++        continue;
++      death = find_regno_note (insn, REG_DEAD, REGNO (temp));
++      if (!death || !validate_change (insn, &SET_DEST (set), temp, 0))
++        continue;
++      move = emit_insn_after (gen_rtx (SET, VOIDmode, dest, temp), insn);
++      remove_note (insn, death);
++      REG_NOTES (move) = gen_rtx (EXPR_LIST, REG_DEAD, temp, REG_NOTES (move));
++    }
++}
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9044,8 @@
+
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_saved_predicate_copy (first);
+
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;

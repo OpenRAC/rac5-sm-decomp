@@ -5854,3 +5854,21 @@ two comparison loads and keeps the result of the final mask in the
 register used by the store. Both changes rely on the original temporary
 registers being dead after their final use. Its twenty USA placements
 link all 180 bytes through one shared C body and local rule bindings.
+
+### Indexed gadget slot check
+
+The [indexed slot check](../../src/levels/01_pokitaru/LEVEL_01_024B08.c) compares the
+pointer at the selected gadget slot with the statistic lookup result.
+Its 148-byte stock build differs in eleven words. The source-selected
+`gnu-ee-trial-indexed-call-result` profile prefers an independent
+argument move in the branch delay slot and an independent address
+calculation in the call delay slot. The original resource and liveness
+checks still apply. A dead input register holds the comparison result
+until it is copied to the saved return value. Two compiler builds produced
+the same binary, all 24 stock control objects remained unchanged, and
+the resulting function links exactly in all twenty USA placements.
+
+The [timer guard alternative](../../nonmatching/levels/alternatives/LEVEL_01_04AA58_guard_tail.c) links its complete
+196-byte interval with the standard profile, with thirteen differing
+words beginning at +0x8. Revisit the timer-base lifetime and the shared
+zero-return path before retrying it.

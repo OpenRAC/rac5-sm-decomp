@@ -1,10 +1,10 @@
-extern int func_024B08(void *, void *, unsigned int, void *);
+extern int func_024B08(int first, int second, unsigned int index, int fourth);
 
 int func_024BA0(void *first, void *second, void *third)
 {
     unsigned int i;
     for (i = 0; i < 3; i++) {
-        if (func_024B08(first, second, i, third)) {
+        if (func_024B08((int)first, (int)second, i, (int)third)) {
             return 1;
         }
     }
