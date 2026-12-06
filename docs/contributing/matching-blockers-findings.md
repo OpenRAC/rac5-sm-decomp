@@ -6048,3 +6048,26 @@ The source-selected `gnu-ee-trial-static-arg-save-order` profile keeps that sche
 the allocation preference for the two saved registers. The resulting
 128-byte source links exactly in both USA module copies. Both tool
 builds agree, and the parent profile keeps its original accepted object.
+
+### Small USA boot bodies checked in a complete replay (6 December 2026)
+
+A local replay of `SCUS_976.15` at `cc44059b9` linked 17 provisional C
+bodies in place of their assembly counterparts. The 2,028 body bytes, the
+remaining load bytes and the complete 856,120-byte ELF matched retail.
+The boot boundary checker verified each linked symbol and its extent. The
+replay used local compiler builds and keeps these bodies provisional pending
+the pinned-tool gate.
+
+| Local route | BOOT entries and body sizes |
+| --- | --- |
+| Rebuilt default GNU EE and GNU assembler | `0x01E644A8` (8), `0x01E65680` (8), `0x01E65EF0` (36), `0x01E66F78` (8), `0x01E7A3E0` (180), `0x01E98B98` (136), `0x01ED4270` (76) |
+| Rebuilt default GNU EE with `-mno-check-zero-division` and GNU assembler | `0x01E81690` (108) |
+| Rebuilt default GNU EE and Ps2EeAs | `0x01E678A0` and `0x01E67D40` (216 each) |
+| Rebuilt `gnu-ee-trial` and GNU assembler | `0x01E70280` and `0x01E720D0` (208 each) |
+| `sdk991111` and GNU assembler | `0x01E9CD10` (112), `0x01EA43A0` (100), `0x01EC2800` (120), `0x01ED5680` (140) |
+| Rebuilt `sdk991111sq` and GNU assembler | `0x01EBED98` (148) |
+
+Rebuilt `sdk991111loopconstants` locally. Its driver, preprocessor and
+compiler hashes differ from the pinned values. Recheck the proposed owners
+with the pinned chain and regenerate the boot witness catalogue before
+promotion.
