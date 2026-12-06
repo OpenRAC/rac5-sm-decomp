@@ -1717,6 +1717,31 @@
         "as": []
       }
     },
+    "gnu-ee-trial-callback-result": {
+      "id": "rac5-level-gnu-ee-trial-callback-result",
+      "provenance": "Pinned GNU EE source chain with 0032-rac5-callback-result-preference.patch. Offers the dead lookup result register as a preference for the loaded target of the next indirect call. Reproduced with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0032-rac5-callback-result-preference.patch",
+        "sha256_lf": "553401a3509f9ac527276202788891d98e5c616cbabf37e2af2d619c2ae9a3dd"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "97a7ff8686b4ff2c9d826d7165f13e99847dfe810f3148d9f462bcb390c914d1"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-counter-order": {
       "id": "rac5-level-gnu-ee-trial-counter-order",
       "provenance": "Pinned GNU EE source chain with 0023-rac5-counter-before-symbolic-read.patch. Preserves a base-relative counter update before an adjacent named load in the same basic block. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment. Selected for the Metalis voice-list sweep.",

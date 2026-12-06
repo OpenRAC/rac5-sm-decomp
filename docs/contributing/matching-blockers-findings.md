@@ -5605,3 +5605,26 @@ integer counter during global allocation. The MIPS RTL reorganization
 then orders the independent equal-stride cursor steps before the
 existing delay-slot pass. Twelve control objects built with the base
 GNU EE trial compiler retain their SHA-256.
+
+
+### Dayni positional-sound update
+
+The [Dayni sound update](../../src/levels/08_dayni_moon/LEVEL_08_1CAB88.c) reproduces 136 linked
+bytes at its sole USA placement. The original callback pointer, the
+configuration reference and all three local calls are preserved.
+The existing mixed-argument clear profile reproduces the outgoing
+sound arguments and the original prologue with its default options.
+
+### Effect cleanup callback register
+
+The [effect record cleanup](../../src/levels/01_pokitaru/LEVEL_01_199668.c) reproduces 168
+linked bytes across fifteen USA placements. Each entry retains its
+callback table registration and all seven direct calls. One shared
+implementation releases the resources, dispatches the selected
+callback and resets the records.
+
+The scoped GNU EE route suggests the dead descriptor address register
+for its loaded callback when that callback is used by the next
+indirect call. Ordinary register interference still determines
+whether it can be used. Twelve pinned control objects retain their
+SHA-256.

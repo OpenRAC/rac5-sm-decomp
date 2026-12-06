@@ -1,0 +1,80 @@
+--- a/gcc/local-alloc.c
++++ b/gcc/local-alloc.c
+@@ -1016,6 +1016,68 @@
+ /* Allocate hard regs to the pseudo regs used only within block number B.
+    Only the pseudos that die but once can be handled.  */
+ 
++/* Prefer reusing the dead descriptor address when its first word is the
++   target of the next indirect call.  Ordinary interference checks still
++   decide whether the suggestion can be used.  */
++static void
++ee_suggest_callback_result (b)
++     int b;
++{
++  rtx insn;
++  for (insn = BLOCK_HEAD (b); insn; insn = NEXT_INSN (insn))
++    {
++      if (GET_CODE (insn) == INSN)
++        {
++          rtx set = single_set (insn);
++          if (set && GET_CODE (SET_DEST (set)) == REG
++              && GET_MODE (SET_DEST (set)) == SImode
++              && GET_CODE (SET_SRC (set)) == MEM)
++            {
++              rtx result = SET_DEST (set), base = XEXP (SET_SRC (set), 0);
++              rtx lookup = prev_nonnote_insn (insn), returned;
++              if (GET_CODE (base) == REG && REGNO (base) < FIRST_PSEUDO_REGISTER
++                  && FUNCTION_VALUE_REGNO_P (REGNO (base))
++                  && find_regno_note (insn, REG_DEAD, REGNO (base))
++                  && REGNO (result) >= FIRST_PSEUDO_REGISTER
++                  && lookup && GET_CODE (lookup) == CALL_INSN)
++                {
++                  returned = PATTERN (lookup);
++                  if (GET_CODE (returned) == PARALLEL)
++                    returned = XVECEXP (returned, 0, 0);
++                  if (GET_CODE (returned) == SET && rtx_equal_p (SET_DEST (returned), base)
++                      && GET_CODE (SET_SRC (returned)) == CALL)
++                    {
++                      rtx next = next_nonnote_insn (insn);
++                      while (next && GET_CODE (next) == INSN && !reg_mentioned_p (result, PATTERN (next)))
++                        next = next_nonnote_insn (next);
++                      if (next && GET_CODE (next) == CALL_INSN)
++                        {
++                          rtx call = PATTERN (next);
++                          if (GET_CODE (call) == PARALLEL)
++                            call = XVECEXP (call, 0, 0);
++                          if (GET_CODE (call) == SET)
++                            call = SET_SRC (call);
++                          if (GET_CODE (call) == CALL && GET_CODE (XEXP (call, 0)) == MEM
++                              && rtx_equal_p (XEXP (XEXP (call, 0), 0), result))
++                            {
++                              int q = reg_qty[REGNO (result)];
++                              if (q >= 0 && qty_n_refs[q] == 2 &&
++                                  !TEST_HARD_REG_BIT (qty_phys_copy_sugg[q], REGNO (base)))
++                                {
++                                  SET_HARD_REG_BIT (qty_phys_copy_sugg[q], REGNO (base));
++                                  qty_phys_num_copy_sugg[q]++;
++                                }
++                            }
++                        }
++                    }
++                }
++            }
++        }
++      if (insn == BLOCK_END (b))
++        break;
++    }
++}
++
+ static void
+ block_alloc (b)
+      int b;
+@@ -1307,6 +1369,8 @@
+      Order the qtys so we assign them registers in order of the
+      number of suggested registers they need so we allocate those with
+      the most restrictive needs first.  */
++
++  ee_suggest_callback_result (b);
+ 
+   qty_order = (int *) alloca (next_qty * sizeof (int));
+   for (i = 0; i < next_qty; i++)
