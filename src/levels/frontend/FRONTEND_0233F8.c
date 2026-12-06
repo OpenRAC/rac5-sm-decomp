@@ -1,11 +1,4 @@
-/* USA FRONTEND.REL:0x0233F8 (22 November 2026): exact linked bytes under
- * pinned, ported from a sister decompilation twin, held.
- * Its placement is defined unlike the declaration in the accepted caller
- * __make_dp_FRONTEND; and is defined unlike the declaration in the accepted
- * caller dpadd_FRONTEND.
- * Reconcile the prototypes before promotion. No matching credit.
- */
-/* FRONTEND:0x0233F8 -- packs class, sign, exponent and fraction back into a double. Ported from rac5-sm-decomp src/boot/__pack_d.c (__pack_d). */
+/* FRONTEND:0x0233F8, 300 bytes. Software floating point: packs class, sign, exponent and fraction back into a double (the pack routine of GCC 2.95 config/fp-bit.c, as in src/boot/__pack_d.c). */
 /* fp-bit.c, double precision: pack (GCC 2.9 config/fp-bit.c). */
 typedef unsigned int USItype;
 typedef unsigned long long UDItype;
