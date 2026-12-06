@@ -722,13 +722,13 @@ update with two calls, a dispatcher, a list insertion and destruction pair, a
 table loop and a sound-bank teardown.
 
 Seven other representative C attempts remain under `nonmatching/levels/` with
-measured first differences and reopening conditions; for example the
-[frontend range lookup](../../nonmatching/levels/FRONTEND_014838.c) matches its
-first 78 bytes, the [lowercase copy](../../nonmatching/levels/FRONTEND_01C9C0.c)
+measured first differences and reopening conditions; for example the [lowercase copy](../../nonmatching/levels/FRONTEND_01C9C0.c)
 matches its first 32, and the
 [heap extraction helper](../../nonmatching/levels/LEVEL_01_036F58.c) links 148 of
 160 bytes. The other 142 candidate sites receive no match credit. All 21
-complete USA modules remain exact.
+complete USA modules remain exact. The
+[frontend range lookup](../../src/levels/frontend/FRONTEND_014838.c) has since
+been matched at its frontend placement.
 
 Another 1,666 bounded USA relocation-bearing candidate sites of 129–200 bytes
 have Ghidra-corroborated complete body extents: all 1,666 match the inventory.

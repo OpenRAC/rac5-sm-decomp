@@ -1,8 +1,4 @@
-/* USA FRONTEND.REL:0x022C68. Retained C candidate.
- * GCC pinned, GNU EE assembler, -O2 -G0.
- * 712 bytes against the closed 720-byte body, 151 differing words from +0x28.
- * Reopen when the indirect methods and the post-return word have independent owners.
- */
+/* FRONTEND:0x022C68, 720 bytes. Entry-stack update: runs the current entry's action (update/process/finish, finish-and-enter-next, push next, finish-and-pop) through its method table. */
 typedef struct lvl_stack {
     int entries[8];
     int depth;
@@ -56,10 +52,10 @@ static __inline__ void Call(Entry *entry, const Method *method)
     method->call((char *)entry + method->adjustment);
 }
 
+static __inline__ int StackNotFull(EntryStack *st) { return st->depth != 8; }
 void func_022C68(void *state)
 {
     State *s = state;
-    Entry *entry;
     int current;
     int action;
     int next;
@@ -70,48 +66,46 @@ void func_022C68(void *state)
     current = *func_022FC8(s->stack.entries);
     action = func_022A80(&s->entries[current]->type);
     next = func_022A78(&s->entries[current]->type);
-    if (action == 1) {
+    switch ((unsigned int)action) {
+    case 0:
+        if (func_022A68(&s->entries[current]->type)) {
+            { Entry *e = s->entries[current]; Call(e, &e->methods->update); }
+        } else if (func_022A48(&s->entries[current]->type)) {
+            { Entry *e = s->entries[current]; Call(e, &e->methods->process); }
+        } else if (func_022A58(&s->entries[current]->type)) {
+            { Entry *e = s->entries[current]; Call(e, &e->methods->finish); }
+            s->phase = 3;
+        }
+        break;
+    case 1:
         if (func_022A58(&s->entries[current]->type)) {
-            entry = s->entries[current];
-            Call(entry, &entry->methods->finish);
+            { Entry *e = s->entries[current]; Call(e, &e->methods->finish); }
             if (next >= 0) {
-                entry = s->entries[next];
-                Call(entry, &entry->methods->enter);
+                { Entry *e = s->entries[next]; Call(e, &e->methods->enter); }
                 *func_022FC8(s->stack.entries) = next;
             }
         }
-    } else if (action == 0) {
-        if (func_022A68(&s->entries[current]->type)) {
-            entry = s->entries[current];
-            Call(entry, &entry->methods->update);
-        } else if (func_022A48(&s->entries[current]->type)) {
-            entry = s->entries[current];
-            Call(entry, &entry->methods->process);
-        } else if (func_022A58(&s->entries[current]->type)) {
-            entry = s->entries[current];
-            Call(entry, &entry->methods->finish);
-            s->phase = 3;
-        }
-    } else if (action == 2) {
+        break;
+    case 2:
         if (!func_022A58(&s->entries[current]->type) &&
-            next >= 0 && s->stack.depth != 8) {
+            next >= 0 && StackNotFull(&s->stack)) {
             func_022A98((char *)s->entries[current]);
             func_022F40(&s->stack, next);
-            entry = s->entries[next];
-            Call(entry, &entry->methods->enter);
+            { Entry *e = s->entries[next]; Call(e, &e->methods->enter); }
             s->pending = -1;
         }
-    } else if (action == 3) {
+        break;
+    case 3:
         if (func_022A58(&s->entries[current]->type)) {
-            entry = s->entries[current];
-            Call(entry, &entry->methods->finish);
+            { Entry *e = s->entries[current]; Call(e, &e->methods->finish); }
             func_022A98((char *)s->entries[current]);
             if ((unsigned int)s->stack.depth >= 2) {
                 s->pending = current;
                 func_022FE8(s->stack.entries);
-                current = *func_022FC8(s->stack.entries);
-                func_022A88(&s->entries[current]->type);
             }
+            current = *func_022FC8(s->stack.entries);
+            func_022A88(&s->entries[current]->type);
         }
+        break;
     }
 }

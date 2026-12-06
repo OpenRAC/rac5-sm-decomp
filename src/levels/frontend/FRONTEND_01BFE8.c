@@ -1,7 +1,4 @@
-/* FRONTEND.REL:0x01BFE8, pinned / gnu-ee-trial.
- * Linked size is 796 bytes. Retail size is 812 bytes. The first differing word is at +0x4.
- * Recover the rectangle reload order and the floating-point meter scale.
- */
+/* FRONTEND:0x01BFE8, 812 bytes. Draws the two progress meters and their labels; the two sprite draws go through a small inline wrapper (needed for the float argument copies). */
 union Rect {
     struct {
         int x0, y0, x1, y1;
@@ -21,8 +18,7 @@ extern char D_00032528[];
 extern void func_01B158(void);
 extern void func_012A18(void *record);
 extern void func_010CA0(int id, unsigned char layer, int a2, int a3,
-                        unsigned int color, float scale_x, float scale_y,
-                        float angle, float extra);
+                        float scale_x, float scale_y, float angle, unsigned int color, float extra);
 extern void func_00B8F0(void *color);
 extern void func_010018(int id, union Rect *rect, float angle);
 extern int func_00B5E0(union Rect *rect);
@@ -37,6 +33,11 @@ extern void func_00E538(float scale_x, float scale_y, float angle,
 extern void func_00D6F0(short x, short y, unsigned char *text);
 extern void func_00C510(short x, short y, unsigned char *text);
 
+static inline void draw_sprite(int id, float scale_x, float scale_y, float angle, float extra)
+{
+    func_010CA0(id, 0, 0, 0, scale_x, scale_y, angle, 0xFFFFFFFF, extra);
+}
+
 void func_01BFE8(void)
 {
     union Rect rect;
@@ -45,7 +46,7 @@ void func_01BFE8(void)
 
     func_01B158();
     func_012A18(D_00032528);
-    func_010CA0(0x3B6, 0, 0, 0, 0xFFFFFFFF, 1.0f, 1.0f, 0.0f, 0.0f);
+    draw_sprite(0x3B6, 1.0f, 1.0f, 0.0f, 0.0f);
     func_00B8F0((void *)0xFFFFFFFF);
     func_010018(0x19A, &rect, 0.0f);
     center = func_00B5E0(&rect);
@@ -53,12 +54,12 @@ void func_01BFE8(void)
     text = func_01F778(0x1DC);
     func_00CFE0(center, bottom, (unsigned char *)text);
 
-    func_010CA0(0x52B, 0, 0, 0, 0xFFFFFFFF, 1.0f, 1.0f, 0.0f, 0.0f);
+    draw_sprite(0x52B, 1.0f, 1.0f, 0.0f, 0.0f);
     func_010018(0x191, &rect, 0.0f);
     func_00B690(&rect, 1, 1);
     width = (short)(int)(func_00B640(rect.values) * (((struct MenuProgress *)D_00027E9C)->value1C / 255.0f));
-    rect.edge.x0++;
-    rect.edge.x1 = rect.edge.x0 + width;
+    rect.edge.x1 = rect.edge.x0 + width + 1;
+    rect.edge.x0 = rect.edge.x0 + 1;
     func_00E538(1.0f, 1.0f, 0.0f, rect.edge.x0, rect.edge.y0, rect.edge.x1, rect.edge.y1,
                 0xFF00FF40, 0xFFB0FFE0, 0xFF00FF40, 0xFFB0FFE0);
 
@@ -77,8 +78,8 @@ void func_01BFE8(void)
     func_010018(0x197, &rect, 0.0f);
     func_00B690(&rect, 1, 1);
     width = (short)(int)(func_00B640(rect.values) * (((struct MenuProgress *)D_00027E9C)->value18 / 255.0f));
-    rect.edge.x0++;
-    rect.edge.x1 = rect.edge.x0 + width;
+    rect.edge.x1 = rect.edge.x0 + width + 1;
+    rect.edge.x0 = rect.edge.x0 + 1;
     func_00E538(1.0f, 1.0f, 0.0f, rect.edge.x0, rect.edge.y0, rect.edge.x1, rect.edge.y1,
                 0xFF00FF40, 0xFFB0FFE0, 0xFF00FF40, 0xFFB0FFE0);
 }
