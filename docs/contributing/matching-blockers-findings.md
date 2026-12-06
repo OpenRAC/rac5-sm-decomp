@@ -5340,3 +5340,23 @@ links 192 bytes. With the pinned compiler, GNU EE assembler and
 `-fno-schedule-insns2`, it differs at 35 words starting at +0x04.
 Revisit the initial member-load order and branch delay-slot scheduling
 while retaining the four-entry traversal and the module-base reloads.
+
+
+### Independent scale load after a floating multiply
+
+The [Dreamtime position offset](../../src/levels/07_dreamtime/LEVEL_07_19D010.c) has one
+188-byte USA placement. Before the second scheduler pass, the first
+scale multiplication already precedes the independent indexed load.
+The standard ready-list choice moves that load before the multiply.
+The opt-in compiler selects the earlier ready multiply when the next
+choice is an indexed single-precision load in the same block. The
+existing hazard checks still govern issue. The pinned link reproduces
+the entire body and verifies the original `rand`, `cosf` and `sinf`
+imports.
+
+The [voice-list layout alternative](../../nonmatching/levels/alternatives/LEVEL_15_12B1F8_voice_pool_layout.c)
+keeps the 48 groups, 64 elements and free head in their measured
+contiguous layout. Its pinned links are 168 bytes in both USA modules.
+The count update now precedes the free-head read. Five words differ from
++0x34 because the compiler uses a different base for addressing the free
+head. The separate-symbol form remains the closer byte comparison.

@@ -13,3 +13,5 @@ config/levels/shape_units.tsv whitespace=-blank-at-eol
 *.h text eol=lf
 *.patch text eol=lf
 LICENSE text eol=lf
+# Unified diff context preserves upstream blank lines and tab indentation.
+tools/compiler/patches/0019-rac5-fp-multiply-ready-order.patch whitespace=-blank-at-eol,-space-before-tab

@@ -85595,3 +85595,4 @@ LEVEL_19.REL	0x173B18	72	src/levels/19_multiplayer_04/LEVEL_19_173B18.c
 LEVEL_23.REL	0x194B48	72	src/levels/23_skyboard_challax/LEVEL_23_194B48.c
 LEVEL_24.REL	0x18D278	72	src/levels/24_treehouse/LEVEL_24_18D278.c
 LEVEL_06.REL	0x1883D0	144	src/levels/06_challax/LEVEL_06_1883D0.c
+LEVEL_07.REL	0x19D010	188	src/levels/07_dreamtime/LEVEL_07_19D010.c

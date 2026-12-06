@@ -27,6 +27,8 @@
 #                 its cc1: gnu-ee-trial-divpad-loadfeed with 0014-rac5-divpad-loadwriteback.patch
 #   gnu-ee-trial-addu-inplace
 #                 its cc1: the pinned GNU source plus 0016-rac5-addu-inplace.patch
+#   gnu-ee-trial-fp-mul-order
+#                 gnu-ee-trial with patches/0019-rac5-fp-multiply-ready-order.patch
 #   gnu-ee-trial-move-order
 #                 the pinned chain with patches/0011-rac5-gpr-move-order.patch
 #   gnu-ee-trial-static-arg-order
@@ -70,7 +72,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -133,6 +135,9 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
   local name=$1 b=$W/$1/build path_map= host_flags=$F; shift
   if [ "$name" = gnu-ee-trial-divpad-division-only ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/division-only"
+    host_flags="$F$path_map"
+  elif [ "$name" = gnu-ee-trial-fp-mul-order ]; then
+    path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/fp-mul-order"
     host_flags="$F$path_map"
   elif [ "$name" = gnu-ee-trial-static-arg-order ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/static-arg-order"
@@ -258,6 +263,16 @@ SUMS
   gnu-ee-trial)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch"
     sums "$selector" <<< "$TRIAL_SUMS"
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-fp-mul-order)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
+      "$P/0019-rac5-fp-multiply-ready-order.patch"
+    sums "$selector" <<< "$TRIAL_SUMS"
+    sums "$selector" <<'SUMS'
+6a7680c92c5969ab4112f19f62358bdb6ce4ba8994385cec1575b9e6524a61d1  gcc/haifa-sched.c
+SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;

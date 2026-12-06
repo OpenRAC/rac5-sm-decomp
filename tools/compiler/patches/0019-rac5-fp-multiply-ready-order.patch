@@ -1,0 +1,69 @@
+--- a/gcc/haifa-sched.c
++++ b/gcc/haifa-sched.c
+@@ -4054,6 +4054,58 @@
+          qsort (READY, N_READY, sizeof (rtx), rank_for_schedule); }  \
+ while (0)
+ 
++/* Classify independent single-precision multiplications and loads. */
++static int
++ee_sf_multiply_p (insn)
++     rtx insn;
++{
++  rtx body = single_set (insn);
++  return body && GET_MODE (SET_DEST (body)) == SFmode
++      && GET_CODE (SET_SRC (body)) == MULT;
++}
++
++static int
++ee_sf_indexed_load_p (insn)
++     rtx insn;
++{
++  rtx body = single_set (insn);
++  return body && GET_MODE (SET_DEST (body)) == SFmode
++      && GET_CODE (SET_SRC (body)) == MEM
++      && GET_CODE (XEXP (SET_SRC (body), 0)) == PLUS;
++}
++
++/* Preserve an earlier multiply ahead of an independent indexed load
++   when both can be considered for the same post-reload scheduling step.
++   Leave the ready-list sort and the normal issue checks intact.  */
++static void
++ee_prefer_ready_fp_multiply (ready, n_ready)
++     rtx *ready;
++     int n_ready;
++{
++  rtx load, mul;
++  int i, j;
++
++  if (!reload_completed || n_ready < 2)
++    return;
++  load = ready[n_ready - 1];
++  if (!ee_sf_indexed_load_p (load))
++    return;
++
++  for (i = n_ready - 2; i >= 0; --i)
++    {
++      mul = ready[i];
++      if (INSN_BB (mul) == INSN_BB (load)
++          && INSN_LUID (mul) < INSN_LUID (load)
++          && ee_sf_multiply_p (mul))
++        {
++          for (j = i; j < n_ready - 1; ++j)
++            ready[j] = ready[j + 1];
++          ready[n_ready - 1] = mul;
++          return;
++        }
++    }
++}
++
+ /* Returns a positive value if x is preferred; returns a negative value if
+    y is preferred.  Should never return 0, since that will make the sort
+    unstable.  */
+@@ -6848,6 +6900,7 @@
+ #ifdef MD_SCHED_REORDER
+       MD_SCHED_REORDER (dump, sched_verbose, ready, n_ready);
+ #endif
++      ee_prefer_ready_fp_multiply (ready, n_ready);
+ 
+       if (sched_verbose)
+ 	{

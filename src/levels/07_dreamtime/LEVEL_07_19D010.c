@@ -1,8 +1,4 @@
-/* USA LEVEL_07.REL:0x19D010, 188-byte candidate (14 November 2026).
- * Measured gnu-ee-trial: 2 differing words; first difference at 0x74.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* Apply a randomized horizontal offset without changing height. */
 extern int rand(void);
 extern float cosf(float x);
 extern float sinf(float x);

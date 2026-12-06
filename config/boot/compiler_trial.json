@@ -1442,6 +1442,31 @@
         "as": []
       }
     },
+    "gnu-ee-trial-fp-mul-order": {
+      "id": "rac5-level-gnu-ee-trial-fp-mul-order",
+      "provenance": "The public gnu-ee-trial sources plus 0019-rac5-fp-multiply-ready-order.patch. After reload, preserve an earlier ready single-precision multiply ahead of an independent indexed load in the same block. Selected per source for the validated Dreamtime position offset.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0019-rac5-fp-multiply-ready-order.patch",
+        "sha256_lf": "48650f27692b312c9ccaa456ae90e1ca0e3f2f0b43034287263541219d7e2e01"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "609ffe5cf05c6b090213b4d862a000ba4209b5686853f1fd10f3982b3b6b6b1e"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-arg-clear": {
       "id": "rac5-level-gnu-ee-trial-arg-clear",
       "provenance": "The pinned GNU EE sources with 0012-rac5-arg-clear-delay.patch. On a one-slot call the backward scan can choose an adjacent argument clear over a self-add of another argument after checking resources and slot eligibility. The rule is selected for the measured Quodrona start-state dispatch.",
