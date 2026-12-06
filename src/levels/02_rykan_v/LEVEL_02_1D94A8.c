@@ -1,8 +1,4 @@
-/* USA LEVEL_02.REL:0x1D94A8, 84-byte candidate (14 November 2026).
- * Measured pinned: 18 differing words; first difference at 0x0.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* Select the first entry with kind type 3 when activating the manager. */
 typedef struct Kind {
     char pad0[0x3F];
     unsigned char type;
@@ -32,17 +28,15 @@ int func_1D94A8(Obj *o)
     Entry **out = o->out;
     unsigned int i;
 
-    i = 0;
-    while (i < D_0021BD50->count) {
-        Entry *e = &D_0021BD50->entries[i];
-
-        i++;
-        if (e->kind == 0)
+    for (i = 0; i < D_0021BD50->count; ++i) {
+        Entry *entry = &D_0021BD50->entries[i];
+        Kind *kind = entry->kind;
+        if (kind != 0 && kind->type != 3)
             continue;
-        if (e->kind->type != 3)
-            continue;
-        *out = e;
-        break;
+        if (kind != 0) {
+            *out = entry;
+            break;
+        }
     }
     return 1;
 }
