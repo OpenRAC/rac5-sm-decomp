@@ -5792,6 +5792,7 @@ LEVEL_18.REL	0x124818	56	src/levels/shared/LEVEL_18_124818.c
 LEVEL_19.REL	0x138310	56	src/levels/shared/LEVEL_18_124818.c
 LEVEL_04.REL	0x0BEE30	56	src/levels/shared/LEVEL_04_0BEE30.c
 LEVEL_07.REL	0x0DE248	56	src/levels/shared/LEVEL_04_0BEE30.c
+LEVEL_07.REL	0x0DDFA8	156	src/levels/07_dreamtime/LEVEL_07_0DDFA8.c
 LEVEL_15.REL	0x0934C0	56	src/levels/15_giant_clank_metalis/LEVEL_15_0934C0.c
 LEVEL_21.REL	0x0934C0	56	src/levels/15_giant_clank_metalis/LEVEL_15_0934C0.c
 LEVEL_03.REL	0x070F48	56	src/levels/shared/LEVEL_03_070F48.c
@@ -6385,6 +6386,7 @@ LEVEL_15.REL	0x0A5710	56	src/levels/15_giant_clank_metalis/LEVEL_15_A5710.c
 LEVEL_15.REL	0x0AA228	56	src/levels/15_giant_clank_metalis/LEVEL_15_AA228.c
 LEVEL_15.REL	0x0B1D60	56	src/levels/15_giant_clank_metalis/LEVEL_15_B1D60.c
 LEVEL_15.REL	0x0BC828	56	src/levels/15_giant_clank_metalis/LEVEL_15_BC828.c
+LEVEL_15.REL	0x0BC588	156	src/levels/15_giant_clank_metalis/LEVEL_15_0BC588.c
 LEVEL_15.REL	0x0BE9C0	56	src/levels/15_giant_clank_metalis/LEVEL_15_BE9C0.c
 LEVEL_15.REL	0x0CE540	56	src/levels/15_giant_clank_metalis/LEVEL_15_CE540.c
 LEVEL_15.REL	0x0D5DD0	56	src/levels/15_giant_clank_metalis/LEVEL_15_D5DD0.c
@@ -6416,6 +6418,7 @@ LEVEL_21.REL	0x0A5710	56	src/levels/15_giant_clank_metalis/LEVEL_21_A5710.c
 LEVEL_21.REL	0x0AA228	56	src/levels/15_giant_clank_metalis/LEVEL_21_AA228.c
 LEVEL_21.REL	0x0B1D60	56	src/levels/15_giant_clank_metalis/LEVEL_21_B1D60.c
 LEVEL_21.REL	0x0BC828	56	src/levels/15_giant_clank_metalis/LEVEL_21_BC828.c
+LEVEL_21.REL	0x0BC588	156	src/levels/15_giant_clank_metalis/LEVEL_15_0BC588.c
 LEVEL_21.REL	0x0BE9C0	56	src/levels/15_giant_clank_metalis/LEVEL_21_BE9C0.c
 LEVEL_21.REL	0x0CE540	56	src/levels/15_giant_clank_metalis/LEVEL_21_CE540.c
 LEVEL_21.REL	0x0D5DD0	56	src/levels/15_giant_clank_metalis/LEVEL_21_D5DD0.c
@@ -9026,6 +9029,7 @@ LEVEL_01.REL	0x16AB08	56	src/levels/01_pokitaru/LEVEL_01_16AB08.c
 LEVEL_01.REL	0x1DB9A0	56	src/levels/01_pokitaru/LEVEL_01_1DB9A0.c
 LEVEL_02.REL	0x025C78	56	src/levels/02_ryllus/LEVEL_02_025C78.c
 LEVEL_02.REL	0x0E2B78	56	src/levels/02_ryllus/LEVEL_02_0E2B78.c
+LEVEL_02.REL	0x0E28D8	156	src/levels/02_ryllus/LEVEL_02_0E28D8.c
 LEVEL_02.REL	0x0EFDC0	56	src/levels/02_ryllus/LEVEL_02_0EFDC0.c
 LEVEL_02.REL	0x147448	56	src/levels/02_ryllus/LEVEL_02_147448.c
 LEVEL_03.REL	0x080530	44	src/levels/03_kalidon/LEVEL_03_080530.c
@@ -9574,6 +9578,7 @@ LEVEL_09.REL	0x1A3260	56	src/levels/09_inside_clank/LEVEL_09_1A3260.c
 LEVEL_10.REL	0x0B5AE0	56	src/levels/10_quodrona/LEVEL_10_0B5AE0.c
 LEVEL_10.REL	0x0DC5F8	56	src/levels/10_quodrona/LEVEL_10_0DC5F8.c
 LEVEL_10.REL	0x0DD628	56	src/levels/10_quodrona/LEVEL_10_0DD628.c
+LEVEL_10.REL	0x0DD388	156	src/levels/10_quodrona/LEVEL_10_0DD388.c
 LEVEL_10.REL	0x0E1418	56	src/levels/10_quodrona/LEVEL_10_0E1418.c
 LEVEL_10.REL	0x144268	56	src/levels/10_quodrona/LEVEL_10_144268.c
 LEVEL_16.REL	0x05E6D0	56	src/levels/16_multiplayer_01/LEVEL_16_05E6D0.c
@@ -9910,6 +9915,7 @@ LEVEL_06.REL	0x081810	56	src/levels/06_challax/LEVEL_06_081810.c
 LEVEL_06.REL	0x0CEDE8	56	src/levels/06_challax/LEVEL_06_0CEDE8.c
 LEVEL_06.REL	0x0D2B28	56	src/levels/06_challax/LEVEL_06_0D2B28.c
 LEVEL_06.REL	0x0D6AE8	56	src/levels/06_challax/LEVEL_06_0D6AE8.c
+LEVEL_06.REL	0x0D6848	156	src/levels/06_challax/LEVEL_06_0D6848.c
 LEVEL_06.REL	0x125210	56	src/levels/06_challax/LEVEL_06_125210.c
 LEVEL_06.REL	0x16A280	56	src/levels/06_challax/LEVEL_06_16A280.c
 LEVEL_06.REL	0x184048	56	src/levels/06_challax/LEVEL_06_184048.c
@@ -10365,6 +10371,7 @@ LEVEL_09.REL	0x0C1D00	56	src/levels/09_inside_clank/LEVEL_09_0C1D00.c
 LEVEL_09.REL	0x0C24B8	20	src/levels/09_inside_clank/LEVEL_09_0C24B8.c
 LEVEL_09.REL	0x0C9238	56	src/levels/09_inside_clank/LEVEL_09_0C9238.c
 LEVEL_09.REL	0x0D9498	56	src/levels/09_inside_clank/LEVEL_09_0D9498.c
+LEVEL_09.REL	0x0D91F8	156	src/levels/09_inside_clank/LEVEL_09_0D91F8.c
 LEVEL_09.REL	0x0E3F88	56	src/levels/09_inside_clank/LEVEL_09_0E3F88.c
 LEVEL_09.REL	0x192C60	56	src/levels/09_inside_clank/LEVEL_09_192C60.c
 LEVEL_10.REL	0x0289F0	56	src/levels/10_quodrona/LEVEL_10_0289F0.c
@@ -11678,6 +11685,7 @@ LEVEL_22.REL	0x10CAB0	56	src/levels/22_skyboard_kalidon/LEVEL_22_10CAB0.c
 LEVEL_22.REL	0x12B650	56	src/levels/22_skyboard_kalidon/LEVEL_22_12B650.c
 LEVEL_23.REL	0x0A9FB8	56	src/levels/23_skyboard_challax/LEVEL_23_0A9FB8.c
 LEVEL_23.REL	0x0D3018	56	src/levels/23_skyboard_challax/LEVEL_23_0D3018.c
+LEVEL_23.REL	0x0D2D78	156	src/levels/23_skyboard_challax/LEVEL_23_0D2D78.c
 LEVEL_23.REL	0x0FEA30	56	src/levels/23_skyboard_challax/LEVEL_23_0FEA30.c
 LEVEL_23.REL	0x125FC0	56	src/levels/23_skyboard_challax/LEVEL_23_125FC0.c
 LEVEL_23.REL	0x179738	56	src/levels/23_skyboard_challax/LEVEL_23_179738.c
@@ -11861,6 +11869,7 @@ LEVEL_10.REL	0x0B3B20	56	src/levels/10_quodrona/LEVEL_10_0B3B20.c
 LEVEL_02.REL	0x035B90	56	src/levels/02_ryllus/LEVEL_02_035B90.c
 LEVEL_24.REL	0x0728E8	56	src/levels/24_treehouse/LEVEL_24_0728E8.c
 LEVEL_05.REL	0x0DA790	56	src/levels/05_medical_outpost/LEVEL_05_0DA790.c
+LEVEL_05.REL	0x0DA4F0	156	src/levels/05_medical_outpost/LEVEL_05_0DA4F0.c
 LEVEL_06.REL	0x1981F8	56	src/levels/06_challax/LEVEL_06_1981F8.c
 LEVEL_18.REL	0x0A20A0	56	src/levels/18_multiplayer_03/LEVEL_18_0A20A0.c
 LEVEL_19.REL	0x18D1F0	56	src/levels/19_multiplayer_04/LEVEL_19_18D1F0.c
@@ -12194,6 +12203,7 @@ LEVEL_02.REL	0x1C8D28	56	src/levels/02_ryllus/LEVEL_02_1C8D28.c
 LEVEL_02.REL	0x1FECC0	56	src/levels/02_ryllus/LEVEL_02_1FECC0.c
 LEVEL_03.REL	0x0CB0D0	56	src/levels/03_kalidon/LEVEL_03_0CB0D0.c
 LEVEL_03.REL	0x0DBFD0	56	src/levels/03_kalidon/LEVEL_03_0DBFD0.c
+LEVEL_03.REL	0x0DBD30	156	src/levels/03_kalidon/LEVEL_03_0DBD30.c
 LEVEL_03.REL	0x1D5238	56	src/levels/03_kalidon/LEVEL_03_1D5238.c
 LEVEL_03.REL	0x1DAD38	56	src/levels/03_kalidon/LEVEL_03_1DAD38.c
 LEVEL_04.REL	0x01BBB8	56	src/levels/04_metalis/LEVEL_04_01BBB8.c
@@ -12337,6 +12347,7 @@ LEVEL_18.REL	0x0C97D0	56	src/levels/18_multiplayer_03/LEVEL_18_0C97D0.c
 LEVEL_24.REL	0x0CFFE0	56	src/levels/24_treehouse/LEVEL_24_0CFFE0.c
 LEVEL_05.REL	0x0D4C38	56	src/levels/05_medical_outpost/LEVEL_05_0D4C38.c
 LEVEL_24.REL	0x0D5B50	56	src/levels/24_treehouse/LEVEL_24_0D5B50.c
+LEVEL_24.REL	0x0D58B0	156	src/levels/24_treehouse/LEVEL_24_0D58B0.c
 LEVEL_01.REL	0x0D6690	56	src/levels/01_pokitaru/LEVEL_01_0D6690.c
 LEVEL_17.REL	0x0D7468	56	src/levels/17_multiplayer_02/LEVEL_17_0D7468.c
 LEVEL_07.REL	0x0D82B8	56	src/levels/07_dreamtime/LEVEL_07_0D82B8.c
@@ -13292,6 +13303,7 @@ LEVEL_16.REL	0x1137F0	56	src/levels/16_multiplayer_01/LEVEL_16_1137F0.c
 LEVEL_16.REL	0x16AA50	56	src/levels/16_multiplayer_01/LEVEL_16_16AA50.c
 LEVEL_17.REL	0x0117C8	56	src/levels/17_multiplayer_02/LEVEL_17_0117C8.c
 LEVEL_17.REL	0x0CAD68	56	src/levels/17_multiplayer_02/LEVEL_17_0CAD68.c
+LEVEL_17.REL	0x0CAAC8	156	src/levels/17_multiplayer_02/LEVEL_17_0CAAC8.c
 LEVEL_17.REL	0x1532A8	56	src/levels/17_multiplayer_02/LEVEL_17_1532A8.c
 LEVEL_17.REL	0x17F8E8	56	src/levels/17_multiplayer_02/LEVEL_17_17F8E8.c
 LEVEL_17.REL	0x1812B8	56	src/levels/17_multiplayer_02/LEVEL_17_1812B8.c
@@ -13518,6 +13530,7 @@ LEVEL_10.REL	0x1AE100	56	src/levels/10_quodrona/LEVEL_10_1AE100.c
 LEVEL_10.REL	0x1F2270	56	src/levels/10_quodrona/LEVEL_10_1F2270.c
 LEVEL_16.REL	0x02FE30	56	src/levels/16_multiplayer_01/LEVEL_16_02FE30.c
 LEVEL_16.REL	0x0CB828	56	src/levels/16_multiplayer_01/LEVEL_16_0CB828.c
+LEVEL_16.REL	0x0CB588	156	src/levels/16_multiplayer_01/LEVEL_16_0CB588.c
 LEVEL_16.REL	0x1252F0	56	src/levels/16_multiplayer_01/LEVEL_16_1252F0.c
 LEVEL_16.REL	0x189378	56	src/levels/16_multiplayer_01/LEVEL_16_189378.c
 LEVEL_17.REL	0x032E90	56	src/levels/17_multiplayer_02/LEVEL_17_032E90.c
@@ -13646,6 +13659,7 @@ LEVEL_19.REL	0x0B1058	56	src/levels/19_multiplayer_04/LEVEL_19_0B1058.c
 LEVEL_20.REL	0x00A268	56	src/levels/20_multiplayer_lobby/LEVEL_20_00A268.c
 LEVEL_20.REL	0x058558	56	src/levels/20_multiplayer_lobby/LEVEL_20_058558.c
 LEVEL_20.REL	0x0B5D58	56	src/levels/20_multiplayer_lobby/LEVEL_20_0B5D58.c
+LEVEL_20.REL	0x0B5AB8	156	src/levels/20_multiplayer_lobby/LEVEL_20_0B5AB8.c
 LEVEL_20.REL	0x0E4978	56	src/levels/20_multiplayer_lobby/LEVEL_20_0E4978.c
 LEVEL_22.REL	0x051698	56	src/levels/22_skyboard_kalidon/LEVEL_22_051698.c
 LEVEL_22.REL	0x06AF78	56	src/levels/22_skyboard_kalidon/LEVEL_22_06AF78.c
@@ -13890,6 +13904,7 @@ LEVEL_24.REL	0x161750	56	src/levels/24_treehouse/LEVEL_24_161750.c
 LEVEL_01.REL	0x0B31D8	56	src/levels/01_pokitaru/LEVEL_01_0B31D8.c
 LEVEL_01.REL	0x0C4788	56	src/levels/01_pokitaru/LEVEL_01_0C4788.c
 LEVEL_01.REL	0x0DC1E8	56	src/levels/01_pokitaru/LEVEL_01_0DC1E8.c
+LEVEL_01.REL	0x0DBF48	156	src/levels/01_pokitaru/LEVEL_01_0DBF48.c
 LEVEL_01.REL	0x0EBCD0	56	src/levels/01_pokitaru/LEVEL_01_0EBCD0.c
 LEVEL_01.REL	0x138B08	56	src/levels/01_pokitaru/LEVEL_01_138B08.c
 LEVEL_01.REL	0x165D58	56	src/levels/01_pokitaru/LEVEL_01_165D58.c
@@ -14036,6 +14051,7 @@ LEVEL_07.REL	0x171448	56	src/levels/07_dreamtime/LEVEL_07_171448.c
 LEVEL_07.REL	0x1AC278	56	src/levels/07_dreamtime/LEVEL_07_1AC278.c
 LEVEL_07.REL	0x1E5380	56	src/levels/07_dreamtime/LEVEL_07_1E5380.c
 LEVEL_08.REL	0x0E71B8	56	src/levels/08_dayni_moon/LEVEL_08_0E71B8.c
+LEVEL_08.REL	0x0E6F18	156	src/levels/08_dayni_moon/LEVEL_08_0E6F18.c
 LEVEL_08.REL	0x0EAFA8	56	src/levels/08_dayni_moon/LEVEL_08_0EAFA8.c
 LEVEL_08.REL	0x113190	56	src/levels/08_dayni_moon/LEVEL_08_113190.c
 LEVEL_08.REL	0x1ACFA8	56	src/levels/08_dayni_moon/LEVEL_08_1ACFA8.c
@@ -14597,6 +14613,7 @@ LEVEL_10.REL	0x0C09F0	56	src/levels/10_quodrona/LEVEL_10_0C09F0.c
 LEVEL_10.REL	0x0C4BD0	56	src/levels/10_quodrona/LEVEL_10_0C4BD0.c
 LEVEL_01.REL	0x0C93D0	56	src/levels/01_pokitaru/LEVEL_01_0C93D0.c
 LEVEL_22.REL	0x0CA728	56	src/levels/22_skyboard_kalidon/LEVEL_22_0CA728.c
+LEVEL_22.REL	0x0CA488	156	src/levels/22_skyboard_kalidon/LEVEL_22_0CA488.c
 LEVEL_06.REL	0x0D4F70	56	src/levels/06_challax/LEVEL_06_0D4F70.c
 LEVEL_06.REL	0x0D5660	56	src/levels/06_challax/LEVEL_06_0D5660.c
 LEVEL_19.REL	0x0D7938	56	src/levels/19_multiplayer_04/LEVEL_19_0D7938.c
@@ -14704,6 +14721,7 @@ LEVEL_18.REL	0x074DC0	56	src/levels/18_multiplayer_03/LEVEL_18_074DC0.c
 LEVEL_09.REL	0x137720	56	src/levels/09_inside_clank/LEVEL_09_137720.c
 LEVEL_24.REL	0x06E048	56	src/levels/24_treehouse/LEVEL_24_06E048.c
 LEVEL_19.REL	0x0CB100	56	src/levels/19_multiplayer_04/LEVEL_19_0CB100.c
+LEVEL_19.REL	0x0CAE60	156	src/levels/19_multiplayer_04/LEVEL_19_0CAE60.c
 LEVEL_06.REL	0x04E000	56	src/levels/06_challax/LEVEL_06_04E000.c
 LEVEL_24.REL	0x0AE4C0	56	src/levels/24_treehouse/LEVEL_24_0AE4C0.c
 LEVEL_01.REL	0x011D78	56	src/levels/01_pokitaru/LEVEL_01_011D78.c
@@ -15043,6 +15061,7 @@ LEVEL_04.REL	0x0BA4F0	56	src/levels/04_metalis/LEVEL_04_0BA4F0.c
 LEVEL_04.REL	0x0C97B8	56	src/levels/04_metalis/LEVEL_04_0C97B8.c
 LEVEL_04.REL	0x0DB440	56	src/levels/04_metalis/LEVEL_04_0DB440.c
 LEVEL_04.REL	0x0E1AA8	56	src/levels/04_metalis/LEVEL_04_0E1AA8.c
+LEVEL_04.REL	0x0E1808	156	src/levels/04_metalis/LEVEL_04_0E1808.c
 LEVEL_04.REL	0x172048	56	src/levels/04_metalis/LEVEL_04_172048.c
 LEVEL_05.REL	0x02ADF8	56	src/levels/05_medical_outpost/LEVEL_05_02ADF8.c
 LEVEL_05.REL	0x054668	56	src/levels/05_medical_outpost/LEVEL_05_054668.c
@@ -15106,6 +15125,7 @@ LEVEL_17.REL	0x17C9C0	56	src/levels/17_multiplayer_02/LEVEL_17_17C9C0.c
 LEVEL_18.REL	0x00A318	56	src/levels/18_multiplayer_03/LEVEL_18_00A318.c
 LEVEL_18.REL	0x068950	56	src/levels/18_multiplayer_03/LEVEL_18_068950.c
 LEVEL_18.REL	0x0CA800	56	src/levels/18_multiplayer_03/LEVEL_18_0CA800.c
+LEVEL_18.REL	0x0CA560	156	src/levels/18_multiplayer_03/LEVEL_18_0CA560.c
 LEVEL_18.REL	0x146968	56	src/levels/18_multiplayer_03/LEVEL_18_146968.c
 LEVEL_19.REL	0x04A768	56	src/levels/19_multiplayer_04/LEVEL_19_04A768.c
 LEVEL_19.REL	0x0771A0	56	src/levels/19_multiplayer_04/LEVEL_19_0771A0.c
@@ -40133,6 +40153,7 @@ LEVEL_01.REL	0x131918	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_01.REL	0x133D10	68	src/levels/01_pokitaru/LEVEL_01_133D10.c
 LEVEL_01.REL	0x133FE8	132	src/levels/01_pokitaru/LEVEL_01_133FE8.c
 LEVEL_01.REL	0x134E78	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_01.REL	0x134EE0	136	src/levels/01_pokitaru/LEVEL_01_134EE0.c
 LEVEL_01.REL	0x1357E8	92	src/levels/01_pokitaru/LEVEL_01_1357E8.c
 LEVEL_01.REL	0x1B6348	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_01.REL	0x1C49D0	160	src/levels/01_pokitaru/LEVEL_01_1C49D0.c
@@ -40173,6 +40194,7 @@ LEVEL_02.REL	0x137CC8	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_02.REL	0x13A0C0	68	src/levels/02_ryllus/LEVEL_02_13A0C0.c
 LEVEL_02.REL	0x13A398	132	src/levels/02_ryllus/LEVEL_02_13A398.c
 LEVEL_02.REL	0x13B228	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_02.REL	0x13B290	136	src/levels/02_ryllus/LEVEL_02_13B290.c
 LEVEL_02.REL	0x13BB98	92	src/levels/02_ryllus/LEVEL_02_13BB98.c
 LEVEL_02.REL	0x166B00	40	src/levels/02_ryllus/LEVEL_02_166B00.c
 LEVEL_02.REL	0x16AD20	64	src/levels/02_ryllus/LEVEL_02_16AD20.c
@@ -40217,6 +40239,7 @@ LEVEL_03.REL	0x12FCE0	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_03.REL	0x1320D8	68	src/levels/03_kalidon/LEVEL_03_1320D8.c
 LEVEL_03.REL	0x1323B0	132	src/levels/03_kalidon/LEVEL_03_1323B0.c
 LEVEL_03.REL	0x133240	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_03.REL	0x1332A8	136	src/levels/03_kalidon/LEVEL_03_1332A8.c
 LEVEL_03.REL	0x133BB0	92	src/levels/03_kalidon/LEVEL_03_133BB0.c
 LEVEL_03.REL	0x1CB438	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_03.REL	0x1D6938	160	src/levels/03_kalidon/LEVEL_03_1D6938.c
@@ -40255,6 +40278,7 @@ LEVEL_04.REL	0x13DD98	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_04.REL	0x140190	68	src/levels/04_metalis/LEVEL_04_140190.c
 LEVEL_04.REL	0x140468	132	src/levels/04_metalis/LEVEL_04_140468.c
 LEVEL_04.REL	0x1412F8	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_04.REL	0x141360	136	src/levels/04_metalis/LEVEL_04_141360.c
 LEVEL_04.REL	0x141C68	92	src/levels/04_metalis/LEVEL_04_141C68.c
 LEVEL_04.REL	0x1C9208	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_04.REL	0x1D3E90	160	src/levels/04_metalis/LEVEL_04_1D3E90.c
@@ -40293,6 +40317,7 @@ LEVEL_05.REL	0x12D290	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_05.REL	0x12F688	68	src/levels/05_medical_outpost/LEVEL_05_12F688.c
 LEVEL_05.REL	0x12F960	132	src/levels/05_medical_outpost/LEVEL_05_12F960.c
 LEVEL_05.REL	0x1307F0	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_05.REL	0x130858	136	src/levels/05_medical_outpost/LEVEL_05_130858.c
 LEVEL_05.REL	0x131160	92	src/levels/05_medical_outpost/LEVEL_05_131160.c
 LEVEL_05.REL	0x1B2FA8	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_05.REL	0x1B5688	160	src/levels/05_medical_outpost/LEVEL_05_1B5688.c
@@ -40333,6 +40358,7 @@ LEVEL_06.REL	0x127FE8	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_06.REL	0x12A3E0	68	src/levels/06_challax/LEVEL_06_12A3E0.c
 LEVEL_06.REL	0x12A6B8	132	src/levels/06_challax/LEVEL_06_12A6B8.c
 LEVEL_06.REL	0x12B548	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_06.REL	0x12B5B0	136	src/levels/06_challax/LEVEL_06_12B5B0.c
 LEVEL_06.REL	0x12BEB8	92	src/levels/06_challax/LEVEL_06_12BEB8.c
 LEVEL_06.REL	0x1AA350	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_06.REL	0x1B2010	160	src/levels/06_challax/LEVEL_06_1B2010.c
@@ -40374,6 +40400,7 @@ LEVEL_07.REL	0x134918	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_07.REL	0x136D10	68	src/levels/07_dreamtime/LEVEL_07_136D10.c
 LEVEL_07.REL	0x136FE8	132	src/levels/07_dreamtime/LEVEL_07_136FE8.c
 LEVEL_07.REL	0x137E78	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_07.REL	0x137EE0	136	src/levels/07_dreamtime/LEVEL_07_137EE0.c
 LEVEL_07.REL	0x1387E8	92	src/levels/07_dreamtime/LEVEL_07_1387E8.c
 LEVEL_07.REL	0x1C3468	44	src/levels/07_dreamtime/LEVEL_07_1C3468.c
 LEVEL_07.REL	0x1CDB90	96	src/levels/shared/LEVEL_01_1B6348.c
@@ -40416,6 +40443,7 @@ LEVEL_08.REL	0x142E50	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_08.REL	0x145248	68	src/levels/08_dayni_moon/LEVEL_08_145248.c
 LEVEL_08.REL	0x145520	132	src/levels/08_dayni_moon/LEVEL_08_145520.c
 LEVEL_08.REL	0x1463B0	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_08.REL	0x146418	136	src/levels/08_dayni_moon/LEVEL_08_146418.c
 LEVEL_08.REL	0x146D20	92	src/levels/08_dayni_moon/LEVEL_08_146D20.c
 LEVEL_08.REL	0x1F2388	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_08.REL	0x1F7F58	160	src/levels/08_dayni_moon/LEVEL_08_1F7F58.c
@@ -40456,6 +40484,7 @@ LEVEL_09.REL	0x12A8B0	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_09.REL	0x12CCA8	68	src/levels/09_inside_clank/LEVEL_09_12CCA8.c
 LEVEL_09.REL	0x12CF80	132	src/levels/09_inside_clank/LEVEL_09_12CF80.c
 LEVEL_09.REL	0x12DE10	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_09.REL	0x12DE78	136	src/levels/09_inside_clank/LEVEL_09_12DE78.c
 LEVEL_09.REL	0x12E780	92	src/levels/09_inside_clank/LEVEL_09_12E780.c
 LEVEL_09.REL	0x1A9110	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_09.REL	0x1AC730	160	src/levels/09_inside_clank/LEVEL_09_1AC730.c
@@ -40497,6 +40526,7 @@ LEVEL_10.REL	0x12F778	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_10.REL	0x131B90	68	src/levels/10_quodrona/LEVEL_10_131B90.c
 LEVEL_10.REL	0x131E68	132	src/levels/10_quodrona/LEVEL_10_131E68.c
 LEVEL_10.REL	0x132CF8	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_10.REL	0x132D60	136	src/levels/10_quodrona/LEVEL_10_132D60.c
 LEVEL_10.REL	0x133668	92	src/levels/10_quodrona/LEVEL_10_133668.c
 LEVEL_10.REL	0x1C3BD0	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_10.REL	0x1C8350	160	src/levels/10_quodrona/LEVEL_10_1C8350.c
@@ -40535,6 +40565,7 @@ LEVEL_15.REL	0x0F07E0	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_15.REL	0x0F2BD8	68	src/levels/15_giant_clank_metalis/LEVEL_15_0F2BD8.c
 LEVEL_15.REL	0x0F2EB0	132	src/levels/15_giant_clank_metalis/LEVEL_15_0F2EB0.c
 LEVEL_15.REL	0x0F3D40	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_15.REL	0x0F3DA8	136	src/levels/15_giant_clank_metalis/LEVEL_15_0F3DA8.c
 LEVEL_15.REL	0x0F46B0	92	src/levels/15_giant_clank_metalis/LEVEL_15_0F46B0.c
 LEVEL_15.REL	0x132718	64	src/levels/15_giant_clank_metalis/LEVEL_15_132718.c
 LEVEL_15.REL	0x141C30	72	src/levels/shared/FRONTEND_025CC0.c
@@ -40745,6 +40776,7 @@ LEVEL_21.REL	0x0F07E0	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_21.REL	0x0F2BD8	68	src/levels/15_giant_clank_metalis/LEVEL_21_0F2BD8.c
 LEVEL_21.REL	0x0F2EB0	132	src/levels/15_giant_clank_metalis/LEVEL_21_0F2EB0.c
 LEVEL_21.REL	0x0F3D40	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_21.REL	0x0F3DA8	136	src/levels/15_giant_clank_metalis/LEVEL_15_0F3DA8.c
 LEVEL_21.REL	0x0F46B0	92	src/levels/15_giant_clank_metalis/LEVEL_21_0F46B0.c
 LEVEL_21.REL	0x132718	64	src/levels/15_giant_clank_metalis/LEVEL_15_132718.c
 LEVEL_21.REL	0x141C30	72	src/levels/shared/FRONTEND_025CC0.c
@@ -40780,6 +40812,7 @@ LEVEL_22.REL	0x108DE8	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_22.REL	0x10B1E0	68	src/levels/22_skyboard_kalidon/LEVEL_22_10B1E0.c
 LEVEL_22.REL	0x10B4B8	132	src/levels/22_skyboard_kalidon/LEVEL_22_10B4B8.c
 LEVEL_22.REL	0x10C348	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_22.REL	0x10C3B0	136	src/levels/22_skyboard_kalidon/LEVEL_22_10C3B0.c
 LEVEL_22.REL	0x10CCB8	92	src/levels/22_skyboard_kalidon/LEVEL_22_10CCB8.c
 LEVEL_22.REL	0x131218	44	src/levels/shared/LEVEL_22_131218.c
 LEVEL_22.REL	0x13C838	160	src/levels/22_skyboard_kalidon/LEVEL_22_13C838.c
@@ -40816,6 +40849,7 @@ LEVEL_23.REL	0x123090	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_23.REL	0x125488	68	src/levels/23_skyboard_challax/LEVEL_23_125488.c
 LEVEL_23.REL	0x125760	132	src/levels/23_skyboard_challax/LEVEL_23_125760.c
 LEVEL_23.REL	0x1265F0	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_23.REL	0x126658	136	src/levels/23_skyboard_challax/LEVEL_23_126658.c
 LEVEL_23.REL	0x126F60	92	src/levels/23_skyboard_challax/LEVEL_23_126F60.c
 LEVEL_23.REL	0x17DEF8	44	src/levels/shared/LEVEL_22_131218.c
 LEVEL_23.REL	0x199840	96	src/levels/shared/LEVEL_01_1B6348.c
@@ -40854,6 +40888,7 @@ LEVEL_24.REL	0x127418	108	src/levels/shared/LEVEL_01_131918.c
 LEVEL_24.REL	0x129810	68	src/levels/24_treehouse/LEVEL_24_129810.c
 LEVEL_24.REL	0x129AE8	132	src/levels/24_treehouse/LEVEL_24_129AE8.c
 LEVEL_24.REL	0x12A978	100	src/levels/shared/LEVEL_01_134E78.c
+LEVEL_24.REL	0x12A9E0	136	src/levels/24_treehouse/LEVEL_24_12A9E0.c
 LEVEL_24.REL	0x12B2E8	92	src/levels/24_treehouse/LEVEL_24_12B2E8.c
 LEVEL_24.REL	0x197E30	96	src/levels/shared/LEVEL_01_1B6348.c
 LEVEL_24.REL	0x1A1748	160	src/levels/24_treehouse/LEVEL_24_1A1748.c

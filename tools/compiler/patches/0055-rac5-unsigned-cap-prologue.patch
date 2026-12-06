@@ -1,0 +1,130 @@
+--- a/gcc/final.c
++++ b/gcc/final.c
+@@ -999,6 +999,118 @@
+ #define FIRST_INSN_ADDRESS 0
+ #endif
+ 
++
++static rtx
++r5900_cap_set (insn)
++     rtx insn;
++{
++  if (insn && GET_CODE (insn) == INSN && GET_CODE (PATTERN (insn)) == SET)
++    return PATTERN (insn);
++  return NULL_RTX;
++}
++
++/* A small unsigned cap tests LIMIT < INPUT and selects INPUT if the
++   test is false.  In a straight-line frame prologue, test INPUT < LIMIT+1
++   before loading LIMIT and reuse the later equality constant's register.
++   All intervening instructions must be independent of the moved values.  */
++static void
++r5900_schedule_unsigned_cap (first)
++     rtx first;
++{
++  rtx insn[11], one, bound, compare, select, condition, jump, branch;
++  rtx constant_reg, limit, test, input, new_compare, new_select, notes;
++  HOST_WIDE_INT upper;
++  int i;
++
++  if (!TARGET_MIPS5900)
++    return;
++  insn[0] = first;
++  while (insn[0] && GET_CODE (insn[0]) == NOTE)
++    insn[0] = NEXT_INSN (insn[0]);
++  if (!r5900_cap_set (insn[0]) || !RTX_FRAME_RELATED_P (insn[0])
++      || !rtx_equal_p (SET_DEST (PATTERN (insn[0])), stack_pointer_rtx))
++    return;
++  for (i = 1; i < 11; ++i)
++    {
++      insn[i] = next_nonnote_insn (insn[i - 1]);
++      if (!insn[i] || GET_CODE (insn[i]) != INSN)
++        return;
++    }
++  one = r5900_cap_set (insn[1]);
++  bound = r5900_cap_set (insn[3]);
++  compare = r5900_cap_set (insn[5]);
++  select = r5900_cap_set (insn[9]);
++  if (!one || !bound || !compare || !select
++      || SET_SRC (one) != const1_rtx || GET_CODE (SET_SRC (bound)) != CONST_INT
++      || GET_CODE (SET_SRC (compare)) != LTU
++      || GET_CODE (SET_SRC (select)) != IF_THEN_ELSE)
++    return;
++  upper = INTVAL (SET_SRC (bound));
++  if (upper < 0 || upper >= 32767)
++    return;
++  constant_reg = SET_DEST (one);
++  limit = SET_DEST (bound);
++  test = SET_DEST (compare);
++  input = XEXP (SET_SRC (compare), 1);
++  if (GET_CODE (constant_reg) != REG || GET_MODE (constant_reg) != SImode
++      || GET_CODE (limit) != REG || GET_MODE (limit) != SImode
++      || GET_CODE (test) != REG || GET_MODE (test) != SImode
++      || GET_CODE (input) != REG || GET_MODE (input) != SImode
++      || REGNO (constant_reg) == REGNO (test) || REGNO (constant_reg) == REGNO (input)
++      || REGNO (constant_reg) == REGNO (limit) || REGNO (limit) == REGNO (input)
++      || REGNO (test) == REGNO (input) || REGNO (test) == REGNO (limit)
++      || !rtx_equal_p (XEXP (SET_SRC (compare), 0), limit))
++    return;
++  condition = XEXP (SET_SRC (select), 0);
++  if (GET_CODE (condition) != EQ
++      || !rtx_equal_p (XEXP (condition, 0), test)
++      || XEXP (condition, 1) != const0_rtx
++      || !rtx_equal_p (SET_DEST (select), limit)
++      || !rtx_equal_p (XEXP (SET_SRC (select), 1), input)
++      || !rtx_equal_p (XEXP (SET_SRC (select), 2), limit)
++      || !find_reg_note (insn[9], REG_DEAD, test))
++    return;
++  for (i = 2; i < 9; ++i)
++    if (i != 5)
++      {
++        rtx op = r5900_cap_set (insn[i]);
++        if (!op || reg_overlap_mentioned_p (constant_reg, op)
++            || reg_overlap_mentioned_p (test, op)
++            || reg_overlap_mentioned_p (input, op)
++            || (i >= 6 && reg_overlap_mentioned_p (limit, op)))
++          return;
++      }
++  if (GET_CODE (PATTERN (insn[10])) != SEQUENCE)
++    return;
++  jump = XVECEXP (PATTERN (insn[10]), 0, 0);
++  if (GET_CODE (jump) != JUMP_INSN || GET_CODE (PATTERN (jump)) != SET
++      || SET_DEST (PATTERN (jump)) != pc_rtx)
++    return;
++  branch = SET_SRC (PATTERN (jump));
++  if (GET_CODE (branch) != IF_THEN_ELSE)
++    return;
++  branch = XEXP (branch, 0);
++  if (GET_CODE (branch) != EQ || !rtx_equal_p (XEXP (branch, 0), limit)
++      || !rtx_equal_p (XEXP (branch, 1), constant_reg))
++    return;
++
++  new_compare = gen_rtx_SET (GET_MODE (compare), constant_reg,
++                             gen_rtx_LTU (SImode, input, GEN_INT (upper + 1)));
++  new_select = copy_rtx (select);
++  XEXP (SET_SRC (new_select), 0)
++    = gen_rtx_NE (GET_MODE (condition), constant_reg, const0_rtx);
++  notes = REG_NOTES (insn[1]);
++  validate_change (insn[1], &PATTERN (insn[1]), new_compare, 1);
++  validate_change (insn[5], &PATTERN (insn[5]), new_select, 1);
++  validate_change (insn[9], &PATTERN (insn[9]), copy_rtx (one), 1);
++  if (apply_change_group ())
++    {
++      REG_NOTES (insn[1]) = NULL_RTX;
++      REG_NOTES (insn[5]) = NULL_RTX;
++      REG_NOTES (insn[9]) = notes;
++    }
++}
++
+ /* shorten_branches might be called multiple times:  for example, the SH
+    port splits out-of-range conditional branches in MACHINE_DEPENDENT_REORG.
+    In order to do this, it needs proper length information, which it obtains
+@@ -1047,6 +1159,8 @@
+ 
+   /* We must do some computations even when not actually shortening, in
+      order to get the alignment information for the labels.  */
++
++  r5900_schedule_unsigned_cap (first);
+ 
+   init_insn_lengths ();
+ 

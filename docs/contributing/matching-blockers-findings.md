@@ -6024,6 +6024,12 @@ The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [sav
 
 The Ryllus [TargetManager activation callback](../../src/levels/02_ryllus/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
 
+### Shared packet clamp and unsigned byte scan prologue
+
+The [basic packet control helper](../../src/levels/02_ryllus/LEVEL_02_0E28D8.c) uses the same signed clamp as the flagged packet helper. Passing the level and table fields in the measured order reproduces the original 156-byte C body with the pinned profile at twenty USA placements. The address fields and initializer are rebound independently for each module.
+
+The [bounded input scan](../../src/levels/02_ryllus/LEVEL_02_13B290.c) retains the byte accumulator and exits the loop when the two-byte probe reports a repeat. With the measured optimization and scheduling options, its last three differing words only reflect the cap calculation in the prologue. The source-specific unsigned cap profile selects the equivalent immediate comparison and schedules it before the cap's load. Two compiler builds agree, and 24 comparison objects retain their hashes under the same options. Each of the fifteen USA links reproduces its 136-byte body with the original local call.
+
 ### Register preference for a loaded indirect call target
 
 The USA [melee hit dispatch](../../src/levels/10_quodrona/LEVEL_10_1738C8.c) passes the damage float and level used by the matching caller. Reversing the equality operands reproduces the duplicate-target check. The only remaining differences with the default compiler were the two scratch registers in the callback-table load and indirect call. The source-specific GNU EE profile gives the single-use call target priority over its single-use table address. Two compiler builds agree, and 24 accepted indirect-call control objects keep their hashes. The original 180-byte USA placement matches.
