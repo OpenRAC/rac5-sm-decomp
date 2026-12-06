@@ -5826,3 +5826,12 @@ byte test uses a different scratch register. The opt-in
 chooses the register overwritten by the non-annulled branch delay slot.
 Both 116-byte USA placements link without masking. Twenty-four base
 control objects retain the same hashes under the new profile.
+
+### Dayni Moon parent-state reconfiguration
+
+The [Dayni Moon dispatch](../../src/levels/08_dayni_moon/LEVEL_08_199740.c) reads the object's record before
+testing the two early-exit states. It either forwards the object's state
+or uses the parent's configuration for reinitialization. This form
+preserves the record's lifetime across the state calls and the argument
+order of the final reinitialization. The unmodified pinned compiler
+and GNU EE assembler reproduce all 140 bytes at the single USA placement.
