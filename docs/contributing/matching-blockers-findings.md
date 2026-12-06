@@ -5690,3 +5690,12 @@ The [distance predicate](../../src/levels/02_rykan_v/LEVEL_02_1654C0.c) compares
 in the observed order. The per-source `-fno-expensive-optimizations`
 setting preserves the conditional returns, with 188 exact linked bytes
 at its three USA placements.
+
+
+#### Record offset callback
+
+The [Rykan V callback](../../src/levels/02_rykan_v/LEVEL_02_162928.c) rebases the populated
+record fields using the original local base address. An empty first
+field is left at zero and causes an immediate zero result. Keeping the
+check and adjustment together in an inline helper reproduces the
+136-byte body at its reviewed USA placement.

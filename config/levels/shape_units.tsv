@@ -432,7 +432,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 02_rykan_v	LEVEL_02_162408	function	916	1	0	1	0	1			
 02_rykan_v	LEVEL_02_1627A0	function	188	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1627A0.c		
 02_rykan_v	LEVEL_02_162860	function	52	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_162860.c		
-02_rykan_v	LEVEL_02_162928	function	136	1	0	1	0	1			
+02_rykan_v	LEVEL_02_162928	function	136	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_162928.c		
 02_rykan_v	LEVEL_02_1629B8	function	276	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_1629B8.c		
 02_rykan_v	LEVEL_02_162AD0	function	236	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_162AD0.c		
 02_rykan_v	LEVEL_02_162BC0	function	180	1	1	1	1	1	src/levels/02_rykan_v/LEVEL_02_162BC0.c		
