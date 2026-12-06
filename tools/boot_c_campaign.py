@@ -34,6 +34,10 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "func_0981F8",
+    "func_098380",
+    "IsT10K",
+    "std_01ECF398",
     "PAR_RegisterSystem__FPC10PAR_System",
     "func_1E90960",
     "snd_InitVAGStreamingEx",
@@ -1181,12 +1185,14 @@ def source_path(name: str) -> Path:
         return ROOT / "src/levels/shared" / f"{name}.c"
     if name in ACCEPTED_SOURCES:
         level_sources = {
-            "func_002840": "FRONTEND_002840.c",
-            "func_097FB8": "ENGINE/par/LEVEL_01_097FB8.c",
-            "func_098018": "ENGINE/par/LEVEL_01_098018.c",
+            "func_002840": "src/levels/shared/FRONTEND_002840.c",
+            "func_097FB8": "src/levels/shared/ENGINE/par/LEVEL_01_097FB8.c",
+            "func_098018": "src/levels/shared/ENGINE/par/LEVEL_01_098018.c",
+            "func_0981F8": "src/levels/01_pokitaru/LEVEL_01_0981F8.c",
+            "func_098380": "src/levels/01_pokitaru/LEVEL_01_098380.c",
         }
         if name in level_sources:
-            return ROOT / "src/levels/shared" / level_sources[name]
+            return ROOT / level_sources[name]
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
     return ROOT / folder / f"{artifact_stem(name)}.c"
 
@@ -1980,6 +1986,12 @@ REPLACEMENTS = (
     Replacement("func_01E7B860", 0x01E7B860, 0x01E7B8A8,
                 "c823c976cd8a231bd3b15b00b2b3802d6b068878265830c346c2a3478b5ac008",
                 "fc2db6472114ed6c8ea33f3b0368866f1c873e1f65a67470a5fb27e8d50a5d8a"),
+    Replacement("func_0981F8", 0x01E7B998, 0x01E7BA40,
+                "a0ecf21c129c57a4639036a2f1bbde4b78a06add2cee87fa11543dc00b621e7c",
+                "77ece15086079fae5e7f648e749db7afaaebb22ccaed7a679c3c6e6c527e07f6"),
+    Replacement("func_098380", 0x01E7BB20, 0x01E7BBE0,
+                "2490f388e6d03b653f81f0b280064403225f3f1f984d230b13298746b47a808f",
+                "17431918ceccb623cede835f491b8df4b0bbfedc01d45b9a17e53d3c8d13e9ec"),
     Replacement("func_01E7BBE0", 0x01E7BBE0, 0x01E7BC08,
                 "bcacb074614c888d2561e5e0d3fbefe4690314552edacfb92b5c2846a069fe85",
                 "bf51efb72d23f0535f06d59759520da208688e60800608b49d803c9696605267"),
@@ -4198,6 +4210,9 @@ REPLACEMENTS = (
                 "75998b6073a7d319d2d5439fa8586a2037e6f7270605e3d7b8e1f2aae43a4ad4",
                 "4240e5f56f5028c54b1f13f844aaffb98819708a2ed164d16e39f7e06592586e",
                 pool=0x01F26688),
+    Replacement("IsT10K", 0x01EC5BE8, 0x01EC5C28,
+                "d2b47ca7a44396989035c5d884f873cc9ebc65d10291d87347c31704f431fdf0",
+                "728fa07caf2831ba749eebcaf6b7320d32dc9bf0d372fa0e7e3abfb8250debf5"),
     Replacement("sceScfGetTimeZone", 0x01EC5C38, 0x01EC5C88,
                 "789a1208353c64b2a849be023ce3007e0d735865c25674b3b9feeb5664f32c57",
                 "42f88b8169223947d5f67872ffb707773bae0f43ca09112b35a6c4045183a674"),
@@ -4374,6 +4389,9 @@ REPLACEMENTS = (
     Replacement("fflush", 0x01ECF288, 0x01ECF398,
                 "8ea131444699ee279be5904db90b006b022f6a22635d8fb83e755e2fc0ef243e",
                 "4b90c2eebfd0a87c5fa0bbaaecf65c6f9a95361bdd42d8936ff7e1ec6a317698"),
+    Replacement("std_01ECF398", 0x01ECF398, 0x01ECF3F0,
+                "abb4cf998f31efd908e9ddf3518675f0f1b9d69db2fdc1a9cf4e6c6d535b1b90",
+                "6c5a6c634b0f6fc43c9d9bd5bfc7a53d4d84a2f1ce20074121b5982bf4e5b728"),
     Replacement("__sinit", 0x01ECF400, 0x01ECF490,
                 "73b8198d5089f0e25e58b229fa888272ddc97df92d7b77f15b8eda677af899af",
                 "2e238f21f0acb2cfb31fb7c3c09c797ffb0c26d8a60bde18356ee0f7f88a002c"),
@@ -4776,6 +4794,10 @@ REPLACEMENTS = (
 
 # Addresses measured in the existing one-function linker witnesses.
 LINKER_SYMBOLS = (
+    "D_00298290 = 0x01F695A8;",
+    "D_0029829C = 0x01F695B4;",
+    "D_01EFE430 = 0x01EFE430;",
+    "scf_read_system_identifier_01EC5B78 = 0x01EC5B78;",
     "PAR_RegisterSystemSlot_01E7A5D0 = 0x01E7A5D0;",
     "snd_streaming_state = 0x01EF6A84;",
     "D_01F1FD80 = 0x01F1FD80;",
@@ -5096,7 +5118,6 @@ LINKER_SYMBOLS = (
     "InvalidDCache = 0x01ED15D0;",
     "InvokeKernelSyscall005A_RfuTail = 0x01ED9110;",
     "InvokeKernelSyscall005A_RfuWorker = 0x01ED8DA8;",
-    "IsT10K = 0x01EC5BE8;",
     "LIGHT_SetupLightsNearPoint__FPC4VEC314LIGHTING_MODELUiPC9NodeLightUiPC16DirectionalLightUiPC10PointLight = 0x01E88968;",
     "LOAD_CHARACTER_SkinGdeFile__FP15WAD_FILE_HEADERPP14GDE_Header_PS2 = 0x01E8E648;",
     "LoadMatrix = 0x01E81CB8;",
@@ -5897,7 +5918,6 @@ LINKER_SYMBOLS = (
     "static_init_target_01E90A68 = 0x01E90A68;",
     "static_init_target_01E932D8 = 0x01E932D8;",
     "static_init_target_01E94448 = 0x01E94448;",
-    "std_01ECF398 = 0x01ECF398;",
     "str_10bad_typeid = 0x01F20A40;",
     "str_16__attr_type_info = 0x01F20BF0;",
     "str_16__func_type_info = 0x01F20BC0;",

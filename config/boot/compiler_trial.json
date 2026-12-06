@@ -107,6 +107,7 @@
     "src/boot/InitExecPS2.c",
     "src/boot/InitTLB.c",
     "src/boot/InitThread.c",
+    "src/boot/IsT10K.c",
     "src/boot/LIGHT_BeginFrame__Fv.c",
     "src/boot/LIGHT_Init__Fv.c",
     "src/boot/LIGHT_Reset__Fv.c",
@@ -1098,6 +1099,7 @@
     "src/boot/sqrt.c",
     "src/boot/sqrtf.c",
     "src/boot/sscanf.c",
+    "src/boot/std_01ECF398.c",
     "src/boot/stopAndUnloadModules__Fv.c",
     "src/boot/strcasecmp.c",
     "src/boot/strncasecmp.c",
@@ -1117,6 +1119,8 @@
     "src/boot/write.c",
     "src/boot/writeTexPSMT4__FiiiiiiPv.c",
     "src/boot/writeTexPSMT8__FiiiiiiPv.c",
+    "src/levels/01_pokitaru/LEVEL_01_0981F8.c",
+    "src/levels/01_pokitaru/LEVEL_01_098380.c",
     "src/levels/shared/ENGINE/par/LEVEL_01_097FB8.c",
     "src/levels/shared/ENGINE/par/LEVEL_01_098018.c",
     "src/levels/shared/FRONTEND_002840.c",
@@ -1812,5 +1816,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1146
+  "expected_objects": 1150
 }
