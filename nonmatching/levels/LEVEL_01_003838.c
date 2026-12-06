@@ -1,12 +1,15 @@
-/* LEVEL_01.REL:0x003838: Ghidra body 76 bytes.
- * Pinned pure C links 64 bytes and first differs at +4.
- * Recheck the global pointer and post-call store order. No matching credit.
+/* USA LEVEL_01.REL:0x003838, 76 bytes.
+ * Pinned GNU EE compiler and assembler with -fno-schedule-insns.
+ * 76 linked bytes, 4 differing words from +0x04.
+ * The slot setter takes both float inputs, as in the accepted callee.
+ * Revisit the first integer argument's lifetime and the slot address setup.
  */
-extern char *D_001EF254;
-extern void func_0035D0(void *, void *, void *);
+extern unsigned char *D_001EF254;
+extern void func_0035D0(void *slot, float x, float y, int first, int second);
 
-void func_003838(int value, void *first, void *second)
+void func_003838(int first, int second, float x, float y)
 {
-    func_0035D0(D_001EF254 + 0xb4, first, second);
-    *(int *)(D_001EF254 + 200) = value;
+    void *slot = D_001EF254 + 0xB4;
+    func_0035D0(slot, x, y, first, second);
+    *(float *)(D_001EF254 + 0xC8) = x;
 }

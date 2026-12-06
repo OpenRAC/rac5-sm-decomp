@@ -5360,3 +5360,24 @@ contiguous layout. Its pinned links are 168 bytes in both USA modules.
 The count update now precedes the free-head read. Five words differ from
 +0x34 because the compiler uses a different base for addressing the free
 head. The separate-symbol form remains the closer byte comparison.
+
+
+### Two Metalis constructor table entries
+
+The [static record relay](../../src/levels/15_giant_clank_metalis/LEVEL_15_0A9A50.c) passes the original
+two integer selectors at the `LEVEL_15` and `LEVEL_21` constructor
+table slots. The two target sources describe the same record at the same
+location in the identical level code. Their first argument is tested as
+an initialization flag. Updating that parameter type preserves the two
+accepted target object hashes.
+
+The [second relay](../../src/levels/15_giant_clank_metalis/LEVEL_15_119B88.c) calls a separate 15,200-byte
+initializer from the original constructor tables in both modules. Both
+versions of that target have identical bytes and closed control flow.
+The relay reproduces every linked byte in both modules.
+
+The [graphics state setter](../../nonmatching/levels/LEVEL_01_0A08C8.c)
+now links 40 bytes in Pokitaru with three differing words around
+the conditional branch and its store. The [display slot update](../../nonmatching/levels/LEVEL_01_003838.c)
+links 76 bytes with four differing words after recovering the float
+arguments and the post-call reload.

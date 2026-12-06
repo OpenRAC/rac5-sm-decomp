@@ -1,7 +1,8 @@
-/* USA LEVEL_01.REL:0x0A08C8, 40-byte candidate (14 November 2026).
- * Measured pinned: 9 differing words; first difference at 0x4.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x0A08C8, 40 bytes.
+ * Pinned GNU EE compiler and assembler with -fno-delayed-branch -fno-schedule-insns.
+ * 40 linked bytes, 3 differing words from +0x10.
+ * Keep the restored state word in the conditional branch's delay slot,
+ * with separate return paths and the nonzero case returning one.
  */
 typedef struct {
     int word;
@@ -12,7 +13,9 @@ extern Block D_0029C8C0;
 
 int func_0A08C8(int flag)
 {
+    int prior = D_0029C8C0.word;
     D_0029C8C0.flag = flag;
-    if (flag != 0)
+    D_0029C8C0.word = prior;
+    if (flag)
         return 1;
 }
