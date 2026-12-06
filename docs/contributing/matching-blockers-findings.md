@@ -5533,3 +5533,20 @@ the restore of the saved return address ahead of that store in RTL.
 The save slot is marked unchanging, and the register used for the store
 address is still restored after its last use.
 Twelve pinned control objects retain their SHA-256.
+
+
+### Positional sound mode update
+
+The [Quodrona sound mode update](../../src/levels/10_quodrona/LEVEL_10_19D558.c) reproduces 140
+linked bytes at its sole USA placement. It keeps both original calls,
+the configuration reference and the 14 original callers.
+
+The return paths and argument values already matched. The six differing
+words came from three integer argument clears following the next float
+loads. The MIPS RTL reorganization schedules each independent clear
+ahead of that load. It checks the load's base register and preserves
+the existing call ABI and delay-slot rules.
+
+Twelve pinned control objects retain their SHA-256. The same new route
+changes the unrelated 161D38 probe from six to twelve differing words.
+The route is selected for the Quodrona sound source.

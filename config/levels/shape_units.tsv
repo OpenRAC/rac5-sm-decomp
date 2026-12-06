@@ -2799,7 +2799,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_19D2F0	function	284	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_19D2F0.c		
 10_quodrona	LEVEL_10_19D410	function	16	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_19D410.c		
 10_quodrona	LEVEL_10_19D468	function	236	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_19D468.c		
-10_quodrona	LEVEL_10_19D558	function	140	1	0	1	0	1			
+10_quodrona	LEVEL_10_19D558	function	140	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_19D558.c		
 10_quodrona	LEVEL_10_19D5E8	function	4604	1	0	1	0	1			
 10_quodrona	LEVEL_10_19E7E8	function	736	1	0	1	0	1			
 10_quodrona	LEVEL_10_19EAC8	function	592	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_19EAC8.c		

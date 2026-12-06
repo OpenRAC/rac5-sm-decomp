@@ -1,0 +1,67 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9210,6 +9210,54 @@
+    Do a final pass over the function, just before delayed branch
+    scheduling.  */
+ 
++/* Keep a floating argument load paired with the independently cleared
++   integer argument.  A clear can move across one subsequent, nonvolatile
++   load without changing its address or touching its floating result.  */
++static void
++mips_ee_schedule_mixed_arguments (insns)
++     rtx insns;
++{
++  rtx insn, next, last_load = 0;
++  for (insn = insns; insn; insn = next)
++    {
++      rtx clear, reg, previous, load, fp, mem, addr;
++      next = NEXT_INSN (insn);
++      if (GET_CODE (insn) != INSN)
++        continue;
++      clear = single_set (insn);
++      if (!clear || SET_SRC (clear) != const0_rtx)
++        continue;
++      reg = SET_DEST (clear);
++      if (GET_CODE (reg) != REG || GET_MODE (reg) != SImode
++          || REGNO (reg) >= 32 || ! FUNCTION_ARG_REGNO_P (REGNO (reg)))
++        continue;
++      previous = prev_nonnote_insn (insn);
++      if (!previous || previous == last_load || GET_CODE (previous) != INSN)
++        continue;
++      load = single_set (previous);
++      if (!load)
++        continue;
++      fp = SET_DEST (load);
++      mem = SET_SRC (load);
++      if (GET_CODE (fp) != REG || GET_MODE (fp) != SFmode
++          || REGNO (fp) <= FP_ARG_FIRST || ! FUNCTION_ARG_REGNO_P (REGNO (fp))
++          || GET_CODE (mem) != MEM || MEM_VOLATILE_P (mem))
++        continue;
++      addr = XEXP (mem, 0);
++      if (GET_CODE (addr) == PLUS)
++        {
++          if (GET_CODE (XEXP (addr, 1)) != CONST_INT)
++            continue;
++          addr = XEXP (addr, 0);
++        }
++      if (GET_CODE (addr) == REG && REGNO (addr) != REGNO (reg))
++        {
++          reorder_insns (insn, insn, PREV_INSN (previous));
++          last_load = previous;
++        }
++    }
++}
++
+ void
+ machine_dependent_reorg (first)
+      rtx first;
+@@ -9217,6 +9265,9 @@
+   int insns_len, max_internal_pool_size, pool_size, addr;
+   rtx insn;
+   struct constant *constants;
++
++  if (TARGET_MIPS5900)
++    mips_ee_schedule_mixed_arguments (first);
+ 
+   /* ASTRA P54: no mips_r5900_lengthen_loops here; Ps2EeAs pads short
+      loops when it assembles them, and padding them twice is wrong.  */
