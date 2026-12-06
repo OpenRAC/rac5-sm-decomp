@@ -1,0 +1,88 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8809,6 +8809,75 @@
+    Do a final pass over the function, just before delayed branch
+    scheduling.  */
+
++/* Preserve the independent static object base of a word field loaded
++   into the first argument immediately before a call. Only change a
++   hard scratch register whose sole use before the call is that load. */
++static void
++mips_ee_split_call_field_address (first)
++     rtx first;
++{
++  rtx insn;
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx set, mem, addr, base, expr, plus, sym, disp;
++      rtx call, call_expr, high, hset, src, next_addr;
++      if (GET_CODE (insn) != INSN)
++        continue;
++      set = single_set (insn);
++      if (!set || GET_CODE (SET_DEST (set)) != REG
++          || REGNO (SET_DEST (set)) != GP_ARG_FIRST)
++        continue;
++      mem = SET_SRC (set);
++      if (GET_CODE (mem) != MEM || GET_MODE (mem) != SImode
++          || MEM_VOLATILE_P (mem))
++        continue;
++      addr = XEXP (mem, 0);
++      if (GET_CODE (addr) != LO_SUM)
++        continue;
++      base = XEXP (addr, 0);
++      expr = XEXP (addr, 1);
++      if (GET_CODE (base) != REG || REGNO (base) != GP_RETURN
++          || GET_CODE (expr) != CONST)
++        continue;
++      plus = XEXP (expr, 0);
++      if (GET_CODE (plus) != PLUS)
++        continue;
++      sym = XEXP (plus, 0);
++      disp = XEXP (plus, 1);
++      if (GET_CODE (sym) != SYMBOL_REF || SYMBOL_REF_FLAG (sym)
++          || GET_CODE (disp) != CONST_INT || INTVAL (disp) <= 0
++          || INTVAL (disp) >= 32768 || INTVAL (disp) % 4 != 0)
++        continue;
++      call = next_nonnote_insn (insn);
++      if (!call || GET_CODE (call) != CALL_INSN
++          || reg_mentioned_p (base, CALL_INSN_FUNCTION_USAGE (call)))
++        continue;
++      call_expr = PATTERN (call);
++      if (GET_CODE (call_expr) == PARALLEL)
++        call_expr = XVECEXP (call_expr, 0, 0);
++      if (GET_CODE (call_expr) == SET)
++        call_expr = SET_SRC (call_expr);
++      if (GET_CODE (call_expr) != CALL || GET_CODE (XEXP (call_expr, 0)) != MEM
++          || GET_CODE (XEXP (XEXP (call_expr, 0), 0)) != SYMBOL_REF)
++        continue;
++      high = prev_nonnote_insn (insn);
++      if (!high || GET_CODE (high) != INSN)
++        continue;
++      hset = single_set (high);
++      if (!hset || !rtx_equal_p (SET_DEST (hset), base))
++        continue;
++      src = SET_SRC (hset);
++      if (GET_CODE (src) != HIGH || !rtx_equal_p (XEXP (src, 0), expr))
++        continue;
++      next_addr = gen_rtx (PLUS, Pmode, base, disp);
++      validate_change (high, &SET_SRC (hset), gen_rtx (HIGH, Pmode, sym), 1);
++      validate_change (insn, &SET_SRC (set), change_address (mem, SImode, next_addr), 1);
++      if (apply_change_group ())
++        emit_insn_before (gen_rtx (SET, VOIDmode, base,
++                                   gen_rtx (LO_SUM, Pmode, base, sym)), insn);
++    }
++}
++
+ void
+ machine_dependent_reorg (first)
+      rtx first;
+@@ -8816,6 +8885,9 @@
+   int insns_len, max_internal_pool_size, pool_size, addr;
+   rtx insn;
+   struct constant *constants;
++
++  if (TARGET_MIPS5900)
++    mips_ee_split_call_field_address (first);
+
+   if (TARGET_MIPS5900)
+     mips_r5900_lengthen_loops (first);

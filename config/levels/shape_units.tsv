@@ -4423,7 +4423,7 @@ shared	FRONTEND_000330	function	32	490	490	490	490	20	src/levels/frontend/FRONTE
 shared	FRONTEND_000350	function	160	1	1	1	1	20	src/levels/frontend/FRONTEND_000350.c		
 shared	FRONTEND_0003F0	function	36	1	1	1	1	20	src/levels/frontend/FRONTEND_0003F0.c		
 shared	FRONTEND_000418	function	92	1	1	1	1	20	src/levels/frontend/FRONTEND_000418.c		
-shared	FRONTEND_000478	function	88	1	0	1	0	20			
+shared	FRONTEND_000478	function	88	1	1	1	1	20	src/levels/frontend/FRONTEND_000478.c		
 shared	FRONTEND_0004D0	fragment	4	2	0	0	0	20			
 shared	FRONTEND_0004D8	function	44	1	1	1	1	20	src/levels/frontend/FRONTEND_0004D8.c		
 shared	FRONTEND_000508	function	528	1	0	1	0	20			
