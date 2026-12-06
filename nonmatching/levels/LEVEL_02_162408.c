@@ -1,4 +1,4 @@
-/* Rykan V, gnu-ee-trial-divpad: 864/916 bytes, first difference +0x0.
+/* Ryllus, gnu-ee-trial-divpad: 864/916 bytes, first difference +0x0.
  * Recover the original stack locals used across the collision and orientation calls.
  */
 

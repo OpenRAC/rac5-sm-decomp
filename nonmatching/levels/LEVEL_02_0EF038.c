@@ -1,4 +1,4 @@
-/* Project the Rykan V pulsing sprite and fill its two render vertices.
+/* Project the Ryllus pulsing sprite and fill its two render vertices.
  *
  * The qualified divide-padding route emits 1788 bytes for the 1860-byte
  * USA body. The first difference is +0x00. Reopen by reviewing the projection

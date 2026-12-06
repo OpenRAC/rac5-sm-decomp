@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 1164/1188 bytes, first difference +0x4.
+/* Ryllus, pinned: 1164/1188 bytes, first difference +0x4.
  * Recover the direction, spring and grid bounds lifetimes and keep the reciprocal ahead of the first distance guard.
  */
 

@@ -3,7 +3,7 @@
  * Forwards the flag word and selected record field. Keep this binding
  * provisional while reviewing the accepted LEVEL_02:0x0CA3B8 source role.
  */
-/* Placement adaptation of src/levels/02_rykan_v/LEVEL_02_0CA3B8.c. */
+/* Placement adaptation of src/levels/02_ryllus/LEVEL_02_0CA3B8.c. */
 struct Obj;
 struct vec;
 

@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 912/976 bytes, first difference +0x0.
+/* Ryllus, pinned: 912/976 bytes, first difference +0x0.
  * Recover the transform and effect-update lifetime across both joints and verify the mixed particle-dispatch ABI on all placements.
  */
 

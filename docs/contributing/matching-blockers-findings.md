@@ -330,11 +330,11 @@ campaign on 28 November 2026 (PR stacked on #317).
 form: `p = a2 ? (void *)a2 : (void *)buf;` emits `movn $a0,$a2,$a2`, and
 `if (a2 != 0) p = a2;` also works. Reopen the families recorded then with that form.
 
-On 2 December 2026, two distinct Rykan V position predicates passed the pinned USA level gate.
-The [reference-position predicate](../../src/levels/02_rykan_v/LEVEL_02_1627A0.c) uses the
+On 2 December 2026, two distinct Ryllus position predicates passed the pinned USA level gate.
+The [reference-position predicate](../../src/levels/02_ryllus/LEVEL_02_1627A0.c) uses the
 accepted four-float position getter and subtracts three components before testing height and
 planar distance. Its 188-byte body ends at `0x16285C`, before a zero alignment word. The
-[linked-target predicate](../../src/levels/02_rykan_v/LEVEL_02_1B7D68.c) passes a region pointer
+[linked-target predicate](../../src/levels/02_ryllus/LEVEL_02_1B7D68.c) passes a region pointer
 and a four-float stack position to the local probe. An explicit low-byte test of the null-and-flag
 predicate reproduces the narrowing that differed in the earlier retained source. Its 200-byte
 body ends at `0x1B7E30`. The accepted `0x1D5660` control uses a different state link and distance
@@ -562,7 +562,7 @@ original instructions under the pinned profile.
 
 #### USA pickup focus setup
 
-The 44-byte setup callback appears in the Pokitaru, Rykan V and Dayni
+The 44-byte setup callback appears in the Pokitaru, Ryllus and Dayni
 Moon pickup records. Its relocated entry follows the accepted neighboring
 pickup callback at the same record offset in all three modules. It records
 the active focus and builds the draw packet from the same texture word
@@ -1077,7 +1077,7 @@ The Pokitaru state transition stores the linked object before passing two
 byte-valued states. The StoneIdol cleanup preserves its own slot fields and
 named `memset` site. The multiplayer countdown keeps
 the original two player indices. The attachment callback keeps its original
-joint, state test and removal slot. The Rykan V effect keeps its one-shot
+joint, state test and removal slot. The Ryllus effect keeps its one-shot
 latch and the same draw-context ABI across the renderer control sources.
 The Giant Clank particle cache retains the original packed key and callback.
 The Mirror event uses its fixed divisor and
@@ -1118,7 +1118,7 @@ The MedicBot queries use the original point buffer, and the StoneIdol
 target search retains its seven entries and return contract. The
 multiplayer ElectroSoldier teardown updates its own registration counter.
 
-The Rykan V movie callback retains the original message mode, result
+The Ryllus movie callback retains the original message mode, result
 test, and completion context. The twenty movie control variants share the
 same normalized source after the declaration review. The two quaternion
 callbacks retain their separate class and state-angle producers and the
@@ -1219,7 +1219,7 @@ callers establish each placement-local target.
 Six sound-related bodies reproduce at six separate placements. Their
 original call sites, registrations and stored presets establish the two
 multiplayer updates, the multiplayer and Medical Outpost callbacks, and
-the distinct Kalidon Mungo and Rykan V FloatingCamera setup functions.
+the distinct Kalidon Mungo and Ryllus FloatingCamera setup functions.
 The latter two load different presets through the same verified pointer
 contract. The named sound lookup and original callback argument slots
 are preserved. Accepted caller objects remain byte-identical across the
@@ -1973,9 +1973,9 @@ The following USA candidate bodies are raw-identical across the listed numbered 
 | [`LEVEL_09:0x1A01B0`](../../src/levels/09_inside_clank/LEVEL_09_1A01B0.c) (accepted 9 November 2026) | 44 B | 1 | pinned: 44 B, first difference +8 | Recover the early-return branch and second-child preload schedule. |
 | [`LEVEL_09:0x1A0718`](../../src/levels/09_inside_clank/LEVEL_09_1A0718.c) (accepted 26 November 2026) | 44 B | 1 | pinned: 44 B, first difference +2 | Recover the three-condition boolean accumulator and state-compare register lifetimes. |
 | [`LEVEL_18:0x17A768`](../../src/levels/18_multiplayer_03/LEVEL_18_17A768.c) (accepted 9 November 2026) | 44 B | 1 | pinned: 44 B, first difference +8 | Recover the early-return branch and second-child preload schedule. |
-| [`LEVEL_02:0x166B00`](../../src/levels/02_rykan_v/LEVEL_02_166B00.c) (accepted 9 November 2026) | 40 B | 1 | pinned: 40 B, first difference +2 | Recover the byte-counter load, clear store and limit-pointer register order. |
-| [`LEVEL_02:0x1A3510`](../../src/levels/02_rykan_v/LEVEL_02_1A3510.c) (accepted 9 November 2026) | 40 B | 1 | pinned: 40 B, first difference +2 | Recover the byte-counter load, clear store and limit-pointer register order. |
-| [`LEVEL_02:0x1D9670`](../../src/levels/02_rykan_v/LEVEL_02_1D9670.c) (accepted 9 November 2026) | 40 B | 1 | pinned: 36 B, first difference +2 | Recover the indexed record's separate +4 subrecord address and output-register lifetime. |
+| [`LEVEL_02:0x166B00`](../../src/levels/02_ryllus/LEVEL_02_166B00.c) (accepted 9 November 2026) | 40 B | 1 | pinned: 40 B, first difference +2 | Recover the byte-counter load, clear store and limit-pointer register order. |
+| [`LEVEL_02:0x1A3510`](../../src/levels/02_ryllus/LEVEL_02_1A3510.c) (accepted 9 November 2026) | 40 B | 1 | pinned: 40 B, first difference +2 | Recover the byte-counter load, clear store and limit-pointer register order. |
+| [`LEVEL_02:0x1D9670`](../../src/levels/02_ryllus/LEVEL_02_1D9670.c) (accepted 9 November 2026) | 40 B | 1 | pinned: 36 B, first difference +2 | Recover the indexed record's separate +4 subrecord address and output-register lifetime. |
 | [`LEVEL_16:0x1599E8`](../../src/levels/16_multiplayer_01/LEVEL_16_1599E8.c) (accepted 9 November 2026) | 40 B | 1 | pinned: 32 B, first difference +2 | Recover the two independent stride calculations; the compiler shortens the conditional stride. |
 | [`LEVEL_16:0x177F60`](../../src/levels/16_multiplayer_01/LEVEL_16_177F60.c) (accepted 9 November 2026) | 40 B | 1 | pinned: 40 B, first difference +2 | Recover the byte-counter load, clear store and limit-pointer register order. |
 
@@ -2112,7 +2112,7 @@ without match credit:
   routes did not restore it. Reopen with evidence for the original value
   lifetime or a qualified compiler route.
 - Two call wrappers (for example,
-  [`LEVEL_02:0x03FBD0`](../../src/levels/02_rykan_v/LEVEL_02_03FBD0.c) (accepted 9 November 2026)) link the
+  [`LEVEL_02:0x03FBD0`](../../src/levels/02_ryllus/LEVEL_02_03FBD0.c) (accepted 9 November 2026)) link the
   correct 40 bytes but first differ at byte 8. The compiler swaps a parameter
   move with local-address setup. Reopen with a natural source form or a
   qualified compiler route that preserves the retail order.
@@ -2236,7 +2236,7 @@ passes. Eleven other sites retain useful C without match credit:
   than in its delay slot. Typed records and natural store orders did not
   restore it.
 - One nested-condition wrapper,
-  [`LEVEL_02:0x16F9F8`](../../src/levels/02_rykan_v/LEVEL_02_16F9F8.c) (accepted 9 November 2026), links 48
+  [`LEVEL_02:0x16F9F8`](../../src/levels/02_ryllus/LEVEL_02_16F9F8.c) (accepted 9 November 2026), links 48
   bytes but first differs at byte 14 in the condition register. A direct
   expression and five qualified `cc1` routes did not select the retail
   register. Reopen these families with source-value lifetime or a qualified
@@ -2280,7 +2280,7 @@ without match credit:
   five qualified `cc1` routes omit it. Reopen with a qualified, narrowly
   tested compiler or assembler scheduling remedy.
 - One float-and-call body,
-  [`LEVEL_02:0x001410`](../../src/levels/02_rykan_v/CAMERA_SetFov__Ff_LEVEL_02.c) (accepted 9 November 2026), links 44
+  [`LEVEL_02:0x001410`](../../src/levels/02_ryllus/CAMERA_SetFov__Ff_LEVEL_02.c) (accepted 9 November 2026), links 44
   bytes against 48 retail bytes and first differs at byte 12. Retail copies
   the input float before its first call and stores that copy in the call's
   delay slot. Reopen with source-value lifetime or qualified compiler
@@ -2312,7 +2312,7 @@ match credit:
   link 48 against 52 bytes and first differ at byte 8. The compiler
   folds a pointer-null guard, including with an inline C helper.
 - Five four-entry table clears (for example,
-  [LEVEL_02:0x028F80](../../src/levels/02_rykan_v/LEVEL_02_028F80.c) (accepted 9 November 2026))
+  [LEVEL_02:0x028F80](../../src/levels/02_ryllus/LEVEL_02_028F80.c) (accepted 9 November 2026))
   link 52 bytes but first differ at byte 8 because the global base
   and field offset combine and loop registers change.
 - Two masked global setters (for example,
@@ -2425,7 +2425,7 @@ exact placements from 238 C sources (15,744 placement bytes, 15,232
 distinct-source bytes). Eight placements reuse the same C after an
 independent exact link. The complete 21-module USA gate passes. Natural
 loop forms recovered the [array initializer](../../src/levels/01_pokitaru/LEVEL_01_02A118.c)
-and the [table search](../../src/levels/02_rykan_v/LEVEL_02_027F08.c); correcting
+and the [table search](../../src/levels/02_ryllus/LEVEL_02_027F08.c); correcting
 the declared width of `g_bRenderPlayerShadow` recovered five more
 placements. Another 230 complete candidate bodies retain measured C in
 `nonmatching/`, with their first difference and reopening condition in
@@ -2520,7 +2520,7 @@ five other qualified `cc1` routes did not match. Reopen with evidenced value
 lifetimes or a narrowly qualified compiler remedy.
 
 Four pointer-condition bodies remain nonmatching (for example,
-[`LEVEL_02:0x1D2090`](../../src/levels/02_rykan_v/LEVEL_02_1D2090.c) (accepted 14 November 2026)). The retained
+[`LEVEL_02:0x1D2090`](../../src/levels/02_ryllus/LEVEL_02_1D2090.c) (accepted 14 November 2026)). The retained
 pinned C object has the correct 36-byte length but first differs at byte 2
 in the global-pointer and result registers. Nested conditionals, ternary and
 pointer-return forms did not select the retail registers; five other
@@ -2936,7 +2936,7 @@ evidence adds:
 
 Forty-eight representative pure-C attempts for selected bodies of at most 200 bytes were recompiled and linked at their stated USA sites. All 48 remain nonmatching; their forms account for 414 individually measured nonmatching placements, with no C match credit. Twenty-two representatives link at the retail length, twenty are shorter, and six are longer. A matching length or relocation-masked shape does not extend a measurement to untested placements. The useful sources are retained under `nonmatching/levels/` with their first differences and reopening conditions.
 
-- **Register lifetimes and call ABI.** The [frontend table lookup](../../src/levels/frontend/FRONTEND_01F1A0.c) (accepted 10 November 2026) links 104/104 bytes but swaps two temporary registers from byte 62; its caller's second-argument type also needs review. The [global fade selector](../../src/levels/02_rykan_v/LEVEL_02_069E68.c) (accepted 22 November 2026) links 148/152 bytes and changes the branch at byte 8 because the global pointer and stack bound have different lifetimes. The [global state initializer](../../src/levels/01_pokitaru/LEVEL_01_035988.c) (accepted 14 November 2026) links 100/104 bytes and first differs at byte 2 in its base-register allocation.
+- **Register lifetimes and call ABI.** The [frontend table lookup](../../src/levels/frontend/FRONTEND_01F1A0.c) (accepted 10 November 2026) links 104/104 bytes but swaps two temporary registers from byte 62; its caller's second-argument type also needs review. The [global fade selector](../../src/levels/02_ryllus/LEVEL_02_069E68.c) (accepted 22 November 2026) links 148/152 bytes and changes the branch at byte 8 because the global pointer and stack bound have different lifetimes. The [global state initializer](../../src/levels/01_pokitaru/LEVEL_01_035988.c) (accepted 14 November 2026) links 100/104 bytes and first differs at byte 2 in its base-register allocation.
 - **Control flow, delay slots and returns.** The [byte-store helper](../../src/levels/01_pokitaru/LEVEL_01_133FE8.c) (accepted 9 November 2026) links 132/132 bytes but lacks the retail callee-argument move in the call delay slot at byte 52. The [copy wrapper](../../src/levels/01_pokitaru/LEVEL_01_1EBBD0.c) (accepted 9 November 2026) uses the qualified `sdk991111` profile and preserves the named `memcpy` import, yet links 120/124 bytes: after an exact 92-byte prefix it emits a tail jump instead of the retail call and return. The [signed clamp](../../src/levels/01_pokitaru/LEVEL_01_0B9D20.c) (accepted 22 November 2026) links 140/140 bytes but selects a shift where retail uses a signed comparison at byte 92.
 - **Layout, aliasing and store order.** The [twelve-byte record copy](../../src/levels/shared/FRONTEND_015E68.c) (accepted 9 November 2026) links 144/140 bytes and differs from entry, leaving its alignment and copy-before-guard ABI open. The [rotation matrix](../../src/levels/shared/LEVEL_01_123F10.c) (accepted 14 November 2026) links 144/144 bytes but first changes the sine/cosine store and float-register schedule at byte 16. The [float-state initializer](../../src/levels/01_pokitaru/LEVEL_01_0589C0.c) (accepted 9 November 2026) links 192/196 bytes; constant loading and field-store order diverge from byte 13.
 - **Integer width and lowering.** The [packed 64-bit field return](../../src/levels/01_pokitaru/LEVEL_01_03B368.c) (accepted 11 November 2026) reproduces the initial unaligned load/copy but links 44/72 bytes; the remaining stack-word reconstruction and masks require a faithful source form. The [partial-product multiplication](../../src/levels/shared/__muldi3_shared.c) (accepted 26 November 2026) has the correct 96-byte length but differs at entry in multiplier and register order. The [upper-coordinate helper](../../src/levels/01_pokitaru/LEVEL_01_0AD0C0.c) (accepted 14 November 2026) links 132/132 bytes and first differs at byte 26 in the operand order of two additions; preserve the original upper-Y calculation when reopening it.
@@ -2948,14 +2948,14 @@ The 132-byte [resource-selection body](../../src/levels/01_pokitaru/LEVEL_01_089
 
 In the reviewed USA selection, 45 representative pure-C attempts still differ from retail after isolated links. Their handoffs record 460 nonmatching placements; 18 representatives link at the retail length, 19 shorter and eight longer. These are measured source leads, not C match credit, and a masked form does not extend one representative's result to untested sites.
 
-- **Register lifetimes, branches and calls (earlier measurements).** The [tag parser](../../src/levels/shared/CORE/Lightweight/LW_Model/LEVEL_01_034678.c) (accepted 27 November 2026) links 112/112 bytes but first changes constant placement at +17; the [global scan](../../src/levels/02_rykan_v/LEVEL_02_07B648.c) (accepted 9 November 2026) links 72/80 bytes and loses the base copy and guarded load schedule at +18. The [previous-field call](../../src/levels/01_pokitaru/LEVEL_01_062DB8.c) (accepted 27 November 2026) links 148/148 bytes but differs at +52: recover its argument preparation without adding a parameter that contradicts the callee ABI. The [stack-argument forwarding body](../../src/levels/02_rykan_v/LEVEL_02_03AD20.c) (accepted 26 November 2026) earlier linked 60/68 bytes. The tag parser, previous-field call and stack-argument forwarding body now reproduce their complete retail extents after the 26 November source and prototype corrections; the global scan records an older result.
+- **Register lifetimes, branches and calls (earlier measurements).** The [tag parser](../../src/levels/shared/CORE/Lightweight/LW_Model/LEVEL_01_034678.c) (accepted 27 November 2026) links 112/112 bytes but first changes constant placement at +17; the [global scan](../../src/levels/02_ryllus/LEVEL_02_07B648.c) (accepted 9 November 2026) links 72/80 bytes and loses the base copy and guarded load schedule at +18. The [previous-field call](../../src/levels/01_pokitaru/LEVEL_01_062DB8.c) (accepted 27 November 2026) links 148/148 bytes but differs at +52: recover its argument preparation without adding a parameter that contradicts the callee ABI. The [stack-argument forwarding body](../../src/levels/02_ryllus/LEVEL_02_03AD20.c) (accepted 26 November 2026) earlier linked 60/68 bytes. The tag parser, previous-field call and stack-argument forwarding body now reproduce their complete retail extents after the 26 November source and prototype corrections; the global scan records an older result.
 - **Floating-point scheduling and assembler scope.** The [matrix product](../../nonmatching/levels/LEVEL_02_12EDC0.c) links 196/196 bytes but assigns the first float registers differently from +2; recover live ranges under a qualified compiler route. The [two-division body](../../nonmatching/levels/LEVEL_02_03B090.c) links 56/52 bytes: retail needs two latency words before its first division and one before its second, while the available division-padding route adds two to both. A route change needs per-source qualification and regression controls.
-- **Integer width, address expressions and defined behavior.** The [aligned-address helper](../../src/levels/shared/LEVEL_01_058738.c) (accepted 9 November 2026) links 60/60 bytes but first differs at +15 because retail uses aligned-address OR semantics rather than addition. The [64-bit mask builder](../../src/levels/shared/LEVEL_01_03C0E8.c) (accepted 26 November 2026) links 56/52 bytes and needs the original constant expansion. The [72-byte shift helper](../../src/levels/02_rykan_v/LEVEL_02_028C90.c) (accepted 9 November 2026) retains defined C and links 76 bytes, first differing at +48; its privately exact unmasked shift needs a proof that every applicable value is below 32, or a qualified route that matches from defined C.
-- **Partial masked forms.** The [124-byte output helper](../../src/levels/02_rykan_v/LEVEL_02_05E888.c) (accepted 9 November 2026) has 12 nonmatching placements (132/124 bytes, first difference +60) alongside seven separately exact placements. Recover its stack loads and call behavior for the per-module output stub; do not promote the remaining 12 by masked similarity.
+- **Integer width, address expressions and defined behavior.** The [aligned-address helper](../../src/levels/shared/LEVEL_01_058738.c) (accepted 9 November 2026) links 60/60 bytes but first differs at +15 because retail uses aligned-address OR semantics rather than addition. The [64-bit mask builder](../../src/levels/shared/LEVEL_01_03C0E8.c) (accepted 26 November 2026) links 56/52 bytes and needs the original constant expansion. The [72-byte shift helper](../../src/levels/02_ryllus/LEVEL_02_028C90.c) (accepted 9 November 2026) retains defined C and links 76 bytes, first differing at +48; its privately exact unmasked shift needs a proof that every applicable value is below 32, or a qualified route that matches from defined C.
+- **Partial masked forms.** The [124-byte output helper](../../src/levels/02_ryllus/LEVEL_02_05E888.c) (accepted 9 November 2026) has 12 nonmatching placements (132/124 bytes, first difference +60) alongside seven separately exact placements. Recover its stack loads and call behavior for the per-module output stub; do not promote the remaining 12 by masked similarity.
 - **Semantic holds.** The earlier 132-byte resource-selection shift at LEVEL_01.REL:0x089B60 described above remains uncredited without an input-range proof. The [124-byte byte conversion](../../src/levels/shared/LEVEL_01_132280.c) (accepted 9 November 2026) links 116/124 bytes without a redundant zero guard; the privately exact guarded C is held because that guard is unreachable after the lowercase-range test. Reopen only with credible source-level evidence for the guard or a natural defined C match. At the previous snapshot, the 68-byte setter at `LEVEL_02.REL:0x07BCA0` was locally exact but uncredited because accepted callers declared a zero-argument prototype; the measured resolution below supersedes that hold.
 
 **Resolved: 68-byte setter/getter ABI chain (USA).** The 68-byte
-[setter](../../src/levels/02_rykan_v/LEVEL_02_07BCA0.c) passes its object key to an
+[setter](../../src/levels/02_ryllus/LEVEL_02_07BCA0.c) passes its object key to an
 80-byte getter and writes the selected value. A complete accepted-C callgraph
 review found 322 direct edges through this chain. Correcting the declarations
 in 153 accepted C sources preserved their object hashes at 160 placements;
@@ -2970,12 +2970,12 @@ runtime validation, PAL matches, or a game-wide function denominator.
 
 In this reviewed USA selection, 42 representative pure-C attempts still differ from retail at 669 individually tested placements; none of those placements earns C match credit. Seventeen representatives link at the retail length, 23 shorter and two longer. Across all 1,229 selected sites, 489 have accepted C, 669 are measured nonmatches, and 71 remain semantic holds; none is untested. A matching length or masked form does not prove source identity.
 
-- **Register and loop lifetimes.** The [signed bit extractor](../../src/levels/02_rykan_v/LEVEL_02_03BE70.c) (accepted 26 November 2026) links 88/92 bytes, first difference +36: recover the separate result-register transfer. The [record linker](../../src/levels/shared/ENGINE/par/LEVEL_01_098018.c) (accepted 9 November 2026) links 92/92 bytes, first difference +10: recover its first-pointer register and source multiplication, and establish the count-zero domain before promoting a replacement.
+- **Register and loop lifetimes.** The [signed bit extractor](../../src/levels/02_ryllus/LEVEL_02_03BE70.c) (accepted 26 November 2026) links 88/92 bytes, first difference +36: recover the separate result-register transfer. The [record linker](../../src/levels/shared/ENGINE/par/LEVEL_01_098018.c) (accepted 9 November 2026) links 92/92 bytes, first difference +10: recover its first-pointer register and source multiplication, and establish the count-zero domain before promoting a replacement.
 - **Floating-point allocation.** The [weighted-coordinate body](../../nonmatching/levels/LEVEL_02_121690.c) links 160/160 bytes but differs from entry in the absolute-value and accumulator FPR schedule. The [three-product update](../../src/levels/shared/LEVEL_01_055C38.c) (accepted 9 November 2026) links 92/96 bytes, first difference +4 in its stack spills. Reopen these with measured live ranges or a qualified per-source compiler route, preserving the original arithmetic order.
-- **Calls and return flow.** The [two-argument caller](../../src/levels/01_pokitaru/LEVEL_01_1B63C8.c) (accepted 9 November 2026) links 116/116 bytes, first difference +42, while its accepted callee still declares one argument; reconcile both sides of that ABI before credit. The [guarded getter](../../src/levels/02_rykan_v/LEVEL_02_07AA10.c) (accepted 26 November 2026) links 92/96 bytes, first difference +28: retain its pointer-key contract while restoring the boolean temporary and branch schedule.
-- **Defined operations and unexplained frames.** The [byte-indexed bit update](../../src/levels/02_rykan_v/LEVEL_02_027CB8.c) (accepted 9 November 2026) links 80/84 bytes, first difference +2; an explicit low-five-bit shift mask is needed for defined behavior over all byte values. The [global division body](../../nonmatching/levels/LEVEL_02_09DB78.c) links 104/88 bytes, first difference +4; establish a nonzero divisor invariant or defined divide-zero behavior before promotion. The [empty body](../../src/levels/shared/LEVEL_01_049780.c) (accepted 9 November 2026) links 8/12 bytes from plain C, first difference +0; explain the retail transient frame rather than adding dead or volatile locals for bytes.
+- **Calls and return flow.** The [two-argument caller](../../src/levels/01_pokitaru/LEVEL_01_1B63C8.c) (accepted 9 November 2026) links 116/116 bytes, first difference +42, while its accepted callee still declares one argument; reconcile both sides of that ABI before credit. The [guarded getter](../../src/levels/02_ryllus/LEVEL_02_07AA10.c) (accepted 26 November 2026) links 92/96 bytes, first difference +28: retain its pointer-key contract while restoring the boolean temporary and branch schedule.
+- **Defined operations and unexplained frames.** The [byte-indexed bit update](../../src/levels/02_ryllus/LEVEL_02_027CB8.c) (accepted 9 November 2026) links 80/84 bytes, first difference +2; an explicit low-five-bit shift mask is needed for defined behavior over all byte values. The [global division body](../../nonmatching/levels/LEVEL_02_09DB78.c) links 104/88 bytes, first difference +4; establish a nonzero divisor invariant or defined divide-zero behavior before promotion. The [empty body](../../src/levels/shared/LEVEL_01_049780.c) (accepted 9 November 2026) links 8/12 bytes from plain C, first difference +0; explain the retail transient frame rather than adding dead or volatile locals for bytes.
 
-**Semantic holds, separately uncredited.** Five defined C witnesses are retained separately under `nonmatching/levels/`: the [168-byte list walker](../../src/levels/01_pokitaru/LEVEL_01_154D58.c) (accepted 9 November 2026) needs a nonzero record-count invariant; the [136-byte float conversion](../../src/levels/01_pokitaru/LEVEL_01_06AD30.c) (accepted 9 November 2026) needs a finite, bounded input; and the [80-byte selector](../../src/levels/01_pokitaru/LEVEL_01_025098.c) (accepted 9 November 2026) needs a non-null callee result on all paths. The [76-byte wrapper](../../src/levels/01_pokitaru/LEVEL_01_16B020.c) (accepted 11 November 2026) and [72-byte wrapper](../../src/levels/01_pokitaru/LEVEL_01_144050.c) (accepted 10 November 2026) link byte-exact in isolation but remain uncredited because accepted callers use conflicting ABI declarations. The [80-byte return-code wrapper](../../src/levels/02_rykan_v/LEVEL_02_0DE010.c) (accepted 9 November 2026) and [72-byte four-call wrapper](../../src/levels/01_pokitaru/LEVEL_01_0B6EC0.c) (accepted 9 November 2026) use defined natural C that links 80/80 bytes (first difference +34) and 52/72 bytes (first difference +6), respectively; their privately exact XOR test and one-iteration loop have no independent source justification. None of these holds is C match credit. Reopen only with the stated range, ABI or source evidence and then repeat isolated links and the complete-program gate.
+**Semantic holds, separately uncredited.** Five defined C witnesses are retained separately under `nonmatching/levels/`: the [168-byte list walker](../../src/levels/01_pokitaru/LEVEL_01_154D58.c) (accepted 9 November 2026) needs a nonzero record-count invariant; the [136-byte float conversion](../../src/levels/01_pokitaru/LEVEL_01_06AD30.c) (accepted 9 November 2026) needs a finite, bounded input; and the [80-byte selector](../../src/levels/01_pokitaru/LEVEL_01_025098.c) (accepted 9 November 2026) needs a non-null callee result on all paths. The [76-byte wrapper](../../src/levels/01_pokitaru/LEVEL_01_16B020.c) (accepted 11 November 2026) and [72-byte wrapper](../../src/levels/01_pokitaru/LEVEL_01_144050.c) (accepted 10 November 2026) link byte-exact in isolation but remain uncredited because accepted callers use conflicting ABI declarations. The [80-byte return-code wrapper](../../src/levels/02_ryllus/LEVEL_02_0DE010.c) (accepted 9 November 2026) and [72-byte four-call wrapper](../../src/levels/01_pokitaru/LEVEL_01_0B6EC0.c) (accepted 9 November 2026) use defined natural C that links 80/80 bytes (first difference +34) and 52/72 bytes (first difference +6), respectively; their privately exact XOR test and one-iteration loop have no independent source justification. None of these holds is C match credit. Reopen only with the stated range, ABI or source evidence and then repeat isolated links and the complete-program gate.
 
 #### USA bounded bodies of 68–76 bytes (9 November 2026)
 
@@ -4193,23 +4193,23 @@ import sites with zero differences.
 
 The 2 December 2026 object callbacks cover eight distinct bodies and ten
 USA placements, totaling 4,020 unique compiled bytes. The Pokitaru Help
-Manager, Rykan V column, Medical Outpost platform and Challax controller
+Manager, Ryllus column, Medical Outpost platform and Challax controller
 use the object initializer slots in their relocated descriptors. Their
 factories consume the success result. The source preserves the order of
 reference fixups and the original failure paths.
 [Help Manager](../../src/levels/01_pokitaru/LEVEL_01_18AD90.c),
-[column](../../src/levels/02_rykan_v/LEVEL_02_1A0928.c),
+[column](../../src/levels/02_ryllus/LEVEL_02_1A0928.c),
 [platform](../../src/levels/05_medical_outpost/LEVEL_05_188988.c),
 [controller](../../src/levels/06_challax/LEVEL_06_17C570.c)
 
-The Rykan V event dispatcher supplies a live floating-point damage
+The Ryllus event dispatcher supplies a live floating-point damage
 argument after the six integer-class arguments. The default compiler
 differs in 17 entry words. The Kalidon update receives one object
 pointer, and the accepted audio helper corroborates its mixed-bank
 arguments. The default differs in three entry save words. The division-
 padding GNU EE route reproduces each complete body, including both named
 sine calls in the Kalidon update.
-[Rykan V event](../../src/levels/02_rykan_v/LEVEL_02_1B3B08.c),
+[Ryllus event](../../src/levels/02_ryllus/LEVEL_02_1B3B08.c),
 [Kalidon update](../../src/levels/03_kalidon/LEVEL_03_194EB8.c)
 
 Two distinct Giant Clank state-entry slots cover the alternate launch
@@ -4247,7 +4247,7 @@ extents before the call.
 [projection with scaled extents](../../src/levels/shared/LEVEL_01_11C068.c),
 [accepted caller](../../src/levels/01_pokitaru/LEVEL_01_11C280.c)
 
-The 348-byte Rykan V contact callback uses the verified positional-sound
+The 348-byte Ryllus contact callback uses the verified positional-sound
 preset pointer and voice-handle contract. The accepted positional-sound
 helper and preset fallback retain their pinned objects after updating
 their declarations. The 868-byte Giant Clank contact body uses the
@@ -4255,8 +4255,8 @@ compact transform and its callers inspect the low byte of the result.
 The unchanged source links 844 bytes under the default and GNU EE trial
 routes. The established division-padding route reproduces the complete body at both placements,
 including the two named square-root calls in each placement.
-[Rykan V callback](../../src/levels/02_rykan_v/LEVEL_02_0380B8.c),
-[positional-sound helper](../../src/levels/02_rykan_v/LEVEL_02_0872A0.c),
+[Ryllus callback](../../src/levels/02_ryllus/LEVEL_02_0380B8.c),
+[positional-sound helper](../../src/levels/02_ryllus/LEVEL_02_0872A0.c),
 [Giant Clank contact](../../src/levels/15_giant_clank_metalis/LEVEL_15_0D7930.c)
 
 The full pinned reconstruction reproduces all 21 USA modules.
@@ -4279,15 +4279,15 @@ The pinned route reproduces all 304 bytes at the corroborated placement.
 [Attack callback](../../src/levels/16_multiplayer_01/LEVEL_16_1390C8.c),
 [state selector](../../src/levels/16_multiplayer_01/LEVEL_16_139310.c)
 
-Three shorter routines use independently called, closed ranges. In Rykan V,
+Three shorter routines use independently called, closed ranges. In Ryllus,
 the angle-record wrapper passes the caller's leading matrix and the static
 three-component point through the accepted transform and record helpers.
 Updating the accepted caller's declaration keeps its object pinned. The other
-Rykan V routine initializes distinct motion and runtime records, using the
+Ryllus routine initializes distinct motion and runtime records, using the
 same direction constant that the accepted vector controls identify. In
 Challax, three callers supply the two effect fields to the accepted setter.
-[Angle-record wrapper](../../src/levels/02_rykan_v/LEVEL_02_0EEFF8.c),
-[motion initialization](../../src/levels/02_rykan_v/LEVEL_02_15F968.c),
+[Angle-record wrapper](../../src/levels/02_ryllus/LEVEL_02_0EEFF8.c),
+[motion initialization](../../src/levels/02_ryllus/LEVEL_02_15F968.c),
 [effect update](../../src/levels/06_challax/LEVEL_06_1827A0.c)
 
 The full pinned reconstruction reproduces all 21 USA modules.
@@ -4296,12 +4296,12 @@ The complete comparison checks 82,905 body placements and
 
 The reviewed scene routines have separate entries and corroborated
 callers across six USA modules. The Challax turret update walks its
-eight-entry list and preserves the two distance thresholds. The Rykan V
+eight-entry list and preserves the two distance thresholds. The Ryllus
 crate routine checks the absent-handle value before updating the
 16-bit part flags. The Dayni Moon matrix-state callback checks all
 three named imports at their original call sites.
 [Turret update](../../src/levels/06_challax/LEVEL_06_181FA0.c),
-[crate flags](../../src/levels/02_rykan_v/LEVEL_02_1BEC38.c),
+[crate flags](../../src/levels/02_ryllus/LEVEL_02_1BEC38.c),
 [matrix-state callback](../../src/levels/08_dayni_moon/LEVEL_08_1B3100.c)
 
 The linked-record transform receives the node and matrix from the
@@ -4794,7 +4794,7 @@ static address when their scheduling priorities tie.
 
 The class registry establishes the callback entries for
 [AgentsRocket](../../src/levels/01_pokitaru/LEVEL_01_141FB0.c),
-[Dart](../../src/levels/02_rykan_v/LEVEL_02_17A808.c) and
+[Dart](../../src/levels/02_ryllus/LEVEL_02_17A808.c) and
 [Flamethrower](../../src/levels/01_pokitaru/LEVEL_01_1724C8.c).
 Each entry has an independent function boundary, closed control flow and
 no external transfer into its interior. A search of the pinned modules
@@ -4830,7 +4830,7 @@ and link lifetimes. The retained form had ten differing instructions.
 
 The [multiplayer Hookshot activation callback](../../src/levels/16_multiplayer_01/LEVEL_16_1580A0.c)
 shares its initialization with the accepted
-[LEVEL_02 callback](../../src/levels/02_rykan_v/LEVEL_02_191B78.c).
+[LEVEL_02 callback](../../src/levels/02_ryllus/LEVEL_02_191B78.c).
 The multiplayer version also queries the three configuration bytes for the
 current slot and returns minus one when that slot disables the object. The
 relocated activation entry and the accepted implementations of the slot
@@ -4980,10 +4980,10 @@ A shared C body with per-module bindings reproduces all five 920-byte
 placements. With the same compiler output, GNU as expands the 64-bit flag
 mask differently. The pinned Ps2EeAs reproduces the five complete bodies.
 
-Two related C forms at Rykan V use the pinned compiler and GNU assembler:
-[the embedded collision grid node](../../src/levels/02_rykan_v/LEVEL_02_16A910.c) keeps its
+Two related C forms at Ryllus use the pinned compiler and GNU assembler:
+[the embedded collision grid node](../../src/levels/02_ryllus/LEVEL_02_16A910.c) keeps its
 back-link as a pointer to a link slot, and
-[the state-six dispatch](../../src/levels/02_rykan_v/LEVEL_02_1D4C30.c) forwards the other states
+[the state-six dispatch](../../src/levels/02_ryllus/LEVEL_02_1D4C30.c) forwards the other states
 after that branch. The independent scan found one placement of each and
 no boot duplicates.
 
@@ -5007,9 +5007,9 @@ profile reproduces the copied frame, class lookup and math imports at all
 four 812-byte placements. The search found no additional boot copy of
 either body.
 
-The [Rykan V ring placement](../../src/levels/02_rykan_v/LEVEL_02_16D728.c) checks the angular
+The [Ryllus ring placement](../../src/levels/02_ryllus/LEVEL_02_16D728.c) checks the angular
 separation and updates the chosen position. The placement check at
-[0346E8](../../src/levels/02_rykan_v/LEVEL_02_0346E8.c) returns its final
+[0346E8](../../src/levels/02_ryllus/LEVEL_02_0346E8.c) returns its final
 cell-test result in the retail program. Correcting the return type
 preserves its entire 68-byte body and permits the new caller to use the
 result. The ring placement is exact at its single 788-byte placement.
@@ -5560,7 +5560,7 @@ The route is selected for the Quodrona sound source.
 
 ### Boulder activation and the sound pointer
 
-The [Boulder activation callback](../../src/levels/02_rykan_v/LEVEL_02_161D38.c) initializes the
+The [Boulder activation callback](../../src/levels/02_ryllus/LEVEL_02_161D38.c) initializes the
 actor state, starts the positional sound when present and returns
 the activation result. The class registration and packed pointer
 identify the original USA entry.
@@ -5705,7 +5705,7 @@ already supplied by accepted callers. An early return for a null outer
 key and the separate child-exhaustion return reproduce all 148 bytes
 at sixty USA placements.
 
-The [distance predicate](../../src/levels/02_rykan_v/LEVEL_02_1654C0.c) compares the two flags
+The [distance predicate](../../src/levels/02_ryllus/LEVEL_02_1654C0.c) compares the two flags
 in the observed order. The per-source `-fno-expensive-optimizations`
 setting preserves the conditional returns, with 188 exact linked bytes
 at its three USA placements.
@@ -5713,7 +5713,7 @@ at its three USA placements.
 
 #### Record offset callback
 
-The [Rykan V callback](../../src/levels/02_rykan_v/LEVEL_02_162928.c) rebases the populated
+The [Ryllus callback](../../src/levels/02_ryllus/LEVEL_02_162928.c) rebases the populated
 record fields using the original local base address. An empty first
 field is left at zero and causes an immediate zero result. Keeping the
 check and adjustment together in an inline helper reproduces the
@@ -5813,7 +5813,7 @@ inside the call's delay slot. The per-source `gnu-ee-trial-call-field-base` rout
 the object address first and keeps the original field load in the slot.
 This reproduces all 88 bytes at each of the 21 USA placements and preserves
 each module's flag, descriptor and call bindings. The 24 accepted control
-objects from Rykan V retain their original SHA-256 under the trial.
+objects from Ryllus retain their original SHA-256 under the trial.
 
 ### Waiting for the asynchronous state change
 
@@ -5825,7 +5825,7 @@ Selecting a free argument register after delay-slot scheduling preserves
 the retail schedule. Applying the same choice earlier lets the scheduler
 move the saved copy and increases the difference. The per-source
 `gnu-ee-trial-entry-address` profile links all 104 bytes at 21 USA placements.
-The 24 accepted Rykan V control objects retain their original hashes.
+The 24 accepted Ryllus control objects retain their original hashes.
 
 ### Arrival-state mode change
 
@@ -6022,7 +6022,7 @@ The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [sav
 
 ### TargetManager activation and split type checks
 
-The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
+The Ryllus [TargetManager activation callback](../../src/levels/02_ryllus/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
 
 ### Register preference for a loaded indirect call target
 

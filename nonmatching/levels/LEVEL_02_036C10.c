@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 928/908 bytes, first difference +0x0.
+/* Ryllus, pinned: 928/908 bytes, first difference +0x0.
  * Resolve the stack layout of the four collision results and the sqrtf guard before changing the vector expressions.
  */
 

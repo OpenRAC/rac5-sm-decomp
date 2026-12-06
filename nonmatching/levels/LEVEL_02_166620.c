@@ -1,4 +1,4 @@
-/* Rykan V, gnu-ee-trial-divpad: 1188/1248 bytes, first difference +0x0.
+/* Ryllus, gnu-ee-trial-divpad: 1188/1248 bytes, first difference +0x0.
  * Resolve the frame layout and point interpolation lifetimes before testing the normalization code.
  */
 

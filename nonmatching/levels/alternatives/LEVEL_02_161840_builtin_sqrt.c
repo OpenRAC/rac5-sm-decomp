@@ -1,4 +1,4 @@
-/* Rykan V, gnu-ee-trial-divpad: 872/872 bytes, first difference +0x4.
+/* Ryllus, gnu-ee-trial-divpad: 872/872 bytes, first difference +0x4.
  * The guarded square roots preserve three named fallback relocations.
  * Reopen when the frame allocation of the spring vectors is established.
  */

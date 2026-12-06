@@ -1,7 +1,7 @@
 /* Placement of the event handler reconstructed in LEVEL_02_0CA3B8.c.
  * USA LEVEL_21.REL entry 0x0A40F0.
  * The default pinned GNU EE route reproduces all 180 bytes here.
- * The control in src/levels/02_rykan_v/LEVEL_02_0CA3B8.c establishes the
+ * The control in src/levels/02_ryllus/LEVEL_02_0CA3B8.c establishes the
  * source form. Review bindings for its dispatch, descriptor and callees
  * before sharing the implementation with other modules.
  */

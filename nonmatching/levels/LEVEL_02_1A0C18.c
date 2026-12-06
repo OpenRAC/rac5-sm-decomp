@@ -1,4 +1,4 @@
-/* Rykan V, gnu-ee-trial-divpad: 856/868 bytes, first difference +0xC.
+/* Ryllus, gnu-ee-trial-divpad: 856/868 bytes, first difference +0xC.
  * Recover the lifetime of the selected movement delta across the dynamic collision and rider updates.
  */
 

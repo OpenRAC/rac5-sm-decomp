@@ -1,4 +1,4 @@
-/* Rykan V callback that emits the configured effect and enters state 8.
+/* Ryllus callback that emits the configured effect and enters state 8.
  */
 typedef struct Actor Actor;
 typedef struct EffectGroup EffectGroup;

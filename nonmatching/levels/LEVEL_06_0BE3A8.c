@@ -1,6 +1,6 @@
 /* USA LEVEL_06.REL at 0x0BE3A8, pinned / gnu-ee-trial.
  * Linked 180/180 bytes. Exact in the isolated level-body link.
- * Review the accepted Rykan V menu source and the local selector and menu data bindings together.
+ * Review the accepted Ryllus menu source and the local selector and menu data bindings together.
  */
 
 struct Obj;

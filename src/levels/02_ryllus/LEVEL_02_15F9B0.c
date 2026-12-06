@@ -1,6 +1,6 @@
 /* Run the one-shot effect hook, preserving its state and render-slot tests.
  *
- * USA Rykan V reproduces all 268 bytes with the pinned GCC -O2 -G0 route.
+ * USA Ryllus reproduces all 268 bytes with the pinned GCC -O2 -G0 route.
  * The getter returns a pointer to the selected render context.
  * The original boolean selector occupies a full argument word.
  */
