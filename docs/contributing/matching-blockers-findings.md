@@ -5266,3 +5266,24 @@ callbacks and retain their respective predicates and local call bindings.
 
 The retained [actor predicate callback](../../nonmatching/levels/LEVEL_17_14F0C0.c)
 links all 76 bytes with five differing words around the shared return.
+
+
+### Registrar targets and callback consumers
+
+The two multiplayer getters read the
+[first target field](../../src/levels/18_multiplayer_03/LEVEL_18_143B98.c) and the
+[second target field](../../src/levels/18_multiplayer_03/LEVEL_18_179088.c). Each is installed by a
+different registrar call in the same module. Both use the registrar's
+pointer-return contract.
+
+The [descending integer comparison](../../src/levels/08_dayni_moon/LEVEL_08_230618.c) and the
+[ascending float comparison](../../src/levels/01_pokitaru/LEVEL_01_16EE98.c) are passed to the
+named qsort import in its comparator argument. The
+[movie completion](../../src/levels/01_pokitaru/LEVEL_01_0C4548.c) forwards its context to the
+stored callback and sets the completion byte.
+
+The [render value copy](../../src/levels/01_pokitaru/LEVEL_01_18BEB0.c) and the
+[countdown list update](../../src/levels/16_multiplayer_01/LEVEL_16_0E72E8.c) have confirmed
+registration stores. The countdown body reads aligned fields and
+copies the replacement entry as a whole. Its default pinned build
+preserves the original countdown, removal and list traversal.
