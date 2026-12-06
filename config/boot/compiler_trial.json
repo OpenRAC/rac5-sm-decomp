@@ -229,6 +229,7 @@
     "src/boot/PAR_Emit__FPiii.c",
     "src/boot/PAR_Init__Fv.c",
     "src/boot/PAR_PostInit__Fv.c",
+    "src/boot/PAR_RegisterSystem__FPC10PAR_System.c",
     "src/boot/PAR_ReserveMemory__Fi.c",
     "src/boot/PAR_Reset__Fv.c",
     "src/boot/PAR_UnitDestroy__FPv.c",
@@ -846,6 +847,7 @@
     "src/boot/func_1E8E808.c",
     "src/boot/func_1E8F838.c",
     "src/boot/func_1E8F918.c",
+    "src/boot/func_1E90960.c",
     "src/boot/func_1E90A68.c",
     "src/boot/func_1E92B40.c",
     "src/boot/func_1E92DE8.c",
@@ -1068,6 +1070,7 @@
     "src/boot/snd_FlushSoundCommands.c",
     "src/boot/snd_GetLastLoadError.c",
     "src/boot/snd_GotReturns.c",
+    "src/boot/snd_InitVAGStreamingEx.c",
     "src/boot/snd_PauseAllSoundsInGroup.c",
     "src/boot/snd_PauseSound.c",
     "src/boot/snd_PlaySoundVolPanPMPB_CB.c",
@@ -1809,5 +1812,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1143
+  "expected_objects": 1146
 }

@@ -1,5 +1,3 @@
-/* USA boot reconstruction. The pinned GNU route links all 164 body bytes exactly. Review the two
-   data words equal to an interior address before assigning the owner interval. */
 /* Reset loaded flags on each asset chain and clear sound timestamps. */
 typedef struct {
     unsigned char header[0x80];

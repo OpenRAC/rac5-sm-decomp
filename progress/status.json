@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2920,
-    "accepted_c_bytes": 169840,
+    "accepted_c_bytes": 170380,
     "accepted_functions": [
       "_exit",
       "MEMCARD_Idle__Fv",
@@ -233,6 +233,7 @@
       "PAR_ReserveMemory__Fi",
       "PAR_PostInit__Fv",
       "PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v",
+      "PAR_RegisterSystem__FPC10PAR_System",
       "PAR_CreateGroup__FP9PAR_Groupi13PAR_BlockMode",
       "PAR_ClearGroup__FP9PAR_Group",
       "PAR_DestroyGroup__FP9PAR_Group",
@@ -468,6 +469,7 @@
       "GLOBALWAD_LoadPlayerWad__F13PlayerWadType",
       "GLOBALWAD_ReleasePlayerWad__Fv",
       "GLOBALWAD_FindGlobalSound__FUi",
+      "func_1E90960",
       "GlobalWad_ResetLoadedFlags__Fv",
       "GLOBALWAD_FindSound__FUi",
       "func_1E90A68",
@@ -584,6 +586,7 @@
       "snd_SendIOPCommandAndWait",
       "snd_PostMessage",
       "snd_SendCurrentBatch",
+      "snd_InitVAGStreamingEx",
       "snd_PlayVAGStreamByLocEx_CB",
       "snd_StreamSafeCheckCDIdle",
       "snd_StreamSafeCheckCDIdle_CB",
@@ -1137,7 +1140,7 @@
       "sn_reg_frame",
       "sn_dereg_frame"
     ],
-    "scoped_code_percent": 34.04289437
+    "scoped_code_percent": 34.15113249
   },
   "levels": {
     "placements": [
@@ -1518,8 +1521,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1127,
-      "counted_bytes": 169840,
+      "counted_matches": 1130,
+      "counted_bytes": 170380,
       "accepted_functions": [
         "_exit",
         "MEMCARD_Idle__Fv",
@@ -1745,6 +1748,7 @@
         "PAR_ReserveMemory__Fi",
         "PAR_PostInit__Fv",
         "PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v",
+        "PAR_RegisterSystem__FPC10PAR_System",
         "PAR_CreateGroup__FP9PAR_Groupi13PAR_BlockMode",
         "PAR_ClearGroup__FP9PAR_Group",
         "PAR_DestroyGroup__FP9PAR_Group",
@@ -1980,6 +1984,7 @@
         "GLOBALWAD_LoadPlayerWad__F13PlayerWadType",
         "GLOBALWAD_ReleasePlayerWad__Fv",
         "GLOBALWAD_FindGlobalSound__FUi",
+        "func_1E90960",
         "GlobalWad_ResetLoadedFlags__Fv",
         "GLOBALWAD_FindSound__FUi",
         "func_1E90A68",
@@ -2096,6 +2101,7 @@
         "snd_SendIOPCommandAndWait",
         "snd_PostMessage",
         "snd_SendCurrentBatch",
+        "snd_InitVAGStreamingEx",
         "snd_PlayVAGStreamByLocEx_CB",
         "snd_StreamSafeCheckCDIdle",
         "snd_StreamSafeCheckCDIdle_CB",
@@ -3007,11 +3013,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "612797cd6368afeb28d8d11101cd5ae456e222bb9b086e08094006d279577225",
+    "compiler_profile": "117c5ef1bac1ab9bd029455e3be86996c840bb9fa9c57208877101b0d1720269",
     "per_source_cflags": "8d5679281137fb05527800610c235806e70846d629d753be32144f48fde5dfd3",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "82db2f9d4fbc0646caf93deff4ede36ea1e8e12750d5da74936ef9f0bd79038e",
+    "accepted_boot_c_sources_lf": "5e1d5eeb24e25760a28c7bcb34b837d7e4670f77c02047a40b4979fa2287014b",
     "level_compiler_profile": "8be12abf5a37ba365d9b643967d84cecc2eccc4c313990d041b751f7cd428bcd",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",

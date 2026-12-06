@@ -34,6 +34,9 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "PAR_RegisterSystem__FPC10PAR_System",
+    "func_1E90960",
+    "snd_InitVAGStreamingEx",
     "func_002840",
     "func_097FB8",
     "func_098018",
@@ -1944,6 +1947,9 @@ REPLACEMENTS = (
     Replacement("PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v", 0x01E7A590, 0x01E7A5D0,
                 "d8c93341620ab920db357c0d1c5a646c233c55de78d40bb6540bf823e0d4d9f0",
                 "537b3744c9807a182f006b086f2839eeeb5aadbd1d58a00682eff4e15bffb681"),
+    Replacement("PAR_RegisterSystem__FPC10PAR_System", 0x01E7A768, 0x01E7A828,
+                "c5d1570555146af98e00fdb089a4a4696a1a7a08b25c421e4115b8139ee4245b",
+                "db799b6b3dae04a053d0a97efb757096b45cbfb212dcce7a50f4ee088868e021"),
     Replacement("PAR_CreateGroup__FP9PAR_Groupi13PAR_BlockMode", 0x01E7AE80, 0x01E7AED8,
                 "b78141a7794ad1629b848591b98b1434e8c1fe0b3287202e0ae577481b1bb17f",
                 "68aac88f93a10d5240b84a316eabd1d2e47f29f492d54004a2b237ae361d32c9"),
@@ -2673,6 +2679,9 @@ REPLACEMENTS = (
     Replacement("GLOBALWAD_FindGlobalSound__FUi", 0x01E90928, 0x01E90960,
                 "450eca69fc9317e95fe56f81094b39efe203f6be4c88c1ecb655c0f9607014b4",
                 "5d46777f496b4c57282acf8b535265be5f7292a20fbf447298b43b77f019db0f"),
+    Replacement("func_1E90960", 0x01E90960, 0x01E90A08,
+                "2b1ac8db4009b2e67475953a8385bcf7f8caa61cee3916693def78244ee257df",
+                "2345ef55bd1a94f2516931865dc952abd4fa0cb265b4948351e425c7d92ae1da"),
     Replacement("GlobalWad_ResetLoadedFlags__Fv", 0x01E90A08, 0x01E90A48,
                 "2e9c4460d1be3f7fa1339e23a7511efdfc522a31d3532e6a1f420a4971cb46c8",
                 "266eda42a79dbd4ca5400f93f4b554bb9d361351ca2327feefd7c1fae7576def"),
@@ -3022,6 +3031,9 @@ REPLACEMENTS = (
     Replacement("snd_SendCurrentBatch", 0x01E95798, 0x01E958E8,
                 "a01ec44995ea08a9798f85d6dc6ed99a06774094808c6b27d5fefe92e1825ffc",
                 "1c132a66d7969c066a6128fa8e9b29babd8d382bd568afe057ea08c2a3fdd492"),
+    Replacement("snd_InitVAGStreamingEx", 0x01E958E8, 0x01E959A8,
+                "7b78c5fcde44b1056ba54931d3828ca8b21651da84aca549ae42121f042a4263",
+                "10f52cc12920ae30780960ddecacfef41f8f12cf225455e2241765b03114a683"),
     Replacement("snd_PlayVAGStreamByLocEx_CB", 0x01E959D0, 0x01E95A40,
                 "8c9f0717b37690b1d5e20531ee301d59ebc817cf18e5cc4792d035fe7288dd3e",
                 "5f6f081616af02a24f5a0fb7e2dc6c05a114cb318ed13feecbb2d64a7a400a40"),
@@ -4764,6 +4776,8 @@ REPLACEMENTS = (
 
 # Addresses measured in the existing one-function linker witnesses.
 LINKER_SYMBOLS = (
+    "PAR_RegisterSystemSlot_01E7A5D0 = 0x01E7A5D0;",
+    "snd_streaming_state = 0x01EF6A84;",
     "D_01F1FD80 = 0x01F1FD80;",
     "D_01F1FD98 = 0x01F1FD98;",
     "D_01F1FDA8 = 0x01F1FDA8;",
@@ -5116,7 +5130,6 @@ LINKER_SYMBOLS = (
     "Memclr = 0x01E9CDB0;",
     "PAR_FreePool1 = 0x01E7B998;",
     "PAR_FreePool2 = 0x01E7BB20;",
-    "PAR_RegisterSystem__FPC10PAR_System = 0x01E7A768;",
     "PAR_defaultCallbacks = 0x01F1E968;",
     "PS2HEAP_Init__Fv = 0x01E8F970;",
     "PatchIsNeeded = 0x01ED8E00;",
@@ -5447,7 +5460,6 @@ LINKER_SYMBOLS = (
     "func_1E8DC50 = 0x01E8DC50;",
     "func_1E8E458 = 0x01E8E458;",
     "func_1E8FD40 = 0x01E8FD40;",
-    "func_1E90960 = 0x01E90960;",
     "func_1E92AB0 = 0x01E92AB0;",
     "func_1E92D78 = 0x01E92D78;",
     "func_1E92E60 = 0x01E92E60;",
@@ -5845,7 +5857,6 @@ LINKER_SYMBOLS = (
     "snDllUnload = 0x01E9BCA0;",
     "snInitDllSystem = 0x01E9BAD8;",
     "snNotifyDebugger = 0x01E9BF30;",
-    "snd_InitVAGStreamingEx = 0x01E958E8;",
     "snd_LoadBankCallback = 0x01E91EA8;",
     "snd_SendIOPCommandNoWait = 0x01E953C8;",
     "snd_StartSoundSystemEx = 0x01E944A0;",
