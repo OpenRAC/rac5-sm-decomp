@@ -2092,7 +2092,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 08_dayni_moon	LEVEL_08_199284	function	64	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1992C8	function	500	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1994C0	function	640	1	0	1	0	1			
-08_dayni_moon	LEVEL_08_199740	function	140	1	0	1	0	1			
+08_dayni_moon	LEVEL_08_199740	function	140	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_199740.c		
 08_dayni_moon	LEVEL_08_1997D0	function	136	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1997D0.c		
 08_dayni_moon	LEVEL_08_1999F8	function	184	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1999F8.c		
 08_dayni_moon	LEVEL_08_199AB0	function	1004	1	0	1	0	1			
