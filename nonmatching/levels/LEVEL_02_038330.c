@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 1084/1144 bytes, first difference +0x0.
+/* Ryllus, pinned: 1084/1144 bytes, first difference +0x0.
  * Recover the branch-specific spring and matrix temporaries and the per-module local call bindings.
  */
 

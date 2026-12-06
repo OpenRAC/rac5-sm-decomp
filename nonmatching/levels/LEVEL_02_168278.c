@@ -1,4 +1,4 @@
-/* Rykan V, gnu-ee-trial: 1104/1144 bytes, first difference +0x4.
+/* Ryllus, gnu-ee-trial: 1104/1144 bytes, first difference +0x4.
  * Recover the counted-loop shape and the sorted anchor search before changing arithmetic.
  */
 

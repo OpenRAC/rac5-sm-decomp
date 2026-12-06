@@ -1,4 +1,4 @@
-/* LEVEL_08.REL:0x0CE9D0. Placement of the accepted Rykan V input handler. The indexed record lookup produces a word used as an address by the caller.
+/* LEVEL_08.REL:0x0CE9D0. Placement of the accepted Ryllus input handler. The indexed record lookup produces a word used as an address by the caller.
  * Isolated pinned / gnu-ee-trial link reproduces all 180 bytes.
  * Reopen for integration after the placement-local bindings and callers are reviewed.
  */

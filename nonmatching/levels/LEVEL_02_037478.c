@@ -1,4 +1,4 @@
-/* Rykan V, gnu-ee-trial-divpad-blockmove: 556/556 bytes, first difference +0x74.
+/* Ryllus, gnu-ee-trial-divpad-blockmove: 556/556 bytes, first difference +0x74.
  * Prove the cross-module bindings from independent controls, then examine the key constant and the effect address expression.
  */
 

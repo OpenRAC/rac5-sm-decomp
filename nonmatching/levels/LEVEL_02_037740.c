@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 1388/1452 bytes, first difference +0x8.
+/* Ryllus, pinned: 1388/1452 bytes, first difference +0x8.
  * Recover the lifetimes of sweeps and bounds with the four-argument contract and all three return paths preserved.
  */
 

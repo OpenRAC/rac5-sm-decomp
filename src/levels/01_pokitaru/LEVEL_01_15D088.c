@@ -1,5 +1,5 @@
 /* Beam callback with state at offset 0x20 of the beam.
- * Adapted from src/levels/02_rykan_v/LEVEL_02_1B5548.c using the measured
+ * Adapted from src/levels/02_ryllus/LEVEL_02_1B5548.c using the measured
  * layout and local pool bindings. The pool type follows the local unlink helper.
  * USA Pokitaru, Crab descriptor callback at +0x28.
  * Pinned GNU EE links all 392 bytes at 0x15D088 with zero differences.

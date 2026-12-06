@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 1328/1448 bytes, first difference +0x0.
+/* Ryllus, pinned: 1328/1448 bytes, first difference +0x0.
  * Recover the distinct normalization lifetimes and pair-record alias assumptions. The tested divpad route crashes in cc1.
  */
 

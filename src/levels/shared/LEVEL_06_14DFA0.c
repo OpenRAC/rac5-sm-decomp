@@ -2,7 +2,7 @@
  * collision proxy at descriptor offset 0x28. The pinned GNU EE build is
  * exact in Challax. The default link in Quodrona first differs at +0x8C.
  * Reviewed local call and data bindings reproduce six placements in
- * isolated links. Reopen when the level gate can validate both Rykan V
+ * isolated links. Reopen when the level gate can validate both Ryllus
  * placements of one source together with their shared bindings.
  */
 typedef struct {
