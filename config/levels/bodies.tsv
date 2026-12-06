@@ -460,6 +460,7 @@ FRONTEND.REL	0x024A68	8	src/levels/shared/FRONTEND_001E08.c
 FRONTEND.REL	0x025270	28	src/levels/shared/__eh_free.c
 LEVEL_01.REL	0x01ABE0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_01.REL	0x01ACC8	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_01.REL	0x01ACD0	196	src/levels/01_pokitaru/LEVEL_01_01ACD0.c
 LEVEL_01.REL	0x01B4F0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_01.REL	0x029650	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_01.REL	0x029730	28	src/levels/shared/higIoReadAsync__FiPvUi.c
@@ -615,6 +616,7 @@ LEVEL_01.REL	0x1EC4E8	28	src/levels/shared/__eh_free.c
 LEVEL_02.REL	0x018418	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_02.REL	0x01B540	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_02.REL	0x01B628	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_02.REL	0x01B630	196	src/levels/02_rykan_v/LEVEL_02_01B630.c
 LEVEL_02.REL	0x01BE50	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_02.REL	0x029E10	8	src/levels/shared/FRONTEND_0025B0.c
 LEVEL_02.REL	0x029E18	8	src/levels/shared/FRONTEND_001E08.c
@@ -780,6 +782,7 @@ LEVEL_02.REL	0x201180	28	src/levels/shared/__eh_free.c
 LEVEL_03.REL	0x017838	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_03.REL	0x01A948	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_03.REL	0x01AA30	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_03.REL	0x01AA38	196	src/levels/03_kalidon/LEVEL_03_01AA38.c
 LEVEL_03.REL	0x01B258	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_03.REL	0x029440	8	src/levels/shared/FRONTEND_0025B0.c
 LEVEL_03.REL	0x029448	8	src/levels/shared/FRONTEND_001E08.c
@@ -931,6 +934,7 @@ LEVEL_03.REL	0x204B78	28	src/levels/shared/__eh_free.c
 LEVEL_04.REL	0x017748	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_04.REL	0x01A860	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_04.REL	0x01A948	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_04.REL	0x01A950	196	src/levels/04_metalis/LEVEL_04_01A950.c
 LEVEL_04.REL	0x01B170	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_04.REL	0x0290F0	8	src/levels/shared/FRONTEND_0025B0.c
 LEVEL_04.REL	0x0290F8	8	src/levels/shared/FRONTEND_001E08.c
@@ -1087,6 +1091,7 @@ LEVEL_04.REL	0x2056A8	28	src/levels/shared/__eh_free.c
 LEVEL_05.REL	0x017120	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_05.REL	0x01A178	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_05.REL	0x01A260	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_05.REL	0x01A268	196	src/levels/05_medical_outpost/LEVEL_05_01A268.c
 LEVEL_05.REL	0x01AA88	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_05.REL	0x022060	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_05.REL	0x0282C0	8	src/levels/shared/FRONTEND_0025B0.c
@@ -1254,6 +1259,7 @@ LEVEL_05.REL	0x1DB0D8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_05.REL	0x1DB8E0	28	src/levels/shared/__eh_free.c
 LEVEL_06.REL	0x0193E0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_06.REL	0x0194C8	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_06.REL	0x0194D0	196	src/levels/06_challax/LEVEL_06_0194D0.c
 LEVEL_06.REL	0x019CF0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_06.REL	0x021668	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_06.REL	0x027A38	8	src/levels/shared/FRONTEND_001E08.c
@@ -1389,6 +1395,7 @@ LEVEL_06.REL	0x1DAC28	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_06.REL	0x1DB430	28	src/levels/shared/__eh_free.c
 LEVEL_07.REL	0x01B2A0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_07.REL	0x01B388	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_07.REL	0x01B390	196	src/levels/07_dreamtime/LEVEL_07_01B390.c
 LEVEL_07.REL	0x01BBB0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_07.REL	0x023528	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_07.REL	0x029990	8	src/levels/shared/FRONTEND_001E08.c
@@ -1527,6 +1534,7 @@ LEVEL_07.REL	0x200058	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_07.REL	0x200860	28	src/levels/shared/__eh_free.c
 LEVEL_08.REL	0x01B558	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_08.REL	0x01B640	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_08.REL	0x01B648	196	src/levels/08_dayni_moon/LEVEL_08_01B648.c
 LEVEL_08.REL	0x01BE68	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_08.REL	0x0237E0	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_08.REL	0x029BC8	8	src/levels/shared/FRONTEND_001E08.c
@@ -1657,6 +1665,7 @@ LEVEL_08.REL	0x234868	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_08.REL	0x235070	28	src/levels/shared/__eh_free.c
 LEVEL_09.REL	0x019FD0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_09.REL	0x01A0B8	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_09.REL	0x01A0C0	196	src/levels/09_inside_clank/LEVEL_09_01A0C0.c
 LEVEL_09.REL	0x01A8E0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_09.REL	0x022258	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_09.REL	0x0284B8	8	src/levels/shared/FRONTEND_001E08.c
@@ -1805,6 +1814,7 @@ LEVEL_09.REL	0x1D5B48	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_09.REL	0x1D6350	28	src/levels/shared/__eh_free.c
 LEVEL_10.REL	0x01A260	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_10.REL	0x01A348	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_10.REL	0x01A350	196	src/levels/10_quodrona/LEVEL_10_01A350.c
 LEVEL_10.REL	0x01AB70	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_10.REL	0x0228C8	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_10.REL	0x029428	8	src/levels/shared/FRONTEND_001E08.c
@@ -1940,6 +1950,7 @@ LEVEL_10.REL	0x1F4D38	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_10.REL	0x1F5540	28	src/levels/shared/__eh_free.c
 LEVEL_15.REL	0x016DC8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_15.REL	0x016EB0	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_15.REL	0x016EB8	196	src/levels/15_giant_clank_metalis/LEVEL_15_016EB8.c
 LEVEL_15.REL	0x0176D8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_15.REL	0x01D550	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_15.REL	0x022E28	8	src/levels/shared/FRONTEND_001E08.c
@@ -2105,6 +2116,7 @@ LEVEL_15.REL	0x1409D8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_15.REL	0x1411E0	28	src/levels/shared/__eh_free.c
 LEVEL_16.REL	0x018FB0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_16.REL	0x019098	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_16.REL	0x0190A0	196	src/levels/16_multiplayer_01/LEVEL_16_0190A0.c
 LEVEL_16.REL	0x019B60	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_16.REL	0x020A48	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_16.REL	0x0270A8	8	src/levels/shared/FRONTEND_001E08.c
@@ -2265,6 +2277,7 @@ LEVEL_16.REL	0x197780	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_16.REL	0x197F88	28	src/levels/shared/__eh_free.c
 LEVEL_17.REL	0x018930	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_17.REL	0x018A18	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_17.REL	0x018A20	196	src/levels/17_multiplayer_02/LEVEL_17_018A20.c
 LEVEL_17.REL	0x0194E0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_17.REL	0x0203C8	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_17.REL	0x026A28	8	src/levels/shared/FRONTEND_001E08.c
@@ -2430,6 +2443,7 @@ LEVEL_17.REL	0x18B5D0	28	src/levels/shared/__eh_free.c
 LEVEL_18.REL	0x015708	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_18.REL	0x0185F8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_18.REL	0x0186E0	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_18.REL	0x0186E8	196	src/levels/18_multiplayer_03/LEVEL_18_0186E8.c
 LEVEL_18.REL	0x0191A8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_18.REL	0x020090	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_18.REL	0x026650	8	src/levels/shared/FRONTEND_0025B0.c
@@ -2604,6 +2618,7 @@ LEVEL_18.REL	0x199428	28	src/levels/shared/__eh_free.c
 LEVEL_19.REL	0x015DB8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_19.REL	0x018CB0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_19.REL	0x018D98	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_19.REL	0x018DA0	196	src/levels/19_multiplayer_04/LEVEL_19_018DA0.c
 LEVEL_19.REL	0x019860	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_19.REL	0x020688	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_19.REL	0x026C48	8	src/levels/shared/FRONTEND_0025B0.c
@@ -2769,6 +2784,7 @@ LEVEL_19.REL	0x199150	28	src/levels/shared/__eh_free.c
 LEVEL_20.REL	0x013FB0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_20.REL	0x016D68	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_20.REL	0x016E50	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_20.REL	0x016E58	196	src/levels/20_multiplayer_lobby/LEVEL_20_016E58.c
 LEVEL_20.REL	0x017918	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_20.REL	0x01D868	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_20.REL	0x023BA8	8	src/levels/shared/FRONTEND_0025B0.c
@@ -2935,6 +2951,7 @@ LEVEL_20.REL	0x0FA6B8	28	src/levels/shared/__eh_free.c
 LEVEL_21.REL	0x014348	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_21.REL	0x016DC8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_21.REL	0x016EB0	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_21.REL	0x016EB8	196	src/levels/15_giant_clank_metalis/LEVEL_15_016EB8.c
 LEVEL_21.REL	0x0176D8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_21.REL	0x01D550	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_21.REL	0x022E20	8	src/levels/shared/FRONTEND_0025B0.c
@@ -3111,6 +3128,7 @@ LEVEL_21.REL	0x1409D8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_21.REL	0x1411E0	28	src/levels/shared/__eh_free.c
 LEVEL_22.REL	0x0171F8	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_22.REL	0x0172E0	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_22.REL	0x0172E8	196	src/levels/22_skyboard_kalidon/LEVEL_22_0172E8.c
 LEVEL_22.REL	0x017B08	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_22.REL	0x01E008	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_22.REL	0x023BE8	8	src/levels/shared/FRONTEND_001E08.c
@@ -3259,6 +3277,7 @@ LEVEL_22.REL	0x14B098	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_22.REL	0x14B8A0	28	src/levels/shared/__eh_free.c
 LEVEL_23.REL	0x0196F0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_23.REL	0x0197D8	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_23.REL	0x0197E0	196	src/levels/23_skyboard_challax/LEVEL_23_0197E0.c
 LEVEL_23.REL	0x01A000	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_23.REL	0x021270	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_23.REL	0x0271C0	8	src/levels/shared/FRONTEND_001E08.c
@@ -3414,6 +3433,7 @@ LEVEL_23.REL	0x1BF120	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_23.REL	0x1BF928	28	src/levels/shared/__eh_free.c
 LEVEL_24.REL	0x0191D0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_24.REL	0x0192B8	8	src/levels/shared/FRONTEND_001E08.c
+LEVEL_24.REL	0x0192C0	196	src/levels/24_treehouse/LEVEL_24_0192C0.c
 LEVEL_24.REL	0x019AE0	8	src/levels/shared/FRONTEND_001E08.c
 LEVEL_24.REL	0x020E40	64	src/levels/shared/LEVEL_01_0230C8.c
 LEVEL_24.REL	0x026B90	8	src/levels/shared/FRONTEND_001E08.c

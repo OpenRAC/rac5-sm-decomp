@@ -2446,6 +2446,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-static-call-status": {
+      "id": "rac5-level-static-call-status",
+      "provenance": "Pinned GNU EE with 0051-rac5-static-call-status-order.patch. Order an independent byte status clear before the static arguments of the first call, complete its argument in the delay slot, and schedule the immediate argument before the halfword argument for the following call. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0051-rac5-static-call-status-order.patch",
+        "sha256_lf": "f92b3522866a08aec5834446251d55930b0534ed57946164f71e78b1f0effe49"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "0117d6cb2175d492f90c4a830383e0c3a46686bbbc16acff3d14e4a95130a126"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
