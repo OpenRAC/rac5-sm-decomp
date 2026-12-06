@@ -5797,3 +5797,15 @@ the object address first and keeps the original field load in the slot.
 This reproduces all 88 bytes at each of the 21 USA placements and preserves
 each module's flag, descriptor and call bindings. The 24 accepted control
 objects from Rykan V retain their original SHA-256 under the trial.
+
+### Waiting for the asynchronous state change
+
+The [state wait](../../src/levels/frontend/FRONTEND_002D50.c) polls state 3, calling the
+named `DelayThread(800)` import between reads, then publishes state 4.
+The pinned compiler assigns the same symbolic page to its return scratch,
+giving three different register fields with otherwise identical code.
+Selecting a free argument register after delay-slot scheduling preserves
+the retail schedule. Applying the same choice earlier lets the scheduler
+move the saved copy and increases the difference. The per-source
+`gnu-ee-trial-entry-address` profile links all 104 bytes at 21 USA placements.
+The 24 accepted Rykan V control objects retain their original hashes.
