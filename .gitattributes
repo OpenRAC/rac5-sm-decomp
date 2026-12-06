@@ -38,3 +38,4 @@ tools/compiler/patches/0046-rac5-returned-slot-address.patch whitespace=-blank-a
 tools/compiler/patches/0047-rac5-vector-field-order.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0048-rac5-callback-state-order.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
 tools/compiler/patches/0049-rac5-fallthrough-latch-alignment.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
+tools/compiler/patches/0050-rac5-second-saved-register-order.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
