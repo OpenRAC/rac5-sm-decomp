@@ -1,0 +1,65 @@
+--- a/gcc/toplev.c
++++ b/gcc/toplev.c
+@@ -4417,6 +4417,44 @@
+ #ifdef DELAY_SLOTS
+   if (optimize > 0 && flag_delayed_branch)
+     {
++      /* A value assigned on the fallthrough path can occupy its own
++         simple return's delay slot. Keep the original branch target as
++         the return for paths that skip the assignment.  */
++      if (get_frame_size () == 0 && !frame_pointer_needed)
++        {
++          rtx branch;
++          for (branch = get_insns (); branch; branch = NEXT_INSN (branch))
++            {
++              rtx label, assignment, value, use, ret, split;
++              if (GET_CODE (branch) != JUMP_INSN
++                  || GET_CODE (PATTERN (branch)) != SET
++                  || GET_CODE (SET_SRC (PATTERN (branch))) != IF_THEN_ELSE)
++                continue;
++              label = JUMP_LABEL (branch);
++              assignment = next_nonnote_insn (branch);
++              if (!label || !assignment || GET_CODE (assignment) != INSN)
++                continue;
++              value = single_set (assignment);
++              if (!value || GET_CODE (SET_DEST (value)) != REG
++                  || GET_MODE (SET_DEST (value)) != SImode
++                  || !FUNCTION_VALUE_REGNO_P (REGNO (SET_DEST (value)))
++                  || GET_CODE (SET_SRC (value)) != CONST_INT
++                  || INTVAL (SET_SRC (value)) <= 0
++                  || INTVAL (SET_SRC (value)) > 32767)
++                continue;
++              use = next_nonnote_insn (assignment);
++              if (!use || GET_CODE (use) != INSN || GET_CODE (PATTERN (use)) != USE
++                  || !rtx_equal_p (XEXP (PATTERN (use), 0), SET_DEST (value))
++                  || next_nonnote_insn (use) != label)
++                continue;
++              ret = next_nonnote_insn (label);
++              if (!ret || GET_CODE (ret) != JUMP_INSN || GET_CODE (PATTERN (ret)) != RETURN)
++                continue;
++              split = emit_jump_insn_before (copy_rtx (PATTERN (ret)), label);
++              emit_barrier_after (split);
++            }
++        }
++
+       TIMEVAR (dbr_sched_time, dbr_schedule (insns, rtl_dump_file));
+ 
+       if (dbr_sched_dump)
+--- a/gcc/calls.c
++++ b/gcc/calls.c
+@@ -2434,6 +2434,15 @@
+ 	    valreg = hard_function_value (TREE_TYPE (exp), fndecl);
+ 	}
+ 
++      /* A discarded integral result does not need an explicit RTL result
++         register. The call still clobbers its caller-saved registers.  */
++      if (ignore && !is_const && !pcc_struct_value && !structure_value_addr
++          && valreg && GET_CODE (valreg) == REG && GET_MODE (valreg) == SImode
++          && TREE_CODE (TREE_TYPE (exp)) == INTEGER_TYPE
++          && REGNO (valreg) < FIRST_PSEUDO_REGISTER
++          && call_used_regs[REGNO (valreg)])
++        valreg = 0;
++
+       /* Precompute all register parameters.  It isn't safe to compute anything
+ 	 once we have started filling any specific hard regs.  */
+       precompute_register_parameters (num_actuals, args, &reg_parm_seen);

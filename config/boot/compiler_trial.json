@@ -1467,6 +1467,31 @@
         "as": []
       }
     },
+    "gnu-ee-trial-leaf-return-split": {
+      "id": "rac5-level-gnu-ee-trial-leaf-return-split",
+      "provenance": "Pinned GNU EE sources with 0020-rac5-leaf-return-split.patch. Splits a shared leaf return when only the fallthrough assigns an integer result. Calls with a discarded integer result omit the explicit RTL result register and retain the target call clobbers. Selected only for the validated graphics setter and callers.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0020-rac5-leaf-return-split.patch",
+        "sha256_lf": "97eff7086815b6a046f72fe02a5fbe427f163109f868f74970dfd56f4c2cc82d"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "43f4915e99d9a7ef2b3df54cd0be70d790a0cbb1e946dd79bb1a6051f75012f2"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-arg-clear": {
       "id": "rac5-level-gnu-ee-trial-arg-clear",
       "provenance": "The pinned GNU EE sources with 0012-rac5-arg-clear-delay.patch. On a one-slot call the backward scan can choose an adjacent argument clear over a self-add of another argument after checking resources and slot eligibility. The rule is selected for the measured Quodrona start-state dispatch.",

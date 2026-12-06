@@ -36,7 +36,7 @@ extern void Gum_SetMirroring(int b) __asm__("SetMirroring__Q34scee3Psp3Gumb");
 extern void dlib_ms_screen_matrix(float *m, int a, int b, int c, int d, int e, int f) __asm__("dlib_ms_screen_matrix__FPfiiiiii");
 
 extern int func_02ABB8(int a);
-extern void func_0A71E0(int a);
+extern int func_0A71E0(int a);
 extern void func_0A8D78(int a);
 extern void func_0AC360(RT *rt, int a);
 extern void func_0A8A20(int a, int b);

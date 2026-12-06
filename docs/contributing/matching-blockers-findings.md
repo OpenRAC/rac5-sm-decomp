@@ -5376,8 +5376,8 @@ initializer from the original constructor tables in both modules. Both
 versions of that target have identical bytes and closed control flow.
 The relay reproduces every linked byte in both modules.
 
-The [graphics state setter](../../nonmatching/levels/LEVEL_01_0A08C8.c)
-now links 40 bytes in Pokitaru with three differing words around
+The [graphics state setter](../../src/levels/01_pokitaru/LEVEL_01_0A08C8.c)
+previously linked 40 bytes in Pokitaru with three differing words around
 the conditional branch and its store. The [display slot update](../../src/levels/01_pokitaru/LEVEL_01_003838.c)
 previously linked 76 bytes with four differing words after recovering the float
 arguments and the post-call reload.
@@ -5400,7 +5400,23 @@ body. The 98 accepted caller objects retain their original SHA-256
 values after correcting direct calls and the channel macro expansion.
 
 The graphics state setter's two return paths were also reproduced at
-all twenty USA placements with a local compiler experiment. Its return
-type still needs reconciliation with existing callers. A direct
-declaration correction changes the register used to address the next
-byte store in accepted caller objects.
+all twenty USA placements with a local compiler experiment. At that stage, correcting the return type changed the register used
+to address the next byte store in accepted caller objects.
+
+
+### Graphics enable setter and discarded return value
+
+The [graphics enable setter](../../src/levels/01_pokitaru/LEVEL_01_0A08C8.c) reproduces all
+40 linked bytes at its twenty USA placements. The setter restores the
+saved state word in the branch delay slot. The path that assigns an
+integer result has its own leaf return, so the assignment fits in
+that return's delay slot. The original 110 direct calls discard the
+result.
+
+The opt-in GNU EE profile preserves the separate leaf return. It also
+omits the explicit integer result register from the compiler's
+representation of calls whose result is discarded, while retaining
+the target's caller-saved register clobbers. This lets all fifteen
+retyped accepted callers keep their original object hashes. The body
+source selects the compiler route and uses `-fno-schedule-insns`
+to recover the original operand order.

@@ -6622,7 +6622,7 @@ shared	LEVEL_01_0A02EC	fragment	16	1	0	0	0	15
 shared	LEVEL_01_0A0300	function	280	1	1	1	1	18	src/levels/shared/LEVEL_01_0A0300.c		
 shared	LEVEL_01_0A0470	fragment	4	1	0	0	0	19			
 shared	LEVEL_01_0A08BC	fragment	8	1	0	0	0	19			
-shared	LEVEL_01_0A08C8	function	40	1	0	1	0	19			
+shared	LEVEL_01_0A08C8	function	40	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A08C8.c		
 shared	LEVEL_01_0A08F0	fragment	20	1	0	0	0	19			
 shared	LEVEL_01_0A0950	function	20	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A0950.c		
 shared	LEVEL_01_0A0964	fragment	32	1	0	0	0	19			
