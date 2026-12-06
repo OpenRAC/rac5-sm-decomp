@@ -1,6 +1,6 @@
 {
  "version": 2,
- "measures": {"fuzzy_match_percent":0.0,"total_code":"5174276","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":22,"complete_units":0},
+ "measures": {"fuzzy_match_percent":0.0,"total_code":"5174196","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":22,"complete_units":0},
  "units": [
   {"name":"boot/executable","measures":{"fuzzy_match_percent":0.0,"total_code":"499156","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["boot"]}},
   {"name":"levels/frontend","measures":{"fuzzy_match_percent":0.0,"total_code":"38388","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
@@ -14,7 +14,7 @@
   {"name":"levels/08_dayni_moon","measures":{"fuzzy_match_percent":0.0,"total_code":"141616","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
   {"name":"levels/09_inside_clank","measures":{"fuzzy_match_percent":0.0,"total_code":"53480","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
   {"name":"levels/10_quodrona","measures":{"fuzzy_match_percent":0.0,"total_code":"156684","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
-  {"name":"levels/15_giant_clank_metalis","measures":{"fuzzy_match_percent":0.0,"total_code":"305132","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
+  {"name":"levels/15_giant_clank_metalis","measures":{"fuzzy_match_percent":0.0,"total_code":"305052","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
   {"name":"levels/16_multiplayer_01","measures":{"fuzzy_match_percent":0.0,"total_code":"68088","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
   {"name":"levels/17_multiplayer_02","measures":{"fuzzy_match_percent":0.0,"total_code":"38896","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
   {"name":"levels/18_multiplayer_03","measures":{"fuzzy_match_percent":0.0,"total_code":"67036","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0},"metadata":{"progress_categories":["levels"]}},
@@ -27,6 +27,6 @@
  ],
  "categories": [
   {"id":"boot","name":"Boot executable (SCES_550.19)","measures":{"fuzzy_match_percent":0.0,"total_code":"499156","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}},
-  {"id":"levels","name":"Level modules (each candidate shape counted once)","measures":{"fuzzy_match_percent":0.0,"total_code":"4675120","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":21,"complete_units":0}}
+  {"id":"levels","name":"Level modules (each candidate shape counted once)","measures":{"fuzzy_match_percent":0.0,"total_code":"4675040","matched_code":"0","matched_code_percent":0.0,"total_functions":0,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":21,"complete_units":0}}
  ]
 }
