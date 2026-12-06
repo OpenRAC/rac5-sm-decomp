@@ -5721,3 +5721,11 @@ across four multiplayer placements, with local bindings for the mode
 index. Its prototype agrees with all nine direct call sites. The pinned
 GNU compiler with `-fno-expensive-optimizations` and the qualified
 `r5900-mfc1` assembler reproduce all 196 bytes at each placement.
+
+### Small front-end bodies and the software double routines
+
+Four retained FRONTEND attempts became exact once each was measured under every accepted profile and assembler rather than only the default pair. The [software double divide](../../src/levels/frontend/FRONTEND_023B70.c) needs the `sdk991111` profile: its retail frame is the 16-byte aligned layout with the return address saved high, which the pinned and `gnu-ee-trial` profiles never emit. The [software double pack](../../src/levels/frontend/FRONTEND_0233F8.c) is the GCC 2.95 `fp-bit.c` routine already matched in the boot executable; its C was exact all along but only links 300 bytes with the `ee-frozen` assembler (304 bytes, 15 differing words, with the default one), so the source is listed under that assembler's accepted sources. The [colour blend](../../src/levels/frontend/FRONTEND_011FD8.c) and the [memory card menu setup](../../src/levels/frontend/FRONTEND_018F68.c) link with `gnu-ee-trial` and the pinned profile respectively.
+
+The callers of the pack routine declare it with three different prototypes (no result, a double from a byte pointer, a double from the unpacked number). The accepted body follows the `fp-bit.c` one, a double from the unpacked number; the callers still link exactly because the argument and result registers are the same.
+
+A sweep of every profile and assembler over a retained attempt costs about a minute and should come before any source change.
