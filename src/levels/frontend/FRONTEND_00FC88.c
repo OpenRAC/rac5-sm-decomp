@@ -1,7 +1,4 @@
-/* USA FRONTEND.REL:0x00FC88. Retained C hypothesis, not a match.
- * The GNU EE trial links 736 bytes against the 732-byte body;
- * the first difference is at body byte 8. Reopen after recovering
- * the original lifetimes of the module base, flags pointer, and checksum. */
+/* FRONTEND:0x00FC88, 732 bytes. Checks and relocates a loaded REL module header and returns its load status. */
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -22,21 +19,19 @@ typedef struct {
 
 extern u8 D_0002FE01;
 extern u32 D_0002FE1C;
-extern void *status_clear(void *destination, int value, u32 size)
-    __asm__("memset");
+extern void *memset(void *destination, int value, int size);
 extern u32 func_0001C530(const void *data, u32 size);
 
-LoadStatus func_0000FC88(RelModule *module)
+LoadStatus func_00FC88(RelModule *module)
 {
     LoadStatus status;
     u32 *flags;
-    u32 *cursor;
     u32 count;
+    u32 count2;
     u32 index;
     u32 checksum;
-    u8 *base = (u8 *)module;
 
-    status_clear(&status, 0, sizeof(status));
+    memset(&status, 0, sizeof(status));
     status.absent = 1;
     if (module == 0) {
         LoadStatus result = status;
@@ -45,7 +40,10 @@ LoadStatus func_0000FC88(RelModule *module)
 
     status.absent = 0;
     flags = &module->flags;
-    D_0002FE01 = *flags & 1;
+    {
+        u32 bit = *flags & 1;
+        D_0002FE01 = bit;
+    }
     if ((*flags & 0x08060100u) == 0) {
         LoadStatus result = status;
         return result;
@@ -67,20 +65,20 @@ LoadStatus func_0000FC88(RelModule *module)
 
     *flags |= 2;
     status.relocated = 1;
-    cursor = (u32 *)((u8 *)flags + 12);
+    flags = (u32 *)((u8 *)flags + 12);
     if (D_0002FE01)
-        cursor++;
-    count = *cursor++;
-    for (index = 0; index < count; index++, cursor++)
-        *cursor += (u32)base;
+        flags++;
+    count = *flags++;
+    for (index = 0; index < count; index++, flags++)
+        *flags += (u32)module;
 
     if (D_0002FE01)
-        cursor++;
-    count = *cursor++;
-    for (index = 0; index < count; index++, cursor++)
-        *cursor += (u32)base;
+        flags++;
+    count2 = *flags++;
+    for (index = 0; index < count2; index++)
+        flags[index] += (u32)module;
 
-    D_0002FE1C = (u32)base;
+    D_0002FE1C = (u32)module;
     {
         LoadStatus result = status;
         return result;
