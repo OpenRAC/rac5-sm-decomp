@@ -5297,3 +5297,17 @@ the same level base as the other data loaders and preserves the two target
 checks. The retail pointer relocations refer to independent complete bodies
 in their respective modules. The pinned compiler reproduces both bodies at
 their complete extents.
+
+
+### Vector scaling and EndMovie callbacks
+
+The [vector callback](../../src/levels/15_giant_clank_metalis/LEVEL_15_0F5E18.c) reads the same two tables at
+its Level 15 and Level 21 placements. The six relocated slots in each
+module refer to the same body. The default pinned compiler reproduces the
+integer product, float conversion and four stores, including the disabled
+path's zero-store order.
+
+The [EndMovie trigger](../../src/levels/01_pokitaru/LEVEL_01_16C740.c) is referenced by a relocated
+table entry in three modules. Each source adapter uses the local trigger,
+context and queued callback bindings. The three isolated links reproduce
+their full bodies with the default pinned compiler.
