@@ -1139,6 +1139,7 @@
     "src/levels/shared/ENGINE/par/LEVEL_01_098018.c",
     "src/levels/shared/FRONTEND_002840.c",
     "src/levels/shared/FRONTEND_0258C0.c",
+    "src/levels/shared/FRONTEND_025908.c",
     "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c",
     "src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c",
     "src/levels/shared/TJZIP_ParseDictionaryCode__FPPUcT0PUi.c",
@@ -1831,5 +1832,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1165
+  "expected_objects": 1166
 }

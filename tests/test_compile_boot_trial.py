@@ -100,6 +100,7 @@ class CompileBootTrialTests(unittest.TestCase):
         shared_files.update({
             "func_002840": "src/levels/shared/FRONTEND_002840.c",
             "func_0258C0": "src/levels/shared/FRONTEND_0258C0.c",
+            "func_025908": "src/levels/shared/FRONTEND_025908.c",
             "func_097FB8": "src/levels/shared/ENGINE/par/LEVEL_01_097FB8.c",
             "func_098018": "src/levels/shared/ENGINE/par/LEVEL_01_098018.c",
             "func_0981F8": "src/levels/01_pokitaru/LEVEL_01_0981F8.c",

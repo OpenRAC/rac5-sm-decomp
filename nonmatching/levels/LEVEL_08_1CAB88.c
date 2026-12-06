@@ -1,9 +1,8 @@
-/* USA LEVEL_08.REL:0x1CAB88, 136-byte nonmatching body.
- * Measured 27 November 2026 with pinned/gnu-ee-trial (-O2 -G0):
- * 136 compiled bytes, 4 differing words; first difference +0x38.
- * The sound call uses eight GP arguments, four floats and a Voice** slot.
- * Reopen: Recover sound-call register and scheduling order with these contracts intact.
- * No matching credit.
+/* USA LEVEL_08.REL:0x1CAB88, 136-byte candidate.
+ * Pinned GNU EE and SN ld link 136 bytes with two differing words using
+ * -fno-schedule-insns2. The argument setup now matches; +0x0C and +0x10
+ * still exchange the incoming object move and return-address save.
+ * Reopen with a measured prologue scheduling rule for this saved-register pair.
  */
 typedef struct Voice Voice;
 

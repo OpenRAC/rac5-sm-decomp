@@ -34,6 +34,7 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "func_025908",
     "func_0258C0",
     "supplement_crt0",
     "StartTimerSystemTime",
@@ -1202,6 +1203,7 @@ def source_path(name: str) -> Path:
         level_sources = {
             "func_002840": "src/levels/shared/FRONTEND_002840.c",
             "func_0258C0": "src/levels/shared/FRONTEND_0258C0.c",
+            "func_025908": "src/levels/shared/FRONTEND_025908.c",
             "func_097FB8": "src/levels/shared/ENGINE/par/LEVEL_01_097FB8.c",
             "func_098018": "src/levels/shared/ENGINE/par/LEVEL_01_098018.c",
             "func_0981F8": "src/levels/01_pokitaru/LEVEL_01_0981F8.c",
@@ -3263,6 +3265,9 @@ REPLACEMENTS = (
     Replacement("func_0258C0", 0x01E98750, 0x01E98798,
                 "84befedde421efe65a0da7a22bd00279482e40e6da1efe8cd4abf9eab4203f20",
                 "a7f13fbe739cd88b3b08744061bb236d9a4fa7d06f97e495e6064c0963a0aa40", reviewed_return_bytes=68),
+    Replacement("func_025908", 0x01E98798, 0x01E987E8,
+                "e40092e555b1fb8a8476d94e81c3ac0b73a3ae77169ae43bd0ee77f8e801e1a0",
+                "d4f8c504305c5d906c9fb6a48719698f8d298286549450938a8634d20f94c542"),
     Replacement("__register_frame_info_table", 0x01E992E8, 0x01E99310,
                 "ed835533408a6a7360eaea7153c40cf8580403757cb4c3517f6c1d7591814057",
                 "0f82177fd7108e50807278ec5edcab6a7fe9851f12d93295acabc338c8d68175"),
