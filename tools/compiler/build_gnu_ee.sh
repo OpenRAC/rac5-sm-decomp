@@ -92,6 +92,7 @@
 #   gnu-ee-trial-move-order
 #                 the pinned chain with patches/0011-rac5-gpr-move-order.patch
 #   gnu-ee-trial-shared-mask-call-join
+#   gnu-ee-trial-indirect-target-first
 #   gnu-ee-trial-leaf-multiply-shift
 #                 native shift count and low-product scratch in a closed leaf
 #   gnu-ee-trial-static-call-status
@@ -138,7 +139,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-shared-mask-call-join gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-indirect-target-first gnu-ee-trial-shared-mask-call-join gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111loopconstants sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -341,6 +342,15 @@ SUMS
   gnu-ee-trial)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch"
     sums "$selector" <<< "$TRIAL_SUMS"
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-indirect-target-first)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0054-rac5-indirect-target-first.patch"
+    sums "$selector" <<'SUMS'
+ce4a17cb757440d1fb4e1971f7a70cc60e94adc23447233e94f187cc9e60f80d  gcc/local-alloc.c
+SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;

@@ -1,0 +1,108 @@
+--- a/gcc/local-alloc.c
++++ b/gcc/local-alloc.c
+@@ -1016,6 +1016,96 @@
+ /* Allocate hard regs to the pseudo regs used only within block number B.
+    Only the pseudos that die but once can be handled.  */
+ 
++
++/* Find an immediately preceding definition within the same basic block.
++   A use, an intervening call or a block boundary ends the search.  */
++static rtx
++r5900_indirect_load (b, insn, reg)
++     int b;
++     rtx insn, reg;
++{
++  int remaining = 8;
++
++  while (insn != BLOCK_HEAD (b) && remaining-- > 0)
++    {
++      rtx set;
++      insn = prev_nonnote_insn (insn);
++      if (!insn || GET_CODE (insn) != INSN)
++        break;
++      set = single_set (insn);
++      if (set && rtx_equal_p (SET_DEST (set), reg))
++        return GET_CODE (SET_SRC (set)) == MEM && !MEM_VOLATILE_P (SET_SRC (set))
++               ? insn : NULL_RTX;
++      if (reg_overlap_mentioned_p (reg, PATTERN (insn)))
++        break;
++    }
++  return NULL_RTX;
++}
++
++/* Give a single-use indirect call target priority over its single-use
++   table address.  The normal allocator still selects and checks each hard
++   register.  Both quantities must be local and live across no calls.  */
++static void
++r5900_indirect_target_first (b, qty_order)
++     int b, *qty_order;
++{
++  rtx insn;
++
++  if (!TARGET_MIPS5900)
++    return;
++  for (insn = BLOCK_HEAD (b); insn; insn = NEXT_INSN (insn))
++    {
++      if (GET_CODE (insn) == CALL_INSN)
++        {
++          rtx call = PATTERN (insn);
++          rtx target, load, offset, base;
++          int earlier, later, i, j;
++
++          if (GET_CODE (call) == PARALLEL)
++            call = XVECEXP (call, 0, 0);
++          if (GET_CODE (call) == SET)
++            call = SET_SRC (call);
++          if (GET_CODE (call) != CALL || GET_CODE (XEXP (call, 0)) != MEM)
++            goto next;
++          target = XEXP (XEXP (call, 0), 0);
++          if (GET_CODE (target) != REG || GET_MODE (target) != SImode
++              || REGNO (target) < FIRST_PSEUDO_REGISTER)
++            goto next;
++          load = r5900_indirect_load (b, insn, target);
++          if (!load)
++            goto next;
++          offset = XEXP (SET_SRC (single_set (load)), 0);
++          if (GET_CODE (offset) != PLUS || GET_CODE (XEXP (offset, 1)) != CONST_INT)
++            goto next;
++          base = XEXP (offset, 0);
++          if (GET_CODE (base) != REG || GET_MODE (base) != SImode
++              || REGNO (base) < FIRST_PSEUDO_REGISTER
++              || !r5900_indirect_load (b, load, base))
++            goto next;
++          earlier = reg_qty[REGNO (base)];
++          later = reg_qty[REGNO (target)];
++          if (earlier < 0 || later < 0 || earlier == later
++              || qty_phys_reg[earlier] >= 0 || qty_phys_reg[later] >= 0
++              || qty_n_refs[earlier] != 2 || qty_n_refs[later] != 2
++              || qty_n_calls_crossed[earlier] || qty_n_calls_crossed[later]
++              || qty_min_class[earlier] != GR_REGS || qty_min_class[later] != GR_REGS)
++            goto next;
++          for (i = 0; i < next_qty && qty_order[i] != earlier; ++i)
++            ;
++          for (j = i + 1; j < next_qty && qty_order[j] != later; ++j)
++            ;
++          if (j < next_qty)
++            {
++              qty_order[i] = later;
++              qty_order[j] = earlier;
++            }
++        }
++    next:
++      if (insn == BLOCK_END (b))
++        break;
++    }
++}
++
+ static void
+ block_alloc (b)
+      int b;
+@@ -1389,6 +1479,8 @@
+     default:
+       qsort (qty_order, next_qty, sizeof (int), qty_compare_1);
+     }
++
++  r5900_indirect_target_first (b, qty_order);
+ 
+   /* Now for each qty that is not a hardware register,
+      look for a hardware register to put it in.

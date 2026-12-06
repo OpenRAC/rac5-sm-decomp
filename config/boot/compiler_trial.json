@@ -2522,6 +2522,31 @@
         "path": "tools/compiler/patches/0053-rac5-shared-mask-call-join.patch",
         "sha256_lf": "b8fc979431b5ea3a57764f0eb7b5efc99f8175f144f081eea5538b7d9aaa9f5f"
       }
+    },
+    "gnu-ee-trial-indirect-target-first": {
+      "id": "rac5-level-indirect-target-first",
+      "provenance": "The pinned GNU EE compiler with 0054-rac5-indirect-target-first.patch. Prefer the local single-use indirect call target before its single-use table address when both are loaded in the same basic block. Keep ordinary register eligibility and conflict checks. Rebuilt twice in the established 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0054-rac5-indirect-target-first.patch",
+        "sha256_lf": "a77c7b5e11b25cc8ffed6c98334a302adca53bb4d3548fd8cee05afed46fd784"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "ae656ae95b27f5d1853ec12984c62f940b44284f4dc1763b054e090cd2400df5"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

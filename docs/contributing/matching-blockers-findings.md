@@ -6024,6 +6024,12 @@ The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [sav
 
 The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
 
+### Register preference for a loaded indirect call target
+
+The USA [melee hit dispatch](../../src/levels/10_quodrona/LEVEL_10_1738C8.c) passes the damage float and level used by the matching caller. Reversing the equality operands reproduces the duplicate-target check. The only remaining differences with the default compiler were the two scratch registers in the callback-table load and indirect call. The source-specific GNU EE profile gives the single-use call target priority over its single-use table address. Two compiler builds agree, and 24 accepted indirect-call control objects keep their hashes. The original 180-byte USA placement matches.
+
+The [path signature](../../nonmatching/levels/LEVEL_03_10D048.c) is a separate retained witness. The reference and linked C hash each separator as a backslash even when the independent cursor scans ahead over a run. The verified table, null and empty guards, and 132 distinct inputs agree at all twenty USA placements. The pinned GNU EE body with its measured option still differs by 45 words.
+
 ### Reloads entering the shared multiplayer flag test
 
 The USA [multiplayer state callback](../../src/levels/17_multiplayer_02/LEVEL_17_150EF0.c) reloads its flag word after the notification call. Two earlier branches also reload the same word in annulled delay slots and enter the shared test. The source-specific GNU EE profile aligns that test and places the first integer argument in the final call guard's delay slot. Both argument registers are unused along the return path. The compiler was rebuilt twice and reproduced the same binary. All 24 accepted comparison objects kept their hashes with the new compiler. The complete 172-byte body matches at the registered USA entry.
