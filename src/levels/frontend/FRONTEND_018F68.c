@@ -1,7 +1,4 @@
-/* USA FRONTEND.REL:0x018F68. Memory card menu setup.
- * Default GNU EE link: 56/56 bytes, first difference +0x0.
- * Recover the source-level cause of the 32-byte caller frame.
- */
+/* FRONTEND:0x018F68, 56 bytes. Memory card menu setup: runs three helpers, then reads the clock into a global. */
 struct Obj;
 
 extern unsigned long long D_001974B8;
@@ -12,6 +9,7 @@ extern int sceCdReadClock(unsigned long long *clock);
 
 void func_018F68(struct Obj *menu)
 {
+    unsigned long long tmp[2];
     func_022938(menu);
     func_0209E0(0);
     func_021000();

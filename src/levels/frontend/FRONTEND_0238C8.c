@@ -212,7 +212,7 @@ typedef enum
   CLASS_INFINITY
 } fp_class_type;
 
-typedef struct
+typedef struct fp_number_type
 {
 #ifdef SMALL_MACHINE
   char class;

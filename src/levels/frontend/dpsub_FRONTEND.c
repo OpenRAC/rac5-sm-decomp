@@ -4,7 +4,8 @@
  */
 extern void func_023528(double *, char *);
 extern char *func_0235C8(char *, char *, char *);
-extern double func_0233F8(char *);
+struct fp_number_type;
+extern double func_0233F8(struct fp_number_type *);
 
 double dpsub(double first, double second) {
     char left[32];
@@ -17,5 +18,5 @@ double dpsub(double first, double second) {
     func_023528(&b, right);
     *(unsigned int *)(right + 4) ^= 1u;
     value = func_0235C8(left, right, output);
-    return func_0233F8(value);
+    return func_0233F8((struct fp_number_type *)value);
 }

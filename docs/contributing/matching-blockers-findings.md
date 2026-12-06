@@ -1909,7 +1909,7 @@ These candidate entries have source-level C retained under `nonmatching/levels/`
 | [`0x021188`](../../src/levels/frontend/FRONTEND_021188.c) (accepted 9 November 2026) | 40 B | pinned: 40 B, first difference +28 | Recover the null-check and sign-test branch layout without the branch-likely shortening. |
 | [`0x021A00`](../../src/levels/frontend/FRONTEND_021A00.c) (accepted 9 November 2026) | 44 B | pinned: 44 B, first difference +8 | Recover the bounds-failure branch and stride-calculation lifetime. |
 | [`0x021C40`](../../src/levels/frontend/FRONTEND_021C40.c) (accepted 9 November 2026) | 52 B | sdk991111: 52 B, first difference +10 | Recover the bounds-failure branch while retaining the indexed comparison and SDK compiler route. |
-| [`0x024140`](../../nonmatching/levels/FRONTEND_024140.c) | 64 B | pinned: 64 B, first difference +12 | Recover the local float store versus output-pointer setup around the first call. |
+| [`0x024140`](../../src/levels/frontend/FRONTEND_024140.c) (accepted 6 December 2026) | 64 B | pinned: 64 B, first difference +12 | Recover the local float store versus output-pointer setup around the first call. |
 | [`0x026878`](../../src/levels/shared/__eq__C9type_infoRC9type_info_shared.c) (accepted 25 November 2026) | 64 B | pinned: 48 B, first difference +0 | Recover the saved-register frame and comparison-result lifetime around the imported strcmp call. |
 | [`0x0275D0`](../../src/levels/frontend/FRONTEND_0275D0.c) (accepted 11 November 2026) | 52 B | pinned: 52 B, first difference +2 | Recover the lazy-initialization pointer test and its address/register lifetimes without an artificial null check. |
 
@@ -5721,3 +5721,26 @@ across four multiplayer placements, with local bindings for the mode
 index. Its prototype agrees with all nine direct call sites. The pinned
 GNU compiler with `-fno-expensive-optimizations` and the qualified
 `r5900-mfc1` assembler reproduce all 196 bytes at each placement.
+
+### Small front-end bodies and the software double routines
+
+Four retained FRONTEND attempts became exact once each was measured under every accepted profile and assembler rather than only the default pair. The [software double divide](../../src/levels/frontend/FRONTEND_023B70.c) needs the `sdk991111` profile: its retail frame is the 16-byte aligned layout with the return address saved high, which the pinned and `gnu-ee-trial` profiles never emit. The [software double pack](../../src/levels/shared/FRONTEND_0233F8.c) is the GCC 2.95 `fp-bit.c` routine already matched in the boot executable; its C was exact all along but only links 300 bytes with the `ee-frozen` assembler (304 bytes, 15 differing words, with the default one), so the source is listed under that assembler's accepted sources. The [float-to-double conversion](../../src/levels/frontend/FRONTEND_024140.c) also needs `sdk991111`: under the pinned profile the same C keeps 14 of 16 words, with the float argument stored to the stack after the argument moves instead of before them. The [colour blend](../../src/levels/frontend/FRONTEND_011FD8.c) and the [memory card menu setup](../../src/levels/frontend/FRONTEND_018F68.c) link with `gnu-ee-trial` and the pinned profile respectively.
+
+The software double pack body contains no relocations and matches at its
+21 byte-identical USA placements from the one shared source. The frontend
+callers now declare the pack's typed pointer and double result consistently.
+The other newly accepted bodies in these changes use the frontend placement;
+relocation-masked siblings keep their existing status until their local
+bindings and complete linked bodies are verified.
+
+A sweep of every profile and assembler over a retained attempt costs about a minute and should come before any source change.
+
+The [range lookup](../../src/levels/frontend/FRONTEND_014838.c) at 0x014838 reads the loop bound from memory rather than from a cached local, which lets the compiler hoist the load and keep the copy of the bound that retail has. Inside the loop the next item address is computed before the lower index is incremented; that order gives retail's branch-likely compare with the item assignment in its delay slot.
+
+The [memory card menu setup](../../src/levels/frontend/FRONTEND_016988.c) at 0x016988 needed two source changes. Its mode test is a switch on the mode cast to `unsigned`, which removes the range check and gives the retail compare chain 1, 0, 3 with no jump table. One arm stores the constant 1 through a block-scoped `int one = 1;`: the constant then lives in one register for both the compare and the store, as in retail, instead of being loaded again.
+
+The public GCC 2.95.3 `fp-bit.c` adaptations retain the original licence and
+linking exception. The frontend pack uses the unpacked double pointer layout,
+and the frontend `__make_dp` caller returns the pack result consumed by the
+float-to-double conversion. Caller changes are checked against the original
+linked bytes along with the newly accepted functions.
