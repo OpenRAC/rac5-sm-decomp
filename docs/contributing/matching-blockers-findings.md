@@ -6048,3 +6048,7 @@ The source-selected `gnu-ee-trial-static-arg-save-order` profile keeps that sche
 the allocation preference for the two saved registers. The resulting
 128-byte source links exactly in both USA module copies. Both tool
 builds agree, and the parent profile keeps its original accepted object.
+
+### Dayni Moon search and update relay boundaries
+
+The 152-byte [search and notification attempt](../../nonmatching/levels/LEVEL_08_1AE3A8.c) ends before the separate 28-byte [update relay](../../src/levels/08_dayni_moon/LEVEL_08_1AE440.c). The initializer passes the relay's address to the registration helper through a relocated address pair. The relay links exactly with the pinned tools. Its callee is the level's empty callback, a behavior already covered by equivalent relays. The search attempt retains its separately measured first difference and remains in nonmatching.
