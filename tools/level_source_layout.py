@@ -55,7 +55,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compile_boot_trial import digest  # noqa: E402
 import level_function_names  # noqa: E402
 from level_names import LEVEL_NAMES  # noqa: E402
 
@@ -115,16 +114,18 @@ def valid_source(source: str) -> bool:
 
 
 def pinned_headers(source: Path, data: bytes) -> dict[str, bytes]:
-    """Read pinned headers from the source directory or the shared level directory."""
+    """Read pinned headers beside their source or in the shared game directory."""
     levels = ROOT / "src/levels"
-    shared = levels / SHARED
+    boot = ROOT / "src/boot"
+    roots = (levels.resolve(), boot.resolve())
+    in_game_sources = any(source.resolve().is_relative_to(root) for root in roots)
     headers = {}
     for raw_name, expected in PINNED_INCLUDE.findall(data):
         name = raw_name.decode("ascii")
         directory = source.parent
         path = directory / name
-        if not path.exists() and source.resolve().is_relative_to(levels.resolve()):
-            directory = shared
+        if not path.exists() and in_game_sources:
+            directory = levels / SHARED
             path = directory / name
         if path.resolve().parent != directory.resolve():
             raise ValueError(f"{source}: pinned header escapes its directory: {name}")
@@ -389,7 +390,7 @@ def rewrite_references(moves: dict[str, str]) -> int:
 def refresh_family_digest() -> bool:
     raw = FAMILY_SUMMARY.read_text(encoding="utf-8")
     summary = json.loads(raw)
-    current = digest(FAMILY_CONTROLS)
+    current = hashlib.sha256(FAMILY_CONTROLS.read_bytes()).hexdigest()
     if summary["controls_sha256"] == current:
         return False
     FAMILY_SUMMARY.write_text(raw.replace(summary["controls_sha256"], current),

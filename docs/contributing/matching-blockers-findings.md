@@ -2621,9 +2621,10 @@ modules remain exact, and previous source and placement pins are unchanged.
 
 Fourteen other representative C attempts remain in `nonmatching/levels/`
 with measured first differences and reopening conditions. The
-[88-byte packed-table initializer](../../nonmatching/levels/LEVEL_01_0974A8.c)
-requires the source-specific `-mno-check-zero-division` flag to reach the
-correct length but still differs at byte 2. The
+[88-byte packed-table initializer](../../src/levels/01_pokitaru/ENGINE/par/LEVEL_01_0974A8.c)
+originally reached the correct length with the source-specific
+`-mno-check-zero-division` flag and differed at byte 2. Computing the block
+address before the first store reproduces all twenty level placements. The
 [80-byte frontend state guard](../../src/levels/frontend/FRONTEND_021438.c) (accepted 9 November 2026)
 links 72 bytes and first differs at byte 32; the retail retains a redundant
 state check that must not be introduced as purposeless C. The other 277
@@ -5754,3 +5755,14 @@ Five more FRONTEND functions link exactly. Each started from a retained attempt 
 - The [progress meters](../../src/levels/frontend/FRONTEND_01BFE8.c) at 0x01BFE8 draw both sprites through a small inline wrapper. Retail copies the first and third float arguments into the second and fourth argument registers; only the inlined wrapper's separate parameters reproduce those copies. It needs the `gnu-ee-trial-divpad` profile and the `r5900-mfc1` assembler, and is listed among that assembler's accepted sources.
 - The [module header check](../../src/levels/frontend/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
 - The [class dynamic cast](../../src/levels/frontend/FRONTEND_0269E8.c) at 0x0269E8 is the C++ runtime's `__class_type_info::dcast` adapted from public GCC 2.95.3 `gcc/cp/tinfo.cc`. The plain loop over the base table matches under `sdk991111`: the compiler derives the stride-8 offset itself and keeps the object and the index on the stack because it runs out of saved registers. An earlier attempt emulated those stack slots with `volatile` and a hand-stepped offset; neither is needed.
+
+### Texture transform stack saves and display-list bindings
+
+[`FlushTexTransform`](../../src/boot/FlushTexTransform__Q34scee3Psp2Guv.c) uses a tag structure assignment
+and scalar 128-bit assignments for the aligned display-list data. In the
+184-byte USA body the pinned ProDG 2.95.3 compiler's default frame differs in
+six words. The source-specific `-fopt-stack` option produces the original
+16-byte frame and register saves. One shared C implementation reproduces
+the boot entry and [all twenty level bodies](../../src/levels/01_pokitaru/LEVEL_01_0A0AC0.c).
+The level objects preserve `db_dlist+0x54` and `g_cntTag` as named imports
+alongside their local state, flag and matrix update.

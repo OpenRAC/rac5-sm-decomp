@@ -34,6 +34,7 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "FlushTexTransform__Q34scee3Psp2Guv",
     "copytoflat256format",
     "dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG",
     "func_025908",
@@ -2162,6 +2163,9 @@ REPLACEMENTS = (
     Replacement("TexScale__Q34scee3Psp2Guff", 0x01E81870, 0x01E81890,
                 "f7a8780787ab574ce2e96f7de58f3a7bf2e3d6d836dec693c34189920f0104fd",
                 "a4233f07ec31153aa2de10d0dd1b8087259d930554a4a9011638ec91b3042b98"),
+    Replacement("FlushTexTransform__Q34scee3Psp2Guv", 0x01E81890, 0x01E81948,
+                "62377454aee997b9dc007e9a1091529b9021ba81119a3b23b24c5dbf006e657b",
+                "5c078a521699788ac769e9c8a5d8649947c87d9f8a83a187790def612a2c5a09"),
     Replacement("TexOffset__Q34scee3Psp2Guff", 0x01E81948, 0x01E81968,
                 "879d83c1dfc4a16e07cee43171f40739fa9f5a6c66a7713557e6f2945323e9e5",
                 "414c1f635bace892d6f24f74b00d4dc9a83e552d8ff8ad9bd5ac05f6de0d8cd2"),
