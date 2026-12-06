@@ -2296,6 +2296,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-predicate-return": {
+      "id": "rac5-level-predicate-return",
+      "provenance": "Pinned GNU EE with 0045-rac5-predicate-return.patch. Preserve the short-circuit predicate in the saved result and share the epilogue without truncating a boolean. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0045-rac5-predicate-return.patch",
+        "sha256_lf": "abc148505b8878f212a47ee759cf24a65468c2cee243b0ffa0a8cbfe5480d128"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "50198a6a4585b1b97f59959d5dae7a394fea381a52126022a18302a748ee4e35"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

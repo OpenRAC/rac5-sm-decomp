@@ -5259,10 +5259,9 @@ neighbour boundaries. All ten bodies preserve their module-local call
 and data references.
 
 The retained [actor-pair setup](../../nonmatching/levels/LEVEL_09_184810.c)
-links 108 bytes with eight differing words. The retained
-[part-render loop](../../nonmatching/levels/LEVEL_08_1B3148.c)
-links 128 of 136 bytes with 24 differing words. Their source notes
-record the remaining scheduling and loop differences.
+links 108 bytes with eight differing words. The
+[part-render loop](../../src/levels/08_dayni_moon/LEVEL_08_1B3148.c) links all 136 bytes
+with the pinned compiler after recovering the end-pointer setup.
 
 
 ### Callbacks verified by their consumers
@@ -5277,8 +5276,8 @@ qualified GNU EE trial profile. The [pending player test](../../src/levels/16_mu
 and [player or volume test](../../src/levels/16_multiplayer_01/LEVEL_16_17DB70.c) install separate
 callbacks and retain their respective predicates and local call bindings.
 
-The retained [actor predicate callback](../../nonmatching/levels/LEVEL_17_14F0C0.c)
-links all 76 bytes with five differing words around the shared return.
+The [actor predicate callback](../../src/levels/17_multiplayer_02/LEVEL_17_14F0C0.c) links all 76 bytes
+after recovering its shared return and branch delay slot.
 
 
 ### Registrar targets and callback consumers
@@ -5935,3 +5934,23 @@ alternate scratch register for the final byte clear after the void
 call. It preserves the dependency on the symbolic address and the
 stack save. Two compiler builds produced the same binary and the 24
 control objects remained unchanged. Both USA placements link exactly.
+
+### Typed render and predicate callbacks
+
+The [Dayni Moon render callback](../../src/levels/08_dayni_moon/LEVEL_08_1B3148.c) sets up render
+state, draws the enabled parts and restores the original state. Computing
+the end pointer before the iteration pointer gives the retail loop under
+the pinned compiler.
+
+The [multiplayer predicate](../../src/levels/17_multiplayer_02/LEVEL_17_14F0C0.c) rejects an actor if either
+rejection test succeeds. The source-selected `gnu-ee-trial-predicate-return`
+profile keeps the saved boolean result across its shared exit. It moves
+the zero result into the short-circuit branch's delay slot and replaces
+the redundant wide truncation on the path where the second test returns
+a boolean. The caller still consumes an `int` predicate.
+Two compiler builds produced identical binaries and 24 control objects
+kept their pinned hashes.
+
+Both callback addresses are recovered from their original typed
+registration calls. Each caller keeps its original relocation name
+and object hash with the corrected function-pointer declaration.

@@ -6,9 +6,9 @@ extern struct Spawn *func_1B6900(void *arg);
 extern void func_003718(int a, float c, int b, float d);
 extern void func_003748(int a, float c, float d, int b);
 extern void func_0038B8(int a, float c, float d, int b);
-extern int func_088BB8(char *obj, void *fn, int a);
+extern int func_088BB8(void *argument, void (*callback)(void *), unsigned int key);
 extern void func_1B22A0(char *obj, int a, int b);
-extern char D_001B3148[];
+extern void func_1B3148(void *argument) __asm__("D_001B3148");
 
 void func_1B2168(char *o)
 {
@@ -29,7 +29,7 @@ void func_1B2168(char *o)
     func_003718(100, 8.0f, 3, one);
     func_003748(100, 5.0f, one, 3);
     func_0038B8(100, 0.4f, one, 3);
-    func_088BB8(o, D_001B3148, 1);
+    func_088BB8(o, func_1B3148, 1);
     *(int *)(s0 + 0x110) = *(int *)(s0 + 0x110) - 1;
     t = *(float *)(o + 0x70) - one;
     *(float *)(o + 0x70) = t;
