@@ -5920,3 +5920,18 @@ are preserved. The first scheduler is disabled only for these sources.
 Two independent compiler builds produced the same binary and all 24
 control sources retained their object hashes. All twenty USA placements
 link the original 76 bytes.
+
+### Giant Clank prompt timer
+
+The [kind-4 callback](../../src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F6088.c) starts the prompt timer,
+queues a message and clears the prompt flag. The original handler
+registration identifies both USA placements. The prompt wrapper
+uses the message, signed code and unsigned duration contract of its
+existing callers and retains its original object hash.
+
+The source-selected `gnu-ee-trial-static-float-store` profile orders the independent
+address calculations around the floating-point store and uses the
+alternate scratch register for the final byte clear after the void
+call. It preserves the dependency on the symbolic address and the
+stack save. Two compiler builds produced the same binary and the 24
+control objects remained unchanged. Both USA placements link exactly.

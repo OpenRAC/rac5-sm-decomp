@@ -2271,6 +2271,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-static-float-store": {
+      "id": "rac5-level-static-float-store",
+      "provenance": "Pinned GNU EE with 0044-rac5-static-float-store.patch. Restore the order of a static floating-point store, its address setup and an independent message argument; use the alternate scratch for the final byte clear. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0044-rac5-static-float-store.patch",
+        "sha256_lf": "f320747aa8f4e03adae8c751858eee34c90e1dc9dbc9cb0b11eda57b3fc6e089"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "36cbcd780ccea9104102666b7a1626b8f6eef4bea712731e926ba9cb7d79ea42"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
