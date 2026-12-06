@@ -5754,3 +5754,15 @@ Five more FRONTEND functions link exactly. Each started from a retained attempt 
 - The [progress meters](../../src/levels/frontend/FRONTEND_01BFE8.c) at 0x01BFE8 draw both sprites through a small inline wrapper. Retail copies the first and third float arguments into the second and fourth argument registers; only the inlined wrapper's separate parameters reproduce those copies. It needs the `gnu-ee-trial-divpad` profile and the `r5900-mfc1` assembler, and is listed among that assembler's accepted sources.
 - The [module header check](../../src/levels/frontend/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
 - The [class dynamic cast](../../src/levels/frontend/FRONTEND_0269E8.c) at 0x0269E8 is the C++ runtime's `__class_type_info::dcast` adapted from public GCC 2.95.3 `gcc/cp/tinfo.cc`. The plain loop over the base table matches under `sdk991111`: the compiler derives the stride-8 offset itself and keeps the object and the index on the stack because it runs out of saved registers. An earlier attempt emulated those stack slots with `volatile` and a hand-stepped offset; neither is needed.
+
+### Waiting for the asynchronous state change
+
+The [state wait](../../src/levels/frontend/FRONTEND_002D50.c) polls state 3, calling the
+named `DelayThread(800)` import between reads, then publishes state 4.
+The pinned compiler assigns the same symbolic page to its return scratch,
+giving three different register fields with otherwise identical code.
+Selecting a free argument register after delay-slot scheduling preserves
+the retail schedule. Applying the same choice earlier lets the scheduler
+move the saved copy and increases the difference. The per-source
+`gnu-ee-trial-entry-address` profile links all 104 bytes at 21 USA placements.
+The 24 accepted Rykan V control objects retain their original hashes.

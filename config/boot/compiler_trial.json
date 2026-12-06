@@ -2042,6 +2042,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-entry-address": {
+      "id": "rac5-level-entry-address",
+      "provenance": "GNU EE pinned source chain plus 0037-rac5-entry-address.patch. After delay scheduling, use the first argument register for a short-lived symbolic address in a no-argument void entry. Two identical builds with 32-bit Linux GCC 3.3.5 and WORK=/tmp/rac5-short-followup. Only the reviewed USA level sources select this route.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0037-rac5-entry-address.patch",
+        "sha256_lf": "021387570eda3b85c7dbc187aae4cec0bf5c0bda33f47271d48933072f1f12dc"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "79fd9a41a0c0df239849183fe8291589aab167721385e0c5f8b4b0a0a66c2cd7"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
