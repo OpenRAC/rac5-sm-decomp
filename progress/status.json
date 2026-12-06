@@ -1327,16 +1327,16 @@
     "accepted_frontend_c_bytes": 476,
     "accepted_c_bytes_per_unique_source": 80,
     "accepted_c_bytes_by_placement": 1600,
-    "accepted_level_body_placements": 85575,
-    "accepted_level_body_unique_sources": 66901,
-    "accepted_level_body_placement_bytes": 11539356,
-    "accepted_level_body_unique_source_bytes": 9869400,
-    "accepted_level_body_masked_shape_bytes": 1352168,
-    "accepted_level_body_masked_shape_units": 8588,
+    "accepted_level_body_placements": 85595,
+    "accepted_level_body_unique_sources": 66921,
+    "accepted_level_body_placement_bytes": 11541052,
+    "accepted_level_body_unique_source_bytes": 9871096,
+    "accepted_level_body_masked_shape_bytes": 1352376,
+    "accepted_level_body_masked_shape_units": 8590,
     "level_map_bytes": 4675120,
     "level_map_zero_padding_bytes": 195580,
     "level_map_functions": 13094,
-    "accepted_level_map_bytes": 1351656,
+    "accepted_level_map_bytes": 1351864,
     "accepted_level_map_functions": 8608,
     "accepted_level_body_profiles": {
       "gnu-ee-trial": 4041,
@@ -1351,14 +1351,14 @@
       "gnu-ee-trial-move-order": 6,
       "gnu-ee-trial-p2align": 16,
       "gnu-ee-trial-static-arg-order": 2,
-      "pinned": 76346,
+      "pinned": 76366,
       "sdk991111": 1664,
       "sdk991111sumstore": 17,
       "sdk991111sync": 42
     },
     "accepted_level_body_assembler_profiles": {
       "ee-frozen": 41,
-      "gnu-ee-trial": 84586,
+      "gnu-ee-trial": 84606,
       "ps2eeas": 633,
       "r5900-mfc1": 315
     },
@@ -2925,13 +2925,13 @@
       },
       "bodies": {
         "table": "config/levels/bodies.tsv",
-        "table_sha256": "313562ca17aec53760b8a8507e8b0253de1f0bc7ba23c9d83efd88f630d4bc06",
+        "table_sha256": "9386043531ab7a728b27f3bd1061399649c1fddd395498ed406e68d94e38811d",
         "sources_table": "config/levels/body_sources.tsv",
-        "sources_table_sha256": "36ca0b6d22ab6ee6a23f4ad3e2e09bbcb111c751112b7ef8288d32076f24b35b",
-        "placements": 85575,
-        "unique_sources": 66901,
-        "placement_bytes": 11539356,
-        "unique_source_bytes": 9869400,
+        "sources_table_sha256": "9b38ab800fa8ffbdb74635fc933cc729f8f8fa7937bb249d856526fdd4d1b35c",
+        "placements": 85595,
+        "unique_sources": 66921,
+        "placement_bytes": 11541052,
+        "unique_source_bytes": 9871096,
         "profiles": {
           "gnu-ee-trial": 4041,
           "gnu-ee-trial-addu-inplace": 4,
@@ -2945,7 +2945,7 @@
           "gnu-ee-trial-move-order": 6,
           "gnu-ee-trial-p2align": 16,
           "gnu-ee-trial-static-arg-order": 2,
-          "pinned": 76346,
+          "pinned": 76366,
           "sdk991111": 1664,
           "sdk991111sumstore": 17,
           "sdk991111sync": 42
@@ -2970,7 +2970,7 @@
         },
         "assembler_profiles": {
           "ee-frozen": 41,
-          "gnu-ee-trial": 84586,
+          "gnu-ee-trial": 84606,
           "ps2eeas": 633,
           "r5900-mfc1": 315
         },
@@ -3039,7 +3039,7 @@
           "placement_data_bytes": 9272
         },
         "batch_link_size": 25,
-        "body_batch_linker_invocations": 4851
+        "body_batch_linker_invocations": 4852
       },
       "provisional_controls": [
         "LEVEL_01.REL:0x190:24",
@@ -3069,7 +3069,7 @@
     "level_full_module_flow": "0a153c6a1fec77a20deed23d52846ccb8ce4f65f8349bceaac56ee969d608352",
     "level_split_dedupe": "b3b2a6e5526b06be3b7fbf1405910f3fa42ba48b444301e1ecc1cf847a08bb85",
     "level_shape_scenario": "0b84a17077582c211603f07ef2a0cf8299774270499681112890d513cdc2fe47",
-    "level_accepted_shapes": "cc66b4f28b7749726ff2b9a284d2d05ec299ccb326f608668c720c9c6b59d64e",
+    "level_accepted_shapes": "6c626039936d3502eeb4d1bf86785fc3608c99e84b93f4ac8a312ddc032a55f1",
     "boot_zero_padding": "c2f438947f1b011b53339d08d8aadb8c73383e357bdd6f2bba4b0dc9c9aa2e16",
     "level_switch_body": "e5332627ffa1817ffa79178b85cd03a885c13eeb9721fbe1728d99330c32b0d3",
     "level_context_translation": "b22efea1dc6ee0d0e5661dab312042028fe6c8a213c6f7f260bd4ce00b4eac89",

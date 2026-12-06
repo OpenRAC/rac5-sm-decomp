@@ -5311,3 +5311,17 @@ The [EndMovie trigger](../../src/levels/01_pokitaru/LEVEL_01_16C740.c) is refere
 table entry in three modules. Each source adapter uses the local trigger,
 context and queued callback bindings. The three isolated links reproduce
 their full bodies with the default pinned compiler.
+
+
+### Resource pool and Spitfire setup callbacks
+
+The [resource pool initializer](../../src/levels/17_multiplayer_02/MOBYS/ObjectiveBeam/ObjectiveBeam/LEVEL_17_15B278.c) has four USA
+placements. The allocator takes an alignment, a size, a zero argument, a
+source-file label and a line argument. The follow-up setup receives the
+returned pool and count with the original pair of float constants.
+
+The [Spitfire setup callback](../../src/levels/01_pokitaru/LEVEL_01_1B0F70.c) has sixteen USA
+placements. It forms the module-specific lookup key, keeps the address of
+the setup slot across the lookup call and selects effect slot seven. Each
+placement uses its own verified local bindings. The pinned build reproduces
+every linked body.

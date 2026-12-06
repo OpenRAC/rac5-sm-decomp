@@ -9,9 +9,3 @@ extern unsigned int D_00297DC0[];
 extern int D_00208D5C;
 extern int func_1B1DC8(unsigned int);
 extern void func_0EF748(int);
-
-void func_1B0F70(void)
-{
-    D_00208D5C = func_1B1DC8((D_00297DC0[0] << 16) | 0x80007059U);
-    func_0EF748(7);
-}

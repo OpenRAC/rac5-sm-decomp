@@ -8558,7 +8558,8 @@ shared	LEVEL_01_1B0978	function	32	1	1	1	1	12	src/levels/shared/LEVEL_01_1B0978.
 shared	LEVEL_01_1B0998	function	616	1	0	1	0	16			
 shared	LEVEL_01_1B0C00	function	708	1	0	1	0	12			
 shared	LEVEL_01_1B0EC8	function	156	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_1B0EC8.c		
-shared	LEVEL_01_1B0F70	fragment	472	1	0	0	0	16			
+shared	LEVEL_01_1B0F70	fragment	72	1	1	0	0	16	src/levels/01_pokitaru/LEVEL_01_1B0F70.c		
+shared	LEVEL_01_1B0FB8	fragment	400	1	0	0	0	16			
 shared	LEVEL_01_1B1148	function	3200	1	0	1	0	16			
 shared	LEVEL_01_1B1DC8	function	96	2	2	2	2	16	src/levels/01_pokitaru/LEVEL_01_1B1DC8.c		
 shared	LEVEL_01_1B1E28	function	2288	1	0	1	0	16			
@@ -11246,7 +11247,7 @@ shared	LEVEL_16_164190	function	172	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL
 shared	LEVEL_16_164248	function	112	1	1	1	1	4	src/levels/shared/LEVEL_16_164248.c		
 shared	LEVEL_16_1642B8	fragment	12	1	0	0	0	4			
 shared	LEVEL_16_1642C8	function	392	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_1642C8.c		
-shared	LEVEL_16_164450	fragment	136	1	0	0	0	4			MOBYS/ObjectiveBeam/ObjectiveBeam.cpp
+shared	LEVEL_16_164450	fragment	136	1	1	0	0	4	src/levels/16_multiplayer_01/MOBYS/ObjectiveBeam/ObjectiveBeam/LEVEL_16_164450.c		MOBYS/ObjectiveBeam/ObjectiveBeam.cpp
 shared	LEVEL_16_1644D8	function	540	1	0	1	0	4			MOBYS/ObjectiveBeam/ObjectiveBeam.cpp
 shared	LEVEL_16_164750	function	140	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_164750.c		
 shared	LEVEL_16_1647E8	function	60	2	2	2	2	4	src/levels/16_multiplayer_01/LEVEL_16_1647E8.c		
