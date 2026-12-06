@@ -6024,6 +6024,10 @@ The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [sav
 
 The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
 
+### Reloads entering the shared multiplayer flag test
+
+The USA [multiplayer state callback](../../src/levels/17_multiplayer_02/LEVEL_17_150EF0.c) reloads its flag word after the notification call. Two earlier branches also reload the same word in annulled delay slots and enter the shared test. The source-specific GNU EE profile aligns that test and places the first integer argument in the final call guard's delay slot. Both argument registers are unused along the return path. The compiler was rebuilt twice and reproduced the same binary. All 24 accepted comparison objects kept their hashes with the new compiler. The complete 172-byte body matches at the registered USA entry.
+
 ### Floating-point padding at the rotation join
 
 The USA [wrapped rotation update](../../src/levels/08_dayni_moon/LEVEL_08_220348.c) calculates the phase in each period branch before joining at the common wrap. The GNU EE assembler links 188 bytes at both placements with one differing branch word at +0x30. With the existing Ps2EeAs route, the join label includes the floating-point hazard nop and all 188 body bytes match. The extra zero word is unreferenced alignment at each placement and is excluded from the body size.

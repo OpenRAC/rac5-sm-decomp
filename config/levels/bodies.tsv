@@ -65132,6 +65132,7 @@ LEVEL_17.REL	0x14DB98	60	src/levels/17_multiplayer_02/LEVEL_17_14DB98.c
 LEVEL_17.REL	0x14F570	32	src/levels/17_multiplayer_02/LEVEL_17_14F570.c
 LEVEL_17.REL	0x150C60	168	src/levels/17_multiplayer_02/LEVEL_17_150C60.c
 LEVEL_17.REL	0x150FA0	72	src/levels/shared/LEVEL_01_138510.c
+LEVEL_17.REL	0x150EF0	172	src/levels/17_multiplayer_02/LEVEL_17_150EF0.c
 LEVEL_17.REL	0x151370	32	src/levels/17_multiplayer_02/LEVEL_17_151370.c
 LEVEL_17.REL	0x151700	32	src/levels/17_multiplayer_02/LEVEL_17_151700.c
 LEVEL_17.REL	0x1519E0	32	src/levels/17_multiplayer_02/LEVEL_17_1519E0.c

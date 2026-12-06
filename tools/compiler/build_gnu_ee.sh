@@ -91,6 +91,7 @@
 #                 gnu-ee-trial with patches/0019-rac5-fp-multiply-ready-order.patch
 #   gnu-ee-trial-move-order
 #                 the pinned chain with patches/0011-rac5-gpr-move-order.patch
+#   gnu-ee-trial-shared-mask-call-join
 #   gnu-ee-trial-leaf-multiply-shift
 #                 native shift count and low-product scratch in a closed leaf
 #   gnu-ee-trial-static-call-status
@@ -137,7 +138,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-shared-mask-call-join gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111loopconstants sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -327,6 +328,15 @@ SUMS
 5620e21ae2a48e3531442e14434464cd21fe91fc98e147fab1a95f8b2580c1e4  gas/config/tc-mips.c
 SUMS
     build_gas span5b "$OUT/span5b/as-rac5span5b"
+    ;;
+  gnu-ee-trial-shared-mask-call-join)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
+      "$P/0053-rac5-shared-mask-call-join.patch"
+    sums "$selector" <<'SUMS'
+07ea5c7d5a34468fb248ccf449466303e47fb521396321e8e8cffef3a8ed5a6e  gcc/final.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;
   gnu-ee-trial)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch"
