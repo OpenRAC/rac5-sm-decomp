@@ -5809,3 +5809,20 @@ the retail schedule. Applying the same choice earlier lets the scheduler
 move the saved copy and increases the difference. The per-source
 `gnu-ee-trial-entry-address` profile links all 104 bytes at 21 USA placements.
 The 24 accepted Rykan V control objects retain their original hashes.
+
+### Arrival-state mode change
+
+The [arrival mode setter](../../src/levels/04_metalis/LEVEL_04_1E7520.c) logs a state change,
+updates the byte flag at +0x29 and adjusts the per-level count. The Metalis
+and Dayni Moon callers supply a state pointer and a signed mode argument.
+The logging adapters take a message pointer, a signed code and an unsigned
+tag, including the null-message call sites.
+
+The typed C already generates an unsigned byte load. Under the pinned
+compiler with `-fno-schedule-insns2`, four words differ: an independent
+argument move and return-address save appear in reverse order, and the
+byte test uses a different scratch register. The opt-in
+`gnu-ee-trial-byte-branch-frame` profile preserves the retail order and
+chooses the register overwritten by the non-annulled branch delay slot.
+Both 116-byte USA placements link without masking. Twenty-four base
+control objects retain the same hashes under the new profile.

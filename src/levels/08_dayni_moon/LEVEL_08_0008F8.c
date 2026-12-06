@@ -7,7 +7,7 @@ struct Slot {
 extern int func_027B50(int a, int b);
 extern void func_027B70(int a, int b, int c);
 extern struct Slot *func_0008D0(int id);
-extern void func_0BEA10(int a, int b, unsigned int c);
+extern void func_0BEA10(char *a, int b, unsigned int c);
 extern int func_0BE338(int a);
 extern int func_0BEA40(int a);
 extern int func_1439E8(int a);

@@ -1,0 +1,140 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,127 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+
++/* A register argument can move into an already-saved callee register
++   before the independent store of the return address.  Leave the save
++   ahead of the prologue boundary and do not change either stack slot.  */
++static void
++mips_ee_prefer_arg_move_in_prologue (first)
++     rtx first;
++{
++  rtx insn;
++  int saved = 0;
++
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx set, mem, addr, reg, move, move_set, before;
++      if (GET_CODE (insn) == NOTE)
++        {
++          if (NOTE_LINE_NUMBER (insn) == NOTE_INSN_PROLOGUE_END)
++            return;
++          continue;
++        }
++      if (GET_CODE (insn) != INSN || !RTX_FRAME_RELATED_P (insn))
++        return;
++      set = single_set (insn);
++      if (!set)
++        return;
++      mem = SET_DEST (set);
++      reg = SET_SRC (set);
++      if (GET_CODE (mem) != MEM || GET_MODE (mem) != DImode
++          || GET_CODE (reg) != REG)
++        continue;
++      addr = XEXP (mem, 0);
++      if (GET_CODE (addr) != PLUS
++          || !rtx_equal_p (XEXP (addr, 0), stack_pointer_rtx)
++          || GET_CODE (XEXP (addr, 1)) != CONST_INT)
++        continue;
++      if (REGNO (reg) == GP_REG_FIRST + 16)
++        saved = 1;
++      if (!saved || REGNO (reg) != GP_REG_FIRST + 31)
++        continue;
++      move = next_nonnote_insn (insn);
++      before = prev_nonnote_insn (insn);
++      if (!move || !before || GET_CODE (move) != INSN
++          || RTX_FRAME_RELATED_P (move))
++        return;
++      move_set = single_set (move);
++      if (move_set && GET_CODE (SET_DEST (move_set)) == REG
++          && REGNO (SET_DEST (move_set)) == GP_REG_FIRST + 16
++          && GET_CODE (SET_SRC (move_set)) == REG
++          && REGNO (SET_SRC (move_set)) == GP_ARG_FIRST)
++        reorder_insns (move, move, before);
++      return;
++    }
++}
++
++/* If the zero-extended byte dies in a branch against zero, use the
++   register overwritten by the non-annulled delay slot as its temporary.  */
++static void
++mips_ee_prefer_byte_branch_scratch (first)
++     rtx first;
++{
++  rtx insn;
++
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx load, set, src, mem, old, pattern, jump, slot, slot_set;
++      rtx test, condition, note, scratch;
++      if (GET_CODE (insn) != INSN || REG_NOTES (insn))
++        continue;
++      set = single_set (insn);
++      if (!set)
++        continue;
++      old = SET_DEST (set);
++      src = SET_SRC (set);
++      if (GET_CODE (old) != REG || GET_MODE (old) != SImode
++          || REGNO (old) != GP_RETURN || GET_CODE (src) != ZERO_EXTEND)
++        continue;
++      mem = XEXP (src, 0);
++      if (GET_CODE (mem) != MEM || GET_MODE (mem) != QImode
++          || MEM_VOLATILE_P (mem))
++        continue;
++      load = next_nonnote_insn (insn);
++      if (!load || GET_CODE (load) != INSN)
++        continue;
++      pattern = PATTERN (load);
++      if (GET_CODE (pattern) != SEQUENCE || XVECLEN (pattern, 0) != 2)
++        continue;
++      jump = XVECEXP (pattern, 0, 0);
++      slot = XVECEXP (pattern, 0, 1);
++      if (GET_CODE (jump) != JUMP_INSN || INSN_ANNULLED_BRANCH_P (jump)
++          || GET_CODE (slot) != INSN)
++        continue;
++      test = single_set (jump);
++      if (!test || SET_DEST (test) != pc_rtx
++          || GET_CODE (SET_SRC (test)) != IF_THEN_ELSE)
++        continue;
++      condition = XEXP (SET_SRC (test), 0);
++      if ((GET_CODE (condition) != EQ && GET_CODE (condition) != NE)
++          || !rtx_equal_p (XEXP (condition, 0), old)
++          || XEXP (condition, 1) != const0_rtx)
++        continue;
++      if (reg_mentioned_p (old, XEXP (SET_SRC (test), 1))
++          || reg_mentioned_p (old, XEXP (SET_SRC (test), 2)))
++        continue;
++      note = find_regno_note (jump, REG_DEAD, REGNO (old));
++      slot_set = single_set (slot);
++      if (!note || !slot_set || GET_CODE (SET_DEST (slot_set)) != REG
++          || GET_MODE (SET_DEST (slot_set)) != SImode
++          || REGNO (SET_DEST (slot_set)) != GP_RETURN + 1
++          || GET_CODE (SET_SRC (slot_set)) != HIGH
++          || GET_CODE (XEXP (SET_SRC (slot_set), 0)) != SYMBOL_REF)
++        continue;
++      scratch = SET_DEST (slot_set);
++      if (reg_mentioned_p (scratch, XEXP (SET_SRC (test), 1))
++          || reg_mentioned_p (scratch, XEXP (SET_SRC (test), 2)))
++        continue;
++      validate_change (insn, &SET_DEST (set), scratch, 1);
++      validate_change (jump, &XEXP (condition, 0), scratch, 1);
++      if (apply_change_group ())
++        XEXP (note, 0) = scratch;
++    }
++}
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9128,9 @@
+
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_arg_move_in_prologue (first);
++  mips_ee_prefer_byte_branch_scratch (first);
+
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;

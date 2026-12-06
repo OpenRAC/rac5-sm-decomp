@@ -2001,3 +2001,7 @@ src/levels/24_treehouse/LEVEL_24_09A338.c    -fopt-stack
 src/boot/ClankTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0
 src/boot/RatchetShipExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0
 src/boot/SkyboardTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0
+
+# Arrival mode setter: preserve the retail second scheduling decision.
+src/levels/04_metalis/LEVEL_04_1E7520.c    -fno-schedule-insns2
+src/levels/08_dayni_moon/LEVEL_08_20F0F0.c    -fno-schedule-insns2
