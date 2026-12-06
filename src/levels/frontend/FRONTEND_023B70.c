@@ -29,7 +29,7 @@ typedef enum
   CLASS_INFINITY
 } fp_class_type;
 
-typedef struct
+typedef struct fp_number_type
 {
   fp_class_type class;
   unsigned int sign;
