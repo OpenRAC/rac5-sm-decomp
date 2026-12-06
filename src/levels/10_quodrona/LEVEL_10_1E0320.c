@@ -1,7 +1,4 @@
-/* USA LEVEL 10_1E0320.
- * Pinned GNU EE and SN ld link 80 bytes with four differing words,
- * beginning at +0x0C. The accepted callers pass an integer handle, a count and a scale. Revisit the allocation of the two saved integer registers.
- */
+/* Resolve the record index, then update the handle with the requested scale. */
 extern int func_017798(int *handle, int count);
 extern int func_1E0170(int handle, int index, float scale, int count);
 

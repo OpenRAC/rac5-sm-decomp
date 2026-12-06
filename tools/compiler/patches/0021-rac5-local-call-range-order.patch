@@ -1,0 +1,36 @@
+--- a/gcc/local-alloc.c
++++ b/gcc/local-alloc.c
+@@ -1388,6 +1388,33 @@
+ 
+     default:
+       qsort (qty_order, next_qty, sizeof (int), qty_compare_1);
++    }
++
++  /* Keep local allocation deterministic for equally used general
++     registers that overlap a call. Give the longer range first choice
++     after ordinary preferences from hard-register copies.  */
++  {
++      int pos;
++      for (pos = 1; pos < next_qty; ++pos)
++        {
++          int earlier = qty_order[pos - 1];
++          int later = qty_order[pos];
++          if (qty_mode[earlier] == SImode && qty_mode[later] == SImode
++              && qty_min_class[earlier] == GR_REGS
++              && qty_min_class[later] == GR_REGS
++              && qty_n_calls_crossed[earlier] != 0
++              && qty_n_calls_crossed[earlier] == qty_n_calls_crossed[later]
++              && qty_n_refs[earlier] == qty_n_refs[later]
++              && qty_phys_reg[earlier] < 0 && qty_phys_reg[later] < 0
++              && qty_birth[earlier] < qty_death[later]
++              && qty_birth[later] < qty_death[earlier]
++              && qty_death[earlier] - qty_birth[earlier]
++                 < qty_death[later] - qty_birth[later])
++            {
++              qty_order[pos - 1] = later;
++              qty_order[pos] = earlier;
++            }
++        }
+     }
+ 
+   /* Now for each qty that is not a hardware register,

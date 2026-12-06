@@ -4685,7 +4685,7 @@ helper accepts the observed packed word without changing its object.
 The position-copy and effect-wrapper C trials retain their recovered call
 types and the four remaining instruction differences in each body.
 [Position copy](../../nonmatching/levels/LEVEL_05_17E828.c),
-[effect wrapper](../../nonmatching/levels/LEVEL_10_1E0320.c).
+[effect wrapper](../../src/levels/10_quodrona/LEVEL_10_1E0320.c).
 
 ### USA effect color envelope
 
@@ -5420,3 +5420,26 @@ the target's caller-saved register clobbers. This lets all fifteen
 retyped accepted callers keep their original object hashes. The body
 source selects the compiler route and uses `-fno-schedule-insns`
 to recover the original operand order.
+
+
+### Quodrona handle relay and local register allocation
+
+The [handle relay](../../src/levels/10_quodrona/LEVEL_10_1E0320.c) reproduces the full
+80-byte USA body with the original integer handle, integer count and
+floating scale declaration. The original first call resolves the
+index. The second call receives the same handle, count and scale.
+
+The compiler trace shows two local integer quantities with the same
+reference and call counts and different lifetimes. The opt-in route
+gives first choice of a register to the longer-lived quantity after
+ordinary copy preferences. The original handle and count occupy
+their respective saved registers, and the linked body matches at its
+sole USA placement. Twelve independent object controls retain their
+exact hashes.
+
+The [indexed slot update](../../nonmatching/levels/LEVEL_16_159930.c)
+links 116 bytes with five differing words after keeping the original
+index address for the maximum calculation. The
+[graphics record update](../../nonmatching/levels/LEVEL_01_08CD10.c)
+now links 168 bytes at the representative placement, using the
+original count reload after the first record copy.

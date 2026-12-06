@@ -1492,6 +1492,31 @@
         "as": []
       }
     },
+    "gnu-ee-trial-call-range-order": {
+      "id": "rac5-level-gnu-ee-trial-call-range-order",
+      "provenance": "Pinned GNU EE source chain with 0021-rac5-local-call-range-order.patch. The local allocator gives the longer-lived eligible integer quantity first choice after copy preferences when both overlap, cross the same number of calls and have equal reference counts. The binary was reproduced with GCC 3.3.5 on a 32-bit Linux host. This route is selected for the Quodrona handle relay.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0021-rac5-local-call-range-order.patch",
+        "sha256_lf": "23c9efa0a5bc893d218a96d16200261215b200e3df19c15454cdb4f06626a91a"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "2eb7af8ed27cadfd350434f518375d33467fe02bbee4b659e4a883d2ba77ab47"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-arg-clear": {
       "id": "rac5-level-gnu-ee-trial-arg-clear",
       "provenance": "The pinned GNU EE sources with 0012-rac5-arg-clear-delay.patch. On a one-slot call the backward scan can choose an adjacent argument clear over a self-add of another argument after checking resources and slot eligibility. The rule is selected for the measured Quodrona start-state dispatch.",

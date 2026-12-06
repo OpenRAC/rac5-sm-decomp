@@ -16,3 +16,4 @@ LICENSE text eol=lf
 # Unified diff context preserves upstream blank lines and tab indentation.
 tools/compiler/patches/0019-rac5-fp-multiply-ready-order.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0020-rac5-leaf-return-split.patch whitespace=-blank-at-eol,-space-before-tab
+tools/compiler/patches/0021-rac5-local-call-range-order.patch whitespace=-blank-at-eol,-space-before-tab
