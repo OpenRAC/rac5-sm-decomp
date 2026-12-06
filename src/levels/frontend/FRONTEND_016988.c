@@ -1,7 +1,4 @@
-/* FRONTEND.REL:0x016988, pinned / gnu-ee-trial.
- * Linked size is 372 bytes. Retail size is 380 bytes. The first differing word is at +0x6C.
- * Recover the mode dispatch and the argument setup around the named card import.
- */
+/* FRONTEND:0x016988, 380 bytes. Memory card menu setup: resets the card state, sets the write mode, chooses the menu entry and writes four buffer-aligned card blocks. */
 struct MenuHolder;
 
 extern struct MenuHolder D_00197060;
@@ -38,12 +35,10 @@ void func_016988(void)
     func_022B48((char *)&D_00197060);
 
     {
-        int mode = D_00030428;
-        if (mode != 1) {
-            if (!mode || mode == 3)
-                D_000304AC = 1;
-        } else {
-            D_000304AC = 4;
+        int one = 1;
+        switch ((unsigned)D_00030428) {
+        case 1: D_000304AC = 4; break;
+        case 0: case 3: D_000304AC = one; break;
         }
     }
     MEMCARD_SetWriteHeaderOnlyMode__Fb(D_0003043A);

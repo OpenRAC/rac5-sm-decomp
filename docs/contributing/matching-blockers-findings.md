@@ -1759,7 +1759,7 @@ excluded from its C size.
 | [`0x009D28`](../../nonmatching/levels/FRONTEND_009D28.c), 1,064 bytes | Pinned GNU EE links 1,072 bytes, first difference at byte 28 in allocation of the alpha indicator. | Review the indicator's type and lifetime before trying another profile. |
 | [`0x00D298`](../../nonmatching/levels/FRONTEND_00D298.c), 896 bytes | `gnu-ee-trial` links 872 bytes, first difference at byte 0; six call targets remain in order. Its C signature now agrees with the exact 212-byte callers' register roles, while the original formal argument order remains unproved. | Recover the missing saved-register and branch structure. |
 | [`0x00D948`](../../nonmatching/levels/FRONTEND_00D948.c), 744 bytes | `gnu-ee-trial-divpad` links 728 bytes, first difference at byte 16. | Resolve color-state register lifetime and glyph-unpacking schedule. |
-| [`0x00FC88`](../../nonmatching/levels/FRONTEND_00FC88.c), 732 bytes | `gnu-ee-trial` links 736 bytes, first difference at byte 8. | Recover lifetimes of the module base, flags pointer and checksum. |
+| [`0x00FC88`](../../src/levels/frontend/FRONTEND_00FC88.c) (accepted 6 December 2026), 732 bytes | `gnu-ee-trial` links 736 bytes, first difference at byte 8. | Recover lifetimes of the module base, flags pointer and checksum. |
 | [`0x011AD8`](../../nonmatching/levels/FRONTEND_011AD8.c), 744 bytes | `sdk991111sq` links 760 bytes, first difference at byte 0; its stack frame and final tail calls differ. | Find a measured source/profile that retains the retail quadword frame and call endings. |
 | [`0x0149D0`](../../nonmatching/levels/FRONTEND_0149D0.c), 1,084 bytes | Pinned GNU EE links 1,064 bytes, first difference at byte 4; eleven calls retain their order but three branches are missing. | Recover the omitted control-flow paths and live ranges. |
 | [`0x016CD8`](../../src/levels/frontend/FRONTEND_016CD8.c) (accepted 22 November 2026), 1,012 bytes | Pinned GNU EE links 1,012 bytes, first difference at byte 470; the remaining register allocation differs despite equal length. | Recover the C expression and temporary lifetime that select the retail general registers. |
@@ -1909,7 +1909,7 @@ These candidate entries have source-level C retained under `nonmatching/levels/`
 | [`0x021188`](../../src/levels/frontend/FRONTEND_021188.c) (accepted 9 November 2026) | 40 B | pinned: 40 B, first difference +28 | Recover the null-check and sign-test branch layout without the branch-likely shortening. |
 | [`0x021A00`](../../src/levels/frontend/FRONTEND_021A00.c) (accepted 9 November 2026) | 44 B | pinned: 44 B, first difference +8 | Recover the bounds-failure branch and stride-calculation lifetime. |
 | [`0x021C40`](../../src/levels/frontend/FRONTEND_021C40.c) (accepted 9 November 2026) | 52 B | sdk991111: 52 B, first difference +10 | Recover the bounds-failure branch while retaining the indexed comparison and SDK compiler route. |
-| [`0x024140`](../../nonmatching/levels/FRONTEND_024140.c) | 64 B | pinned: 64 B, first difference +12 | Recover the local float store versus output-pointer setup around the first call. |
+| [`0x024140`](../../src/levels/frontend/FRONTEND_024140.c) (accepted 6 December 2026) | 64 B | pinned: 64 B, first difference +12 | Recover the local float store versus output-pointer setup around the first call. |
 | [`0x026878`](../../src/levels/shared/__eq__C9type_infoRC9type_info_shared.c) (accepted 25 November 2026) | 64 B | pinned: 48 B, first difference +0 | Recover the saved-register frame and comparison-result lifetime around the imported strcmp call. |
 | [`0x0275D0`](../../src/levels/frontend/FRONTEND_0275D0.c) (accepted 11 November 2026) | 52 B | pinned: 52 B, first difference +2 | Recover the lazy-initialization pointer test and its address/register lifetimes without an artificial null check. |
 
@@ -5722,6 +5722,39 @@ across four multiplayer placements, with local bindings for the mode
 index. Its prototype agrees with all nine direct call sites. The pinned
 GNU compiler with `-fno-expensive-optimizations` and the qualified
 `r5900-mfc1` assembler reproduce all 196 bytes at each placement.
+
+### Small front-end bodies and the software double routines
+
+Four retained FRONTEND attempts became exact once each was measured under every accepted profile and assembler rather than only the default pair. The [software double divide](../../src/levels/frontend/FRONTEND_023B70.c) needs the `sdk991111` profile: its retail frame is the 16-byte aligned layout with the return address saved high, which the pinned and `gnu-ee-trial` profiles never emit. The [software double pack](../../src/levels/shared/FRONTEND_0233F8.c) is the GCC 2.95 `fp-bit.c` routine already matched in the boot executable; its C was exact all along but only links 300 bytes with the `ee-frozen` assembler (304 bytes, 15 differing words, with the default one), so the source is listed under that assembler's accepted sources. The [float-to-double conversion](../../src/levels/frontend/FRONTEND_024140.c) also needs `sdk991111`: under the pinned profile the same C keeps 14 of 16 words, with the float argument stored to the stack after the argument moves instead of before them. The [colour blend](../../src/levels/frontend/FRONTEND_011FD8.c) and the [memory card menu setup](../../src/levels/frontend/FRONTEND_018F68.c) link with `gnu-ee-trial` and the pinned profile respectively.
+
+The software double pack body contains no relocations and matches at its
+21 byte-identical USA placements from the one shared source. The frontend
+callers now declare the pack's typed pointer and double result consistently.
+The other newly accepted bodies in these changes use the frontend placement;
+relocation-masked siblings keep their existing status until their local
+bindings and complete linked bodies are verified.
+
+A sweep of every profile and assembler over a retained attempt costs about a minute and should come before any source change.
+
+The [range lookup](../../src/levels/frontend/FRONTEND_014838.c) at 0x014838 reads the loop bound from memory rather than from a cached local, which lets the compiler hoist the load and keep the copy of the bound that retail has. Inside the loop the next item address is computed before the lower index is incremented; that order gives retail's branch-likely compare with the item assignment in its delay slot.
+
+The [memory card menu setup](../../src/levels/frontend/FRONTEND_016988.c) at 0x016988 needed two source changes. Its mode test is a switch on the mode cast to `unsigned`, which removes the range check and gives the retail compare chain 1, 0, 3 with no jump table. One arm stores the constant 1 through a block-scoped `int one = 1;`: the constant then lives in one register for both the compare and the store, as in retail, instead of being loaded again.
+
+The public GCC 2.95.3 `fp-bit.c` adaptations retain the original licence and
+linking exception. The frontend pack uses the unpacked double pointer layout,
+and the frontend `__make_dp` caller returns the pack result consumed by the
+float-to-double conversion. Caller changes are checked against the original
+linked bytes along with the newly accepted functions.
+
+### Front-end menus, module loading and the class dynamic cast
+
+Five more FRONTEND functions link exactly. Each started from a retained attempt that was far off; the shapes that closed them are worth reusing in the same module.
+
+- The [menu input dispatch](../../src/levels/frontend/FRONTEND_0175F8.c) at 0x0175F8 tests two helper results that retail does not merge: writing `!a() || !b()` as one condition shares the failure block, so the source repeats the block for each test. Its page counter wraps against a named constant (`int three = 3;`), which keeps the bound in a register and gives retail's `slt` instead of `slti`.
+- The [entry-stack update](../../src/levels/frontend/FRONTEND_022C68.c) at 0x022C68 dispatches on `switch ((unsigned int)action)`. The unsigned operand removes the range check, and the compiler emits the linear compare chain 1, 0, 2, 3 that retail has, reusing a register that already holds 1. A small inline helper (`return st->depth != 8;`) gives the `xori` form of the depth test, and each method call reads its entry into a block-local variable, which settles the argument registers.
+- The [progress meters](../../src/levels/frontend/FRONTEND_01BFE8.c) at 0x01BFE8 draw both sprites through a small inline wrapper. Retail copies the first and third float arguments into the second and fourth argument registers; only the inlined wrapper's separate parameters reproduce those copies. It needs the `gnu-ee-trial-divpad` profile and the `r5900-mfc1` assembler, and is listed among that assembler's accepted sources.
+- The [module header check](../../src/levels/frontend/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
+- The [class dynamic cast](../../src/levels/frontend/FRONTEND_0269E8.c) at 0x0269E8 is the C++ runtime's `__class_type_info::dcast` adapted from public GCC 2.95.3 `gcc/cp/tinfo.cc`. The plain loop over the base table matches under `sdk991111`: the compiler derives the stride-8 offset itself and keeps the object and the index on the stack because it runs out of saved registers. An earlier attempt emulated those stack slots with `volatile` and a hand-stepped offset; neither is needed.
 
 ### Texture transform stack saves and display-list bindings
 

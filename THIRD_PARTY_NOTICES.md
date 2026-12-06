@@ -151,6 +151,13 @@ samples are used.
 `src/boot/`) adapt GCC 2.95.3 text; each carries the upstream notices and cites the
 public file.
 
+The USA frontend `FRONTEND_0233F8.c` adapts the same public `fp-bit.c`
+double pack as `src/boot/__pack_d.c` and uses the retail frontend label.
+`FRONTEND_023B70.c` adapts the double divide and its inline part helper from
+the same file, with the frontend entry and callee names and the second
+operand passed as its raw 64-bit representation. Both preserve the full
+upstream notice and linking exception.
+
 The boot's other GCC runtime functions are C written from the retail code: `dpadd`,
 `__make_dp` and `__make_fp`, the exception handling of `libgcc2.c` (`L_eh`) and
 `frame.c`, and the C++ support of `cp/exception.cc`, `cp/new*.cc`, `cp/tinfo.cc` and
@@ -158,6 +165,11 @@ The boot's other GCC runtime functions are C written from the retail code: `dpad
 `frame.c` and `cp/` sources of the public `gnu-ee-binutils-gcc-1.1` archive, they
 reuse none of it beyond single assignment statements, so they carry no upstream
 notice.
+
+The USA frontend `FRONTEND_0269E8.c` adapts the dynamic-cast walk from
+[`gcc/cp/tinfo.cc` in public GCC 2.95.3](https://github.com/gcc-mirror/gcc/blob/7f236610e99c7a11fb18f056b6446b3c7c40979c/gcc/cp/tinfo.cc).
+It expresses the class and virtual-call layout of this version in C and retains
+the original copyright, GPLv2-or-later notice, and linking exception.
 
 ## Sources ported from sister OpenRAC decompilations (22 November 2026)
 
