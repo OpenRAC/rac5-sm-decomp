@@ -1,7 +1,8 @@
-/* USA LEVEL_01.REL:0x138BD0, 180-byte candidate (14 November 2026).
- * Measured pinned: 22 differing words; first difference at 0x3C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA AgentController activation, 12 placements. Pinned GNU EE links
+ * 172 of 180 bytes at each placement, with 21 differing words from +0x2C.
+ * A null entry or zero count returns failure. On success the record
+ * receives the low byte of the larger of the count and eight. Reopen
+ * when the found entry can follow the retail shared search exit.
  */
 typedef struct Entry {
     char pad_00[0x24];
@@ -32,12 +33,12 @@ typedef struct Obj {
 
 extern Table *D_00206D90;
 
-static __inline__ unsigned int *Min(unsigned int *a, unsigned int *b)
+static __inline__ unsigned int *Max(unsigned int *a, unsigned int *b)
 {
     if (*a < *b) {
-        return a;
+        return b;
     }
-    return b;
+    return a;
 }
 
 static __inline__ Entry *find_entry(Table *t, unsigned int key)
@@ -57,21 +58,18 @@ static __inline__ Entry *find_entry(Table *t, unsigned int key)
 int func_138BD0(Obj *o)
 {
     Rec *r = o->rec;
-    Entry *e;
     unsigned int cap;
-
-    e = find_entry(D_00206D90, 0x462E4E09);
+    const unsigned int *selected;
+    unsigned char amount;
+    Entry *e = find_entry(D_00206D90, 0x462E4E09);
     r->entry = e;
-    if (e == 0) {
+    if (e == 0 || e->count == 0)
         return 0;
-    }
-    if (e->count == 0) {
-        return 0;
-    }
     cap = 8;
-    r->entry = e;
-    r->b24 = 0;
-    r->b25 = *(unsigned char *)Min(&r->entry->count, &cap);
+    selected = Max(&e->count, &cap);
+    amount = *(const unsigned char *)selected;
     r->b26 = 0;
+    r->b25 = amount;
+    r->b24 = 0;
     return 1;
 }

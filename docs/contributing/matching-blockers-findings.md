@@ -6023,3 +6023,16 @@ The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [sav
 ### TargetManager activation and split type checks
 
 The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
+
+### Loop alignment at a continuation reached after a call
+
+The USA [VisibleObjective update callback](../../src/levels/16_multiplayer_01/LEVEL_16_17DAC8.c) has a
+continuation reached by the player and trigger guards and by fallthrough
+from the update call. The pinned compiler reaches the same continuation
+four bytes early because jump alignment normally applies after a barrier.
+The measured, per-source `gnu-ee-trial-fallthrough-latch` profile extends eight-byte
+jump alignment to a real loop continuation when a comparison feeds a
+conditional backward branch. It skips non-emitting RTL use markers when
+checking the preceding call. Two compiler builds agree. The 164-byte
+body matches at its original USA entry, and 24 controls retain their
+object hashes with both default and eight-byte jump alignment.
