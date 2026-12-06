@@ -14,9 +14,9 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 1,150 compiler-produced C objects. Its verified
-catalogue records 1,150 bodies (176,468 compiled bytes plus 2,176 zero alignment
-bytes). Of these, 1,134 reviewed placements supply 170,888 accepted C bytes.
+The current campaign contains 1,156 compiler-produced C objects. Its verified
+catalogue records 1,156 bodies (177,216 compiled bytes plus 2,196 zero alignment
+bytes). Of these, 1,140 reviewed placements supply 171,636 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
@@ -110,7 +110,7 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 1134` and `counted_bytes: 170888`.
+`whole_elf_exact: true`, `counted_matches: 1140` and `counted_bytes: 171636`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,

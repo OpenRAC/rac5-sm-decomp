@@ -45,6 +45,8 @@ def input_fingerprint() -> str:
              "terminal_jump": item.terminal_jump,
              "terminal_call": item.terminal_call,
              "terminal_handler": item.terminal_handler,
+             **({"reviewed_return_bytes": item.reviewed_return_bytes}
+                if item.reviewed_return_bytes is not None else {}),
              "source_sha256": _sha(source_path(item.name).read_bytes()),
              "source_location": source_path(item.name).relative_to(ROOT).as_posix()}
             for item in REPLACEMENTS

@@ -1908,3 +1908,10 @@ src/levels/01_pokitaru/LEVEL_01_0E87A0.c  -malign-jumps=3
 src/levels/16_multiplayer_01/LEVEL_16_0D7728.c  -malign-jumps=3
 
 src/boot/IsT10K.c    sdk991111 -O2 -G0
+
+src/boot/func_1EA4058.c    sdk991111 -O2 -G0
+src/boot/ps2fioBglock.c    sdk991111sq -O2 -G0
+src/boot/__smakebuf.c    prodg2953 -O2 -G0
+src/boot/func_01ED1D40.c    sdk991111 -O2 -G0
+src/boot/H_slotalloc.c    sdk991111 -O2 -G0
+src/boot/F_iob_lookup.c    sdk991111 -O2 -G0

@@ -140,10 +140,15 @@ def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels,
     entries = (*calls.get(address, ()), *(registered or {}).get(address, ()))
     bound_source = replacement is not None and (
         replacement.name, replacement.start, replacement.end) == (name, address, next_entry)
+    reviewed_bytes = replacement.reviewed_return_bytes if bound_source else None
+    if reviewed_bytes is not None and (
+            body_end - address != reviewed_bytes or body_end in edges or body_end in labels
+            or struct.unpack_from("<I", code, body_end - TEXT_START)[0] != 0):
+        return False
     if ((name != f"func_{address:08X}" and not bound_source) or address % 8 or next_entry % 8
             or next_entry - body_end != 4
             or not any(not address <= site < next_entry for site in entries)
-            or (next_entry not in labels and next_entry not in calls)):
+            or (reviewed_bytes is None and next_entry not in labels and next_entry not in calls)):
         return False
     if any(not address <= site < body_end for target in range(address + 4, body_end, 4)
            for site in edges.get(target, ())):
@@ -271,10 +276,12 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
                 raise ValueError(f"linked body does not start at its boot label: {name}")
             if body_end > label_next:
                 raise ValueError(f"body exceeds its boot code interval: {name}")
-        elif body_end != next_label and not unnamed_alignment(
+        replacement = replacements.get(name)
+        if ((name not in bounds and body_end != next_label)
+                or (replacement is not None and replacement.reviewed_return_bytes is not None)) and not unnamed_alignment(
                 name, address, body_end, next_label, edges, calls, label_starts, code, decoder,
                 reviewed_terminal_jump=owner is not None and owner.terminal_jump is not None,
-                registered=registered, replacement=replacements.get(name)):
+                registered=registered, replacement=replacement):
             raise ValueError(f"unnamed body lacks a supported complete span: {name}")
         terminal = words[(body_end - 8 - TEXT_START) // 4]
         # These are compiled extents, not independently proven retail function

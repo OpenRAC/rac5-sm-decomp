@@ -77,7 +77,7 @@ FOG loop mismatch motivated the
 ## Combined provisional C witness
 
 **Historical qualification:** the measurements in this section describe the initial
-20-body campaign. The current pure-C campaign links 1,150 objects and catalogues 1,150
+20-body campaign. The current pure-C campaign links 1,156 objects and catalogues 1,156
 bodies; every object span expands a global function symbol. Its current counts and
 source policy are in [boot-trial-gate.md](boot-trial-gate.md). These are different
 measures: one object can contain more than one body. Inline-assembly experiments

@@ -60,7 +60,7 @@ class WitnessBoundariesTests(unittest.TestCase):
         name = "shared_function"
         caller = next_entry + 8
         code = struct.pack("<4I", 0, 0x03E00008, 0, 0)
-        owner = SimpleNamespace(name=name, start=start, end=next_entry)
+        owner = SimpleNamespace(name=name, start=start, end=next_entry, reviewed_return_bytes=None)
         self.assertTrue(unnamed_alignment(name, start, end, next_entry,
                                           {}, {start: [caller]}, {next_entry}, code, None,
                                           replacement=owner))
@@ -72,6 +72,31 @@ class WitnessBoundariesTests(unittest.TestCase):
         self.assertFalse(unnamed_alignment(name, start, end, next_entry,
                                            {}, {start: [caller]}, {next_entry}, code, None,
                                            replacement=owner))
+
+    def test_reviewed_return_extent_needs_closed_flow_and_unreferenced_zero_word(self):
+        start = TEXT_START
+        end, next_entry = start + 12, start + 16
+        name = "reviewed_callee"
+        caller = next_entry + 8
+        code = struct.pack("<4I", 0, 0x03E00008, 0, 0)
+        owner = SimpleNamespace(name=name, start=start, end=next_entry, reviewed_return_bytes=12)
+        calls = {start: [caller]}
+        self.assertTrue(unnamed_alignment(name, start, end, next_entry,
+                                          {}, calls, set(), code, None, replacement=owner))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {}, {}, set(), code, None, replacement=owner))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {end: [caller]}, calls, set(), code, None, replacement=owner))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {start + 4: [caller]}, calls, set(), code, None, replacement=owner))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {}, calls, {end}, code, None, replacement=owner))
+        nonzero = code[:12] + struct.pack("<I", 1)
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {}, calls, set(), nonzero, None, replacement=owner))
+        owner.reviewed_return_bytes = 8
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {}, calls, set(), code, None, replacement=owner))
 
     def test_qsort_comparator_supplies_an_independent_unnamed_entry(self):
         start = TEXT_START

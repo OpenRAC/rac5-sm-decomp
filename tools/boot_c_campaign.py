@@ -34,6 +34,12 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "func_1EA4058",
+    "ps2fioBglock",
+    "__smakebuf",
+    "func_01ED1D40",
+    "H_slotalloc",
+    "F_iob_lookup",
     "func_0981F8",
     "func_098380",
     "IsT10K",
@@ -1240,6 +1246,9 @@ class Replacement:
     terminal_jump: str | None = None
     terminal_call: str | None = None
     terminal_handler: str | None = None
+    # A reviewed return extent followed by one zero word. This does not
+    # claim the entry after the zero word or count padding as compiled code.
+    reviewed_return_bytes: int | None = None
 
 
 def object_digest_matches(item: Replacement, observed: str,
@@ -3726,6 +3735,9 @@ REPLACEMENTS = (
     Replacement("scePadRead", 0x01EA3F60, 0x01EA3FD8,
                 "c9737d8e8fc16aa2a82b0f71867214c8d396aec7eb7de24c9712ff335dd3b06b",
                 "23b3ce16ab76af5fb08a6fb5e79f0716fd211127f4b25e08e8c77e9ab063d1ee"),
+    Replacement("func_1EA4058", 0x01EA4058, 0x01EA4110,
+                "b599bc4cad4514dee92ac34f88b623f8c9d247eb49aca8e061fa53e858412c8a",
+                "dc3f56d935359a9c6b25a787304a7537a16c44fa788c1ee0c151ae186510ce78", reviewed_return_bytes=180),
     Replacement("scePadSetMainMode", 0x01EA4128, 0x01EA41E0,
                 "c60662208ded017284d4caec6fda5c60e71d35ea73b60d58e24a8b32bea95dd2",
                 "86465eb3248ce609f712fb6aad5cdc4959b53db3cef47ce8dc328c92139485e6"),
@@ -4032,6 +4044,9 @@ REPLACEMENTS = (
     Replacement("ps2fioLoadExec", 0x01EBD248, 0x01EBD2B8,
                 "69e6a8bf1f1ea29a2576187953ff4782e6eb8a3802fb3f32887d78bf5143f7b6",
                 "7c324fb6894f024b355cf9edb9e24f05037450dc38a4997e73417106da05ffc7"),
+    Replacement("ps2fioBglock", 0x01EBD2C0, 0x01EBD308,
+                "2b3a1360113d919f46513618b1268541e07bd290f42d429e97e50785352d30b5",
+                "caafb8eef694641a8ec28ce81ff0455fc01390026fe6c0fec3fa81ebfff8e854", reviewed_return_bytes=68),
     Replacement("asyncInit", 0x01EBD768, 0x01EBD828,
                 "3061c8c2a46d4398a32b6d37c8f65531ae2cc7dcabb39be085279dc9b71b7de0",
                 "f7abeea1b7e17451b47d5b4366da88c606fd24b26b05e1c81d11b49264c86de4"),
@@ -4234,6 +4249,9 @@ REPLACEMENTS = (
     Replacement("_fwalk", 0x01EC6FD0, 0x01EC7068,
                 "6c912604c179682bc3141728f71cc076faec48fa434061027d21dd5f5a11b07e",
                 "c5663ab11f985fc3cfa24fe279fd0f5357d4fcda6778830a5cbca663a8727d6b"),
+    Replacement("__smakebuf", 0x01EC7068, 0x01EC7130,
+                "174e72e5453e68ba20c80bf539a91b858e198cb9d79137b538240c87aa190968",
+                "445e215866571d7099b6b0270560d2136956a2067237d859e94fabaea8185c8d", reviewed_return_bytes=196),
     Replacement("__srefill", 0x01EC71C0, 0x01EC7328,
                 "d3b4b78d7a2665a4ee10794c992630b95833bbb551e41901275894810ca7dea2",
                 "16884c55011b08866777d5d2cf12d0500c613c47cbfbd330d8d453dc5084fdb1"),
@@ -4491,6 +4509,9 @@ REPLACEMENTS = (
     Replacement("func_01ED1D00", 0x01ED1D00, 0x01ED1D40,
                 "e313c942ef14b22f271f8b1df65e3263c9f3838993154c22d0ba3aae07e91649",
                 "3d8b0c2772c821168c7bb17645a6ceb56141f3087d4ce5560529b2ed29bc124a"),
+    Replacement("func_01ED1D40", 0x01ED1D40, 0x01ED1D80,
+                "32d0dd8b9d97e7d41654435f843a8427ba9dee97dc1ede7d62a724e15b14f323",
+                "fde5155767f9d2fe37ca71c0c4d917b4ee0ef653ae35804100ee5dc0298f1d73", reviewed_return_bytes=60),
     Replacement("sceTtyWrite", 0x01ED1F18, 0x01ED2090,
                 "97ef2a882d41cfaadefb7c5f5ee7e20ab227746bd591ec6627872bd3e83e0c9b",
                 "0f4851d5f2fb463db47cc47686e6d1e0fa021478f3f33b82ef7af7cd1ff7a236"),
@@ -4563,9 +4584,15 @@ REPLACEMENTS = (
     Replacement("sceSifGetNextRequest", 0x01ED4A80, 0x01ED4AD8,
                 "16779cc1432277f0402705a37e0895dbb19dd93eb62eaf5e9f23b62e3bc7850f",
                 "09176fe71143e407cf297295266660618b639adc55a9b666b1f1e816843e68ee"),
+    Replacement("H_slotalloc", 0x01ED4D58, 0x01ED4DE0,
+                "d974d054a1ff4d092e1cf02bba54cf47a40199830d35dbd79b02c859d72c0cd1",
+                "5cda29d1b03f7411d57f511614f56bf29535ac59100c79126afc1055bdd197e6"),
     Replacement("func_01ED4DE0", 0x01ED4DE0, 0x01ED4ED0,
                 "8c950efb5237d1b4a37bd4842db0b510746895df8f846e1fba84393842164a4d",
                 "c9ca36aa4ae832fe60c4dfe10b4d3bb907a09b3a4e0ced9d1aee436f4aff7ba9"),
+    Replacement("F_iob_lookup", 0x01ED4ED0, 0x01ED4F40,
+                "de25f0d2bb733c40a7ae32588904d755271bed6251c46a1bcafa4f7b107e2c00",
+                "d09dcc273c7d3b0a65d4a760661171792c69b419e742cf17162855a2a81c474a", reviewed_return_bytes=108),
     Replacement("func_01ED52F8", 0x01ED52F8, 0x01ED5350,
                 "36e7b885895ddadc28780ca081a88401e542963150f5b0b2577e9ce26ce84bf7",
                 "f8f6fdb9bd62d365ef174dbb4012c78b940d68e5b078e1ce4b1066777d8767af", pool=0x01F27848),
@@ -4794,6 +4821,7 @@ REPLACEMENTS = (
 
 # Addresses measured in the existing one-function linker witnesses.
 LINKER_SYMBOLS = (
+    "fs_ensure_ready_01ED4CE0 = 0x01ED4CE0;",
     "D_00298290 = 0x01F695A8;",
     "D_0029829C = 0x01F695B4;",
     "D_01EFE430 = 0x01EFE430;",
@@ -5076,7 +5104,6 @@ LINKER_SYMBOLS = (
     "EngineParts = 0x01EF0870;",
     "ExitDeleteThread = 0x01ED0AA0;",
     "F_call_rpc = 0x01ED4DE0;",
-    "F_iob_lookup = 0x01ED4ED0;",
     "F_lock = 0x01ED5350;",
     "F_unlock = 0x01ED5380;",
     "FlushCache = 0x01ED0EE0;",
@@ -5105,7 +5132,6 @@ LINKER_SYMBOLS = (
     "H_request_bind = 0x01ED4300;",
     "H_request_end = 0x01ED4088;",
     "H_request_rdata = 0x01ED4198;",
-    "H_slotalloc = 0x01ED4D58;",
     "H_unlock = 0x01ED5380;",
     "IOP_HEAP_BASE = 0x01EFEFF4;",
     "IOP_HEAP_CLIENT = 0x01FE7140;",
@@ -5276,7 +5302,6 @@ LINKER_SYMBOLS = (
     "__sccl = 0x01EC8170;",
     "__sce_sema_id = 0x01EFF018;",
     "__sjthrow = 0x01E97258;",
-    "__smakebuf = 0x01EC7068;",
     "__terminate_handler = 0x01EF6B8C;",
     "__throw_type_match_rtti = 0x01E99FA8;",
     "__ti10bad_typeid = 0x01FEFA60;",
@@ -5438,7 +5463,6 @@ LINKER_SYMBOLS = (
     "func_01E9C5D0 = 0x01E9C5D0;",
     "func_01EA3A50 = 0x01EA3A50;",
     "func_01ED1808 = 0x01ED1808;",
-    "func_01ED1D40 = 0x01ED1D40;",
     "func_01ED25A8 = 0x01ED25A8;",
     "func_01ED32C0 = 0x01ED32C0;",
     "func_01ED32E8 = 0x01ED32E8;",
@@ -5489,7 +5513,6 @@ LINKER_SYMBOLS = (
     "func_1E9AD00 = 0x01E9AD00;",
     "func_1E9B5A8 = 0x01E9B5A8;",
     "func_1E9B998 = 0x01E9B998;",
-    "func_1EA4058 = 0x01EA4058;",
     "func_1EAB7E0 = 0x01EAB7E0;",
     "func_1EB4E08 = 0x01EB4E08;",
     "func_1EB51B8 = 0x01EB51B8;",
@@ -5782,7 +5805,6 @@ LINKER_SYMBOLS = (
     "positional_sounds_locked = 0x01EF69B4;",
     "printf = 0x01EC7138;",
     "ps2fioAllocHandle = 0x01EBB920;",
-    "ps2fioBglock = 0x01EBD2C0;",
     "ps2fioFreeHandle = 0x01EBB960;",
     "ps2fio_ctx = 0x01FD4240;",
     "ps2fio_dev_table = 0x01FD4170;",
@@ -6148,6 +6170,13 @@ def validate_replacements() -> None:
            for item in REPLACEMENTS):
         raise ValueError("C interval pools must be 4-byte aligned inside the retail .rodata")
     for item in REPLACEMENTS:
+        if item.reviewed_return_bytes is not None and (
+                type(item.reviewed_return_bytes) is not int
+                or item.reviewed_return_bytes < 8
+                or item.reviewed_return_bytes % 4
+                or item.end - item.start != item.reviewed_return_bytes + 4
+                or item.terminal_jump or item.terminal_call or item.terminal_handler):
+            raise ValueError(f"{item.name}: invalid reviewed return interval")
         if sum(mode is not None for mode in (
                 item.terminal_jump, item.terminal_call, item.terminal_handler)) > 1:
             raise ValueError(f"{item.name}: more than one terminal transfer")

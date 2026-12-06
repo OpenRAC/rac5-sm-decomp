@@ -52,6 +52,12 @@ word. The entire owner interval must still be rebuilt exactly without assembly
 fallback. CI checks public metadata and source
 policy, but cannot replace the private gate or semantic review.
 
+When the code after a returning body has no independently named entry, the
+owner may declare `reviewed_return_bytes` for the measured body followed by
+one zero word. The gate checks the linked extent, an external caller, closed
+return flow through the delay slot, and the absence of incoming control or a
+label at the zero word. This makes no claim about the code after that word.
+
 For a compiler-generated terminal jump, explicitly name the reviewed target on
 the replacement owner. The gate requires the object's final jump relocation
 to that symbol, an independently identified target entry, and closed flow

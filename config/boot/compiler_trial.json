@@ -67,6 +67,7 @@
     "src/boot/FOG_PreUpdate__Fv.c",
     "src/boot/FOG_SetProperties__FUiffUif.c",
     "src/boot/FOG_Update__FUi.c",
+    "src/boot/F_iob_lookup.c",
     "src/boot/FastIDCT8x8.c",
     "src/boot/FastIDCT8x8d.c",
     "src/boot/FastMemCopy__FPvPCvUi.c",
@@ -103,6 +104,7 @@
     "src/boot/HIT_freadAsync__FPvUiUiPi.c",
     "src/boot/HIT_fseek__FPii9SEEKPARAM.c",
     "src/boot/HUDOFFSET_GetOffset__FUi.c",
+    "src/boot/H_slotalloc.c",
     "src/boot/InitAlarm.c",
     "src/boot/InitExecPS2.c",
     "src/boot/InitTLB.c",
@@ -572,6 +574,7 @@
     "src/boot/__rtti_user.c",
     "src/boot/__sclose.c",
     "src/boot/__sinit.c",
+    "src/boot/__smakebuf.c",
     "src/boot/__sread.c",
     "src/boot/__srefill.c",
     "src/boot/__sseek.c",
@@ -808,6 +811,7 @@
     "src/boot/func_01EC5CF8.c",
     "src/boot/func_01ED1CD8.c",
     "src/boot/func_01ED1D00.c",
+    "src/boot/func_01ED1D40.c",
     "src/boot/func_01ED3310.c",
     "src/boot/func_01ED3FF8.c",
     "src/boot/func_01ED4018.c",
@@ -856,6 +860,7 @@
     "src/boot/func_1E92E98.c",
     "src/boot/func_1E932D8.c",
     "src/boot/func_1E94448.c",
+    "src/boot/func_1EA4058.c",
     "src/boot/get_psm_from_pixel_mode__Fi.c",
     "src/boot/hddsvcGetFreeSpace.c",
     "src/boot/higIoClose__Fi.c",
@@ -893,6 +898,7 @@
     "src/boot/popmalloctotal.c",
     "src/boot/powf.c",
     "src/boot/ps2fioAddSpaceToPartition.c",
+    "src/boot/ps2fioBglock.c",
     "src/boot/ps2fioBuildFilesystem.c",
     "src/boot/ps2fioChStat.c",
     "src/boot/ps2fioClose.c",
@@ -1816,5 +1822,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1150
+  "expected_objects": 1156
 }
