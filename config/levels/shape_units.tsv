@@ -6580,7 +6580,7 @@ shared	LEVEL_01_0999B0	function	2932	1	0	1	0	19
 shared	LEVEL_01_09A528	function	64	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_09A528.c		
 shared	LEVEL_01_09A568	function	88	1	1	1	1	19	src/levels/01_pokitaru/DRAW_RenderBegin__FUi_LEVEL_01.c	DRAW_RenderBegin__FUi	
 shared	LEVEL_01_09A5C0	function	316	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_09A5C0.c		
-shared	LEVEL_01_09A700	function	104	1	0	1	0	19			
+shared	LEVEL_01_09A700	function	104	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_09A700.c		
 shared	LEVEL_01_09A7C0	function	1784	1	0	1	0	19			
 shared	LEVEL_01_09AEB8	function	1108	1	0	1	0	12			
 shared	LEVEL_01_09B310	function	64	1	0	1	0	16			

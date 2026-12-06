@@ -4,7 +4,7 @@ typedef struct Rec {
 } Rec;
 
 extern void func_11C450(void);
-extern void func_08B3C0(int kind, void (*handler)(void), char *object, int arg);
+extern void func_08B3C0(int kind, void (*handler)(void), void *context, int arg);
 
 void func_11C548(char *object)
 {

@@ -504,11 +504,18 @@ uninterrupted additions, and stores outside the measured chain keep
 the SDK object hashes. The caller with typed pointer declarations uses
 the same pointer-to-buffer interface as the shared C body.
 
-The [draw callback registration](../../nonmatching/levels/LEVEL_02_0A0DD0.c)
-links 84 bytes against the 104-byte retail body. The pinned compiler
-reuses the layer offset across accesses. Six pass and optimization
-variants preserved the discrepancy or produced a larger one. Reopen
-after recovering the original layer references and callback interface.
+The [draw callback registration](../../src/levels/01_pokitaru/LEVEL_01_09A700.c)
+reproduces 104 bytes at twenty USA placements. The original code evaluates
+the layer stride three times. The pinned compiler's first common
+subexpression pass reduces those to one. The opt-in `gnu-ee-trial-stride-cse`
+profile preserves the products. The C evaluates the layer check, free-list
+address, and draw-queue address independently, and sums the layer and slot
+offsets before adding the table base. All 24 control objects keep their
+original SHA-256 under the trial.
+
+The third argument is the registered callback's context pointer. Updating
+the declarations in 33 accepted callers to use an opaque context pointer
+preserves the original object bytes.
 
 #### USA gadget record lookup
 
