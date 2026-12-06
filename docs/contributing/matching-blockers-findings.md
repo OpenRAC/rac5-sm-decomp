@@ -6024,6 +6024,12 @@ The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [sav
 
 The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
 
+### Slot resets and packet control fields
+
+The USA [slot reset](../../src/levels/16_multiplayer_01/LEVEL_16_0A2450.c) takes the addresses of five state arrays before writing the slot record. Declaring those pointers in their original lifetime order lets the pinned profile reproduce the 156-byte body at all twenty placements.
+
+The USA [packet control helper](../../src/levels/01_pokitaru/LEVEL_01_0E8118.c) calculates its flag first and expresses the second clamp as a signed comparison against minus one. It uses unsigned shifts for the packed fields. The pinned profile reproduces its 180-byte body at all fifteen placements with the original tables and initializer for each module.
+
 ### Periodic notification and call argument order
 
 The USA [periodic notification](../../src/levels/01_pokitaru/LEVEL_01_01ACD0.c) toggles the update phase, advances the operation and posts the completion message. The status clear is independent of the argument construction. The measured profile keeps the clear before the first call's argument setup and completes the split immediate in its delay slot. It also schedules the next call's constant argument before the independent halfword load. The compiler checks the argument uses and the status address in RTL before moving instructions. Both compilers agree and 24 control objects retain their hashes. The linked 196-byte body reproduces all twenty USA placements.
