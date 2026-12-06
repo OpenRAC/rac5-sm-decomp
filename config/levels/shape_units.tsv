@@ -2185,7 +2185,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 08_dayni_moon	LEVEL_08_1B2B20	function	1292	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1B3030	function	208	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1B3030.c		
 08_dayni_moon	LEVEL_08_1B3100	function	72	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1B3100.c		
-08_dayni_moon	LEVEL_08_1B3148	function	136	1	0	1	0	1			
+08_dayni_moon	LEVEL_08_1B3148	function	136	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1B3148.c		
 08_dayni_moon	LEVEL_08_1B31D0	function	208	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1B31D0.c		
 08_dayni_moon	LEVEL_08_1B32A0	function	268	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1B33B0	function	132	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1B33B0.c		
@@ -3920,7 +3920,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 17_multiplayer_02	LEVEL_17_14EC40	function	396	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_14EC40.c		
 17_multiplayer_02	LEVEL_17_14EDD0	function	220	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_14EDD0.c		
 17_multiplayer_02	LEVEL_17_14EEB0	function	528	1	0	1	0	1			
-17_multiplayer_02	LEVEL_17_14F0C0	function	76	1	0	1	0	1			
+17_multiplayer_02	LEVEL_17_14F0C0	function	76	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_14F0C0.c		
 17_multiplayer_02	LEVEL_17_14F110	function	52	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_14F110.c		
 17_multiplayer_02	LEVEL_17_14F148	function	164	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_14F148.c		
 17_multiplayer_02	LEVEL_17_14F1F0	function	148	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_14F1F0.c		
