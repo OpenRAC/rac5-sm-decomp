@@ -19,7 +19,8 @@ typedef struct {
 
 extern u8 D_0002FE01;
 extern u32 D_0002FE1C;
-extern void *memset(void *destination, int value, int size);
+extern void *rel_memset(void *destination, int value, unsigned int size)
+    __asm__("memset");
 extern u32 func_0001C530(const void *data, u32 size);
 
 LoadStatus func_00FC88(RelModule *module)
@@ -31,7 +32,7 @@ LoadStatus func_00FC88(RelModule *module)
     u32 index;
     u32 checksum;
 
-    memset(&status, 0, sizeof(status));
+    rel_memset(&status, 0, sizeof(status));
     status.absent = 1;
     if (module == 0) {
         LoadStatus result = status;
