@@ -6028,6 +6028,10 @@ The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVE
 
 The USA [periodic notification](../../src/levels/01_pokitaru/LEVEL_01_01ACD0.c) toggles the update phase, advances the operation and posts the completion message. The status clear is independent of the argument construction. The measured profile keeps the clear before the first call's argument setup and completes the split immediate in its delay slot. It also schedules the next call's constant argument before the independent halfword load. The compiler checks the argument uses and the status address in RTL before moving instructions. Both compilers agree and 24 control objects retain their hashes. The linked 196-byte body reproduces all twenty USA placements.
 
+### Native shift count in the Bink multiply helper
+
+The USA boot [mult64andshift](../../src/boot/mult64andshift.c) multiplies two unsigned words, shifts the product by the low six count bits, and returns the signed low word. The source retains the mask. The measured `gnu-ee-trial-leaf-multiply-shift` profile folds that mask only for a closed native multiply-and-shift leaf and uses the spare caller-saved return-bank register for the low product. The body reproduces all 48 bytes and both compiler builds and the existing control objects were checked.
+
 ### Row-first indexing in the packed bit grid
 
 The USA [packed grid query](../../src/levels/01_pokitaru/LEVEL_01_0A7B30.c) keeps the coordinates and row offset at their original widths and tests a byte mask after checking the bounds. Materializing the grid base before the index calculation preserves its register lifetime. Adding the row offset before the column preserves the operand order. The pinned profile links the complete 136-byte body with its original availability call and grid data at all fifteen placements.

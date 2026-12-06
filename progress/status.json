@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2924,
-    "accepted_c_bytes": 173208,
+    "accepted_c_bytes": 173256,
     "accepted_functions": [
       "_exit",
       "MEMCARD_Idle__Fv",
@@ -850,6 +850,7 @@
       "RAD_IOPMemoryAmount",
       "RAD_IOPGetIOStatus",
       "RAD_IOPStartSound",
+      "mult64andshift",
       "radfsqrt",
       "BinkOpenRAD_IOP",
       "copytoflat256format",
@@ -1166,7 +1167,7 @@
       "sn_reg_frame",
       "sn_dereg_frame"
     ],
-    "scoped_code_percent": 34.71797956
+    "scoped_code_percent": 34.72760072
   },
   "levels": {
     "placements": [
@@ -1581,8 +1582,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1156,
-      "counted_bytes": 173208,
+      "counted_matches": 1157,
+      "counted_bytes": 173256,
       "accepted_functions": [
         "_exit",
         "MEMCARD_Idle__Fv",
@@ -2425,6 +2426,7 @@
         "RAD_IOPMemoryAmount",
         "RAD_IOPGetIOStatus",
         "RAD_IOPStartSound",
+        "mult64andshift",
         "radfsqrt",
         "BinkOpenRAD_IOP",
         "copytoflat256format",
@@ -3167,11 +3169,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "d230d52f546f0a742cc9fc1bf4b10c3a4b8a0e5d070e86a87cee8e559517c839",
-    "per_source_cflags": "2901a75394db7aa8bab6df758f6038c83486194c21ce023e595af952a5e75bdc",
+    "compiler_profile": "d79c06978547921b0c2780ab6235e255d5e6e84c01744d5de8d0a11a24301905",
+    "per_source_cflags": "05454c3e67f5f268ddcd8d9adf4dcb54c8adb858b13ad4725cb6e5586f95dc0b",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "4ad463fba8954f5386ee8a86f6eb205d2d17c864dadaec4fc2f030b7c8aa1e01",
+    "accepted_boot_c_sources_lf": "7423e5a7548eaf1ed91e23e66c5984687007f02ae63a0a861a749ebfaf0ab93b",
     "level_compiler_profile": "c3011db2d400c8447f7b1ea9df1394d7d11107ef2ad7b09409e4a177f4f88fcf",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",

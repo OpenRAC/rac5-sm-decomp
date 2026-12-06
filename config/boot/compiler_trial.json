@@ -905,6 +905,7 @@
     "src/boot/moduleThreadContainer__FPv.c",
     "src/boot/module_init_01E8F7D8.c",
     "src/boot/module_remove_01E8F878.c",
+    "src/boot/mult64andshift.c",
     "src/boot/name__C9type_info.c",
     "src/boot/popmalloc.c",
     "src/boot/popmalloctotal.c",
@@ -2471,6 +2472,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-leaf-multiply-shift": {
+      "id": "rac5-boot-leaf-multiply-shift",
+      "provenance": "Pinned GNU EE with 0052-rac5-leaf-multiply-shift.patch. The native R5900 variable 64-bit shift uses the low six count bits. In a verified unsigned multiply-and-shift leaf, fold the identical count mask and use the spare return-bank scratch for the low product. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured and selected for the USA boot mult64andshift body",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0052-rac5-leaf-multiply-shift.patch",
+        "sha256_lf": "ff4a14a0d0d99110b1a3f8f8bcbd287d78b9d32456301c5d533cf3215dd360a1"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "46e0e2b6495dde33d8769e352f9c14147b08a5a5fff49742595d33a87540fb10"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
@@ -2691,5 +2717,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1172
+  "expected_objects": 1173
 }
