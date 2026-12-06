@@ -66,7 +66,9 @@ extern float sqrtf(float x);
 extern int func_20FC98(int *out, char *p);
 extern int func_0833E8(Vec4 *q);
 extern void func_039160(Rec *a0, int a1, int a2, int a3, int a4, float f12);
-extern void func_20FD90(int a, char *b, int c, int d, int e);
+struct LWListRecord;
+extern void func_20FD90(void *context, char *target, int mode,
+                         const struct LWListRecord *records, int count);
 
 void func_202D18(Obj *o)
 {
@@ -103,5 +105,5 @@ void func_202D18(Obj *o)
             }
         }
     }
-    func_20FD90(ctx, p24, 1, res, r[0]);
+    func_20FD90((void *)ctx, p24, 1, (const struct LWListRecord *)res, r[0]);
 }

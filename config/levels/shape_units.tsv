@@ -10371,7 +10371,7 @@ shared	LEVEL_08_20FB90	function	84	2	2	2	2	2	src/levels/08_dayni_moon/LEVEL_08_2
 shared	LEVEL_08_20FBE8	function	36	1	1	1	1	2	src/levels/08_dayni_moon/LEVEL_08_20FBE8.c		
 shared	LEVEL_08_20FC70	function	40	1	1	1	1	2	src/levels/08_dayni_moon/LEVEL_08_20FC70.c		
 shared	LEVEL_08_20FC98	function	244	1	0	1	0	2			
-shared	LEVEL_08_20FD90	function	188	1	0	1	0	2			
+shared	LEVEL_08_20FD90	function	188	1	1	1	1	2	src/levels/08_dayni_moon/LEVEL_08_20FD90.c		
 shared	LEVEL_08_20FE50	function	164	1	1	1	1	2	src/levels/shared/LEVEL_08_20FE50.c		
 shared	LEVEL_08_210008	function	236	1	1	1	1	2	src/levels/08_dayni_moon/LEVEL_08_210008.c		
 shared	LEVEL_08_2100F8	function	36	1	1	1	1	2	src/levels/08_dayni_moon/LEVEL_08_2100F8.c		

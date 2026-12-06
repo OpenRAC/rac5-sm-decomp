@@ -5477,3 +5477,18 @@ keeps an immediately preceding base-relative read, arithmetic update and
 store ahead of the symbolic load in the same basic block. Existing
 dependency and hazard checks still apply. Twelve pinned control objects
 retain their SHA-256.
+
+
+### Lightweight model span-list loop
+
+The [Dayni span list](../../src/levels/08_dayni_moon/LEVEL_08_20FD90.c) shares its loop with
+the two Metalis placements. The init call takes the context and
+target, and the end pointer advances by the number of 12-byte records.
+The signed comparison follows a 32-bit modular multiply and an
+arithmetic right shift. The finish call takes the same context and
+target supplied at the seven original call sites.
+
+The pinned compiler and linker reproduce 188 bytes at each of the three
+USA placements. The two source bindings keep their original local
+targets. Two accepted callers and three accepted finish functions retain
+their original object SHA-256 after their declarations are reconciled.

@@ -38,7 +38,9 @@ extern float sqrtf(float x);
 extern int *D_0015B710;
 extern int func_13B6B8(int *buf, char *src);
 extern void func_029CF8(struct Rec *a0, void *a1, void *a2, void *a3, int t0, int t1, float f);
-extern void func_13B7B0(void *ctx, char *dst, int a, int b, int c);
+struct LWListRecord;
+extern void func_13B7B0(void *context, char *target, int mode,
+                         const struct LWListRecord *records, int count);
 
 void func_0F8420(Obj *o)
 {
@@ -72,5 +74,5 @@ void func_0F8420(Obj *o)
             } while (item != end);
         }
     }
-    func_13B7B0(ctx, dst, 1, tok, buf[0]);
+    func_13B7B0(ctx, dst, 1, (const struct LWListRecord *)tok, buf[0]);
 }

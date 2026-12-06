@@ -5,8 +5,10 @@ extern void func_029E30(void);
 extern void func_081270(int);
 extern void func_081290(int);
 
-void func_02AEC8(void)
+void func_02AEC8(void *context, char *target)
 {
+    (void)context;
+    (void)target;
     func_029E30();
     if (D_00149256)
         func_081270(7);

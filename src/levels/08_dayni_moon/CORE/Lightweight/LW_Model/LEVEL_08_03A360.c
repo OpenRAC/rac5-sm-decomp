@@ -5,8 +5,10 @@ extern void func_0392C8(void);
 extern void func_0AB208(int);
 extern void func_0AB228(int);
 
-void func_03A360(void)
+void func_03A360(void *context, char *target)
 {
+    (void)context;
+    (void)target;
     func_0392C8();
     if (D_0023D496)
         func_0AB208(7);

@@ -85644,3 +85644,6 @@ LEVEL_10.REL	0x1E0320	80	src/levels/10_quodrona/LEVEL_10_1E0320.c
 LEVEL_16.REL	0x159930	116	src/levels/16_multiplayer_01/LEVEL_16_159930.c
 LEVEL_15.REL	0x12B1F8	168	src/levels/15_giant_clank_metalis/LEVEL_15_12B1F8.c
 LEVEL_21.REL	0x12B1F8	168	src/levels/15_giant_clank_metalis/LEVEL_15_12B1F8.c
+LEVEL_08.REL	0x20FD90	188	src/levels/08_dayni_moon/LEVEL_08_20FD90.c
+LEVEL_15.REL	0x13B7B0	188	src/levels/15_giant_clank_metalis/LEVEL_15_13B7B0.c
+LEVEL_21.REL	0x13B7B0	188	src/levels/15_giant_clank_metalis/LEVEL_15_13B7B0.c
