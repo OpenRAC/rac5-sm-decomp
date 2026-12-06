@@ -1998,3 +1998,6 @@ src/levels/23_skyboard_challax/ENGINE/par/LEVEL_23_08CE30.c    -mno-check-zero-d
 src/levels/23_skyboard_challax/LEVEL_23_097800.c    -fopt-stack
 src/levels/24_treehouse/ENGINE/par/LEVEL_24_0903D0.c    -mno-check-zero-division
 src/levels/24_treehouse/LEVEL_24_09A338.c    -fopt-stack
+src/boot/ClankTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0
+src/boot/RatchetShipExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0
+src/boot/SkyboardTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0

@@ -5733,3 +5733,16 @@ six words. The source-specific `-fopt-stack` option produces the original
 the boot entry and [all twenty level bodies](../../src/levels/01_pokitaru/LEVEL_01_0A0AC0.c).
 The level objects preserve `db_dlist+0x54` and `g_cntTag` as named imports
 alongside their local state, flag and matrix update.
+
+### Exhaust particle registration argument preparation
+
+The three 112-byte USA boot registrations share the sequence for packing
+the fields passed to the particle descriptor constructor. Applying the
+step-by-step flag calculations from the [matched level registration](../../src/levels/01_pokitaru/LEVEL_01_10E0E0.c)
+preserves the order of the independent stride and mode preparations under
+the pinned ProDG compiler. Both inputs are unchanged and the boot callers
+retain the registered system index.
+
+The ship callback uses a 68-byte stride and has corresponding level
+placements. The Clank and Skyboard registrations use a 64-byte stride
+and bind identical update code at two addresses.
