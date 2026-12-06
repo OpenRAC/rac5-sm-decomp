@@ -6019,3 +6019,7 @@ recovered interface, with the same object hash for both calls.
 ### Front-end menu branches with exceptions enabled
 
 The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [save prompt](../../src/levels/frontend/FRONTEND_018CA0.c) reproduce with the pinned GNU EE compiler and per-source `-fexceptions`. With the default flags, the compiler merges the single-predecessor default block into the compare chain. The exception setting keeps that block late in the function, as in retail. Try it when an otherwise matching switch reaches a late default block by a separate branch.
+
+### TargetManager activation and split type checks
+
+The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
