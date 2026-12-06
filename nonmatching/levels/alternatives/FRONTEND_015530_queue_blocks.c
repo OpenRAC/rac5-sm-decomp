@@ -1,8 +1,8 @@
 /* USA FRONTEND.REL:0x015530, 576-byte C alternative (6 December 2026); no matching credit.
  * Drains the panel command queue, dispatches queued events and runs the countdown and pane timers.
- * pinned profile, default assembler: 576/576 bytes, 7 differing words.
- * The countdown path returns after counting down without calling the event helper (the retained form does not), the 0xA1D test is written as an empty then-branch so retail's plain beq with the lui in its delay slot comes back, and one queue pointer declared for the whole function is set separately in each of the two queue-empty blocks (the retained form links 568 bytes, 132 differing words). Left: the first block's high-half, queue and head registers are swapped against retail, and the second block's compare operands are reversed.
- * Reopen with a form that gives each block its own register choice; block-local pointers fix the first block and break the second, a shared pointer does the reverse.
+ * pinned profile, default assembler: 576/576 bytes, 6 differing words.
+ * The countdown path returns after counting down without calling the event helper, the 0xA1D test is written as an empty then-branch (retail's plain beq with the lui in its delay slot), one queue pointer declared for the whole function is set separately in each queue-empty block, and the second block reads the tail into a block-local before comparing the head with it, which gives retail's load order and operand order. Left: the first block's high-half and queue-pointer registers are swapped against retail.
+ * Reopen with a first-block form that rotates those two registers without disturbing the second block; block-local pointers, head/tail locals, helpers, aliasing and the accepted scheduling flags were tried.
  */
 struct PanelState {
     char pad00[0x60];
@@ -68,8 +68,10 @@ void func_015530(int buttons)
             goto draw;
     }
     {
+        unsigned int t;
         queue = &D_0010BE50->queue;
-        if (queue->tail == queue->head) {
+        t = queue->tail;
+        if (queue->head == t) {
             func_0158F8(0);
             return;
         }

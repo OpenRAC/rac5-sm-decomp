@@ -2058,3 +2058,7 @@ src/levels/22_skyboard_kalidon/LEVEL_22_149828.c    -mastra-sibcall
 src/levels/23_skyboard_challax/LEVEL_23_1BD8B0.c    -mastra-sibcall
 src/levels/24_treehouse/LEVEL_24_1BB148.c    -mastra-sibcall
 src/levels/frontend/FRONTEND_0233F0.c    -mastra-sibcall
+
+# Keep the measured exception control flow in these sources.
+src/levels/frontend/FRONTEND_0187E8.c  -fexceptions
+src/levels/frontend/FRONTEND_018CA0.c  -fexceptions

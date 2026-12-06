@@ -4796,8 +4796,8 @@ shared	FRONTEND_018610	function	104	1	1	1	1	20	src/levels/frontend/FRONTEND_0186
 shared	FRONTEND_018678	function	72	1	1	1	1	20	src/levels/frontend/FRONTEND_018678.c		
 shared	FRONTEND_0186C0	function	172	1	1	1	1	20	src/levels/frontend/FRONTEND_0186C0.c		
 shared	FRONTEND_018770	function	84	1	1	1	1	20	src/levels/frontend/FRONTEND_018770.c		
-shared	FRONTEND_0187E8	function	348	1	0	1	0	20			
-shared	FRONTEND_018CA0	function	368	1	0	1	0	20			
+shared	FRONTEND_0187E8	function	348	1	1	1	1	20	src/levels/frontend/FRONTEND_0187E8.c		
+shared	FRONTEND_018CA0	function	368	1	1	1	1	20	src/levels/frontend/FRONTEND_018CA0.c		
 shared	FRONTEND_018F68	function	56	1	1	1	1	20	src/levels/frontend/FRONTEND_018F68.c		
 shared	FRONTEND_018FA0	function	228	1	1	1	1	20	src/levels/frontend/FRONTEND_018FA0.c		
 shared	FRONTEND_0190A8	function	44	1	1	1	1	20	src/levels/frontend/FRONTEND_0190A8.c		

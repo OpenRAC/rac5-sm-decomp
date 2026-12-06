@@ -6015,3 +6015,7 @@ vector address before moving a read across a store. Two compiler
 builds produced identical binaries and 24 control objects retained
 their hashes. The existing caller's declaration now matches the
 recovered interface, with the same object hash for both calls.
+
+### Front-end menu branches with exceptions enabled
+
+The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [save prompt](../../src/levels/frontend/FRONTEND_018CA0.c) reproduce with the pinned GNU EE compiler and per-source `-fexceptions`. With the default flags, the compiler merges the single-predecessor default block into the compare chain. The exception setting keeps that block late in the function, as in retail. Try it when an otherwise matching switch reaches a late default block by a separate branch.
