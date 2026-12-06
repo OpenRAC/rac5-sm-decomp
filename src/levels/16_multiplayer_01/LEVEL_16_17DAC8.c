@@ -1,11 +1,8 @@
-/* USA LEVEL_16 17DAC8. Pinned GNU EE links 160 of 164 bytes.
- * Thirteen words differ starting at +0x38, first a branch displacement.
- * Reopen with evidence for the loop-latch alignment and the message setter ABI.
- */
-typedef struct Region Region;
+/* Update the objective when an active player reaches its trigger volume. */
+typedef struct TriggerVolume TriggerVolume;
 
 typedef struct ObjectiveLinks {
-    Region *entrance;
+    TriggerVolume *entrance;
 } ObjectiveLinks;
 
 typedef struct Objective {
@@ -21,10 +18,10 @@ typedef struct Player {
 } Player;
 
 extern const char D_001D8D68[];
-extern Player *func_112CE8(unsigned int playerIndex);
-extern int func_0A1F18(int row, int message);
-extern int func_0763F8(const Region *region, const float *position);
-extern int func_0A2180(int row, const char *objective, int message, unsigned int color);
+extern void *func_112CE8(int playerIndex);
+extern int func_0A1F18(int row, int offset);
+extern int func_0763F8(const TriggerVolume *region, const float *position);
+extern int func_0A2180(int row, const void *sound, int key, unsigned int duration);
 
 void func_17DAC8(Objective *objective)
 {

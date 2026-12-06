@@ -2396,6 +2396,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-fallthrough-latch": {
+      "id": "rac5-level-fallthrough-latch",
+      "provenance": "Pinned GNU EE with 0049-rac5-fallthrough-latch-alignment.patch. Apply eight-byte jump alignment to a shared loop continuation reached by guards and by fallthrough from a call when the comparison feeds a conditional backward branch. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0049-rac5-fallthrough-latch-alignment.patch",
+        "sha256_lf": "1929a892b9cc9485ecb7f365becbb9e5313ad857b7ce735ef633a287e0b45752"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "88401fa69b2e185e520092871846fd926d0ebc376f322735135598d2c5ae1c27"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

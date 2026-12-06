@@ -1,0 +1,95 @@
+--- a/gcc/final.c
++++ b/gcc/final.c
+@@ -999,6 +999,82 @@
+ #define FIRST_INSN_ADDRESS 0
+ #endif
+ 
++
++/* Take the control transfer from a delay-slot sequence.  */
++static rtx
++fallthrough_latch_transfer (insn)
++     rtx insn;
++{
++  if (insn && GET_CODE (insn) == INSN
++      && GET_CODE (PATTERN (insn)) == SEQUENCE)
++    return XVECEXP (PATTERN (insn), 0, 0);
++  return insn;
++}
++
++/* A loop continuation can be both the destination of guard branches
++   and the fallthrough after a call.  Recognize only a comparison
++   whose result feeds the latch's conditional backward branch.  */
++static int
++fallthrough_loop_latch_p (label)
++     rtx label;
++{
++  rtx insn, previous, test, jump, branch, condition, target;
++  int continuation = 0;
++
++  if (LABEL_NUSES (label) < 2)
++    return 0;
++  for (insn = PREV_INSN (label); insn; insn = PREV_INSN (insn))
++    {
++      if (GET_CODE (insn) == NOTE)
++        {
++          if (NOTE_LINE_NUMBER (insn) == NOTE_INSN_LOOP_CONT)
++            continuation = 1;
++        }
++      /* Delay-slot reorganization can leave non-emitting USE markers.  */
++      else if (GET_CODE (insn) != INSN || GET_CODE (PATTERN (insn)) != USE)
++        break;
++    }
++  previous = fallthrough_latch_transfer (insn);
++  if (!continuation || !previous || GET_CODE (previous) != CALL_INSN)
++    return 0;
++
++  insn = next_nonnote_insn (label);
++  if (!insn || GET_CODE (insn) != INSN)
++    return 0;
++  test = PATTERN (insn);
++  if (GET_CODE (test) != SET || GET_CODE (SET_DEST (test)) != REG
++      || GET_RTX_CLASS (GET_CODE (SET_SRC (test))) != '<')
++    return 0;
++
++  jump = fallthrough_latch_transfer (next_nonnote_insn (insn));
++  if (!jump || GET_CODE (jump) != JUMP_INSN
++      || GET_CODE (PATTERN (jump)) != SET
++      || SET_DEST (PATTERN (jump)) != pc_rtx)
++    return 0;
++  branch = SET_SRC (PATTERN (jump));
++  if (GET_CODE (branch) != IF_THEN_ELSE)
++    return 0;
++  condition = XEXP (branch, 0);
++  if ((GET_CODE (condition) != EQ && GET_CODE (condition) != NE)
++      || !rtx_equal_p (XEXP (condition, 0), SET_DEST (test))
++      || XEXP (condition, 1) != const0_rtx)
++    return 0;
++
++  if (XEXP (branch, 2) == pc_rtx)
++    target = XEXP (branch, 1);
++  else if (XEXP (branch, 1) == pc_rtx)
++    target = XEXP (branch, 2);
++  else
++    return 0;
++  if (GET_CODE (target) != LABEL_REF)
++    return 0;
++  target = XEXP (target, 0);
++  for (insn = PREV_INSN (label); insn; insn = PREV_INSN (insn))
++    if (insn == target)
++      return 1;
++  return 0;
++}
++
+ /* shorten_branches might be called multiple times:  for example, the SH
+    port splits out-of-range conditional branches in MACHINE_DEPENDENT_REORG.
+    In order to do this, it needs proper length information, which it obtains
+@@ -1089,6 +1165,9 @@
+ 	  rtx next;
+ 
+ 	  log = LABEL_ALIGN (insn);
++	  if (log < 3 && LABEL_ALIGN_AFTER_BARRIER (insn) == 3
++	      && fallthrough_loop_latch_p (insn))
++	    log = 3;
+ 	  if (max_log < log)
+ 	    {
+ 	      max_log = log;

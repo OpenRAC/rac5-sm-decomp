@@ -3886,7 +3886,7 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_178700	function	468	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_178700.c		
 16_multiplayer_01	LEVEL_16_17CBF8	function	612	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_17D9A0	function	288	1	0	1	0	1			
-16_multiplayer_01	LEVEL_16_17DAC8	function	164	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_17DAC8	function	164	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_17DAC8.c		
 16_multiplayer_01	LEVEL_16_17DB70	function	136	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_17DB70.c		
 16_multiplayer_01	LEVEL_16_17DD68	function	2660	1	0	1	0	1			
 16_multiplayer_01	alignment_padding	padding	10176	1	0	0	0	1			
