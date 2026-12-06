@@ -1,13 +1,5 @@
 /* sceSifRemoveRpc 0x01ED4958 -- unlinks a server record from a queue's singly linked list with interrupts disabled; returns the predecessor (or the queue head). */
-typedef struct SifServer {
-    char pad0[0x38];
-    struct SifServer *link;
-} SifServer;
-
-typedef struct {
-    char pad0[8];
-    SifServer *head;
-} SifQueue;
+#include "sif_rpc_layout.h" /* sha256: 73c843a17cd4c6211ffa4ae5ace359a25368db2fffc309c6f61839ad8057422e */
 
 extern int DIntr(void);
 extern int EIntr(void);

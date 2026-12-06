@@ -14,18 +14,7 @@ typedef void VOID;
  * src/core/00119D88.c:func_0011AE20, Lombyte MIT).
  * Data and call addresses are RAC5's, read from the retail disassembly. */
 
-typedef struct {
-    s32 pid;
-    void *pkt_table;
-    s32 pkt_table_len;
-    s32 unk0C;
-    s32 unk10;
-    void *rdata_table;
-    s32 rdata_table_len;
-    void *client_table;
-    s32 client_table_len;
-    s32 rdata_table_idx;
-} SifRpcData;
+#include "sif_rpc_layout.h" /* sha256: 73c843a17cd4c6211ffa4ae5ace359a25368db2fffc309c6f61839ad8057422e */
 
 extern s32 D_01EFEF54;
 extern u8 D_01FE40C0[];
