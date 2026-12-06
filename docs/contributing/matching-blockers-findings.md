@@ -5338,12 +5338,6 @@ calls share the same parameter block. The initializer resolves the asset
 and reloads its stored pointer between the field updates. The comparison
 covers all USA REL code and the boot code.
 
-The [level-link callback](../../nonmatching/levels/LEVEL_07_1B7500.c)
-links 192 bytes. With the pinned compiler, GNU EE assembler and
-`-fno-schedule-insns2`, it differs at 35 words starting at +0x04.
-Revisit the initial member-load order and branch delay-slot scheduling
-while retaining the four-entry traversal and the module-base reloads.
-
 
 ### Independent scale load after a floating multiply
 
@@ -5699,3 +5693,17 @@ record fields using the original local base address. An empty first
 field is left at zero and causes an immediate zero result. Keeping the
 check and adjustment together in an inline helper reproduces the
 136-byte body at its reviewed USA placement.
+
+
+#### Checked record links
+
+The [Quodrona callback](../../src/levels/10_quodrona/LEVEL_10_1C7D30.c) adjusts populated record
+offsets by the original local base. It clears a checked link when its
+target is unavailable. An inline helper that handles the unavailable
+target first reproduces all 184 bytes and ten original relocation sites
+at the pointer-backed USA placement.
+
+The [Dreamtime callback](../../src/levels/07_dreamtime/LEVEL_07_1B7500.c) reuses the record cursor
+for the first four links and retains the original integer loop count.
+Its checked link updates reproduce all 192 bytes at the original
+pointer-backed USA placement.

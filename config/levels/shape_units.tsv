@@ -1921,7 +1921,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 07_dreamtime	LEVEL_07_1B7190	function	96	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1B7048.c		
 07_dreamtime	LEVEL_07_1B71F0	function	340	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1B7348	function	436	1	0	1	0	1			
-07_dreamtime	LEVEL_07_1B7500	fragment	192	1	0	0	0	1			
+07_dreamtime	LEVEL_07_1B7500	fragment	192	1	1	0	0	1	src/levels/07_dreamtime/LEVEL_07_1B7500.c		
 07_dreamtime	LEVEL_07_1B75C0	function	60	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1B75C0.c		
 07_dreamtime	LEVEL_07_1B7600	function	284	1	0	1	0	1			
 07_dreamtime	LEVEL_07_1B7720	function	112	1	1	1	1	1	src/levels/07_dreamtime/LEVEL_07_1B7720.c		
@@ -2969,7 +2969,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 10_quodrona	LEVEL_10_1C7BA8	function	292	1	0	1	0	1			
 10_quodrona	LEVEL_10_1C7CCC	function	48	1	0	1	0	1			
 10_quodrona	LEVEL_10_1C7D00	function	48	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1C7D00.c		
-10_quodrona	LEVEL_10_1C7D30	fragment	184	1	0	0	0	1			
+10_quodrona	LEVEL_10_1C7D30	fragment	184	1	1	0	0	1	src/levels/10_quodrona/LEVEL_10_1C7D30.c		
 10_quodrona	LEVEL_10_1C7E08	function	184	1	1	1	1	1	src/levels/10_quodrona/LEVEL_10_1C7E08.c		
 10_quodrona	LEVEL_10_1C7EC0	function	72	1	0	1	0	1			
 10_quodrona	LEVEL_10_1C7F08	function	68	1	0	1	0	1			
