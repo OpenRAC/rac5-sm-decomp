@@ -54,6 +54,25 @@ class WitnessBoundariesTests(unittest.TestCase):
         self.assertFalse(unnamed_alignment(name, start, end, next_entry,
                                           {start + 4: [caller]}, calls, labels, code, None))
 
+    def test_shared_source_name_still_requires_boot_entry_and_interval(self):
+        start = TEXT_START
+        end, next_entry = start + 12, start + 16
+        name = "shared_function"
+        caller = next_entry + 8
+        code = struct.pack("<4I", 0, 0x03E00008, 0, 0)
+        owner = SimpleNamespace(name=name, start=start, end=next_entry)
+        self.assertTrue(unnamed_alignment(name, start, end, next_entry,
+                                          {}, {start: [caller]}, {next_entry}, code, None,
+                                          replacement=owner))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {}, {start: [caller]}, {next_entry}, code, None))
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {}, {}, {next_entry}, code, None, replacement=owner))
+        owner.end += 4
+        self.assertFalse(unnamed_alignment(name, start, end, next_entry,
+                                           {}, {start: [caller]}, {next_entry}, code, None,
+                                           replacement=owner))
+
     def test_qsort_comparator_supplies_an_independent_unnamed_entry(self):
         start = TEXT_START
         end, next_entry = start + 12, start + 16

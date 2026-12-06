@@ -34,6 +34,13 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "func_002840",
+    "func_097FB8",
+    "func_098018",
+    "module_init_01E8F7D8",
+    "func_1E8F838",
+    "module_remove_01E8F878",
+    "CheckAddress",
     "CAMERA_PreUpdate__Fv",
     "Quat_ConvertToMatrixInternal__H1Z7MATRIX4_PX01PC4QUAT_v",
     "WAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPEP10WAD_HEADER",
@@ -1169,6 +1176,14 @@ def source_path(name: str) -> Path:
               "TJZIP_ParseDictionaryCode__FPPUcT0PUi", "VRAM_RenderTo__FP12RenderTargetUi", *HANDLERS)
     if name in shared and name in ACCEPTED_SOURCES:
         return ROOT / "src/levels/shared" / f"{name}.c"
+    if name in ACCEPTED_SOURCES:
+        level_sources = {
+            "func_002840": "FRONTEND_002840.c",
+            "func_097FB8": "ENGINE/par/LEVEL_01_097FB8.c",
+            "func_098018": "ENGINE/par/LEVEL_01_098018.c",
+        }
+        if name in level_sources:
+            return ROOT / "src/levels/shared" / level_sources[name]
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
     return ROOT / folder / f"{artifact_stem(name)}.c"
 
@@ -1427,6 +1442,9 @@ REPLACEMENTS = (
     Replacement("higIoWaitAsync__FiPUi", 0x01E654C0, 0x01E654F8,
                 "744dccb109f351350ccb29bb7374f8dc9c6c0dac01ab10c01bef80182c58dd50",
                 "d2c9baa174b35414652f62ef691c7035275d320341f09ae7578408f090ba1d50"),
+    Replacement("func_002840", 0x01E655C0, 0x01E65608,
+                "65744c6fd289879ce8083e89b05e3caa95752f9e932ca8262fecc95eaeea3103",
+                "7eb64f900ee52bf236c18ed84112428df6b77684789f1a6011ccf6f3b39ffb08"),
     Replacement("higIoClose__Fi", 0x01E65608, 0x01E65680,
                 "90b2fd9bc2323a0040735986053350deb8b001c235622125155640781c8e6b5f",
                 "3da367f401970bc69c97a451c5c3af1ec349030edd4d0e7625e4a51081765d8b"),
@@ -1944,6 +1962,12 @@ REPLACEMENTS = (
     Replacement("PAR_UnitDestroy__FPv", 0x01E7B110, 0x01E7B178,
                 "cf37fd080f96561eeb6fcb52488b56ec2ef1625925e2e10cabb89a816eee1108",
                 "9400d30b14e39dda5d491e334a3d8a8512e3bf9b5cffe5d3c2825a997ac77897"),
+    Replacement("func_097FB8", 0x01E7B758, 0x01E7B7B8,
+                "561fd181de1b91caf2fe52127b4754f7af95e7e44b165f8bd74514273b94bb77",
+                "a15bb1c59fcfe4b29eddb77dd476fe1601c8ae7d5806644fa51bede275f84430"),
+    Replacement("func_098018", 0x01E7B7B8, 0x01E7B818,
+                "94a3424fb1646c228cc888fcec1135aa532eaa4d506cbdbbe1d242852eb07442",
+                "dda376ae953b8e62f63bc72d8cf98e4e25375d2158e441cc01a23f717746e72f"),
     Replacement("func_01E7B818", 0x01E7B818, 0x01E7B860,
                 "1b50f7841c4fe409f49ee20ee0c3433c59d7b3f265677c9f53688591e9fc736c",
                 "e53b0144ad43b5ea61fd85eb5b9f1be1bdd607c1c09eb22ae4e5fa28c67c004d"),
@@ -2574,6 +2598,15 @@ REPLACEMENTS = (
     Replacement("moduleThreadContainer__FPv", 0x01E8F700, 0x01E8F7D8,
                 "533419490b2224733692ecfdad59345bac51949c77d41ed013e4814aef4bc07d",
                 "04e728e1304f3c3a4bcb89f4a86688c0c124fd0e073deb61927091a44d51abd3"),
+    Replacement("module_init_01E8F7D8", 0x01E8F7D8, 0x01E8F838,
+                "b648bcd56874b8dcac3ec5417e0ad7e252777ed97861c901fd7734afc9c8bf88",
+                "b0a55fb282701a256e84108a7988003583145c0e9ae19a045fd9386f974012dd"),
+    Replacement("func_1E8F838", 0x01E8F838, 0x01E8F878,
+                "121a0523cd18eea250f32f2725b8e148155bf559ad1bc8f88c9939ebf1728cda",
+                "81c9538cb5ecf7ecac5385fe2ad9d9bc664592887be4c38f54bf8f9adc5c6372"),
+    Replacement("module_remove_01E8F878", 0x01E8F878, 0x01E8F918,
+                "409e1e430aa0419966557a1deb8aa7ea92fe5e8c40b18fcf9d0aa9a5b62e738c",
+                "9e6b59bbc892885c6c3f9ffe7ca9bcd043a4eee2eb3470aef2bd7a27c49eca00"),
     Replacement("func_1E8F918", 0x01E8F918, 0x01E8F950,
                 "5a04079009777e79b281ff6d748a4d81595728d3e56edc747df6ac73024cb3c1",
                 "a3c138a718dc475e10c440ce8ef47158e40b5a6d1b3544fb5535b5a58718e32b"),
@@ -3486,6 +3519,9 @@ REPLACEMENTS = (
     Replacement("sceGsSetDefDrawEnv", 0x01E9CA20, 0x01E9CC08,
                 "7161f1468a81fa2dc20c2a4c3ff165d74dca2fedabc13c388fda55de35903990",
                 "7f087f16ecf7261fe5a3f90a0ccabfa382c2d38862be642a7fba43536dd541d6"),
+    Replacement("CheckAddress", 0x01E9CD88, 0x01E9CDB0,
+                "c3238ab007be8485d143a8062ce7442b02da1bda1aa63c7815231e948d7266c7",
+                "b3c3558c7aea0ba2f07f6ebe73c9191d2253f3c561e333cefe4f7646d2829467"),
     Replacement("func_01E9CDB0", 0x01E9CDB0, 0x01E9CDE8,
                 "8245416c3824ebe78824d8763eed5b97f593c0fb1ba99abdd6088f6ac57ab810",
                 "2ffb826f25fe3bea1d2255fb4f3232c583e53dcc7651deb342c9162df8222d36"),
@@ -4728,6 +4764,9 @@ REPLACEMENTS = (
 
 # Addresses measured in the existing one-function linker witnesses.
 LINKER_SYMBOLS = (
+    "D_01F1FD80 = 0x01F1FD80;",
+    "D_01F1FD98 = 0x01F1FD98;",
+    "D_01F1FDA8 = 0x01F1FDA8;",
     "func_00A928 = 0x01E93888;",
     "func_00A908 = 0x01E93838;",
     "func_00A150 = 0x01E8BDF0;",
@@ -4787,7 +4826,6 @@ LINKER_SYMBOLS = (
     "CD_SCMD_RSIZE = 0x01EFE2B0;",
     "CD_SCMD_SSIZE = 0x01EFE2AC;",
     "ChangeThreadPriority = 0x01ED0AF0;",
-    "CheckAddress = 0x01E9CD88;",
     "CreateSema = 0x01ED0C60;",
     "CreateThread = 0x01ED0A60;",
     "DISPLAY_BuildFrustumPlanes = 0x01E88B08;",
@@ -5408,7 +5446,6 @@ LINKER_SYMBOLS = (
     "func_1E8B098 = 0x01E8B098;",
     "func_1E8DC50 = 0x01E8DC50;",
     "func_1E8E458 = 0x01E8E458;",
-    "func_1E8F838 = 0x01E8F838;",
     "func_1E8FD40 = 0x01E8FD40;",
     "func_1E90960 = 0x01E90960;",
     "func_1E92AB0 = 0x01E92AB0;",
@@ -5691,8 +5728,6 @@ LINKER_SYMBOLS = (
     "memset = 0x01EC62F4;",
     "module_frame_object = 0x01FEAE30;",
     "module_frame_table = 0x01F006E0;",
-    "module_init_01E8F7D8 = 0x01E8F7D8;",
-    "module_remove_01E8F878 = 0x01E8F878;",
     "modules = 0x01FBE750;",
     "my_msg_box_id = 0x01EDC7D4;",
     "neg_inf = 0x01F27358;",

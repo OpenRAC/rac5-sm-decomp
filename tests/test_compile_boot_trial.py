@@ -96,15 +96,22 @@ class CompileBootTrialTests(unittest.TestCase):
                   "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
                   "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
                   "VRAM_RenderTo__FP12RenderTargetUi"}
+        shared_files = {name: f"{name}.c" for name in shared}
+        shared_files.update({
+            "func_002840": "FRONTEND_002840.c",
+            "func_097FB8": "ENGINE/par/LEVEL_01_097FB8.c",
+            "func_098018": "ENGINE/par/LEVEL_01_098018.c",
+        })
         self.assertEqual(source_path("Exit"), ROOT / "src/boot/kernel_exit.c")
         self.assertEqual(source_path("exit"), ROOT / "src/boot/exit.c")
         self.assertNotEqual(boot_c_campaign.artifact_stem("Exit").casefold(),
                             boot_c_campaign.artifact_stem("exit").casefold())
-        self.assertTrue(shared <= {item.name for item in accepted})
+        self.assertTrue(shared_files.keys() <= {item.name for item in accepted})
         for item in accepted:
-            directory = "src/levels/shared" if item.name in shared else "src/boot"
             stem = boot_c_campaign.artifact_stem(item.name)
-            self.assertEqual(source_path(item.name), ROOT / directory / f"{stem}.c")
+            expected = (ROOT / "src/levels/shared" / shared_files[item.name]
+                        if item.name in shared_files else ROOT / "src/boot" / f"{stem}.c")
+            self.assertEqual(source_path(item.name), expected)
             self.assertFalse((ROOT / "nonmatching/boot" / f"{item.name}.c").exists())
         # Counted bytes are compiled bodies only, excluding any linker padding.
         matches = boot_trial_gate.accepted_matches()

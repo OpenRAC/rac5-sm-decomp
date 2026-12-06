@@ -34,6 +34,7 @@
     "src/boot/CAMERA_StoreThisFrameLastUpdatedFov__Fv.c",
     "src/boot/CB_ARRAY_Init__FP14tCB_ARRAY_DATA.c",
     "src/boot/CMD_ParseCommandLine__FiPPcPi.c",
+    "src/boot/CheckAddress.c",
     "src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c",
     "src/boot/ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage.c",
     "src/boot/ClearStencil__Q34scee3Psp2GuUc.c",
@@ -843,6 +844,7 @@
     "src/boot/func_1E8DB90.c",
     "src/boot/func_1E8DCC0.c",
     "src/boot/func_1E8E808.c",
+    "src/boot/func_1E8F838.c",
     "src/boot/func_1E8F918.c",
     "src/boot/func_1E90A68.c",
     "src/boot/func_1E92B40.c",
@@ -881,6 +883,8 @@
     "src/boot/memcard_busy.c",
     "src/boot/memcpyalpha.c",
     "src/boot/moduleThreadContainer__FPv.c",
+    "src/boot/module_init_01E8F7D8.c",
+    "src/boot/module_remove_01E8F878.c",
     "src/boot/name__C9type_info.c",
     "src/boot/popmalloc.c",
     "src/boot/popmalloctotal.c",
@@ -1110,6 +1114,9 @@
     "src/boot/write.c",
     "src/boot/writeTexPSMT4__FiiiiiiPv.c",
     "src/boot/writeTexPSMT8__FiiiiiiPv.c",
+    "src/levels/shared/ENGINE/par/LEVEL_01_097FB8.c",
+    "src/levels/shared/ENGINE/par/LEVEL_01_098018.c",
+    "src/levels/shared/FRONTEND_002840.c",
     "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c",
     "src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c",
     "src/levels/shared/TJZIP_ParseDictionaryCode__FPPUcT0PUi.c",
@@ -1802,5 +1809,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1136
+  "expected_objects": 1143
 }
