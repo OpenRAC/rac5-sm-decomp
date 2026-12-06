@@ -23,3 +23,5 @@ tools/compiler/patches/0024-rac5-callback-load.patch whitespace=-blank-at-eol,-s
 tools/compiler/patches/0025-rac5-fp-store-base.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0026-rac5-epilogue-store.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0027-rac5-mixed-argument-clear-order.patch whitespace=-blank-at-eol,-space-before-tab
+tools/compiler/patches/0028-rac5-branch-immediates.patch whitespace=-blank-at-eol,-space-before-tab
+tools/compiler/patches/0029-rac5-latch-increment.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof

@@ -5550,3 +5550,31 @@ the existing call ABI and delay-slot rules.
 Twelve pinned control objects retain their SHA-256. The same new route
 changes the unrelated 161D38 probe from six to twelve differing words.
 The route is selected for the Quodrona sound source.
+
+
+### Branch-based owner mode selection
+
+The [Challax owner mode update](../../src/levels/23_skyboard_challax/MOBYS/AirRaceSentry/AirRaceSentry/LEVEL_23_140010.c) reproduces 124
+linked bytes at its sole USA placement. It checks two sub-record values
+and supplies the owner's state and selected mode to the original call.
+All three direct calls resolve to their original local targets.
+
+The generic jump optimization had folded the small integer mode branch
+into a conditional move. The scoped route preserves the branch when a
+zero test selects two nonzero immediates that both fit the signed
+instruction field. The EE delay-slot scheduler then recovers the
+original assignment. Twelve control objects keep their SHA-256.
+
+### Effect owner reset loop
+
+The [effect handle reset](../../src/levels/01_pokitaru/LEVEL_01_141B80.c) reproduces all 188
+bytes at each of twelve USA placements using a shared implementation.
+It releases the object's main handle and five table entries, and clears
+the tracked global handle when it matches. Each placement retains the
+verified local release call and the global reference.
+
+The first scheduler had moved the counter increment ahead of the
+per-entry conditional. The scoped route retains that increment next to
+its unsigned upper-bound test and backward branch. It leaves other
+ready instructions eligible for the existing interblock scheduling
+rules. Twelve control objects keep their SHA-256.

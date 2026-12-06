@@ -31,7 +31,7 @@ HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
 PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-call-range-order", "gnu-ee-trial-callback-load", "gnu-ee-trial-divpad",
             "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
-            "gnu-ee-trial-epilogue-store", "gnu-ee-trial-fp-mul-order", "gnu-ee-trial-fp-store-base", "gnu-ee-trial-leaf-return-split", "gnu-ee-trial-mixed-arg-clear", "gnu-ee-trial-move-order", "gnu-ee-trial-arg-clear", "gnu-ee-trial-p2align",
+            "gnu-ee-trial-epilogue-store", "gnu-ee-trial-fp-mul-order", "gnu-ee-trial-fp-store-base", "gnu-ee-trial-latch-increment", "gnu-ee-trial-leaf-return-split", "gnu-ee-trial-mixed-arg-clear", "gnu-ee-trial-move-order", "gnu-ee-trial-arg-clear", "gnu-ee-trial-branch-immediates", "gnu-ee-trial-p2align",
             "gnu-ee-trial-static-arg-order", "gnu-ee-trial-stride-split", "gnu-ee-trial-counter-order",
                  "sdk991111", "sdk991111sumstore", "sdk991111sync")
 

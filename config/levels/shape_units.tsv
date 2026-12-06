@@ -4368,7 +4368,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 23_skyboard_challax	LEVEL_23_13EE60	function	44	1	1	1	1	1	src/levels/23_skyboard_challax/MOBYS/AirRaceSentry/AirRaceSentry/LEVEL_23_13EE60.c		MOBYS/AirRaceSentry/AirRaceSentry.cpp
 23_skyboard_challax	LEVEL_23_13EE90	function	2468	1	0	1	0	1			MOBYS/AirRaceSentry/AirRaceSentry.cpp
 23_skyboard_challax	LEVEL_23_13F838	function	2004	1	0	1	0	1			MOBYS/AirRaceSentry/AirRaceSentry.cpp
-23_skyboard_challax	LEVEL_23_140010	function	124	1	0	1	0	1			MOBYS/AirRaceSentry/AirRaceSentry.cpp
+23_skyboard_challax	LEVEL_23_140010	function	124	1	1	1	1	1	src/levels/23_skyboard_challax/MOBYS/AirRaceSentry/AirRaceSentry/LEVEL_23_140010.c		MOBYS/AirRaceSentry/AirRaceSentry.cpp
 23_skyboard_challax	LEVEL_23_140090	function	196	1	1	1	1	1	src/levels/23_skyboard_challax/MOBYS/AirRaceSentry/AirRaceSentry/LEVEL_23_140090.c		MOBYS/AirRaceSentry/AirRaceSentry.cpp
 23_skyboard_challax	LEVEL_23_140158	function	476	1	1	1	1	1	src/levels/23_skyboard_challax/LEVEL_23_140158.c		
 23_skyboard_challax	LEVEL_23_186910	function	108	1	1	1	1	1	src/levels/23_skyboard_challax/LEVEL_23_186910.c		
@@ -7784,7 +7784,7 @@ shared	LEVEL_01_141490	function	508	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_1
 shared	LEVEL_01_141690	function	184	2	2	2	2	12	src/levels/shared/LEVEL_01_141690.c		
 shared	LEVEL_01_141748	function	412	1	0	1	0	12			
 shared	LEVEL_01_1418E8	function	660	1	0	1	0	12			
-shared	LEVEL_01_141B80	function	188	1	0	1	0	12			
+shared	LEVEL_01_141B80	function	188	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_141B80.c		
 shared	LEVEL_01_141C40	function	564	1	0	1	0	12			
 shared	LEVEL_01_141E78	function	44	4	4	3	3	14	src/levels/01_pokitaru/LEVEL_01_141E78.c		
 shared	LEVEL_01_141F00	function	172	1	1	1	1	12	src/levels/shared/LEVEL_01_141F00.c		

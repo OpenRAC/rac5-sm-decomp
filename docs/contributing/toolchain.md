@@ -113,6 +113,8 @@ Counts are accepted sources on 21 November 2026.
 | `gnu-ee-trial-call-range-order` | 1 level source, measured separately | the pinned chain with [`0021`](../../tools/compiler/patches/0021-rac5-local-call-range-order.patch) | `build_gnu_ee.sh gnu-ee-trial-call-range-order` |
 | `gnu-ee-trial-stride-split` | 1 level source, measured separately | the pinned chain with [`0022`](../../tools/compiler/patches/0022-rac5-stride-temporaries.patch) | `build_gnu_ee.sh gnu-ee-trial-stride-split` |
 | `gnu-ee-trial-counter-order` | 1 level source, 2 USA placements | the pinned chain with [`0023`](../../tools/compiler/patches/0023-rac5-counter-before-symbolic-read.patch) | `build_gnu_ee.sh gnu-ee-trial-counter-order` |
+| `gnu-ee-trial-branch-immediates` | 1 level source | the pinned chain with [`0028`](../../tools/compiler/patches/0028-rac5-branch-immediates.patch) | `build_gnu_ee.sh gnu-ee-trial-branch-immediates` |
+| `gnu-ee-trial-latch-increment` | 12 level source | the pinned chain with [`0029`](../../tools/compiler/patches/0029-rac5-latch-increment.patch) | `build_gnu_ee.sh gnu-ee-trial-latch-increment` |
 | `gnu-ee-trial-mixed-arg-clear` | 1 level source, 1 USA placement | the pinned chain with [`0027`](../../tools/compiler/patches/0027-rac5-mixed-argument-clear-order.patch) | `build_gnu_ee.sh gnu-ee-trial-mixed-arg-clear` |
 | `gnu-ee-trial-epilogue-store` | 19 level sources, 20 USA placements | the pinned chain with [`0026`](../../tools/compiler/patches/0026-rac5-epilogue-store.patch) | `build_gnu_ee.sh gnu-ee-trial-epilogue-store` |
 | `gnu-ee-trial-callback-load` | 2 level sources | the pinned chain with [`0024`](../../tools/compiler/patches/0024-rac5-callback-load.patch) | `build_gnu_ee.sh gnu-ee-trial-callback-load` |

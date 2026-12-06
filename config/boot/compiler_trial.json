@@ -1617,6 +1617,56 @@
         "as": []
       }
     },
+    "gnu-ee-trial-branch-immediates": {
+      "id": "rac5-level-gnu-ee-trial-branch-immediates",
+      "provenance": "Pinned GNU EE source chain with 0028-rac5-branch-immediates.patch. Keeps a zero-test branch selecting two small nonzero integer immediates. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0028-rac5-branch-immediates.patch",
+        "sha256_lf": "c7be8ccf75aadf12590bf824ed667ed617b293d5bc82dfb5db321e4a3aa79b1b"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "f7f4c255107fc474d0e8b2a82c4176384f0b36d57fa07270ad9bf4aa74518bae"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-latch-increment": {
+      "id": "rac5-level-gnu-ee-trial-latch-increment",
+      "provenance": "Pinned GNU EE source chain with 0029-rac5-latch-increment.patch. Retains a loop counter increment beside its unsigned bound and backward branch during early scheduling. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0029-rac5-latch-increment.patch",
+        "sha256_lf": "2c9ea85f6f2eed743d3d1afc12f282bb646e59b8fe431611a43c617d27da55d4"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "93997cb1ddb95c71390b39f7db796f497d69cc02cd09f6e598aa45e29ceb939e"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-counter-order": {
       "id": "rac5-level-gnu-ee-trial-counter-order",
       "provenance": "Pinned GNU EE source chain with 0023-rac5-counter-before-symbolic-read.patch. Preserves a base-relative counter update before an adjacent named load in the same basic block. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment. Selected for the Metalis voice-list sweep.",

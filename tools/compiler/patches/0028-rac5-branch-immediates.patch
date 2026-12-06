@@ -1,0 +1,18 @@
+--- a/gcc/jump.c
++++ b/gcc/jump.c
+@@ -1010,6 +1010,15 @@
+ 		      && simplejump_p (temp4)
+ 		      && JUMP_LABEL (temp4) == JUMP_LABEL (insn)))
+ 	      && (temp4 = get_condition (insn, &temp5)) != 0
++	      /* A zero-test branch can select two small nonzero integers
++		 in its existing delay-slot sequence.  */
++	      && ! ((GET_CODE (temp4) == EQ || GET_CODE (temp4) == NE)
++		    && XEXP (temp4, 1) == const0_rtx
++		    && GET_MODE (temp1) == SImode
++		    && GET_CODE (temp2) == CONST_INT
++		    && GET_CODE (temp3) == CONST_INT
++		    && INTVAL (temp2) > 0 && INTVAL (temp2) < 32768
++		    && INTVAL (temp3) > 0 && INTVAL (temp3) < 32768)
+ 	      /* We must be comparing objects whose modes imply the size.
+ 		 We could handle BLKmode if (1) emit_store_flag could
+ 		 and (2) we could find the size reliably.  */

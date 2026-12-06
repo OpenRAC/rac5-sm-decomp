@@ -1,10 +1,4 @@
-/* USA LEVEL_23.REL:0x140010, retained 124-byte C attempt (27 November 2026).
- * Pinned route: 6 differing words, first at +0x2C; no matching credit.
- * The accepted callees consume uint32 at sub+A0 and float at sub+A4; the raw
- * call arguments confirm those addresses. These partial views and the explicit
- * mode branch preserve the measured size but do not fix register scheduling.
- * Reopen with independently justified call/type or branch-layout evidence.
- */
+/* Apply an owner-dependent mode when either sub-record check succeeds. */
 typedef struct {
     char pad0[0xC];
     unsigned char b0C;

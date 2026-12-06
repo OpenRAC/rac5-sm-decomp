@@ -35,6 +35,10 @@
 #                 the pinned compiler with patches/0026-rac5-epilogue-store.patch
 #   gnu-ee-trial-mixed-arg-clear
 #                 the pinned compiler with patches/0027-rac5-mixed-argument-clear-order.patch
+#   gnu-ee-trial-branch-immediates
+#                 the pinned compiler with patches/0028-rac5-branch-immediates.patch
+#   gnu-ee-trial-latch-increment
+#                 the pinned compiler with patches/0029-rac5-latch-increment.patch
 #   gnu-ee-trial-counter-order
 #                 the pinned compiler with patches/0023-rac5-counter-before-symbolic-read.patch
 #   gnu-ee-trial-stride-split
@@ -88,7 +92,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -317,6 +321,24 @@ SUMS
       "$P/0027-rac5-mixed-argument-clear-order.patch"
     sums "$selector" <<'SUMS'
 c16b72348619606ce0531b3452d3850c1c760c47c6a06dd075144321e996304a  gcc/config/mips/mips.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-branch-immediates)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0028-rac5-branch-immediates.patch"
+    sums "$selector" <<'SUMS'
+9a104d006d04d0935091ef8d4c3163d0b90a318e69907b2703174c77db95a606  gcc/jump.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-latch-increment)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0029-rac5-latch-increment.patch"
+    sums "$selector" <<'SUMS'
+1e832490f4408bf55d5ce8e43fdc7217e1e5223bafab1bd7650c08711acedc48  gcc/haifa-sched.c
 SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"

@@ -1,0 +1,52 @@
+--- a/gcc/haifa-sched.c
++++ b/gcc/haifa-sched.c
+@@ -6603,6 +6603,37 @@
+    possibly bringing insns from subsequent blocks in the same region.
+    Return number of insns scheduled.  */
+ 
++/* Retain an upward-counting loop's final increment beside its unsigned
++   bound test instead of hoisting the increment into an earlier block.  */
++static int
++ee_latch_increment_p (insn)
++     rtx insn;
++{
++  rtx set = single_set (insn);
++  rtx reg, value, scan, label;
++  if (!set)
++    return 0;
++  reg = SET_DEST (set);
++  value = SET_SRC (set);
++  if (GET_CODE (reg) != REG || GET_MODE (reg) != SImode
++      || GET_CODE (value) != PLUS || !rtx_equal_p (reg, XEXP (value, 0))
++      || XEXP (value, 1) != const1_rtx)
++    return 0;
++  scan = next_nonnote_insn (insn);
++  if (!scan || GET_CODE (scan) != INSN)
++    return 0;
++  set = single_set (scan);
++  if (!set || GET_CODE (SET_SRC (set)) != LTU
++      || !rtx_equal_p (XEXP (SET_SRC (set), 0), reg)
++      || GET_CODE (XEXP (SET_SRC (set), 1)) != CONST_INT)
++    return 0;
++  scan = next_nonnote_insn (scan);
++  if (!scan || GET_CODE (scan) != JUMP_INSN)
++    return 0;
++  label = JUMP_LABEL (scan);
++  return label && INSN_LUID (label) < INSN_LUID (insn);
++}
++
+ static int
+ schedule_block (bb, rgn_n_insns)
+      int bb;
+@@ -6876,6 +6907,11 @@
+ 		{
+ 		  rtx temp;
+ 
++		  if (!reload_completed && ee_latch_increment_p (insn))
++		    {
++		      ready[i] = ready[--n_ready];
++		      continue;
++		    }
+ 		  if (IS_SPECULATIVE_INSN (insn))
+ 		    {
+ 
