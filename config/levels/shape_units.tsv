@@ -96,7 +96,7 @@ frontend	FRONTEND_016988	function	380	1	1	1	1	1	src/levels/frontend/FRONTEND_016
 frontend	FRONTEND_016B08	function	232	1	1	1	1	1	src/levels/frontend/FRONTEND_016B08.c		
 frontend	FRONTEND_016BF0	function	88	1	1	1	1	1	src/levels/frontend/FRONTEND_016BF0.c		
 frontend	FRONTEND_016C48	function	92	1	1	1	1	1	src/levels/frontend/FRONTEND_016C48.c		
-frontend	FRONTEND_0175F8	function	644	1	0	1	0	1			
+frontend	FRONTEND_0175F8	function	644	1	1	1	1	1	src/levels/frontend/FRONTEND_0175F8.c		
 frontend	FRONTEND_0178A0	function	52	1	1	1	1	1	src/levels/frontend/FRONTEND_0178A0.c		
 frontend	FRONTEND_0178D8	function	68	1	1	1	1	1	src/levels/frontend/FRONTEND_0178D8.c		
 frontend	FRONTEND_017940	function	368	1	1	1	1	1	src/levels/frontend/FRONTEND_017940.c		
@@ -129,7 +129,7 @@ frontend	FRONTEND_01B660	function	244	1	1	1	1	1	src/levels/frontend/FRONTEND_01B
 frontend	FRONTEND_01B758	function	244	1	1	1	1	1	src/levels/frontend/FRONTEND_01B758.c		
 frontend	FRONTEND_01B8E0	function	316	1	1	1	1	1	src/levels/frontend/FRONTEND_01B8E0.c		
 frontend	FRONTEND_01BA88	function	1376	1	0	1	0	1			
-frontend	FRONTEND_01BFE8	function	812	1	0	1	0	1			
+frontend	FRONTEND_01BFE8	function	812	1	1	1	1	1	src/levels/frontend/FRONTEND_01BFE8.c		
 frontend	FRONTEND_01C8DC	fragment	32	1	0	0	0	1			
 frontend	FRONTEND_01DFD8	fragment	20	1	0	0	0	1			
 frontend	FRONTEND_01E6BC	fragment	432	1	0	0	0	1			
@@ -4664,7 +4664,7 @@ shared	FRONTEND_00EE90	function	20	2	2	2	2	20	src/levels/shared/FRONTEND_00EE90.
 shared	FRONTEND_00EEC0	function	1556	1	0	1	0	20			
 shared	FRONTEND_00F4D8	function	1512	1	0	1	0	20			
 shared	FRONTEND_00FAC0	function	456	1	0	1	0	20			
-shared	FRONTEND_00FC88	function	732	1	0	1	0	20			
+shared	FRONTEND_00FC88	function	732	1	1	1	1	20	src/levels/frontend/FRONTEND_00FC88.c		
 shared	FRONTEND_00FF68	function	176	1	1	1	1	20	src/levels/frontend/FRONTEND_00FF68.c		
 shared	FRONTEND_010018	function	360	1	0	1	0	20			
 shared	FRONTEND_010180	function	76	1	1	1	1	20	src/levels/frontend/FRONTEND_010180.c		
@@ -5020,7 +5020,7 @@ shared	FRONTEND_022B08	function	64	1	1	1	1	20	src/levels/frontend/FRONTEND_022B0
 shared	FRONTEND_022B48	function	136	1	1	1	1	20	src/levels/frontend/FRONTEND_022B48.c		
 shared	FRONTEND_022BD0	function	124	1	1	1	1	20	src/levels/shared/LEVEL_01_135910.c		
 shared	FRONTEND_022C4C	fragment	24	1	0	0	0	20			
-shared	FRONTEND_022C68	function	720	1	0	1	0	20			
+shared	FRONTEND_022C68	function	720	1	1	1	1	20	src/levels/frontend/FRONTEND_022C68.c		
 shared	FRONTEND_022F40	function	52	2	2	2	2	20	src/levels/shared/LEVEL_06_0B7520.c		
 shared	FRONTEND_022F78	function	40	2	2	2	2	20	src/levels/shared/LEVEL_06_0B7558.c		
 shared	FRONTEND_022FA0	function	40	5	5	5	5	20	src/levels/frontend/FRONTEND_022FA0.c		
@@ -5145,7 +5145,7 @@ shared	FRONTEND_0268E0	function	32	2	2	2	2	20	src/levels/frontend/FRONTEND_0268E
 shared	FRONTEND_026900	function	28	5	5	5	5	20	src/levels/frontend/FRONTEND_026900.c		
 shared	FRONTEND_026920	function	44	1	1	1	1	20	src/levels/frontend/dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3_FRONTEND.c	dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3	
 shared	FRONTEND_026950	function	148	1	1	1	1	20	src/levels/frontend/dcast__C14__si_type_infoRC9type_infoiPvPC9type_infoT3_FRONTEND.c	dcast__C14__si_type_infoRC9type_infoiPvPC9type_infoT3	
-shared	FRONTEND_0269E8	function	472	1	0	1	0	20		dcast__C17__class_type_infoRC9type_infoiPvPC9type_infoT3	
+shared	FRONTEND_0269E8	function	472	1	1	1	1	20	src/levels/frontend/FRONTEND_0269E8.c	dcast__C17__class_type_infoRC9type_infoiPvPC9type_infoT3	
 shared	FRONTEND_026BC0	function	32	1	1	1	1	20	src/levels/frontend/__17__class_type_infoPCcPCQ217__class_type_info9base_infoUi_FRONTEND.c	__17__class_type_infoPCcPCQ217__class_type_info9base_infoUi	
 shared	FRONTEND_026C50	function	28	1	1	1	1	20	src/levels/frontend/__14__si_type_infoPCcRC16__user_type_info_FRONTEND.c	__14__si_type_infoPCcRC16__user_type_info	
 shared	FRONTEND_026CE0	function	24	2	2	2	2	20	src/levels/frontend/FRONTEND_026CE0.c		

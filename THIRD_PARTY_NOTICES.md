@@ -166,6 +166,11 @@ The boot's other GCC runtime functions are C written from the retail code: `dpad
 reuse none of it beyond single assignment statements, so they carry no upstream
 notice.
 
+The USA frontend `FRONTEND_0269E8.c` adapts the dynamic-cast walk from
+[`gcc/cp/tinfo.cc` in public GCC 2.95.3](https://github.com/gcc-mirror/gcc/blob/7f236610e99c7a11fb18f056b6446b3c7c40979c/gcc/cp/tinfo.cc).
+It expresses the class and virtual-call layout of this version in C and retains
+the original copyright, GPLv2-or-later notice, and linking exception.
+
 ## Sources ported from sister OpenRAC decompilations (22 November 2026)
 
 Each source below is the C of a byte-identical function that a sister OpenRAC

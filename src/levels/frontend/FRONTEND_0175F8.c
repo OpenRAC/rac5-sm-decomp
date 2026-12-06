@@ -1,7 +1,4 @@
-/* FRONTEND.REL:0x0175F8, pinned / gnu-ee-trial.
- * Linked size is 612 bytes. Retail size is 644 bytes. The first differing word is at +0x28.
- * Reconstruct the input dispatch and failure path layout from the callback counterparts.
- */
+/* FRONTEND:0x0175F8, 644 bytes. Frontend menu input dispatch: opens sub-screens on button presses and steps the page selection */
 extern int D_00030424;
 extern unsigned char D_00030438;
 extern int D_00030494;
@@ -12,7 +9,7 @@ extern int D_00030458[];
 
 extern int func_0205B8(int mode);
 extern int func_0207B0(int unused);
-extern int func_0208A8(void);
+extern int func_0208A8(int unused);
 extern int func_0207D0(int mode);
 extern int func_0208C8(void);
 struct S;
@@ -36,7 +33,21 @@ void func_0175F8(int *menu)
         return;
     }
 
-    if (!func_0208A8() || !func_0207D0(0)) {
+    if (!func_0208A8(0)) {
+        int page = D_000304AC;
+        D_00030424 = 0;
+        if (page == 4) {
+            D_000304A4 = func_01F778(0xA65);
+            D_000304A8 = 0x1E;
+            func_0229A0(menu, 6);
+        } else if (D_00030438) {
+            func_0229A0(menu, page);
+        } else {
+            func_022988((struct S *)menu, page);
+        }
+        return;
+    }
+    if (!func_0207D0(0)) {
         int page = D_000304AC;
         D_00030424 = 0;
         if (page == 4) {
@@ -87,8 +98,11 @@ void func_0175F8(int *menu)
         func_012100(D_00030458);
     } else if (buttons & 0x40) {
         func_0145C8(8);
-        if (++D_00030424 > 3)
+        {
+            int three = 3;
+        if (++D_00030424 > three)
             D_00030424 = 0;
+        }
         func_012100(D_00030458);
     } else if (buttons & 0x4000) {
         if (D_00030438)
