@@ -171,6 +171,16 @@ The USA frontend `FRONTEND_0269E8.c` adapts the dynamic-cast walk from
 It expresses the class and virtual-call layout of this version in C and retains
 the original copyright, GPLv2-or-later notice, and linking exception.
 
+### GCC 2.95.3 exception cleanups in USA level modules
+
+The shared level headers `src/levels/shared/libgcc_sjthrow_body.h` and
+`src/levels/shared/libgcc_sjpopnthrow_body.h` adapt the corresponding routines
+from [public GCC 2.95.3 `gcc/libgcc2.c`](https://github.com/gcc-mirror/gcc/blob/7f236610e99c7a11fb18f056b6446b3c7c40979c/gcc/libgcc2.c).
+They retain the original copyright, GNU GPL version 2 or later and libgcc
+linking exception. The shared context uses the public structure layout.
+The C wrappers bind each module's own symbols and select the builtin
+setjmp and longjmp path with the measured compiler settings.
+
 ## Sources ported from sister OpenRAC decompilations (22 November 2026)
 
 Each source below is the C of a byte-identical function that a sister OpenRAC

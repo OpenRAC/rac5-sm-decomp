@@ -5149,10 +5149,9 @@ incoming flags reduce the isolated link to 184 bytes for a 180-byte
 body, with 21 differing words beginning at +0x38. The remaining
 differences involve the argument copy and the shared return.
 
-The retained [position transform](../../nonmatching/levels/LEVEL_07_198960.c)
-uses the known matrix and vector pointer types. Its representative link
-covers all 156 bytes with seven differing words in the loads and stores
-before the multiply.
+The [position transform](../../src/levels/07_dreamtime/LEVEL_07_198960.c) now links all 156 bytes
+at its USA placement. Its retained form had seven differing words
+in the loads and stores before the multiply.
 
 ### Hero per-frame state update
 
@@ -5557,6 +5556,23 @@ Twelve pinned control objects retain their SHA-256. The same new route
 changes the unrelated 161D38 probe from six to twelve differing words.
 The route is selected for the Quodrona sound source.
 
+
+
+### Boulder activation and the sound pointer
+
+The [Boulder activation callback](../../src/levels/02_rykan_v/LEVEL_02_161D38.c) initializes the
+actor state, starts the positional sound when present and returns
+the activation result. The class registration and packed pointer
+identify the original USA entry.
+
+The source-selected `gnu-ee-trial-callback-state-order` profile schedules the independent
+actor field updates before reading the global sound slot. The
+per-source argument no-alias option expresses the distinct actor
+and global storage. The profile verifies the incoming field base,
+the field ranges and the null return path before moving the
+argument copy into the delay slot. Both compiler builds agree
+and the 24 control sources retain their hashes. The complete
+116-byte body links at its original USA address.
 
 ### Branch-based owner mode selection
 
@@ -5983,3 +5999,23 @@ The three stores keep their original order. Both compiler builds
 produced the same binary, 24 GNU EE trial controls were unchanged and
 all sixteen USA placements link exactly. Their C callers now declare
 the common pointer result and parameter types with identical objects.
+
+### Local vector field order
+
+The [Dreamtime position transform](../../src/levels/07_dreamtime/LEVEL_07_198960.c) translates the
+X and Z coordinates to the origin, transforms that vector and
+translates the result back. The local matrix helper and the named
+`memset` import retain their original bindings.
+
+The source-selected `gnu-ee-trial-vector-field-order` compiler schedules the two
+component calculations in field order and places the final local
+store in the call delay slot. It checks the call's register use,
+the distinct local stack fields, and the origin of the incoming
+vector address before moving a read across a store. Two compiler
+builds produced identical binaries and 24 control objects retained
+their hashes. The existing caller's declaration now matches the
+recovered interface, with the same object hash for both calls.
+
+### Front-end menu branches with exceptions enabled
+
+The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [save prompt](../../src/levels/frontend/FRONTEND_018CA0.c) reproduce with the pinned GNU EE compiler and per-source `-fexceptions`. With the default flags, the compiler merges the single-predecessor default block into the compare chain. The exception setting keeps that block late in the function, as in retail. Try it when an otherwise matching switch reaches a late default block by a separate branch.

@@ -1,9 +1,9 @@
 /* Maps a code (and a flag) to a table entry or a fixed value and passes it to func_01F778. */
 extern int D_000327B0[];
 extern int D_000327E0[];
-extern int func_01F778(int a);
+extern char *func_01F778(int a);
 
-int func_01FF00(unsigned int c, int f)
+char *func_01FF00(unsigned int c, int f)
 {
     int arg;
     if (c == 0)

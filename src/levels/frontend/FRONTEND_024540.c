@@ -1,45 +1,15 @@
 /* libgcc exception runtime (__sjpopnthrow): runs the pending cleanups, pops the current dynamic handler and throws again. */
-typedef struct eh_context {
-    void *handler_label;
-    void **dynamic_handler_chain;
-    void *info;
-    void *table_index;
-} eh_context;
+#include "libgcc_sj_eh_context.h" /* sha256: aae500063ca5669dec9ca249303a17e56b5ada9fb9247709fbb70de1a0cb626a */
 
 extern eh_context *(*D_0010554C)(void);
 extern void func_024208(void);
 extern void func_0243C8(void) __attribute__((noreturn));
 
+#define EH_GET_CONTEXT D_0010554C
+#define EH_TERMINATE func_024208
+#define EH_THROW func_0243C8
+
 void func_024540(void)
 {
-    eh_context *eh = (*D_0010554C)();
-    void ***dhc = &eh->dynamic_handler_chain;
-    void (*func)(void *, int);
-    void *arg;
-    void ***cleanup;
-
-    cleanup = (void ***)&(*dhc)[1];
-
-    if (cleanup[0]) {
-        double store[200];
-        void **buf = (void **)store;
-        buf[1] = 0;
-        buf[0] = (*dhc);
-
-        if (!__builtin_setjmp(&buf[2])) {
-            *dhc = buf;
-            while (cleanup[0]) {
-                func = (void (*)(void *, int))cleanup[0][1];
-                arg = (void *)cleanup[0][2];
-                cleanup[0] = (void **)cleanup[0][0];
-                (*func)(arg, 2);
-            }
-            *dhc = buf[0];
-        } else {
-            func_024208();
-        }
-    }
-
-    *dhc = (void **)(*dhc)[0];
-    func_0243C8();
+#include "libgcc_sjpopnthrow_body.h" /* sha256: 5f85dee6caba966b3fec130ca4f89d892bb016d11330367a30b09a9844864592 */
 }

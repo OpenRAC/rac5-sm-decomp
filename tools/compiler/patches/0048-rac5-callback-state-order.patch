@@ -1,0 +1,209 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,197 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+ 
++/* Return a known field offset from the actor base. */
++static int
++ee_callback_field_offset (mem, base, offset)
++     rtx mem, base;
++     HOST_WIDE_INT *offset;
++{
++  rtx addr;
++  if (GET_CODE (mem) != MEM || MEM_VOLATILE_P (mem))
++    return 0;
++  addr = XEXP (mem, 0);
++  if (GET_CODE (addr) != PLUS || !rtx_equal_p (XEXP (addr, 0), base)
++      || GET_CODE (XEXP (addr, 1)) != CONST_INT)
++    return 0;
++  *offset = INTVAL (XEXP (addr, 1));
++  return 1;
++}
++
++/* Schedule independent actor field updates before the global resource
++   load.  The caller's object must be disjoint from globals.  The copy into
++   the first argument may fill the null-test delay slot if the null path
++   does not use that register before returning.  */
++static void
++mips_ee_prefer_callback_state_order (first)
++     rtx first;
++{
++  rtx insn;
++  if (flag_argument_noalias <= 1 || flag_exceptions)
++    return;
++
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx ops[10], sets[8], seq, jump, delay, clear, test;
++      rtx old_high, old_mode, flags, bit, move, arg, base;
++      rtx load, address, scan, incoming, mode, high, note;
++      HOST_WIDE_INT fields[4];
++      int sizes[4] = { 1, 1, 4, 4 };
++      int i, j;
++
++      ops[0] = insn;
++      for (i = 0; i < 8; i++)
++        {
++          if (i)
++            ops[i] = next_nonnote_insn (ops[i - 1]);
++          if (!ops[i] || GET_CODE (ops[i]) != INSN || GET_CODE (PATTERN (ops[i])) != SET)
++            break;
++          sets[i] = PATTERN (ops[i]);
++          if (i == 0 && GET_CODE (SET_SRC (sets[i])) != HIGH)
++            break;
++        }
++      if (i != 8)
++        continue;
++
++      ops[8] = next_nonnote_insn (ops[7]);
++      if (!ops[8] || GET_CODE (ops[8]) != INSN || GET_CODE (PATTERN (ops[8])) != SEQUENCE)
++        continue;
++      seq = PATTERN (ops[8]);
++      if (XVECLEN (seq, 0) != 2)
++        continue;
++      jump = XVECEXP (seq, 0, 0);
++      delay = XVECEXP (seq, 0, 1);
++      if (GET_CODE (jump) != JUMP_INSN || INSN_ANNULLED_BRANCH_P (jump)
++          || GET_CODE (PATTERN (jump)) != SET
++          || GET_CODE (delay) != INSN || GET_CODE (PATTERN (delay)) != SET)
++        continue;
++      clear = PATTERN (delay);
++      ops[9] = next_nonnote_insn (ops[8]);
++      if (!ops[9] || GET_CODE (ops[9]) != INSN || GET_CODE (PATTERN (ops[9])) != SET)
++        continue;
++      move = PATTERN (ops[9]);
++      arg = SET_DEST (move);
++      base = SET_SRC (move);
++      old_high = SET_DEST (sets[0]);
++      old_mode = SET_DEST (sets[2]);
++      load = SET_SRC (sets[1]);
++      if (GET_CODE (arg) != REG || REGNO (arg) != GP_ARG_FIRST
++          || GET_CODE (base) != REG || rtx_equal_p (base, arg)
++          || GET_CODE (old_high) != REG || rtx_equal_p (old_high, base)
++          || REGNO (old_high) == REGNO (arg)
++          || GET_CODE (old_mode) != REG || GET_MODE (old_mode) != QImode
++          || REGNO (old_mode) != REGNO (arg) || SET_SRC (sets[2]) != const1_rtx
++          || GET_CODE (SET_DEST (sets[1])) != REG
++          || REGNO (SET_DEST (sets[1])) == REGNO (arg)
++          || REGNO (SET_DEST (sets[1])) == REGNO (base)
++          || REGNO (SET_DEST (sets[1])) == REGNO (old_high)
++          || GET_CODE (load) != MEM || MEM_VOLATILE_P (load))
++        continue;
++
++      address = XEXP (load, 0);
++      if (GET_CODE (address) != LO_SUM || !rtx_equal_p (XEXP (address, 0), old_high)
++          || GET_CODE (XEXP (address, 1)) != SYMBOL_REF
++          || !rtx_equal_p (XEXP (address, 1), XEXP (SET_SRC (sets[0]), 0)))
++        continue;
++      if (GET_MODE (SET_DEST (sets[4])) != QImode || GET_MODE (SET_DEST (clear)) != QImode
++          || GET_MODE (SET_DEST (sets[6])) != SImode || GET_MODE (SET_DEST (sets[7])) != SImode
++          || !ee_callback_field_offset (SET_DEST (sets[4]), base, &fields[0])
++          || !ee_callback_field_offset (SET_DEST (clear), base, &fields[1])
++          || !ee_callback_field_offset (SET_DEST (sets[6]), base, &fields[2])
++          || !ee_callback_field_offset (SET_DEST (sets[7]), base, &fields[3])
++          || !rtx_equal_p (SET_SRC (sets[3]), SET_DEST (sets[7]))
++          || !rtx_equal_p (SET_SRC (sets[4]), old_mode)
++          || SET_SRC (clear) != const0_rtx || SET_SRC (sets[6]) != const0_rtx)
++        continue;
++      for (i = 0; i < 4; i++)
++        {
++          for (j = 0; j < i; j++)
++            if (fields[i] < fields[j] + sizes[j] && fields[j] < fields[i] + sizes[i])
++              break;
++          if (j < i)
++            break;
++        }
++      if (i != 4)
++        continue;
++      flags = SET_DEST (sets[3]);
++      bit = SET_SRC (sets[5]);
++      if (GET_CODE (flags) != REG || GET_CODE (bit) != IOR
++          || !rtx_equal_p (flags, SET_DEST (sets[5])) || !rtx_equal_p (flags, XEXP (bit, 0))
++          || GET_CODE (XEXP (bit, 1)) != CONST_INT
++          || !rtx_equal_p (flags, SET_SRC (sets[7]))
++          || reg_overlap_mentioned_p (arg, sets[3])
++          || reg_overlap_mentioned_p (old_high, sets[3]))
++        continue;
++
++      /* The base comes from the argument immediately before the stack
++         save.  Before that copy, only the frame adjustment is allowed. */
++      scan = prev_nonnote_insn (insn);
++      if (!scan || GET_CODE (scan) != INSN || GET_CODE (PATTERN (scan)) != SET
++          || GET_CODE (SET_DEST (PATTERN (scan))) != MEM
++          || !rtx_equal_p (SET_SRC (PATTERN (scan)), gen_rtx (REG, DImode, GP_REG_LAST)))
++        continue;
++      scan = prev_nonnote_insn (scan);
++      if (!scan || GET_CODE (scan) != INSN || GET_CODE (PATTERN (scan)) != SET
++          || GET_CODE (SET_DEST (PATTERN (scan))) != REG
++          || REGNO (SET_DEST (PATTERN (scan))) != REGNO (base))
++        continue;
++      incoming = SET_SRC (PATTERN (scan));
++      if (GET_CODE (incoming) != REG || REGNO (incoming) != GP_ARG_FIRST)
++        continue;
++      scan = prev_nonnote_insn (scan);
++      if (!scan || GET_CODE (scan) != INSN || GET_CODE (PATTERN (scan)) != SET
++          || GET_CODE (SET_DEST (PATTERN (scan))) != REG
++          || REGNO (SET_DEST (PATTERN (scan))) != STACK_POINTER_REGNUM
++          || prev_nonnote_insn (scan))
++        continue;
++
++      test = SET_SRC (PATTERN (jump));
++      if (GET_CODE (test) != IF_THEN_ELSE || GET_CODE (XEXP (test, 0)) != EQ
++          || GET_CODE (XEXP (test, 1)) != LABEL_REF || XEXP (test, 2) != pc_rtx
++          || !rtx_equal_p (XEXP (XEXP (test, 0), 0), SET_DEST (sets[1]))
++          || XEXP (XEXP (test, 0), 1) != const0_rtx
++          || XEXP (XEXP (test, 1), 0) != JUMP_LABEL (jump))
++        continue;
++      for (scan = next_nonnote_insn (JUMP_LABEL (jump)), i = 0; scan && i < 6;
++           scan = next_nonnote_insn (scan), i++)
++        {
++          if (GET_CODE (scan) != INSN || reg_overlap_mentioned_p (arg, PATTERN (scan)))
++            break;
++          if (GET_CODE (PATTERN (scan)) == SEQUENCE)
++            break;
++        }
++      if (!scan || i == 6 || GET_CODE (scan) != INSN
++          || GET_CODE (PATTERN (scan)) != SEQUENCE
++          || reg_overlap_mentioned_p (arg, PATTERN (scan))
++          || !returnjump_p (XVECEXP (PATTERN (scan), 0, 0)))
++        continue;
++
++      mode = gen_rtx (REG, QImode, REGNO (old_high));
++      high = gen_rtx (REG, SImode, REGNO (arg));
++      validate_change (ops[0], &SET_DEST (sets[0]), high, 1);
++      validate_change (ops[1], &XEXP (address, 0), high, 1);
++      validate_change (ops[2], &SET_DEST (sets[2]), mode, 1);
++      validate_change (ops[4], &SET_SRC (sets[4]), mode, 1);
++      validate_change (delay, &PATTERN (delay), copy_rtx (move), 1);
++      if (!apply_change_group ())
++        continue;
++
++      reorder_insns (ops[2], ops[2], PREV_INSN (ops[0]));
++      reorder_insns (ops[4], ops[4], ops[2]);
++      emit_insn_before (copy_rtx (clear), ops[5]);
++      reorder_insns (ops[1], ops[1], ops[7]);
++      note = find_regno_note (ops[1], REG_DEAD, REGNO (old_high));
++      if (note)
++        XEXP (note, 0) = high;
++      note = find_regno_note (ops[4], REG_DEAD, REGNO (old_mode));
++      if (note)
++        XEXP (note, 0) = mode;
++      REG_NOTES (delay) = 0;
++      delete_insn (ops[9]);
++    }
++}
++
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9198,8 @@
+ 
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_callback_state_order (first);
+ 
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;

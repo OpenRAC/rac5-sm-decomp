@@ -713,6 +713,9 @@ src/levels/01_pokitaru/LEVEL_01_0751B0.c  -mno-check-zero-division
 src/levels/02_rykan_v/LEVEL_02_02AC78.c  -mno-check-zero-division
 src/levels/02_rykan_v/LEVEL_02_07BA98.c  -mno-check-zero-division
 src/levels/02_rykan_v/LEVEL_02_16ADC0.c  -mno-check-zero-division
+
+# The Boulder actor argument is separate from the global positional sound slot.
+src/levels/02_rykan_v/LEVEL_02_161D38.c    -fargument-noalias-global
 src/levels/03_kalidon/LEVEL_03_02A2A8.c  -mno-check-zero-division
 src/levels/03_kalidon/LEVEL_03_074FA0.c  -mno-check-zero-division
 src/levels/shared/LEVEL_03_1FCDB8.c  -fno-gcse
@@ -2055,6 +2058,12 @@ src/levels/22_skyboard_kalidon/LEVEL_22_149828.c    -mastra-sibcall
 src/levels/23_skyboard_challax/LEVEL_23_1BD8B0.c    -mastra-sibcall
 src/levels/24_treehouse/LEVEL_24_1BB148.c    -mastra-sibcall
 src/levels/frontend/FRONTEND_0233F0.c    -mastra-sibcall
+
+# Keep the measured exception control flow in these sources.
+src/levels/frontend/FRONTEND_0187E8.c  -fexceptions
+src/levels/frontend/FRONTEND_018CA0.c  -fexceptions
+
+# Keep the measured exception control flow in these sources.
 src/levels/frontend/FRONTEND_0243C8.c  -fexceptions
 src/levels/frontend/FRONTEND_024540.c  -fexceptions
 src/levels/01_pokitaru/LEVEL_01_1EB640.c  -fexceptions

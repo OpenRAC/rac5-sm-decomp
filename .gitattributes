@@ -35,3 +35,5 @@ tools/compiler/patches/0043-rac5-scaled-table-base.patch whitespace=-blank-at-eo
 tools/compiler/patches/0044-rac5-static-float-store.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0045-rac5-predicate-return.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
 tools/compiler/patches/0046-rac5-returned-slot-address.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
+tools/compiler/patches/0047-rac5-vector-field-order.patch whitespace=-blank-at-eol,-space-before-tab
+tools/compiler/patches/0048-rac5-callback-state-order.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof

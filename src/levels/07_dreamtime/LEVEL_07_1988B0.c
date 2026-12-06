@@ -10,7 +10,7 @@ extern Marker D_0024AA40;
 extern void *func_01AA20(void);
 struct TriggerVolume;
 extern int func_086800(const struct TriggerVolume *volume, const float *point);
-extern void func_198960(Obj *o, Vec3 *pos);
+extern void func_198960(void *origin, Vec3 *pos);
 
 static __inline__ void Copy3(float *d, float *s)
 {
