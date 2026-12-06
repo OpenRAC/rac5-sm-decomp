@@ -2121,6 +2121,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-byte-branch-frame": {
+      "id": "rac5-level-byte-branch-frame",
+      "provenance": "Pinned GNU EE chain with 0038-rac5-byte-branch-frame.patch. The final R5900 reorganization moves a saved argument copy before the independent return-address spill and uses the delay slot's overwritten register for a dead zero-extended byte test. The two measured USA mode setter sources use -fno-schedule-insns2. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0038-rac5-byte-branch-frame.patch",
+        "sha256_lf": "91213ec761ec9ec5c17a8d2b49b77f2f348b68ea2257ca1a34f3356c13e04033"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "5caed5754e866c7e66fcd3879b6a119089a846fbdf6d12f34d1e5590c1b51bb2"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
