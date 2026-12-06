@@ -1,7 +1,8 @@
 /* FRONTEND:0x023808 -- copies two 64-bit arguments, calls a helper pair and a final call. */
 extern void func_023528(double *, char *);
 extern char *func_0235C8(char *, char *, char *);
-extern double func_0233F8(char *);
+struct fp_number_type;
+extern double func_0233F8(struct fp_number_type *);
 
 double dpadd(double first, double second)
 {
@@ -14,5 +15,5 @@ double dpadd(double first, double second)
     func_023528(&a, left);
     func_023528(&b, right);
     value = func_0235C8(left, right, output);
-    return func_0233F8(value);
+    return func_0233F8((struct fp_number_type *)value);
 }
