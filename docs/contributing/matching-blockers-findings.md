@@ -1554,6 +1554,40 @@ a `0x58` stride; the larger trailing padding in a private caller sketch is not
 evidence for a shared layout. Promotion requires the qualified complete gate
 and semantic review of the chosen extents and contracts.
 
+**ATRAC callback entries and trailing alignment, 6 December 2026.** A
+separate review on `c9f8ba9ea` found closed control flow for all four bodies
+and one zero word immediately after each final return and its delay slot.
+The audit found no incoming direct edge into their interiors or trailing
+words. The aligned pointer scan of allocated non-code boot sections found
+no references to these words. The nonzero gap before `0x01E92D78` remains in
+the assembly baseline.
+
+| Entry | Body bytes | Alignment word | Independent entry evidence |
+| --- | ---: | --- | --- |
+| `0x01E92AB0` | 140 | `0x01E92B3C` | Five direct calls |
+| `0x01E92D78` | 108 | `0x01E92DE4` | `snd_PlaySoundVolPanPMPB_CB` call at `0x01E91B80` |
+| `0x01E92E60` | 52 | `0x01E92E94` | `snd_SoundIsStillPlaying_CB` call at `0x01E922FC` |
+| `0x01E92F40` | 124 | `0x01E92FBC` | Three direct calls |
+
+The callback sites take the entry address as an argument to the named
+registration function. The dispatcher at `0x01E94808` supplies a 32-bit
+result and a 64-bit payload. The checker verifies the two measured
+registrations and keeps the existing return, alignment and incoming-edge
+checks. The scan does not rule out arbitrary computed references.
+
+Default GNU EE reproduces the first three bodies. The pitch helper needs
+`gnu-ee-trial-divpad`; it emits the two pre-division padding words. With the
+four objects and the assembly baseline, the complete USA BOOT ELF reproduces
+all 856,120 bytes. These four compiled owners account for 424 body bytes.
+The complete local boot gate passed with 1,177 exact
+objects and the exact ELF. The regenerated witness catalogue adds these four
+entries. The pinned full-profile qualification remains pending.
+
+Declaring the positional callback with the dispatcher argument types in
+its accepted caller leaves the complete compiled object equal to the
+recorded hash. The two callback bodies explicitly narrow their 64-bit
+payload to the 32-bit PS2 pointer width, with identical linked bytes.
+
 **Internal join versus trailing alignment, 13 November 2026.** The retained
 [148-byte body at LEVEL_16:0x16BB98](../../src/levels/16_multiplayer_01/LEVEL_16_16BB98.c)
 differed at the word at `+0x28` in all sixteen reviewed placements. The

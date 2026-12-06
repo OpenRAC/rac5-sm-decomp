@@ -1,12 +1,8 @@
 /*
  * USA boot candidate at 0x01E92AB0; anonymous body extent 140 bytes.
- * This C body compared exactly in a local SN link using reconstructed GNU
- * pinned and gnu-ee-trial compilers with -O2 -G0. Those tools are not a
- * qualified project toolchain; this is not an accepted match. The current
- * gate rejects anonymous bodies followed by a zero word. Reopen when
- * the gate supports a reviewed anonymous extent and preserves its trailing
- * word, without weakening boundary checks. Promotion requires the qualified
- * complete boot gate and semantic boundary review.
+ * Local GNU EE replay reproduces the complete body and the
+ * boundary check verifies the following zero alignment word.
+ * Pinned qualification is pending.
  *
  * The body clears and initializes the observed fields of a positional record.
  */

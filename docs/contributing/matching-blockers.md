@@ -228,11 +228,11 @@ routes and check the affected accepted controls. See the
 - **Reviewed named bodies.** A shorter body can be admitted at its measured
   extent. Any following bytes need separate ownership and any verified
   alignment is excluded from compiled-body credit.
-- **Anonymous boot bodies.** `func_1E92AB0`, `func_1E92D78`,
-  `func_1E92E60` and `func_1E92F40` have local exact evidence. They
-  need a reviewed trailing-word ownership decision and an integration check
-  under the boot replacement rules. Four aligned ATRAC neighbors are already
-  linked as provisional witnesses.
+- **Anonymous boot bodies.** A local replay places `func_1E92AB0`,
+  `func_1E92D78`, `func_1E92E60` and `func_1E92F40` with one zero alignment
+  word following each body and reproduces the complete USA boot ELF.
+  The entry evidence includes two reviewed callback registrations.
+  Pinned qualification and catalogue refresh remain pending.
 - **Internal joins.** The `LEVEL_16:0x16BB98` measurements show a
   difference inside the body and conflicting caller contracts. Reopen on a
   measured join or ABI correction. [Measurements](matching-blockers-findings.md#blocker-18)
