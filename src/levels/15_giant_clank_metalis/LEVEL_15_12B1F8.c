@@ -1,16 +1,4 @@
-/* USA LEVEL_15:12B1F8, 168-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 168 bytes: 3 differing words; first difference +0x68. No matching credit.
- * Remaining issue: from 31 words: one-element array head D_002F36A0[1] + a plain Element **slot
- * store stop loop.c load_mems from caching the head; prev loaded before next and node=next after
- * the unlink give retail registers and the 168-byte length; left: the head load is scheduled
- * before the count decrement instead of after its store (count via pointer, statement moves,
- * -fno-sched-interblock tried)
- * Reopen with new caller/type evidence or a source hypothesis that resolves the recorded
- * difference without changing accepted callers.
- */
-
-/* LEVEL_15:0x12B1F8 -- recycles inactive list nodes into a free list, then refreshes. */
+/* Return inactive voice-list elements to the free list and refresh the lists. */
 typedef struct Node { struct Node *prev,*next; } Node;
 typedef struct Element Element;
 struct Element { int active; union { Node links; Element *free_next; } u; };

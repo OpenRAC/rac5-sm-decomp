@@ -5461,3 +5461,19 @@ The EE backend reuses the final register for the product when it
 already holds a multiplicand and the addend stays in a separate
 register. The body uses `-fno-schedule-insns` for its measured
 instruction order.
+
+
+### Metalis voice-list recycling
+
+The [voice-list sweep](../../src/levels/15_giant_clank_metalis/LEVEL_15_12B1F8.c) reproduces all 168 linked
+bytes at each of its two USA placements with one shared C source. It
+recycles inactive elements and refreshes the lists. The two data
+symbols and local refresh call retain their measured relocations.
+
+Before scheduling, the list count's update precedes the symbolic load
+of the free head. The original GNU EE build advanced the load across the
+store and differed at three words starting at +0x68. The scoped compiler
+keeps an immediately preceding base-relative read, arithmetic update and
+store ahead of the symbolic load in the same basic block. Existing
+dependency and hazard checks still apply. Twelve pinned control objects
+retain their SHA-256.

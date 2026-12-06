@@ -112,6 +112,7 @@ Counts are accepted sources on 21 November 2026.
 | `gnu-ee-trial-leaf-return-split` | 19 setter sources and 15 caller sources | the pinned chain with [`0020`](../../tools/compiler/patches/0020-rac5-leaf-return-split.patch) | `build_gnu_ee.sh gnu-ee-trial-leaf-return-split` |
 | `gnu-ee-trial-call-range-order` | 1 level source, measured separately | the pinned chain with [`0021`](../../tools/compiler/patches/0021-rac5-local-call-range-order.patch) | `build_gnu_ee.sh gnu-ee-trial-call-range-order` |
 | `gnu-ee-trial-stride-split` | 1 level source, measured separately | the pinned chain with [`0022`](../../tools/compiler/patches/0022-rac5-stride-temporaries.patch) | `build_gnu_ee.sh gnu-ee-trial-stride-split` |
+| `gnu-ee-trial-counter-order` | 1 level source, 2 USA placements | the pinned chain with [`0023`](../../tools/compiler/patches/0023-rac5-counter-before-symbolic-read.patch) | `build_gnu_ee.sh gnu-ee-trial-counter-order` |
 | `gnu-ee-trial-arg-clear` | 1 level source, measured separately | the pinned GNU chain with [`0012`](../../tools/compiler/patches/0012-rac5-arg-clear-delay.patch) | `build_gnu_ee.sh gnu-ee-trial-arg-clear` |
 | `gnu-ee-trial-p2align` | 16 multiplayer level sources | the pinned sources with the assembler alignment probes retained in `auto-host.h` | `build_gnu_ee.sh gnu-ee-trial-p2align` |
 | `gnu-ee-trial-divpad-loadfeed` | 3 level sources, measured separately | `gnu-ee-trial-divpad` with [`0013`](../../tools/compiler/patches/0013-rac5-divpad-loadfeed.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-loadfeed` |

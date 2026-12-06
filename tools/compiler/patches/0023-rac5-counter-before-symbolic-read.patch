@@ -1,0 +1,55 @@
+--- a/gcc/haifa-sched.c
++++ b/gcc/haifa-sched.c
+@@ -3402,6 +3402,41 @@
+ 
+ /* Analyze the uses of memory and registers in rtx X in INSN.  */
+ 
++/* Keep an explicit read-modify-write before an immediately following
++   symbolic read, even when static-address analysis separates their bases.  */
++static int
++ee_counter_before_symbolic_read (load, store, src, dst)
++     rtx load, store, src, dst;
++{
++  rtx arith, saved, previous, sum, base;
++
++  if (INSN_BB (load) != INSN_BB (store)
++      || GET_MODE (src) != SImode || GET_MODE (dst) != SImode
++      || GET_CODE (XEXP (src, 0)) != LO_SUM
++      || GET_CODE (XEXP (XEXP (src, 0), 1)) != SYMBOL_REF)
++    return 0;
++  previous = prev_nonnote_insn (load);
++  if (previous != store || GET_CODE (XEXP (dst, 0)) != PLUS)
++    return 0;
++  previous = prev_nonnote_insn (store);
++  if (!previous || GET_CODE (previous) != INSN)
++    return 0;
++  arith = single_set (previous);
++  saved = single_set (store);
++  if (!arith || !saved
++      || !rtx_equal_p (SET_DEST (arith), SET_SRC (saved)))
++    return 0;
++  sum = SET_SRC (arith);
++  if (GET_CODE (sum) != PLUS || GET_CODE (XEXP (sum, 1)) != CONST_INT)
++    return 0;
++  previous = prev_nonnote_insn (previous);
++  if (!previous || GET_CODE (previous) != INSN)
++    return 0;
++  base = single_set (previous);
++  return base && rtx_equal_p (SET_DEST (base), XEXP (sum, 0))
++    && rtx_equal_p (SET_SRC (base), dst);
++}
++
+ static void
+ sched_analyze_2 (x, insn)
+      rtx x;
+@@ -3538,7 +3573,9 @@
+ 	    /* If a dependency already exists, don't create a new one.  */
+ 	    if (!find_insn_list (XEXP (pending, 0), LOG_LINKS (insn)))
+ 	      if (true_dependence (XEXP (pending_mem, 0), VOIDmode,
+-		  x, rtx_varies_p))
++		  x, rtx_varies_p)
++	          || ee_counter_before_symbolic_read (insn, XEXP (pending, 0),
++	                                              x, XEXP (pending_mem, 0)))
+ 		add_dependence (insn, XEXP (pending, 0), 0);
+ 
+ 	    pending = XEXP (pending, 1);
