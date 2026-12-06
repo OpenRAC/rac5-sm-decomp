@@ -5229,3 +5229,24 @@ preserves both named rand calls and the linked update relay. The GNU EE
 trial reproduces 192 of the 200 bytes with 31 differing words. The
 remaining work concerns float constant lifetimes across the rand calls
 and the placement of the signed remainder.
+
+
+### Callbacks with independently checked entries
+
+The [entry-zero completion](../../src/levels/01_pokitaru/LEVEL_01_0C94A8.c) sits between reviewed
+bodies in most modules. In the remaining module, both addresses reach
+the request helper and the slots used by its completion dispatcher.
+
+The Dayni Moon [mode-two](../../src/levels/08_dayni_moon/LEVEL_08_1B4230.c) and
+[mode-six](../../src/levels/08_dayni_moon/LEVEL_08_1B4250.c) callbacks enter through separate
+movie requests. The original completion arguments also confirm the
+[actor entry callback](../../src/levels/04_metalis/LEVEL_04_185A38.c) at both of its placements.
+The other callbacks have checked registration arguments or independent
+neighbour boundaries. All ten bodies preserve their module-local call
+and data references.
+
+The retained [actor-pair setup](../../nonmatching/levels/LEVEL_09_184810.c)
+links 108 bytes with eight differing words. The retained
+[part-render loop](../../nonmatching/levels/LEVEL_08_1B3148.c)
+links 128 of 136 bytes with 24 differing words. Their source notes
+record the remaining scheduling and loop differences.
