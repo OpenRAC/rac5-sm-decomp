@@ -42,7 +42,7 @@ extern void func_003A28(float *buf, int a, float f0, float f1);
 extern void func_0033D0(float a, float b);
 extern void func_0036F8(int a, int b, float v, float k);
 extern void func_003728(int a, int b, float v, float k);
-extern void func_003848(int a, int b, float v, float k);
+extern void func_003848(float v, int a, float k, int b);
 
 static __inline__ void MulAdd3(float *d, float *p, float *v, float k)
 {
@@ -97,5 +97,5 @@ void func_050DA0(Obj *o, int arg)
     func_0033D0(0.0f, 0.0f);
     func_0036F8(0, 1, o->view[1], 1.0f);
     func_003728(0, 1, o->view[2], 1.0f);
-    func_003848(0, 1, o->view[4], 1.0f);
+    func_003848(o->view[4], 0, 1.0f, 1);
 }

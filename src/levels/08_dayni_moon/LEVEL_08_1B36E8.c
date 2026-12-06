@@ -8,7 +8,7 @@ extern void func_003718(float a, float b, int c, int d);
 extern void func_003748(float a, float b, int c, int d);
 extern void func_0038B8(float a, float b, int c, int d);
 extern void func_003778(float a, float b, int c, int d);
-extern void func_003868(float a, float b, int c, int d);
+extern void func_003868(float a, int c, float b, int d);
 
 void func_1B36E8(int obj)
 {
@@ -21,5 +21,5 @@ void func_1B36E8(int obj)
     func_003748(2.0f, 1.0f, 100, 3);
     func_0038B8(0.8625f, 1.0f, 100, 3);
     func_003778(1.5707964f, 1.0f, 100, 3);
-    func_003868(0.0f, 1.0f, 100, 3);
+    func_003868(0.0f, 100, 1.0f, 3);
 }

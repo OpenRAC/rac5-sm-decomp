@@ -11,7 +11,7 @@ extern void func_041208(int a);
 extern void func_003400(float a, float b);
 extern void func_003748(int a, int b, float f, float g);
 extern void func_0038E8(float *p, int a, int b, float f);
-extern void func_003868(float f, float g, int a, int b);
+extern void func_003868(float f, int a, float g, int b);
 extern void func_0038B8(float f, float g, int a, int b);
 extern void func_003718(int a, int b, float f, float g);
 extern void func_003190(float *p, int a, float f);
@@ -30,7 +30,7 @@ void func_035208(struct Obj *o, int flag)
     n = flag ? 3 : 0;
     func_003748(10, n, 2.25f, 1.0f);
     func_0038E8(o->v_20, 10, n, 0.3f);
-    func_003868(0.0f, 1.0f, 10, n);
+    func_003868(0.0f, 10, 1.0f, n);
     func_0038B8(0.5f, 1.0f, 10, n);
     func_003718(10, n, 5.0f, 1.0f);
     func_003190(o->v_30, 0, 0.0f);

@@ -16,7 +16,7 @@ extern void func_03A0C0(char *a0);
 extern void func_0038F0(float *vec, void *a1, void *a2, float f);
 extern void func_003720(int a0, int a1, float f12, float f13);
 extern void func_003750(int a0, int a1, float f12, float f13);
-extern void func_003870(int a0, int a1, float f12, float f13);
+extern void func_003870(float f12, int a0, float f13, int a1);
 
 void func_05A528(int arg)
 {
@@ -29,6 +29,6 @@ void func_05A528(int arg)
     b = (Block *)((char *)b - 8);
     func_003720(0, 3, b->f14, 1.0f);
     func_003750(0, 3, b->f18, 1.0f);
-    func_003870(0, 3, b->f1C, 1.0f);
+    func_003870(b->f1C, 0, 1.0f, 3);
     b->active = 1;
 }

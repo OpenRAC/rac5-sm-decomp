@@ -15,7 +15,7 @@ extern int D_000FD3C8;
 extern float D_000FD3CC;
 
 extern void func_0031B8(int a, int b, float x, float y);
-extern void func_0033F0(int a, int b, float x, float y);
+extern void func_0033F0(float x, int a, float y, int b);
 extern void func_0037B8(void);
 extern void func_0039D8(void);
 extern void func_004190(void);
@@ -65,7 +65,7 @@ Glob *func_0029E0(void)
         }
         i++;
         func_0031B8(1000, 3, a, 0.0f);
-        func_0033F0(1000, 3, D_000FD3C4->f1, 0.0f);
+        func_0033F0(D_000FD3C4->f1, 1000, 0.0f, 3);
     }
     func_007788();
     func_008E18();

@@ -42,7 +42,10 @@ extern void func_003750(float f12, int a0, int a1, float f13);
 extern void func_003C28(void);
 extern void func_003780(int a, float x, float y, int b);
 extern void func_0033D0(int a);
-extern void func_003870(float f12, int a0, int a1, float f13);
+extern void func_003870(float f12, int a0, float f13, int a1);
+
+#define WEIGHT_CHANNEL(value, channel, mode, fade) \
+    func_003870((value), (channel), (fade), (mode))
 
 #define CHAN(e, fn, val) \
     if ((e)->hold_04 != 0 || (e)->fade_28 <= 0.0f) { \
@@ -81,7 +84,7 @@ void func_1B87B8(Obj *o)
                 func_0033D0(0);
             }
             if (e->on_24 != 0) {
-                CHAN(e, func_003870, e->v_14)
+                CHAN(e, WEIGHT_CHANNEL, e->v_14)
             }
         } else if (e->arm_26 == 0 || e->done_27 == 0) {
             func_01A0B0(v);

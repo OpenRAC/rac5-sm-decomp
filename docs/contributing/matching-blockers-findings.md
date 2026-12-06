@@ -5378,6 +5378,29 @@ The relay reproduces every linked byte in both modules.
 
 The [graphics state setter](../../nonmatching/levels/LEVEL_01_0A08C8.c)
 now links 40 bytes in Pokitaru with three differing words around
-the conditional branch and its store. The [display slot update](../../nonmatching/levels/LEVEL_01_003838.c)
-links 76 bytes with four differing words after recovering the float
+the conditional branch and its store. The [display slot update](../../src/levels/01_pokitaru/LEVEL_01_003838.c)
+previously linked 76 bytes with four differing words after recovering the float
 arguments and the post-call reload.
+
+
+### Display slot update and caller parameter order
+
+The [display slot update](../../src/levels/01_pokitaru/LEVEL_01_003838.c) now links exactly at
+all twenty USA placements. The first float precedes the first integer
+in the prototype, with the second pair following in the same order.
+The routine forwards both floats and both integers to the display slot
+setter, reloads the global display context after the call and stores
+the first float into its weight field.
+
+The old integer-first declaration placed the same arguments in the
+expected register banks but led the compiler to keep the first integer
+and the slot address in different registers inside the callee. The
+corrected source and its placement bindings restore the full 76-byte
+body. The 98 accepted caller objects retain their original SHA-256
+values after correcting direct calls and the channel macro expansion.
+
+The graphics state setter's two return paths were also reproduced at
+all twenty USA placements with a local compiler experiment. Its return
+type still needs reconciliation with existing callers. A direct
+declaration correction changes the register used to address the next
+byte store in accepted caller objects.

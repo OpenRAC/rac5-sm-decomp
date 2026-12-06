@@ -15,7 +15,7 @@ extern void func_040CF0(int a);
 extern void func_0033D0(float a, float b);
 extern void func_003718(int a, int b, float x, float y);
 extern void func_0038B8(void *p, int a, int b, float x);
-extern void func_003838(int a, int b, float x, float y);
+extern void func_003838(float x, int a, float y, int b);
 extern void func_003888(int a, int b, float x, float y);
 extern void func_0036E8(int a, int b, float x, float y);
 extern void func_003170(void *p, int a, float x);
@@ -29,7 +29,7 @@ void func_15F1A8(struct O *o)
     func_0033D0(0.0f, 0.0f);
     func_003718(10, 0, s->a8, 1.0f);
     func_0038B8(o->sub20, 10, 1, 1.0f);
-    func_003838(10, 0, 0.10000000149011612f, 1.0f);
+    func_003838(0.10000000149011612f, 10, 1.0f, 0);
     func_003888(10, 0, s->ac, 1.0f);
     func_0036E8(10, 0, s->a4, 1.0f);
     func_003170(p, 0, 0.0f);

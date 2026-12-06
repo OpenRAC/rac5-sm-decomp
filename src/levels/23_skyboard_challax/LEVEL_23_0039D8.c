@@ -1,6 +1,6 @@
-extern void func_003848(int, int, float, float);
+extern void func_003848(float, int, float, int);
 
 void func_0039D8(int a, float value, int b)
 {
-    func_003848(a, b, 0.0f, value);
+    func_003848(0.0f, a, value, b);
 }

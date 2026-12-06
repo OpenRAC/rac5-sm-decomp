@@ -31,7 +31,7 @@ extern void func_0382E0(World *w);
 extern void func_0038B8(void *p, int a, int b, float f);
 extern void func_0036E8(int a, float f0, float f1, int b);
 extern void func_003718(int a, float f0, float f1, int b);
-extern void func_003838(int a, float f0, float f1, int b);
+extern void func_003838(float f0, int a, float f1, int b);
 extern void func_003BA0(int a);
 
 void func_058858(void)
@@ -57,7 +57,7 @@ void func_058858(void)
         func_0038B8(D_00220690.blk08, 0, 2, 1.0f);
         func_0036E8(0, D_00220690.f14, 1.0f, 1);
         func_003718(0, D_00220690.f18, 1.0f, 1);
-        func_003838(0, D_00220690.f1C, 1.0f, 1);
+        func_003838(D_00220690.f1C, 0, 1.0f, 1);
     }
     if (D_00220690.b20 != 0) {
         t = D_0021C8C0.target;
