@@ -2346,6 +2346,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-vector-field-order": {
+      "id": "rac5-level-vector-field-order",
+      "provenance": "Pinned GNU EE with 0047-rac5-vector-field-order.patch. Schedule independent vector component calculations in field order and place the final local store in the call delay slot. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0047-rac5-vector-field-order.patch",
+        "sha256_lf": "0404967281d2e5c1176e362241161c85b78df6c065f048afcda085e5a7a69fe0"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "fe8bc5f2569b475c0a5633e0689bc2858aa73b33085aa225317c1d8f0ab7ad2d"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
