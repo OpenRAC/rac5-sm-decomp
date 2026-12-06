@@ -1,0 +1,64 @@
+--- a/gcc/haifa-sched.c
++++ b/gcc/haifa-sched.c
+@@ -3022,6 +3022,28 @@
+   return cost;
+ }
+ 
++/* Recognize a single-precision register store at a base and byte offset.  */
++static rtx
++ee_fp_store_base (insn, offset)
++     rtx insn;
++     HOST_WIDE_INT *offset;
++{
++  rtx set = single_set (insn);
++  rtx addr;
++  if (!set || GET_CODE (SET_DEST (set)) != MEM
++      || GET_MODE (SET_DEST (set)) != SFmode
++      || GET_CODE (SET_SRC (set)) != REG || MEM_VOLATILE_P (SET_DEST (set)))
++    return 0;
++  addr = XEXP (SET_DEST (set), 0);
++  *offset = 0;
++  if (GET_CODE (addr) == PLUS && GET_CODE (XEXP (addr, 1)) == CONST_INT)
++    {
++      *offset = INTVAL (XEXP (addr, 1));
++      addr = XEXP (addr, 0);
++    }
++  return GET_CODE (addr) == REG ? addr : 0;
++}
++
+ /* Compute cost of executing INSN given the dependence LINK on the insn USED.
+    This is the number of cycles between instruction issue and
+    instruction results.  */
+@@ -6849,6 +6871,32 @@
+       MD_SCHED_REORDER (dump, sched_verbose, ready, n_ready);
+ #endif
+ 
++      if (reload_completed && n_ready > 1)
++        {
++          HOST_WIDE_INT offset;
++          rtx preferred = ready[n_ready - 1];
++          rtx base = ee_fp_store_base (preferred, &offset);
++          if (base && offset == GET_MODE_SIZE (SFmode))
++            {
++              int j;
++              for (j = n_ready - 2; j >= 0; --j)
++                {
++                  HOST_WIDE_INT other_offset;
++                  rtx other = ee_fp_store_base (ready[j], &other_offset);
++                  if (other && other_offset == 0
++                      && INSN_BB (preferred) == INSN_BB (ready[j])
++                      && rtx_equal_p (base, other))
++                    {
++                      rtx first = ready[j];
++                      for (; j < n_ready - 1; ++j)
++                        ready[j] = ready[j + 1];
++                      ready[n_ready - 1] = first;
++                      break;
++                    }
++                }
++            }
++        }
++
+       if (sched_verbose)
+ 	{
+ 	  fprintf (dump, "\n;;\tReady list (t =%3d):  ", clock_var);

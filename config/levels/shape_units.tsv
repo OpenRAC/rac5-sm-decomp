@@ -1437,7 +1437,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 05_medical_outpost	LEVEL_05_17DF88	function	644	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_17DF88.c		
 05_medical_outpost	LEVEL_05_17E210	function	140	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_17E210.c		
 05_medical_outpost	LEVEL_05_17E2A0	function	1412	1	0	1	0	1			
-05_medical_outpost	LEVEL_05_17E828	function	92	1	0	1	0	1			
+05_medical_outpost	LEVEL_05_17E828	function	92	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_17E828.c		
 05_medical_outpost	LEVEL_05_17E888	function	464	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_17EA58	function	1248	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_17EF38	function	1260	1	0	1	0	1			
@@ -10051,7 +10051,7 @@ shared	LEVEL_04_1DD8C0	function	216	1	1	1	1	2	src/levels/shared/LEVEL_04_1DD8C0.
 shared	LEVEL_04_1DD998	function	92	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1DD998.c		
 shared	LEVEL_04_1DD9F8	function	376	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1DD9F8.c		
 shared	LEVEL_04_1DDB70	function	392	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1DDB70.c		
-shared	LEVEL_04_1DDCF8	function	128	1	0	1	0	2			
+shared	LEVEL_04_1DDCF8	function	128	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1DDCF8.c		
 shared	LEVEL_04_1DDD78	function	132	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1DDD78.c		
 shared	LEVEL_04_1DDE00	function	92	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1DDE00.c		
 shared	LEVEL_04_1DDE60	function	40	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1DDE60.c		

@@ -4682,9 +4682,9 @@ Numbered level callers also establish a nearby anchor for the state
 records, whose displacements agree at every placement. The texture
 helper accepts the observed packed word without changing its object.
 
-The position-copy and effect-wrapper C trials retain their recovered call
+The earlier position-copy and effect-wrapper C trials retained their recovered call
 types and the four remaining instruction differences in each body.
-[Position copy](../../nonmatching/levels/LEVEL_05_17E828.c),
+[Position copy](../../src/levels/05_medical_outpost/LEVEL_05_17E828.c),
 [effect wrapper](../../src/levels/10_quodrona/LEVEL_10_1E0320.c).
 
 ### USA effect color envelope
@@ -5126,8 +5126,8 @@ follows that observed use. The count and record-table references are
 bound in each module, and the identical LEVEL_15 and LEVEL_21
 placements use the same source and object.
 
-The [midpoint copy](../../nonmatching/levels/LEVEL_05_17E828.c) now
-links to all 92 bytes with two differing words in the final stores.
+The [midpoint copy](../../src/levels/05_medical_outpost/LEVEL_05_17E828.c) previously
+linked to all 92 bytes with two differing words in the final stores.
 The [packed-action helper](../../nonmatching/levels/LEVEL_03_030ED0.c)
 uses the four-byte action argument of the known callee. At the reviewed
 placement, the direct callers pass 0, 1 or 0x40 as flags. The 32-bit
@@ -5492,3 +5492,28 @@ The pinned compiler and linker reproduce 188 bytes at each of the three
 USA placements. The two source bindings keep their original local
 targets. Two accepted callers and three accepted finish functions retain
 their original object SHA-256 after their declarations are reconciled.
+
+
+### Child dispatch register allocation
+
+The [child update](../../src/levels/04_metalis/LEVEL_04_1DDCF8.c) links 128 bytes at each of
+its two USA placements. Both finish with the same two-pointer method
+call. The three direct calls resolve independently in each module.
+The entry callers discard the result.
+
+The retained C differed only in the registers of the two dependent loads
+and the indirect call. Before local register allocation the values are
+separate, single-use quantities. The opt-in route gives the earlier
+address load first choice when the next load's result goes directly
+to the call. Twelve control objects keep their SHA-256.
+
+### Position copy store order
+
+The [position copy](../../src/levels/05_medical_outpost/LEVEL_05_17E828.c) has one 92-byte USA
+placement, referenced by its original packed table pointer. It computes
+one position and writes both destinations using its original local call.
+Only two adjacent floating-point stores differed in the previous link.
+After register allocation, the scoped scheduler gives a ready store at
+the base address preference over the ready adjacent store in the same
+block. Existing dependence and issue checks still apply. Twelve control
+objects keep their SHA-256.

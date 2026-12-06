@@ -1,0 +1,92 @@
+--- a/gcc/local-alloc.c
++++ b/gcc/local-alloc.c
+@@ -1016,6 +1016,80 @@
+ /* Allocate hard regs to the pseudo regs used only within block number B.
+    Only the pseudos that die but once can be handled.  */
+ 
++/* Restore base-first allocation for a pair of single-use address loads
++   whose last result is immediately used by an indirect call.  */
++static void
++ee_order_indirect_quantities (b, qty_order)
++     int b, *qty_order;
++{
++  rtx insn;
++  for (insn = BLOCK_HEAD (b); insn; insn = NEXT_INSN (insn))
++    {
++      if (GET_CODE (insn) == CALL_INSN)
++        {
++          rtx call = PATTERN (insn);
++          if (GET_CODE (call) == PARALLEL)
++            call = XVECEXP (call, 0, 0);
++          if (GET_CODE (call) == SET)
++            call = SET_SRC (call);
++          if (GET_CODE (call) == CALL && GET_CODE (XEXP (call, 0)) == MEM)
++            {
++              rtx address = XEXP (XEXP (call, 0), 0);
++              rtx prev = prev_nonnote_insn (insn);
++              rtx load = prev && GET_CODE (prev) == INSN ? single_set (prev) : 0;
++              if (load && GET_CODE (address) == REG
++                  && REGNO (address) >= FIRST_PSEUDO_REGISTER
++                  && rtx_equal_p (SET_DEST (load), address)
++                  && GET_CODE (SET_SRC (load)) == MEM)
++                {
++                  rtx offset = XEXP (SET_SRC (load), 0);
++                  if (GET_CODE (offset) == PLUS
++                      && GET_CODE (XEXP (offset, 0)) == REG
++                      && GET_CODE (XEXP (offset, 1)) == CONST_INT
++                      && REGNO (XEXP (offset, 0)) >= FIRST_PSEUDO_REGISTER)
++                    {
++                      rtx base = XEXP (offset, 0);
++                      int x = reg_qty[REGNO (base)];
++                      int y = reg_qty[REGNO (address)];
++                      int n = 4;
++                      while (prev != BLOCK_HEAD (b) && n--)
++                        {
++                          rtx prior;
++                          prev = prev_nonnote_insn (prev);
++                          if (!prev || GET_CODE (prev) != INSN)
++                            break;
++                          prior = single_set (prev);
++                          if (!prior || !rtx_equal_p (SET_DEST (prior), base))
++                            continue;
++                          if (GET_CODE (SET_SRC (prior)) == MEM
++                              && x >= 0 && y >= 0 && x != y
++                              && qty_phys_reg[x] < 0 && qty_phys_reg[y] < 0
++                              && qty_n_refs[x] == 2 && qty_n_refs[y] == 2
++                              && !qty_n_calls_crossed[x] && !qty_n_calls_crossed[y]
++                              && qty_min_class[x] == GR_REGS && qty_min_class[y] == GR_REGS)
++                            {
++                              int i, j;
++                              for (i = 0; i < next_qty && qty_order[i] != y; ++i)
++                                ;
++                              for (j = i + 1; j < next_qty && qty_order[j] != x; ++j)
++                                ;
++                              if (j < next_qty)
++                                {
++                                  qty_order[i] = x;
++                                  qty_order[j] = y;
++                                }
++                            }
++                          break;
++                        }
++                    }
++                }
++            }
++        }
++      if (insn == BLOCK_END (b))
++        break;
++    }
++}
++
+ static void
+ block_alloc (b)
+      int b;
+@@ -1389,6 +1463,8 @@
+     default:
+       qsort (qty_order, next_qty, sizeof (int), qty_compare_1);
+     }
++
++  ee_order_indirect_quantities (b, qty_order);
+ 
+   /* Now for each qty that is not a hardware register,
+      look for a hardware register to put it in.

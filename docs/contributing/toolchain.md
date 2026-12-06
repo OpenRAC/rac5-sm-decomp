@@ -113,6 +113,8 @@ Counts are accepted sources on 21 November 2026.
 | `gnu-ee-trial-call-range-order` | 1 level source, measured separately | the pinned chain with [`0021`](../../tools/compiler/patches/0021-rac5-local-call-range-order.patch) | `build_gnu_ee.sh gnu-ee-trial-call-range-order` |
 | `gnu-ee-trial-stride-split` | 1 level source, measured separately | the pinned chain with [`0022`](../../tools/compiler/patches/0022-rac5-stride-temporaries.patch) | `build_gnu_ee.sh gnu-ee-trial-stride-split` |
 | `gnu-ee-trial-counter-order` | 1 level source, 2 USA placements | the pinned chain with [`0023`](../../tools/compiler/patches/0023-rac5-counter-before-symbolic-read.patch) | `build_gnu_ee.sh gnu-ee-trial-counter-order` |
+| `gnu-ee-trial-callback-load` | 2 level sources | the pinned chain with [`0024`](../../tools/compiler/patches/0024-rac5-callback-load.patch) | `build_gnu_ee.sh gnu-ee-trial-callback-load` |
+| `gnu-ee-trial-fp-store-base` | 1 level source | the pinned chain with [`0025`](../../tools/compiler/patches/0025-rac5-fp-store-base.patch) | `build_gnu_ee.sh gnu-ee-trial-fp-store-base` |
 | `gnu-ee-trial-arg-clear` | 1 level source, measured separately | the pinned GNU chain with [`0012`](../../tools/compiler/patches/0012-rac5-arg-clear-delay.patch) | `build_gnu_ee.sh gnu-ee-trial-arg-clear` |
 | `gnu-ee-trial-p2align` | 16 multiplayer level sources | the pinned sources with the assembler alignment probes retained in `auto-host.h` | `build_gnu_ee.sh gnu-ee-trial-p2align` |
 | `gnu-ee-trial-divpad-loadfeed` | 3 level sources, measured separately | `gnu-ee-trial-divpad` with [`0013`](../../tools/compiler/patches/0013-rac5-divpad-loadfeed.patch) | `build_gnu_ee.sh gnu-ee-trial-divpad-loadfeed` |

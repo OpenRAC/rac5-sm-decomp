@@ -85647,3 +85647,6 @@ LEVEL_21.REL	0x12B1F8	168	src/levels/15_giant_clank_metalis/LEVEL_15_12B1F8.c
 LEVEL_08.REL	0x20FD90	188	src/levels/08_dayni_moon/LEVEL_08_20FD90.c
 LEVEL_15.REL	0x13B7B0	188	src/levels/15_giant_clank_metalis/LEVEL_15_13B7B0.c
 LEVEL_21.REL	0x13B7B0	188	src/levels/15_giant_clank_metalis/LEVEL_15_13B7B0.c
+LEVEL_04.REL	0x1DDCF8	128	src/levels/04_metalis/LEVEL_04_1DDCF8.c
+LEVEL_08.REL	0x204C70	128	src/levels/08_dayni_moon/LEVEL_08_204C70.c
+LEVEL_05.REL	0x17E828	92	src/levels/05_medical_outpost/LEVEL_05_17E828.c

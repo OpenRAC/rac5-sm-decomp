@@ -1517,6 +1517,56 @@
         "as": []
       }
     },
+    "gnu-ee-trial-callback-load": {
+      "id": "rac5-level-gnu-ee-trial-callback-load",
+      "provenance": "Pinned GNU EE source chain with 0024-rac5-callback-load.patch. Gives the earlier of two local single-use address loads first register choice before an indirect call. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0024-rac5-callback-load.patch",
+        "sha256_lf": "223115d9a4251b536af755f9e9923ec7b8da87212973a814d9b2c18b3b9c9e16"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "536f0238186bdf7a0e1b54238679fbf6b6b495c75ac1fcef2fee36bd9093008d"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-fp-store-base": {
+      "id": "rac5-level-gnu-ee-trial-fp-store-base",
+      "provenance": "Pinned GNU EE source chain with 0025-rac5-fp-store-base.patch. After reload, prefers the base float store over the ready adjacent store to the same base in one block. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0025-rac5-fp-store-base.patch",
+        "sha256_lf": "e612500313660b6cf6840913f4b5ddc6e4108818fec6d621c4ce6125e0246a7c"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "5f6c3f17b8389bf414ccf961efb3fae45b0a95d0a9da12fa0948645664cc6fe9"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-counter-order": {
       "id": "rac5-level-gnu-ee-trial-counter-order",
       "provenance": "Pinned GNU EE source chain with 0023-rac5-counter-before-symbolic-read.patch. Preserves a base-relative counter update before an adjacent named load in the same basic block. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment. Selected for the Metalis voice-list sweep.",
