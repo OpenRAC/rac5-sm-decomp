@@ -713,6 +713,9 @@ src/levels/01_pokitaru/LEVEL_01_0751B0.c  -mno-check-zero-division
 src/levels/02_rykan_v/LEVEL_02_02AC78.c  -mno-check-zero-division
 src/levels/02_rykan_v/LEVEL_02_07BA98.c  -mno-check-zero-division
 src/levels/02_rykan_v/LEVEL_02_16ADC0.c  -mno-check-zero-division
+
+# The Boulder actor argument is separate from the global positional sound slot.
+src/levels/02_rykan_v/LEVEL_02_161D38.c    -fargument-noalias-global
 src/levels/03_kalidon/LEVEL_03_02A2A8.c  -mno-check-zero-division
 src/levels/03_kalidon/LEVEL_03_074FA0.c  -mno-check-zero-division
 src/levels/shared/LEVEL_03_1FCDB8.c  -fno-gcse
