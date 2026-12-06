@@ -6024,6 +6024,10 @@ The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [sav
 
 The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
 
+### Floating-point padding at the rotation join
+
+The USA [wrapped rotation update](../../src/levels/08_dayni_moon/LEVEL_08_220348.c) calculates the phase in each period branch before joining at the common wrap. The GNU EE assembler links 188 bytes at both placements with one differing branch word at +0x30. With the existing Ps2EeAs route, the join label includes the floating-point hazard nop and all 188 body bytes match. The extra zero word is unreferenced alignment at each placement and is excluded from the body size.
+
 ### Slot resets and packet control fields
 
 The USA [slot reset](../../src/levels/16_multiplayer_01/LEVEL_16_0A2450.c) takes the addresses of five state arrays before writing the slot record. Declaring those pointers in their original lifetime order lets the pinned profile reproduce the 156-byte body at all twenty placements.

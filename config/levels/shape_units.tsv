@@ -10110,7 +10110,7 @@ shared	LEVEL_04_1F4B90	function	76	1	1	1	1	2	src/levels/shared/LEVEL_04_1F4B90.c
 shared	LEVEL_04_1F4BE0	function	68	1	1	1	1	2	src/levels/shared/LEVEL_04_1F4BE0.c		
 shared	LEVEL_04_1F4C80	function	136	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1F4C80.c		
 shared	LEVEL_04_1F4D08	function	56	1	1	1	1	2	src/levels/shared/LEVEL_04_1F4D08.c		
-shared	LEVEL_04_1F4D40	function	188	1	0	1	0	2			
+shared	LEVEL_04_1F4D40	function	188	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1F4D40.c		
 shared	LEVEL_04_1FE018	function	164	1	1	1	1	2	src/levels/shared/LEVEL_04_1FE018.c		
 shared	LEVEL_04_1FE0C0	function	64	1	1	1	1	2	src/levels/04_metalis/LEVEL_04_1FE0C0.c		
 shared	LEVEL_04_1FE100	function	2056	1	0	1	0	2			
