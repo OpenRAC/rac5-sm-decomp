@@ -5729,3 +5729,5 @@ Four retained FRONTEND attempts became exact once each was measured under every 
 The callers of the pack routine declare it with three different prototypes (no result, a double from a byte pointer, a double from the unpacked number). The accepted body follows the `fp-bit.c` one, a double from the unpacked number; the callers still link exactly because the argument and result registers are the same.
 
 A sweep of every profile and assembler over a retained attempt costs about a minute and should come before any source change.
+
+The [memory card menu setup](../../src/levels/frontend/FRONTEND_016988.c) at 0x016988 needed two source changes. Its mode test is a switch on the mode cast to `unsigned`, which removes the range check and gives the retail compare chain 1, 0, 3 with no jump table. One arm stores the constant 1 through a block-scoped `int one = 1;`: the constant then lives in one register for both the compare and the store, as in retail, instead of being loaded again.
