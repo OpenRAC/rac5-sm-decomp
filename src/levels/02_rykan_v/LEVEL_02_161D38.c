@@ -1,9 +1,4 @@
-/* USA Rykan V sound callback. The pinned compiler links 116 bytes
- * with six differing words, first at +0x0C. The helper declaration
- * follows the accepted positional-sound implementation. Retry the
- * initial state stores and the global sound load order.
- */
-
+/* Initialize Boulder state and start its positional sound when available. */
 typedef struct GDE_Sound {
     char pad00[0x14];
     float f14;
@@ -35,11 +30,11 @@ int func_161D38(Obj *o)
     CallbackState *state = (CallbackState *)o;
     GDE_Sound *t;
 
-    state->flags |= 0x20;
-    state->sub = 0;
-    state->f70 = 0;
-    t = D_003AAE30;
     state->mode = 1;
+    state->f70 = 0;
+    state->sub = 0;
+    state->flags |= 0x20;
+    t = D_003AAE30;
     if (t != 0) {
         func_0872A0(o, t, 0, 0, 0, 0, 0, 1, t->f14, t->f18, t->f1C, t->f20);
     }

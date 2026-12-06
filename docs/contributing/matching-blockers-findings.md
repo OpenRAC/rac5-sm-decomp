@@ -5557,6 +5557,23 @@ changes the unrelated 161D38 probe from six to twelve differing words.
 The route is selected for the Quodrona sound source.
 
 
+
+### Boulder activation and the sound pointer
+
+The [Boulder activation callback](../../src/levels/02_rykan_v/LEVEL_02_161D38.c) initializes the
+actor state, starts the positional sound when present and returns
+the activation result. The class registration and packed pointer
+identify the original USA entry.
+
+The source-selected `gnu-ee-trial-callback-state-order` profile schedules the independent
+actor field updates before reading the global sound slot. The
+per-source argument no-alias option expresses the distinct actor
+and global storage. The profile verifies the incoming field base,
+the field ranges and the null return path before moving the
+argument copy into the delay slot. Both compiler builds agree
+and the 24 control sources retain their hashes. The complete
+116-byte body links at its original USA address.
+
 ### Branch-based owner mode selection
 
 The [Challax owner mode update](../../src/levels/23_skyboard_challax/MOBYS/AirRaceSentry/AirRaceSentry/LEVEL_23_140010.c) reproduces 124
