@@ -18,7 +18,8 @@ typedef struct {
     int id;
 } Key;
 
-extern void func_0AE430(float ratio, int a, int b);
+struct Slot;
+extern struct Slot *func_0AE430(int index, unsigned char value, float amount);
 
 void func_1770D0(Owner *o, Key *key)
 {
@@ -30,6 +31,6 @@ void func_1770D0(Owner *o, Key *key)
         if (1.0f < ratio) {
             ratio = 1.0f;
         }
-        func_0AE430(ratio, 0, 3);
+        func_0AE430(0, 3, ratio);
     }
 }

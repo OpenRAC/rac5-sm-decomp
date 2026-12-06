@@ -2246,6 +2246,156 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-scaled-table-base": {
+      "id": "rac5-level-scaled-table-base",
+      "provenance": "Pinned GNU EE with 0043-rac5-scaled-table-base.patch. Reallocate the scratch registers in a scaled byte index and reuse the index register for the table base at its last use. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0043-rac5-scaled-table-base.patch",
+        "sha256_lf": "e71d08fec7d8ca30969a192487a0e587c00b709dc2a223e23dd5b0e4ac35b44e"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "4245e9f8a53c1946c2e2cf821946b148591199b8181e84c62b609e97e8a2312a"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-static-float-store": {
+      "id": "rac5-level-static-float-store",
+      "provenance": "Pinned GNU EE with 0044-rac5-static-float-store.patch. Restore the order of a static floating-point store, its address setup and an independent message argument; use the alternate scratch for the final byte clear. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0044-rac5-static-float-store.patch",
+        "sha256_lf": "f320747aa8f4e03adae8c751858eee34c90e1dc9dbc9cb0b11eda57b3fc6e089"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "36cbcd780ccea9104102666b7a1626b8f6eef4bea712731e926ba9cb7d79ea42"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-predicate-return": {
+      "id": "rac5-level-predicate-return",
+      "provenance": "Pinned GNU EE with 0045-rac5-predicate-return.patch. Preserve the short-circuit predicate in the saved result and share the epilogue without truncating a boolean. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0045-rac5-predicate-return.patch",
+        "sha256_lf": "abc148505b8878f212a47ee759cf24a65468c2cee243b0ffa0a8cbfe5480d128"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "50198a6a4585b1b97f59959d5dae7a394fea381a52126022a18302a748ee4e35"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-returned-slot-address": {
+      "id": "rac5-level-returned-slot-address",
+      "provenance": "Pinned GNU EE trial source and 0046-rac5-returned-slot-address.patch. Keep the two equivalent indexed addresses while selecting their store and return registers. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0046-rac5-returned-slot-address.patch",
+        "sha256_lf": "86474dc52676c083c147df2887826c76acc8566f1a4bc8dde16a0fd520ea3930"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "27d228966f62e6d98f1e760fa6febdee21701fb13cb74f8bb2816c5ea766b7f6"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-vector-field-order": {
+      "id": "rac5-level-vector-field-order",
+      "provenance": "Pinned GNU EE with 0047-rac5-vector-field-order.patch. Schedule independent vector component calculations in field order and place the final local store in the call delay slot. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0047-rac5-vector-field-order.patch",
+        "sha256_lf": "0404967281d2e5c1176e362241161c85b78df6c065f048afcda085e5a7a69fe0"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "fe8bc5f2569b475c0a5633e0689bc2858aa73b33085aa225317c1d8f0ab7ad2d"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-callback-state-order": {
+      "id": "rac5-level-callback-state-order",
+      "provenance": "Pinned GNU EE with 0048-rac5-callback-state-order.patch. Schedule independent callback state updates before a global nullable resource read when the actor argument is disjoint from globals. Fill the null-guard slot with the checked argument copy. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0048-rac5-callback-state-order.patch",
+        "sha256_lf": "4d816918aa180c38eb018f26662e0a73530d1c009d5ac9c0d49a67e04d8e9b45"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "ab32ad5465d073bb15aa4c53354f3212e204496ce4ff32159ec67d6bd40f8dc2"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

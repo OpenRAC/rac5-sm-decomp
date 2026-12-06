@@ -1,0 +1,218 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,206 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+ 
++/* The caller's object cannot overlay the new local vector.  Recognize
++   its saved argument origin when late generic alias information is gone. */
++static int
++ee_vector_caller_base_p (first_load, memory)
++     rtx first_load, memory;
++{
++  rtx address = XEXP (memory, 0);
++  rtx block = prev_nonnote_insn (first_load);
++  rtx seq, call, target, init, saved, from, scan, set, reg;
++  int i;
++  if (GET_CODE (address) != PLUS || GET_CODE (XEXP (address, 0)) != REG
++      || !block || GET_CODE (block) != INSN || GET_CODE (PATTERN (block)) != SEQUENCE)
++    return 0;
++  seq = PATTERN (block);
++  if (XVECLEN (seq, 0) != 2)
++    return 0;
++  call = XVECEXP (seq, 0, 0);
++  if (GET_CODE (call) != CALL_INSN || !(target = single_set (call))
++      || GET_CODE (SET_SRC (target)) != CALL)
++    return 0;
++  target = XEXP (SET_SRC (target), 0);
++  if (GET_CODE (target) != MEM || GET_CODE (XEXP (target, 0)) != SYMBOL_REF
++      || strcmp (XSTR (XEXP (target, 0), 0), "memset") != 0)
++    return 0;
++  init = PATTERN (XVECEXP (seq, 0, 1));
++  saved = XEXP (address, 0);
++  if (GET_CODE (init) != SET || !rtx_equal_p (SET_DEST (init), saved)
++      || GET_CODE (SET_SRC (init)) != PLUS || REGNO (saved) >= 32
++      || call_used_regs[REGNO (saved)])
++    return 0;
++  from = XEXP (SET_SRC (init), 0);
++  if (GET_CODE (from) != REG || GET_CODE (XEXP (SET_SRC (init), 1)) != CONST_INT
++      || REGNO (from) >= 32 || call_used_regs[REGNO (from)])
++    return 0;
++  for (scan = prev_nonnote_insn (block), i = 0; scan && i < 12;
++       scan = prev_nonnote_insn (scan), i++)
++    {
++      if (GET_CODE (scan) != INSN || !(set = single_set (scan)))
++        return 0;
++      if (rtx_equal_p (SET_DEST (set), from))
++        {
++          reg = SET_SRC (set);
++          return GET_CODE (reg) == REG && REGNO (reg) == 4;
++        }
++      if (reg_overlap_mentioned_p (from, set))
++        return 0;
++    }
++  return 0;
++}
++
++/* Keep the two components of a local vector copy in field order.
++   An independent matrix address and the call arguments keep their positions.
++   Place the final field store in the existing call delay slot.  */
++static void
++mips_ee_prefer_vector_field_order (first)
++     rtx first;
++{
++  rtx insn;
++
++  if (flag_exceptions)
++    return;
++
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx ops[12], sets[11], registers[4], delay, call, call_usage;
++      rtx first_dst, second_dst, first_addr, second_addr, zload, xload;
++      rtx z_result, x_result, z_mem, x_mem;
++      int load_slots[4] = { 0, 2, 4, 6 };
++      int arg_slots[4] = { 1, 3, 5, 7 };
++      int i, j;
++
++      ops[0] = insn;
++      for (i = 0; i < 11; i++)
++        {
++          if (i)
++            ops[i] = next_nonnote_insn (ops[i - 1]);
++          if (!ops[i] || GET_CODE (ops[i]) != INSN || GET_CODE (PATTERN (ops[i])) != SET)
++            break;
++          sets[i] = PATTERN (ops[i]);
++          if (i == 0 && (GET_MODE (SET_DEST (sets[i])) != SFmode
++                         || GET_CODE (SET_SRC (sets[i])) != MEM))
++            break;
++        }
++      if (i != 11)
++        continue;
++
++      for (i = 0; i < 4; i++)
++        {
++          rtx set = sets[load_slots[i]];
++          registers[i] = SET_DEST (set);
++          if (GET_CODE (registers[i]) != REG || GET_MODE (registers[i]) != SFmode
++              || REGNO (registers[i]) >= FIRST_PSEUDO_REGISTER
++              || !call_used_regs[REGNO (registers[i])]
++              || GET_CODE (SET_SRC (set)) != MEM || MEM_VOLATILE_P (SET_SRC (set)))
++            break;
++          for (j = 0; j < i; j++)
++            if (rtx_equal_p (registers[i], registers[j]))
++              break;
++          if (j < i)
++            break;
++        }
++      if (i != 4)
++        continue;
++      for (i = 0; i < 4; i++)
++        {
++          if (GET_CODE (SET_DEST (sets[arg_slots[i]])) != REG)
++            break;
++          for (j = 0; j < 4; j++)
++            if (reg_overlap_mentioned_p (registers[j], sets[arg_slots[i]])
++                || reg_overlap_mentioned_p (SET_DEST (sets[arg_slots[i]]),
++                                             SET_SRC (sets[load_slots[j]])))
++              break;
++          if (j != 4)
++            break;
++        }
++      if (i != 4 || GET_CODE (SET_SRC (sets[1])) != HIGH
++          || GET_CODE (SET_SRC (sets[3])) != LO_SUM)
++        continue;
++
++      z_result = SET_SRC (sets[8]);
++      x_result = SET_SRC (sets[9]);
++      if (GET_CODE (z_result) != MINUS || GET_CODE (x_result) != MINUS
++          || !rtx_equal_p (SET_DEST (sets[8]), registers[2])
++          || !rtx_equal_p (XEXP (z_result, 0), registers[2])
++          || !rtx_equal_p (XEXP (z_result, 1), registers[0])
++          || !rtx_equal_p (SET_DEST (sets[9]), registers[3])
++          || !rtx_equal_p (XEXP (x_result, 0), registers[3])
++          || !rtx_equal_p (XEXP (x_result, 1), registers[1]))
++        continue;
++
++      z_mem = SET_DEST (sets[10]);
++      if (GET_CODE (z_mem) != MEM || GET_MODE (z_mem) != SFmode || MEM_VOLATILE_P (z_mem)
++          || !rtx_equal_p (SET_SRC (sets[10]), registers[2]))
++        continue;
++
++      ops[11] = next_nonnote_insn (ops[10]);
++      if (!ops[11] || GET_CODE (ops[11]) != INSN || GET_CODE (PATTERN (ops[11])) != SEQUENCE
++          || XVECLEN (PATTERN (ops[11]), 0) != 2)
++        continue;
++      call = XVECEXP (PATTERN (ops[11]), 0, 0);
++      if (GET_CODE (call) != CALL_INSN || GET_CODE (PATTERN (call)) != PARALLEL
++          || GET_CODE (XVECEXP (PATTERN (call), 0, 0)) != CALL)
++        continue;
++      call_usage = CALL_INSN_FUNCTION_USAGE (call);
++      for (i = 0; i < 4; i++)
++        if ((call_usage && reg_overlap_mentioned_p (registers[i], call_usage))
++            || reg_overlap_mentioned_p (registers[i], PATTERN (call)))
++          break;
++      if (i != 4)
++        continue;
++
++      delay = XVECEXP (PATTERN (ops[11]), 0, 1);
++      if (GET_CODE (delay) != INSN || GET_CODE (PATTERN (delay)) != SET)
++        continue;
++      x_mem = SET_DEST (PATTERN (delay));
++      if (GET_CODE (x_mem) != MEM || GET_MODE (x_mem) != SFmode || MEM_VOLATILE_P (x_mem)
++          || !rtx_equal_p (SET_SRC (PATTERN (delay)), registers[3]))
++        continue;
++      first_addr = XEXP (x_mem, 0);
++      second_addr = XEXP (z_mem, 0);
++      if (!rtx_equal_p (first_addr, stack_pointer_rtx)
++          || GET_CODE (second_addr) != PLUS
++          || !rtx_equal_p (XEXP (second_addr, 0), first_addr)
++          || GET_CODE (XEXP (second_addr, 1)) != CONST_INT
++          || INTVAL (XEXP (second_addr, 1)) < GET_MODE_SIZE (SFmode))
++        continue;
++
++      zload = SET_SRC (sets[0]);
++      xload = SET_SRC (sets[2]);
++      if (true_dependence (x_mem, SFmode, zload, rtx_varies_p)
++          && !ee_vector_caller_base_p (insn, zload))
++        continue;
++
++      first_dst = registers[3];
++      second_dst = registers[1];
++      validate_change (ops[0], &PATTERN (ops[0]),
++                       gen_rtx (SET, VOIDmode, first_dst, xload), 1);
++      validate_change (ops[2], &PATTERN (ops[2]),
++                       gen_rtx (SET, VOIDmode, second_dst, SET_SRC (sets[6])), 1);
++      validate_change (ops[6], &PATTERN (ops[6]),
++                       gen_rtx (SET, VOIDmode, second_dst,
++                                gen_rtx (MINUS, SFmode, second_dst, first_dst)), 1);
++      validate_change (ops[8], &PATTERN (ops[8]),
++                       gen_rtx (SET, VOIDmode, x_mem, second_dst), 1);
++      validate_change (ops[9], &PATTERN (ops[9]),
++                       gen_rtx (SET, VOIDmode, first_dst, zload), 1);
++      validate_change (ops[10], &PATTERN (ops[10]),
++                       gen_rtx (SET, VOIDmode, registers[2],
++                                gen_rtx (MINUS, SFmode, registers[2], first_dst)), 1);
++      validate_change (delay, &PATTERN (delay),
++                       gen_rtx (SET, VOIDmode, z_mem, registers[2]), 1);
++      if (!apply_change_group ())
++        continue;
++
++      REG_NOTES (ops[0]) = REG_NOTES (ops[2]) = REG_NOTES (ops[6]) = 0;
++      REG_NOTES (ops[8]) = REG_NOTES (ops[9]) = REG_NOTES (ops[10]) = 0;
++      REG_NOTES (delay) = 0;
++    }
++}
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9207,8 @@
+ 
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_vector_field_order (first);
+ 
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;

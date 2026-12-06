@@ -13,14 +13,15 @@ extern int func_0208C8(void);
 extern int func_0207D0(int unused);
 extern void func_022988(struct S *menu, int state);
 extern void func_0229A0(int *menu, int state);
-extern int func_0229D0(int *menu);
+extern void func_0229D0(int *menu);
 
-int func_0187E8(int *menu)
+void func_0187E8(int *menu)
 {
     unsigned status;
 
     if (func_0207B0(0) == 0) {
-        return func_0229D0(menu);
+        func_0229D0(menu);
+        return;
     }
 
     status = func_0212B0(D_00030424);

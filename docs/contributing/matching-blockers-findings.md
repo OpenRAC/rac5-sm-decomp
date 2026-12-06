@@ -5149,10 +5149,9 @@ incoming flags reduce the isolated link to 184 bytes for a 180-byte
 body, with 21 differing words beginning at +0x38. The remaining
 differences involve the argument copy and the shared return.
 
-The retained [position transform](../../nonmatching/levels/LEVEL_07_198960.c)
-uses the known matrix and vector pointer types. Its representative link
-covers all 156 bytes with seven differing words in the loads and stores
-before the multiply.
+The [position transform](../../src/levels/07_dreamtime/LEVEL_07_198960.c) now links all 156 bytes
+at its USA placement. Its retained form had seven differing words
+in the loads and stores before the multiply.
 
 ### Hero per-frame state update
 
@@ -5203,8 +5202,9 @@ constants 255 and, for the random step, 11. The per-source
 -mno-check-zero-division option reproduces the original remainder sequences
 at all applicable placements.
 
-The retained [sequence item callback](../../nonmatching/levels/LEVEL_01_039AC8.c)
-links all 76 bytes with five remaining differences in register allocation.
+The [sequence item callback](../../src/levels/01_pokitaru/LEVEL_01_039AC8.c) now reproduces all 76 bytes at
+each of its twenty USA placements. Its retained form had five differences
+in the temporary registers of the item lookup.
 
 
 ### Registered state, cleanup and particle callbacks
@@ -5258,10 +5258,9 @@ neighbour boundaries. All ten bodies preserve their module-local call
 and data references.
 
 The retained [actor-pair setup](../../nonmatching/levels/LEVEL_09_184810.c)
-links 108 bytes with eight differing words. The retained
-[part-render loop](../../nonmatching/levels/LEVEL_08_1B3148.c)
-links 128 of 136 bytes with 24 differing words. Their source notes
-record the remaining scheduling and loop differences.
+links 108 bytes with eight differing words. The
+[part-render loop](../../src/levels/08_dayni_moon/LEVEL_08_1B3148.c) links all 136 bytes
+with the pinned compiler after recovering the end-pointer setup.
 
 
 ### Callbacks verified by their consumers
@@ -5276,8 +5275,8 @@ qualified GNU EE trial profile. The [pending player test](../../src/levels/16_mu
 and [player or volume test](../../src/levels/16_multiplayer_01/LEVEL_16_17DB70.c) install separate
 callbacks and retain their respective predicates and local call bindings.
 
-The retained [actor predicate callback](../../nonmatching/levels/LEVEL_17_14F0C0.c)
-links all 76 bytes with five differing words around the shared return.
+The [actor predicate callback](../../src/levels/17_multiplayer_02/LEVEL_17_14F0C0.c) links all 76 bytes
+after recovering its shared return and branch delay slot.
 
 
 ### Registrar targets and callback consumers
@@ -5557,6 +5556,23 @@ Twelve pinned control objects retain their SHA-256. The same new route
 changes the unrelated 161D38 probe from six to twelve differing words.
 The route is selected for the Quodrona sound source.
 
+
+
+### Boulder activation and the sound pointer
+
+The [Boulder activation callback](../../src/levels/02_rykan_v/LEVEL_02_161D38.c) initializes the
+actor state, starts the positional sound when present and returns
+the activation result. The class registration and packed pointer
+identify the original USA entry.
+
+The source-selected `gnu-ee-trial-callback-state-order` profile schedules the independent
+actor field updates before reading the global sound slot. The
+per-source argument no-alias option expresses the distinct actor
+and global storage. The profile verifies the incoming field base,
+the field ranges and the null return path before moving the
+argument copy into the delay slot. Both compiler builds agree
+and the 24 control sources retain their hashes. The complete
+116-byte body links at its original USA address.
 
 ### Branch-based owner mode selection
 
@@ -5869,7 +5885,7 @@ until it is copied to the saved return value. Two compiler builds produced
 the same binary, all 24 stock control objects remained unchanged, and
 the resulting function links exactly in all twenty USA placements.
 
-The [timer guard alternative](../../nonmatching/levels/alternatives/LEVEL_01_04AA58_guard_tail.c) links its complete
+The retained form of the [timer guard](../../src/levels/01_pokitaru/LEVEL_01_04AA58.c) linked its complete
 196-byte interval with the standard profile, with thirteen differing
 words beginning at +0x8. Revisit the timer-base lifetime and the shared
 zero-return path before retrying it.
@@ -5904,8 +5920,102 @@ reproduces the exit using the pinned GNU EE compiler. All 21 USA
 placements link exactly with their `strlen` import. Existing callers
 now declare the pointer return type, with identical pinned objects.
 
-### Front-end menu choices and the C++ exception flag
+### Scaled table index in the sequence callback
 
-The [memory card menu state selection](../../src/levels/frontend/FRONTEND_0187E8.c) at 0x0187E8 and the [save-prompt choice](../../src/levels/frontend/FRONTEND_018CA0.c) at 0x018CA0 link exactly with the pinned profile and `-fexceptions`. Without the flag the status switch's default block, which has a single predecessor, is moved up behind the compare chain; retail ends the chain with an unconditional branch and keeps the default block last, before the epilogue. GCC 2.95's block merging at `-O2` skips that move when exceptions are enabled, and `FRONTEND.REL` is built from C++ (it carries the runtime's throw and rethrow routines, already listed with `-fexceptions` in `config/cflags.txt`). A single-entry block that retail reaches through a `b` and places later is the sign to try the flag on other front-end functions.
+The [sequence item callback](../../src/levels/01_pokitaru/LEVEL_01_039AC8.c) reads the selected entry,
+looks up its current item and forwards the item with the actor handle.
+A relocated function address stored in the sequence owner identifies
+each callback placement. Its local call still binds to the original
+consumer.
 
-In 0x018CA0 the two label choices are written as duplicated blocks with early returns; cross-jumping merges them back into retail's shared block. `func_0208A8` takes one argument and the status is unsigned.
+The source-selected `gnu-ee-trial-scaled-table-base` profile changes the scratch
+registers of the scaled index and reuses one for the table base after
+its last use. The original resource lifetimes and instruction order
+are preserved. The first scheduler is disabled only for these sources.
+Two independent compiler builds produced the same binary and all 24
+control sources retained their object hashes. All twenty USA placements
+link the original 76 bytes.
+
+### Giant Clank prompt timer
+
+The [kind-4 callback](../../src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F6088.c) starts the prompt timer,
+queues a message and clears the prompt flag. The original handler
+registration identifies both USA placements. The prompt wrapper
+uses the message, signed code and unsigned duration contract of its
+existing callers and retains its original object hash.
+
+The source-selected `gnu-ee-trial-static-float-store` profile orders the independent
+address calculations around the floating-point store and uses the
+alternate scratch register for the final byte clear after the void
+call. It preserves the dependency on the symbolic address and the
+stack save. Two compiler builds produced the same binary and the 24
+control objects remained unchanged. Both USA placements link exactly.
+
+### Typed render and predicate callbacks
+
+The [Dayni Moon render callback](../../src/levels/08_dayni_moon/LEVEL_08_1B3148.c) sets up render
+state, draws the enabled parts and restores the original state. Computing
+the end pointer before the iteration pointer gives the retail loop under
+the pinned compiler.
+
+The [multiplayer predicate](../../src/levels/17_multiplayer_02/LEVEL_17_14F0C0.c) rejects an actor if either
+rejection test succeeds. The source-selected `gnu-ee-trial-predicate-return`
+profile keeps the saved boolean result across its shared exit. It moves
+the zero result into the short-circuit branch's delay slot and replaces
+the redundant wide truncation on the path where the second test returns
+a boolean. The caller still consumes an `int` predicate.
+Two compiler builds produced identical binaries and 24 control objects
+kept their pinned hashes.
+
+Both callback addresses are recovered from their original typed
+registration calls. Each caller keeps its original relocation name
+and object hash with the corrected function-pointer declaration.
+
+### Registered termination relay
+
+The [termination relay](../../src/levels/frontend/FRONTEND_0233F0.c) transfers control to the
+accepted local termination entry. A packed data reference identifies
+its start in every USA module. The terminal transfer and its delay
+slot occupy the entire eight-byte body, and each local target is
+the original accepted termination implementation.
+
+The pinned GNU EE compiler reproduces this body with its existing
+`-mastra-sibcall` option selected only for the relay sources.
+All 21 USA placements link exactly through the shared C implementation.
+
+### Phase-2 timer guard and returned slot address
+
+The [timer guard](../../src/levels/01_pokitaru/LEVEL_01_04AA58.c) ticks the timer after the
+initial phase and timer checks. Using the observed phase in the mode
+comparison and keeping the mask tests in separate branches reproduces
+all 196 bytes at its twenty USA placements with the pinned compiler.
+
+The [slot initializer](../../src/levels/01_pokitaru/LEVEL_01_0B4BB8.c) checks the indexed slot,
+writes its value, amount and level, and returns the slot address.
+The source-selected `gnu-ee-trial-returned-slot-address` compiler uses the result register
+for the static base until both equivalent addresses are computed, then
+reuses the second address for the floating store and the pointer result.
+The three stores keep their original order. Both compiler builds
+produced the same binary, 24 GNU EE trial controls were unchanged and
+all sixteen USA placements link exactly. Their C callers now declare
+the common pointer result and parameter types with identical objects.
+
+### Local vector field order
+
+The [Dreamtime position transform](../../src/levels/07_dreamtime/LEVEL_07_198960.c) translates the
+X and Z coordinates to the origin, transforms that vector and
+translates the result back. The local matrix helper and the named
+`memset` import retain their original bindings.
+
+The source-selected `gnu-ee-trial-vector-field-order` compiler schedules the two
+component calculations in field order and places the final local
+store in the call delay slot. It checks the call's register use,
+the distinct local stack fields, and the origin of the incoming
+vector address before moving a read across a store. Two compiler
+builds produced identical binaries and 24 control objects retained
+their hashes. The existing caller's declaration now matches the
+recovered interface, with the same object hash for both calls.
+
+### Front-end menu branches with exceptions enabled
+
+The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [save prompt](../../src/levels/frontend/FRONTEND_018CA0.c) reproduce with the pinned GNU EE compiler and per-source `-fexceptions`. With the default flags, the compiler merges the single-predecessor default block into the compare chain. The exception setting keeps that block late in the function, as in retail. Try it when an otherwise matching switch reaches a late default block by a separate branch.
