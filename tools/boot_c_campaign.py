@@ -34,6 +34,10 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "func_0258C0",
+    "supplement_crt0",
+    "StartTimerSystemTime",
+    "kputs",
     "func_01EBAE98",
     "scf_read_system_identifier_01EC5B78",
     "func_01ED4048",
@@ -1197,6 +1201,7 @@ def source_path(name: str) -> Path:
     if name in ACCEPTED_SOURCES:
         level_sources = {
             "func_002840": "src/levels/shared/FRONTEND_002840.c",
+            "func_0258C0": "src/levels/shared/FRONTEND_0258C0.c",
             "func_097FB8": "src/levels/shared/ENGINE/par/LEVEL_01_097FB8.c",
             "func_098018": "src/levels/shared/ENGINE/par/LEVEL_01_098018.c",
             "func_0981F8": "src/levels/01_pokitaru/LEVEL_01_0981F8.c",
@@ -3255,6 +3260,9 @@ REPLACEMENTS = (
     Replacement("__tf9exception", 0x01E98710, 0x01E98750,
                 "fc625b40b961dd4b12c9ddf80da89d03a10c94ab0df2dfbfc7e6b6f63b063233",
                 "e6748f6dca4a03dac388d8f3aeafaa66b0bb0578542c4f939d357fae8de06563"),
+    Replacement("func_0258C0", 0x01E98750, 0x01E98798,
+                "84befedde421efe65a0da7a22bd00279482e40e6da1efe8cd4abf9eab4203f20",
+                "a7f13fbe739cd88b3b08744061bb236d9a4fa7d06f97e495e6064c0963a0aa40", reviewed_return_bytes=68),
     Replacement("__register_frame_info_table", 0x01E992E8, 0x01E99310,
                 "ed835533408a6a7360eaea7153c40cf8580403757cb4c3517f6c1d7591814057",
                 "0f82177fd7108e50807278ec5edcab6a7fe9851f12d93295acabc338c8d68175"),
@@ -4694,8 +4702,11 @@ REPLACEMENTS = (
     Replacement("sceSifRebootIop", 0x01ED89C0, 0x01ED8AD0,
                 "a8837ded8cd46dd2b66ff6c294ff202608bdfa6e80c12dc237a3e65a13565699",
                 "5e8fe0630980fa918c145bc69f1ca1f7cb69d5a62e586bea1fd1f88558804a96"),
+    Replacement("supplement_crt0", 0x01ED8B38, 0x01ED8B98,
+                "8bd6af560089693b59acfc52a73c9b6b279fad637c3f73a7d9342853eb993e42",
+                "e0b0b17f87502622ccdc66a8bec930832413dd03e37f1fc78eea04717e937430"),
     Replacement("_InitSys", 0x01ED8D40, 0x01ED8D98,
-                "0355820ec116d4269691673b95a2a5bd49ab5058469946807c879015a73091f0",
+                "3c4d250b2adfbdba567247442647825fe1ff9e43f2e63bf2e3f022bcea6d88b2",
                 "b42e0314f6e2cc899c0f1981754af3a6d0328c26f1d84b03213f0cf77704e5af", terminal_jump="sceSifInitRebootNotify"),
     Replacement("func_01ED8E00", 0x01ED8E00, 0x01ED8E68,
                 "f4096ba70f9d42e9301e18cfa8e2fd6a56b899bcec74effd33759249750e6149",
@@ -4724,6 +4735,9 @@ REPLACEMENTS = (
     Replacement("SetT2_COMP", 0x01ED92D0, 0x01ED92E0,
                 "98e933eff982da66c64e03095cb505c901c1c8cce1d23685f88285e1db901c11",
                 "4e79ec62bfb6ec2332f0c775e71133466844f68b9db9857e8cf5191a061e3f2f", terminal_jump="SetT2"),
+    Replacement("StartTimerSystemTime", 0x01ED9440, 0x01ED94D0,
+                "8672428a8b37576d78e4181ab37b2cd73fa3ca356bdc1bbb9deec9d827a9fca7",
+                "c4e3d60e994d628fd42379cdf5e71627b8059feae2c72676fdf34f7af5de3c0d"),
     Replacement("func_01ED9668", 0x01ED9668, 0x01ED96F0,
                 "c8f882a82b240da75a945e2b41be2592c8c11e37360c65e4c99b9852c5316054",
                 "3d86fa752ebf4db09d91eda25a5b5ad83a6e457eb7ee3441d9758fc4691121f2"),
@@ -4775,6 +4789,9 @@ REPLACEMENTS = (
     Replacement("sceDeci2ExSend", 0x01EDA358, 0x01EDA390,
                 "469713dccad185899b494e70e3c21accf06b5fecfd2a081dbfe93d1022fd71af",
                 "07f2823c896e5d378b0ea4cca2fb28136d2e5053cb7611c5ee581ac66cc81f1f"),
+    Replacement("kputs", 0x01EDA3A0, 0x01EDA3C8,
+                "b201767b472502db5447b1ac5e1d3dd9d477d8d6204ad3db48b45127c1be7e28",
+                "d8ada1c033c37ea640d3c57b9fb0cf1c869969ca95ee89e3248a9a590c65dffe", reviewed_return_bytes=36),
     Replacement("InitTLB", 0x01EDA510, 0x01EDA550,
                 "fa4ed76f201b2e39721ab2362403e32248117f1bca63c4ea5511736c62c339f4",
                 "a254ecce444b995fe75e64df768060b58014b56be02d1c7c4b7c839f4114ba9f"),
@@ -4841,6 +4858,9 @@ REPLACEMENTS = (
 
 # Addresses measured in the existing one-function linker witnesses.
 LINKER_SYMBOLS = (
+    "D_01EFF01C = 0x01EFF01C;",
+    "D_01F27AB0 = 0x01F27AB0;",
+    "D_01F27AC0 = 0x01F27AC0;",
     "D_01EFEFEC = 0x01EFEFEC;",
     "D_01EFFFA8 = 0x01EFFFA8;",
     "D_01F266F0 = 0x01F266F0;",
@@ -5262,7 +5282,6 @@ LINKER_SYMBOLS = (
     "SignalSema = 0x01ED0C80;",
     "SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i = 0x01E76268;",
     "StartThread = 0x01ED1B38;",
-    "StartTimerSystemTime = 0x01ED9440;",
     "SyncDCache = 0x01ED14A0;",
     "T = 0x01F216F8;",
     "TEXMGR_Initialize = 0x01E7BEB0;",
@@ -5985,7 +6004,6 @@ LINKER_SYMBOLS = (
     "strlen = 0x01EC68E0;",
     "strncmp = 0x01EC6BE0;",
     "strncpy = 0x01EC6DA8;",
-    "supplement_crt0 = 0x01ED8B38;",
     "system_blend_enabled = 0x01EF5701;",
     "system_frame_started = 0x01EF5714;",
     "tex_offset_dirty = 0x01EF5660;",

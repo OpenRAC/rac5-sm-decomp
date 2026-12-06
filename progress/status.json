@@ -7,7 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 2924,
-    "accepted_c_bytes": 172084,
+    "accepted_c_bytes": 172428,
     "accepted_functions": [
       "_exit",
       "MEMCARD_Idle__Fv",
@@ -653,6 +653,7 @@
       "_$_9exception",
       "__9exception",
       "__tf9exception",
+      "func_0258C0",
       "__register_frame_info_table",
       "__deregister_frame_info",
       "set_new_handler__FPFv_v",
@@ -1119,6 +1120,7 @@
       "sceSifResetIop",
       "sceSifSyncIop",
       "sceSifRebootIop",
+      "supplement_crt0",
       "_InitSys",
       "func_01ED8E00",
       "InitExecPS2",
@@ -1129,6 +1131,7 @@
       "SetT2_COUNT",
       "SetT2_MODE",
       "SetT2_COMP",
+      "StartTimerSystemTime",
       "func_01ED9668",
       "func_01ED96F0",
       "iAllocTimerCounter",
@@ -1146,6 +1149,7 @@
       "sceDeci2Poll",
       "sceDeci2ExRecv",
       "sceDeci2ExSend",
+      "kputs",
       "InitTLB",
       "__divdi3",
       "__fixdfdi",
@@ -1155,7 +1159,7 @@
       "sn_reg_frame",
       "sn_dereg_frame"
     ],
-    "scoped_code_percent": 34.4926839
+    "scoped_code_percent": 34.5616356
   },
   "levels": {
     "placements": [
@@ -1536,8 +1540,8 @@
       "raw_load_sha256": "4f4fb8fe218317dbd7a2f65ca4e64934d743d03e673dbd75220937cfc6fd47fb",
       "whole_elf_size": 856120,
       "whole_elf_sha256": "d8f1794a5b4f6bd7f70ca62ae11fb790d1c300c2a877ef1aef4c1855fd6575ac",
-      "counted_matches": 1145,
-      "counted_bytes": 172084,
+      "counted_matches": 1149,
+      "counted_bytes": 172428,
       "accepted_functions": [
         "_exit",
         "MEMCARD_Idle__Fv",
@@ -2183,6 +2187,7 @@
         "_$_9exception",
         "__9exception",
         "__tf9exception",
+        "func_0258C0",
         "__register_frame_info_table",
         "__deregister_frame_info",
         "set_new_handler__FPFv_v",
@@ -2649,6 +2654,7 @@
         "sceSifResetIop",
         "sceSifSyncIop",
         "sceSifRebootIop",
+        "supplement_crt0",
         "_InitSys",
         "func_01ED8E00",
         "InitExecPS2",
@@ -2659,6 +2665,7 @@
         "SetT2_COUNT",
         "SetT2_MODE",
         "SetT2_COMP",
+        "StartTimerSystemTime",
         "func_01ED9668",
         "func_01ED96F0",
         "iAllocTimerCounter",
@@ -2676,6 +2683,7 @@
         "sceDeci2Poll",
         "sceDeci2ExRecv",
         "sceDeci2ExSend",
+        "kputs",
         "InitTLB",
         "__divdi3",
         "__fixdfdi",
@@ -3043,11 +3051,11 @@
   },
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
-    "compiler_profile": "fee7996c6062cdb880a9b00a31049e79ad14582e47908548502436f77e75d029",
-    "per_source_cflags": "439f5c4c3d9818af9a1742b5cc72677b8e4b496eccd9ff7dc82e6cbcacfddef8",
+    "compiler_profile": "5802f040d582217cb4f723439198a4d6b956ea6259a4a6c987e7b9c5d8105db3",
+    "per_source_cflags": "b9e7b21d2f40ad97546204a3e9b833cb379572c28aad70c775e8722b95090f3a",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "1be15e2bc936680ae414524ca895b5c3ede4bcef69d9c03177b65fd9682deb08",
+    "accepted_boot_c_sources_lf": "c22159c7dbb81fab77a6a5f529d69af5c5468ecf97d20feb40c1fe7d8688bd3a",
     "level_compiler_profile": "8be12abf5a37ba365d9b643967d84cecc2eccc4c313990d041b751f7cd428bcd",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",

@@ -1918,3 +1918,6 @@ src/boot/F_iob_lookup.c    sdk991111 -O2 -G0
 
 src/boot/scf_read_system_identifier_01EC5B78.c    sdk991111 -O2 -G0
 src/boot/fs_ensure_ready_01ED4CE0.c    sdk991111 -O2 -G0
+
+src/boot/supplement_crt0.c    sdk991111 -O2 -G0
+src/boot/StartTimerSystemTime.c    sdk991111 -O2 -G0

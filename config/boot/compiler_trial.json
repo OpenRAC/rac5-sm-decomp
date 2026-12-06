@@ -355,6 +355,7 @@
     "src/boot/Spiral_CreateGroup__FP12Spiral_Groupi.c",
     "src/boot/Spiral_Stop__FP12Spiral_Group.c",
     "src/boot/StartTimerCounter.c",
+    "src/boot/StartTimerSystemTime.c",
     "src/boot/StencilFunc__Q34scee3Psp2GuQ44scee3Psp2Gu13ETestFunctionUcUc.c",
     "src/boot/StencilOp__Q34scee3Psp2GuQ44scee3Psp2Gu17EStencilOperationN21.c",
     "src/boot/StoreMatrix__Q34scee3Psp3GumP14ScePspFMatrix4.c",
@@ -885,6 +886,7 @@
     "src/boot/itoa.c",
     "src/boot/kernel_exit.c",
     "src/boot/kprintf.c",
+    "src/boot/kputs.c",
     "src/boot/litodp.c",
     "src/boot/localeconv.c",
     "src/boot/logf.c",
@@ -1119,6 +1121,7 @@
     "src/boot/strtod.c",
     "src/boot/strtol.c",
     "src/boot/strtoul.c",
+    "src/boot/supplement_crt0.c",
     "src/boot/tanf.c",
     "src/boot/uncaught_exception__Fv.c",
     "src/boot/ungetc.c",
@@ -1135,6 +1138,7 @@
     "src/levels/shared/ENGINE/par/LEVEL_01_097FB8.c",
     "src/levels/shared/ENGINE/par/LEVEL_01_098018.c",
     "src/levels/shared/FRONTEND_002840.c",
+    "src/levels/shared/FRONTEND_0258C0.c",
     "src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c",
     "src/levels/shared/RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f.c",
     "src/levels/shared/TJZIP_ParseDictionaryCode__FPPUcT0PUi.c",
@@ -1827,5 +1831,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1161
+  "expected_objects": 1165
 }
