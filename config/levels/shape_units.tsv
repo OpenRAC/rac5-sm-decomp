@@ -6683,7 +6683,7 @@ shared	LEVEL_01_0A7610	function	144	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_0A76A0	function	596	1	0	1	0	14			
 shared	LEVEL_01_0A7900	function	204	1	0	1	0	14			
 shared	LEVEL_01_0A79D0	function	352	1	0	1	0	14			
-shared	LEVEL_01_0A7B30	function	136	1	0	1	0	14			
+shared	LEVEL_01_0A7B30	function	136	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_0A7B30.c		
 shared	LEVEL_01_0A7BB8	function	228	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A7BB8.c		
 shared	LEVEL_01_0A7CA0	function	544	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A7CA0.c		
 shared	LEVEL_01_0A86F8	function	80	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A86F8.c		

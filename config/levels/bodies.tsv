@@ -47715,6 +47715,7 @@ LEVEL_01.REL	0x09A5C0	316	src/levels/01_pokitaru/LEVEL_01_09A5C0.c
 LEVEL_01.REL	0x09F6A8	216	src/levels/01_pokitaru/ENGINE/actor/LEVEL_01_09F6A8.c
 LEVEL_01.REL	0x0A6A70	176	src/levels/01_pokitaru/LEVEL_01_0A6A70.c
 LEVEL_01.REL	0x0A7BB8	228	src/levels/01_pokitaru/LEVEL_01_0A7BB8.c
+LEVEL_01.REL	0x0A7B30	136	src/levels/01_pokitaru/LEVEL_01_0A7B30.c
 LEVEL_01.REL	0x0AD2E0	252	src/levels/01_pokitaru/LEVEL_01_0AD2E0.c
 LEVEL_01.REL	0x0B9F58	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_01.REL	0x0BEA88	1268	src/levels/01_pokitaru/LEVEL_01_0BEA88.c
@@ -47786,6 +47787,7 @@ LEVEL_02.REL	0x09DBD0	288	src/levels/02_rykan_v/ENGINE/par/PAR_ClearGroup__FP9PA
 LEVEL_02.REL	0x0A0C90	316	src/levels/02_rykan_v/LEVEL_02_0A0C90.c
 LEVEL_02.REL	0x0A5F98	216	src/levels/02_rykan_v/ENGINE/actor/LEVEL_02_0A5F98.c
 LEVEL_02.REL	0x0AE4C8	228	src/levels/02_rykan_v/LEVEL_02_0AE4C8.c
+LEVEL_02.REL	0x0AE440	136	src/levels/02_rykan_v/LEVEL_02_0AE440.c
 LEVEL_02.REL	0x0B3BF0	252	src/levels/02_rykan_v/LEVEL_02_0B3BF0.c
 LEVEL_02.REL	0x0C0868	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_02.REL	0x0C5398	1268	src/levels/02_rykan_v/LEVEL_02_0C5398.c
@@ -47857,6 +47859,7 @@ LEVEL_03.REL	0x097258	288	src/levels/03_kalidon/ENGINE/par/PAR_ClearGroup__FP9PA
 LEVEL_03.REL	0x09A348	316	src/levels/03_kalidon/LEVEL_03_09A348.c
 LEVEL_03.REL	0x09F430	216	src/levels/03_kalidon/ENGINE/actor/LEVEL_03_09F430.c
 LEVEL_03.REL	0x0A7938	228	src/levels/03_kalidon/LEVEL_03_0A7938.c
+LEVEL_03.REL	0x0A78B0	136	src/levels/03_kalidon/LEVEL_03_0A78B0.c
 LEVEL_03.REL	0x0AD060	252	src/levels/03_kalidon/LEVEL_03_0AD060.c
 LEVEL_03.REL	0x0B9D40	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_03.REL	0x0BE870	1268	src/levels/03_kalidon/LEVEL_03_0BE870.c
@@ -47931,6 +47934,7 @@ LEVEL_04.REL	0x09A5F8	288	src/levels/04_metalis/ENGINE/par/PAR_ClearGroup__FP9PA
 LEVEL_04.REL	0x09D6C8	316	src/levels/04_metalis/LEVEL_04_09D6C8.c
 LEVEL_04.REL	0x0A48C0	216	src/levels/04_metalis/ENGINE/actor/LEVEL_04_0A48C0.c
 LEVEL_04.REL	0x0ACDC8	228	src/levels/04_metalis/LEVEL_04_0ACDC8.c
+LEVEL_04.REL	0x0ACD40	136	src/levels/04_metalis/LEVEL_04_0ACD40.c
 LEVEL_04.REL	0x0B2530	252	src/levels/04_metalis/LEVEL_04_0B2530.c
 LEVEL_04.REL	0x0BF738	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_04.REL	0x0C42A0	1268	src/levels/04_metalis/LEVEL_04_0C42A0.c
@@ -48009,6 +48013,7 @@ LEVEL_05.REL	0x094B60	288	src/levels/05_medical_outpost/ENGINE/par/PAR_ClearGrou
 LEVEL_05.REL	0x097C20	316	src/levels/05_medical_outpost/LEVEL_05_097C20.c
 LEVEL_05.REL	0x09DC60	216	src/levels/05_medical_outpost/ENGINE/actor/LEVEL_05_09DC60.c
 LEVEL_05.REL	0x0A6178	228	src/levels/05_medical_outpost/LEVEL_05_0A6178.c
+LEVEL_05.REL	0x0A60F0	136	src/levels/05_medical_outpost/LEVEL_05_0A60F0.c
 LEVEL_05.REL	0x0AB8A0	252	src/levels/05_medical_outpost/LEVEL_05_0AB8A0.c
 LEVEL_05.REL	0x0B8500	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_05.REL	0x0BD030	1268	src/levels/05_medical_outpost/LEVEL_05_0BD030.c
@@ -48079,6 +48084,7 @@ LEVEL_06.REL	0x0901E0	288	src/levels/06_challax/ENGINE/par/PAR_ClearGroup__FP9PA
 LEVEL_06.REL	0x0932D0	316	src/levels/06_challax/LEVEL_06_0932D0.c
 LEVEL_06.REL	0x099E80	216	src/levels/06_challax/ENGINE/actor/LEVEL_06_099E80.c
 LEVEL_06.REL	0x0A2388	228	src/levels/06_challax/LEVEL_06_0A2388.c
+LEVEL_06.REL	0x0A2300	136	src/levels/06_challax/LEVEL_06_0A2300.c
 LEVEL_06.REL	0x0A7AB0	252	src/levels/06_challax/LEVEL_06_0A7AB0.c
 LEVEL_06.REL	0x0B4858	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_06.REL	0x0B9388	1268	src/levels/06_challax/LEVEL_06_0B9388.c
@@ -48152,6 +48158,7 @@ LEVEL_07.REL	0x0994B0	288	src/levels/07_dreamtime/ENGINE/par/PAR_ClearGroup__FP9
 LEVEL_07.REL	0x09C5A0	316	src/levels/07_dreamtime/LEVEL_07_09C5A0.c
 LEVEL_07.REL	0x0A1688	216	src/levels/07_dreamtime/ENGINE/actor/LEVEL_07_0A1688.c
 LEVEL_07.REL	0x0A9BB8	228	src/levels/07_dreamtime/LEVEL_07_0A9BB8.c
+LEVEL_07.REL	0x0A9B30	136	src/levels/07_dreamtime/LEVEL_07_0A9B30.c
 LEVEL_07.REL	0x0AF2E0	252	src/levels/07_dreamtime/LEVEL_07_0AF2E0.c
 LEVEL_07.REL	0x0BBFB8	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_07.REL	0x0C0AE8	1268	src/levels/07_dreamtime/LEVEL_07_0C0AE8.c
@@ -48225,6 +48232,7 @@ LEVEL_08.REL	0x09F548	288	src/levels/08_dayni_moon/ENGINE/par/PAR_ClearGroup__FP
 LEVEL_08.REL	0x0A2660	316	src/levels/08_dayni_moon/LEVEL_08_0A2660.c
 LEVEL_08.REL	0x0A9FA8	216	src/levels/08_dayni_moon/ENGINE/actor/LEVEL_08_0A9FA8.c
 LEVEL_08.REL	0x0B24B0	228	src/levels/08_dayni_moon/LEVEL_08_0B24B0.c
+LEVEL_08.REL	0x0B2428	136	src/levels/08_dayni_moon/LEVEL_08_0B2428.c
 LEVEL_08.REL	0x0B7C18	252	src/levels/08_dayni_moon/LEVEL_08_0B7C18.c
 LEVEL_08.REL	0x0C4E48	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_08.REL	0x0C99B0	1268	src/levels/08_dayni_moon/LEVEL_08_0C99B0.c
@@ -48309,6 +48317,7 @@ LEVEL_09.REL	0x093D80	288	src/levels/09_inside_clank/ENGINE/par/PAR_ClearGroup__
 LEVEL_09.REL	0x096E70	316	src/levels/09_inside_clank/LEVEL_09_096E70.c
 LEVEL_09.REL	0x09C960	216	src/levels/09_inside_clank/ENGINE/actor/LEVEL_09_09C960.c
 LEVEL_09.REL	0x0A4E68	228	src/levels/09_inside_clank/LEVEL_09_0A4E68.c
+LEVEL_09.REL	0x0A4DE0	136	src/levels/09_inside_clank/LEVEL_09_0A4DE0.c
 LEVEL_09.REL	0x0AA590	252	src/levels/09_inside_clank/LEVEL_09_0AA590.c
 LEVEL_09.REL	0x0B7208	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_09.REL	0x0BBD38	1268	src/levels/09_inside_clank/LEVEL_09_0BBD38.c
@@ -48382,6 +48391,7 @@ LEVEL_10.REL	0x097998	288	src/levels/10_quodrona/ENGINE/par/PAR_ClearGroup__FP9P
 LEVEL_10.REL	0x09AA88	316	src/levels/10_quodrona/LEVEL_10_09AA88.c
 LEVEL_10.REL	0x0A0788	216	src/levels/10_quodrona/ENGINE/actor/LEVEL_10_0A0788.c
 LEVEL_10.REL	0x0A8CD0	228	src/levels/10_quodrona/LEVEL_10_0A8CD0.c
+LEVEL_10.REL	0x0A8C48	136	src/levels/10_quodrona/LEVEL_10_0A8C48.c
 LEVEL_10.REL	0x0AE3F8	252	src/levels/10_quodrona/LEVEL_10_0AE3F8.c
 LEVEL_10.REL	0x0BB2A0	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_10.REL	0x0BFDD8	1268	src/levels/10_quodrona/LEVEL_10_0BFDD8.c
@@ -48455,6 +48465,7 @@ LEVEL_15.REL	0x07B450	288	src/levels/15_giant_clank_metalis/ENGINE/par/PAR_Clear
 LEVEL_15.REL	0x07E4F8	316	src/levels/15_giant_clank_metalis/LEVEL_15_07E4F8.c
 LEVEL_15.REL	0x080018	216	src/levels/15_giant_clank_metalis/ENGINE/actor/LEVEL_15_080018.c
 LEVEL_15.REL	0x088480	228	src/levels/15_giant_clank_metalis/LEVEL_15_088480.c
+LEVEL_15.REL	0x0883F8	136	src/levels/15_giant_clank_metalis/LEVEL_15_0883F8.c
 LEVEL_15.REL	0x08DBA8	252	src/levels/15_giant_clank_metalis/LEVEL_15_08DBA8.c
 LEVEL_15.REL	0x09A5A0	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_15.REL	0x09F0D0	1268	src/levels/15_giant_clank_metalis/LEVEL_15_09F0D0.c
@@ -48789,6 +48800,7 @@ LEVEL_21.REL	0x07B450	288	src/levels/15_giant_clank_metalis/ENGINE/par/PAR_Clear
 LEVEL_21.REL	0x07E4F8	316	src/levels/15_giant_clank_metalis/LEVEL_21_07E4F8.c
 LEVEL_21.REL	0x080018	216	src/levels/15_giant_clank_metalis/ENGINE/actor/LEVEL_21_080018.c
 LEVEL_21.REL	0x088480	228	src/levels/15_giant_clank_metalis/LEVEL_21_088480.c
+LEVEL_21.REL	0x0883F8	136	src/levels/15_giant_clank_metalis/LEVEL_15_0883F8.c
 LEVEL_21.REL	0x08DBA8	252	src/levels/15_giant_clank_metalis/LEVEL_21_08DBA8.c
 LEVEL_21.REL	0x093070	236	src/levels/15_giant_clank_metalis/LEVEL_21_093070.c
 LEVEL_21.REL	0x09A5A0	112	src/levels/shared/LEVEL_01_0B9F58.c
@@ -48847,6 +48859,7 @@ LEVEL_22.REL	0x0881C0	288	src/levels/22_skyboard_kalidon/ENGINE/par/PAR_ClearGro
 LEVEL_22.REL	0x08B280	316	src/levels/22_skyboard_kalidon/LEVEL_22_08B280.c
 LEVEL_22.REL	0x08DD58	216	src/levels/22_skyboard_kalidon/ENGINE/actor/LEVEL_22_08DD58.c
 LEVEL_22.REL	0x0961C8	228	src/levels/22_skyboard_kalidon/LEVEL_22_0961C8.c
+LEVEL_22.REL	0x096140	136	src/levels/22_skyboard_kalidon/LEVEL_22_096140.c
 LEVEL_22.REL	0x09B8F0	252	src/levels/22_skyboard_kalidon/LEVEL_22_09B8F0.c
 LEVEL_22.REL	0x0A8400	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_22.REL	0x0ACF38	1268	src/levels/22_skyboard_kalidon/LEVEL_22_0ACF38.c
@@ -48896,6 +48909,7 @@ LEVEL_23.REL	0x08CE88	288	src/levels/23_skyboard_challax/ENGINE/par/PAR_ClearGro
 LEVEL_23.REL	0x08FF48	316	src/levels/23_skyboard_challax/LEVEL_23_08FF48.c
 LEVEL_23.REL	0x0963F0	216	src/levels/23_skyboard_challax/ENGINE/actor/LEVEL_23_0963F0.c
 LEVEL_23.REL	0x09E928	228	src/levels/23_skyboard_challax/LEVEL_23_09E928.c
+LEVEL_23.REL	0x09E8A0	136	src/levels/23_skyboard_challax/LEVEL_23_09E8A0.c
 LEVEL_23.REL	0x0A4050	252	src/levels/23_skyboard_challax/LEVEL_23_0A4050.c
 LEVEL_23.REL	0x0B0CF0	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_23.REL	0x0B5828	1268	src/levels/23_skyboard_challax/LEVEL_23_0B5828.c
@@ -48962,6 +48976,7 @@ LEVEL_24.REL	0x090428	288	src/levels/24_treehouse/ENGINE/par/PAR_ClearGroup__FP9
 LEVEL_24.REL	0x093518	316	src/levels/24_treehouse/LEVEL_24_093518.c
 LEVEL_24.REL	0x098F28	216	src/levels/24_treehouse/ENGINE/actor/LEVEL_24_098F28.c
 LEVEL_24.REL	0x0A1430	228	src/levels/24_treehouse/LEVEL_24_0A1430.c
+LEVEL_24.REL	0x0A13A8	136	src/levels/24_treehouse/LEVEL_24_0A13A8.c
 LEVEL_24.REL	0x0A6B58	252	src/levels/24_treehouse/LEVEL_24_0A6B58.c
 LEVEL_24.REL	0x0B37E8	112	src/levels/shared/LEVEL_01_0B9F58.c
 LEVEL_24.REL	0x0B8350	1268	src/levels/24_treehouse/LEVEL_24_0B8350.c

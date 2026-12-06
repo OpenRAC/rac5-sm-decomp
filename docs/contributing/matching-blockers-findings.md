@@ -6024,6 +6024,10 @@ The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [sav
 
 The Rykan V [TargetManager activation callback](../../src/levels/02_rykan_v/LEVEL_02_1D94A8.c) scans the pool for the first entry with kind type 3. Its class registration and relocated pointer identify the complete 84-byte USA body. Rejecting other non-null kinds before checking whether to store the entry preserves the separate loop branches and delay slots with the pinned profile. The linked result also verifies the pool pointer.
 
+### Row-first indexing in the packed bit grid
+
+The USA [packed grid query](../../src/levels/01_pokitaru/LEVEL_01_0A7B30.c) keeps the coordinates and row offset at their original widths and tests a byte mask after checking the bounds. Materializing the grid base before the index calculation preserves its register lifetime. Adding the row offset before the column preserves the operand order. The pinned profile links the complete 136-byte body with its original availability call and grid data at all fifteen placements.
+
 ### Loop alignment at a continuation reached after a call
 
 The USA [VisibleObjective update callback](../../src/levels/16_multiplayer_01/LEVEL_16_17DAC8.c) has a
