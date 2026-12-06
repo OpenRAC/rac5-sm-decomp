@@ -1,5 +1,5 @@
 /* LEVEL_10.REL:0x024750: find a matching slot and update its byte value. */
-extern int func_024470(int owner, int item, int index, int kind);
+extern int func_024470(int first, int second, unsigned int index, int fourth);
 extern int func_024600(int owner, int item, int kind);
 extern int func_023F90(int owner, int kind);
 

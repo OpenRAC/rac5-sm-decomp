@@ -1,7 +1,7 @@
 /* LEVEL_17:0x022070 -- placement copy of LEVEL_16_0226F0.c: scans 25 slots, returns whether a flagged byte is set. */
 int func_022210(unsigned int a, int b);
 int func_021FE0(int a, void *b, int c);
-int func_021E50(int a, void *b, int c, int d);
+extern int func_021E50(int first, int second, unsigned int index, int fourth);
 int func_021A48(int a, int b);
 
 int func_022070(void *p)
@@ -17,7 +17,7 @@ int func_022070(void *p)
             if (func_021FE0(i, p, -1) != 0) {
                 continue;
             }
-            if (func_021E50(i, p, j, -1) != 0) {
+            if (func_021E50(i, (int)p, j, -1) != 0) {
                 return ((unsigned char *)(func_021A48(i, -1) + j))[0x4B] != 0;
             }
         }
