@@ -1,16 +1,4 @@
-/* FRONTEND.REL:0x023B70: reviewed 360-byte candidate, held for ABI review.
- * Double-precision software divide (unpack both operands, divide the fractions
- * bit by bit, repack).
- * sdk991111 C with gnu-ee-trial links 360/360 bytes and is byte-exact at this
- * and 20 other USA placements, but the prototypes disagree.
- * It defines the function returning int with (int, int), but the accepted
- * caller FRONTEND_007A58.c declares it returning double with (double, long
- * long).
- * Retry: reconcile the prototype with the accepted definition and callers
- * (argument count, types and return use), then relink every placement and
- * rerun the complete-module gate.
- * No matching credit.
- */
+/* FRONTEND:0x023B70, 360 bytes. Software double-precision divide: unpacks both operands, divides the fractions bit by bit, repacks. */
 typedef float DFtype __attribute__ ((mode (DF)));
 typedef unsigned int UDItype __attribute__ ((mode (DI)));
 
@@ -41,7 +29,7 @@ typedef enum
   CLASS_INFINITY
 } fp_class_type;
 
-typedef struct
+typedef struct fp_number_type
 {
   fp_class_type class;
   unsigned int sign;
@@ -182,7 +170,7 @@ _fpdiv_parts (fp_number_type * a,
 }
 
 FLO_type
-func_023B70 (FLO_type arg_a, FLO_type arg_b)
+func_023B70 (FLO_type arg_a, long long arg_b)
 {
   fp_number_type a;
   fp_number_type b;
