@@ -5171,3 +5171,25 @@ The pinned compiler with default options emits 184 bytes for the
 reviewed buffer-pointer form. The per-source -malign-jumps=3 option
 aligns the target of the local conditional path and reproduces the
 original 188 bytes. The option applies to these four placements.
+
+
+### Level callbacks registered through code pointers
+
+Relocated address pairs and their stores identify the entries for nine
+callbacks of 200 bytes or fewer. The [flag update](../../src/levels/03_kalidon/LEVEL_03_196020.c),
+[actor state update](../../src/levels/10_quodrona/LEVEL_10_18DFD0.c) and
+[actor activation](../../src/levels/04_metalis/LEVEL_04_164C60.c) preserve the original fields
+and branches. The [descriptor update](../../src/levels/01_pokitaru/LEVEL_01_073ED8.c),
+[wobble update](../../src/levels/04_metalis/LEVEL_04_165F28.c) and
+[tracked particle cleanup](../../src/levels/01_pokitaru/LEVEL_01_104548.c) retain the module-local
+call and data bindings.
+
+The particle callbacks use an [instance step](../../src/levels/01_pokitaru/LEVEL_01_05C640.c),
+a [module step](../../src/levels/01_pokitaru/LEVEL_01_174258.c) or a step drawn from the original
+[rand import](../../src/levels/01_pokitaru/LEVEL_01_1502E0.c). Their divisors are the nonzero
+constants 255 and, for the random step, 11. The per-source
+-mno-check-zero-division option reproduces the original remainder sequences
+at all applicable placements.
+
+The retained [sequence item callback](../../nonmatching/levels/LEVEL_01_039AC8.c)
+links all 76 bytes with five remaining differences in register allocation.
