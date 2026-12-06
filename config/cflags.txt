@@ -1915,3 +1915,6 @@ src/boot/__smakebuf.c    prodg2953 -O2 -G0
 src/boot/func_01ED1D40.c    sdk991111 -O2 -G0
 src/boot/H_slotalloc.c    sdk991111 -O2 -G0
 src/boot/F_iob_lookup.c    sdk991111 -O2 -G0
+
+src/boot/scf_read_system_identifier_01EC5B78.c    sdk991111 -O2 -G0
+src/boot/fs_ensure_ready_01ED4CE0.c    sdk991111 -O2 -G0
