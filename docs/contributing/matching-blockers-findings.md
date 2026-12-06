@@ -5149,10 +5149,9 @@ incoming flags reduce the isolated link to 184 bytes for a 180-byte
 body, with 21 differing words beginning at +0x38. The remaining
 differences involve the argument copy and the shared return.
 
-The retained [position transform](../../nonmatching/levels/LEVEL_07_198960.c)
-uses the known matrix and vector pointer types. Its representative link
-covers all 156 bytes with seven differing words in the loads and stores
-before the multiply.
+The [position transform](../../src/levels/07_dreamtime/LEVEL_07_198960.c) now links all 156 bytes
+at its USA placement. Its retained form had seven differing words
+in the loads and stores before the multiply.
 
 ### Hero per-frame state update
 
@@ -5983,3 +5982,19 @@ The three stores keep their original order. Both compiler builds
 produced the same binary, 24 GNU EE trial controls were unchanged and
 all sixteen USA placements link exactly. Their C callers now declare
 the common pointer result and parameter types with identical objects.
+
+### Local vector field order
+
+The [Dreamtime position transform](../../src/levels/07_dreamtime/LEVEL_07_198960.c) translates the
+X and Z coordinates to the origin, transforms that vector and
+translates the result back. The local matrix helper and the named
+`memset` import retain their original bindings.
+
+The source-selected `gnu-ee-trial-vector-field-order` compiler schedules the two
+component calculations in field order and places the final local
+store in the call delay slot. It checks the call's register use,
+the distinct local stack fields, and the origin of the incoming
+vector address before moving a read across a store. Two compiler
+builds produced identical binaries and 24 control objects retained
+their hashes. The existing caller's declaration now matches the
+recovered interface, with the same object hash for both calls.
