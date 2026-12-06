@@ -721,9 +721,9 @@ state `switch`, a parameter decoder, an ordered-insertion loop, a 64-bit flag
 update with two calls, a dispatcher, a list insertion and destruction pair, a
 table loop and a sound-bank teardown.
 
-Seven other representative C attempts remain under `nonmatching/levels/` with
-measured first differences and reopening conditions; for example the [lowercase copy](../../nonmatching/levels/FRONTEND_01C9C0.c)
-matches its first 32, and the
+Seven other representative C attempts were retained with measured first
+differences and reopening conditions. The [lowercase copy](../../src/levels/shared/FRONTEND_01C9C0.c)
+now links all 160 bytes in each of its 21 USA placements. The
 [heap extraction helper](../../nonmatching/levels/LEVEL_01_036F58.c) links 148 of
 160 bytes. The other 142 candidate sites receive no match credit. All 21
 complete USA modules remain exact. The

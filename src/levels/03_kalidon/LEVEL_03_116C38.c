@@ -6,7 +6,7 @@ extern char D_00230640[];
 extern char D_00230648[];
 extern char D_00230650[];
 extern int strcasecmp(const char *a, const char *b);
-extern void func_116978(const char *src, char *buf);
+extern char *func_116978(const char *src, char *buf);
 
 int func_116C38(const char *src, char *out)
 {

@@ -2009,3 +2009,6 @@ src/levels/08_dayni_moon/LEVEL_08_20F0F0.c    -fno-schedule-insns2
 # Free-list setup: keep the first scheduler disabled for both local layouts.
 src/levels/shared/LEVEL_01_0F0998.c    -fno-schedule-insns
 src/levels/08_dayni_moon/LEVEL_08_203390.c    -fno-schedule-insns
+
+# ASCII lowercase copy: keep the measured exit scheduling.
+src/levels/shared/FRONTEND_01C9C0.c    -fno-schedule-insns
