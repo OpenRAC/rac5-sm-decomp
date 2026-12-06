@@ -5032,7 +5032,7 @@ shared	FRONTEND_023110	function	236	1	1	1	1	20	src/levels/frontend/__fixunsdfdi_
 shared	FRONTEND_023200	function	244	1	1	1	1	20	src/levels/frontend/FRONTEND_023200.c		
 shared	FRONTEND_0232F8	function	152	1	1	1	1	20	src/levels/frontend/__floatdidf_FRONTEND.c	__floatdidf	
 shared	FRONTEND_023390	function	96	1	1	1	1	20	src/levels/frontend/__muldi3_FRONTEND.c	__muldi3	
-shared	FRONTEND_0233F0	function	8	1	0	1	0	20			
+shared	FRONTEND_0233F0	function	8	1	1	1	1	20	src/levels/frontend/FRONTEND_0233F0.c		
 shared	FRONTEND_0233F8	function	300	1	1	1	1	20	src/levels/shared/FRONTEND_0233F8.c	__pack_d	
 shared	FRONTEND_023528	function	156	1	1	1	1	20	src/levels/frontend/FRONTEND_023528.c		
 shared	FRONTEND_0235C8	function	576	1	1	1	1	20	src/levels/frontend/FRONTEND_0235C8.c		
