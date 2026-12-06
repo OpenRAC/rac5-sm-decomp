@@ -1563,7 +1563,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 05_medical_outpost	LEVEL_05_19AAC0	function	76	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_19AAC0.c		
 05_medical_outpost	LEVEL_05_19AB10	function	76	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_19AB10.c		
 05_medical_outpost	LEVEL_05_19AB60	function	872	1	0	1	0	1			
-05_medical_outpost	LEVEL_05_19AEC8	fragment	164	1	0	0	0	1			
+05_medical_outpost	LEVEL_05_19AEC8	fragment	164	1	1	0	0	1	src/levels/05_medical_outpost/LEVEL_05_19AEC8.c		
 05_medical_outpost	LEVEL_05_19AF70	function	88	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_19AF70.c		
 05_medical_outpost	LEVEL_05_19AFC8	function	364	1	0	1	0	1			
 05_medical_outpost	LEVEL_05_19B138	function	52	1	1	1	1	1	src/levels/05_medical_outpost/LEVEL_05_19B138.c		
@@ -2114,7 +2114,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 08_dayni_moon	LEVEL_08_19AED8	function	164	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_19AED8.c		
 08_dayni_moon	LEVEL_08_19AF80	function	412	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_19B120	function	604	1	0	1	0	1			
-08_dayni_moon	LEVEL_08_19B380	fragment	24	1	0	0	0	1			
+08_dayni_moon	LEVEL_08_19B380	fragment	24	1	1	0	0	1	src/levels/08_dayni_moon/LEVEL_08_19B380.c		
 08_dayni_moon	LEVEL_08_19B398	function	64	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_19B398.c		
 08_dayni_moon	LEVEL_08_19D840	fragment	4	1	0	0	0	1			
 08_dayni_moon	LEVEL_08_19ECD0	function	324	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_19ECD0.c		

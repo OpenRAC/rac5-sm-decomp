@@ -85567,3 +85567,5 @@ LEVEL_17.REL	0x0E6210	200	src/levels/17_multiplayer_02/LEVEL_17_0E6210.c
 LEVEL_18.REL	0x0E50A8	200	src/levels/18_multiplayer_03/LEVEL_18_0E50A8.c
 LEVEL_19.REL	0x0E6078	200	src/levels/19_multiplayer_04/LEVEL_19_0E6078.c
 LEVEL_20.REL	0x0C5898	200	src/levels/20_multiplayer_lobby/LEVEL_20_0C5898.c
+LEVEL_08.REL	0x19B380	24	src/levels/08_dayni_moon/LEVEL_08_19B380.c
+LEVEL_05.REL	0x19AEC8	164	src/levels/05_medical_outpost/LEVEL_05_19AEC8.c

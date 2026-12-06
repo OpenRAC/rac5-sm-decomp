@@ -5287,3 +5287,13 @@ The [render value copy](../../src/levels/01_pokitaru/LEVEL_01_18BEB0.c) and the
 registration stores. The countdown body reads aligned fields and
 copies the replacement entry as a whole. Its default pinned build
 preserves the original countdown, removal and list traversal.
+
+
+### Actor callbacks referenced by level data tables
+
+The [conditioned state clear](../../src/levels/08_dayni_moon/LEVEL_08_19B380.c) reads the state owned by
+the actor at offset 0x58. The [level-link fixup](../../src/levels/05_medical_outpost/LEVEL_05_19AEC8.c) uses
+the same level base as the other data loaders and preserves the two target
+checks. The retail pointer relocations refer to independent complete bodies
+in their respective modules. The pinned compiler reproduces both bodies at
+their complete extents.
