@@ -21,7 +21,7 @@ extern void func_0A13C8(void);
 extern int func_094F60(int h, void *a);
 extern int func_094DC8(void);
 extern int func_094E10(int h);
-extern void func_094E28(void);
+extern long long func_094E28(void);
 extern void func_0B8948(void);
 extern void func_0A5438(void);
 extern void func_0A0048(void);

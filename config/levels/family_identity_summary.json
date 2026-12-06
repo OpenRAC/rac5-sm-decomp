@@ -803,7 +803,7 @@
       "placements": 15,
       "body_bytes": 48,
       "accepted_C_controls": 15,
-      "normalized_C_sha256": "ffb052055617e6838964e264e423d4bfe5fc44acb7881e326f0a718b925b12f8",
+      "normalized_C_sha256": "87c00dc7f4787bc9339cfb618913da644e65e9420b17cc69587bdbd4949cdeab",
       "caller_context_sha256": "367b523154bfdc350ddaa949159a4aa08def4085cf8ddd0e7131ebda9f09848f",
       "data_window_sha256": {
         "20": "cb587989de5836e5ec8ebf930a4e7ae5ec5a547afd464c7c57b5f7e1299bd815"
@@ -822,7 +822,7 @@
       "placements": 20,
       "body_bytes": 48,
       "accepted_C_controls": 20,
-      "normalized_C_sha256": "ffb052055617e6838964e264e423d4bfe5fc44acb7881e326f0a718b925b12f8",
+      "normalized_C_sha256": "87c00dc7f4787bc9339cfb618913da644e65e9420b17cc69587bdbd4949cdeab",
       "caller_context_sha256": "9f6d222f062f503f62ac0640a8aae8b9cd5b5644b371a0e2d5f442e449c64ddb",
       "data_window_sha256": {
         "20": "8648e0f1c493ebeae18f2f4a0afe57ea37ee313987f2e8b3212e384f8f576f50"

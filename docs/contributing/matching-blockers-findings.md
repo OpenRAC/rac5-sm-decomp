@@ -5144,9 +5144,7 @@ differences involve the argument copy and the shared return.
 The retained [position transform](../../nonmatching/levels/LEVEL_07_198960.c)
 uses the known matrix and vector pointer types. Its representative link
 covers all 156 bytes with seven differing words in the loads and stores
-before the multiply. The retained [three-byte predicate](../../nonmatching/levels/LEVEL_01_0A69B8.c)
-uses the accepted unsigned callee type. Its 84-byte representative link
-differs at seven words around the last conditional branch and the return.
+before the multiply.
 
 ### Hero per-frame state update
 
@@ -5662,3 +5660,15 @@ The opt-in floating-point join profile moves the first store ahead of the
 neighboring load only when the compiler proves that their memory does not
 alias. The load still precedes the store that consumes it. With potentially
 aliasing pointers, the original object and its instruction order are preserved.
+
+
+#### Three-byte state predicate
+
+The [state predicate](../../src/levels/01_pokitaru/LEVEL_01_0A69B8.c) links all 84 bytes
+at the twenty USA placements. One C body uses each module's original
+helper and byte addresses. The test produces an integer zero or one;
+the 64-bit result reproduces the register transfers before return.
+
+The original direct calls lead to 146 accepted caller sources. The
+62 adjusted declarations agree on the result and on the absence of
+arguments, and all 62 recompiled objects retain their pinned hashes.

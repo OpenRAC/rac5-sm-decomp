@@ -1,5 +1,5 @@
 extern int D_0014B560;
-extern int func_087280(void);
+extern long long func_087280(void);
 
 int func_087308(void)
 {

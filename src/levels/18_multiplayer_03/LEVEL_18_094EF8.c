@@ -6,7 +6,7 @@ typedef struct {
     float f_08;
 } Obj;
 
-extern int func_094940(Obj *self);
+extern long long func_094940(void);
 extern long long func_094C18(void);
 extern int func_0AA7D0(void);
 extern void func_095340(float *a, float *b, float x, float z);
@@ -17,7 +17,7 @@ void func_094EF8(Obj *self)
     float a;
     float b;
 
-    if (func_094940(self) == 0)
+    if (func_094940() == 0)
         return;
     if (func_094C18() != 0)
         return;

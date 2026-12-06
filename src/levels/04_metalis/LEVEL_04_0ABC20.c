@@ -1,5 +1,5 @@
 extern int D_0020FDA4;
-extern int func_0ABBC8(void);
+extern long long func_0ABBC8(void);
 
 int func_0ABC20(void)
 {

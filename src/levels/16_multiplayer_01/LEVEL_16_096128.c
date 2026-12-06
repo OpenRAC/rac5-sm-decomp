@@ -1,5 +1,5 @@
 /* LEVEL_16:0x096128 -- stores a nibble into a packed byte map at the given column and row when the map is available, the coordinates are in range and the mode is not 3. */
-extern int func_095930(void);
+extern long long func_095930(void);
 void func_096128(unsigned short x, unsigned short y, int val, int mode)
 {
     unsigned char *p;

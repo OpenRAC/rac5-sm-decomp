@@ -1,4 +1,4 @@
-int func_0A4F78(char *a0);
+long long func_0A4F78(void);
 long long func_0A58F0(void);
 int func_0BA998(void);
 void func_0A6260(float *x, float *y, float f12, float f13);
@@ -8,7 +8,7 @@ void func_0A5BD0(char *a0)
 {
     float x, y;
 
-    if (func_0A4F78(a0) == 0)
+    if (func_0A4F78() == 0)
         return;
     if (func_0A58F0() != 0)
         return;

@@ -1,5 +1,5 @@
 extern int D_0020EF60;
-extern int func_0A6738(void);
+extern long long func_0A6738(void);
 
 int func_0A67C0(void)
 {
