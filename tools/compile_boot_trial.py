@@ -185,8 +185,10 @@ def check_extra_compiler(profile: dict, selector: str, bin_dir: Path | None,
                         ("cc1", libexec / tools["cc1"])):
         if not path.is_file():
             raise ValueError(f"{selector} {label} is missing: {path}")
-        tool_pins.check(f"{selector} {label}", path, digest(path), tools[f"{label}_sha256"],
-                        f"{selector} {label} differs from measured RAC5 trial")
+        observed = digest(path)
+        if label != "cc1" or observed not in tools.get("cc1_sha256_alternates", ()):
+            tool_pins.check(f"{selector} {label}", path, observed, tools[f"{label}_sha256"],
+                            f"{selector} {label} differs from measured RAC5 trial")
     flags = pinned["flags"]
     if set(flags) != {"driver", "as"} or list(flags["driver"]) != ["-S"]:
         raise ValueError(f"{selector} flags differ from measured build")
@@ -356,14 +358,16 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
         raise ValueError("output and export directories must differ")
     output.mkdir(parents=True, exist_ok=True)
     per_source = cflags.load()
-    selected = {entry.compiler for entry in per_source.values() if not entry.pinned}
+    boot_entries = {item.name: cflags.for_source(per_source, source_path(item.name))
+                    for item in REPLACEMENTS}
+    selected = {entry.compiler for entry in boot_entries.values() if not entry.pinned}
     bins, stages = extra_bins or {}, extra_stages or {}
     extras = {name: check_extra_compiler(profile, name, bins.get(name),
                                          stages.get(name), output)
               for name in sorted(selected)}
     for extra in extras.values():
         extra["stage"].mkdir(parents=True, exist_ok=True)
-    selected_as = {entry.assembler for entry in per_source.values()
+    selected_as = {entry.assembler for entry in boot_entries.values()
                    if not entry.assembler_pinned}
     as_bins = extra_as_bins or {}
     alt_assemblers = {name: check_extra_assembler(profile, name, as_bins.get(name))
@@ -380,7 +384,7 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
             raise ValueError(f"C source differs from measured trial: {item.name}")
         (output / source.name).write_bytes(source.read_bytes())
         obj = output / f"{artifact_stem(item.name)}.o"
-        entry = cflags.for_source(per_source, source)
+        entry = boot_entries[item.name]
         if entry.pinned:
             flags = compile_pinned(profile, per_source, source, output,
                                    cpp, cc1, item)

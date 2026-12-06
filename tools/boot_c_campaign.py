@@ -34,6 +34,7 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG",
     "func_025908",
     "func_0258C0",
     "supplement_crt0",
@@ -2937,6 +2938,9 @@ REPLACEMENTS = (
     Replacement("dlib_displist_db_send_dma__FP16DLIB_DISPLIST_DB", 0x01E93CE0, 0x01E93D30,
                 "490ae5da291cd3f91f4b230ab9bebd87862759e6e6b05231e2c2d8aac4af9e6a",
                 "b7236e854bcc306e424733eb04f2cee8c01c4532a01aab14ad3e3a729a5e0acb"),
+    Replacement("dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG", 0x01E93D30, 0x01E93D58,
+                "bb8c618b85f20704653b8ce9dfd9538fb27b3929398fdadbf173af19ae1754c7",
+                "bd5e1e123bde2ee152d5b061f457e1b17bb20e086c681682bfb7b9fc664a81f9"),
     Replacement("dlib_displist_direct_begin__FP13DLIB_DISPLIST", 0x01E93D58, 0x01E93DD8,
                 "56d495a6f95ef8909be068120d870ba92f476792f5d99e903a91b0207ffc9178",
                 "fb8fe006922326d88490580afabc16a52123455512fc75f54279509e6d9e2f65"),
@@ -5473,7 +5477,6 @@ LINKER_SYMBOLS = (
     "dlib_displist_add_data_ul64 = 0x01E93E58;",
     "dlib_displist_add_ref__FP13DLIB_DISPLISTP6QWdatai = 0x01E94318;",
     "dlib_displist_clear__FP13DLIB_DISPLIST = 0x01E93C88;",
-    "dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG = 0x01E93D30;",
     "dlib_displist_db_init = 0x01E93A68;",
     "dlib_displist_direct_begin = 0x01E93D58;",
     "dlib_displist_direct_end = 0x01E93DD8;",

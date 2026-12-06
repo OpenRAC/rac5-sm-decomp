@@ -251,6 +251,16 @@ class CFlagsTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "is not one of"):
                     compile_boot_trial.check_extra_compiler(
                         profile, "bad", root / "bin", None, output)
+            profile["extra_compilers"]["lin"]["tools"]["cc1_sha256_alternates"] = ["1" * 64]
+            with patch.object(compile_boot_trial, "ROOT", root), \
+                 patch.object(compile_boot_trial, "digest",
+                              side_effect=lambda path: ("1" if path.name == "x" else "0") * 64):
+                compile_boot_trial.check_extra_compiler(profile, "lin", root / "bin", None, output)
+            with patch.object(compile_boot_trial, "ROOT", root), \
+                 patch.object(compile_boot_trial, "digest",
+                              side_effect=lambda path: ("1" if path.name == "c" else "0") * 64):
+                with self.assertRaisesRegex(ValueError, "lin cpp differs"):
+                    compile_boot_trial.check_extra_compiler(profile, "lin", root / "bin", None, output)
 
     def test_extra_bin_option_splits_a_selector_from_its_directory(self) -> None:
         self.assertEqual(compile_boot_trial.extra_option("sdk991111=/opt/sdk"),

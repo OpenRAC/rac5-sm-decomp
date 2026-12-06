@@ -1945,3 +1945,5 @@ src/levels/24_treehouse/LEVEL_24_09A148.c -fno-schedule-insns
 
 # The effect slot update preserves the measured order of its two stride calculations.
 src/levels/16_multiplayer_01/LEVEL_16_159930.c -fno-schedule-insns
+
+src/boot/dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG.c    prodg2953 -O2 -G0

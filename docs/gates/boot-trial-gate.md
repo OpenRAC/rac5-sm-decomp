@@ -14,9 +14,9 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 1,166 compiler-produced C objects. Its verified
-catalogue records 1,166 bodies (178,088 compiled bytes plus 2,204 zero alignment
-bytes). Of these, 1,150 reviewed placements supply 172,508 accepted C bytes.
+The current campaign contains 1,167 compiler-produced C objects. Its verified
+catalogue records 1,167 bodies (178,128 compiled bytes plus 2,204 zero alignment
+bytes). Of these, 1,151 reviewed placements supply 172,548 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
@@ -82,8 +82,12 @@ assembly input, code and relocations were identical. The gate uses the
 unmodified objects and accepts only the listed whole-object hashes. `--extra-bin
 SELECTOR=DIRECTORY` gives the directory holding one pinned extra compiler,
 named by the selector that uses it and required exactly when the campaign's
-`config/cflags.txt` selects it; the gate checks that compiler's driver,
-`cpp` and `cc1` hashes and keeps every other object on the pinned chain. Each
+`config/cflags.txt` selects it for a boot object; level-only routes are
+validated by the level gate. The boot gate checks the selected compiler's
+driver, `cpp` and `cc1` hashes. For `sdk991111sq`, the `cc1` built by the
+public recipe with GCC 12.2.0 on Debian 12 is also pinned. Use it with the
+existing pinned driver and preprocessor. All six objects on this route must
+still reproduce their recorded hashes. Each
 pin states the host its driver runs on. SN ProDG 3.01 (`prodg2953`) is a
 Windows driver: it is staged in the Windows-visible ignored
 `build/boot-prodg-stage/` and reached through WSL's Windows interop. The Sony
@@ -110,7 +114,7 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 1150` and `counted_bytes: 172508`.
+`whole_elf_exact: true`, `counted_matches: 1151` and `counted_bytes: 172548`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,

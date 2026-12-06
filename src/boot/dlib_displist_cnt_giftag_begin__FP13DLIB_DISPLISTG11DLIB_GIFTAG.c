@@ -1,7 +1,3 @@
-/* The USA boot body links all 40 bytes exactly in isolation with ProDG
- * 2.95.3 (-O2 -G0) and the pinned GNU assembler. Run the complete boot
- * ELF gate before promoting this source.
- */
 typedef struct {
     unsigned int w[4];
 } DLIB_GIFTAG __attribute__((aligned(16)));
