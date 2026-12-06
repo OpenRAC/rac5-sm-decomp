@@ -5193,3 +5193,25 @@ at all applicable placements.
 
 The retained [sequence item callback](../../nonmatching/levels/LEVEL_01_039AC8.c)
 links all 76 bytes with five remaining differences in register allocation.
+
+
+### Registered state, cleanup and particle callbacks
+
+The [state readiness callback](../../src/levels/01_pokitaru/LEVEL_01_0C9428.c) retains the
+short-circuit order of its five local calls. The
+[actor state callback](../../src/levels/06_challax/LEVEL_06_16E178.c) checks the observed flag
+and state fields, and the
+[scaled-vector callback](../../src/levels/01_pokitaru/LEVEL_01_1BB940.c) uses the measured
+52-byte template stride and the pinned GNU EE trial compiler.
+
+A local pointer to the request fields reproduces the separate address
+calculation in the [actor cleanup callback](../../src/levels/04_metalis/LEVEL_04_17CEC8.c).
+The [particle lower-limit callback](../../src/levels/01_pokitaru/LEVEL_01_0E87A0.c) uses a local
+pointer to its motion fields and per-source -malign-jumps=3 to reproduce
+the branch padding at both verified placements.
+
+The retained [projection caller](../../nonmatching/levels/LEVEL_08_18E418.c)
+links 152 of 156 bytes with nine differing words. The
+[particle effect caller](../../nonmatching/levels/LEVEL_01_1044A0.c)
+links 152 of 164 bytes with 31 differing words. Both sources record the
+remaining instruction differences.

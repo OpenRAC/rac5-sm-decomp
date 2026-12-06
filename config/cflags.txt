@@ -1904,3 +1904,5 @@ src/levels/18_multiplayer_03/LEVEL_18_151B50.c  -mno-check-zero-division
 src/levels/19_multiplayer_04/LEVEL_19_1502B0.c  -mno-check-zero-division
 src/levels/23_skyboard_challax/LEVEL_23_161B50.c  -mno-check-zero-division
 src/levels/24_treehouse/LEVEL_24_159FC8.c  -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_0E87A0.c  -malign-jumps=3
+src/levels/16_multiplayer_01/LEVEL_16_0D7728.c  -malign-jumps=3
