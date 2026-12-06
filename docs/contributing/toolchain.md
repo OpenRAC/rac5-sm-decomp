@@ -113,6 +113,7 @@ Counts are accepted sources on 21 November 2026.
 | `gnu-ee-trial-call-range-order` | 1 level source, measured separately | the pinned chain with [`0021`](../../tools/compiler/patches/0021-rac5-local-call-range-order.patch) | `build_gnu_ee.sh gnu-ee-trial-call-range-order` |
 | `gnu-ee-trial-stride-split` | 1 level source, measured separately | the pinned chain with [`0022`](../../tools/compiler/patches/0022-rac5-stride-temporaries.patch) | `build_gnu_ee.sh gnu-ee-trial-stride-split` |
 | `gnu-ee-trial-counter-order` | 1 level source, 2 USA placements | the pinned chain with [`0023`](../../tools/compiler/patches/0023-rac5-counter-before-symbolic-read.patch) | `build_gnu_ee.sh gnu-ee-trial-counter-order` |
+| `gnu-ee-trial-indexed-bound` | 19 level sources, 20 USA placements | the pinned chain with [`0033`](../../tools/compiler/patches/0033-rac5-indexed-bound-order.patch) | `build_gnu_ee.sh gnu-ee-trial-indexed-bound` |
 | `gnu-ee-trial-callback-result` | 15 level sources, 15 USA placements | the pinned chain with [`0032`](../../tools/compiler/patches/0032-rac5-callback-result-preference.patch) | `build_gnu_ee.sh gnu-ee-trial-callback-result` |
 | `gnu-ee-trial-scaled-load-address` | 19 level source | the pinned chain with [`0030`](../../tools/compiler/patches/0030-rac5-scaled-load-address.patch) | `build_gnu_ee.sh gnu-ee-trial-scaled-load-address` |
 | `gnu-ee-trial-loop-cursor-first` | 1 level source | the pinned chain with [`0031`](../../tools/compiler/patches/0031-rac5-loop-cursor-allocation.patch) | `build_gnu_ee.sh gnu-ee-trial-loop-cursor-first` |

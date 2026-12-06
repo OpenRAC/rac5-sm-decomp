@@ -1742,6 +1742,31 @@
         "as": []
       }
     },
+    "gnu-ee-trial-indexed-bound": {
+      "id": "rac5-level-gnu-ee-trial-indexed-bound",
+      "provenance": "Pinned GNU EE source chain with 0033-rac5-indexed-bound-order.patch. Restores the observed order of a scaled index, static base and limit before an indexed comparison, using the address destination once the old temporary is dead. Reproduced with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0033-rac5-indexed-bound-order.patch",
+        "sha256_lf": "a216abac231b3ee824cfd50d54c9450adc3f0f903ef32259e58e0e2b5c9a809a"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "f075eece3a59d9622ce5d42553e36088d8875edacc245d4373f931fee2ff41c5"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-counter-order": {
       "id": "rac5-level-gnu-ee-trial-counter-order",
       "provenance": "Pinned GNU EE source chain with 0023-rac5-counter-before-symbolic-read.patch. Preserves a base-relative counter update before an adjacent named load in the same basic block. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment. Selected for the Metalis voice-list sweep.",

@@ -1,0 +1,96 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9210,6 +9210,83 @@
+    Do a final pass over the function, just before delayed branch
+    scheduling.  */
+ 
++/* Recover the original order of a local index, static base and limit before
++   an indexed comparison.  The old base temporary must be dead at the add.
++   The replacement register cannot be live in either independent operation.  */
++static rtx
++mips_ee_next_set (rtx *insn)
++{
++  *insn = next_nonnote_insn (*insn);
++  return *insn && GET_CODE (*insn) == INSN ? single_set (*insn) : 0;
++}
++
++static void
++mips_ee_order_indexed_bound (first)
++     rtx first;
++{
++  rtx low;
++  for (low = first; low; low = NEXT_INSN (low))
++    {
++      rtx l, s, a, i, m, c, shift, add, imm, load, cmp, dead;
++      rtx base, offset, result, limit, value;
++      if (GET_CODE (low) != INSN)
++        continue;
++      l = single_set (low);
++      if (!l || GET_CODE (SET_SRC (l)) != LO_SUM)
++        continue;
++      shift = low;
++      s = mips_ee_next_set (&shift);
++      if (!s || GET_CODE (SET_SRC (s)) != ASHIFT)
++        continue;
++      add = shift;
++      a = mips_ee_next_set (&add);
++      if (!a || GET_CODE (SET_SRC (a)) != PLUS)
++        continue;
++      imm = add;
++      i = mips_ee_next_set (&imm);
++      if (!i || GET_CODE (SET_SRC (i)) != CONST_INT)
++        continue;
++      load = imm;
++      m = mips_ee_next_set (&load);
++      if (!m || GET_CODE (SET_SRC (m)) != MEM)
++        continue;
++      cmp = load;
++      c = mips_ee_next_set (&cmp);
++      if (!c || GET_CODE (SET_SRC (c)) != LT)
++        continue;
++      base = SET_DEST (l);
++      offset = SET_DEST (s);
++      result = SET_DEST (a);
++      limit = SET_DEST (i);
++      value = SET_DEST (m);
++      if (GET_CODE (base) != REG || GET_CODE (offset) != REG
++          || GET_CODE (result) != REG || GET_CODE (limit) != REG
++          || GET_MODE (base) != SImode || GET_MODE (offset) != SImode
++          || GET_MODE (result) != SImode || GET_MODE (limit) != SImode
++          || !rtx_equal_p (XEXP (SET_SRC (a), 0), offset)
++          || !rtx_equal_p (XEXP (SET_SRC (a), 1), base)
++          || !rtx_equal_p (XEXP (SET_SRC (m), 0), result)
++          || !rtx_equal_p (XEXP (SET_SRC (c), 0), limit)
++          || !rtx_equal_p (XEXP (SET_SRC (c), 1), value))
++        continue;
++      dead = find_regno_note (add, REG_DEAD, REGNO (base));
++      if (!dead || rtx_equal_p (base, result)
++          || reg_mentioned_p (base, SET_SRC (s))
++          || reg_mentioned_p (offset, SET_SRC (l))
++          || reg_mentioned_p (result, PATTERN (shift))
++          || reg_mentioned_p (result, SET_SRC (l))
++          || rtx_equal_p (limit, result) || rtx_equal_p (limit, offset))
++        continue;
++      SET_DEST (l) = result;
++      XEXP (SET_SRC (a), 1) = result;
++      remove_note (add, dead);
++      INSN_CODE (low) = -1;
++      INSN_CODE (add) = -1;
++      reorder_insns (shift, shift, PREV_INSN (low));
++      reorder_insns (imm, imm, low);
++    }
++}
++
+ void
+ machine_dependent_reorg (first)
+      rtx first;
+@@ -9217,6 +9294,9 @@
+   int insns_len, max_internal_pool_size, pool_size, addr;
+   rtx insn;
+   struct constant *constants;
++
++  if (TARGET_MIPS5900)
++    mips_ee_order_indexed_bound (first);
+ 
+   /* ASTRA P54: no mips_r5900_lengthen_loops here; Ps2EeAs pads short
+      loops when it assembles them, and padding them twice is wrong.  */

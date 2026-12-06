@@ -5628,3 +5628,18 @@ for its loaded callback when that callback is used by the next
 indirect call. Ordinary register interference still determines
 whether it can be used. Twelve pinned control objects retain their
 SHA-256.
+
+
+### Effect slot fade clamp
+
+The [fade update](../../src/levels/01_pokitaru/LEVEL_01_0B5868.c) reproduces all 172 linked
+bytes at the twenty USA placements. It advances the timer, updates and
+clamps the level, and writes the selected output. One C implementation
+is shared across the original table bindings.
+
+The previous link differed in four words of the upper clamp. The
+scoped MIPS RTL reorganization keeps the scaled index first and
+materializes the static base into the address destination before the
+indexed comparison. It checks that the original base temporary is
+dead and that the independent limit register does not overlap the
+address operands. Twelve pinned control objects retain their SHA-256.
