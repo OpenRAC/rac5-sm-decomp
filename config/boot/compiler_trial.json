@@ -37,6 +37,7 @@
     "src/boot/CheckAddress.c",
     "src/boot/ClankTransExhaust_EmitParticles__FiUiP30ClankTransExhaust_JointStorageT2.c",
     "src/boot/ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage.c",
+    "src/boot/ClankTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/ClearStencil__Q34scee3Psp2GuUc.c",
     "src/boot/ColorFunc__Q34scee3Psp2GuQ44scee3Psp2Gu13ETestFunctionUiUi.c",
     "src/boot/ColorMaterial__Q34scee3Psp2GuUi.c",
@@ -266,6 +267,7 @@
     "src/boot/RENDEREFFECT_RestoreScreenEffectsState__Fv.c",
     "src/boot/RENDEREFFECT_SaveScreenEffectsState__Fv.c",
     "src/boot/RatchetShipExhaust_EmitParticles__FiUiUiP31RatchetShipExhaust_JointStoragef.c",
+    "src/boot/RatchetShipExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/ReleaseBufferCache__Fv.c",
     "src/boot/Reset__t5Queue2Z14tHUDPROMQ_NODEUi8.c",
     "src/boot/Reset__t5Stack2Z19tMEMCARD_STATE_NODEUi8.c",
@@ -352,6 +354,7 @@
     "src/boot/Signal__Q34scee3Psp2GuUs.c",
     "src/boot/SkyboardTransExhaust_EmitParticles__FiUiP33SkyboardTransExhaust_JointStorageT2.c",
     "src/boot/SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage.c",
+    "src/boot/SkyboardTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/SpiralSphere_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendMode.c",
     "src/boot/Spiral_CreateGroup__FP12Spiral_Groupi.c",
     "src/boot/Spiral_Stop__FP12Spiral_Group.c",
@@ -2263,5 +2266,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1169
+  "expected_objects": 1172
 }
