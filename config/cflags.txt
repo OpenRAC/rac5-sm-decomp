@@ -2012,3 +2012,5 @@ src/levels/08_dayni_moon/LEVEL_08_203390.c    -fno-schedule-insns
 
 # ASCII lowercase copy: keep the measured exit scheduling.
 src/levels/shared/FRONTEND_01C9C0.c    -fno-schedule-insns
+src/levels/frontend/FRONTEND_0187E8.c  -fexceptions
+src/levels/frontend/FRONTEND_018CA0.c  -fexceptions

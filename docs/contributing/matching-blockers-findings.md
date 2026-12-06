@@ -5903,3 +5903,9 @@ and returning `&dst[n]` with the first instruction scheduler disabled
 reproduces the exit using the pinned GNU EE compiler. All 21 USA
 placements link exactly with their `strlen` import. Existing callers
 now declare the pointer return type, with identical pinned objects.
+
+### Front-end menu choices and the C++ exception flag
+
+The [memory card menu state selection](../../src/levels/frontend/FRONTEND_0187E8.c) at 0x0187E8 and the [save-prompt choice](../../src/levels/frontend/FRONTEND_018CA0.c) at 0x018CA0 link exactly with the pinned profile and `-fexceptions`. Without the flag the status switch's default block, which has a single predecessor, is moved up behind the compare chain; retail ends the chain with an unconditional branch and keeps the default block last, before the epilogue. GCC 2.95's block merging at `-O2` skips that move when exceptions are enabled, and `FRONTEND.REL` is built from C++ (it carries the runtime's throw and rethrow routines, already listed with `-fexceptions` in `config/cflags.txt`). A single-entry block that retail reaches through a `b` and places later is the sign to try the flag on other front-end functions.
+
+In 0x018CA0 the two label choices are written as duplicated blocks with early returns; cross-jumping merges them back into retail's shared block. `func_0208A8` takes one argument and the status is unsigned.

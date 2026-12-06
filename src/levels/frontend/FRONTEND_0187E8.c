@@ -1,9 +1,4 @@
-/* USA FRONTEND.REL:0x0187E8, 348-byte C alternative (6 December 2026); no matching credit.
- * Memory card menu state selection: runs a check, then picks a menu state from the card status.
- * gnu-ee-trial profile, default assembler: 340/348 bytes, 27 differing words.
- * Declaring the leading check helper `int` and returning its result stops it from being cross-jumped with the default arm (the retained form has 29 differing words). Retail ends the status compare chain with an unconditional branch to the default block, which it places last before the epilogue; this compiler moves a default block with a single incoming jump up behind the chain.
- * Reopen with a construct that gives the default block a second incoming edge without the signed-compare instruction a signed switch value adds.
- */
+/* FRONTEND:0x0187E8, 348 bytes. Memory card menu state selection: runs a check, then picks a menu state from the card status. */
 struct S;
 
 extern unsigned int D_00030424;
