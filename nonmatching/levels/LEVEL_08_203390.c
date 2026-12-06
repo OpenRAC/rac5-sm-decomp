@@ -1,45 +1,48 @@
-/* USA LEVEL_08.REL:0x203390, 88-byte candidate (14 November 2026).
- * Measured pinned: 12 differing words; first difference at +0x0.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* Free-list initializer with 1 reviewed USA placement.
+ * Pinned GNU EE with -fno-schedule-insns links 88 bytes with
+ * nine differing words, first at +0x0C. Retry the preheader's
+ * header and stride register lifetimes.
  */
+
 typedef struct {
-    int first;
+    int first_offset;
     int stride;
-} Layout;
+} PoolLayout;
 
 typedef struct {
-    int tail;
-    char *head;
-} Header;
+    char unknown[0x14];
+    PoolLayout *layout;
+} PoolOwner;
 
 typedef struct {
-    char pad_00[0x14];
-    Layout *layout;
-} Owner;
+    int used;
+    unsigned char *head;
+} PoolHeader;
 
 typedef struct {
-    char pad_00[0x0C];
-    Header *hdr;
-    char pad_10[4];
+    char unknown0[0xC];
+    PoolHeader *header;
+    char unknown10[4];
     int count;
-} Pool;
+} PoolBlock;
 
-void func_203390(Owner *o, Pool *pool)
+void func_203390(PoolOwner *owner, PoolBlock *block)
 {
-    Layout *lay = o->layout;
-    Header *hdr = pool->hdr;
-    int stride = lay->stride;
-    char *base = (char *)hdr + lay->first;
-    char *end = stride * (pool->count - 1) + base;
-    char *p = base;
+    PoolLayout *layout = owner->layout;
+    int count = block->count - 1;
+    int first_offset = layout->first_offset;
+    PoolHeader *header = block->header;
+    int stride = layout->stride;
+    unsigned char *first = (unsigned char *)header + first_offset;
+    unsigned char *last = first + stride * count;
+    unsigned char *node = first;
 
-    while (p != end) {
-        char *next = p + stride;
-        *(char **)(p + 0x48) = next;
-        p = next;
+    while (node != last) {
+        unsigned char *next = node + stride;
+        *(unsigned char **)(node + 0x48) = next;
+        node = next;
     }
-    *(char **)(p + 0x48) = 0;
-    hdr->head = base;
-    hdr->tail = 0;
+    *(unsigned char **)(node + 0x48) = 0;
+    header->head = first;
+    header->used = 0;
 }

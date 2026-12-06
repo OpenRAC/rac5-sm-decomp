@@ -130,12 +130,6 @@ and the intervening arithmetic before choosing it. This produces an
 exact 172-byte linked body. Four independent Quodrona control objects
 keep their original hashes and three use call sites.
 
-The [matrix copy](../../nonmatching/levels/LEVEL_10_1A6C30.c) still has
-two words out of order. Its 188-byte source reflects the caller's
-separate stack destination. Disabling delay-slot filling retains the
-mismatch in the first common-row store and load. The alias-qualified and
-row-structured versions of the source were measured separately.
-
 #### Boot termination chain
 
 The two short exit wrappers end in direct transfers to their documented
@@ -5655,3 +5649,16 @@ materializes the static base into the address destination before the
 indexed comparison. It checks that the original base temporary is
 dead and that the independent limit register does not overlap the
 address operands. Twelve pinned control objects retain their SHA-256.
+
+
+#### Matrix copy at the branch join
+
+The [Quodrona matrix copy](../../src/levels/10_quodrona/LEVEL_10_1A6C30.c) reproduces 188 bytes
+at its single verified USA placement. The original caller passes the
+address of its stack destination. Qualifying the disjoint local pointers
+lets the compiler separate the destination and the source row.
+
+The opt-in floating-point join profile moves the first store ahead of the
+neighboring load only when the compiler proves that their memory does not
+alias. The load still precedes the store that consumes it. With potentially
+aliasing pointers, the original object and its instruction order are preserved.

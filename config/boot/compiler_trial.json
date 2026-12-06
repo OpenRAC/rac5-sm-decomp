@@ -2017,6 +2017,31 @@
         "path": "tools/compiler/patches/0017-rac5-sdk-loop-constants.patch",
         "sha256_lf": "5469d54209410d8e74d7ac3f490ea7fc16ecc80a9789a01ac20f42f29641c579"
       }
+    },
+    "gnu-ee-trial-fp-join-store": {
+      "id": "rac5-level-gnu-ee-trial-fp-join-store",
+      "provenance": "Pinned GNU EE sources with an alias-checked floating-point join store schedule. This route is measured for the Quodrona matrix copy with disjoint local pointers. Reproduced with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0034-rac5-fp-join-store.patch",
+        "sha256_lf": "fbf7e7820c77c1bfe58ab6a2722d594e5c039648569de6ccb1438c3cd0398ca6"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "9fc8f0424bcc1835238762520d8dd8a8b167c0dac67b9f1b83ddf61a0388d49e"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

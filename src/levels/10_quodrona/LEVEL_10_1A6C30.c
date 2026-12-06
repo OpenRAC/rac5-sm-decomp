@@ -40,9 +40,10 @@ void func_1A6C30(Obj *o, int first, float *dst)
         x = data->second.x[0];
     }
     {
-        float y = m->x[1];
-        dst[0] = x;
-        dst[1] = y;
+        float *__restrict__ out = dst;
+        const float *__restrict__ in = m->x;
+        out[0] = x;
+        out[1] = in[1];
     }
     dst[2] = m->x[2];
     dst[3] = m->x[3];

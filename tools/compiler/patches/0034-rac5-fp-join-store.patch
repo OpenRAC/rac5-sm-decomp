@@ -1,0 +1,61 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9174,0 +9175,54 @@
++/* At a join, an already computed first component can be stored before the
++   independent second component load.  Keep the original sequence if the
++   alias sets do not prove that the two accesses are disjoint.  */
++static void
++mips_ee_order_float_join (first)
++     rtx first;
++{
++  rtx label;
++  init_alias_analysis ();
++  for (label = first; label; label = NEXT_INSN (label))
++    {
++      rtx load, store, following, a, b, c, src, dst, next_dst;
++      if (GET_CODE (label) != CODE_LABEL)
++        continue;
++      load = next_nonnote_insn (label);
++      if (!load || GET_CODE (load) != INSN)
++        continue;
++      store = next_nonnote_insn (load);
++      if (!store || GET_CODE (store) != INSN)
++        continue;
++      following = next_nonnote_insn (store);
++      if (!following || GET_CODE (following) != INSN)
++        continue;
++      a = single_set (load);
++      b = single_set (store);
++      c = single_set (following);
++      if (!a || !b || !c || GET_CODE (SET_DEST (a)) != REG
++          || GET_MODE (SET_DEST (a)) != SFmode
++          || GET_CODE (SET_SRC (b)) != REG || GET_MODE (SET_SRC (b)) != SFmode
++          || !rtx_equal_p (SET_DEST (a), SET_SRC (c))
++          || reg_mentioned_p (SET_DEST (a), PATTERN (store)))
++        continue;
++      src = SET_SRC (a);
++      dst = SET_DEST (b);
++      next_dst = SET_DEST (c);
++      if (GET_CODE (src) != MEM || GET_MODE (src) != SFmode
++          || GET_CODE (dst) != MEM || GET_MODE (dst) != SFmode
++          || GET_CODE (next_dst) != MEM || GET_MODE (next_dst) != SFmode
++          || MEM_VOLATILE_P (src) || MEM_VOLATILE_P (dst)
++          || MEM_VOLATILE_P (next_dst)
++          || !MEM_ALIAS_SET (src) || !MEM_ALIAS_SET (dst)
++          || MEM_ALIAS_SET (src) == MEM_ALIAS_SET (dst))
++        continue;
++      if (GET_CODE (XEXP (next_dst, 0)) != PLUS
++          || !rtx_equal_p (XEXP (XEXP (next_dst, 0), 0), XEXP (dst, 0))
++          || GET_CODE (XEXP (XEXP (next_dst, 0), 1)) != CONST_INT
++          || INTVAL (XEXP (XEXP (next_dst, 0), 1)) != GET_MODE_SIZE (SFmode))
++        continue;
++      if (!true_dependence (dst, SFmode, src, rtx_varies_p))
++        reorder_insns (store, store, PREV_INSN (load));
++    }
++  end_alias_analysis ();
++}
++
+@@ -9181,0 +9236,3 @@
++
++  if (TARGET_MIPS5900)
++    mips_ee_order_float_join (first);

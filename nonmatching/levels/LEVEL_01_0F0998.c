@@ -1,48 +1,48 @@
-/* USA LEVEL_01.REL:0x0F0998, 88-byte candidate (14 November 2026).
- * Measured pinned: 12 differing words; first difference at 0x0.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* Free-list initializer with 98 reviewed USA placements.
+ * Pinned GNU EE with -fno-schedule-insns links 88 bytes with
+ * nine differing words, first at +0x0C. Retry the preheader's
+ * header and stride register lifetimes.
  */
-typedef struct Layout {
-    int header;
+
+typedef struct {
+    int first_offset;
     int stride;
-} Layout;
+} PoolLayout;
 
-typedef struct Pool {
-    char pad0[0x14];
-    Layout *layout;
-} Pool;
+typedef struct {
+    char unknown[0x14];
+    PoolLayout *layout;
+} PoolOwner;
 
-typedef struct Chunk {
+typedef struct {
     int used;
-    char *free;
-} Chunk;
+    unsigned char *head;
+} PoolHeader;
 
-typedef struct Block {
-    char pad0[0xC];
-    Chunk *chunk;
-    char pad10[4];
+typedef struct {
+    char unknown0[0xC];
+    PoolHeader *header;
+    char unknown10[4];
     int count;
-} Block;
+} PoolBlock;
 
-void func_0F0998(Pool *pool, Block *blk)
+void func_0F0998(PoolOwner *owner, PoolBlock *block)
 {
-    Layout *l;
-    Chunk *c;
-    int stride;
-    char *first;
-    char *last;
-    char *p;
+    PoolLayout *layout = owner->layout;
+    int count = block->count - 1;
+    int first_offset = layout->first_offset;
+    PoolHeader *header = block->header;
+    int stride = layout->stride;
+    unsigned char *first = (unsigned char *)header + first_offset;
+    unsigned char *last = first + stride * count;
+    unsigned char *node = first;
 
-    l = pool->layout;
-    c = blk->chunk;
-    stride = l->stride;
-    first = (char *)c + l->header;
-    last = first + stride * (blk->count - 1);
-    for (p = first; p != last; p += stride) {
-        *(char **)p = p + stride;
+    while (node != last) {
+        unsigned char *next = node + stride;
+        *(unsigned char **)node = next;
+        node = next;
     }
-    *(char **)p = 0;
-    c->free = first;
-    c->used = 0;
+    *(unsigned char **)node = 0;
+    header->head = first;
+    header->used = 0;
 }
