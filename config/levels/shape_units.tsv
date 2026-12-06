@@ -2339,7 +2339,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 08_dayni_moon	LEVEL_08_202F80	function	324	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_202F80.c		
 08_dayni_moon	LEVEL_08_2030C8	function	520	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_2032D0	function	192	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_2032D0.c		
-08_dayni_moon	LEVEL_08_203390	function	88	1	0	1	0	1			
+08_dayni_moon	LEVEL_08_203390	function	88	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_203390.c		
 08_dayni_moon	LEVEL_08_2033E8	function	48	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_2033E8.c		
 08_dayni_moon	LEVEL_08_203470	function	120	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_203470.c		
 08_dayni_moon	LEVEL_08_2034E8	function	880	1	0	1	0	1			
@@ -7268,7 +7268,7 @@ shared	LEVEL_01_0F0328	function	104	13	13	13	13	19	src/levels/01_pokitaru/LEVEL_
 shared	LEVEL_01_0F0390	function	156	1	1	1	1	13	src/levels/01_pokitaru/LEVEL_01_0F0390.c		
 shared	LEVEL_01_0F04C8	function	1160	1	0	1	0	12			
 shared	LEVEL_01_0F0980	function	12	1	1	1	1	13	src/levels/shared/LEVEL_01_0F0980.c		
-shared	LEVEL_01_0F0998	function	88	13	0	13	0	19			
+shared	LEVEL_01_0F0998	function	88	13	13	13	13	19	src/levels/shared/LEVEL_01_0F0998.c		
 shared	LEVEL_01_0F09F0	function	48	13	13	13	13	19	src/levels/shared/LEVEL_01_0F09F0.c		
 shared	LEVEL_01_0F0CF0	function	32796	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0F0CF0.c		
 shared	LEVEL_01_0F8D30	fragment	416	1	0	0	0	17			

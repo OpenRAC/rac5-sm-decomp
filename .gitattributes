@@ -30,3 +30,4 @@ tools/compiler/patches/0031-rac5-loop-cursor-allocation.patch whitespace=-blank-
 tools/compiler/patches/0032-rac5-callback-result-preference.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
 tools/compiler/patches/0033-rac5-indexed-bound-order.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
 tools/compiler/patches/0041-rac5-indexed-call-result.patch whitespace=-blank-at-eol,-space-before-tab
+tools/compiler/patches/0042-rac5-affine-preheader.patch whitespace=-blank-at-eol,-space-before-tab
