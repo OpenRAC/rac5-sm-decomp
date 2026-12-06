@@ -1,8 +1,3 @@
-/* USA LEVEL_22.REL:0x115E18, 68-byte candidate (14 November 2026).
- * Measured pinned: 12 differing words; first difference at 0.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
 typedef struct Link {
     struct Link *next;
     char pad_04[0x10];
@@ -13,6 +8,11 @@ typedef struct Node {
     char pad_00[0x74];
     Link link;
 } Node;
+
+static __inline__ unsigned char IsLinked(Link *link)
+{
+    return link->prev != 0;
+}
 
 static __inline__ void Unlink(Link *link)
 {
@@ -30,6 +30,6 @@ void func_115E18(char *object)
 {
     Node *node = *(Node **)(object + 0x58);
 
-    if (node->link.prev != 0)
+    if (IsLinked(&node->link))
         Unlink(&node->link);
 }

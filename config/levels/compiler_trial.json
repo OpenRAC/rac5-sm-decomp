@@ -279,7 +279,11 @@
         "src/levels/15_giant_clank_metalis/LEVEL_21_0A5768.c",
         "src/levels/22_skyboard_kalidon/LEVEL_22_0B35D0.c",
         "src/levels/23_skyboard_challax/LEVEL_23_0BBEC0.c",
-        "src/levels/24_treehouse/LEVEL_24_0BE9E8.c"
+        "src/levels/24_treehouse/LEVEL_24_0BE9E8.c",
+        "src/levels/16_multiplayer_01/LEVEL_16_14B018.c",
+        "src/levels/17_multiplayer_02/LEVEL_17_1440F0.c",
+        "src/levels/18_multiplayer_03/LEVEL_18_149790.c",
+        "src/levels/19_multiplayer_04/LEVEL_19_145380.c"
       ],
       "tools": {
         "assembler": "as",

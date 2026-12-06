@@ -5707,3 +5707,17 @@ The [Dreamtime callback](../../src/levels/07_dreamtime/LEVEL_07_1B7500.c) reuses
 for the first four links and retains the original integer loop count.
 Its checked link updates reproduce all 192 bytes at the original
 pointer-backed USA placement.
+
+
+### USA list unlink and render mode callbacks
+
+The [list callback](../../src/levels/shared/LEVEL_22_115E18.c) keeps the two null tests
+of the previous link. The unsigned-byte return type of the inlined
+linked-state test reproduces the decision sequence with the pinned GNU
+compiler and assembler at both 68-byte placements.
+
+The [draw mode callback](../../src/levels/16_multiplayer_01/LEVEL_16_14B018.c) shares one C body
+across four multiplayer placements, with local bindings for the mode
+index. Its prototype agrees with all nine direct call sites. The pinned
+GNU compiler with `-fno-expensive-optimizations` and the qualified
+`r5900-mfc1` assembler reproduce all 196 bytes at each placement.
