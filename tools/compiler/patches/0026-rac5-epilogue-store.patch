@@ -1,0 +1,67 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9210,6 +9210,54 @@
+    Do a final pass over the function, just before delayed branch
+    scheduling.  */
+ 
++/* Schedule only the return-address restore before a final store when
++   the adjacent callee-save restore has to stay after its last user.
++   The epilogue save slot is marked unchanging by the frame expander.  */
++static void
++mips_ee_schedule_final_store (insns)
++     rtx insns;
++{
++  rtx note;
++  for (note = insns; note; note = NEXT_INSN (note))
++    {
++      rtx store, saved, ret, mem, addr, saved_set, ret_set, written;
++      if (GET_CODE (note) != NOTE || NOTE_LINE_NUMBER (note) != NOTE_INSN_EPILOGUE_BEG)
++        continue;
++      store = prev_nonnote_insn (note);
++      saved = next_nonnote_insn (note);
++      if (!store || !saved || GET_CODE (store) != INSN || GET_CODE (saved) != INSN)
++        continue;
++      ret = next_nonnote_insn (saved);
++      if (!ret || GET_CODE (ret) != INSN)
++        continue;
++      written = single_set (store);
++      saved_set = single_set (saved);
++      ret_set = single_set (ret);
++      if (!written || !saved_set || !ret_set
++          || GET_CODE (SET_DEST (written)) != MEM
++          || GET_MODE (SET_DEST (written)) != SImode
++          || MEM_VOLATILE_P (SET_DEST (written))
++          || GET_CODE (SET_SRC (written)) != REG
++          || GET_CODE (SET_DEST (saved_set)) != REG || GET_CODE (SET_DEST (ret_set)) != REG)
++        continue;
++      if (REGNO (SET_DEST (ret_set)) != GP_REG_FIRST + 31
++          || REGNO (SET_SRC (written)) == GP_REG_FIRST + 31
++          || GET_CODE (XEXP (SET_DEST (written), 0)) != REG
++          || REGNO (XEXP (SET_DEST (written), 0)) != REGNO (SET_DEST (saved_set)))
++        continue;
++      mem = SET_SRC (ret_set);
++      if (GET_CODE (mem) != MEM || !RTX_UNCHANGING_P (mem) || MEM_VOLATILE_P (mem))
++        continue;
++      addr = XEXP (mem, 0);
++      if (GET_CODE (addr) != PLUS || GET_CODE (XEXP (addr, 0)) != REG
++          || REGNO (XEXP (addr, 0)) != STACK_POINTER_REGNUM
++          || GET_CODE (XEXP (addr, 1)) != CONST_INT)
++        continue;
++      reorder_insns (ret, ret, PREV_INSN (store));
++      return;
++    }
++}
++
+ void
+ machine_dependent_reorg (first)
+      rtx first;
+@@ -9217,6 +9265,9 @@
+   int insns_len, max_internal_pool_size, pool_size, addr;
+   rtx insn;
+   struct constant *constants;
++
++  if (TARGET_MIPS5900)
++    mips_ee_schedule_final_store (first);
+ 
+   /* ASTRA P54: no mips_r5900_lengthen_loops here; Ps2EeAs pads short
+      loops when it assembles them, and padding them twice is wrong.  */

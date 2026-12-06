@@ -5517,3 +5517,19 @@ After register allocation, the scoped scheduler gives a ready store at
 the base address preference over the ready adjacent store in the same
 block. Existing dependence and issue checks still apply. Twelve control
 objects keep their SHA-256.
+
+
+### Effect slot update epilogue
+
+The [effect slot update](../../src/levels/01_pokitaru/LEVEL_01_0B7FA8.c) reproduces 108 linked
+bytes at each of its 20 USA placements. It refreshes the slot, evaluates
+the original threshold in states 3 and 5, and commits the pending state.
+The implementation is shared. Each binding uses its original table and
+local call, and the local callees share the same measured entry shape.
+
+The first compiler trace held the final field store in the block before
+the epilogue. After common-return folding, the scoped MIPS route moves
+the restore of the saved return address ahead of that store in RTL.
+The save slot is marked unchanging, and the register used for the store
+address is still restored after its last use.
+Twelve pinned control objects retain their SHA-256.

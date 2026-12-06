@@ -21,3 +21,4 @@ tools/compiler/patches/0022-rac5-stride-temporaries.patch whitespace=-blank-at-e
 tools/compiler/patches/0023-rac5-counter-before-symbolic-read.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0024-rac5-callback-load.patch whitespace=-blank-at-eol,-space-before-tab
 tools/compiler/patches/0025-rac5-fp-store-base.patch whitespace=-blank-at-eol,-space-before-tab
+tools/compiler/patches/0026-rac5-epilogue-store.patch whitespace=-blank-at-eol,-space-before-tab
