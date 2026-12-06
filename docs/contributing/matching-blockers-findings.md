@@ -5250,3 +5250,19 @@ links 108 bytes with eight differing words. The retained
 [part-render loop](../../nonmatching/levels/LEVEL_08_1B3148.c)
 links 128 of 136 bytes with 24 differing words. Their source notes
 record the remaining scheduling and loop differences.
+
+
+### Callbacks verified by their consumers
+
+The [packed-entry comparator](../../src/levels/01_pokitaru/LEVEL_01_01C5D0.c) is passed in the
+comparison argument of the named qsort import. Its isolated links
+preserve the copies of the two packed entries and the float comparison.
+
+The [ratio callback](../../src/levels/01_pokitaru/LEVEL_01_1621A8.c) reaches a callback field
+through the module-local registration helper. It uses the already
+qualified GNU EE trial profile. The [pending player test](../../src/levels/16_multiplayer_01/LEVEL_16_16A660.c)
+and [player or volume test](../../src/levels/16_multiplayer_01/LEVEL_16_17DB70.c) install separate
+callbacks and retain their respective predicates and local call bindings.
+
+The retained [actor predicate callback](../../nonmatching/levels/LEVEL_17_14F0C0.c)
+links all 76 bytes with five differing words around the shared return.

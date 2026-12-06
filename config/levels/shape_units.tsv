@@ -3843,7 +3843,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_16A5EC	function	32	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_16A60C	function	12	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_16A618	fragment	68	1	0	0	0	1			
-16_multiplayer_01	LEVEL_16_16A660	function	104	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_16A660	function	104	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_16A660.c		
 16_multiplayer_01	LEVEL_16_16A6C8	function	88	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_16A6C8.c		
 16_multiplayer_01	LEVEL_16_16EFC8	function	600	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_16F220	function	92	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_16F220.c		
@@ -3887,7 +3887,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 16_multiplayer_01	LEVEL_16_17CBF8	function	612	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_17D9A0	function	288	1	0	1	0	1			
 16_multiplayer_01	LEVEL_16_17DAC8	function	164	1	0	1	0	1			
-16_multiplayer_01	LEVEL_16_17DB70	function	136	1	0	1	0	1			
+16_multiplayer_01	LEVEL_16_17DB70	function	136	1	1	1	1	1	src/levels/16_multiplayer_01/LEVEL_16_17DB70.c		
 16_multiplayer_01	LEVEL_16_17DD68	function	2660	1	0	1	0	1			
 16_multiplayer_01	alignment_padding	padding	10168	1	0	0	0	1			
 16_multiplayer_01	code_without_function_bounds	unbounded	72	1	0	0	0	1			
@@ -5471,7 +5471,7 @@ shared	LEVEL_01_01C040	function	168	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_01C0E8	function	328	1	1	1	1	19	src/levels/shared/LEVEL_01_01C0E8.c		
 shared	LEVEL_01_01C230	function	440	1	0	1	0	16			
 shared	LEVEL_01_01C3E8	function	488	1	0	1	0	19			
-shared	LEVEL_01_01C5D0	function	88	1	0	1	0	12			
+shared	LEVEL_01_01C5D0	function	88	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_01C5D0.c		
 shared	LEVEL_01_01C628	function	492	1	0	1	0	12			
 shared	LEVEL_01_01C818	function	428	1	0	1	0	12			
 shared	LEVEL_01_01C9C8	function	424	1	0	1	0	12			
@@ -7970,7 +7970,7 @@ shared	LEVEL_01_160858	function	6160	2	0	2	0	14
 shared	LEVEL_01_162088	fragment	20	1	0	0	0	16			
 shared	LEVEL_01_1620A0	function	220	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_1620A0.c		
 shared	LEVEL_01_162180	function	36	1	1	1	1	16	src/levels/shared/LEVEL_01_162180.c		
-shared	LEVEL_01_1621A8	function	96	1	0	1	0	16			
+shared	LEVEL_01_1621A8	function	96	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_1621A8.c		
 shared	LEVEL_01_162208	function	1544	1	0	1	0	12			
 shared	LEVEL_01_162810	function	104	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_162810.c		
 shared	LEVEL_01_162878	function	236	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_162878.c		
