@@ -5215,3 +5215,17 @@ links 152 of 156 bytes with nine differing words. The
 [particle effect caller](../../nonmatching/levels/LEVEL_01_1044A0.c)
 links 152 of 164 bytes with 31 differing words. Both sources record the
 remaining instruction differences.
+
+
+### Actor callback found through a branch
+
+The [actor condition callback](../../src/levels/08_dayni_moon/LEVEL_08_1AC008.c) has a relocated
+entry address that remains live across the branch to its registration
+store. Its 68-byte standalone body tests the original condition and
+dispatches the actor's embedded state address unchanged.
+
+The retained [particle spin callback](../../nonmatching/levels/LEVEL_01_104238.c)
+preserves both named rand calls and the linked update relay. The GNU EE
+trial reproduces 192 of the 200 bytes with 31 differing words. The
+remaining work concerns float constant lifetimes across the rand calls
+and the placement of the signed remainder.
