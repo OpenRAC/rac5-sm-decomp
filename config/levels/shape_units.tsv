@@ -3115,7 +3115,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_0F5FD0	function	72	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F5FD0.c		MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F6018	fragment	40	1	1	0	0	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F5FD0.c		MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F6040	function	72	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F6040.c		MOBYS/GCS/GCS.cpp
-15_giant_clank_metalis	LEVEL_15_0F6088	function	76	1	0	1	0	1			MOBYS/GCS/GCS.cpp
+15_giant_clank_metalis	LEVEL_15_0F6088	function	76	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F6088.c		MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F60D8	function	72	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F60D8.c		MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F6120	function	420	1	0	1	0	1			MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F62C8	function	172	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F62C8.c		MOBYS/GCS/GCS.cpp

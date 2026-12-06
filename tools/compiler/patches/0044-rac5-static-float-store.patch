@@ -1,0 +1,171 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,159 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+ 
++static rtx
++ee_static_store_set (insn)
++     rtx insn;
++{
++  if (insn && GET_CODE (insn) == INSN && GET_CODE (PATTERN (insn)) == SET)
++    return PATTERN (insn);
++  return 0;
++}
++
++/* Keep the static base ready before loading the independent floating value
++   and postpone the first call argument until after the store.  The stack
++   save and the address addition have no register or memory dependency.  */
++static void
++mips_ee_prefer_static_float_store (first)
++     rtx first;
++{
++  rtx insn;
++
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx low, base, low_addr, page, value, frame, sum, early_arg, store;
++      rtx page_set, value_set, frame_set, sum_set, arg_set, store_set, addr;
++      rtx cursor, call, high_insn, high_set, restore, restore_set;
++      rtx clear, clear_set, clear_addr, death, scratch;
++
++      low = ee_static_store_set (insn);
++      if (!low || GET_CODE (SET_DEST (low)) != REG
++          || GET_CODE (SET_SRC (low)) != LO_SUM)
++        continue;
++      base = SET_DEST (low);
++      low_addr = SET_SRC (low);
++      if (!rtx_equal_p (XEXP (low_addr, 0), base)
++          || GET_CODE (XEXP (low_addr, 1)) != SYMBOL_REF)
++        continue;
++
++      value = prev_nonnote_insn (insn);
++      page = value ? prev_nonnote_insn (value) : 0;
++      frame = next_nonnote_insn (insn);
++      sum = frame ? next_nonnote_insn (frame) : 0;
++      early_arg = sum ? next_nonnote_insn (sum) : 0;
++      store = early_arg ? next_nonnote_insn (early_arg) : 0;
++      page_set = ee_static_store_set (page);
++      value_set = ee_static_store_set (value);
++      frame_set = ee_static_store_set (frame);
++      sum_set = ee_static_store_set (sum);
++      arg_set = ee_static_store_set (early_arg);
++      store_set = ee_static_store_set (store);
++      if (!page_set || !value_set || !frame_set || !sum_set || !arg_set || !store_set)
++        continue;
++
++      if (GET_CODE (SET_DEST (page_set)) != REG
++          || GET_CODE (SET_SRC (page_set)) != CONST_INT
++          || INTVAL (SET_SRC (page_set)) <= 65535
++          || (INTVAL (SET_SRC (page_set)) & 65535) != 0
++          || GET_CODE (SET_DEST (value_set)) != REG
++          || GET_MODE (SET_DEST (value_set)) != SFmode
++          || GET_CODE (SET_SRC (value_set)) != CONST_DOUBLE
++          || reg_overlap_mentioned_p (base, page_set)
++          || reg_overlap_mentioned_p (base, value_set)
++          || GET_CODE (SET_DEST (frame_set)) != MEM
++          || !rtx_equal_p (SET_SRC (frame_set), gen_rtx (REG, DImode, GP_REG_LAST))
++          || reg_overlap_mentioned_p (base, frame_set)
++          || reg_overlap_mentioned_p (SET_DEST (page_set), frame_set)
++          || !rtx_equal_p (SET_DEST (sum_set), base)
++          || GET_CODE (SET_SRC (sum_set)) != PLUS
++          || !rtx_equal_p (XEXP (SET_SRC (sum_set), 0), base)
++          || !rtx_equal_p (XEXP (SET_SRC (sum_set), 1), SET_DEST (page_set)))
++        continue;
++
++      if (GET_CODE (SET_DEST (arg_set)) != REG
++          || GET_CODE (SET_SRC (arg_set)) != HIGH
++          || GET_CODE (SET_DEST (store_set)) != MEM
++          || MEM_VOLATILE_P (SET_DEST (store_set))
++          || !rtx_equal_p (SET_SRC (store_set), SET_DEST (value_set))
++          || reg_overlap_mentioned_p (SET_DEST (arg_set), store_set))
++        continue;
++
++      addr = XEXP (SET_DEST (store_set), 0);
++      if (GET_CODE (addr) != PLUS || !rtx_equal_p (base, XEXP (addr, 0))
++          || GET_CODE (XEXP (addr, 1)) != CONST_INT)
++        continue;
++      reorder_insns (insn, insn, PREV_INSN (page));
++      reorder_insns (sum, sum, PREV_INSN (frame));
++      reorder_insns (early_arg, early_arg, store);
++
++      /* A void call leaves the result register free.  Use the other
++         scratch register for a terminal static byte clear.  */
++      cursor = next_nonnote_insn (early_arg);
++      if (!cursor)
++        continue;
++      cursor = next_nonnote_insn (cursor);
++      if (!cursor || !(cursor = next_nonnote_insn (cursor))
++          || GET_CODE (cursor) != INSN || GET_CODE (PATTERN (cursor)) != SEQUENCE)
++        continue;
++      call = XVECEXP (PATTERN (cursor), 0, 0);
++      if (GET_CODE (call) != CALL_INSN || GET_CODE (PATTERN (call)) != PARALLEL
++          || XVECLEN (PATTERN (call), 0) != 2
++          || GET_CODE (XVECEXP (PATTERN (call), 0, 0)) != CALL
++          || GET_CODE (XVECEXP (PATTERN (call), 0, 1)) != CLOBBER)
++        continue;
++
++      high_insn = next_nonnote_insn (cursor);
++      restore = high_insn ? next_nonnote_insn (high_insn) : 0;
++      clear = restore ? next_nonnote_insn (restore) : 0;
++      high_set = ee_static_store_set (high_insn);
++      restore_set = ee_static_store_set (restore);
++      clear_set = ee_static_store_set (clear);
++      if (!high_set || !restore_set || !clear_set
++          || !rtx_equal_p (SET_DEST (high_set), gen_rtx (REG, SImode, GP_RETURN))
++          || GET_CODE (SET_SRC (high_set)) != HIGH
++          || !rtx_equal_p (SET_DEST (restore_set), gen_rtx (REG, DImode, GP_REG_LAST))
++          || GET_CODE (SET_SRC (restore_set)) != MEM
++          || GET_CODE (SET_DEST (clear_set)) != MEM
++          || GET_MODE (SET_DEST (clear_set)) != QImode
++          || MEM_VOLATILE_P (SET_DEST (clear_set))
++          || SET_SRC (clear_set) != const0_rtx)
++        continue;
++
++      clear_addr = XEXP (SET_DEST (clear_set), 0);
++      if (GET_CODE (clear_addr) != LO_SUM
++          || !rtx_equal_p (SET_DEST (high_set), XEXP (clear_addr, 0))
++          || !rtx_equal_p (XEXP (SET_SRC (high_set), 0), XEXP (clear_addr, 1)))
++        continue;
++      scratch = gen_rtx (REG, SImode, GP_RETURN + 1);
++      if (reg_overlap_mentioned_p (scratch, restore_set))
++        continue;
++      cursor = next_nonnote_insn (clear);
++      if (!cursor || GET_CODE (cursor) != INSN || GET_CODE (PATTERN (cursor)) != UNSPEC_VOLATILE)
++        continue;
++      cursor = next_nonnote_insn (cursor);
++      if (!cursor || GET_CODE (cursor) != INSN || GET_CODE (PATTERN (cursor)) != SEQUENCE)
++        continue;
++      call = XVECEXP (PATTERN (cursor), 0, 0);
++      if (GET_CODE (call) != JUMP_INSN || GET_CODE (PATTERN (call)) != PARALLEL
++          || XVECLEN (PATTERN (call), 0) != 2
++          || GET_CODE (XVECEXP (PATTERN (call), 0, 1)) != RETURN)
++        continue;
++      if (reg_overlap_mentioned_p (scratch, PATTERN (cursor)))
++        continue;
++      death = find_regno_note (clear, REG_DEAD, GP_RETURN);
++      if (!death)
++        continue;
++
++      validate_change (high_insn, &SET_DEST (high_set), scratch, 1);
++      validate_change (clear, &XEXP (clear_addr, 0), scratch, 1);
++      if (!apply_change_group ())
++        continue;
++      remove_note (clear, death);
++      REG_NOTES (clear) = gen_rtx (EXPR_LIST, REG_DEAD, scratch, REG_NOTES (clear));
++    }
++}
++
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9160,8 @@
+ 
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_static_float_store (first);
+ 
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;
