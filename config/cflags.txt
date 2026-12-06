@@ -2012,3 +2012,24 @@ src/levels/08_dayni_moon/LEVEL_08_203390.c    -fno-schedule-insns
 
 # ASCII lowercase copy: keep the measured exit scheduling.
 src/levels/shared/FRONTEND_01C9C0.c    -fno-schedule-insns
+
+# Sequence item callback: keep the measured first scheduler setting.
+src/levels/01_pokitaru/LEVEL_01_039AC8.c    -fno-schedule-insns
+src/levels/02_rykan_v/LEVEL_02_03E510.c    -fno-schedule-insns
+src/levels/03_kalidon/LEVEL_03_037D08.c    -fno-schedule-insns
+src/levels/04_metalis/LEVEL_04_03B110.c    -fno-schedule-insns
+src/levels/05_medical_outpost/LEVEL_05_0377D8.c    -fno-schedule-insns
+src/levels/06_challax/LEVEL_06_036518.c    -fno-schedule-insns
+src/levels/07_dreamtime/LEVEL_07_039FF8.c    -fno-schedule-insns
+src/levels/08_dayni_moon/LEVEL_08_03EB98.c    -fno-schedule-insns
+src/levels/09_inside_clank/LEVEL_09_0362D0.c    -fno-schedule-insns
+src/levels/10_quodrona/LEVEL_10_038478.c    -fno-schedule-insns
+src/levels/15_giant_clank_metalis/LEVEL_15_02E390.c    -fno-schedule-insns
+src/levels/16_multiplayer_01/LEVEL_16_035E38.c    -fno-schedule-insns
+src/levels/17_multiplayer_02/LEVEL_17_035780.c    -fno-schedule-insns
+src/levels/18_multiplayer_03/LEVEL_18_034708.c    -fno-schedule-insns
+src/levels/19_multiplayer_04/LEVEL_19_0351C8.c    -fno-schedule-insns
+src/levels/20_multiplayer_lobby/LEVEL_20_030220.c    -fno-schedule-insns
+src/levels/22_skyboard_kalidon/LEVEL_22_02FA18.c    -fno-schedule-insns
+src/levels/23_skyboard_challax/LEVEL_23_032FF8.c    -fno-schedule-insns
+src/levels/24_treehouse/LEVEL_24_032BC0.c    -fno-schedule-insns

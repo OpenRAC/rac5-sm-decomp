@@ -1,0 +1,164 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,152 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+ 
++/* Prefer the byte index's register for the table base once the
++   constant stride has been used.  The product then lives in the
++   stride register until the indexed pointer is formed.  */
++static void
++mips_ee_prefer_scaled_table_base (first)
++     rtx first;
++{
++  rtx mul;
++
++  if (flag_schedule_insns)
++    return;
++
++  for (mul = first; mul; mul = NEXT_INSN (mul))
++    {
++      rtx op, expr, index, stride, scan, index_insn = 0, stride_insn = 0;
++      rtx index_set = 0, stride_set = 0, table, sum = 0, plus, load = 0;
++      rtx table_set = 0, old_stride_dead, old_table_dead;
++      int i;
++
++      if (GET_CODE (mul) != INSN || !(op = single_set (mul))
++          || GET_CODE (SET_SRC (op)) != MULT
++          || GET_MODE (SET_SRC (op)) != SImode)
++        continue;
++      {
++        rtx pattern = PATTERN (mul);
++        if (GET_CODE (pattern) != PARALLEL || XVECLEN (pattern, 0) != 4
++            || XVECEXP (pattern, 0, 0) != op)
++          continue;
++        for (i = 1; i < 4; i++)
++          {
++            rtx effect = XVECEXP (pattern, 0, i);
++            if (GET_CODE (effect) != CLOBBER || GET_CODE (XEXP (effect, 0)) != REG
++                || REGNO (XEXP (effect, 0)) < 32)
++              break;
++          }
++        if (i != 4)
++          continue;
++      }
++      expr = SET_SRC (op);
++      index = XEXP (expr, 0);
++      stride = XEXP (expr, 1);
++      if (GET_CODE (index) != REG || GET_CODE (stride) != REG
++          || REGNO (index) >= 32 || REGNO (stride) >= 32
++          || rtx_equal_p (index, stride)
++          || !rtx_equal_p (SET_DEST (op), index))
++        continue;
++      old_stride_dead = find_regno_note (mul, REG_DEAD, REGNO (stride));
++      if (!old_stride_dead)
++        continue;
++
++      scan = prev_nonnote_insn (mul);
++      for (i = 0; i < 6 && scan; i++, scan = prev_nonnote_insn (scan))
++        {
++          rtx set;
++          if (GET_CODE (scan) != INSN || GET_CODE (PATTERN (scan)) != SET
++              || !(set = single_set (scan)))
++            break;
++          if (!index_insn && rtx_equal_p (SET_DEST (set), index)
++              && GET_CODE (SET_SRC (set)) == ZERO_EXTEND
++              && GET_CODE (XEXP (SET_SRC (set), 0)) == MEM
++              && GET_MODE (XEXP (SET_SRC (set), 0)) == QImode
++              && !reg_overlap_mentioned_p (index, SET_SRC (set))
++              && !reg_overlap_mentioned_p (stride, SET_SRC (set)))
++            {
++              index_insn = scan;
++              index_set = set;
++            }
++          else if (!stride_insn && rtx_equal_p (SET_DEST (set), stride)
++                   && GET_CODE (SET_SRC (set)) == CONST_INT
++                   && INTVAL (SET_SRC (set)) > 0)
++            {
++              stride_insn = scan;
++              stride_set = set;
++            }
++          else if (reg_overlap_mentioned_p (index, PATTERN (scan))
++                   || reg_overlap_mentioned_p (stride, PATTERN (scan)))
++            break;
++          if (index_insn && stride_insn)
++            break;
++        }
++      if (!index_insn || !stride_insn)
++        continue;
++
++      for (scan = next_nonnote_insn (mul), i = 0; i < 6 && scan;
++           i++, scan = next_nonnote_insn (scan))
++        {
++          rtx set;
++          if (GET_CODE (scan) != INSN || GET_CODE (PATTERN (scan)) != SET
++              || !(set = single_set (scan)))
++            break;
++          if (rtx_equal_p (SET_DEST (set), index)
++              && GET_CODE (SET_SRC (set)) == PLUS
++              && rtx_equal_p (XEXP (SET_SRC (set), 0), index))
++            {
++              sum = scan;
++              plus = SET_SRC (set);
++              break;
++            }
++          if (reg_overlap_mentioned_p (index, PATTERN (scan))
++              || reg_overlap_mentioned_p (stride, PATTERN (scan)))
++            break;
++        }
++      if (!sum)
++        continue;
++      table = XEXP (plus, 1);
++      if (GET_CODE (table) != REG || rtx_equal_p (table, index)
++          || rtx_equal_p (table, stride) || REGNO (table) >= 32)
++        continue;
++      old_table_dead = find_regno_note (sum, REG_DEAD, REGNO (table));
++      if (!old_table_dead)
++        continue;
++      for (scan = prev_nonnote_insn (sum); scan != mul; scan = prev_nonnote_insn (scan))
++        {
++          rtx set = single_set (scan);
++          if (rtx_equal_p (SET_DEST (set), table) && GET_CODE (SET_SRC (set)) == MEM
++              && GET_MODE (SET_SRC (set)) == SImode
++              && !reg_overlap_mentioned_p (table, SET_SRC (set)))
++            {
++              table_set = set;
++              load = scan;
++              break;
++            }
++          if (reg_overlap_mentioned_p (table, PATTERN (scan)))
++            break;
++        }
++      if (!load)
++        continue;
++
++      validate_change (stride_insn, &SET_DEST (stride_set), index, 1);
++      validate_change (index_insn, &SET_DEST (index_set), stride, 1);
++      validate_change (mul, &SET_DEST (op), stride, 1);
++      validate_change (mul, &XEXP (expr, 0), stride, 1);
++      validate_change (mul, &XEXP (expr, 1), index, 1);
++      validate_change (load, &SET_DEST (table_set), index, 1);
++      validate_change (sum, &XEXP (plus, 1), stride, 1);
++      if (!apply_change_group ())
++        continue;
++
++      remove_note (mul, old_stride_dead);
++      REG_NOTES (mul) = gen_rtx (EXPR_LIST, REG_DEAD, index, REG_NOTES (mul));
++      remove_note (sum, old_table_dead);
++      REG_NOTES (sum) = gen_rtx (EXPR_LIST, REG_DEAD, stride, REG_NOTES (sum));
++    }
++}
++
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9153,8 @@
+ 
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_scaled_table_base (first);
+ 
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;

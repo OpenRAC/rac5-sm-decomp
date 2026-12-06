@@ -3024,7 +3024,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_000EB8	function	116	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_029498	function	56	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_029498.c		
 15_giant_clank_metalis	LEVEL_15_029980	function	88	1	1	1	1	1	src/levels/15_giant_clank_metalis/CORE/Lightweight/LW_Model/LEVEL_15_029980.c		CORE/Lightweight/LW_Model.cpp
-15_giant_clank_metalis	LEVEL_15_02E380	fragment	92	1	0	0	0	1			
+15_giant_clank_metalis	LEVEL_15_02E380	fragment	12	1	0	0	0	1			
 15_giant_clank_metalis	LEVEL_15_02EC14	fragment	40	1	0	0	0	1			
 15_giant_clank_metalis	LEVEL_15_05BEE0	fragment	4	1	0	0	0	1			
 15_giant_clank_metalis	LEVEL_15_05D510	fragment	12	1	0	0	0	1			
@@ -3648,7 +3648,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_13E9FC	fragment	16	1	0	0	0	1			
 15_giant_clank_metalis	LEVEL_15_13EA10	function	240	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_13EA10.c		
 15_giant_clank_metalis	LEVEL_15_13EB00	function	104	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_13EB00.c		
-15_giant_clank_metalis	alignment_padding	padding	8504	1	0	0	0	1			
+15_giant_clank_metalis	alignment_padding	padding	8508	1	0	0	0	1			
 15_giant_clank_metalis	code_without_function_bounds	unbounded	40	1	0	0	0	1			
 16_multiplayer_01	LEVEL_16_02E9E8	fragment	20	1	0	0	0	1			
 16_multiplayer_01	LEVEL_16_02EA00	function	460	1	0	1	0	1			
@@ -5814,7 +5814,7 @@ shared	LEVEL_01_038A60	function	1044	1	0	1	0	18
 shared	LEVEL_01_038E78	function	480	1	0	1	0	19			
 shared	LEVEL_01_039058	function	292	1	0	1	0	18			
 shared	LEVEL_01_039180	function	2372	1	0	1	0	13			
-shared	LEVEL_01_039AC8	function	76	1	0	1	0	18			
+shared	LEVEL_01_039AC8	function	76	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_039AC8.c		
 shared	LEVEL_01_039B18	function	64	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_039B18.c		
 shared	LEVEL_01_039B58	function	376	1	0	1	0	19			
 shared	LEVEL_01_039CD0	function	308	1	0	1	0	19			

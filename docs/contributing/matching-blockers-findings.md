@@ -5203,8 +5203,9 @@ constants 255 and, for the random step, 11. The per-source
 -mno-check-zero-division option reproduces the original remainder sequences
 at all applicable placements.
 
-The retained [sequence item callback](../../nonmatching/levels/LEVEL_01_039AC8.c)
-links all 76 bytes with five remaining differences in register allocation.
+The [sequence item callback](../../src/levels/01_pokitaru/LEVEL_01_039AC8.c) now reproduces all 76 bytes at
+each of its twenty USA placements. Its retained form had five differences
+in the temporary registers of the item lookup.
 
 
 ### Registered state, cleanup and particle callbacks
@@ -5903,3 +5904,19 @@ and returning `&dst[n]` with the first instruction scheduler disabled
 reproduces the exit using the pinned GNU EE compiler. All 21 USA
 placements link exactly with their `strlen` import. Existing callers
 now declare the pointer return type, with identical pinned objects.
+
+### Scaled table index in the sequence callback
+
+The [sequence item callback](../../src/levels/01_pokitaru/LEVEL_01_039AC8.c) reads the selected entry,
+looks up its current item and forwards the item with the actor handle.
+A relocated function address stored in the sequence owner identifies
+each callback placement. Its local call still binds to the original
+consumer.
+
+The source-selected `gnu-ee-trial-scaled-table-base` profile changes the scratch
+registers of the scaled index and reuses one for the table base after
+its last use. The original resource lifetimes and instruction order
+are preserved. The first scheduler is disabled only for these sources.
+Two independent compiler builds produced the same binary and all 24
+control sources retained their object hashes. All twenty USA placements
+link the original 76 bytes.

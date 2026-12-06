@@ -2246,6 +2246,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-scaled-table-base": {
+      "id": "rac5-level-scaled-table-base",
+      "provenance": "Pinned GNU EE with 0043-rac5-scaled-table-base.patch. Reallocate the scratch registers in a scaled byte index and reuse the index register for the table base at its last use. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0043-rac5-scaled-table-base.patch",
+        "sha256_lf": "e71d08fec7d8ca30969a192487a0e587c00b709dc2a223e23dd5b0e4ac35b44e"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "4245e9f8a53c1946c2e2cf821946b148591199b8181e84c62b609e97e8a2312a"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
