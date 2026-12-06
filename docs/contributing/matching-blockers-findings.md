@@ -5954,3 +5954,15 @@ kept their pinned hashes.
 Both callback addresses are recovered from their original typed
 registration calls. Each caller keeps its original relocation name
 and object hash with the corrected function-pointer declaration.
+
+### Registered termination relay
+
+The [termination relay](../../src/levels/frontend/FRONTEND_0233F0.c) transfers control to the
+accepted local termination entry. A packed data reference identifies
+its start in every USA module. The terminal transfer and its delay
+slot occupy the entire eight-byte body, and each local target is
+the original accepted termination implementation.
+
+The pinned GNU EE compiler reproduces this body with its existing
+`-mastra-sibcall` option selected only for the relay sources.
+All 21 USA placements link exactly through the shared C implementation.
