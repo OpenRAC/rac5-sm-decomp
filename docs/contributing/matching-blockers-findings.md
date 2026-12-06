@@ -2843,7 +2843,8 @@ retained under `nonmatching/levels/` and none counted:
   instructions of the clamp block are ordered differently.
 - `FRONTEND.REL:0x01C9C0` (160 B) matches its first 32 bytes. The retail
   computes `dst + len + 1` once and reuses it for the terminator store and the
-  return; the pinned chain materialises two addresses.
+  return; the pinned chain materialises two addresses. The [lowercase copy](../../src/levels/shared/FRONTEND_01C9C0.c) now
+  reproduces all 21 USA placements.
 - `LEVEL_01.REL:0x007AD8` (168 B) has an exact frame and prologue; the first
   difference is the floating-point register that receives `D_00217E88[2]`.
 - `LEVEL_01.REL:0x029548` (168 B) links 168 bytes. The default chain differs
@@ -5891,3 +5892,14 @@ compiler builds produced the same binary, and 24 unchanged source
 controls matched with the transformation both disabled and enabled.
 The normal link reproduces 98 placements of the first layout and one
 of the alternate layout in the USA release.
+
+### ASCII lowercase copy
+
+The [lowercase copy](../../src/levels/shared/FRONTEND_01C9C0.c) lowers ASCII capitals while
+copying up to the measured string bound, writes the terminating NUL,
+and returns the following address. Linkinito's retained length-limit
+form recovered the loop. Addressing the terminator as `dst[n - 1]`
+and returning `&dst[n]` with the first instruction scheduler disabled
+reproduces the exit using the pinned GNU EE compiler. All 21 USA
+placements link exactly with their `strlen` import. Existing callers
+now declare the pointer return type, with identical pinned objects.

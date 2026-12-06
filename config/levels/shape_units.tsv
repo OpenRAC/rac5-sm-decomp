@@ -4824,7 +4824,7 @@ shared	FRONTEND_01C84C	fragment	24	1	0	0	0	20
 shared	FRONTEND_01C870	function	52	1	1	1	1	20	src/levels/frontend/MEM_malloc__FUi12MEMAssetTypePcUi_FRONTEND.c	MEM_malloc__FUi12MEMAssetTypePcUi	
 shared	FRONTEND_01C8A8	function	52	1	1	1	1	20	src/levels/frontend/MEM_free__FPvPcUi_FRONTEND.c	MEM_free__FPvPcUi	
 shared	FRONTEND_01C9B8	fragment	4	1	0	0	0	20			
-shared	FRONTEND_01C9C0	function	160	1	0	1	0	20			
+shared	FRONTEND_01C9C0	function	160	1	1	1	1	20	src/levels/shared/FRONTEND_01C9C0.c		
 shared	FRONTEND_01CA60	function	156	1	1	1	1	20	src/levels/shared/FRONTEND_01CA60.c		
 shared	FRONTEND_01CAFC	fragment	8	1	0	0	0	20			
 shared	FRONTEND_01CB08	function	120	1	1	1	1	20	src/levels/frontend/FRONTEND_01CB08.c		
