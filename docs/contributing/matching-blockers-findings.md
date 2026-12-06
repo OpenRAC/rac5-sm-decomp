@@ -1729,7 +1729,6 @@ not been claimed.
 | [`0x0876B8`](../../nonmatching/levels/LEVEL_01_0876B8.c), 1,840 bytes | Pinned GNU EE: 1,836 bytes; first difference at body byte 0. The source retains the pad API calls and 68-byte copy, but saves an extra register and uses a 64-byte rather than 48-byte stack frame. | Review the lifetime of the pad-mode return value and related register allocation; verify other family members only after this body matches. |
 | [`0x0AC5B8`](../../nonmatching/levels/LEVEL_01_0AC5B8.c), 1,196 bytes | `gnu-ee-trial`: 1,200 bytes; first difference at body byte 12 in the saved-register sequence. The representative boundary excludes the following zero word. | Find a source/prototype with the required floating-point argument and five stack temporaries, then recheck the linked body. |
 | [`0x0C0F50`](../../nonmatching/levels/LEVEL_01_0C0F50.c), 1,996 bytes | `gnu-ee-trial-divpad`: 2,020 bytes; first difference at byte 56 in a branch displacement, first different non-branch code at byte 376. Sixty call targets remain in the same order. | Review global index arithmetic and division padding before treating the structural family as one source identity. |
-| [`0x0C0EB8`](../../nonmatching/levels/LEVEL_01_0C0EB8.c), 148 bytes | Pinned GNU EE links 160 bytes; first difference remains at body byte 4. The typed two-table search preserves the current pointer-key ABI and both local data targets, and raises the common word subsequence from 19 to 25 of 37 retail words. | Recover the shared zero-return branch and first-stage cursor register while preserving the two record strides and key comparisons. |
 | [`0x0588A8`](../../src/levels/01_pokitaru/LEVEL_01_0588A8.c) (accepted 21 November 2026), 280 bytes | Pinned GNU EE links 276 bytes; first difference at body byte 25 changes the initial float register (`f3` retail, `f1` C). Both local calls keep their targets but occur four bytes early. All 20 structural placements differ. | Recover the state-field initialization order and float live ranges that add the missing instruction before the calls. |
 | [`0x094098`](../../src/levels/01_pokitaru/LEVEL_01_094098.c) (accepted 21 November 2026), 280 bytes | Pinned GNU EE links 280 bytes; first difference at body byte 37 is the outer-loop index register. All 20 structural placements differ, while the named `g_MaterialHasBloomedThisFrame` import is retained. | Recover nested-loop register lifetimes and field-store scheduling before another family-wide linked comparison. |
 | [`0x098108`](../../nonmatching/levels/LEVEL_01_098108.c), 236 bytes | Pinned GNU EE links 240 bytes; first difference at body byte 1 is list-owner register allocation. The compiler also adds a divide-by-zero check absent from retail. Only the representative is measured. | Qualify a compiler route for the retail `divu` shape and recover the entry register lifetimes before deriving placements. |
@@ -5672,3 +5671,22 @@ the 64-bit result reproduces the register transfers before return.
 The original direct calls lead to 146 accepted caller sources. The
 62 adjusted declarations agree on the result and on the absence of
 arguments, and all 62 recompiled objects retain their pinned hashes.
+
+
+#### Relocation table, child lookup and distance predicate
+
+The [relocation table loop](../../src/levels/01_pokitaru/LEVEL_01_014978.c) rebases populated
+entries and returns the number processed. Placing the zero test before
+the nonzero store reproduces all 80 bytes at sixteen USA placements.
+Its seventeen caller declarations are now consistent with the pointer
+and limit arguments, and each caller object retains its pinned hash.
+
+The [child lookup](../../src/levels/01_pokitaru/LEVEL_01_0C0EB8.c) uses the two integer keys
+already supplied by accepted callers. An early return for a null outer
+key and the separate child-exhaustion return reproduce all 148 bytes
+at sixty USA placements.
+
+The [distance predicate](../../src/levels/02_rykan_v/LEVEL_02_1654C0.c) compares the two flags
+in the observed order. The per-source `-fno-expensive-optimizations`
+setting preserves the conditional returns, with 188 exact linked bytes
+at its three USA placements.

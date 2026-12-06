@@ -1951,3 +1951,7 @@ src/boot/dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG.c    pr
 src/boot/copytoflat256format.c    sdk991111loopconstants -O2 -G0
 
 src/levels/10_quodrona/LEVEL_10_1A6C30.c    -fstrict-aliasing
+
+src/levels/02_rykan_v/LEVEL_02_1654C0.c    -fno-expensive-optimizations
+src/levels/07_dreamtime/LEVEL_07_15A788.c    -fno-expensive-optimizations
+src/levels/09_inside_clank/LEVEL_09_14F9C0.c    -fno-expensive-optimizations

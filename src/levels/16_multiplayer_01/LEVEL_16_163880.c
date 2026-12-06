@@ -10,14 +10,14 @@ struct Obj {
     struct Rec *rec;
 };
 
-extern int func_0142F0(int *key, int n);
+extern int func_0142F0(unsigned int *entry, unsigned int limit);
 extern struct Obj *D_001BDFA4[1];
 
 int func_163880(struct Obj *o)
 {
     struct Rec *r = o->rec;
 
-    r->value = func_0142F0(o->key, 12);
+    r->value = func_0142F0((unsigned int *)(o->key), (unsigned int)(12));
     r->next = D_001BDFA4[0];
     D_001BDFA4[0] = o;
     return 1;
