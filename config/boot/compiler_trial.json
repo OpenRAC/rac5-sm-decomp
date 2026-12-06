@@ -2146,6 +2146,56 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-saved-register-order": {
+      "id": "rac5-level-saved-register-order",
+      "provenance": "Pinned GNU EE chain with 0039-rac5-saved-register-order.patch. Interchange the allocation preference for the ABI-preserved s2 and s3 registers on R5900. Selected only for the measured multiplayer player binding. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0039-rac5-saved-register-order.patch",
+        "sha256_lf": "40641ed7742e521af344075416033b81ed06d216b5f96fe409dd5443dc578bff"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "b95ce92a11e783b93ac12feaf1bf314574948bc3d21ce7a038b9d9251fd192ad"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-mode-mask-update": {
+      "id": "rac5-level-mode-mask-update",
+      "provenance": "Pinned GNU EE chain with 0040-rac5-mode-mask-update.patch. Choose the return register for the address in a two-load comparison and for the result of a mask used by the next store. Both transformations check the operand lifetimes and preserve the delayed branch. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0040-rac5-mode-mask-update.patch",
+        "sha256_lf": "6dc5c028c6fe0c565f99dda8c93f6f94d35123530e48c301371da554f84cd457"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "3e088b69e8acbea34d57487c3ab49850078c8f86e39dbea3f0ca960c48a31fdd"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {

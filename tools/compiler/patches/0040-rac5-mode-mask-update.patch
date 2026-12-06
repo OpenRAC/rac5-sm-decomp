@@ -1,0 +1,137 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8996,6 +8996,124 @@
+    calls, so the retail assembler supplied the padding for those loops.
+    Reproduce the assembler's rule here, after the delay slots are filled.  */
+
++/* A short mode test can reuse the return register for the first load
++   instead of the second.  Change only a two-load chain consumed by a
++   non-annulled branch, with both temporaries dead after their last use. */
++static void
++mips_ee_prefer_mode_load_order (first)
++     rtx first;
++{
++  rtx insn;
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx load, second, a, b, ptr, mode, address, sequence, jump, slot;
++      rtx jc, test, pc_test, dead_pointer, dead_mode;
++      if (GET_CODE (insn) != INSN || !(a = single_set (insn)))
++        continue;
++      ptr = SET_DEST (a);
++      if (GET_CODE (ptr) != REG || GET_MODE (ptr) != SImode
++          || REGNO (ptr) != GP_RETURN + 1 || GET_CODE (SET_SRC (a)) != MEM
++          || GET_MODE (SET_SRC (a)) != SImode
++          || GET_CODE (XEXP (SET_SRC (a), 0)) != LO_SUM)
++        continue;
++      second = next_nonnote_insn (insn);
++      if (!second || GET_CODE (second) != INSN || !(b = single_set (second)))
++        continue;
++      mode = SET_DEST (b);
++      if (GET_CODE (mode) != REG || GET_MODE (mode) != SImode
++          || REGNO (mode) != GP_RETURN || GET_CODE (SET_SRC (b)) != MEM
++          || GET_MODE (SET_SRC (b)) != SImode || reg_mentioned_p (mode, SET_SRC (a)))
++        continue;
++      address = XEXP (SET_SRC (b), 0);
++      if (GET_CODE (address) != PLUS || !rtx_equal_p (XEXP (address, 0), ptr)
++          || GET_CODE (XEXP (address, 1)) != CONST_INT)
++        continue;
++      load = next_nonnote_insn (second);
++      if (!load || GET_CODE (load) != INSN)
++        continue;
++      sequence = PATTERN (load);
++      if (GET_CODE (sequence) != SEQUENCE || XVECLEN (sequence, 0) != 2)
++        continue;
++      jump = XVECEXP (sequence, 0, 0);
++      slot = XVECEXP (sequence, 0, 1);
++      if (GET_CODE (jump) != JUMP_INSN || INSN_ANNULLED_BRANCH_P (jump)
++          || GET_CODE (slot) != INSN || !(jc = single_set (jump))
++          || SET_DEST (jc) != pc_rtx || GET_CODE (SET_SRC (jc)) != IF_THEN_ELSE
++          || reg_mentioned_p (mode, PATTERN (slot))
++          || reg_mentioned_p (ptr, PATTERN (slot)))
++        continue;
++      pc_test = SET_SRC (jc);
++      test = XEXP (pc_test, 0);
++      if ((GET_CODE (test) != EQ && GET_CODE (test) != NE)
++          || !rtx_equal_p (XEXP (test, 0), mode)
++          || reg_mentioned_p (ptr, XEXP (test, 1))
++          || reg_mentioned_p (mode, XEXP (test, 1))
++          || reg_mentioned_p (ptr, XEXP (pc_test, 1))
++          || reg_mentioned_p (ptr, XEXP (pc_test, 2))
++          || reg_mentioned_p (mode, XEXP (pc_test, 1))
++          || reg_mentioned_p (mode, XEXP (pc_test, 2)))
++        continue;
++      dead_pointer = find_regno_note (second, REG_DEAD, REGNO (ptr));
++      dead_mode = find_regno_note (jump, REG_DEAD, REGNO (mode));
++      if (!dead_pointer || !dead_mode)
++        continue;
++      validate_change (insn, &SET_DEST (a), mode, 1);
++      validate_change (second, &SET_DEST (b), ptr, 1);
++      validate_change (second, &SET_SRC (b),
++                       change_address (SET_SRC (b), SImode,
++                                       gen_rtx (PLUS, Pmode, mode,
++                                                XEXP (address, 1))), 1);
++      validate_change (jump, &XEXP (test, 0), ptr, 1);
++      if (apply_change_group ())
++        {
++          XEXP (dead_pointer, 0) = mode;
++          XEXP (dead_mode, 0) = ptr;
++        }
++    }
++}
++
++/* When both inputs die in an AND followed by a single store, put the
++   result in the register that held the mask.  Keep the store address. */
++static void
++mips_ee_prefer_mask_store_register (first)
++     rtx first;
++{
++  rtx insn;
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx op, dest, mask, expr, store, set, dead_mask, dead_previous;
++      if (GET_CODE (insn) != INSN || !(op = single_set (insn)))
++        continue;
++      dest = SET_DEST (op);
++      expr = SET_SRC (op);
++      if (GET_CODE (dest) != REG || GET_MODE (dest) != SImode
++          || GET_CODE (expr) != AND || !rtx_equal_p (XEXP (expr, 0), dest))
++        continue;
++      mask = XEXP (expr, 1);
++      if (GET_CODE (mask) != REG || GET_MODE (mask) != SImode
++          || REGNO (mask) != GP_RETURN || REGNO (dest) == GP_RETURN)
++        continue;
++      store = next_nonnote_insn (insn);
++      if (!store || GET_CODE (store) != INSN || !(set = single_set (store))
++          || GET_CODE (SET_DEST (set)) != MEM || GET_MODE (SET_DEST (set)) != SImode
++          || !rtx_equal_p (SET_SRC (set), dest)
++          || reg_mentioned_p (mask, SET_DEST (set))
++          || reg_mentioned_p (dest, SET_DEST (set)))
++        continue;
++      dead_mask = find_regno_note (insn, REG_DEAD, REGNO (mask));
++      dead_previous = find_regno_note (store, REG_DEAD, REGNO (dest));
++      if (!dead_mask || !dead_previous)
++        continue;
++      validate_change (insn, &SET_DEST (op), mask, 1);
++      validate_change (store, &SET_SRC (set), mask, 1);
++      if (apply_change_group ())
++        {
++          XEXP (dead_mask, 0) = dest;
++          XEXP (dead_previous, 0) = mask;
++        }
++    }
++}
++
+ void
+ mips_r5900_pad_loops (first)
+      rtx first;
+@@ -9007,6 +9125,9 @@
+
+   if (! TARGET_MIPS5900)
+     return;
++
++  mips_ee_prefer_mode_load_order (first);
++  mips_ee_prefer_mask_store_register (first);
+
+   for (i = 0; i <= max_uid; i++)
+     label_count[i] = -1;

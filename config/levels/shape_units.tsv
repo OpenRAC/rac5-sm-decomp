@@ -4076,7 +4076,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 18_multiplayer_03	LEVEL_18_157FF8	function	12	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_157FF8.c		
 18_multiplayer_03	LEVEL_18_158008	function	16	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_158008.c		
 18_multiplayer_03	LEVEL_18_158018	function	232	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_158018.c		
-18_multiplayer_03	LEVEL_18_158100	function	196	1	0	1	0	1			
+18_multiplayer_03	LEVEL_18_158100	function	196	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_158100.c		
 18_multiplayer_03	LEVEL_18_1581C8	function	224	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_1581C8.c		
 18_multiplayer_03	LEVEL_18_1582A8	function	596	1	0	1	0	1			
 18_multiplayer_03	LEVEL_18_158500	function	24	1	1	1	1	1	src/levels/18_multiplayer_03/LEVEL_18_158500.c		
@@ -5927,7 +5927,7 @@ shared	LEVEL_01_04A998	function	192	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_04AA58	function	196	1	0	1	0	19			
 shared	LEVEL_01_04AB20	function	196	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_04AB20.c		
 shared	LEVEL_01_04ABE8	function	92	1	1	1	1	19	src/levels/shared/LEVEL_01_04ABE8.c		
-shared	LEVEL_01_04AC48	function	180	1	0	1	0	19			
+shared	LEVEL_01_04AC48	function	180	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_04AC48.c		
 shared	LEVEL_01_04AD00	function	1680	1	0	1	0	14			
 shared	LEVEL_01_04B390	function	304	1	0	1	0	14			
 shared	LEVEL_01_04B4C0	function	32	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_04B4C0.c		

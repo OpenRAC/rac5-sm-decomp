@@ -1,0 +1,16 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -4846,6 +4846,13 @@
+       reg_alloc_order[0] = 24;
+       reg_alloc_order[24] = 0;
+     }
++  else if (TARGET_MIPS5900)
++    {
++      /* The two saved registers are interchangeable for allocation.
++         Qualify the retail preference through a source-selected profile.  */
++      reg_alloc_order[GP_REG_FIRST + 18] = GP_REG_FIRST + 19;
++      reg_alloc_order[GP_REG_FIRST + 19] = GP_REG_FIRST + 18;
++    }
+ }
+
+ 

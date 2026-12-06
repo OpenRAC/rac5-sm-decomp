@@ -5835,3 +5835,22 @@ or uses the parent's configuration for reinitialization. This form
 preserves the record's lifetime across the state calls and the argument
 order of the final reinitialization. The unmodified pinned compiler
 and GNU EE assembler reproduce all 140 bytes at the single USA placement.
+
+### Multiplayer player binding and a mode-dependent flag update
+
+The [multiplayer binding resolver](../../src/levels/18_multiplayer_03/LEVEL_18_158100.c)
+checks whether the current record is still valid and selects a player
+record for the same owner when the binding is empty. Its tag predicate
+takes the record pointer, which is now explicit in the existing wrapper.
+The pinned compiler reverses the roles of the saved registers s2 and s3.
+The source-selected `gnu-ee-trial-saved-register-order` profile chooses the
+retail allocation order and reproduces the 196-byte USA placement.
+
+The [mode-dependent update](../../src/levels/01_pokitaru/LEVEL_01_04AC48.c) tests and
+clears state flags using the current rules and updates the countdown when
+the transition does not occur. The source-selected
+`gnu-ee-trial-mode-mask-update` profile preserves the retail order of the
+two comparison loads and keeps the result of the final mask in the
+register used by the store. Both changes rely on the original temporary
+registers being dead after their final use. Its twenty USA placements
+link all 180 bytes through one shared C body and local rule bindings.
