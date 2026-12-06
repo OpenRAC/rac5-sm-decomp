@@ -1,8 +1,3 @@
-/* copytoflat256format 0x01EB27E0 (14 November 2026).
- * Measured pinned: 18 differing words; first difference at 0x0.
- * Recover the observed types, statement order and lifetimes before retrying.
- * No matching credit.
- */
 void copytoflat256format(short *dst, int *src)
 {
     short *dst2 = dst + 256;

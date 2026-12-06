@@ -75,10 +75,9 @@
 #                 commit b595ded (fetched with git; SDK_SOURCE may name a local clone), with
 #                 patches/sdk/bison-grammar.patch, built as OpenRAC/rac2-decomp's
 #                 tools/compiler/sdk/build.py builds them
-#   sdk991111sync, sdk991111sq, sdk-divpad
-#                 the same with tools/compiler/rac5-sync/rac5-sync-cc1.patch,
-#                 tools/compiler/rac5-sq/0001b-rac5-sregs-quad-and-order.patch or
-#                 patches/0002-rac5-div-pad.patch
+#   sdk991111loopconstants, sdk991111sync, sdk991111sq, sdk-divpad
+#                 the same with the loop constant scheduling, synchronization,
+#                 quadword or division padding patch, respectively.
 #   ee-frozen     not the sources of the recovered binary of that level route, which are not
 #                 public: the archive's own assembler without any patch, which assembles the
 #                 route's three sources to the same objects (measured 12 November 2026)
@@ -101,7 +100,7 @@ P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
 ALL="pinned gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
-     sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
+     sdk991111 sdk991111loopconstants sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
 W=${WORK:-/tmp/rac5-gnu-ee}
@@ -533,6 +532,13 @@ SUMS
 b1d98424682b11f59b1cd1c539a639cb7874cd3ca78b9cf0806a81dc4d1fd1ac  gcc/c-parse.in
 1cc5a1350be8bb84c1dd4057ad74b5da893359afb20ae6628c2c35f17e2befd5  gcc/config/mips/mips.c
 177caa696e7de5e58515d1500abce727f8783454b4522fd3e5cd3e0630b99acf  gcc/config/mips/mips.md
+SUMS
+    build_sdk "$selector"
+    ;;
+  sdk991111loopconstants)
+    sdk_tree "$selector" "$P/0017-rac5-sdk-loop-constants.patch"
+    sums "$selector" <<'SUMS'
+e6f9c94f6368e0d196010d652b4708fa7c21ad58af7af0e9561d7496e4df7d36  gcc/config/mips/mips.c
 SUMS
     build_sdk "$selector"
     ;;

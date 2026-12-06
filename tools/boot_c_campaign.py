@@ -34,6 +34,7 @@ OUTPUT = ROOT / "build/boot-c-campaign"
 # the counted scope and
 # must be accompanied by a fresh complete-boot gate receipt and profile update.
 ACCEPTED_SOURCES = frozenset({
+    "copytoflat256format",
     "dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG",
     "func_025908",
     "func_0258C0",
@@ -3883,6 +3884,9 @@ REPLACEMENTS = (
     Replacement("BinkOpenRAD_IOP", 0x01EB27C8, 0x01EB27E0,
                 "c824c9d7cdb80b1b79cb3cf68edbd63226576d6a96fb49f10f361b872b49f376",
                 "1bf4604af44ef19ef311b6ee22018dc207ccd87427b1918852232f5da755ed43"),
+    Replacement("copytoflat256format", 0x01EB27E0, 0x01EB2870,
+                "568ba0ddb6a3dd0c19042d893aa83b74ea1c113f70ebb0c967d5608ecab96c82",
+                "8f99155551f23f7ee0bfd0d4546e3472579ae2076165c4e2e3a4fea9cab87015"),
     Replacement("BinkAudioDecompressClose", 0x01EB3850, 0x01EB3870,
                 "acdbe4ffe6033625eb0680e6450aead321fac31464d4a9d1ed20156ed31f14bc",
                 "011716fd2ce404544a3e34988944e8938d93c18aca1e1d0af47ad11a1aa7b6be"),

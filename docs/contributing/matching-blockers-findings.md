@@ -219,6 +219,18 @@ and the global named directly so its address takes the first register. `FRONTEND
 out of eight. The level pass of 21 October 2026 that measured this class with the `ldl`/`ldr`
 aggregate form of blocker 07 proved 469 placements (PR #103).
 
+#### Audio conversion loop preheader
+
+[`copytoflat256format`](../../src/boot/copytoflat256format.c) writes the
+two output channels separately. The SDK compiler initially split each
+clamp bound into high and low halves and issued the independent loop
+counter before both low halves. The opt-in
+[`sdk991111loopconstants` patch](../../tools/compiler/patches/0017-rac5-sdk-loop-constants.patch)
+finishes both proven split constants first in the same loop preheader.
+The retail ELF identifies one 140-byte body followed by four bytes of
+alignment. The new route reproduces that body and keeps all 224 stock
+SDK-route control objects identical to their pinned hashes.
+
 ### Blocker 07
 
 The `ldl`/`ldr` aggregate copy. Measured: the pair is an **aggregate aligned on four bytes**

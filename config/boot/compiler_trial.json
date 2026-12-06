@@ -680,6 +680,7 @@
     "src/boot/close.c",
     "src/boot/copysign.c",
     "src/boot/copysignf.c",
+    "src/boot/copytoflat256format.c",
     "src/boot/cosf.c",
     "src/boot/dcast__C14__si_type_infoRC9type_infoiPvPC9type_infoT3.c",
     "src/boot/dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3.c",
@@ -1991,6 +1992,31 @@
         ],
         "as": []
       }
+    },
+    "sdk991111loopconstants": {
+      "id": "rac5-boot-sdk991111-loop-constants",
+      "provenance": "Public GPL EE GCC 2.9-ee-991111-01 snapshot and pinned grammar patch, with the loop-preheader constant scheduling patch. Reproduced with GCC 12.2.0 on Debian 12 using the public recipe and its default WORK path. The measured driver and preprocessor are the sdk991111 pins.",
+      "status": "measured per source; boot-only",
+      "host": "linux",
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "b73ad1bcfcdbd8826d231ec771471e92a6197adf2fc0e4674c3e5e1834cd2807",
+        "cc1": "cc1",
+        "cc1_sha256": "f070096f863135f7bd1fecf0ea71fa929321accb0d510ce9ccbe01e6df729e84"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      },
+      "patch": {
+        "path": "tools/compiler/patches/0017-rac5-sdk-loop-constants.patch",
+        "sha256_lf": "5469d54209410d8e74d7ac3f490ea7fc16ecc80a9789a01ac20f42f29641c579"
+      }
     }
   },
   "extra_assemblers": {
@@ -2211,5 +2237,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1167
+  "expected_objects": 1168
 }

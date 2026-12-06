@@ -1,0 +1,75 @@
+--- a/ee/gcc/config/mips/mips.c
++++ b/ee/gcc/config/mips/mips.c
+@@ -8773,0 +8774,66 @@
++/* Recognize the low half of a split constant.  The REG_EQUAL note carries
++   the complete value, so unrelated OR operations are left alone.  */
++static rtx
++mips_ee_split_constant_low_dest (insn)
++     rtx insn;
++{
++  rtx set, dest, value, low, full;
++  if (!insn || GET_CODE (insn) != INSN)
++    return NULL_RTX;
++  set = single_set (insn);
++  if (!set)
++    return NULL_RTX;
++  dest = SET_DEST (set);
++  value = SET_SRC (set);
++  if (GET_CODE (dest) != REG || GET_MODE (dest) != SImode
++      || GET_CODE (value) != IOR || !rtx_equal_p (dest, XEXP (value, 0)))
++    return NULL_RTX;
++  low = XEXP (value, 1);
++  full = find_reg_note (insn, REG_EQUAL, NULL_RTX);
++  if (GET_CODE (low) != CONST_INT || INTVAL (low) <= 0
++      || INTVAL (low) > 0xffff || !full
++      || GET_CODE (XEXP (full, 0)) != CONST_INT
++      || (INTVAL (XEXP (full, 0)) & 0xffff) != INTVAL (low)
++      || INTVAL (XEXP (full, 0)) == INTVAL (low))
++    return NULL_RTX;
++  return dest;
++}
++
++/* Finish two split loop invariants before issuing an unrelated one-word
++   constant.  All three instructions are register-only and remain in the
++   same preheader.  No memory operations, branches or labels are crossed.  */
++static void
++mips_ee_finish_loop_constants (first)
++     rtx first;
++{
++  rtx insn;
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      rtx set, dest, value, lo1, lo2, a, b, loop, label;
++      if (GET_CODE (insn) != INSN || !(set = single_set (insn)))
++        continue;
++      dest = SET_DEST (set);
++      value = SET_SRC (set);
++      if (GET_CODE (dest) != REG || GET_MODE (dest) != SImode
++          || GET_CODE (value) != CONST_INT || INTVAL (value) < 0
++          || INTVAL (value) > 0x7fff)
++        continue;
++      lo1 = NEXT_INSN (insn);
++      a = mips_ee_split_constant_low_dest (lo1);
++      if (!a)
++        continue;
++      lo2 = NEXT_INSN (lo1);
++      b = mips_ee_split_constant_low_dest (lo2);
++      if (!b || rtx_equal_p (a, b) || rtx_equal_p (a, dest)
++          || rtx_equal_p (b, dest))
++        continue;
++      loop = NEXT_INSN (lo2);
++      if (!loop || GET_CODE (loop) != NOTE
++          || NOTE_LINE_NUMBER (loop) != NOTE_INSN_LOOP_BEG)
++        continue;
++      label = NEXT_INSN (loop);
++      if (label && GET_CODE (label) == CODE_LABEL)
++        reorder_insns (insn, insn, lo2);
++    }
++}
++
+@@ -8783 +8849,4 @@
+-    mips_r5900_lengthen_loops (first);
++    {
++      mips_ee_finish_loop_constants (first);
++      mips_r5900_lengthen_loops (first);
++    }
