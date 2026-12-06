@@ -5325,3 +5325,18 @@ placements. It forms the module-specific lookup key, keeps the address of
 the setup slot across the lookup call and selects effect slot seven. Each
 placement uses its own verified local bindings. The pinned build reproduces
 every linked body.
+
+
+### Shield configuration and level-link callbacks
+
+The [shield configuration initializer](../../src/levels/06_challax/LEVEL_06_1883D0.c)
+reproduces all 144 linked bytes at its sole USA placement. The two setup
+calls share the same parameter block. The initializer resolves the asset
+and reloads its stored pointer between the field updates. The comparison
+covers all USA REL code and the boot code.
+
+The [level-link callback](../../nonmatching/levels/LEVEL_07_1B7500.c)
+links 192 bytes. With the pinned compiler, GNU EE assembler and
+`-fno-schedule-insns2`, it differs at 35 words starting at +0x04.
+Revisit the initial member-load order and branch delay-slot scheduling
+while retaining the four-entry traversal and the module-base reloads.
