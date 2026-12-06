@@ -3275,7 +3275,7 @@ frontend	alignment_padding	padding	2100	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_104920	function	288	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_104920.c		
 15_giant_clank_metalis	LEVEL_15_104A40	function	120	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_104A40.c		
 15_giant_clank_metalis	LEVEL_15_104AE8	function	68	2	2	2	2	1	src/levels/15_giant_clank_metalis/LEVEL_15_104AE8.c		
-15_giant_clank_metalis	LEVEL_15_104B30	function	192	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_104B30	function	192	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_104B30.c		
 15_giant_clank_metalis	LEVEL_15_104BF8	function	164	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_104BF8.c		
 15_giant_clank_metalis	LEVEL_15_104CA8	function	1616	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_1052F8	function	156	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1052F8.c		
@@ -6826,7 +6826,7 @@ shared	LEVEL_01_0B7FA8	function	108	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_0B8020	function	1396	1	0	1	0	14			
 shared	LEVEL_01_0B8598	function	1120	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0B8598.c		
 shared	LEVEL_01_0B89F8	function	924	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0B89F8.c		
-shared	LEVEL_01_0B8D98	function	200	1	0	1	0	19			
+shared	LEVEL_01_0B8D98	function	200	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0B8D98.c		
 shared	LEVEL_01_0B8E68	function	92	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0B8E68.c		
 shared	LEVEL_01_0B8F08	function	92	1	1	1	1	18	src/levels/01_pokitaru/LEVEL_01_0B8F08.c		
 shared	LEVEL_01_0B8F68	function	36	2	2	2	2	17	src/levels/01_pokitaru/LEVEL_01_0B8F68.c		

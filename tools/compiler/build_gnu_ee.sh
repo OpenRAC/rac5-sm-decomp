@@ -39,6 +39,10 @@
 #                 the pinned compiler with patches/0028-rac5-branch-immediates.patch
 #   gnu-ee-trial-latch-increment
 #                 the pinned compiler with patches/0029-rac5-latch-increment.patch
+#   gnu-ee-trial-scaled-load-address
+#                 the pinned compiler with patches/0030-rac5-scaled-load-address.patch
+#   gnu-ee-trial-loop-cursor-first
+#                 the pinned compiler with patches/0031-rac5-loop-cursor-allocation.patch
 #   gnu-ee-trial-counter-order
 #                 the pinned compiler with patches/0023-rac5-counter-before-symbolic-read.patch
 #   gnu-ee-trial-stride-split
@@ -92,7 +96,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -339,6 +343,26 @@ SUMS
       "$P/0029-rac5-latch-increment.patch"
     sums "$selector" <<'SUMS'
 1e832490f4408bf55d5ce8e43fdc7217e1e5223bafab1bd7650c08711acedc48  gcc/haifa-sched.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-scaled-load-address)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0030-rac5-scaled-load-address.patch"
+    sums "$selector" <<'SUMS'
+dae414a2a6e960b11b549b31c88276c1a725e25fced343a3df2d4278e0315415  gcc/local-alloc.c
+7d20482d77c25dec07a94e4a72fe76d2a2f36295c72f8932daba21a4d92baff8  gcc/global.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-loop-cursor-first)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
+      "$P/0031-rac5-loop-cursor-allocation.patch"
+    sums "$selector" <<'SUMS'
+39923a9a9199b4c3098616cbade87b81530cf08f3155763b098791715b8f48e3  gcc/global.c
+f11a163f71848fdf4e4277b98a26e39ad9a6a712e478fd959c939665d712019b  gcc/config/mips/mips.c
 SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"

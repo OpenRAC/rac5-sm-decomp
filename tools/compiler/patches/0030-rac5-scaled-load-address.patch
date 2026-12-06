@@ -1,0 +1,179 @@
+--- a/gcc/local-alloc.c
++++ b/gcc/local-alloc.c
+@@ -1016,6 +1016,54 @@
+ /* Allocate hard regs to the pseudo regs used only within block number B.
+    Only the pseudos that die but once can be handled.  */
+ 
++/* An indexed load can use a short-lived address without tying it to
++   the scaled offset.  Identify the scale and static base in RTL before
++   attempting an optional tie of two independent operands.  */
++static int
++ee_scaled_load_address_p (insn)
++     rtx insn;
++{
++  rtx sum, dest, left, right, next, use, prior;
++  int scaled = 0, based = 0, remaining = 8;
++  sum = single_set (insn);
++  if (!sum || GET_CODE (SET_SRC (sum)) != PLUS || GET_MODE (SET_SRC (sum)) != SImode)
++    return 0;
++  dest = SET_DEST (sum);
++  left = XEXP (SET_SRC (sum), 0);
++  right = XEXP (SET_SRC (sum), 1);
++  if (GET_CODE (dest) != REG || GET_CODE (left) != REG || GET_CODE (right) != REG
++      || REGNO (dest) < FIRST_PSEUDO_REGISTER
++      || REGNO (left) < FIRST_PSEUDO_REGISTER || REGNO (right) < FIRST_PSEUDO_REGISTER)
++    return 0;
++  next = next_nonnote_insn (insn);
++  use = next && GET_CODE (next) == INSN ? single_set (next) : 0;
++  if (!use || GET_CODE (SET_SRC (use)) != MEM
++      || !rtx_equal_p (XEXP (SET_SRC (use), 0), dest))
++    return 0;
++  for (prior = prev_nonnote_insn (insn);
++       prior && GET_CODE (prior) == INSN && remaining--;
++       prior = prev_nonnote_insn (prior))
++    {
++      rtx set = single_set (prior);
++      if (set && rtx_equal_p (SET_DEST (set), left))
++        {
++          if (GET_CODE (SET_SRC (set)) != MULT)
++            break;
++          scaled = 1;
++        }
++      if (set && rtx_equal_p (SET_DEST (set), right))
++        {
++          rtx op = SET_SRC (set);
++          if (GET_CODE (op) != LO_SUM || GET_CODE (XEXP (op, 1)) != SYMBOL_REF)
++            break;
++          based = 1;
++        }
++      if (scaled && based)
++        return 1;
++    }
++  return 0;
++}
++
+ static void
+ block_alloc (b)
+      int b;
+@@ -1133,6 +1181,14 @@
+ 		     must match operand 0 and this operand isn't it
+ 		     and can't be made to be it by commutativity.  */
+ 
++		  if (must_match_0 < 0 && n_matching_alts < recog_n_alternatives)
++		    {
++		      rtx prev = prev_nonnote_insn (insn);
++		      if (ee_scaled_load_address_p (insn)
++		          || (prev && GET_CODE (prev) == INSN
++		              && ee_scaled_load_address_p (prev)))
++		        continue;
++		    }
+ 		  if (must_match_0 >= 0 && i != must_match_0
+ 		      && ! (i == must_match_0 + 1
+ 			    && recog_constraints[i-1][0] == '%')
+@@ -1389,6 +1445,31 @@
+     default:
+       qsort (qty_order, next_qty, sizeof (int), qty_compare_1);
+     }
++
++  /* Give the offset, base and comparands first choice before allocating
++     the transient result that is consumed by the indexed load.  */
++  {
++    rtx scan;
++    for (scan = BLOCK_HEAD (b); scan; scan = NEXT_INSN (scan))
++      {
++        if (GET_CODE (scan) == INSN && ee_scaled_load_address_p (scan))
++          {
++            int dest = REGNO (SET_DEST (single_set (scan)));
++            int address = reg_qty[dest];
++            int i;
++            for (i = 0; i < next_qty && qty_order[i] != address; ++i)
++              ;
++            if (i < next_qty)
++              {
++                for (; i < next_qty - 1; ++i)
++                  qty_order[i] = qty_order[i + 1];
++                qty_order[i] = address;
++              }
++          }
++        if (scan == BLOCK_END (b))
++          break;
++      }
++  }
+ 
+   /* Now for each qty that is not a hardware register,
+      look for a hardware register to put it in.
+--- a/gcc/global.c
++++ b/gcc/global.c
+@@ -986,6 +986,54 @@
+ /* Scan the rtl code and record all conflicts and register preferences in the
+    conflict matrices and preference tables.  */
+ 
++/* An indexed load can use a short-lived address without tying it to
++   the scaled offset.  Identify the scale and static base in RTL before
++   attempting an optional tie of two independent operands.  */
++static rtx
++ee_scaled_load_offset (insn)
++     rtx insn;
++{
++  rtx sum, dest, left, right, next, use, prior;
++  int scaled = 0, based = 0, remaining = 8;
++  sum = single_set (insn);
++  if (!sum || GET_CODE (SET_SRC (sum)) != PLUS || GET_MODE (SET_SRC (sum)) != SImode)
++    return 0;
++  dest = SET_DEST (sum);
++  left = XEXP (SET_SRC (sum), 0);
++  right = XEXP (SET_SRC (sum), 1);
++  if (GET_CODE (dest) != REG || GET_CODE (left) != REG || GET_CODE (right) != REG
++      || REGNO (dest) < FIRST_PSEUDO_REGISTER
++      || REGNO (left) < FIRST_PSEUDO_REGISTER || REGNO (right) < FIRST_PSEUDO_REGISTER)
++    return 0;
++  next = next_nonnote_insn (insn);
++  use = next && GET_CODE (next) == INSN ? single_set (next) : 0;
++  if (!use || GET_CODE (SET_SRC (use)) != MEM
++      || !rtx_equal_p (XEXP (SET_SRC (use), 0), dest))
++    return 0;
++  for (prior = prev_nonnote_insn (insn);
++       prior && GET_CODE (prior) == INSN && remaining--;
++       prior = prev_nonnote_insn (prior))
++    {
++      rtx set = single_set (prior);
++      if (set && rtx_equal_p (SET_DEST (set), left))
++        {
++          if (GET_CODE (SET_SRC (set)) != MULT)
++            break;
++          scaled = 1;
++        }
++      if (set && rtx_equal_p (SET_DEST (set), right))
++        {
++          rtx op = SET_SRC (set);
++          if (GET_CODE (op) != LO_SUM || GET_CODE (XEXP (op, 1)) != SYMBOL_REF)
++            break;
++          based = 1;
++        }
++      if (scaled && based && find_regno_note (insn, REG_DEAD, REGNO (left)))
++        return left;
++    }
++  return 0;
++}
++
+ static void
+ global_conflicts ()
+ {
+@@ -1112,6 +1160,17 @@
+ 		 the registers that are set.  */
+ 
+ 	      note_stores (PATTERN (insn), mark_reg_store);
++	      /* The memory operand prefers its short-lived address register
++		 by default.  Also prefer the now-dead offset for the value
++		 read by this load, subject to ordinary register conflicts.  */
++	      if (GET_CODE (insn) == INSN)
++		{
++		  rtx previous = prev_nonnote_insn (insn);
++		  rtx offset = previous && GET_CODE (previous) == INSN
++		    ? ee_scaled_load_offset (previous) : 0;
++		  if (offset)
++		    set_preference (SET_DEST (single_set (insn)), offset);
++		}
+ 
+ #ifdef AUTO_INC_DEC
+ 	      for (link = REG_NOTES (insn); link; link = XEXP (link, 1))

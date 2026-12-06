@@ -1667,6 +1667,56 @@
         "as": []
       }
     },
+    "gnu-ee-trial-scaled-load-address": {
+      "id": "rac5-level-gnu-ee-trial-scaled-load-address",
+      "provenance": "Pinned GNU EE source chain with 0030-rac5-scaled-load-address.patch. Keeps an indexed load address separate from its scaled offset and prefers the dead offset register for the loaded value. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0030-rac5-scaled-load-address.patch",
+        "sha256_lf": "41f804532041946cee282c1222eb522c500c3ef720fa9183db3db9df4f34bb24"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "f6cb94203fc0800588d673261a47674c4ce9cd2cfe2ed39570ba881b683075c4"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-loop-cursor-first": {
+      "id": "rac5-level-gnu-ee-trial-loop-cursor-first",
+      "provenance": "Pinned GNU EE source chain with 0031-rac5-loop-cursor-allocation.patch. Uses the GNU EE trial source chain, prioritizes the loop cursor before the integer counter, and orders the independent equal-stride steps before delay scheduling. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0031-rac5-loop-cursor-allocation.patch",
+        "sha256_lf": "446e3be0fc3e663585a6d6b482d7fcf9b2d20c43264dce57c2a9743f82cce49c"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "2c598a6f6f0d6fbc90fcd1f8ee0b27568c17da7c77eb48486e14067c681da9c0"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
     "gnu-ee-trial-counter-order": {
       "id": "rac5-level-gnu-ee-trial-counter-order",
       "provenance": "Pinned GNU EE source chain with 0023-rac5-counter-before-symbolic-read.patch. Preserves a base-relative counter update before an adjacent named load in the same basic block. The pinned binary was reproduced in a 32-bit Linux GCC 3.3.5 environment. Selected for the Metalis voice-list sweep.",

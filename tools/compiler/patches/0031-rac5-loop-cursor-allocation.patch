@@ -1,0 +1,145 @@
+--- a/gcc/global.c
++++ b/gcc/global.c
+@@ -674,6 +674,47 @@
+ 	}
+ 
+       qsort (allocno_order, max_allocno, sizeof (int), allocno_compare);
++
++      /* Give a strided cursor first choice when it is adjacent in the
++	 allocation order to an integer loop counter and both cross calls.  */
++      {
++	unsigned char *step = (unsigned char *) alloca (max_regno);
++	rtx insn;
++	bzero (step, max_regno);
++	for (insn = get_insns (); insn; insn = NEXT_INSN (insn))
++	  if (GET_CODE (insn) == INSN)
++	    {
++	      rtx set = single_set (insn);
++	      if (set && GET_CODE (SET_DEST (set)) == REG
++		  && GET_CODE (SET_SRC (set)) == PLUS
++		  && GET_CODE (XEXP (SET_SRC (set), 1)) == CONST_INT
++		  && rtx_equal_p (SET_DEST (set), XEXP (SET_SRC (set), 0)))
++		{
++		  int r = REGNO (SET_DEST (set));
++		  HOST_WIDE_INT amount = INTVAL (XEXP (SET_SRC (set), 1));
++		  if (r >= FIRST_PSEUDO_REGISTER && reg_allocno[r] >= 0)
++		    {
++		      if (amount == 1 && ! REGNO_POINTER_FLAG (r))
++			step[r] = 1;
++		      else if (amount > 1 && amount % 4 == 0 && REGNO_POINTER_FLAG (r))
++			step[r] = 2;
++		    }
++		}
++	    }
++	for (i = 0; i + 1 < (size_t) max_allocno; ++i)
++	  {
++	    int a = allocno_order[i], b = allocno_order[i+1];
++	    int count = allocno_reg[a], cursor = allocno_reg[b];
++	    if (step[count] == 1 && step[cursor] == 2
++		&& allocno_size[a] == allocno_size[b]
++		&& REG_N_CALLS_CROSSED (count) && REG_N_CALLS_CROSSED (cursor))
++	      {
++		allocno_order[i] = b;
++		allocno_order[i+1] = a;
++		++i;
++	      }
++	  }
++      }
+  
+       if (file)
+ 	{
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9350,6 +9350,82 @@
+     }
+ }
+ 
++/* Return the register and stride of an ordinary pointer increment.  */
++static rtx
++mips_ee_cursor_step (insn, stride)
++     rtx insn;
++     HOST_WIDE_INT *stride;
++{
++  rtx set, reg, src;
++  if (!insn || GET_CODE (insn) != INSN)
++    return 0;
++  set = single_set (insn);
++  if (!set)
++    return 0;
++  reg = SET_DEST (set);
++  src = SET_SRC (set);
++  if (GET_CODE (reg) != REG || GET_MODE (reg) != SImode
++      || GET_CODE (src) != PLUS || !rtx_equal_p (reg, XEXP (src, 0))
++      || GET_CODE (XEXP (src, 1)) != CONST_INT)
++    return 0;
++  *stride = INTVAL (XEXP (src, 1));
++  return *stride > 1 ? reg : 0;
++}
++
++/* When two independent cursors advance by the same stride near a loop
++   bound, preserve the earlier register's step and let the ordinary
++   delay-slot pass choose the final one.  */
++static void
++mips_ee_order_loop_steps (first)
++     rtx first;
++{
++  rtx jump;
++  for (jump = first; jump; jump = NEXT_INSN (jump))
++    {
++      rtx test, end, middle, start, a, b, c, set, compare, label, scan;
++      HOST_WIDE_INT sa, sb, sc;
++      if (GET_CODE (jump) != JUMP_INSN)
++        continue;
++      label = JUMP_LABEL (jump);
++      if (!label)
++        continue;
++      for (scan = PREV_INSN (jump); scan && scan != label; scan = PREV_INSN (scan))
++        ;
++      if (!scan)
++        continue;
++      test = prev_nonnote_insn (jump);
++      if (!test || GET_CODE (test) != INSN)
++        continue;
++      set = single_set (test);
++      if (!set)
++        continue;
++      compare = SET_SRC (set);
++      if ((GET_CODE (compare) != LT && GET_CODE (compare) != LTU)
++          || GET_CODE (XEXP (compare, 1)) != CONST_INT)
++        continue;
++      end = prev_nonnote_insn (test);
++      c = mips_ee_cursor_step (end, &sc);
++      if (!c)
++        continue;
++      middle = prev_nonnote_insn (end);
++      b = mips_ee_cursor_step (middle, &sb);
++      if (!b)
++        continue;
++      start = prev_nonnote_insn (middle);
++      a = mips_ee_cursor_step (start, &sa);
++      if (a && sa == sc && sa != sb
++          && REGNO (a) != REGNO (b) && REGNO (c) != REGNO (b)
++          && REGNO (c) < REGNO (a) && REGNO (a) < 32
++          && ! call_used_regs[REGNO (a)] && ! call_used_regs[REGNO (c)]
++          && ! reg_mentioned_p (a, compare) && ! reg_mentioned_p (c, compare)
++          && ! reg_mentioned_p (a, PATTERN (jump)) && ! reg_mentioned_p (c, PATTERN (jump)))
++        {
++          reorder_insns (end, end, PREV_INSN (start));
++          reorder_insns (start, start, middle);
++        }
++    }
++}
++
+ void
+ machine_dependent_reorg (first)
+      rtx first;
+@@ -9357,6 +9433,9 @@
+   int insns_len, max_internal_pool_size, pool_size, addr;
+   rtx insn;
+   struct constant *constants;
++
++  if (TARGET_MIPS5900)
++    mips_ee_order_loop_steps (first);
+ 
+   /* ASTRA P54: no mips_r5900_lengthen_loops here; Ps2EeAs pads short
+      loops when it assembles them, and padding them twice is wrong.  */

@@ -5578,3 +5578,30 @@ per-entry conditional. The scoped route retains that increment next to
 its unsigned upper-bound test and backward branch. It leaves other
 ready instructions eligible for the existing interblock scheduling
 rules. Twelve control objects keep their SHA-256.
+
+
+### Panel dispatch table address
+
+The [panel dispatch](../../src/levels/01_pokitaru/LEVEL_01_0B8D98.c) reproduces 200 linked
+bytes at all twenty USA placements. The shared dispatch checks the panel
+state and calls its original mode handler. Each entry retains both
+table bindings and all three local call targets.
+
+The scoped GNU EE route keeps the indexed address separate from the
+scaled offset. It allocates that short-lived address after the other
+operands, and offers the earlier, dead offset register as a preference
+for the loaded state. The usual register conflict checks still apply.
+Twelve control objects retain their SHA-256.
+
+### Metalis effect cursors
+
+The [effect loop](../../src/levels/15_giant_clank_metalis/LEVEL_15_104B30.c) reproduces 192 linked bytes at
+both Metalis placements from one source. The eight 0x30-byte elements
+use their original target-vector array and each mask bit selects the
+original effect or clear call.
+
+The GNU EE trial variant orders the strided cursor before the adjacent
+integer counter during global allocation. The MIPS RTL reorganization
+then orders the independent equal-stride cursor steps before the
+existing delay-slot pass. Twelve control objects built with the base
+GNU EE trial compiler retain their SHA-256.
