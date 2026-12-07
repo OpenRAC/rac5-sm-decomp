@@ -101,6 +101,11 @@ class GenProgressReportTests(unittest.TestCase):
                             or "/".join(name.split("/")[:2]) in homes, name)
         # Boot twins name their tiles; cited source files group them.
         self.assertIn("levels/shared/Quat_Slerp__FP4QUATPC4QUATT1f", names)
+        acidbomb = next(item for item in units if item["name"] ==
+                        "levels/shared/Acidbomb_activate.LEVEL_01_1366F0")
+        self.assertEqual(acidbomb["functions"][0]["name"], "func_1366F0")
+        self.assertEqual(acidbomb["metadata"]["source_path"],
+                         "src/levels/shared/LEVEL_01_1366F0.c")
         self.assertTrue(any(name.startswith("levels/shared/CORE/Breakable/") for name in names))
         self.assertEqual(sum(code(item)[0] for item in units),
                          int(self.us["measures"]["total_code"]))

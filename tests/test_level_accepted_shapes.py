@@ -106,6 +106,23 @@ class LevelAcceptedShapesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "part of a candidate unit"):
             covering_source(spans, {"LEVEL_01.REL": [0x304]}, "LEVEL_01.REL", 0x300, 12)
 
+    def test_callback_roles_require_all_copies_to_agree(self) -> None:
+        a, b = "LEVEL_01.REL", "LEVEL_02.REL"
+        sites = [(a, 0x100, 32, "shared", True, ""), (b, 0x200, 32, "shared", True, "")]
+        extras = {a: (0, 0), b: (0, 0)}
+        order = [a, b]
+        role = ("Acidbomb", "update")
+        good = {(a, 0x100): role, (b, 0x200): role}
+        base = shape_unit_rows(sites, extras, order)
+        named = shape_unit_rows(sites, extras, order, callbacks=good)
+        self.assertEqual(named[0]["callback_role"], role)
+        self.assertEqual(map_totals(base), map_totals(named))
+        for roles in ({(a, 0x100): role}, {**good, (b, 0x200): ("Other", "update")}):
+            self.assertEqual(shape_unit_rows(sites, extras, order, callbacks=roles), base)
+        twin = shape_unit_rows(sites, extras, order, labels=lambda *_: ("Original__Fv", ""),
+                               callbacks=good)
+        self.assertNotIn("callback_role", twin[0])
+
     def test_committed_map_closes_on_the_denominator(self) -> None:
         summary = json.loads(OUTPUT.read_text(encoding="utf-8"))
         broken = copy.deepcopy(summary)
