@@ -45,3 +45,38 @@ The synthetic relocation sweep covers all 21 USA modules. Constructor effects,
 later gameplay behavior and Europe need their own observations. Some named
 imports need boot or module symbols that are available only in the relevant
 runtime context.
+
+## Follow a new game into Pokitaru
+
+Use the USA disc (game CRC `8661F7BA`). Start at the title screen, choose
+**New Game** and follow the transition into Pokitaru (`LEVEL_01.REL`). Use the
+EE debugger to distinguish these milestones:
+
+1. **Relocation returned.** Break at `0x01E9BBA4`. Identify the module at
+   the address in `s2` and record the base and the relocation result in `v0`.
+   Use the comparison above for the file-backed bytes at this point.
+2. **The loader returned.** For the same load, break at `0x01E8F330`, the
+   return site of the call to `snDllLoaded` in `MODULE_LoadModule__FPCc`.
+   A zero result in `v0` means the loader succeeded. To verify that the
+   optional constructor actually ran, also break at its indirect call
+   (`0x01E9BC78`) and at its return site (`0x01E9BC80`).
+3. **Player input reached gameplay.** Continue past the opening cutscene.
+   Record the first observed response to a movement or jump input. For an
+   exact first responsive frame, replay the same inputs with frame advance
+   around the handoff and record the frame in that replay.
+
+Record the emulator and BIOS versions alongside the checkpoints. Keep save
+states, input recordings and memory dumps local. A failed checkpoint narrows
+the investigation to relocation, module initialization or the handoff to
+gameplay.
+
+On 7 December 2026, a retail USA **New Game** run in PCSX2 2.8.2 with
+OpenPS2BIOS 0.5 stopped at the relocation checkpoint with `LEVEL_01.REL`
+at `0x00D4B380` and a zero relocation result. The constructor call at
+`0x01E9BC78` targeted `0x00F35460`, which agrees with the relocated header
+entry. Execution reached the constructor return site at `0x01E9BC80` and
+`snDllLoaded` returned zero to `0x01E8F330`. After resuming, Ratchet moved
+on the beach and the HUD showed 59/60 ammo. The exact first responsive
+frame was not measured. The Memory Card was busy at the relocation
+checkpoint, so PCSX2 declined the save state and this run did not repeat
+the earlier byte-for-byte memory comparison.
