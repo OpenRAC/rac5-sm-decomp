@@ -1,40 +1,24 @@
-/* sceGimPictureGetPalettePixels__FP13SceGimPictureii 0x01E81690 (14 November
- * 2026).
- * Measured pinned: 22 differing words; first difference at 0x4.
- * Recover the observed types, statement order and lifetimes before retrying.
- * No matching credit.
+/* USA boot, 0x01E81690. Adapted from the shared level implementation.
+ * Local GNU replay reproduces 108 bytes with -mno-check-zero-division.
+ * One zero word follows the return. The following 32 bytes stay in the baseline.
  */
-typedef struct {
-    unsigned char pad[0x18];
-    int pixel_offset;
-    unsigned char pad2[0xE];
-    unsigned short width;
-    unsigned char pad3[2];
-    unsigned short height;
-} tGimChunk;
+void *sceGimPictureGetPalettePixels__FP13SceGimPictureii(const char *owner, int column, int frame)
+{
+    char *table;
+    int width;
+    int count;
 
-typedef struct {
-    unsigned char pad[0x10];
-    tGimChunk *chunk;
-} tGimPicture;
-
-int sceGimPictureGetPalettePixels__FP13SceGimPictureii(tGimPicture *picture, int x, int y) {
-    tGimChunk *chunk;
-    int row;
-
-    if (picture == 0) {
+    if (owner == 0)
         return 0;
-    }
-    chunk = picture->chunk;
-    if (chunk == 0) {
+    table = *(char **)(owner + 0x10);
+    if (table == 0)
         return 0;
-    }
-    if (x < 0 || x >= chunk->width) {
+    width = *(unsigned short *)(table + 0x2a);
+    count = *(unsigned short *)(table + 0x2e);
+    if (column < 0 || column >= width)
         return 0;
-    }
-    row = y % chunk->height;
-    if (row < 0) {
-        row += chunk->height;
-    }
-    return ((int *)((char *)chunk + chunk->pixel_offset))[chunk->width * row + x];
+    frame %= count;
+    if (frame < 0)
+        frame += count;
+    return *(void **)(table + *(int *)(table + 0x18) + (width * frame + column) * 4);
 }
