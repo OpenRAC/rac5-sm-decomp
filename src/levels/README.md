@@ -83,3 +83,14 @@ misplaced sources and rewrites the tables and documents that name them.
 `--name-twins` renames twin sources and their functions; refresh the object
 hashes of the renamed sources afterwards (`tools/level_c_gate.py
 --refresh-bodies`).
+
+## Callback labels in the progress report
+
+The USA ByteMatch map uses descriptive labels such as
+`Acidbomb_update.LEVEL_01_136740` when every placement of a shape
+has the same class and callback role in the retail registry.
+The offset stays in the label, and an original symbol takes priority.
+The level map generator records the evidence in
+[`shape_callback_labels.tsv`](../../config/levels/shape_callback_labels.tsv).
+These labels affect the map only. The report keeps the C symbol, source path
+and matching measures for each unit.
