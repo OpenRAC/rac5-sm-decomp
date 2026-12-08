@@ -22,7 +22,7 @@ class SwitchTable(NamedTuple):
 
 
 def read_switch_tables(path: Path, rows: list[dict], ends: dict[str, int]) -> dict:
-    """Require one nonoverlapping table at every placement of each selected source."""
+    """Require one nonoverlapping table section at each selected placement."""
     body_rows = {(row["module"], row["offset"]): row for row in rows}
     by_source = defaultdict(set)
     for key, row in body_rows.items():
@@ -65,7 +65,7 @@ def address_from_pair(module: bytes, hi: int, lo: int) -> int:
 
 def verify_switch_table(row: dict, table: SwitchTable, obj: dict, module: bytes,
                         packed: dict, named: set[int]) -> None:
-    """Check one C-owned read-only section, its address relocations and every case target."""
+    """Check one C-owned read-only section, each dispatch and every case target."""
     start, size = row["offset"], row["size"]
     pools = [section for section in obj["sections"]
              if section["flags"] & 2 and section["size"] and section["name"] != ".text"]
@@ -73,28 +73,51 @@ def verify_switch_table(row: dict, table: SwitchTable, obj: dict, module: bytes,
             or pools[0]["type"] != 1 or pools[0]["flags"] & 7 != 2
             or list(defined_functions(obj).values()) != [(0, size)]):
         raise ValueError("switch source must emit one whole body and one read-only table")
-    if table.start + table.size > HEADER.unpack_from(module)[1]:
+    table_end = table.start + table.size
+    if table_end > HEADER.unpack_from(module)[1]:
         raise ValueError("switch table lies outside the SNR2 load image")
-    references = [(reloc["type"], reloc["offset"]) for reloc in obj["relocs"]
+    references = [(reloc["type"], start + reloc["offset"]) for reloc in obj["relocs"]
                   if obj["symbols"][reloc["sym"]]["shndx"] == pools[0]["index"]]
-    if sorted(kind for kind, _ in references) != [5, 6]:
-        raise ValueError("compiler-emitted switch table requires one HI16/LO16 pair")
-    hi, = (start + offset for kind, offset in references if kind == 5)
-    lo, = (start + offset for kind, offset in references if kind == 6)
-    fixup = packed.get(hi)
-    low_fixup = packed.get(lo)
-    if (fixup is None or fixup.kind != 1 or fixup.low_site != lo
-            or low_fixup is None or low_fixup.kind != 0 or hi in named or lo in named):
-        raise ValueError("retail switch table requires a matching local HI16/LO16 pair")
-    if address_from_pair(module, hi, lo) != table.start:
+    highs = {site for kind, site in references if kind == 5}
+    lows = {site for kind, site in references if kind == 6}
+    if (not highs or len(highs) != len(lows)
+            or len(references) != len(highs) + len(lows)):
+        raise ValueError("compiler-emitted switch tables require HI16/LO16 pairs")
+
+    starts = set()
+    for hi in sorted(highs):
+        fixup = packed.get(hi)
+        lo = fixup.low_site if fixup and fixup.kind == 1 else None
+        low_fixup = packed.get(lo)
+        if (lo not in lows or low_fixup is None or low_fixup.kind != 0
+                or hi in named or lo in named):
+            raise ValueError("retail switch table requires a matching local HI16/LO16 pair")
+        lows.remove(lo)
+        target = address_from_pair(module, hi, lo)
+        if target % 4 or not table.start <= target < table_end or target in starts:
+            raise ValueError("retail switch dispatch references a different table")
+        starts.add(target)
+    if table.start not in starts:
         raise ValueError("retail switch dispatch references a different table")
-    for site in range(table.start, table.start + table.size, 4):
-        fixup = packed.get(site)
-        entry = WORD.unpack_from(module, site)[0]
-        if fixup is None or fixup.kind != 3 or site in named or entry % 4 or not start <= entry < start + size:
-            raise ValueError("invalid packed case target in level switch table")
+
+    bounds = [*sorted(starts), table_end]
+    for first, last in zip(bounds, bounds[1:]):
+        sites = range(first, last, 4)
+        padding = next((site for site in sites if site not in packed), last)
+        if padding < last and (
+            last == table_end or (last - table.start) % 16 or last - padding >= 16
+            or any(site in named or site in packed or WORD.unpack_from(module, site)[0]
+                   for site in range(padding, last, 4))
+        ):
+            raise ValueError("invalid alignment between level switch tables")
+        if padding - first < 8:
+            raise ValueError("level switch table requires at least two case targets")
+        for site in range(first, padding, 4):
+            entry = WORD.unpack_from(module, site)[0]
+            if packed[site].kind != 3 or site in named or entry % 4 or not start <= entry < start + size:
+                raise ValueError("invalid packed case target in level switch table")
     for site, fixup in packed.items():
-        if start <= site < start + size or table.start <= site < table.start + table.size:
+        if start <= site < start + size or table.start <= site < table_end:
             continue
         if fixup.kind == 3:
             target = WORD.unpack_from(module, site)[0]
@@ -102,5 +125,5 @@ def verify_switch_table(row: dict, table: SwitchTable, obj: dict, module: bytes,
             target = address_from_pair(module, site, fixup.low_site)
         else:
             continue
-        if table.start <= target < table.start + table.size:
+        if table.start <= target < table_end:
             raise ValueError("level switch table is also addressed by another body")

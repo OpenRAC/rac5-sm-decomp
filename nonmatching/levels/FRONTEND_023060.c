@@ -1,6 +1,9 @@
-/* USA FRONTEND.REL:0x023060 (22 November 2026): port of a sister decompilation
- * twin whose bytes compile exactly, not accepted.
- * No inventory interval starts at this offset. No matching credit.
+/*
+ * USA FRONTEND.REL:0x023060, 176 bytes. A targeted local link reproduced
+ * 176/176 body bytes with sdk991111 and the GNU EE assembler at -O2 -G0.
+ * The focused replay reproduced all 21 USA modules with unpinned tools. No
+ * matching credit. Reopen for pinned qualification and review of applicable
+ * placements.
  */
 /* FRONTEND:0x023060 -- runs the global constructor table, last entry first. Ported from OpenRAC/rac5-sm-decomp src/boot/__do_global_ctors.c (__do_global_ctors). */
 /* __do_global_ctors: from the L__main module of GCC's libgcc2.c,
