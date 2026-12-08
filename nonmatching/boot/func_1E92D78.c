@@ -1,12 +1,8 @@
 /*
  * USA boot candidate at 0x01E92D78; anonymous body extent 108 bytes.
- * This C body compared exactly in a local SN link using reconstructed GNU
- * pinned and gnu-ee-trial compilers with -O2 -G0. Those tools are not a
- * qualified project toolchain; this is not an accepted match. The current
- * gate rejects anonymous bodies followed by a zero word. Reopen when
- * the gate supports a reviewed anonymous extent and preserves its trailing
- * word, without weakening boundary checks. Promotion requires the qualified
- * complete boot gate and semantic boundary/ABI review.
+ * Local GNU EE replay reproduces the complete body and the
+ * boundary check verifies the following zero alignment word.
+ * Pinned qualification is pending.
  *
  * This callback-shaped reconstruction updates observed positional-record
  * fields. `long` is a measured ABI carrier; source spelling and the indirect
@@ -29,7 +25,7 @@ extern void func_1E92AB0(SND_Positional *sound);
 
 void func_1E92D78(int result, long data)
 {
-    SND_Positional *sound = (SND_Positional *)data;
+    SND_Positional *sound = (SND_Positional *)(unsigned int)data;
     int previous;
 
     if (sound != 0) {

@@ -6,7 +6,7 @@ import unittest
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from boot_witness_boundaries import (TEXT_START, catalogue_totals, qsort_callback_entries, render,
+from boot_witness_boundaries import (TEXT_START, atrac_callback_entries, catalogue_totals, qsort_callback_entries, render,
                                      terminal_kind, unnamed_alignment, verify_terminal_calls)
 from boot_c_campaign import verify_terminal_jump_object, verify_terminal_object
 from level_called_boundaries import closed_return_body
@@ -116,6 +116,39 @@ class WitnessBoundariesTests(unittest.TestCase):
         self.assertFalse(qsort_callback_entries(words, qsort, {call - 4: [start + 80]}))
         words[5] = 0x24070000
         self.assertFalse(qsort_callback_entries(words, qsort, {}))
+
+    def test_atrac_registration_checks_arguments_callee_and_delay_slot(self):
+        words = [0] * ((0x01E92308 - TEXT_START) // 4)
+        registrations = (
+            (0x01E92D78, 0x01E91B64, 0x01E91B78, 0x01E91B80, 10, 10,
+             "snd_PlaySoundVolPanPMPB_CB", 0x01E94E70, (0x0000482D,), 0x0240582D),
+            (0x01E92E60, 0x01E922AC, 0x01E922F0, 0x01E922FC, 22, 5,
+             "snd_SoundIsStillPlaying_CB", 0x01E95028, (0xAE220074, 0x0220302D), 0x8E040000),
+        )
+
+        def place(address, word):
+            words[(address - TEXT_START) // 4] = word
+
+        targets = {}
+        for entry, high, low, call, base, argument, callee, destination, setup, delay in registrations:
+            targets[callee] = (destination, destination + 8)
+            place(high, (15 << 26) | (base << 16) | ((entry + 0x8000) >> 16))
+            place(low, (9 << 26) | (base << 21) | (argument << 16) | (entry & 0xFFFF))
+            for index, word in enumerate(setup, start=1):
+                place(low + 4 * index, word)
+            place(call, (3 << 26) | (destination >> 2))
+            place(call + 4, delay)
+
+        self.assertEqual(atrac_callback_entries(words, targets, {}),
+                         {0x01E92D78: [0x01E91B80], 0x01E92E60: [0x01E922FC]})
+        self.assertEqual(atrac_callback_entries(words, targets, {0x01E91B7C: [TEXT_START]}),
+                         {0x01E92E60: [0x01E922FC]})
+        place(0x01E92300, 0)
+        self.assertEqual(atrac_callback_entries(words, targets, {}),
+                         {0x01E92D78: [0x01E91B80]})
+        targets["snd_PlaySoundVolPanPMPB_CB"] = (0x01E94E74, 0x01E94E7C)
+        self.assertEqual(atrac_callback_entries(words, targets, {}), {})
+
 
     def test_terminal_jump_must_reach_reviewed_entry_at_end_of_body(self):
         target = TEXT_START + 0x40
