@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 1016/1016 bytes, first difference +0x0.
+/* Ryllus, pinned: 1016/1016 bytes, first difference +0x0.
  * Reconcile the 17B088 target result and 040AF8 floating argument with the accepted declarations, then recover the impact and sound-call lifetimes.
  */
 

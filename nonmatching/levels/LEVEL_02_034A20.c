@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 884/848 bytes, first difference +0x0.
+/* Ryllus, pinned: 884/848 bytes, first difference +0x0.
  * Recover the endpoint and edge-helper contracts before testing the interpolation branch structure.
  */
 

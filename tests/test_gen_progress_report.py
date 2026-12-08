@@ -63,9 +63,9 @@ class GenProgressReportTests(unittest.TestCase):
         self.assertEqual(report["version"], 2)
         m = report["measures"]
         self.assertEqual(m["total_code"], "5171012")
-        self.assertEqual(m["matched_code"], "1540140")
-        self.assertAlmostEqual(m["matched_code_percent"], 29.7841, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (9853, 14568))
+        self.assertEqual(m["matched_code"], "1541716")
+        self.assertAlmostEqual(m["matched_code_percent"], 29.8146, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (9864, 14568))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
@@ -87,8 +87,8 @@ class GenProgressReportTests(unittest.TestCase):
         _by_module, unique_bytes, unique_sources = gen_progress_report.accepted_us_level_bodies(
             json.loads(gen_progress_report.STATUS.read_text(encoding="utf-8"))
         )
-        self.assertEqual(unique_bytes, 9948408)
-        self.assertEqual(unique_sources, 67460)
+        self.assertEqual(unique_bytes, 9965324)
+        self.assertEqual(unique_sources, 67565)
 
     def test_map_tiles_follow_the_source_tree_and_sum_to_the_headline(self) -> None:
         units = self.us["units"]
@@ -101,6 +101,11 @@ class GenProgressReportTests(unittest.TestCase):
                             or "/".join(name.split("/")[:2]) in homes, name)
         # Boot twins name their tiles; cited source files group them.
         self.assertIn("levels/shared/Quat_Slerp__FP4QUATPC4QUATT1f", names)
+        acidbomb = next(item for item in units if item["name"] ==
+                        "levels/shared/Acidbomb_activate.LEVEL_01_1366F0")
+        self.assertEqual(acidbomb["functions"][0]["name"], "func_1366F0")
+        self.assertEqual(acidbomb["metadata"]["source_path"],
+                         "src/levels/shared/LEVEL_01_1366F0.c")
         self.assertTrue(any(name.startswith("levels/shared/CORE/Breakable/") for name in names))
         self.assertEqual(sum(code(item)[0] for item in units),
                          int(self.us["measures"]["total_code"]))

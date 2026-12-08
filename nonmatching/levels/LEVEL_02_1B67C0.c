@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 820/900 bytes, first difference +0x4.
+/* Ryllus, pinned: 820/900 bytes, first difference +0x4.
  * Reconcile the proven 030820 integer result with its accepted void declaration, then review vector lifetimes and bounds insertion.
  */
 

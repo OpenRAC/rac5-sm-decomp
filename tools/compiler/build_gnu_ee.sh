@@ -91,6 +91,13 @@
 #                 gnu-ee-trial with patches/0019-rac5-fp-multiply-ready-order.patch
 #   gnu-ee-trial-move-order
 #                 the pinned chain with patches/0011-rac5-gpr-move-order.patch
+#   gnu-ee-trial-shared-mask-call-join
+#   gnu-ee-trial-unsigned-cap-prologue
+#   gnu-ee-trial-indirect-target-first
+#   gnu-ee-trial-leaf-multiply-shift
+#                 native shift count and low-product scratch in a closed leaf
+#   gnu-ee-trial-static-call-status
+#                 static call arguments after an independent status clear
 #   gnu-ee-trial-static-arg-save-order
 #                 static argument scheduling and the alternate saved-register order
 #   gnu-ee-trial-static-arg-order
@@ -133,7 +140,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-unsigned-cap-prologue gnu-ee-trial-indirect-target-first gnu-ee-trial-shared-mask-call-join gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
      sdk991111 sdk991111loopconstants sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -324,9 +331,36 @@ SUMS
 SUMS
     build_gas span5b "$OUT/span5b/as-rac5span5b"
     ;;
+  gnu-ee-trial-shared-mask-call-join)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
+      "$P/0053-rac5-shared-mask-call-join.patch"
+    sums "$selector" <<'SUMS'
+07ea5c7d5a34468fb248ccf449466303e47fb521396321e8e8cffef3a8ed5a6e  gcc/final.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
   gnu-ee-trial)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch"
     sums "$selector" <<< "$TRIAL_SUMS"
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-unsigned-cap-prologue)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0055-rac5-unsigned-cap-prologue.patch"
+    sums "$selector" <<'SUMS'
+d17c2e351b2a9808992cab1e7c2f60c99c4c5655bf9bf378f82dbd9c200df2bd  gcc/final.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-indirect-target-first)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0054-rac5-indirect-target-first.patch"
+    sums "$selector" <<'SUMS'
+ce4a17cb757440d1fb4e1971f7a70cc60e94adc23447233e94f187cc9e60f80d  gcc/local-alloc.c
+SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;
@@ -661,6 +695,22 @@ SUMS
       "$P/0011-rac5-gpr-move-order.patch"
     sums "$selector" <<'SUMS'
 30eef88cf369096f6beb101d37c73492803df73d3a546d62f2accb8238ab23fa  gcc/haifa-sched.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-leaf-multiply-shift)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" "$P/0052-rac5-leaf-multiply-shift.patch"
+    sums "$selector" <<'SUMS'
+7efc2eea997fed0ffc8913f4ba8b2cadc4c99479c759c4ddac4c61cdb88dd5c7  gcc/final.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-static-call-status)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" "$P/0051-rac5-static-call-status-order.patch"
+    sums "$selector" <<'SUMS'
+bdfffcd50a5b568df099441d1bb3d7bb455a218d39a679a5a35d6cd1c75a0207  gcc/final.c
 SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"

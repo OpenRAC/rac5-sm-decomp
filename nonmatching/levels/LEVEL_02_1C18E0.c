@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 1472/1364 bytes, first difference +0x0.
+/* Ryllus, pinned: 1472/1364 bytes, first difference +0x0.
  * Recover the segment and orientation stack lifetimes and independently identify the local bindings for both placements.
  */
 

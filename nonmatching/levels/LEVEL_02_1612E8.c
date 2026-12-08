@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 1436/1364 bytes, first difference +0x0.
+/* Ryllus, pinned: 1436/1364 bytes, first difference +0x0.
  * Recover the frame allocation for the two direction vectors and the four square-root call sites before changing the spring.
  */
 

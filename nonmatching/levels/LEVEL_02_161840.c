@@ -1,4 +1,4 @@
-/* Rykan V, gnu-ee-trial: 848/872 bytes, first difference +0x4.
+/* Ryllus, gnu-ee-trial: 848/872 bytes, first difference +0x4.
  * Recover the frame ownership of the spring and direction vectors and the comparison guarding the length calculation.
  */
 

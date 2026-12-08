@@ -68,7 +68,7 @@ class LevelSourceLayoutTest(unittest.TestCase):
         self.assertEqual(len(layout.SOURCE_DIRS), 21)
 
     def test_home_of_one_module_copies_and_several_modules(self) -> None:
-        self.assertEqual(layout.home({"LEVEL_02.REL"}), "02_rykan_v")
+        self.assertEqual(layout.home({"LEVEL_02.REL"}), "02_ryllus")
         self.assertEqual(layout.home({"LEVEL_21.REL"}), "15_giant_clank_metalis")
         self.assertEqual(layout.home({"LEVEL_15.REL", "LEVEL_21.REL"}),
                          "15_giant_clank_metalis")
@@ -125,7 +125,7 @@ class LevelSourceLayoutTest(unittest.TestCase):
                     "void func_004870(void)\n{\n    func_006120(0);\n}\n",
                 "src/levels/01_pokitaru/LEVEL_01_001000.c":
                     "void func_001000(unsigned int id)\n{\n}\n",
-                "src/levels/02_rykan_v/func_00001000.c":
+                "src/levels/02_ryllus/func_00001000.c":
                     "void func_00001000(unsigned int id)\n{\n}\n",
                 "src/levels/03_kalidon/LEVEL_03_000500.c":
                     "void func_000500(void)\n{\n}\nvoid func_000508(void)\n{\n}\n",
@@ -138,7 +138,7 @@ class LevelSourceLayoutTest(unittest.TestCase):
             lines = ["module\toffset\tsize\tsource",
                      "FRONTEND.REL\t0x004870\t8\tsrc/levels/frontend/FRONTEND_004870.c",
                      "LEVEL_01.REL\t0x001000\t8\tsrc/levels/01_pokitaru/LEVEL_01_001000.c",
-                     "LEVEL_02.REL\t4096\t8\tsrc/levels/02_rykan_v/func_00001000.c",
+                     "LEVEL_02.REL\t4096\t8\tsrc/levels/02_ryllus/func_00001000.c",
                      "LEVEL_03.REL\t0x000500\t8\tsrc/levels/03_kalidon/LEVEL_03_000500.c",
                      "LEVEL_04.REL\t0x000600\t8\tsrc/levels/04_metalis/LEVEL_04_000600.c"]
             bodies = root / "config/levels/bodies.tsv"
@@ -164,9 +164,9 @@ class LevelSourceLayoutTest(unittest.TestCase):
                     "src/levels/01_pokitaru/LEVEL_01_001000.c": (
                         "CAMERA_SetCurrentCamera__FUi",
                         "src/levels/01_pokitaru/CAMERA_SetCurrentCamera__FUi_LEVEL_01.c"),
-                    "src/levels/02_rykan_v/func_00001000.c": (
+                    "src/levels/02_ryllus/func_00001000.c": (
                         "CAMERA_SetCurrentCamera__FUi",
-                        "src/levels/02_rykan_v/CAMERA_SetCurrentCamera__FUi_LEVEL_02.c"),
+                        "src/levels/02_ryllus/CAMERA_SetCurrentCamera__FUi_LEVEL_02.c"),
                     "src/levels/frontend/FRONTEND_004870.c": (
                         "DISPLAY_CommitView__Fv",
                         "src/levels/frontend/DISPLAY_CommitView__Fv.c")})
@@ -179,7 +179,7 @@ class LevelSourceLayoutTest(unittest.TestCase):
             self.assertIn("void DISPLAY_CommitView__Fv(void)", renamed)
             self.assertIn("func_006120(0);", renamed)
             self.assertFalse((root / "src/levels/frontend/FRONTEND_004870.c").exists())
-            self.assertIn("src/levels/02_rykan_v/CAMERA_SetCurrentCamera__FUi_LEVEL_02.c",
+            self.assertIn("src/levels/02_ryllus/CAMERA_SetCurrentCamera__FUi_LEVEL_02.c",
                           bodies.read_text(encoding="utf-8"))
 
     def test_apply_moves_sources_and_rewrites_references(self) -> None:

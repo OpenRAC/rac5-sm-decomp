@@ -65,3 +65,80 @@ paused-memory evidence.
 The [shared level C gate](../gates/level-c-witness.md) preserves the measured
 frontend and level 01 hashes after C integration. The level 20 comparison
 provides an independent loader reference for a future gate comparison.
+
+## Ryllus after initialization
+
+On 7 December 2026, the USA campaign transition from Pokitaru to Ryllus
+(`LEVEL_02.REL`) reached `0x01E9BBA4` with `s2 = 0x00D32B80` and a zero
+relocation result in PCSX2 2.8.2 with OpenPS2BIOS 0.5. PCSX2 declined the
+save state at that checkpoint because the Memory Card was busy. The capture
+was taken after the landing cutscene, with Ratchet and the HUD visible.
+
+At the observed base, the reconstruction and the later capture agreed on
+the complete 2,112,896-byte candidate code interval `[0x80, 0x203E00)`.
+All 45,912 packed relocation sites and all 4,848 named relocation sites
+also agreed, including the 16 named sites with symbol indexes of 256 or
+higher. Across the 4,002,133 file-backed bytes, 488,698 differed, starting
+at offset `0x203EA8`. The timing of those changes remains unmeasured.
+Ryllus still needs a full comparison before its constructor runs.
+
+## Kalidon after initialization
+
+The same USA campaign session continued to Kalidon (`LEVEL_03.REL`). The
+relocation breakpoint remained armed but did not stop the run. The later
+gameplay capture contained one 128-byte-aligned module whose relocated
+header and embedded name matched the disc's Kalidon module, at
+`0x00D2F380`.
+
+The reconstruction at that base matched all 2,127,744 bytes in the
+candidate code interval `[0x80, 0x207800)`. All 46,131 packed relocation
+sites and all 5,012 named relocation sites matched, including the 17 named
+sites with symbol indexes of 256 or higher. Across the 4,017,372 file-backed
+bytes, 211,741 differed, starting at offset `0x2078A8`. As on Ryllus,
+the first difference was `0xA8` bytes past the candidate code interval's
+exclusive end. A capture before the constructor is needed to determine
+which differences were already present at relocation return.
+
+## Kalidon Skyboard course
+
+The USA campaign entered the course from Kalidon's race prompt. Before
+starting, the boot's active module slot 1 pointed to Kalidon
+(`LEVEL_03.REL`) at `0x00D2F380`. At the relocation breakpoint
+`0x01E9BBA4`, `s2` was `0x00E03B80` and the relocation result was zero.
+The Memory Card was busy, so the second save state was captured during
+the race. At that point slot 1 pointed to the Skyboard course
+(`LEVEL_22.REL`) at the new base. The relocated headers and embedded
+names independently identify both modules in their respective captures.
+
+The course capture matched the complete 1,369,216-byte candidate code
+interval `[0x80, 0x14E500)`, all 32,895 packed relocation sites, and all
+3,396 named relocation sites. Across the 3,145,784 file-backed bytes,
+199,147 differed, starting at `0x14E5A8`. As on Ryllus and Kalidon,
+the first difference was `0xA8` bytes past the candidate code interval's
+exclusive end. This comparison was made after initialization.
+
+On exit from the Skyboard challenge, active slot 1 pointed back to
+`LEVEL_03.REL` at its original base, `0x00D2F380`. Comparing the states at
+the race prompt before and after the course gave identical candidate code
+and relocation sites. The file-backed module bytes differed at 72,199
+positions outside those ranges, starting at `0x20791C`. The armed
+relocation breakpoint did not stop on the return, so these captures
+establish the active module and its contents after the transition.
+
+## Metalis after initialization
+
+The USA campaign transition to Metalis (`LEVEL_04.REL`) reached
+`0x01E9BBA4` with `s2 = 0x00D2F380` and a zero relocation result. The
+Memory Card was busy, so the state was captured later, with gameplay
+paused in the challenge menu. The relocated header and embedded name
+identified Metalis at that base, and the boot's active module slot 1
+pointed to it.
+
+The reconstruction matched the entire 2,130,560-byte candidate code
+interval `[0x80, 0x208300)`, all 4,850 named relocation sites, and
+46,134 of 46,135 packed relocation sites. The remaining site is a packed
+32-bit fixup at `0x21AA40`. It held zero in the gameplay capture, while
+the reconstruction points inside the module. Three bytes of this word
+differed. Across the 4,016,680 file-backed bytes, 495,923 differed,
+starting at `0x2083A8`. A pre-constructor capture is needed to determine
+when the word at `0x21AA40` diverges.

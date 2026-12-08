@@ -104,7 +104,7 @@ Adapted files:
 
 - `src/levels/frontend/FRONTEND_0238C8.c`
 - `src/levels/01_pokitaru/LEVEL_01_1EA948.c`
-- `src/levels/02_rykan_v/LEVEL_02_1FF5E0.c`
+- `src/levels/02_ryllus/LEVEL_02_1FF5E0.c`
 - `src/levels/03_kalidon/LEVEL_03_202FD8.c`
 - `src/levels/04_metalis/LEVEL_04_203B08.c`
 - `src/levels/05_medical_outpost/LEVEL_05_1D9D40.c`

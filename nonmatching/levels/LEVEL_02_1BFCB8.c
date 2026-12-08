@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 884/892 bytes, first difference +0x0.
+/* Ryllus, pinned: 884/892 bytes, first difference +0x0.
  * Reconcile the f12 distance in 1BFBB8 and 027530, then recover the distinct scratch lifetimes in the two fallback paths.
  */
 

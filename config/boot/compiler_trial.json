@@ -905,6 +905,7 @@
     "src/boot/moduleThreadContainer__FPv.c",
     "src/boot/module_init_01E8F7D8.c",
     "src/boot/module_remove_01E8F878.c",
+    "src/boot/mult64andshift.c",
     "src/boot/name__C9type_info.c",
     "src/boot/popmalloc.c",
     "src/boot/popmalloctotal.c",
@@ -2446,6 +2447,131 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-static-call-status": {
+      "id": "rac5-level-static-call-status",
+      "provenance": "Pinned GNU EE with 0051-rac5-static-call-status-order.patch. Order an independent byte status clear before the static arguments of the first call, complete its argument in the delay slot, and schedule the immediate argument before the halfword argument for the following call. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0051-rac5-static-call-status-order.patch",
+        "sha256_lf": "f92b3522866a08aec5834446251d55930b0534ed57946164f71e78b1f0effe49"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "0117d6cb2175d492f90c4a830383e0c3a46686bbbc16acff3d14e4a95130a126"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-leaf-multiply-shift": {
+      "id": "rac5-boot-leaf-multiply-shift",
+      "provenance": "Pinned GNU EE with 0052-rac5-leaf-multiply-shift.patch. The native R5900 variable 64-bit shift uses the low six count bits. In a verified unsigned multiply-and-shift leaf, fold the identical count mask and use the spare return-bank scratch for the low product. Rebuilt twice with 32-bit Linux GCC 3.3.5.",
+      "status": "measured and selected for the USA boot mult64andshift body",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0052-rac5-leaf-multiply-shift.patch",
+        "sha256_lf": "ff4a14a0d0d99110b1a3f8f8bcbd287d78b9d32456301c5d533cf3215dd360a1"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "46e0e2b6495dde33d8769e352f9c14147b08a5a5fff49742595d33a87540fb10"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-shared-mask-call-join": {
+      "id": "rac5-level-shared-mask-call-join",
+      "provenance": "The GNU EE trial compiler with 0053-rac5-shared-mask-call-join.patch. Align a shared mask test after the fallthrough reload when two annulled incoming guards perform the same load in their delay slots. Prefer the integer argument in the final call guard's delay slot when both outgoing argument registers are unused on the epilogue path. Rebuilt twice with the established 32-bit Linux GCC 3.3.5 build environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "0b53a486d8088a727e5c70e4b016d8c093b60cca6a3145b34ee29c86e6791118"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      },
+      "patch": {
+        "path": "tools/compiler/patches/0053-rac5-shared-mask-call-join.patch",
+        "sha256_lf": "b8fc979431b5ea3a57764f0eb7b5efc99f8175f144f081eea5538b7d9aaa9f5f"
+      }
+    },
+    "gnu-ee-trial-indirect-target-first": {
+      "id": "rac5-level-indirect-target-first",
+      "provenance": "The pinned GNU EE compiler with 0054-rac5-indirect-target-first.patch. Prefer the local single-use indirect call target before its single-use table address when both are loaded in the same basic block. Keep ordinary register eligibility and conflict checks. Rebuilt twice in the established 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0054-rac5-indirect-target-first.patch",
+        "sha256_lf": "a77c7b5e11b25cc8ffed6c98334a302adca53bb4d3548fd8cee05afed46fd784"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "ae656ae95b27f5d1853ec12984c62f940b44284f4dc1763b054e090cd2400df5"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
+    },
+    "gnu-ee-trial-unsigned-cap-prologue": {
+      "id": "rac5-level-unsigned-cap-prologue",
+      "provenance": "The pinned GNU EE compiler with 0055-rac5-unsigned-cap-prologue.patch. In a straight-line frame prologue, use an equivalent unsigned threshold test before loading the cap and move the independent equality constant to the original selection slot. The intervening frame and argument operations must have no affected dependencies. Rebuilt twice with the established 32-bit Linux GCC 3.3.5 environment.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0055-rac5-unsigned-cap-prologue.patch",
+        "sha256_lf": "cbb0f53fc65958d35cf9490bb9814ac710f7b81a0ef852c9d016eeee2799a78f"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "6e508aae1712f32d2b1fbd5e4a82f4458c8689a9f01c49aa27f338bf826f1342"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
@@ -2666,5 +2792,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1172
+  "expected_objects": 1173
 }

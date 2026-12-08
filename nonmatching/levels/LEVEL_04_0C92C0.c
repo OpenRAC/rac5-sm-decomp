@@ -1,5 +1,5 @@
 /* LEVEL_04.REL 0x0C92C0. Isolated pinned link reproduces 180 bytes.
- * Reproduces the 180-byte Metalis placement of the accepted Rykan V source.
+ * Reproduces the 180-byte Metalis placement of the accepted Ryllus source.
  * Review the local menu and sound helper bindings and reconcile the indexed
  * lookup's word-sized pointer return and menu record declaration.
  */

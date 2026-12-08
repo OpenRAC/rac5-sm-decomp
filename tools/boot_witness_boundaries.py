@@ -134,6 +134,45 @@ def qsort_callback_entries(words, qsort, edges):
     return entries
 
 
+def atrac_callback_entries(words, bounds, edges):
+    """Check the two ATRAC registrations on the verified USA boot image."""
+    registrations = (
+        # entry, high, argument load, call, callee, base GPR, argument GPR
+        (0x01E92D78, 0x01E91B64, 0x01E91B78, 0x01E91B80,
+         "snd_PlaySoundVolPanPMPB_CB", 10, 10),
+        (0x01E92E60, 0x01E922AC, 0x01E922F0, 0x01E922FC,
+         "snd_SoundIsStillPlaying_CB", 22, 5),
+    )
+
+    def at(address):
+        index = (address - TEXT_START) // 4
+        return words[index] if 0 <= index < len(words) else None
+
+    registered = {}
+    for entry, high, low, call, callee, base_register, argument in registrations:
+        destination = bounds.get(callee, (None,))[0]
+        if destination is None:
+            continue
+        expected_high = (15 << 26) | (base_register << 16) | ((entry + 0x8000) >> 16)
+        expected_low = (9 << 26) | (base_register << 21) | (argument << 16) | (entry & 0xFFFF)
+        expected_call = (3 << 26) | ((destination >> 2) & 0x03FFFFFF)
+        if (at(high), at(low), at(call)) != (expected_high, expected_low, expected_call):
+            continue
+        if any(edges.get(site) for site in range(low + 4, call + 8, 4)):
+            continue
+
+        # These instructions have no writes to the callback argument between
+        # materializing it and transferring to the registration function.
+        if argument == 10:
+            setup = (0x0000482D, expected_call, 0x0240582D)
+        else:
+            setup = (0xAE220074, 0x0220302D, expected_call, 0x8E040000)
+        if tuple(at(site) for site in range(low + 4, call + 8, 4)) != setup:
+            continue
+        registered[entry] = [call]
+    return registered
+
+
 def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels, code, decoder,
                       *, reviewed_terminal_jump=False, registered=None, replacement=None):
     """Corroborate a single zero following an independently referenced unnamed body."""
@@ -215,6 +254,7 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     bounds = label_bounds()
     label_starts = {start for start, _end in bounds.values()}
     registered = qsort_callback_entries(words, bounds.get("qsort", (None,))[0], edges)
+    registered.update(atrac_callback_entries(words, bounds, edges))
     code = struct.pack(f"<{len(words)}I", *words)
     replacements = {item.name: item for item in REPLACEMENTS}
     reviewed = {name: item for name, item in replacements.items()

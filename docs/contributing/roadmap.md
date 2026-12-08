@@ -45,14 +45,14 @@
    [boot C-object integration witness](../gates/boot-c-witness.md) preserves all
    raw retail `PT_LOAD` bytes and header. A combined trial now preserves them
    initially with twenty C functions linked together (`docs/gates/boot-c-witness.md`). The
-   current pure-C campaign recompiles 1,172 objects and catalogues 1,172 body extents;
+   current pure-C campaign recompiles 1,173 objects and catalogues 1,173 body extents;
    inline-assembly experiments are excluded. That
    evidence supports a reviewed boot placement set, not a general compiler or
    full runtime behavior. The later packaging gate rebuilds the entire ELF
    file exactly from the linked load image and numeric metadata.
    The [boot gate](../gates/boot-trial-gate.md) now rebuilds all C objects from
    SHA-pinned local tools and checks the complete load image reproducibly.
-   1,156 reviewed boot placements are accepted under this limited profile;
+   1,157 reviewed boot placements are accepted under this limited profile;
    level programs and the original compiler identity remain open.
    The [VU overlay audit](../build/dvp-overlays.md) privately reproduces the 31 DVP
    sections while preserving the exact load segment. An older direct SN-linker
@@ -97,8 +97,8 @@
    accepted 16-byte boot placement. The
    [level C gate](../gates/level-c-witness.md) accepts two authored C functions,
    8 and 72 bytes, at twenty level placements, plus a 476-byte frontend
-   initializer. Separately, the level-body table accepts 86,299 placements
-   carried by 67,460 sources. Other functions still need reviewed
+   initializer. Separately, the level-body table accepts 86,409 placements
+   carried by 67,565 sources. Other functions still need reviewed
    boundaries, compiler profiles and placement
    checks. The [scoped progress snapshot](../../progress/README.md) records
    measured status without publishing a premature game-wide percentage.

@@ -2,7 +2,7 @@
  * The RatchetCloneBlaster and RatchetCloneWrench descriptors share this callback.
  * It translates the two bounds by the linked owner's position and registers
  * them in the selected pool slot, releasing the old handle when necessary.
- * Adapted from src/levels/02_rykan_v/LEVEL_02_1C0BF0.c with the clone's +0x04
+ * Adapted from src/levels/02_ryllus/LEVEL_02_1C0BF0.c with the clone's +0x04
  * state layout and Quodrona pool and call bindings.
  *
  * The pinned -O2 -G0 link reproduces all 392 bytes, with zero differences.

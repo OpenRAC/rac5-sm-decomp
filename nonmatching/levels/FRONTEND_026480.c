@@ -1,6 +1,9 @@
-/* USA FRONTEND.REL:0x026480 (22 November 2026): port of a sister decompilation
- * twin whose bytes compile exactly, not accepted.
- * No inventory interval starts at this offset. No matching credit.
+/*
+ * USA FRONTEND.REL:0x026480, 120 bytes. A targeted local link reproduced
+ * 120/120 body bytes with sdk991111 and the GNU EE assembler at -O2 -G0.
+ * The focused replay reproduced all 21 USA modules with unpinned tools. No
+ * matching credit. Reopen for pinned qualification and review of applicable
+ * placements.
  */
 /* FRONTEND:0x026480 -- unlinks and returns the registered frame-info record starting at the given address. Ported from rac5-sm-decomp src/boot/__deregister_frame_info.c (__deregister_frame_info). */
 typedef struct frame_info {

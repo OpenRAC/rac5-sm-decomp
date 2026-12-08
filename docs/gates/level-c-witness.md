@@ -445,16 +445,18 @@ all 21 USA modules and 33,620 accepted placements with 2,398 SN link invocations
 at the 26 November 2026 snapshot it covers 79,703 placements with 4,617 invocations;
 batch links run serially to avoid contention in the pinned linker.
 
-A C function with a compiler-emitted switch table owns two ranges. The
+A C function with compiler-emitted switch tables owns two ranges. The
 function's body remains in the normal body catalogue, and
-`config/levels/switch_tables.tsv` records its read-only table at every
-placement. The gate confirms that the original dispatch references its own
-table through a packed HI16/LO16 pair and that each case is a packed local
-pointer inside the function. It links both sections from the same pinned
-object, compares their bytes, substitutes both ranges into the module and
-checks the full image hash. The table contributes to placement data bytes
-in the gate report. Only the compiled function body contributes to C code
-progress.
+`config/levels/switch_tables.tsv` records its read-only section at every
+placement. The gate checks a packed HI16/LO16 pair for each dispatch and
+requires each case to be a packed local pointer inside the function.
+Multiple tables can share the section, with only zero alignment words
+between them. The provisional USA FRONTEND body at `0x01DAC0` uses two
+40-byte tables with eight alignment bytes between them. The gate links
+both sections from the same pinned object, compares their bytes,
+substitutes both ranges into the module and checks the full image hash.
+The tables contribute to placement data bytes in the gate report. Only
+the compiled function body contributes to C code progress.
 
 
 The ignored `build/level-c-gate/report.json` starts as `incomplete` with zero

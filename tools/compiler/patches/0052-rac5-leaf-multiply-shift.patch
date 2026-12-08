@@ -1,0 +1,175 @@
+--- a/gcc/final.c
++++ b/gcc/final.c
+@@ -999,6 +999,163 @@
+ #define FIRST_INSN_ADDRESS 0
+ #endif
+ 
++
++/* Recognize a register assignment with the specified result mode.  */
++static rtx
++r5900_leaf_register_set (insn, mode)
++     rtx insn;
++     enum machine_mode mode;
++{
++  rtx set;
++  if (!insn || GET_CODE (insn) != INSN || RTX_FRAME_RELATED_P (insn))
++    return NULL_RTX;
++  set = PATTERN (insn);
++  if (GET_CODE (set) != SET || GET_CODE (SET_DEST (set)) != REG
++      || GET_MODE (SET_DEST (set)) != mode)
++    return NULL_RTX;
++  return set;
++}
++
++static int
++r5900_shift_product_part_p (set, reg, operation)
++     rtx set, reg;
++     enum rtx_code operation;
++{
++  rtx source = SET_SRC (set);
++  return (rtx_equal_p (SET_DEST (set), reg) && GET_CODE (source) == operation
++          && rtx_equal_p (XEXP (source, 0), reg)
++          && GET_CODE (XEXP (source, 1)) == CONST_INT
++          && INTVAL (XEXP (source, 1)) == 32);
++}
++
++/* A native DI variable shift consumes the low six bits of its count.
++   For a closed unsigned multiply-and-shift leaf, drop the redundant
++   mask and prefer the spare return-bank scratch for the low product.  */
++static void
++r5900_fold_leaf_multiply_shift (first)
++     rtx first;
++{
++  rtx multiply, mask, use, lo, hi, lo_left, hi_left, lo_right;
++  rtx combine, shift, result, final_use, ret, tail;
++  rtx pattern, accum, lower, upper, low_reg, high_reg, count, preferred;
++  rtx set_mask, set_lo, set_hi, set_lo_l, set_hi_l, set_lo_r;
++  rtx set_i, set_shift, set_result, expr, note;
++  rtx nodes[4], sets[4], replacement[4];
++  int i;
++
++  if (!TARGET_MIPS5900 || !TARGET_64BIT)
++    return;
++  for (multiply = first; multiply && GET_CODE (multiply) == NOTE;
++       multiply = NEXT_INSN (multiply))
++    ;
++  if (!multiply || GET_CODE (multiply) != INSN)
++    return;
++  pattern = PATTERN (multiply);
++  if (GET_CODE (pattern) != PARALLEL || XVECLEN (pattern, 0) != 3)
++    return;
++  accum = XVECEXP (pattern, 0, 0);
++  lower = XVECEXP (pattern, 0, 1);
++  upper = XVECEXP (pattern, 0, 2);
++  if (GET_CODE (accum) != SET || GET_CODE (SET_SRC (accum)) != MULT
++      || GET_MODE (SET_SRC (accum)) != DImode
++      || GET_CODE (XEXP (SET_SRC (accum), 0)) != ZERO_EXTEND
++      || GET_CODE (XEXP (SET_SRC (accum), 1)) != ZERO_EXTEND
++      || GET_CODE (lower) != CLOBBER || GET_CODE (XEXP (lower, 0)) != REG
++      || REGNO (XEXP (lower, 0)) != LO_REGNUM
++      || GET_CODE (upper) != CLOBBER || GET_CODE (XEXP (upper, 0)) != REG
++      || REGNO (XEXP (upper, 0)) != HI_REGNUM)
++    return;
++
++  mask = next_nonnote_insn (multiply);
++  set_mask = r5900_leaf_register_set (mask, SImode);
++  if (!set_mask || GET_CODE (SET_SRC (set_mask)) != AND)
++    return;
++  count = SET_DEST (set_mask);
++  expr = SET_SRC (set_mask);
++  if (!rtx_equal_p (XEXP (expr, 0), count)
++      || GET_CODE (XEXP (expr, 1)) != CONST_INT
++      || INTVAL (XEXP (expr, 1)) != 63)
++    return;
++  use = next_nonnote_insn (mask);
++  if (!use || GET_CODE (use) != INSN || GET_CODE (PATTERN (use)) != USE
++      || !rtx_equal_p (XEXP (PATTERN (use), 0), SET_DEST (accum)))
++    return;
++  lo = next_nonnote_insn (use);
++  hi = lo ? next_nonnote_insn (lo) : NULL_RTX;
++  lo_left = hi ? next_nonnote_insn (hi) : NULL_RTX;
++  hi_left = lo_left ? next_nonnote_insn (lo_left) : NULL_RTX;
++  lo_right = hi_left ? next_nonnote_insn (hi_left) : NULL_RTX;
++  combine = lo_right ? next_nonnote_insn (lo_right) : NULL_RTX;
++  shift = combine ? next_nonnote_insn (combine) : NULL_RTX;
++  result = shift ? next_nonnote_insn (shift) : NULL_RTX;
++  set_lo = r5900_leaf_register_set (lo, DImode);
++  set_hi = r5900_leaf_register_set (hi, DImode);
++  set_lo_l = r5900_leaf_register_set (lo_left, DImode);
++  set_hi_l = r5900_leaf_register_set (hi_left, DImode);
++  set_lo_r = r5900_leaf_register_set (lo_right, DImode);
++  set_i = r5900_leaf_register_set (combine, DImode);
++  set_shift = r5900_leaf_register_set (shift, DImode);
++  set_result = r5900_leaf_register_set (result, SImode);
++  if (!set_lo || !set_hi || !set_lo_l || !set_hi_l || !set_lo_r
++      || !set_i || !set_shift || !set_result
++      || !rtx_equal_p (SET_SRC (set_lo), XEXP (lower, 0))
++      || !rtx_equal_p (SET_SRC (set_hi), XEXP (upper, 0)))
++    return;
++  low_reg = SET_DEST (set_lo);
++  high_reg = SET_DEST (set_hi);
++  preferred = gen_rtx (REG, DImode, GP_RETURN + 1);
++  if (REGNO (high_reg) != GP_RETURN || REGNO (low_reg) == REGNO (high_reg)
++      || REGNO (low_reg) == REGNO (count)
++      || REGNO (count) == REGNO (high_reg) || REGNO (count) == REGNO (preferred)
++      || fixed_regs[REGNO (preferred)] || !call_used_regs[REGNO (preferred)]
++      || reg_overlap_mentioned_p (preferred, PATTERN (multiply))
++      || reg_overlap_mentioned_p (count, PATTERN (multiply))
++      || !r5900_shift_product_part_p (set_lo_l, low_reg, ASHIFT)
++      || !r5900_shift_product_part_p (set_hi_l, high_reg, ASHIFT)
++      || !r5900_shift_product_part_p (set_lo_r, low_reg, LSHIFTRT))
++    return;
++
++  expr = SET_SRC (set_i);
++  if (GET_CODE (expr) != IOR || !rtx_equal_p (SET_DEST (set_i), high_reg)
++      || !rtx_equal_p (XEXP (expr, 0), high_reg)
++      || !rtx_equal_p (XEXP (expr, 1), low_reg))
++    return;
++  note = find_regno_note (combine, REG_DEAD, REGNO (low_reg));
++  if (!note || !find_regno_note (shift, REG_DEAD, REGNO (count)))
++    return;
++  expr = SET_SRC (set_shift);
++  if (GET_CODE (expr) != LSHIFTRT || !rtx_equal_p (SET_DEST (set_shift), high_reg)
++      || !rtx_equal_p (XEXP (expr, 0), high_reg)
++      || !rtx_equal_p (XEXP (expr, 1), count)
++      || GET_CODE (SET_SRC (set_result)) != TRUNCATE
++      || REGNO (SET_DEST (set_result)) != GP_RETURN
++      || !rtx_equal_p (XEXP (SET_SRC (set_result), 0), high_reg))
++    return;
++  final_use = next_nonnote_insn (result);
++  ret = final_use ? next_nonnote_insn (final_use) : NULL_RTX;
++  tail = ret ? next_nonnote_insn (ret) : NULL_RTX;
++  if (!final_use || GET_CODE (final_use) != INSN
++      || GET_CODE (PATTERN (final_use)) != USE
++      || !rtx_equal_p (XEXP (PATTERN (final_use), 0), SET_DEST (set_result))
++      || !ret || GET_CODE (ret) != JUMP_INSN || GET_CODE (PATTERN (ret)) != RETURN
++      || (tail && (GET_CODE (tail) != BARRIER || next_nonnote_insn (tail))))
++    return;
++
++  if (!rtx_equal_p (low_reg, preferred))
++    {
++      nodes[0] = lo; nodes[1] = lo_left; nodes[2] = lo_right; nodes[3] = combine;
++      sets[0] = set_lo; sets[1] = set_lo_l; sets[2] = set_lo_r; sets[3] = set_i;
++      for (i = 0; i < 4; i++)
++        replacement[i] = replace_rtx (copy_rtx (sets[i]), low_reg, preferred);
++      for (i = 0; i < 4; i++)
++        validate_change (nodes[i], &PATTERN (nodes[i]), replacement[i], 1);
++      if (!apply_change_group ())
++        return;
++      XEXP (note, 0) = preferred;
++    }
++  delete_insn (mask);
++}
++
+ /* shorten_branches might be called multiple times:  for example, the SH
+    port splits out-of-range conditional branches in MACHINE_DEPENDENT_REORG.
+    In order to do this, it needs proper length information, which it obtains
+@@ -1047,6 +1204,8 @@
+ 
+   /* We must do some computations even when not actually shortening, in
+      order to get the alignment information for the labels.  */
++
++  r5900_fold_leaf_multiply_shift (first);
+ 
+   init_insn_lengths ();
+ 

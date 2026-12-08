@@ -39,6 +39,28 @@ class SwitchTableTests(unittest.TestCase):
     def test_body_and_table_are_independently_linkable(self):
         self.verify()
 
+    def add_second_dispatch(self):
+        self.table = self.table._replace(size=24)
+        self.object["sections"][1]["size"] = self.table.size
+        self.object["relocs"] += [{"offset": 8, "type": 5, "sym": 1},
+                                  {"offset": 12, "type": 6, "sym": 1}]
+        struct.pack_into("<I", self.module, 0x8C, 0xB0)
+        struct.pack_into("<II", self.module, 0xB0, 0x8C, 0x88)
+        self.packed.update({0x88: PackedRelocation(1, 0x88, 0x8C),
+                            0x8C: PackedRelocation(0, 0x8C),
+                            0xB0: PackedRelocation(3, 0xB0),
+                            0xB4: PackedRelocation(3, 0xB4)})
+
+    def test_linkable_switch_tables_can_share_a_read_only_section(self):
+        self.add_second_dispatch()
+        self.verify()
+
+    def test_rejects_nonzero_inter_table_alignment(self):
+        self.add_second_dispatch()
+        struct.pack_into("<I", self.module, 0xA8, 1)
+        with self.assertRaisesRegex(ValueError, "invalid alignment"):
+            self.verify()
+
     def test_rejects_case_pointer_outside_its_body(self):
         struct.pack_into("<I", self.module, 0xA4, 0x90)
         with self.assertRaisesRegex(ValueError, "packed case target"):

@@ -1,6 +1,6 @@
 /* USA LEVEL_16.REL:0x0B2F60.
  * pinned/gnu-ee-trial, 180/180 linked bytes, exact in the local link.
- * Exact placement adaptation of the accepted Rykan V menu-input routine.
+ * Exact placement adaptation of the accepted Ryllus menu-input routine.
  * Compare the other address-local call and menu object bindings before
  * integration.
  */

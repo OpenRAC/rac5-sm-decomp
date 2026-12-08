@@ -1,0 +1,194 @@
+--- a/gcc/final.c
++++ b/gcc/final.c
+@@ -999,6 +999,182 @@
+ #define FIRST_INSN_ADDRESS 0
+ #endif
+ 
++
++/* Recognize one ordinary, non-frame-setting move.  */
++static rtx
++r5900_static_call_set (insn)
++     rtx insn;
++{
++  if (!insn || GET_CODE (insn) != INSN || RTX_FRAME_RELATED_P (insn)
++      || GET_CODE (PATTERN (insn)) != SET)
++    return NULL_RTX;
++  return PATTERN (insn);
++}
++
++static int
++r5900_static_call_arg_p (reg)
++     rtx reg;
++{
++  return (GET_CODE (reg) == REG && GET_MODE (reg) == SImode
++          && REGNO (reg) < FIRST_PSEUDO_REGISTER
++          && FUNCTION_ARG_REGNO_P (REGNO (reg)));
++}
++
++static int
++r5900_static_call_uses (call, reg)
++     rtx call, reg;
++{
++  rtx usage;
++  for (usage = CALL_INSN_FUNCTION_USAGE (call); usage; usage = XEXP (usage, 1))
++    if (GET_CODE (XEXP (usage, 0)) == USE
++        && rtx_equal_p (XEXP (XEXP (usage, 0), 0), reg))
++      return 1;
++  return 0;
++}
++
++static rtx
++r5900_static_call_sequence (insn)
++     rtx insn;
++{
++  rtx call, pattern, destination;
++  if (!insn || GET_CODE (insn) != INSN
++      || GET_CODE (PATTERN (insn)) != SEQUENCE
++      || XVECLEN (PATTERN (insn), 0) != 2)
++    return NULL_RTX;
++  call = XVECEXP (PATTERN (insn), 0, 0);
++  if (GET_CODE (call) != CALL_INSN)
++    return NULL_RTX;
++  pattern = PATTERN (call);
++  if (GET_CODE (pattern) != PARALLEL || XVECLEN (pattern, 0) != 2
++      || GET_CODE (XVECEXP (pattern, 0, 0)) != CALL)
++    return NULL_RTX;
++  destination = XEXP (XVECEXP (pattern, 0, 0), 0);
++  if (GET_CODE (destination) != MEM
++      || GET_CODE (XEXP (destination, 0)) != SYMBOL_REF)
++    return NULL_RTX;
++  return call;
++}
++
++/* Keep an independent status clear before the outgoing argument setup.
++   Only rotate instructions in one straight-line run following a
++   conditional branch.  The address must use a saved register, and
++   the old delay slot and replacement must both precede the callee.  */
++static void
++r5900_schedule_static_call_arguments (first)
++     rtx first;
++{
++  rtx a, b, c, d, seq, call, delay, load, imm, seq2, call2;
++  rtx high, low, number, combine, clear, read, immediate, after;
++  rtx arg0, arg1, arg2, a0, addr, symbol, p, earlier, state;
++  rtx order[7], prior[7], patterns[7], notes[7];
++  int j;
++
++  for (a = first; a; a = NEXT_INSN (a))
++    {
++      b = NEXT_INSN (a);
++      high = r5900_static_call_set (a);
++      low = r5900_static_call_set (b);
++      if (!high || !low || GET_CODE (SET_SRC (high)) != CONST_INT
++          || GET_CODE (SET_SRC (low)) != LO_SUM)
++        continue;
++      c = NEXT_INSN (b);
++      d = c ? NEXT_INSN (c) : NULL_RTX;
++      seq = d ? NEXT_INSN (d) : NULL_RTX;
++      number = r5900_static_call_set (c);
++      combine = r5900_static_call_set (d);
++      call = r5900_static_call_sequence (seq);
++      if (!number || !combine || !call || GET_CODE (SET_SRC (number)) != CONST_INT
++          || GET_CODE (SET_SRC (combine)) != IOR
++          || GET_CODE (XEXP (SET_SRC (combine), 1)) != CONST_INT)
++        continue;
++      arg0 = SET_DEST (low);
++      arg1 = SET_DEST (number);
++      arg2 = SET_DEST (high);
++      if (!r5900_static_call_arg_p (arg0) || !r5900_static_call_arg_p (arg1)
++          || !r5900_static_call_arg_p (arg2)
++          || REGNO (arg0) == REGNO (arg1) || REGNO (arg0) == REGNO (arg2)
++          || REGNO (arg1) == REGNO (arg2)
++          || !rtx_equal_p (SET_DEST (combine), arg2)
++          || !rtx_equal_p (XEXP (SET_SRC (combine), 0), arg2)
++          || !rtx_equal_p (XEXP (SET_SRC (low), 0), arg0)
++          || !r5900_static_call_uses (call, arg0)
++          || !r5900_static_call_uses (call, arg1)
++          || !r5900_static_call_uses (call, arg2))
++        continue;
++      symbol = XEXP (SET_SRC (low), 1);
++      p = prev_nonnote_insn (a);
++      if (GET_CODE (symbol) != SYMBOL_REF || !p || GET_CODE (p) != INSN
++          || GET_CODE (PATTERN (p)) != SEQUENCE
++          || XVECLEN (PATTERN (p), 0) != 2
++          || GET_CODE (XVECEXP (PATTERN (p), 0, 0)) != JUMP_INSN)
++        continue;
++      earlier = PATTERN (XVECEXP (PATTERN (p), 0, 0));
++      if (GET_CODE (earlier) != SET || SET_DEST (earlier) != pc_rtx
++          || GET_CODE (SET_SRC (earlier)) != IF_THEN_ELSE)
++        continue;
++      earlier = r5900_static_call_set (XVECEXP (PATTERN (p), 0, 1));
++      if (!earlier || !rtx_equal_p (SET_DEST (earlier), arg0)
++          || GET_CODE (SET_SRC (earlier)) != HIGH
++          || !rtx_equal_p (XEXP (SET_SRC (earlier), 0), symbol))
++        continue;
++
++      delay = XVECEXP (PATTERN (seq), 0, 1);
++      clear = r5900_static_call_set (delay);
++      if (!clear || SET_SRC (clear) != const0_rtx
++          || GET_CODE (SET_DEST (clear)) != MEM
++          || GET_MODE (SET_DEST (clear)) != QImode
++          || MEM_VOLATILE_P (SET_DEST (clear)))
++        continue;
++      addr = XEXP (SET_DEST (clear), 0);
++      if (GET_CODE (addr) != LO_SUM || GET_CODE (XEXP (addr, 1)) != SYMBOL_REF)
++        continue;
++      state = XEXP (addr, 0);
++      if (GET_CODE (state) != REG || REGNO (state) >= FIRST_PSEUDO_REGISTER
++          || fixed_regs[REGNO (state)] || call_used_regs[REGNO (state)]
++          || reg_overlap_mentioned_p (arg0, addr)
++          || reg_overlap_mentioned_p (arg1, addr)
++          || reg_overlap_mentioned_p (arg2, addr))
++        continue;
++
++      load = NEXT_INSN (seq);
++      imm = load ? NEXT_INSN (load) : NULL_RTX;
++      seq2 = imm ? NEXT_INSN (imm) : NULL_RTX;
++      read = r5900_static_call_set (load);
++      immediate = r5900_static_call_set (imm);
++      call2 = r5900_static_call_sequence (seq2);
++      if (!read || !immediate || !call2
++          || GET_CODE (SET_SRC (read)) != ZERO_EXTEND || GET_CODE (SET_SRC (immediate)) != CONST_INT
++          || !rtx_equal_p (SET_DEST (read), arg1)
++          || !rtx_equal_p (SET_DEST (immediate), arg0)
++          || !r5900_static_call_uses (call2, arg0)
++          || !r5900_static_call_uses (call2, arg1)
++          || !r5900_static_call_uses (call2, arg2))
++        continue;
++      a0 = XEXP (SET_SRC (read), 0);
++      after = r5900_static_call_set (XVECEXP (PATTERN (seq2), 0, 1));
++      if (GET_CODE (a0) != MEM || GET_MODE (a0) != HImode || MEM_VOLATILE_P (a0)
++          || reg_overlap_mentioned_p (arg0, a0)
++          || !after || !rtx_equal_p (SET_DEST (after), arg2)
++          || SET_SRC (after) != const0_rtx)
++        continue;
++
++      order[0] = a; order[1] = b; order[2] = c; order[3] = d;
++      order[4] = delay; order[5] = load; order[6] = imm;
++      prior[0] = delay; prior[1] = a; prior[2] = b; prior[3] = c;
++      prior[4] = d; prior[5] = imm; prior[6] = load;
++      for (j = 0; j < 7; j++)
++        {
++          patterns[j] = copy_rtx (PATTERN (prior[j]));
++          notes[j] = REG_NOTES (prior[j]);
++        }
++      for (j = 0; j < 7; j++)
++        validate_change (order[j], &PATTERN (order[j]), patterns[j], 1);
++      if (apply_change_group ())
++        for (j = 0; j < 7; j++)
++          REG_NOTES (order[j]) = notes[j];
++    }
++}
++
+ /* shorten_branches might be called multiple times:  for example, the SH
+    port splits out-of-range conditional branches in MACHINE_DEPENDENT_REORG.
+    In order to do this, it needs proper length information, which it obtains
+@@ -1047,6 +1223,8 @@
+ 
+   /* We must do some computations even when not actually shortening, in
+      order to get the alignment information for the labels.  */
++
++  r5900_schedule_static_call_arguments (first);
+ 
+   init_insn_lengths ();
+ 

@@ -1,0 +1,67 @@
+/*
+ * USA FRONTEND.REL:0x00B0A0, 556 bytes. A targeted local link reproduced
+ * 556/556 body bytes and the 72-byte jump table at 0x107780 with pinned and
+ * the GNU EE assembler at -O2 -G0.
+ * The focused replay reproduced all 21 USA modules with unpinned tools. No
+ * matching credit. Reopen for pinned qualification and review of applicable
+ * placements.
+ */
+/* FRONTEND:0x00B0A0, 556 bytes. Draws up to three glyph quads for one character code: the code is decoded into a byte count and up to three table-driven texture cells, then the quads are emitted with the given colour. */
+
+extern int func_00AF50(unsigned short code, unsigned char *out);
+extern void func_00EA70(void *p, short a, short b, short c, short d, int z1, int z2, int u, int v, int w);
+extern void *D_0002FDD4;
+extern unsigned char D_0002FF20[];
+extern unsigned char D_0002FF40[];
+extern unsigned char D_0002FF78[];
+
+int func_00B0A0(unsigned short code, short x, short y, unsigned int color)
+{
+    unsigned char buf[16];
+    int n;
+    int a0;
+    int s2 = 0xFF;
+    int s5 = 0xFF;
+    short yy = y + 2;
+
+    n = func_00AF50(code, buf);
+    switch (n - 1) {
+    case 0:
+        a0 = 0;
+        break;
+    case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
+        a0 = (n - 3) & 0xFF;
+        s2 = 0;
+        break;
+    case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
+        a0 = (n - 11) & 0xFF;
+        s2 = 1;
+        s5 = 0;
+        break;
+    default:
+        return 0;
+    }
+
+    if (a0 != 0xFF) {
+        int t = D_0002FF20[buf[0]];
+        int t1 = (((t & 1) << 7) + (a0 << 4)) & 0xFF;
+        int t2 = (t << 3) & 0xF0;
+        func_00EA70(D_0002FDD4, x, yy - 14, x + 16, yy, t1, t2, t1 + 16, t2 + 16, color);
+    }
+
+    if (s2 != 0xFF) {
+        int t = D_0002FF40[buf[1]];
+        int t1 = (((t & 7) << 5) + (s2 << 4)) & 0xFF;
+        int t2 = ((((unsigned int)t >> 3) << 4) - 0x60) & 0xFF;
+        func_00EA70(D_0002FDD4, x, yy - 14, x + 16, yy, t1, t2, t1 + 16, t2 + 16, color);
+    }
+
+    if (s5 != 0xFF) {
+        int t = D_0002FF78[buf[2]];
+        int t2 = ((t & 0xF0) - 0x30) & 0xFF;
+        int t1 = (t & 0xF) << 4;
+        func_00EA70(D_0002FDD4, x, yy - 14, x + 16, yy, t1, t2, t1 + 16, t2 + 16, color);
+    }
+
+    return 16;
+}

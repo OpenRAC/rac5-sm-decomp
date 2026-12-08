@@ -1,4 +1,4 @@
-/* Rykan V, gnu-ee-trial-divpad: 1056/1104 bytes, first difference +0x4.
+/* Ryllus, gnu-ee-trial-divpad: 1056/1104 bytes, first difference +0x4.
  * Recover the local byte-ID and score-array lifetimes and test the counted-loop shape.
  */
 

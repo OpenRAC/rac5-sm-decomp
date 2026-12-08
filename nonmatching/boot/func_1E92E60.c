@@ -1,12 +1,8 @@
 /*
  * USA boot candidate at 0x01E92E60; anonymous body extent 52 bytes.
- * This C body compared exactly in a local SN link using reconstructed GNU
- * pinned and gnu-ee-trial compilers with -O2 -G0. Those tools are not a
- * qualified project toolchain; this is not an accepted match. The current
- * gate rejects anonymous bodies followed by a zero word. Reopen when
- * the gate supports a reviewed anonymous extent and preserves its trailing
- * word, without weakening boundary checks. Promotion requires the qualified
- * complete boot gate and semantic boundary/ABI review.
+ * Local GNU EE replay reproduces the complete body and the
+ * boundary check verifies the following zero alignment word.
+ * Pinned qualification is pending.
  *
  * This callback-shaped reconstruction updates observed ATRAC-instance fields.
  * `long` is a measured ABI carrier; source spelling and the indirect
@@ -25,7 +21,7 @@ typedef struct {
 
 void func_1E92E60(int result, long data)
 {
-    ATRACInstance *instance = (ATRACInstance *)data;
+    ATRACInstance *instance = (ATRACInstance *)(unsigned int)data;
 
     if (instance != 0) {
         if (result == 0) {

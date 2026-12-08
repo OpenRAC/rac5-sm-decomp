@@ -1,4 +1,4 @@
-/* USA Rykan V hit callback. Apply the selected modifier and preserve the
+/* USA Ryllus hit callback. Apply the selected modifier and preserve the
  * original target callback result and hit-list insertion order.
  */
 typedef struct Item Item;

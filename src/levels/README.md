@@ -9,15 +9,15 @@ levels as SNR2 modules, so a directory stands for one `*.REL` module.
 | --- | --- | --- |
 | [`frontend/`](frontend) | `FRONTEND.REL` | Frontend menus |
 | [`01_pokitaru/`](01_pokitaru) | `LEVEL_01.REL` | Pokitaru (Jowai Resort) |
-| [`02_rykan_v/`](02_rykan_v) | `LEVEL_02.REL` | Rykan V (Lava Fields) |
-| [`03_kalidon/`](03_kalidon) | `LEVEL_03.REL` | Kalidon (Cerullean Sector) |
+| [`02_ryllus/`](02_ryllus) | `LEVEL_02.REL` | Ryllus (Vetega Jungle) |
+| [`03_kalidon/`](03_kalidon) | `LEVEL_03.REL` | Kalidon (Mechanoid Factory) |
 | [`04_metalis/`](04_metalis) | `LEVEL_04.REL` | Metalis (Junkyard) |
 | [`05_medical_outpost/`](05_medical_outpost) | `LEVEL_05.REL` | Medical Outpost Omega |
 | [`06_challax/`](06_challax) | `LEVEL_06.REL` | Challax (Technomite City) |
 | [`07_dreamtime/`](07_dreamtime) | `LEVEL_07.REL` | Pokitaru Dreamtime |
-| [`08_dayni_moon/`](08_dayni_moon) | `LEVEL_08.REL` | Dayni Moon (Agricultural Planet) |
+| [`08_dayni_moon/`](08_dayni_moon) | `LEVEL_08.REL` | Dayni Moon (Farming Cooperative) |
 | [`09_inside_clank/`](09_inside_clank) | `LEVEL_09.REL` | Inside Clank |
-| [`10_quodrona/`](10_quodrona) | `LEVEL_10.REL` | Quodrona (Otto-Matic Factory) |
+| [`10_quodrona/`](10_quodrona) | `LEVEL_10.REL` | Quodrona (Clone Factory) |
 | [`15_giant_clank_metalis/`](15_giant_clank_metalis) | `LEVEL_15.REL`, `LEVEL_21.REL` | Giant Clank (Metalis); `LEVEL_21.REL`, Giant Clank in space, is a byte-identical copy |
 | [`16_multiplayer_01/`](16_multiplayer_01) | `LEVEL_16.REL` | Multiplayer (Map 1) |
 | [`17_multiplayer_02/`](17_multiplayer_02) | `LEVEL_17.REL` | Multiplayer (Map 2) |
@@ -28,6 +28,11 @@ levels as SNR2 modules, so a directory stands for one `*.REL` module.
 | [`23_skyboard_challax/`](23_skyboard_challax) | `LEVEL_23.REL` | Skyboard Race (Challax) |
 | [`24_treehouse/`](24_treehouse) | `LEVEL_24.REL` | High Impact Games Treehouse |
 | [`shared/`](shared) | two or more | sources linked in several modules |
+
+The area labels for Ryllus, Kalidon, Dayni Moon and Quodrona come from
+the English location strings in `HUD/LOCALDAT.BIN` on the NTSC-U disc.
+The scene reference `jungleruins.mb.wad` in `LEVEL_02.REL` confirms
+the Ryllus assignment.
 
 The rule is mechanical. A body source lives in the directory of its module
 when every placement of it in
@@ -78,3 +83,14 @@ misplaced sources and rewrites the tables and documents that name them.
 `--name-twins` renames twin sources and their functions; refresh the object
 hashes of the renamed sources afterwards (`tools/level_c_gate.py
 --refresh-bodies`).
+
+## Callback labels in the progress report
+
+The USA ByteMatch map uses descriptive labels such as
+`Acidbomb_update.LEVEL_01_136740` when every placement of a shape
+has the same class and callback role in the retail registry.
+The offset stays in the label, and an original symbol takes priority.
+The level map generator records the evidence in
+[`shape_callback_labels.tsv`](../../config/levels/shape_callback_labels.tsv).
+These labels affect the map only. The report keeps the C symbol, source path
+and matching measures for each unit.

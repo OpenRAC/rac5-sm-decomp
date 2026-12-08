@@ -1,4 +1,4 @@
-/* Rykan V, pinned: 1104/1264 bytes, first difference +0x0.
+/* Ryllus, pinned: 1104/1264 bytes, first difference +0x0.
  * Recover the lifetime of the segment, direction and marker temporaries while preserving the identical endpoints passed to the second trace.
  */
 
