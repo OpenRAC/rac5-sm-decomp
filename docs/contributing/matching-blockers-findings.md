@@ -2474,10 +2474,14 @@ remain in `nonmatching/` with their first difference and reopening
 condition. The [164-byte float clamp](../../src/levels/01_pokitaru/LEVEL_01_0023B0.c) (accepted 9 November 2026)
 differs only in one branch destination after natural C restructuring.
 The [double classifier](../../src/levels/shared/FRONTEND_023528.c) (accepted 22 November 2026) has a
-152-byte Ghidra body followed by a nonzero word inside the 156-byte
-candidate interval; no credit is claimed for that extra word or its
-unresolved ownership. Five qualified `cc1` routes did not resolve the
-other representative differences.
+156-byte extent at the FRONTEND entry and all twenty numbered USA level
+placements. The 152-byte Ghidra extent ends at the return instruction.
+The following word executes in its delay slot. The 152-byte flow check
+therefore leaves a delay slot outside the body, while the 156-byte check
+closes at all twenty-one placements. The audit found no incoming direct
+edge from outside the body into its interior, and no relocated code
+pointer to the final word. Five qualified `cc1` routes did not resolve
+the other representative differences.
 
 Four new shared C sources and four existing sources cover 112 exact USA
 placements of 84–152 bytes (11,908 placement bytes, 388 new
