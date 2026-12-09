@@ -4082,11 +4082,21 @@ A follow-up rebuilt [`sceKernelGetSystemTimeWide`](../../nonmatching/boot/sceKer
 (184 bytes at `0x01E8F970`) with the rebuilt default GNU EE compiler,
 `-O2 -G0` and GNU `as`. Both spans end at the return delay slot. The
 separate routine after `sceKernelGetSystemTimeWide` stays in the assembly
-baseline. Compiling and linking all five functions together reproduced the
+baseline. The ProDG 2.95.3 compiler with `-O2 -G0` and GNU `as` also
+reproduced [`ps2fioOpenPartition`](../../nonmatching/boot/ps2fioOpenPartition.c)
+(208 bytes at `0x01EBC618`) and [`ps2fioVerifyDir`](../../nonmatching/boot/ps2fioVerifyDir.c)
+(212 bytes at `0x01EBCD18`).
+
+Compiling and linking all seven functions together reproduced the
 entire 856,120-byte USA BOOT ELF, including all 809,872 file-backed load
-bytes. All five replacements had global ELF function symbols with the expected
+bytes. All seven replacements had global ELF function symbols with the expected
 addresses and body sizes. The full BOOT compiler configuration and
-qualified-tool run are pending. The 1,436 compiled bytes are provisional.
+qualified-tool run are pending. The 1,856 compiled bytes are provisional.
+
+On the same ProDG route, `ps2fioRemoveDir` still differs in 14 words, first
+at `+0x88`. With `-fno-gcse`, `ps2fioCopyFile` retains a complete 380-byte
+extent and differs in 26 words, first at `+0xDC`. The previous retained
+sources were used unchanged for both trials.
 
 The focused SN-link checks also reproduced the remaining differences for
 the retained `BLOOM_Downsample` (three words at `+0xDC` onwards, with
