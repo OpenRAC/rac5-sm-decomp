@@ -2120,3 +2120,160 @@ src/levels/15_giant_clank_metalis/LEVEL_15_0F3DA8.c  -O1 -fschedule-insns -fsche
 src/levels/22_skyboard_kalidon/LEVEL_22_10C3B0.c  -O1 -fschedule-insns -fschedule-insns2
 src/levels/23_skyboard_challax/LEVEL_23_126658.c  -O1 -fschedule-insns -fschedule-insns2
 src/levels/24_treehouse/LEVEL_24_12A9E0.c  -O1 -fschedule-insns -fschedule-insns2
+src/levels/01_pokitaru/LEVEL_01_133DD8.c  -fexceptions -fno-builtin
+src/levels/02_ryllus/LEVEL_02_01D178.c  -fno-builtin
+src/levels/02_ryllus/LEVEL_02_02B0B0.c  -fexceptions
+src/levels/02_ryllus/LEVEL_02_0583F0.c  -fexceptions -fno-builtin
+src/levels/02_ryllus/LEVEL_02_08FAD0.c  -fexceptions
+src/levels/02_ryllus/LEVEL_02_092BC8.c  -fexceptions
+src/levels/02_ryllus/LEVEL_02_0B6580.c  -fno-gcse -fno-builtin
+src/levels/02_ryllus/LEVEL_02_0B8CB0.c  -fno-schedule-insns -fno-gcse
+src/levels/02_ryllus/LEVEL_02_0E2980.c  -fexceptions
+src/levels/02_ryllus/LEVEL_02_13A188.c  -fexceptions -fno-builtin
+src/levels/02_ryllus/LEVEL_02_19EDB8.c  -fno-strength-reduce
+src/levels/02_ryllus/LEVEL_02_1B2980.c  -fno-strength-reduce
+src/levels/03_kalidon/LEVEL_03_01C580.c  -fno-builtin
+src/levels/03_kalidon/LEVEL_03_02A6E0.c  -fexceptions
+src/levels/03_kalidon/LEVEL_03_051938.c  -fexceptions -fno-builtin
+src/levels/03_kalidon/LEVEL_03_088FF8.c  -fexceptions
+src/levels/03_kalidon/LEVEL_03_08C128.c  -fexceptions
+src/levels/03_kalidon/LEVEL_03_0AF9F0.c  -fno-gcse -fno-builtin
+src/levels/03_kalidon/LEVEL_03_0B2188.c  -fno-schedule-insns -fno-gcse
+src/levels/03_kalidon/LEVEL_03_0DBDD8.c  -fexceptions
+src/levels/03_kalidon/LEVEL_03_1321A0.c  -fexceptions -fno-builtin
+src/levels/03_kalidon/LEVEL_03_1AFD98.c  -fno-strength-reduce
+src/levels/04_metalis/LEVEL_04_01C498.c  -fno-builtin
+src/levels/04_metalis/LEVEL_04_02A390.c  -fexceptions
+src/levels/04_metalis/LEVEL_04_054E88.c  -fexceptions -fno-builtin
+src/levels/04_metalis/LEVEL_04_08C4A8.c  -fexceptions
+src/levels/04_metalis/LEVEL_04_08F5F0.c  -fexceptions
+src/levels/04_metalis/LEVEL_04_0B4EC0.c  -fno-gcse -fno-builtin
+src/levels/04_metalis/LEVEL_04_0B7840.c  -fno-schedule-insns -fno-gcse
+src/levels/04_metalis/LEVEL_04_0E18B0.c  -fexceptions
+src/levels/04_metalis/LEVEL_04_140258.c  -fexceptions -fno-builtin
+src/levels/04_metalis/LEVEL_04_1A8A48.c  -fno-strength-reduce
+src/levels/05_medical_outpost/LEVEL_05_01BDB0.c  -fno-builtin
+src/levels/05_medical_outpost/LEVEL_05_029560.c  -fexceptions
+src/levels/05_medical_outpost/LEVEL_05_0510A0.c  -fexceptions -fno-builtin
+src/levels/05_medical_outpost/LEVEL_05_086AF8.c  -fexceptions
+src/levels/05_medical_outpost/LEVEL_05_089BF0.c  -fexceptions
+src/levels/05_medical_outpost/LEVEL_05_0AE230.c  -fno-gcse -fno-builtin
+src/levels/05_medical_outpost/LEVEL_05_0B0960.c  -fno-schedule-insns -fno-gcse
+src/levels/05_medical_outpost/LEVEL_05_0DA598.c  -fexceptions
+src/levels/05_medical_outpost/LEVEL_05_12F750.c  -fexceptions -fno-builtin
+src/levels/05_medical_outpost/LEVEL_05_198938.c  -fno-strength-reduce
+src/levels/06_challax/LEVEL_06_01B018.c  -fno-builtin
+src/levels/06_challax/LEVEL_06_028CD0.c  -fexceptions
+src/levels/06_challax/LEVEL_06_04FD78.c  -fexceptions -fno-builtin
+src/levels/06_challax/LEVEL_06_082018.c  -fexceptions
+src/levels/06_challax/LEVEL_06_085148.c  -fexceptions
+src/levels/06_challax/LEVEL_06_0AA440.c  -fno-gcse -fno-builtin
+src/levels/06_challax/LEVEL_06_0ACBE0.c  -fno-schedule-insns -fno-gcse
+src/levels/06_challax/LEVEL_06_0D68F0.c  -fexceptions
+src/levels/06_challax/LEVEL_06_12A4A8.c  -fexceptions -fno-builtin
+src/levels/06_challax/LEVEL_06_192868.c  -fno-strength-reduce
+src/levels/07_dreamtime/LEVEL_07_01CED8.c  -fno-builtin
+src/levels/07_dreamtime/LEVEL_07_02AC28.c  -fexceptions
+src/levels/07_dreamtime/LEVEL_07_053CA8.c  -fexceptions -fno-builtin
+src/levels/07_dreamtime/LEVEL_07_08B270.c  -fexceptions
+src/levels/07_dreamtime/LEVEL_07_08E380.c  -fexceptions
+src/levels/07_dreamtime/LEVEL_07_0B1C70.c  -fno-gcse -fno-builtin
+src/levels/07_dreamtime/LEVEL_07_0B4400.c  -fno-schedule-insns -fno-gcse
+src/levels/07_dreamtime/LEVEL_07_0DE050.c  -fexceptions
+src/levels/07_dreamtime/LEVEL_07_136DD8.c  -fexceptions -fno-builtin
+src/levels/07_dreamtime/LEVEL_07_1AEE38.c  -fno-strength-reduce
+src/levels/08_dayni_moon/LEVEL_08_01D190.c  -fno-builtin
+src/levels/08_dayni_moon/LEVEL_08_02AE60.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_0587E0.c  -fexceptions -fno-builtin
+src/levels/08_dayni_moon/LEVEL_08_091308.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_094418.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_0BA5A8.c  -fno-gcse -fno-builtin
+src/levels/08_dayni_moon/LEVEL_08_0BCF28.c  -fno-schedule-insns -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_0E6FC0.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_145310.c  -fexceptions -fno-builtin
+src/levels/08_dayni_moon/LEVEL_08_17C5A0.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_1CF348.c  -fno-strength-reduce
+src/levels/09_inside_clank/LEVEL_09_01BC08.c  -fno-builtin
+src/levels/09_inside_clank/LEVEL_09_029750.c  -fexceptions
+src/levels/09_inside_clank/LEVEL_09_04FBB8.c  -fexceptions -fno-builtin
+src/levels/09_inside_clank/LEVEL_09_085B58.c  -fexceptions
+src/levels/09_inside_clank/LEVEL_09_088C50.c  -fexceptions
+src/levels/09_inside_clank/LEVEL_09_0ACF20.c  -fno-gcse -fno-builtin
+src/levels/09_inside_clank/LEVEL_09_0AF650.c  -fno-schedule-insns -fno-gcse
+src/levels/09_inside_clank/LEVEL_09_0D92A0.c  -fexceptions
+src/levels/09_inside_clank/LEVEL_09_12CD70.c  -fexceptions -fno-builtin
+src/levels/09_inside_clank/LEVEL_09_1924C0.c  -fno-strength-reduce
+src/levels/10_quodrona/LEVEL_10_01BE98.c  -fno-builtin
+src/levels/10_quodrona/LEVEL_10_02A6C0.c  -fexceptions
+src/levels/10_quodrona/LEVEL_10_051D80.c  -fexceptions -fno-builtin
+src/levels/10_quodrona/LEVEL_10_089570.c  -fexceptions
+src/levels/10_quodrona/LEVEL_10_08C6F8.c  -fexceptions
+src/levels/10_quodrona/LEVEL_10_0B0D88.c  -fno-gcse -fno-builtin
+src/levels/10_quodrona/LEVEL_10_0B3578.c  -fno-schedule-insns -fno-gcse
+src/levels/10_quodrona/LEVEL_10_0DD430.c  -fexceptions
+src/levels/10_quodrona/LEVEL_10_131C58.c  -fexceptions -fno-builtin
+src/levels/10_quodrona/LEVEL_10_18B468.c  -fno-strength-reduce
+src/levels/10_quodrona/LEVEL_10_1A4940.c  -fno-strength-reduce
+src/levels/15_giant_clank_metalis/LEVEL_15_024060.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_15_044758.c  -fexceptions -fno-builtin
+src/levels/15_giant_clank_metalis/LEVEL_15_06D880.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_15_090538.c  -fno-gcse -fno-builtin
+src/levels/15_giant_clank_metalis/LEVEL_15_092C68.c  -fno-schedule-insns -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_15_0BC630.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_15_0F2CA0.c  -fexceptions -fno-builtin
+src/levels/16_multiplayer_01/LEVEL_16_028330.c  -fexceptions
+src/levels/16_multiplayer_01/LEVEL_16_07A778.c  -fexceptions
+src/levels/16_multiplayer_01/LEVEL_16_0A0D08.c  -fno-schedule-insns -fno-gcse
+src/levels/16_multiplayer_01/LEVEL_16_0CB630.c  -fexceptions
+src/levels/16_multiplayer_01/LEVEL_16_110B48.c  -fexceptions -fno-builtin
+src/levels/16_multiplayer_01/LEVEL_16_16C1A0.c  -fno-strength-reduce
+src/levels/16_multiplayer_01/LEVEL_16_16DAB0.c  -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_027CB0.c  -fexceptions
+src/levels/17_multiplayer_02/LEVEL_17_04B940.c  -fexceptions -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_07B1F0.c  -fexceptions
+src/levels/17_multiplayer_02/LEVEL_17_0A0200.c  -fno-schedule-insns -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_0CAB70.c  -fexceptions
+src/levels/17_multiplayer_02/LEVEL_17_1100C0.c  -fexceptions -fno-builtin
+src/levels/17_multiplayer_02/LEVEL_17_12AFC0.c  -fno-builtin
+src/levels/17_multiplayer_02/LEVEL_17_12F900.c  -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_13EA30.c  -fno-gcse -fno-builtin
+src/levels/17_multiplayer_02/LEVEL_17_162940.c  -fno-strength-reduce
+src/levels/17_multiplayer_02/LEVEL_17_163478.c  -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_164250.c  -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_0278E0.c  -fexceptions
+src/levels/18_multiplayer_03/LEVEL_18_04AA18.c  -fexceptions -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_07A0F8.c  -fexceptions
+src/levels/18_multiplayer_03/LEVEL_18_09FD18.c  -fno-schedule-insns -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_0CA608.c  -fexceptions
+src/levels/18_multiplayer_03/LEVEL_18_10F7F8.c  -fexceptions -fno-builtin
+src/levels/18_multiplayer_03/LEVEL_18_12A618.c  -fno-builtin
+src/levels/18_multiplayer_03/LEVEL_18_12EF58.c  -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_13E910.c  -fno-gcse -fno-builtin
+src/levels/18_multiplayer_03/LEVEL_18_170E98.c  -fno-strength-reduce
+src/levels/18_multiplayer_03/LEVEL_18_1719D0.c  -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_1727A8.c  -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_027ED8.c  -fexceptions
+src/levels/19_multiplayer_04/LEVEL_19_04B370.c  -fexceptions -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_07AC60.c  -fexceptions
+src/levels/19_multiplayer_04/LEVEL_19_0A0598.c  -fno-schedule-insns -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_0CAF08.c  -fexceptions
+src/levels/19_multiplayer_04/LEVEL_19_1111E8.c  -fexceptions -fno-builtin
+src/levels/19_multiplayer_04/LEVEL_19_12C198.c  -fno-builtin
+src/levels/19_multiplayer_04/LEVEL_19_130AD8.c  -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_13FCB8.c  -fno-gcse -fno-builtin
+src/levels/19_multiplayer_04/LEVEL_19_16D058.c  -fno-strength-reduce
+src/levels/19_multiplayer_04/LEVEL_19_16DB90.c  -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_16E968.c  -fno-gcse
+src/levels/20_multiplayer_lobby/LEVEL_20_024E38.c  -fexceptions
+src/levels/20_multiplayer_lobby/LEVEL_20_045538.c  -fexceptions -fno-gcse
+src/levels/20_multiplayer_lobby/LEVEL_20_0683E8.c  -fexceptions
+src/levels/20_multiplayer_lobby/LEVEL_20_08B400.c  -fno-schedule-insns -fno-gcse
+src/levels/20_multiplayer_lobby/LEVEL_20_0B5B60.c  -fexceptions
+src/levels/20_multiplayer_lobby/LEVEL_20_0E3930.c  -fexceptions -fno-builtin
+src/levels/15_giant_clank_metalis/LEVEL_21_024060.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_21_044758.c  -fexceptions -fno-builtin
+src/levels/15_giant_clank_metalis/LEVEL_21_06D880.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_21_090538.c  -fno-gcse -fno-builtin
+src/levels/15_giant_clank_metalis/LEVEL_21_092C68.c  -fno-schedule-insns -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_21_0BC630.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_21_0F2CA0.c  -fexceptions -fno-builtin
