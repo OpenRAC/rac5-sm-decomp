@@ -1,15 +1,6 @@
-/* USA LEVEL_01:08C320, 252-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 252 bytes: 2 differing words; first difference +0x44. No matching credit.
- * Remaining issue: improved 6 -> 2: an inline BoneAt(sk, i) returning &sk->bones[i] gives the
- * retail bones-first addu in both parent reads; left: sched tie at entry (retail issues the
- * idx*0x30 mult before the lw of D_001F628C); computing &D_0023D830[idx] into a local first
- * fixes the order but swaps v0/v1 for the index chain (8 w); int/char address forms,
- * unsigned/one-element index global, flags: no change
- * Reopen only when new caller/type evidence or a source hypothesis resolves this measured
- * difference without changing accepted bytes.
+/* USA LEVEL_01.REL:0x08C320, 252-byte body. Exact with gnu-ee-trial-divpad-blockmove, flags -fexceptions.
+ * The element offset is computed into a local between the two table reads, which fixes the entry scheduling tie.
  */
-
 /* LEVEL_01:0x08C320 -- builds a bone's world matrix by walking its parent chain. */
 struct Bone {
     char pad[0x44];
@@ -44,6 +35,7 @@ static __inline__ struct Bone *BoneAt(struct Skel *sk, unsigned int i)
 void func_08C320(struct Inst *inst, void *out, int idx)
 {
     struct Skel *sk;
+    int off;
     struct Mdl **mm;
     unsigned parent;
     float tmp[16];
@@ -52,8 +44,9 @@ void func_08C320(struct Inst *inst, void *out, int idx)
     if (mm == 0) {
         mm = inst->m14;
     }
+    off = idx * 0x30;
     sk = ((struct Skel **)*mm)[D_001F628C];
-    func_08C270(out, &D_0023D830[idx]);
+    func_08C270(out, (char *)D_0023D830 + off);
     parent = BoneAt(sk, idx)->parent;
     while (parent != 0xFF) {
         func_08C270(tmp, &D_0023D830[parent]);

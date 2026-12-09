@@ -1,7 +1,5 @@
-/* USA LEVEL_01.REL:0x0B23A0, 428-byte candidate (22 November 2026).
- * Measured gnu-ee-trial: 30 differing words; first difference at 0x14.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x0B23A0, 428-byte body. Exact with gnu-ee-trial-divpad, flags -fno-schedule-insns -fno-gcse.
+ * func_0AE708 is declared as returning int, as in the repository; its live v0 result gives retail's v1 for the final label address.
  */
 typedef struct {
     char pad00[4];
@@ -25,7 +23,7 @@ extern void func_0AF400(int id, int a, int b, int c, unsigned int field, float f
 extern void func_0A8C90(int color);
 extern void func_0A8CA0(unsigned int color);
 extern int sprintf(char *buf, const char *fmt, ...);
-extern void func_0AE708(int id, Rect *r, float f);
+extern int func_0AE708(int id, Rect *r, float f);
 extern void func_0AAEA0(short x, short y, char *s);
 extern void func_0AD520(int label, Rect *r, unsigned int color);
 

@@ -1,11 +1,5 @@
-/*
- * USA FRONTEND.REL:0x021730, retained C. Pinned GNU EE -O2 -G0
- * reproduces 66/68 words of the 272-byte body at all 21 USA placements
- * after binding each placement's local records and helpers. First
- * difference +0x3C. The index comparison and its branch use a
- * different temporary register. Reopen when the comparison's live
- * range can be recovered with the buffer's pointer type preserved.
- * No matching credit.
+/* USA FRONTEND.REL:0x021730, 272-byte body. Exact with gnu-ee-trial, flags -fexceptions -fno-builtin.
+ * The stream idle check is declared as returning int; its ignored result in v0 moves the index check to v1 as in retail.
  */
 /* FRONTEND:0x021730, 272 bytes. Validate and initialize a stream record. */
 typedef struct {
@@ -37,7 +31,7 @@ extern Record D_001EC1E8[];
 extern int D_001EC1D0[];
 
 extern int SND_PauseAndSyncATRAC__Fi(int channel);
-extern void snd_StreamSafeCheckCDIdle(int wait);
+extern int snd_StreamSafeCheckCDIdle(int wait);
 extern int func_0216B0(unsigned int index);
 extern int func_0083F8(int index, int value);
 extern int func_01F390(Owner *owner, Entry *entry, unsigned int size, int key);

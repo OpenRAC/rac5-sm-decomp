@@ -86408,3 +86408,7 @@ LEVEL_24.REL	0x1BC318	376	src/levels/24_treehouse/LEVEL_24_1BC318.c
 LEVEL_24.REL	0x1BC490	280	src/levels/24_treehouse/LEVEL_24_1BC490.c
 LEVEL_21.REL	0x140338	376	src/levels/15_giant_clank_metalis/LEVEL_15_140338.c
 LEVEL_21.REL	0x1404B0	280	src/levels/15_giant_clank_metalis/LEVEL_15_1404B0.c
+LEVEL_01.REL	0x08C320	252	src/levels/01_pokitaru/LEVEL_01_08C320.c
+FRONTEND.REL	0x021730	272	src/levels/frontend/FRONTEND_021730.c
+LEVEL_01.REL	0x0AFC70	308	src/levels/01_pokitaru/LEVEL_01_0AFC70.c
+LEVEL_01.REL	0x0B23A0	428	src/levels/01_pokitaru/LEVEL_01_0B23A0.c

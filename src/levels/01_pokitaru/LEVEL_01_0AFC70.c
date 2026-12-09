@@ -1,10 +1,5 @@
-/* USA LEVEL_01.REL [0x0AFC70, 0x0AFDA4).
- * pinned/gnu-ee-trial. Linked body 308 B, retail body 308 B.
- * 2 differing words, first difference +0x7C.
- * -quiet -O2 -G0. 15 reviewed placements.
- * Find a natural source-level lifetime for the configuration-pointer reload after the
- * flush call. The two changed words select the same destination value through a
- * different base register.
+/* USA LEVEL_01.REL:0x0AFC70, 308-byte body. Exact with gnu-ee-trial-divpad-blockmove, flags -fno-gcse -fno-builtin.
+ * func_0A66A0 is declared as returning int here: its body ends with a call whose result stays in v0, and treating v0 as live gives retail's v1 for the reload.
  */
 extern unsigned char D_001FBDF4;
 extern int D_001FBDF0;
@@ -25,7 +20,7 @@ extern void func_0A5F78(void);
 extern void func_0B5400(void *);
 extern void func_0B3510(void);
 extern int func_0A6B20(int, float *);
-extern void func_0A66A0(void);
+extern int func_0A66A0(void);
 extern int func_0A69A0(unsigned int);
 extern int func_0A69B8(void);
 extern void func_0CA040(void);
