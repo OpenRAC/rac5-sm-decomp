@@ -125,6 +125,9 @@ listed size in its linked campaign.
 | `0x01E98C20` | 316 | `FRONTEND_025D90.c` |
 | `0x01E99560` | 372 | `FRONTEND_0266D0.c` |
 
-This is provisional BOOT placement evidence from cached objects. The
-full compiler qualification and integration of the BOOT source routes
-remain pending. The existing BOOT ownership and progress records apply.
+A subsequent run recompiled all 18 distinct REL sources through their
+catalogued routes using local tools. Each reproduced its canonical
+whole-object SHA-256, and the freshly compiled objects reproduced the
+same three complete USA BOOT ELFs. The BOOT placements remain provisional
+pending pinned compiler qualification and integration of the BOOT source
+routes. The existing BOOT ownership and progress records apply.
