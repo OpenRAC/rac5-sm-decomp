@@ -1130,3 +1130,4 @@ LEVEL_21.REL	src/levels/shared/LEVEL_01_078F20.c	func_0794D8	LEVEL_01.REL	src/le
 LEVEL_22.REL	src/levels/shared/LEVEL_01_078F20.c	func_0794D8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0794D8.c	src/levels/22_skyboard_kalidon/LEVEL_22_06BE98.c			0x14
 LEVEL_23.REL	src/levels/shared/LEVEL_01_078F20.c	func_0794D8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0794D8.c	src/levels/23_skyboard_challax/LEVEL_23_0707B0.c			0x14
 LEVEL_24.REL	src/levels/shared/LEVEL_01_078F20.c	func_0794D8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_0794D8.c	src/levels/24_treehouse/LEVEL_24_073C40.c			0x14
+LEVEL_10.REL	src/levels/shared/LEVEL_01_108D80.c	func_097690	LEVEL_01.REL	src/levels/01_pokitaru/ENGINE/par/PAR_Emit__FPiP9PAR_Groupi_LEVEL_01.c	src/levels/10_quodrona/ENGINE/par/PAR_Emit__FPiP9PAR_Groupi_LEVEL_10.c			0x60,0x88,0xb8
