@@ -3294,6 +3294,15 @@ callers before retrying; do not restore a qualifier just to force that load.
 All four files stay in `nonmatching/`. This PR activates no replacement,
 changes no compiler route, and grants no C credit or complete-gate claim.
 
+On 9 December 2026, a local SDK 991111 GNU EE replay with `-O2 -G0` and
+GNU as emitted the 140-byte `next_stack_level` body exactly. The source
+keeps the saved register in an ordinary `long long` local before the
+conversion to `int`. The resulting code retains the 64-bit load from the
+saved-register slot. The SN link verified all four function symbols in a
+complete 856,120-byte USA BOOT replay. The three controls were
+`SND_StopATRACInstance`, the callback at `0x01E92D78` and `copy_reg`.
+The code remains provisional pending pinned qualification.
+
 ### GNU saved-register lookup in all USA modules (30 November 2026)
 
 [PR #325](https://github.com/OpenRAC/rac5-sm-decomp/pull/325) adds the 19 remaining
