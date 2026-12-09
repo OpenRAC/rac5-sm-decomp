@@ -4075,12 +4075,18 @@ reproduced its 612-byte body at `0x01E69F78` on the same route.
 its 140-byte body at `0x01E89518` with `gnu-ee-trial-divpad-mulfeed`,
 `-O2 -G0` and GNU `as`. This route retains the one-word division padding
 after a multiply produces the dividend. Each body ends at its return delay
-slot and has a separate zero alignment word. Compiling and linking the three
-functions together with the assembly baseline reproduced the
+slot and has a separate zero alignment word.
+
+A follow-up rebuilt [`sceKernelGetSystemTimeWide`](../../nonmatching/boot/sceKernelGetSystemTimeWide__Fv.c)
+(136 bytes at `0x01E86320`) and [`PS2HEAP_Init`](../../nonmatching/boot/PS2HEAP_Init__Fv.c)
+(184 bytes at `0x01E8F970`) with the rebuilt default GNU EE compiler,
+`-O2 -G0` and GNU `as`. Both spans end at the return delay slot. The
+separate routine after `sceKernelGetSystemTimeWide` stays in the assembly
+baseline. Compiling and linking all five functions together reproduced the
 entire 856,120-byte USA BOOT ELF, including all 809,872 file-backed load
-bytes. All three replacements had global ELF function symbols with the expected
+bytes. All five replacements had global ELF function symbols with the expected
 addresses and body sizes. The full BOOT compiler configuration and
-qualified-tool run are pending. The 1,116 compiled bytes are provisional.
+qualified-tool run are pending. The 1,436 compiled bytes are provisional.
 
 The focused SN-link checks also reproduced the remaining differences for
 the retained `BLOOM_Downsample` (three words at `+0xDC` onwards, with
@@ -4089,6 +4095,14 @@ the retained `BLOOM_Downsample` (three words at `+0xDC` onwards, with
 Sharing the random draw before the two turn calculations emitted 672
 bytes against the 692-byte `GenerateNewPube` body and increased the
 distance to 151 words. The existing constant-load order diagnosis remains.
+
+`JigglePube` still differs in 32 of 159 words after a full SN link using
+`gnu-ee-trial`, `-mno-check-zero-division` and `r5900-mfc1`. The retained
+`SYSTEM_BuildMatrixUploadCallList` differs in 24 words with the rebuilt
+default compiler and Ps2EeAs. Writing each quadword through its own four
+float elements keeps the access within the array object but emits 504
+bytes and increases the difference to 76 words. The previous loop remains
+the closer retained attempt.
 
 For `MCPTRANS_UpdateStarStreaks`, the retained 268-byte body still differs
 by four linked words, first at `+0xA0`. Reversing the local vector roles
