@@ -1,7 +1,5 @@
-/* USA LEVEL_01.REL:0x02A8E8, 920-byte candidate (22 November 2026).
- * Measured gnu-ee-trial-divpad: 7 differing words; first difference at 0x7C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x02A8E8. Exact with gnu-ee-trial-divpad, flags -fexceptions.
+ * The normalize keeps 1.0f in a local and stores the reciprocal back into the squared length, which gives retail's FP registers.
  */
 extern float sqrtf(float x);
 extern float atan2f(float y, float x);
@@ -16,7 +14,7 @@ static __inline__ float Clamp(float v, float *r)
     hi = r + 1;
     if (v < r[0])
         res = r;
-    else if (r[1] < v)
+    else if (*hi < v)
         res = hi;
     return *res;
 }
@@ -33,8 +31,9 @@ static __inline__ int IsSmall(float v)
 static __inline__ float Norm2(float *v)
 {
     float d2;
+    float one = 1.0f;
     float len;
-    float inv;
+    float r;
     float x;
     float z;
 
@@ -42,11 +41,9 @@ static __inline__ float Norm2(float *v)
     if (d2 < 2.384185791015625e-07f)
         return 0.0f;
     len = sqrtf(d2);
-    inv = 1.0f / len;
-    x = v[0];
-    z = v[1];
-    v[1] = inv * z;
-    v[0] = inv * x;
+    d2 = one / len;
+    v[0] = d2 * v[0];
+    v[1] = d2 * v[1];
     return len;
 }
 

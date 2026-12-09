@@ -1,7 +1,5 @@
-/* USA LEVEL_01.REL:0x18BBD8, 304-byte candidate (21 November 2026).
- * Measured pinned: 6 differing words; first difference at 0x7C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x18BBD8. Exact with gnu-ee-trial, flags -fno-strength-reduce.
+ * The vector argument is set in its own local before the guarding if, which keeps it out of the branch delay slot.
  */
 typedef struct Fx {
     char pad0[0x14];
@@ -33,6 +31,7 @@ void func_18BBD8(Obj *o, int want)
     Rec *r;
     Fx *fx;
     float *vec;
+    float *v4;
     int cur;
 
     cur = o->flag != 0;
@@ -46,8 +45,9 @@ void func_18BBD8(Obj *o, int want)
             } else {
                 fx = r->on;
             }
+            v4 = r->vec;
             if (fx != 0) {
-                func_0809D0(o, fx, r->vec, 1, 0, 1, 0, 1, fx->f14, fx->f18, fx->f1C, fx->f20);
+                func_0809D0(o, fx, v4, 1, 0, 1, 0, 1, fx->f14, fx->f18, fx->f1C, fx->f20);
             }
             o->state = 1;
             break;

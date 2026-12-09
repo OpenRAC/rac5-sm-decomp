@@ -1,7 +1,5 @@
-/* USA LEVEL_08.REL:0x18D600, 608-byte candidate (22 November 2026).
- * Measured gnu-ee-trial-divpad: 8 differing words; first difference at 0xA4.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_08.REL:0x18D600. Exact with gnu-ee-trial-divpad-blockmove, flags -fno-strength-reduce.
+ * The normalize keeps 1.0f in a local and stores the reciprocal back into the length, which gives retail's FP registers.
  */
 extern float sqrtf(float x);
 extern float cosf(float x);
@@ -50,6 +48,7 @@ void func_18D600(float a, float b, float c, Obj *o)
     float *out;
     Cam *cam;
     float len;
+    float one = 1.0f;
     float root;
     float inv;
     float ang;
@@ -64,9 +63,9 @@ void func_18D600(float a, float b, float c, Obj *o)
     len = d[0] * d[0] + d[2] * d[2];
     if (!(len < 2.3841858e-07f)) {
         root = sqrtf(len);
-        inv = 1.0f / root;
-        d[2] = inv * d[2];
-        d[0] = inv * d[0];
+        len = one / root;
+        d[0] = len * d[0];
+        d[2] = len * d[2];
     }
     Cross3(side, d, D_00261B08);
     ang = RandRange(-c, c);

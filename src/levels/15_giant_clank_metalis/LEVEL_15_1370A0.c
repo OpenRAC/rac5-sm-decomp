@@ -1,7 +1,5 @@
-/* USA LEVEL_15.REL:0x1370A0, 388-byte candidate (21 November 2026).
- * Measured gnu-ee-trial: 5 differing words; first difference at 0x5C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_15.REL:0x1370A0. Exact with gnu-ee-trial-divpad-blockmove, flags none.
+ * The angle wrap is an inline helper, which gives retail's FP registers for its two constants.
  */
 struct Sub1370A0 {
     char pad0[0x64];
@@ -20,6 +18,16 @@ struct Glob1370A0 {
 
 extern struct Glob1370A0 D_002F4F88;
 extern float cosf(float x);
+
+static __inline__ float Wrap(float a)
+{
+    if (3.1415927410125732f < a) {
+        a -= 6.2831854820251465f;
+    } else if (a < -3.1415927410125732f) {
+        a += 6.2831854820251465f;
+    }
+    return a;
+}
 
 void func_1370A0(void)
 {
@@ -44,12 +52,7 @@ void func_1370A0(void)
         col |= c1;
         s->color = col;
         D_002F4F88.f148 = t - D_002F4F88.f14C;
-        if (3.1415927410125732f < ang) {
-            ang -= 6.2831854820251465f;
-        } else if (ang < -3.1415927410125732f) {
-            ang += 6.2831854820251465f;
-        }
-        D_002F4F88.f154 = ang;
+        D_002F4F88.f154 = Wrap(ang);
     } else {
         s->color = 0xFFFFFFFF;
         s->flags &= ~0x40;

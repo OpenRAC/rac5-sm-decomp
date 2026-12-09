@@ -1,9 +1,7 @@
-/* USA LEVEL_10.REL:0x1AA218, 324-byte candidate (21 November 2026).
- * Measured gnu-ee-trial: 6 differing words; first difference at 0xDC.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_10.REL:0x1AA218. Exact with gnu-ee-trial-divpad-blockmove, flags none.
+ * D_00234298 is declared const, which restores the retail load order.
  */
-extern float D_00234298;
+extern const float D_00234298;
 
 extern int func_07D4C0(void *a0);
 extern float func_07D0C0(void *a0);

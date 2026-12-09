@@ -2120,3 +2120,10 @@ src/levels/15_giant_clank_metalis/LEVEL_15_0F3DA8.c  -O1 -fschedule-insns -fsche
 src/levels/22_skyboard_kalidon/LEVEL_22_10C3B0.c  -O1 -fschedule-insns -fschedule-insns2
 src/levels/23_skyboard_challax/LEVEL_23_126658.c  -O1 -fschedule-insns -fschedule-insns2
 src/levels/24_treehouse/LEVEL_24_12A9E0.c  -O1 -fschedule-insns -fschedule-insns2
+src/levels/16_multiplayer_01/LEVEL_16_12B570.c  -fno-builtin
+src/levels/01_pokitaru/LEVEL_01_19CC90.c  -fno-strength-reduce
+src/levels/16_multiplayer_01/LEVEL_16_16CCD8.c  -fno-gcse
+src/levels/01_pokitaru/LEVEL_01_18BBD8.c  -fno-strength-reduce
+src/levels/01_pokitaru/LEVEL_01_0891D8.c  -fexceptions
+src/levels/01_pokitaru/LEVEL_01_02A8E8.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_18D600.c  -fno-strength-reduce

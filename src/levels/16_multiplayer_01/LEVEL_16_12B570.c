@@ -1,14 +1,6 @@
-/* USA LEVEL_16:12B570, 220-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 220 bytes: 6 differing words; first difference +0x58. No matching credit.
- * Remaining issue: FP register numbering only (from 8 words): inline Copy3 plus the global read
- * right after r->count-- give retail instruction order; retail names the constants f3/f2 and the
- * y copy f1 (both copies live together in its sched1 order), ours f2/f1/f0; 11 global-read
- * positions, 36 constant-local placements, local-first copies and float* source forms tried
- * Reopen with new caller/type evidence or a source hypothesis that resolves the recorded
- * difference without changing accepted callers.
+/* USA LEVEL_16.REL:0x12B570. Exact with gnu-ee-trial-divpad-blockmove, flags -fno-builtin.
+ * D_001D04A0 is declared const, which restores the retail load order.
  */
-
 /* LEVEL_16:0x12B570 -- when the owner has the expected type, copies a position into its effect and arms it. */
 struct Vec3 {
     float x, y, z;
@@ -42,7 +34,7 @@ struct Flags {
     char pad[0xD];
     unsigned char v;
 };
-extern int D_001D04A0;
+extern const int D_001D04A0;
 extern struct Flags D_001DFC30;
 extern struct Res *func_0220C8(int a, int b);
 

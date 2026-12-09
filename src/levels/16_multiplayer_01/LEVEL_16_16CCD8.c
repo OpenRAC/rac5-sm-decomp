@@ -1,7 +1,5 @@
-/* USA LEVEL_16.REL:0x16CCD8, 268-byte candidate (21 November 2026).
- * Measured pinned: 6 differing words; first difference at 0xC0.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_16.REL:0x16CCD8. Exact with pinned, flags -fno-gcse.
+ * The final call sits outside the inner if, which fills the jal delay slot as in retail.
  */
 typedef struct {
     char pad00[0x44];
@@ -49,12 +47,12 @@ void func_16CCD8(Obj *o)
     if (func_18DE60(o) == 0) {
         if (r->f50 >= r->f60) {
             w[0] = 0.0f;
-            d = r->f50 - r->f60;
             w[2] = 0.0f;
+            d = r->f50 - r->f60;
             o->pos[1] = o->pos[1] + d;
             o->b45 = 2;
             w[1] = d;
-            func_16CB80(o);
         }
+        func_16CB80(o);
     }
 }

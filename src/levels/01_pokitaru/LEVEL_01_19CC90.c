@@ -1,7 +1,5 @@
-/* USA LEVEL_01.REL:0x19CC90, 268-byte candidate (21 November 2026).
- * Measured pinned: 6 differing words; first difference at 0xC0.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x19CC90. Exact with gnu-ee-trial, flags -fno-strength-reduce.
+ * The final call sits outside the inner if, which fills the jal delay slot as in retail.
  */
 typedef struct {
     float x;
@@ -57,11 +55,11 @@ void func_19CC90(Obj *o)
     if (func_1DB678(o) == 0) {
         if (r->f10 >= r->f20) {
             d.x = 0;
-            d.y = r->f10 - r->f20;
             d.z = 0;
+            d.y = r->f10 - r->f20;
             o->pos.y = o->pos.y + d.y;
             o->state_45 = 2;
-            func_19CB30(o);
         }
+        func_19CB30(o);
     }
 }

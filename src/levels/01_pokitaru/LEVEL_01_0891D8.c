@@ -1,11 +1,5 @@
-/*
- * USA LEVEL_01.REL candidate [0x0891D8, 0x08934C).
- * gnu-ee-trial-divpad / gnu-ee-trial, -quiet -O2 -G0.
- * Linked 372 / 372 bytes.
- * First differing word at +0x18.
- * Compare the scheduling of the bank-index store and flags load with a
- * closely related caller. Seven words remain in the prologue, early store
- * and branch delay slot.
+/* USA LEVEL_01.REL:0x0891D8. Exact with gnu-ee-trial-divpad, flags -fexceptions.
+ * D_001F628C is declared as an array: a plain global is assumed not to alias the struct load, so the store would move.
  */
 struct AnimGroup {
     int word0;
@@ -43,7 +37,7 @@ struct Animator {
     unsigned char dirty;
 };
 
-extern int D_001F628C;
+extern int D_001F628C[];
 extern unsigned char D_0023D830[];
 
 extern void func_026FE0(void *, const void *, unsigned int);
@@ -55,10 +49,10 @@ void func_0891D8(struct Animator *animator)
 {
     int i;
 
-    D_001F628C = animator->bank_index;
+    D_001F628C[0] = animator->bank_index;
     if ((animator->flags & 1) && animator->second) {
         func_026FE0(D_0023D830, animator->copy_source,
-                    animator->second->groups[D_001F628C]->frame_count * 3);
+                    animator->second->groups[D_001F628C[0]]->frame_count * 3);
     } else if (animator->first) {
         func_08B1B8(animator->first, 0, 0, 0, 0);
     }
@@ -70,7 +64,7 @@ void func_0891D8(struct Animator *animator)
             struct AnimState *state = animator->states[i];
             if (!state->bank)
                 continue;
-            if (state->bank_index != D_001F628C)
+            if (state->bank_index != D_001F628C[0])
                 func_08BEF0(animator->states[i]);
             if (animator->states[i]->bank &&
                 animator->states[i]->bank->active != 0.0f)

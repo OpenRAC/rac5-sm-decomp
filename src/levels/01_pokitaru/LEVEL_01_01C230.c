@@ -1,7 +1,5 @@
-/* USA LEVEL_01.REL:0x01C230, 440-byte candidate (22 November 2026).
- * Measured gnu-ee-trial: 6 differing words; first difference at 0x28.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x01C230. Exact with gnu-ee-trial-divpad-blockmove, flags none.
+ * The gather loop is an inline helper taking both bound addresses, which makes the compiler keep the lower bound's address as in retail.
  */
 typedef struct { float x, y, z; } Vec3;
 
@@ -49,8 +47,20 @@ typedef struct {
 extern Cell D_0022F6F8[2];
 extern Ref **D_0022F7C8;
 extern int func_095AA0(Ref **list, Cell *cell, Vec3 *lo, Vec3 *hi, int a, int b);
-extern int func_01F3B0(float r, Vec3 *pos, int a, int b, Ent *e);
+extern int func_01F3B0(Vec3 *pos, float r, int a, int b, Ent *e);
 extern int func_113618(float r, Vec3 *pos, int a, Ent *e);
+
+static __inline__ Ref **Gather(Vec3 *lo, Vec3 *hi, int a, int b)
+{
+    Ref **list = D_0022F7C8;
+    Cell *cell = D_0022F6F8;
+
+    do {
+        list += func_095AA0(list, cell, lo, hi, a, b);
+        cell++;
+    } while (cell < D_0022F6F8 + 2);
+    return list;
+}
 
 Ent *func_01C230(float r, Vec3 *pos, int a, int b, int mask, int index)
 {
@@ -65,6 +75,9 @@ Ent *func_01C230(float r, Vec3 *pos, int a, int b, int mask, int index)
     Slot *s;
     Prof *prof;
     int hit;
+    int n;
+    int k;
+    int w;
 
     q.lo.x = pos->x - r;
     q.lo.y = pos->y - r;
@@ -72,15 +85,12 @@ Ent *func_01C230(float r, Vec3 *pos, int a, int b, int mask, int index)
     q.hi.x = pos->x + r;
     q.hi.y = pos->y + r;
     q.hi.z = pos->z + r;
-    list = D_0022F7C8;
-    cell = D_0022F6F8;
-    do {
-        list += func_095AA0(list, cell, &q.lo, &q.hi, a, b);
-        cell++;
-    } while (cell < D_0022F6F8 + 2);
+    list = Gather(&q.lo, &q.hi, a, b);
     base = D_0022F7C8;
-    end = base + (list - base);
-    for (p = base; p != end; p++) {
+    n = list - base;
+    p = base;
+    end = base + n;
+    for (; p != end; p++) {
         e = (*p)->ent;
         info = e->info;
         if (((mask >> info->layer) ^ 1) & 1) {
@@ -89,7 +99,7 @@ Ent *func_01C230(float r, Vec3 *pos, int a, int b, int mask, int index)
         s = (Slot *)((char *)info->slots + e->slot * 0x34);
         prof = s->profs[index];
         if (prof != 0) {
-            hit = func_01F3B0(r, pos, prof->w04, prof->kind, e);
+            hit = func_01F3B0(pos, r, prof->w04, prof->kind, e);
         } else {
             hit = func_113618(r, pos, *(int *)((char *)s + 0x14), e);
         }
