@@ -765,7 +765,9 @@
         "src/levels/20_multiplayer_lobby/LEVEL_20_034CB0.c",
         "src/levels/frontend/FRONTEND_00FC88.c",
         "src/levels/04_metalis/LEVEL_04_1F4D40.c",
-        "src/levels/08_dayni_moon/LEVEL_08_220348.c"
+        "src/levels/08_dayni_moon/LEVEL_08_220348.c",
+        "src/levels/01_pokitaru/LEVEL_01_0534C8.c",
+        "src/levels/16_multiplayer_01/LEVEL_16_04BF10.c"
       ],
       "tools": {
         "assembler": "Ps2EeAs.exe",

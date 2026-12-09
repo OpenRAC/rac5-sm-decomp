@@ -1,14 +1,6 @@
-/* USA LEVEL_04.REL:1711F8. Updates the state machine for the linked actor and conditionally dispatches its class callback.
- * Measured with pinned and gnu-ee-trial.
- * LEVEL_04.REL:1711F8: 900/900 linked bytes,
- * 3 differing words, first difference +0x314.
- * LEVEL_08.REL:17C5A0: 900/900 linked bytes,
- * 18 differing words, first difference +0xB4.
- * Reopen when the following can be tested. Trace the class callback producer
- * and its dispatch type, then recover the original function-pointer load and
- * bind Dayni Moon references independently.
+/* USA LEVEL_04.REL:0x1711F8. Exact with gnu-ee-trial-divpad, assembler gnu-ee-trial, flags -fexceptions.
+ * The virtual call's function pointer is declared as returning int.
  */
-
 typedef struct V3 {
     float x, y, z;
 } V3;
@@ -29,7 +21,7 @@ typedef struct Obj Obj;
 
 typedef struct Vt {
     char pad0[0x20];
-    void (*fn)(float f, Obj *e, int a, int b, int c, int d, int e2);
+    int (*fn)(float f, Obj *e, int a, int b, int c, int d, int e2);
 } Vt;
 
 typedef struct Ctl {

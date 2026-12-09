@@ -1,7 +1,5 @@
-/* USA LEVEL_01.REL:0x0DBFF0, 300-byte candidate (21 November 2026).
- * Measured gnu-ee-trial-divpad: 3 differing words; first difference at 0x34.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x0DBFF0. Exact with gnu-ee-trial-divpad-blockmove, assembler gnu-ee-trial, flags -fexceptions.
+ * The float parameters are interleaved among the int parameters in declaration order, which only changes the order of the prologue copies.
  */
 typedef struct {
     float a;
@@ -31,7 +29,7 @@ typedef struct {
 extern void *memset(void *p, int c, unsigned int n);
 extern Rec *func_097658(int *out, void *owner, int n);
 
-void func_0DBFF0(void *owner, float *pos, unsigned int color, int e, int h, int j, float f18, float b, float a)
+void func_0DBFF0(void *owner, float *pos, unsigned int color, int e, float f18, float b, int h, float a, int j)
 {
     int ok;
     Rec *r;

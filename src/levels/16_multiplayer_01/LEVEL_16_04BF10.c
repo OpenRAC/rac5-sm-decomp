@@ -1,8 +1,5 @@
-/* USA LEVEL_16.REL:0x04BF10, retained 356-byte C attempt (3 December 2026); no matching credit.
- * gnu-ee-trial-divpad: 356 bytes, 85/89 equal words, same shape as
- * LEVEL_01_0534C8.c with the same four differing words in the closing
- * comparison.
- * Reopen together with LEVEL_01_0534C8.c.
+/* USA LEVEL_16.REL:0x04BF10. Exact with gnu-ee-trial, assembler ps2eeas, flags -fexceptions -fno-gcse.
+ * D_001D04A0 is declared const (load order); ps2eeas gives the retail branch offset and the alignment word.
  */
 typedef struct Rec {
     char p0[0x14];
@@ -36,7 +33,7 @@ typedef struct Obj {
 extern Rec *D_001A2148;
 extern void *D_001A22EC[];
 extern void *D_001A22F0;
-extern int D_001D04A0;
+extern const int D_001D04A0;
 extern char D_001EB640[];
 extern char D_001EB690[];
 

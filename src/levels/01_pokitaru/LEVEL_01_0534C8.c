@@ -1,8 +1,5 @@
-/* USA LEVEL_01.REL:0x0534C8, retained 356-byte C attempt (3 December 2026); no matching credit.
- * gnu-ee-trial-divpad: 356 bytes, 85/89 equal words. Only the closing
- * comparison differs: two registers are exchanged and the branch lands one
- * word later than retail's.
- * Reopen together with LEVEL_16_04BF10.c, which has the same shape.
+/* USA LEVEL_01.REL:0x0534C8. Exact with gnu-ee-trial-divpad-blockmove, assembler ps2eeas, flags -fexceptions -fno-builtin.
+ * D_0021A7F0 is declared const (load order); ps2eeas gives the retail branch offset and the alignment word.
  */
 typedef struct Rec {
     char p0[0x14];
@@ -36,7 +33,7 @@ typedef struct Obj {
 extern Rec *D_001F4610;
 extern void *D_001F47CC[];
 extern void *D_001F47D0;
-extern int D_0021A7F0;
+extern const int D_0021A7F0;
 extern char D_00238D90[];
 extern char D_00238DE0[];
 

@@ -1,9 +1,6 @@
-/* USA LEVEL_01.REL:0x0CE610, 344 bytes. Initializes the widget, counts unlock bits in six bytes of save state, and builds its list.
- * Pinned GCC -O2 -G0 with GNU EE as and SN ld: 344 linked bytes,
- * 4 differing words by position, first differing byte +0xF0.
- * Reopen when the next source hypothesis can be tested. Recover the unlock-byte and word stores around the first 0A63E0 call from a matched sibling.
+/* USA LEVEL_01.REL:0x0CE610. Exact with pinned, assembler gnu-ee-trial, flags none.
+ * The two final stores of the count are written in retail order (D_001F3FBC first).
  */
-
 struct Widget {
     char unknown[0x20];
     unsigned int flags;
@@ -61,8 +58,8 @@ void func_0CE610(void)
         } while (bit);
         i = next;
     } while (i < 0x7d);
-    D_0032C7D0 = count;
     D_001F3FBC = count;
+    D_0032C7D0 = count;
 
     first_table = func_0A63E0(0);
     D_00202DFC = func_0A63E0(1) + 0x8000;

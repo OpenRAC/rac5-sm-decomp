@@ -1,7 +1,5 @@
-/* USA LEVEL_16.REL:0x12FEB0, 472-byte candidate (22 November 2026).
- * Measured gnu-ee-trial: 4 differing words; first difference at 0x54.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_16.REL:0x12FEB0. Exact with gnu-ee-trial-divpad, assembler gnu-ee-trial, flags -fno-gcse.
+ * D_001D1480 is declared const, which puts its address load before D_001BD588's as in retail.
  */
 typedef struct {
     float x;
@@ -45,7 +43,7 @@ typedef struct {
 
 extern int D_001BD57C;
 extern Slot D_001BD588;
-extern Row D_001D1480[];
+extern const Row D_001D1480[];
 
 static __inline__ void copy3(float *d, Vec3 *s)
 {
