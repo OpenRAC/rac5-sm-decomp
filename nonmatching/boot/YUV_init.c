@@ -1,15 +1,15 @@
 /* USA BOOT 0x01EACB10, 1544 reviewed body bytes.
  * Initialises the YUV-to-RGB conversion tables: per-channel shift setup for the
  * packed output format, luma and clamp tables, and the four chroma tables.
- * The pinned GNU EE compiler at -O2 -G0 emits 1544 bytes (exact size); 384 of
- * 386 words are textually equal (the compare tool's masked count is also
- * 384/386). The shared value 3 of format 8/9 and the clamp-table luma index both
+ * EXACT with the pinned GNU EE compiler at -O2 -G0 (as gnu-ee-trial, no extra
+ * flags). The shared value 3 of format 8/9 and the clamp-table luma index both
  * go through the function-wide variable `cap`, which makes them a global
- * allocation like retail's. Remaining difference: in the format 8/9 path the
- * store of zero to the red left shift is scheduled into the branch delay slot,
- * where retail puts it just before the green right shift store. The lookup-table
- * pointers are read through one-member structs aliased to the real symbols so
- * that the loops re-read them after each store, as retail does. */
+ * allocation like retail's. The format 8/9 shifts are written through a local
+ * pointer to the first channel slot, with the red left zero store placed
+ * between the red right and green right stores, so that the green right store
+ * is the one left for the branch delay slot. The lookup-table pointers are read
+ * through one-member structs aliased to the real symbols so that the loops
+ * re-read them after each store, as retail does. */
 
 typedef struct {
     int value;
@@ -54,16 +54,18 @@ void YUV_init(int format)
 
     switch (format) {
     case 8:
-    case 9:
+    case 9: {
+        ChannelShift *s = &yuv_channel_shifts.red_left;
         cap = 3;
-        yuv_channel_shifts.green_left.value = 5;
+        s[1].value = 5;
         color_key = format;
-        yuv_channel_shifts.red_right.value = cap;
-        yuv_channel_shifts.green_right.value = cap;
-        yuv_channel_shifts.blue_right.value = cap;
-        yuv_channel_shifts.blue_left.value = 10;
-        yuv_channel_shifts.red_left.value = 0;
+        s[3].value = cap;
+        s[0].value = 0;
+        s[4].value = cap;
+        s[5].value = cap;
+        s[2].value = 10;
         break;
+    }
     default:
         luma_key = 1;
         yuv_channel_shifts.red_left.value = 0;
