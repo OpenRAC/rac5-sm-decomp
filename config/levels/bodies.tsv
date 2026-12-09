@@ -86419,3 +86419,5 @@ LEVEL_08.REL	0x18D600	608	src/levels/08_dayni_moon/LEVEL_08_18D600.c
 LEVEL_01.REL	0x01C230	440	src/levels/01_pokitaru/LEVEL_01_01C230.c
 LEVEL_05.REL	0x1997E0	284	src/levels/05_medical_outpost/LEVEL_05_1997E0.c
 LEVEL_15.REL	0x1370A0	388	src/levels/15_giant_clank_metalis/LEVEL_15_1370A0.c
+LEVEL_01.REL	0x01C818	428	src/levels/01_pokitaru/LEVEL_01_01C818.c
+LEVEL_16.REL	0x143020	324	src/levels/16_multiplayer_01/LEVEL_16_143020.c

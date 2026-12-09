@@ -2127,3 +2127,5 @@ src/levels/01_pokitaru/LEVEL_01_18BBD8.c  -fno-strength-reduce
 src/levels/01_pokitaru/LEVEL_01_0891D8.c  -fexceptions
 src/levels/01_pokitaru/LEVEL_01_02A8E8.c  -fexceptions
 src/levels/08_dayni_moon/LEVEL_08_18D600.c  -fno-strength-reduce
+src/levels/01_pokitaru/LEVEL_01_01C818.c  -fno-builtin
+src/levels/16_multiplayer_01/LEVEL_16_143020.c  -fno-gcse -fno-builtin

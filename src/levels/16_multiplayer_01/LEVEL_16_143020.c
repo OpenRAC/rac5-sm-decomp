@@ -1,7 +1,5 @@
-/* USA LEVEL_16.REL:0x143020, 324-byte candidate (21 November 2026).
- * Measured gnu-ee-trial: 8 differing words; first difference at 0xCC.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_16.REL:0x143020. Exact with gnu-ee-trial-divpad-blockmove, flags -fno-gcse -fno-builtin.
+ * D_001D368C is declared const and D_001D3694/D_001D369C as arrays, which keep their loads after the struct stores as in retail.
  */
 typedef struct {
     char pad00[0x14];
@@ -22,9 +20,9 @@ typedef struct {
 } Obj;
 
 extern int D_001D3688;
-extern int D_001D368C;
-extern float D_001D3694;
-extern float D_001D369C;
+extern const int D_001D368C;
+extern float D_001D3694[];
+extern float D_001D369C[];
 extern int rand(void);
 
 void func_143020(Obj *o, int mode)
@@ -34,6 +32,7 @@ void func_143020(Obj *o, int mode)
     float span;
     float k;
     float range;
+    float sp;
 
     switch (mode) {
     case 1:
@@ -46,11 +45,12 @@ void func_143020(Obj *o, int mode)
         r = o->rec_58;
         k = 4.656613e-10f;
         o->flags_64 |= 0x40;
-        o->spin_70 = (float)rand() * k + 0.5f;
+        sp = (float)rand() * k + 0.5f;
         o->w68 = D_001D368C;
         o->sub_46 = 1;
-        lo = D_001D3694;
-        span = D_001D369C - lo;
+        o->spin_70 = sp;
+        lo = D_001D3694[0];
+        span = D_001D369C[0] - lo;
         r->val_14 = lo + span * ((float)rand() * k);
         break;
     default:
