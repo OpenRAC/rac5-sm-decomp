@@ -1,8 +1,7 @@
-/* USA LEVEL_02.REL:0x1B7200, 560-byte candidate (22 November 2026).
- * Measured pinned -fno-gcse: 10 differing words; first difference at 0x70.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_02:0x1B7200 -- in state 7 or 10, report the state and update the
+ * object's proxy record. The extra clear of the dead result inside the mode
+ * selection keeps it a branch, as in the original code, instead of a
+ * conditional move. */
 typedef struct Obj Obj;
 typedef struct Rec Rec;
 
@@ -95,6 +94,7 @@ void func_1B7200(Obj *o)
                 mode = 7;
                 if (st == 10) {
                     mode = 10;
+                    r1 = 0;
                 }
                 func_1B5FC0(o, o->b45, mode);
             } else {

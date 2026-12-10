@@ -2260,3 +2260,4 @@ src/levels/22_skyboard_kalidon/LEVEL_22_14B5B0.c  -fexceptions
 src/levels/23_skyboard_challax/LEVEL_23_1BF638.c  -fexceptions
 src/levels/24_treehouse/LEVEL_24_1BCED0.c  -fexceptions
 src/levels/02_ryllus/LEVEL_02_1B6E58.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_1B7200.c  -fno-gcse
