@@ -38,9 +38,268 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA BOOT and REL blocker audit (10 December 2026)
+
+The measurements use USA v1.00 (`SCUS_976.15`), with the retail input
+hashes checked against upstream revision `0ac95596a`. They use local GNU EE
+builds and the SN linker. Full byte comparisons below establish local
+evidence. Qualification and promotion require the configured gate.
+
+- **Nested short loops ([02](#blocker-02), [17](#blocker-17)).** The retained
+  cursor-copy source from
+  [PR #471](https://github.com/OpenRAC/rac5-sm-decomp/pull/471) reproduces
+  all 216 bytes of `SIG_CalcCaseInsensitiveSignature` when the rebuilt
+  default compiler counts each padding word at insertion in
+  `mips_r5900_pad_loops`. The control build emits 224 bytes and differs
+  from `+0x14`. Both short-loop branch paths now advance the running
+  instruction count, with the six-word floor unchanged. The two builds
+  emit identical assembly for all 764 accepted default-route BOOT sources.
+  The same result holds for all 1,576 accepted default-route REL sources
+  selected by two or more `for` or `while` constructs in the C text.
+  The three accepted FOG and font controls and the 96-byte transition-bank
+  control also link exactly in both builds. SIG has a closed 216-byte
+  return extent and supplies its function symbol in the combined complete
+  BOOT replay below. Review a per-source selector before qualification.
+- **Scheduling around calls ([02](#blocker-02)).** The 444-byte
+  `BLOOM_Upsample` witness from the PR #471 investigation links on
+  `gnu-ee-trial`, Ps2EeAs and `-mno-check-zero-division` with two word
+  moves relative to retail. Disabling interblock scheduling leaves both
+  moves unchanged. Disabling the first scheduler or both schedulers emits
+  a 432-byte body with many other differences. Disabling only the second
+  scheduler keeps the extent and introduces further differences.
+  Investigate local scheduling dependencies around the crossed calls and
+  the initial argument clear with independent controls.
+- **Callee-save width ([03](#blocker-03)).** The retained
+  `MCPFONT_DrawTextureSimpleArea` source has a closed 244-byte body and one
+  following alignment word. In the archived GNU EE trial, enabling the
+  TImode stack anchor and TImode saves for `s0` through `s7` and `fp`
+  changes the isolated link from 24 differing words at entry to an exact
+  body with GNU `as` and Ps2EeAs. It also reproduces the body in the
+  complete BOOT. Every one of the 23 accepted `gnu-ee-trial` BOOT sources
+  emits different assembly when the same switch is enabled. Qualify an
+  explicit per-source selector for the font witness.
+- **Store order and reloads ([04](#blocker-04), [05](#blocker-05)).**
+  The `YUV_init` witness from
+  [PR #471](https://github.com/OpenRAC/rac5-sm-decomp/pull/471) reproduces
+  the 1,544-byte body. Splitting the assembler-name declarations and naming
+  their structure types passes the C source policy before and after
+  preprocessing. Representing the six eight-byte channel slots as an actual
+  array and using a single typed declaration for each table pointer preserves
+  the same object. The three changes were measured separately with
+  `gnu-ee-trial`, `-O2 -G0` and GNU `as`. The table pointer holders still
+  induce the measured reloads across stores.
+- **Floating-point padding ([09](#blocker-09)).** A combined replay links
+  the revised `YUV_init`, the corrected SIG witness, the quadword-save font
+  routine, `CAMERA_SetFovX` (280 bytes),
+  `VEC_AngleBetweenVectors` (316 bytes) and the accepted
+  `MCPTRANS_Fade_Init` control (436 bytes). The three floating-point bodies
+  use the experimental SQRT-only compiler and GNU `as`. The linked symbols
+  have the reviewed addresses and extents, and the complete 856,120-byte
+  BOOT ELF matches. `DISPLAY_CalcFovX` remains a negative control for the
+  SQRT-only route. Three measured REL near misses have one zero word
+  between `add.s` and its dependent `sqrt.s`. The BOOT text scan finds
+  nine dependent `add.s` sites with no intervening word and seven with
+  two. The producer alone leaves multiple observed spacings. A one-word
+  REL trial should keep the existing BOOT routes and compare the RTL
+  scheduling context at each placement.
+- **Local bindings ([11](#blocker-11), [13](#blocker-13), [15](#blocker-15)).**
+  Recompiling the accepted 732-byte `FRONTEND_00FC88` loader with its
+  configured `pinned` compiler route and Ps2EeAs reproduces its control
+  placement. Its object carries one full data-address constraint and two
+  low-half constraints for the same flag. The addends are zero for that
+  flag. GNU `as` instead emits a longer control object and shifts the two
+  low-half relocation sites into different retail instructions. Using the
+  configured assembler yields one base per symbol. With these bindings and the
+  named `memset` import check, an independent SN link matches all twenty
+  732-byte level copies. Substituting the linked intervals preserves each
+  complete module. Every local checksum call resolves to the corresponding
+  catalogued `SIG_CalcSignature` placement. The existing resolver agrees
+  with all 20 proposed call bindings and 40 proposed data bindings.
+  The 21 independent accepted data controls were recompiled and linked
+  exactly under their recorded routes. Register the proposed bindings on
+  a shared source and recheck all placements through the complete gate.
+- **Quadword zero materialization ([16](#blocker-16)).** Two builds of
+  `gnu-ee-trial` differ only in the call to the TI-zero folding pass after
+  reload. With `-O2 -G0`, removing that fold restores the register zero and
+  increases `SYSTEM_UploadMatrix` from 304 to 308 bytes, reducing the SN-linked
+  difference from 60 words to 37 (first at `+0x24`). Representing the display
+  list addresses as integer fields gives the same object on both builds.
+  `FlushTexTransform` reaches its 184-byte extent, improving from 35 to
+  13 differing words (first at `+0x1C`) on the experimental GNU route. Its
+  accepted ProDG route remains the reference. The 52-byte display-list copy
+  and 436-byte Fade control keep their GNU-assembled object hashes and exact
+  links. In a later trial on the same no-fold build, giving the second
+  packet its own display-list pointer, instead of reusing the first
+  packet's, reduces the difference to two words: the pointer used for the
+  zero store is in `a0` where retail uses `v1`. A local pointer, a zero
+  local, inline packet helpers, statement and declaration reorders, and
+  reusing other locals leave that word or add differences.
+- **Computed DMA tags ([16](#blocker-16)).** The 60-byte
+  `dlib_displist_add_call` builds the low 64 bits in scalar operations and
+  stores the full quadword at `+0x24`. The destination register's incoming
+  upper half survives the sequence. Four direct BOOT calls and 165 named
+  calls in twenty REL modules reach this export. The retained C writes zero
+  to the upper half, so a compiler change that only packs the two halves
+  cannot resolve the incoming-state dependency. Check the incoming upper
+  half on representative BOOT and REL callers as well as downstream tag
+  reads. The earlier `send_dma` analysis establishes a distinct upper-half
+  dependency and an additional channel-control input.
+- **Sound debug breaks ([16](#blocker-16)).** All five BOOT sites encode
+  break code 1, followed by a zero word and a fall-through into an
+  existing call. GNU `as` and Ps2EeAs produce that code from either
+  accepted assembler spelling in a synthetic encoding test. GCC 2.9
+  inserts an RTL barrier after `__builtin_trap`, which would discard
+  normal fall-through along that path. The next compiler trial needs a
+  side-effecting debug-break primitive that permits resumption. A GNU
+  EE prototype emits one code-1 break in a synthetic conditional guard
+  and retains its following call. The division control has identical
+  assembly between the control and prototype compilers. A follow-up trial
+  on the five retail bodies found that each `break` is followed by its own
+  `nop` and never sits in a branch delay slot. With the prototype pattern
+  emitting `break 1` and `nop` as one two-word instruction, plain C
+  (`if (g_SoundCtrl.state != 2) __builtin_rac5_debug_break();` followed by
+  the ordinary call) reproduces all five bodies: `SND_LevelInit` (56 bytes),
+  `SND_MCPShutdown` and `SND_LevelShutdown` (72 each), `SND_MCPUpdate` and
+  `SND_LevelUpdate` (56 each), with Ps2EeAs supplying the trailing alignment
+  word. With GNU `as` the bodies match and only that word is missing. The
+  sources pass the C source policy, and 297 accepted BOOT sources emit
+  identical assembly with the pinned and prototype compilers. The builtin
+  route is proposed in [#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)
+  and needs review before any qualification.
+
+## USA level near-miss source shapes (9–10 December 2026)
+
+An exhaustive option sweep over the retained USA level attempts (962
+placements) left 55 bodies within eight words of retail. C-shape passes on
+those bodies matched 23 of them exactly, with no inline assembly or register
+binding ([#475](https://github.com/OpenRAC/rac5-sm-decomp/pull/475),
+[#476](https://github.com/OpenRAC/rac5-sm-decomp/pull/476),
+[#477](https://github.com/OpenRAC/rac5-sm-decomp/pull/477)). Twenty of them
+also cover 187 copies in other modules
+([#478](https://github.com/OpenRAC/rac5-sm-decomp/pull/478)). The checks used
+the unchanged level gate on unpinned local tools.
+
+- **Callee return type ([01](#blocker-01)).** A `v0`/`v1` swap right after a
+  call came from a callee declared `void`. Declaring it `int` keeps the
+  ignored result live and gives retail's register. Four bodies:
+  `FRONTEND_021730`, `LEVEL_01_0AFC70`, `LEVEL_01_0B23A0`, and
+  `LEVEL_04_1711F8` through a function pointer. In `LEVEL_01_0AFC70` the
+  callee's accepted C is `void`, but its body ends with another call, so
+  `v0` is live on return.
+- **Constant globals ([05](#blocker-05)).** Two adjacent global loads or
+  address constants in the wrong order were fixed by declaring one global
+  `extern const`: `LEVEL_16_12FEB0`, `LEVEL_01_0534C8`, `LEVEL_16_04BF10`,
+  `LEVEL_10_1AA218`, `LEVEL_16_12B570`, `LEVEL_16_143020`.
+- **Array globals ([05](#blocker-05)).** GCC 2.95 assumes that a plain global
+  variable never aliases a field reached through a structure pointer, so it
+  moves the global access across the structure store or load. Declaring the
+  global as an array and reading `[0]` keeps the dependence and the retail
+  order: `LEVEL_01_0891D8`, `LEVEL_05_1997E0`, `LEVEL_16_143020`.
+- **Parameter order ([03](#blocker-03)).** With mixed `float` and `int`
+  parameters, the position of the `float` parameters in the list leaves every
+  register unchanged and only reorders the prologue copies:
+  `LEVEL_01_0DBFF0`.
+- **Calls in nested conditions ([02](#blocker-02)).** A `jal` delay slot
+  left empty, with a branch offset two words off, came from a final call
+  inside an inner `if`. Moving the call out of the inner `if` fixed
+  `LEVEL_01_19CC90` and `LEVEL_16_16CCD8`. A pointer argument that landed in
+  a branch delay slot was fixed by assigning it to its own local before the
+  guarding `if` (`LEVEL_01_18BBD8`).
+- **Allocation priority ([01](#blocker-01)).** A small `static` inline
+  helper changed which value stays in a saved register (`LEVEL_01_01C230`,
+  `LEVEL_01_01C818`) or which constant gets which FP register
+  (`LEVEL_15_1370A0`). A `float one = 1.0f` local, with the reciprocal stored
+  back into the length variable, fixed two normalizations
+  (`LEVEL_01_02A8E8`, `LEVEL_08_18D600`). An offset computed into a local
+  between two loads fixed an entry scheduling tie (`LEVEL_01_08C320`).
+- **Assembler ([15](#blocker-15)).** `LEVEL_01_0534C8` and `LEVEL_16_04BF10`
+  were one branch offset away on GNU `as`. Ps2EeAs gives the retail offset
+  and the trailing alignment word that the gate accepts as body padding.
+- **Kept branches ([10](#blocker-10)).** `LEVEL_02_1B4A28`, `LEVEL_02_1B6E58`
+  and `LEVEL_02_1B7200` keep a real branch in retail where every tested form
+  (`if`/`else`, ternary, `switch`, early return, `goto`, a constant local,
+  narrower or unsigned types, the conditional in the call argument) converts
+  to `movn`/`movz` on the swept routes, including SDK 1999, pinned and
+  block-move. Retail uses `movn` and `movz` later in `LEVEL_02_1B4A28`, so the
+  original compiler had the conversion. In GCC 2.95 the conversion is made in
+  `jump.c` before reload, only when the insn after the branch is the whole
+  `if` body and sets a register. A dead statement inside the body, such as
+  clearing the tested value (`if (r == 10) { mode = 10; r = 0; }`), keeps two
+  insns through those passes; flow deletes it and all three bodies link
+  exactly ([#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481)). Where
+  the tested value is used later, clear another dead local instead. A
+  one-pass `for` loop also keeps the branch but adds an eight-byte loop
+  alignment. Two separate calls are merged by cross-jumping but leave the
+  argument moves in the wrong order. In `LEVEL_02_1CE3C0` the dead statement
+  restores the branch, but a register and the block layout still differ.
+- **Counter-cases.** `LEVEL_01_0548B8` and `LEVEL_01_13F898` need exactly one
+  word between `add.s` and `sqrt.s` ([09](#blocker-09)). A `do { } while (0)`
+  barrier restored a store/load order in `LEVEL_15_10D358` and
+  `LEVEL_15_110B20` but adds a loop-alignment word and shifts FP allocation,
+  so it is not a remedy on its own.
+- **Relocation mapping for reused sources ([13](#blocker-13)).** A private mapping tool that reads another placement's local names from the
+  retail relocation sites must assemble the control with its configured
+  assembler and subtract the implicit REL addends stored in the control object
+  (HI16/LO16 and `jal` fields). Before this fix, the tool assembled every
+  control with GNU `as` and read raw addresses. Controls on Ps2EeAs got shifted
+  relocation sites and failed to map, and any reference with a nonzero addend
+  mapped to a shifted name. Accesses with a single name were still verified by
+  an exact link, so no accepted placement was affected. With both corrections,
+  the 20 USA level copies of `FRONTEND_00FC88` map to one base per symbol and
+  compile to 183 of 183 equal words plus the Ps2EeAs alignment word,
+  independently of the audit's resolver replay. A chained rename (one
+  source callee renamed to a name that another rename then rewrites) hid the
+  LEVEL_24 copy of `LEVEL_16_002A20`; renaming all symbols in one pass gives
+  an exact copy. The LEVEL_21 copy of `MATERIAL_RegisterForUpdate` stays
+  open: its double-precision helper calls (`dpcmp`, `dpsub`, `fptodp`) are
+  generated by the compiler and resolve to module-local helper copies there,
+  so the source cannot name them.
+- **Placement constants ([14](#blocker-14)).** The LEVEL_01 to LEVEL_10
+  copies of `LEVEL_16_12B570` differ only by two float literals, each exactly
+  twice the LEVEL_16 value. Placement-specific sources with those literals
+  link exactly at all ten placements
+  ([#478](https://github.com/OpenRAC/rac5-sm-decomp/pull/478)).
+
+## USA register-only near misses (10 December 2026)
+
+All 2,040 retained USA level attempts were compiled with the pinned and GNU
+trial routes and compared word by word with retail. A body qualifies when it
+has the retail size and each differing word differs only in its register
+fields. Thirty-one bodies qualified; twenty-two were already matched in open
+PRs. The nine others, plus one with a single non-register word, were retried
+with the known source shapes, first by Sonnet and then by Opus, at about
+twelve compiles per body.
+
+- **Matched ([01](#blocker-01)).** `LEVEL_08_19AD90` declares its slot-`0x20`
+  callback as returning `int`, and uses Ps2EeAs for its trailing word.
+  `LEVEL_01_18D538` writes the two tie cases of its selection as one
+  condition with one assignment block: retail's apparent second block is the
+  branch delay-slot copy. That source also links exactly at fifteen copies in
+  other modules ([#482](https://github.com/OpenRAC/rac5-sm-decomp/pull/482)).
+- **First scheduling pass.** In `LEVEL_08_1992C8` the argument moves before a
+  call come out in retail's order only when two arguments stay live after the
+  call. In `LEVEL_15_0F7BD0`, a diagnostic build without the first scheduling
+  pass gives retail's registers for two stack stores. Neither diagnostic is a
+  usable source.
+- **Coupled store order and registers.** In `LEVEL_01_0BE570`,
+  `LEVEL_01_0181A8` and `LEVEL_01_0D0EC0`, every reordering of two global
+  stores that fixes their order also swaps their base registers. Array and
+  `const` declarations, chained assignments, locals and declaration order
+  were tried.
+- **Other ties.** The prologue copies of two arguments in `LEVEL_02_0364B8`
+  are in the opposite order with the same registers; no source change,
+  profile or flag moved them. `LEVEL_01_04E6D8` swaps the index and pointer
+  registers of a clear loop over ten loop shapes. `LEVEL_02_1D20B8` gives a
+  switch hash `v1` where retail gives it `a1`.
+- **Tooling.** The RTL dump options of the GNU EE `cc1` (`-dR`, `-dS` and
+  others) crash with a buffer overflow, so pass dumps were not available.
+
 ## Measurements by blocker
 
 ### Blocker 01
+
+The [register near-miss pass](#usa-register-only-near-misses-10-december-2026) of 10 December 2026
+lists the current open register ties and the shapes that resolved two of them.
 
 Register allocation on long bodies (the dominant wall). Symptom: the instruction sequence is
 right and only the register numbers differ. Measured: the available `cc1` profiles derive from
@@ -1553,6 +1812,40 @@ require review. Positional-record iteration supports
 a `0x58` stride; the larger trailing padding in a private caller sketch is not
 evidence for a shared layout. Promotion requires the qualified complete gate
 and semantic review of the chosen extents and contracts.
+
+**ATRAC callback entries and trailing alignment, 6 December 2026.** A
+separate review on `c9f8ba9ea` found closed control flow for all four bodies
+and one zero word immediately after each final return and its delay slot.
+The audit found no incoming direct edge into their interiors or trailing
+words. The aligned pointer scan of allocated non-code boot sections found
+no references to these words. The nonzero gap before `0x01E92D78` remains in
+the assembly baseline.
+
+| Entry | Body bytes | Alignment word | Independent entry evidence |
+| --- | ---: | --- | --- |
+| `0x01E92AB0` | 140 | `0x01E92B3C` | Five direct calls |
+| `0x01E92D78` | 108 | `0x01E92DE4` | `snd_PlaySoundVolPanPMPB_CB` call at `0x01E91B80` |
+| `0x01E92E60` | 52 | `0x01E92E94` | `snd_SoundIsStillPlaying_CB` call at `0x01E922FC` |
+| `0x01E92F40` | 124 | `0x01E92FBC` | Three direct calls |
+
+The callback sites take the entry address as an argument to the named
+registration function. The dispatcher at `0x01E94808` supplies a 32-bit
+result and a 64-bit payload. The checker verifies the two measured
+registrations and keeps the existing return, alignment and incoming-edge
+checks. The scan does not rule out arbitrary computed references.
+
+Default GNU EE reproduces the first three bodies. The pitch helper needs
+`gnu-ee-trial-divpad`; it emits the two pre-division padding words. With the
+four objects and the assembly baseline, the complete USA BOOT ELF reproduces
+all 856,120 bytes. These four compiled owners account for 424 body bytes.
+The complete local boot gate passed with 1,177 exact
+objects and the exact ELF. The regenerated witness catalogue adds these four
+entries. The pinned full-profile qualification remains pending.
+
+Declaring the positional callback with the dispatcher argument types in
+its accepted caller leaves the complete compiled object equal to the
+recorded hash. The two callback bodies explicitly narrow their 64-bit
+payload to the 32-bit PS2 pointer width, with identical linked bytes.
 
 **Internal join versus trailing alignment, 13 November 2026.** The retained
 [148-byte body at LEVEL_16:0x16BB98](../../src/levels/16_multiplayer_01/LEVEL_16_16BB98.c)
@@ -3264,6 +3557,15 @@ callers before retrying; do not restore a qualifier just to force that load.
 All four files stay in `nonmatching/`. This PR activates no replacement,
 changes no compiler route, and grants no C credit or complete-gate claim.
 
+On 9 December 2026, a local SDK 991111 GNU EE replay with `-O2 -G0` and
+GNU as emitted the 140-byte `next_stack_level` body exactly. The source
+keeps the saved register in an ordinary `long long` local before the
+conversion to `int`. The resulting code retains the 64-bit load from the
+saved-register slot. The SN link verified all four function symbols in a
+complete 856,120-byte USA BOOT replay. The three controls were
+`SND_StopATRACInstance`, the callback at `0x01E92D78` and `copy_reg`.
+The code remains provisional pending pinned qualification.
+
 ### GNU saved-register lookup in all USA modules (30 November 2026)
 
 [PR #325](https://github.com/OpenRAC/rac5-sm-decomp/pull/325) adds the 19 remaining
@@ -4032,6 +4334,66 @@ complete-program gate or a qualification. The sources are in `nonmatching/boot/`
 - *Register tie after a block move.* `MCPTRANS_UpdateStarStreaks` stays at
   264/268 after about forty further shapes, including a statement-expression model
   of the C++ constructor and copy.
+
+### USA BOOT compiler and assembler checks (9 December 2026)
+
+The USA BOOT replay paired `gnu-ee-trial-divpad` (`-O2 -G0`)
+with the pinned Ps2EeAs assembler. The retained
+[`SpiralSphere_Start` C](../../nonmatching/boot/SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i.c)
+supplied all 364 bytes at `0x01E76268`. The retained
+[`MCPTRANS_UpdateCamera` C](../../nonmatching/boot/MCPTRANS_UpdateCamera__Ff.c)
+reproduced its 612-byte body at `0x01E69F78` on the same route.
+[`DISPLAY_CalcFovX`](../../nonmatching/boot/DISPLAY_CalcFovX__Ff.c) reproduced
+its 140-byte body at `0x01E89518` with `gnu-ee-trial-divpad-mulfeed`,
+`-O2 -G0` and GNU `as`. This route retains the one-word division padding
+after a multiply produces the dividend. Each body ends at its return delay
+slot and has a separate zero alignment word.
+
+A follow-up rebuilt [`sceKernelGetSystemTimeWide`](../../nonmatching/boot/sceKernelGetSystemTimeWide__Fv.c)
+(136 bytes at `0x01E86320`) and [`PS2HEAP_Init`](../../nonmatching/boot/PS2HEAP_Init__Fv.c)
+(184 bytes at `0x01E8F970`) with the rebuilt default GNU EE compiler,
+`-O2 -G0` and GNU `as`. Both spans end at the return delay slot. The
+separate routine after `sceKernelGetSystemTimeWide` stays in the assembly
+baseline. The ProDG 2.95.3 compiler with `-O2 -G0` and GNU `as` also
+reproduced [`ps2fioOpenPartition`](../../nonmatching/boot/ps2fioOpenPartition.c)
+(208 bytes at `0x01EBC618`) and [`ps2fioVerifyDir`](../../nonmatching/boot/ps2fioVerifyDir.c)
+(212 bytes at `0x01EBCD18`).
+
+Compiling and linking all seven functions together reproduced the
+entire 856,120-byte USA BOOT ELF, including all 809,872 file-backed load
+bytes. All seven replacements had global ELF function symbols with the expected
+addresses and body sizes. The full BOOT compiler configuration and
+qualified-tool run are pending. The 1,856 compiled bytes are provisional.
+
+On the same ProDG route, `ps2fioRemoveDir` still differs in 14 words, first
+at `+0x88`. With `-fno-gcse`, `ps2fioCopyFile` retains a complete 380-byte
+extent and differs in 26 words, first at `+0xDC`. The previous retained
+sources were used unchanged for both trials.
+
+The focused SN-link checks also reproduced the remaining differences for
+the retained `BLOOM_Downsample` (three words at `+0xDC` onwards, with
+`gnu-ee-trial` and GNU `as`) and `GenerateNewPube` (four words, first at
+`+0x128`, with `gnu-ee-trial`, `-mno-check-zero-division` and Ps2EeAs).
+Sharing the random draw before the two turn calculations emitted 672
+bytes against the 692-byte `GenerateNewPube` body and increased the
+distance to 151 words. The existing constant-load order diagnosis remains.
+
+`JigglePube` still differs in 32 of 159 words after a full SN link using
+`gnu-ee-trial`, `-mno-check-zero-division` and `r5900-mfc1`. The retained
+`SYSTEM_BuildMatrixUploadCallList` differs in 24 words with the rebuilt
+default compiler and Ps2EeAs. Writing each quadword through its own four
+float elements keeps the access within the array object but emits 504
+bytes and increases the difference to 76 words. The previous loop remains
+the closer retained attempt.
+
+For `MCPTRANS_UpdateStarStreaks`, the retained 268-byte body still differs
+by four linked words, first at `+0xA0`. Reversing the local vector roles
+increased the difference to fourteen words on `gnu-ee-trial-divpad-division-only`
+with GNU `as`. Copying three scalar fields and initializing an aggregate
+from the three fields emitted 244 and 292 bytes on `gnu-ee-trial`,
+respectively, both with a difference in the first word. The remaining
+question is how the original aggregate copy kept the destination live in
+the scheduling block and changed the floating-point register allocation.
 
 ### Original assembly classification (26 November 2026)
 
@@ -6094,3 +6456,39 @@ builds agree, and the parent profile keeps its original accepted object.
 ### Dayni Moon search and update relay boundaries
 
 The 152-byte [search and notification attempt](../../nonmatching/levels/LEVEL_08_1AE3A8.c) ends before the separate 28-byte [update relay](../../src/levels/08_dayni_moon/LEVEL_08_1AE440.c). The initializer passes the relay's address to the registration helper through a relocated address pair. The relay links exactly with the pinned tools. Its callee is the level's empty callback, a behavior already covered by equivalent relays. The search attempt retains its separately measured first difference and remains in nonmatching.
+
+### Small USA boot bodies checked in a complete replay (6 December 2026)
+
+A local replay of `SCUS_976.15` at `cc44059b9` linked 17 provisional C
+bodies in place of their assembly counterparts. The 2,028 body bytes, the
+remaining load bytes and the complete 856,120-byte ELF matched retail.
+The boot boundary checker verified each linked symbol and its extent. The
+replay used local compiler builds and keeps these bodies provisional pending
+the pinned-tool gate.
+
+| Local route | BOOT entries and body sizes |
+| --- | --- |
+| Rebuilt default GNU EE and GNU assembler | `0x01E644A8` (8), `0x01E65680` (8), `0x01E65EF0` (36), `0x01E66F78` (8), `0x01E7A3E0` (180), `0x01E98B98` (136), `0x01ED4270` (76) |
+| Rebuilt default GNU EE with `-mno-check-zero-division` and GNU assembler | `0x01E81690` (108) |
+| Rebuilt default GNU EE and Ps2EeAs | `0x01E678A0` and `0x01E67D40` (216 each) |
+| Rebuilt `gnu-ee-trial` and GNU assembler | `0x01E70280` and `0x01E720D0` (208 each) |
+| `sdk991111` and GNU assembler | `0x01E9CD10` (112), `0x01EA43A0` (100), `0x01EC2800` (120), `0x01ED5680` (140) |
+| Rebuilt `sdk991111sq` and GNU assembler | `0x01EBED98` (148) |
+
+Rebuilt `sdk991111loopconstants` locally. Its driver, preprocessor and
+compiler hashes differ from the pinned values. Recheck the proposed owners
+with the pinned chain and regenerate the boot witness catalogue before
+promotion.
+
+### USA BOOT near misses measured on 9 December 2026
+
+These measurements compile one source in isolation and compare it with the retail boot words, masking only the fields that carry a relocation. None of them is gated in a complete-program link yet.
+
+- [`SND_PauseAtrac`](../../nonmatching/boot/SND_PauseAtrac__Fbi.c) (0x01E92910, 168 bytes) is exact with the pinned route and no extra flag. The lock test has to be written as "take the lock if it is free, else refuse unless it is ours" (`if (lock < 0) lock = id; else if (lock != id) return 0;`). One combined refusal condition makes the compiler invert the branch and drop the jump to the epilogue, eight bytes short.
+- `__sjthrow` (0x01E97258, 376 bytes, [new retained source](../../nonmatching/boot/__sjthrow.c)) and the retained [`__sjpopnthrow`](../../nonmatching/boot/__sjpopnthrow.c) (0x01E973D0, 280 bytes, unchanged) are exact with `sdk991111` and `-fexceptions`, the route of their 21 accepted REL placements. Declaring `__terminate` `noreturn` in `__sjthrow` costs 16 bytes, so it stays an ordinary declaration there.
+- [`YUV_init`](../../nonmatching/boot/YUV_init.c) (0x01EACB10, 1,544 bytes) is exact with the pinned route and no extra flag. Three shapes mattered: the table pointers are read through one-member structures aliased to their symbols, so the loops reload them after each store as retail does; the shared shift value and the clamp-table luma index go through one function-wide variable, which gives retail's register choice; and the format 8/9 shifts are written through a local pointer to the first channel slot, with the red left zero store between the red right and green right stores, so that green right is the store left for the branch delay slot.
+- [`SIG_CalcCaseInsensitiveSignature`](../../nonmatching/boot/alternatives/SIG_CalcCaseInsensitiveSignature__FPCc_cursor_copy.c) (0x01E8D2E8, 216 bytes): with a separator cursor copied from the text pointer at the top of each iteration, every scheduled instruction, register and branch matches retail. The pinned compiler then adds two short-loop padding nops before the outer branch-likely of the separator scan (224 bytes). Its `mips_r5900_pad_loops` pass counts that loop from the label after the scan load and does not count the three nops it has just inserted for the inner loop, so it sees four words where retail's code has seven. Deleting the two nops gives 216 bytes and 54 of 54 equal words; a pass that counts its own inserted nops should match this function.
+- `BLOOM_Upsample` (0x01E7D960, 448 bytes) stays at 73 of 112 words (`gnu-ee-trial`, `ps2eeas`, `-mno-check-zero-division`). The loop counter's decrement follows the second call in the RTL through combine; the first scheduling pass (or, with `-fno-schedule-insns`, the second) moves it above both calls. Moving that one instruction back in the generated assembly makes all 111 body words equal, so the remaining difference is scheduler behaviour across calls rather than source shape.
+- `MCPTRANS_UpdateStarStreaks` (0x01E6A1E0, 272 bytes) reaches the size with `ps2eeas` and 64 of 68 words; the 0.698 constant and the x component take each other's float registers. In the allocator both live three instructions with two references, and the constant wins the tie because it is created first.
+- `dlib_displist_add_call` (0x01E93E78, 72 bytes) builds a 128-bit tag in registers with 64-bit shifts and ors and stores it with one `sq`. Every available `cc1` rejects the TImode operations needed to express that in C ("unsupported wide integer operation").
+- `MCPFONT_DrawTextureSimpleArea` (0x01E676A8, 248 bytes) saves nine registers with `sq`; the pinned route uses `sd`, and `sdk991111sq` emits `sq` with a different slot order and allocation (25 of 62 words).

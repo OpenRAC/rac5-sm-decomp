@@ -1,6 +1,11 @@
-/* USA FRONTEND:0x01FDD0. Looks up a name with alternate ID remaps and a fallback.
-   The representative code and 40-byte switch table link exactly in isolation.
-   Revisit when the other 20 sites can resolve the lookup and three data roles. */
+/*
+ * USA FRONTEND.REL:0x01FDD0, 188 bytes. A targeted local link reproduced
+ * 188/188 body bytes and the 40-byte jump table at 0x109B70 with pinned and
+ * the GNU EE assembler at -O2 -G0.
+ * The focused replay reproduced all 21 USA modules with unpinned tools. No
+ * matching credit. Reopen for pinned qualification and review of applicable
+ * placements.
+ */
 extern char *func_01F778(int key);
 extern char D_0326F8[];
 extern char *D_03274C;

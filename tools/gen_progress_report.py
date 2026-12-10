@@ -54,7 +54,7 @@ import versions  # noqa: E402
 from boot_c_campaign import accepted_replacements, source_path  # noqa: E402
 from boot_zero_padding import interior_alignment  # noqa: E402
 from boot_zero_padding import read as boot_zero_padding  # noqa: E402
-from level_accepted_shapes import read_units  # noqa: E402
+from level_accepted_shapes import read_callback_labels, read_units  # noqa: E402
 from level_function_names import folder  # noqa: E402
 from level_names import LEVEL_NAMES  # noqa: E402
 from level_source_layout import (COPIES, MODULE_DIRS, SHARED,  # noqa: E402
@@ -223,12 +223,14 @@ def module_categories() -> dict[str, tuple[str, str]]:
     return out
 
 
-def level_unit_names(table: list[dict[str, object]]) -> list[str]:
+def level_unit_names(table: list[dict[str, object]],
+                     callback_labels: dict[str, str] | None = None) -> list[str]:
     """Report name of each map row other than padding.
 
     levels/<home>/<original file without extension>/<label>: the folder appears
     when the row's placements cite one original source file, and the label is
-    the boot twin symbol when there is one, else the module and offset name.
+    the boot twin symbol when there is one, a proved callback role followed by
+    its module and offset, or just the module and offset.
     A label used twice in one folder keeps the row name as a suffix.
     """
     paths = []
@@ -237,7 +239,10 @@ def level_unit_names(table: list[dict[str, object]]) -> list[str]:
             continue
         group = folder(row["file"]) if row["file"] else ""
         base = f"levels/{row['home']}/" + (f"{group}/" if group else "")
-        paths.append((base, row["symbol"] or row["name"], row["name"]))
+        name = row["name"]
+        role = callback_labels.get(name) if callback_labels is not None else None
+        label = row["symbol"] or (f"{role}.{name}" if role else name)
+        paths.append((base, label, name))
     counts = Counter(base + label for base, label, _name in paths)
     names = [base + (label if counts[base + label] == 1 else f"{label}.{name}")
              for base, label, name in paths]
@@ -268,7 +273,7 @@ def level_units(v: versions.Version) -> list[dict[str, object]]:
                 for home, total in sizes.items()]
     units = []
     names: dict[str, str] = {}
-    unit_names = iter(level_unit_names(table))
+    unit_names = iter(level_unit_names(table, read_callback_labels(table)))
     for row in table:
         if row["kind"] == "padding":
             continue

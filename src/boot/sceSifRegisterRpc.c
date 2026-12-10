@@ -2,27 +2,7 @@
  * Appends a server record to its RPC queue while interrupts are disabled.
  * The boot caller passes zero for both auxiliary words. Their roles are unresolved.
  */
-typedef struct SifServer SifServer;
-typedef struct SifQueue SifQueue;
-typedef void *(*SifRpcFunction)(int procedure, void *buffer, int size);
-
-struct SifServer {
-    unsigned int service_id;
-    SifRpcFunction function;
-    void *buffer;
-    unsigned char unknown_0c[4];
-    unsigned int auxiliary_word_10;
-    unsigned int auxiliary_word_14;
-    unsigned char unknown_18[0x20];
-    SifServer *link;
-    SifServer *next_request;
-    SifQueue *queue;
-};
-
-struct SifQueue {
-    unsigned char unknown_00[8];
-    SifServer *head;
-};
+#include "sif_rpc_layout.h" /* sha256: 73c843a17cd4c6211ffa4ae5ace359a25368db2fffc309c6f61839ad8057422e */
 
 extern int DIntr(void);
 extern int EIntr(void);

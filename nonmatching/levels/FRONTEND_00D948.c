@@ -1,7 +1,12 @@
-/* USA FRONTEND.REL:0x00D948. Retained C hypothesis, not a match.
- * The GNU EE divpad profile links 728 bytes against the 744-byte body;
- * the first difference is at body byte 16. Reopen after resolving the
- * color-state register lifetime and glyph-unpacking schedule. */
+/*
+ * USA FRONTEND.REL:0x00D948, retained C. GNU EE divpad and the GNU EE
+ * assembler at -O2 -G0 link 728/744 bytes, with 40/186 matching words.
+ * First difference +0x50, in the initial null branch displacement.
+ * The glyph path re-reads the text byte after lookup. Reopen after
+ * recovering the color-state pointer lifetime and both glyph byte
+ * loads before the draw call. No matching credit.
+ */
+/* FRONTEND:0x00D948, 744 bytes. Draws a text string from right to left. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef signed short s16;
@@ -60,14 +65,17 @@ void func_0000D948(float x_scale, float y_scale, s16 x, s16 y,
         float width;
         float y_offset;
         int baseline;
-        int edge = 1;
+        int edge;
 
         if (cursor > 0) {
             u8 previous = text[cursor - 1];
             if (previous == 0x90) {
                 u8 index = character - 1;
                 if (D_0002FE20 != 0) {
-                    color = index < 16 ? D_0002FF98[index] : D_0002FF98[0];
+                    if (index >= 16)
+                        color = D_0002FF98[0];
+                    else
+                        color = D_0002FF98[character - 1];
                 }
                 cursor--;
                 goto advance;
@@ -90,15 +98,14 @@ void func_0000D948(float x_scale, float y_scale, s16 x, s16 y,
         glyph.alpha = packed >> 8;
         glyph.width = packed >> 16;
         glyph.y_offset = packed >> 24;
+        edge = (u8)(text[cursor] + 0x80) <= 3;
         y_offset = (float)glyph.y_offset * y_scale;
+        baseline = (int)y + (s16)(int)y_offset;
         width = (float)glyph.width * x_scale;
         pen -= width + x_scale;
         if (pen < 0.0f && pen + width < 0.0f)
             break;
 
-        baseline = (int)y + (s16)(int)y_offset;
-        if ((u8)(character + 0x80) > 3)
-            edge = 0;
         func_0000EA70(D_0002FDD0[style], (s16)(int)pen,
                        (s16)(baseline - margin), (s16)(int)(pen + width),
                        (s16)baseline, glyph.index, glyph.alpha,

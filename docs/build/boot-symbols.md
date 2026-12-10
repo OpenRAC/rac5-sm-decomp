@@ -56,3 +56,78 @@ python tools/boot_symbols.py code-intervals baserom/SCUS_976.15
 python tools/boot_symbols.py code-intervals baserom/SCUS_976.15 --write
 python tools/rel.py inspect baserom/SCUS_976.15.iso --boot baserom/SCUS_976.15
 ```
+
+## Descriptive names for SIF RPC routines
+
+These names describe routines at verified USA BOOT addresses. Keep the
+recorded linker labels and `.sndata` names when identifying the binary.
+
+| Address | Descriptive name | Evidence |
+| --- | --- | --- |
+| `0x01ED3F50` | `sif_rpc_alloc_request_packet` | Scans a pool of 64-byte packets, marks a free packet in use, and assigns a request ID. `sceSifBindRpc` and `sceSifCallRpc` use the returned packet to send their command. |
+| `0x01ED3FF8` | `sif_rpc_release_request_packet` | Clears the in-use bit and the request ID. `sceSifBindRpc` calls it on failure and the completion handler calls it after processing a reply. |
+| `0x01ED4018` | `sif_rpc_next_response_packet` | Selects a 64-byte packet in the response ring and advances the cursor. |
+| `0x01ED4048` | `sif_rpc_select_response_packet` | Returns the indexed client packet for a valid index. Otherwise it calls `0x01ED4018`. |
+| `0x01ED4088` | `sif_rpc_handle_completion` | `sceSifInitRpc` registers `H_request_end` for command `0x80000008`. It handles replies, releases the outstanding request packet, and clears the client's packet pointer. |
+| `0x01ED4198` | `sif_rpc_handle_receive_data` | `sceSifInitRpc` registers `H_request_rdata` for command `0x8000000C`. It selects a response packet and tags the completion with the original command ID. |
+| `0x01ED4270` | `sif_rpc_find_server_by_id` | Walks the registered server lists across queues and compares the service ID. The bind handler at `0x01ED4300` uses the result to fill its reply. |
+| `0x01ED4300` | `sif_rpc_handle_bind` | `sceSifInitRpc` registers `H_request_bind` for command `0x80000009`. It returns the server pointer and its buffer in the bind reply. |
+| `0x01ED4520` | `sif_rpc_handle_call` | `sceSifInitRpc` registers `H_request_000A` for command `0x8000000A`. It copies call data into the server record, appends the server to the pending queue, and wakes the worker when applicable. |
+
+The call handler uses `SifQueue + 0x00` as a signed worker thread ID. It calls
+the `.sndata` symbol `iWakeupThread` at `0x01ED19D0` when the ID is
+nonnegative and the active flag at `+0x04` is clear. `SifQueue + 0x10` holds
+the pending tail. On a nonempty queue the handler links the previous tail's
+`+0x3C` field to the appended server. On an empty queue it writes the head
+at `+0x0C`. Both paths update the tail. `sceSifGetNextRequest` advances the
+head without clearing the tail, so the tail is only meaningful while the head
+is non-null.
+
+## Descriptive names for sound routines
+
+| Address | Descriptive name | Evidence |
+| --- | --- | --- |
+| `0x01E92AB0` | `snd_reset_positional_record` | `SND_Init__Fv` applies this to each record, and `SND_StopSoundsImmediate__Fb` also calls it. The routine clears and initializes the observed positional fields. |
+| `0x01E92D78` | `snd_on_positional_play_result` | `SND_PlayPositionalSound__FP14SND_PositionalUi` passes it to `snd_PlaySoundVolPanPMPB_CB`. It updates the positional record using the result. |
+| `0x01E92E60` | `snd_on_atrac_playing_result` | `SND_UpdateATRAC__Fv` passes it to `snd_SoundIsStillPlaying_CB`. It clears the pending callback flag and updates the playback state when the result is zero. |
+| `0x01E92F40` | `snd_pitch_ratio_to_driver_offset` | Positional sound code uses the result as its driver pitch argument. The helper converts a ratio to a rounded pitch offset and maps `1.0` to zero. |
+
+## USA BOOT twins with level C controls
+
+Twenty USA BOOT placements (6,856 body bytes) were linked from C objects
+whose SHA-256 values match the accepted USA REL source catalogue. Three
+separate campaign links avoid repeated function symbols and conflicting
+placement bindings. Each uses the SN assembler and linker, preserves all
+809,872 file-backed load bytes, and packs to the pinned 856,120-byte USA
+ELF. Every listed address has a compiled global function symbol of the
+listed size in its linked campaign.
+
+| BOOT address | Body bytes | Accepted REL source |
+| --- | ---: | --- |
+| `0x01E6E2E0` | 208 | `LEVEL_01_10C220.c` |
+| `0x01E70280` | 208 | `LEVEL_01_10C220.c` |
+| `0x01E720D0` | 208 | `LEVEL_01_10C220.c` |
+| `0x01E75280` | 136 | `LEVEL_01_0EBD28.c` |
+| `0x01E76670` | 2008 | `VEC_InverseMat4__FP7MATRIX4PC7MATRIX4.c` |
+| `0x01E778F0` | 560 | `VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3.c` |
+| `0x01E77C80` | 416 | `Quat_Slerp__FP4QUATPC4QUATT1f.c` |
+| `0x01E81690` | 108 | `sceGimPictureGetPalettePixels__FP13SceGimPictureii.c` |
+| `0x01E895A8` | 132 | `FRONTEND_004948.c` |
+| `0x01E89630` | 168 | `FRONTEND_0049D0.c` |
+| `0x01E896D8` | 284 | `FRONTEND_004A78.c` |
+| `0x01E8B328` | 120 | `UTIL_32bitStringHash__FPCc.c` |
+| `0x01E97540` | 216 | `FRONTEND_0246B0.c` |
+| `0x01E97618` | 324 | `FRONTEND_024788.c` |
+| `0x01E987E8` | 252 | `FRONTEND_025958.c` |
+| `0x01E988E8` | 612 | `FRONTEND_025A58.c` |
+| `0x01E98B50` | 72 | `FRONTEND_025CC0.c` |
+| `0x01E98B98` | 136 | `FRONTEND_025D08.c` |
+| `0x01E98C20` | 316 | `FRONTEND_025D90.c` |
+| `0x01E99560` | 372 | `FRONTEND_0266D0.c` |
+
+A subsequent run recompiled all 18 distinct REL sources through their
+catalogued routes using local tools. Each reproduced its canonical
+whole-object SHA-256, and the freshly compiled objects reproduced the
+same three complete USA BOOT ELFs. The BOOT placements remain provisional
+pending pinned compiler qualification and integration of the BOOT source
+routes. The existing BOOT ownership and progress records apply.
