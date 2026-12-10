@@ -17,30 +17,24 @@ typedef struct {
     unsigned char padding[4];
 } ChannelShift;
 
-typedef struct {
-    ChannelShift red_left;
-    ChannelShift green_left;
-    ChannelShift blue_left;
-    ChannelShift red_right;
-    ChannelShift green_right;
-    ChannelShift blue_right;
-} ChannelShifts;
+typedef struct { ChannelShift slots[6]; } ChannelShifts;
 
 extern ChannelShifts yuv_channel_shifts __asm__("D_01EFC0A0");
 extern int yuv_global_a_key, yuv_global_b_key;
 extern int yuv_tables_ready __asm__("D_01EFC0DC");
-extern struct { int *ytable; } YT __asm__("ytable");
-extern int *clamp_r, *clamp_g, *clamp_b;
+typedef struct { int *ytable; } YTable;
+extern YTable YT __asm__("ytable");
 typedef struct { int *p; } PtrBox;
-extern struct { int **p; } CY __asm__("clamp_ytable");
+typedef struct { int **p; } PtrPtrBox;
+extern PtrPtrBox CY __asm__("clamp_ytable");
 extern PtrBox CT __asm__("clamptable");
-extern PtrBox BR __asm__("clamp_r"), BG __asm__("clamp_g"), BB __asm__("clamp_b");
-extern int *clamptable;
+extern PtrBox BR __asm__("clamp_r");
+extern PtrBox BG __asm__("clamp_g");
+extern PtrBox BB __asm__("clamp_b");
 #define ytable YT.ytable
 #define YR BR.p
 #define YG BG.p
 #define YB BB.p
-extern int **clamp_ytable;
 extern int YUVTables[4][256];
 
 extern void pushmalloc(void *result, unsigned int bytes);
@@ -55,7 +49,7 @@ void YUV_init(int format)
     switch (format) {
     case 8:
     case 9: {
-        ChannelShift *s = &yuv_channel_shifts.red_left;
+        ChannelShift *s = yuv_channel_shifts.slots;
         cap = 3;
         s[1].value = 5;
         color_key = format;
@@ -68,19 +62,19 @@ void YUV_init(int format)
     }
     default:
         luma_key = 1;
-        yuv_channel_shifts.red_left.value = 0;
-        yuv_channel_shifts.red_right.value = 0;
-        yuv_channel_shifts.green_right.value = 0;
-        yuv_channel_shifts.green_left.value = 0;
-        yuv_channel_shifts.blue_right.value = 0;
-        yuv_channel_shifts.blue_left.value = 0;
+        yuv_channel_shifts.slots[0].value = 0;
+        yuv_channel_shifts.slots[3].value = 0;
+        yuv_channel_shifts.slots[4].value = 0;
+        yuv_channel_shifts.slots[1].value = 0;
+        yuv_channel_shifts.slots[5].value = 0;
+        yuv_channel_shifts.slots[2].value = 0;
     }
 
     if (yuv_global_a_key != color_key) {
         if (!ytable) {
-            pushmalloc(&clamp_r, 0xC20);
-            pushmalloc(&clamp_g, 0xC20);
-            pushmalloc(&clamp_b, 0xC20);
+            pushmalloc(&BR.p, 0xC20);
+            pushmalloc(&BG.p, 0xC20);
+            pushmalloc(&BB.p, 0xC20);
             ytable = popmalloc(0x420);
         }
         if (yuv_global_a_key == -1) {
@@ -96,24 +90,24 @@ void YUV_init(int format)
         for (i = 0; i < 256; ++i)
             YR[i] = 0;
         for (i = 0; i < 256; ++i)
-            YR[256 + i] = (i >> yuv_channel_shifts.red_right.value) << yuv_channel_shifts.red_left.value;
-        cap = ((1 << (8 - yuv_channel_shifts.red_right.value)) - 1) << yuv_channel_shifts.red_left.value;
+            YR[256 + i] = (i >> yuv_channel_shifts.slots[3].value) << yuv_channel_shifts.slots[0].value;
+        cap = ((1 << (8 - yuv_channel_shifts.slots[3].value)) - 1) << yuv_channel_shifts.slots[0].value;
         for (i = 0; i < 256; ++i)
             YR[512 + i] = cap;
 
         for (i = 0; i < 256; ++i)
             YG[i] = 0;
         for (i = 0; i < 256; ++i)
-            YG[256 + i] = (i >> yuv_channel_shifts.green_right.value) << yuv_channel_shifts.green_left.value;
-        cap = ((1 << (8 - yuv_channel_shifts.green_right.value)) - 1) << yuv_channel_shifts.green_left.value;
+            YG[256 + i] = (i >> yuv_channel_shifts.slots[4].value) << yuv_channel_shifts.slots[1].value;
+        cap = ((1 << (8 - yuv_channel_shifts.slots[4].value)) - 1) << yuv_channel_shifts.slots[1].value;
         for (i = 0; i < 256; ++i)
             YG[512 + i] = cap;
 
         for (i = 0; i < 256; ++i)
             YB[i] = 0;
         for (i = 0; i < 256; ++i)
-            YB[256 + i] = (i >> yuv_channel_shifts.blue_right.value) << yuv_channel_shifts.blue_left.value;
-        cap = ((1 << (8 - yuv_channel_shifts.blue_right.value)) - 1) << yuv_channel_shifts.blue_left.value;
+            YB[256 + i] = (i >> yuv_channel_shifts.slots[5].value) << yuv_channel_shifts.slots[2].value;
+        cap = ((1 << (8 - yuv_channel_shifts.slots[5].value)) - 1) << yuv_channel_shifts.slots[2].value;
         for (i = 0; i < 256; ++i)
             YB[512 + i] = cap;
 
@@ -122,7 +116,7 @@ void YUV_init(int format)
 
     if (yuv_global_b_key != luma_key) {
         if (!CT.p) {
-            pushmalloc(&clamp_ytable, 0x420);
+            pushmalloc(&CY.p, 0x420);
             CT.p = popmalloc(0xC20);
         }
         for (i = 0; i < 256; ++i) {
