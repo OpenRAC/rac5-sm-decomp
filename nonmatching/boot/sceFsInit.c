@@ -1,6 +1,9 @@
-/* USA boot file-server setup. The isolated link is 520 bytes with eight
- * differing words from +0x194. Revisit the uncached reply member types and
- * the scheduling of their loads relative to the ready store. */
+/* USA boot file-server setup (520 body bytes).
+ * Measured 10 December 2026: all 520 body bytes are exact after an isolated
+ * SN link under sdk991111 -O2 -G0 with the GNU assembler. The two uncached
+ * reply reads are written inline, and the ready flag is set after the
+ * following global store. Rebuilt tools; unaccepted witness.
+ */
 struct FsInitSlot {
     int fd;
     int flags;
@@ -102,11 +105,10 @@ int sceFsInit(void)
                    &D_01FE6580, 8, 0, 0, 0) < 0)
         return -0x10001;
 
-    server_token = (struct FsInitWord *)((unsigned int)&D_01FE6580.server_token | 0x20000000U);
-    reply_version = (struct FsInitWord *)((unsigned int)&D_01FE6580.version | 0x20000000U);
-    D_01FE7068 = *server_token;
-    version = *reply_version;
-    fs_ready = 1;
+    D_01FE7068 = *(struct FsInitWord *)((unsigned int)&D_01FE6580.server_token | 0x20000000U);
+    version = *(struct FsInitWord *)((unsigned int)&D_01FE6580.version | 0x20000000U);
+
     D_01EFEFE0 = version.value == 2;
+    fs_ready = 1;
     return 0;
 }
