@@ -255,8 +255,11 @@ def read_call_graphs(path: Path, read_module, code_ends: dict, body_rows: list[d
                 raise ValueError("callee graph root requires an independent body extent")
             verify(pair)
             # Replay on both placements, including the reference address from the C symbol.
-            bindings[reference, source].append(CallBinding(symbol, pair[0], sites))
-            bindings[peer, source].append(CallBinding(symbol, pair[1], sites))
+            for name, address in zip(names, pair):
+                call = CallBinding(symbol, address, sites)
+                # Several peers may independently prove the same reference call.
+                if call not in bindings[name, source]:
+                    bindings[name, source].append(call)
         if supported != nodes.keys():
             raise ValueError("callee graph has unused entries")
         check_call_controls(graph_call_controls, body_objects)

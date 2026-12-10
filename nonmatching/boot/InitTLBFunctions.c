@@ -1,10 +1,10 @@
 /*
  * USA boot [0x01EDA438, 0x01EDA4FC), followed by four alignment bytes.
- * sdk991111 -O2 -G0 with the pinned GNU assembler emits 196 bytes. The
- * isolated SN link differs in two words, first at +0x64. The differences
- * exchange the two argument loads around the third installer call.
- * Revisit the pre-reload scheduling of that call with InitExecPS2 as a
- * control for the same compiler and kernel argument roles.
+ * Install the kernel TLB handlers from the fourth table entry onwards.
+ * Measured 10 December 2026: all 196 body bytes are exact after an
+ * isolated SN link under sdk991111 -O2 -G0 with the GNU assembler. The
+ * table cursor starts in the loop initializer together with the index.
+ * The default tools are rebuilt, not hash-qualified; unaccepted witness.
  */
 struct KernelTableEntry {
     int slot;
@@ -23,7 +23,7 @@ extern void FlushCache(int operation);
 void InitTLBFunctions(void)
 {
     const struct KernelTableEntry *table = D_01F00340;
-    const struct KernelTableEntry *entry = table + 3;
+    const struct KernelTableEntry *entry;
     unsigned int i;
 
     func_01EDA428(table[0].slot, table[0].handler_address);
@@ -32,7 +32,7 @@ void InitTLBFunctions(void)
     FlushCache(2);
     func_01EDA428(table[1].slot, table[1].handler_address);
     func_01EDA428(table[2].slot, table[2].handler_address);
-    for (i = 3; i < 8; ++i, ++entry) {
+    for (i = 3, entry = table + 3; i < 8; ++i, ++entry) {
         void *handler_address = func_01EDA418(entry->slot);
         func_01EDA428(entry->slot, handler_address);
     }
