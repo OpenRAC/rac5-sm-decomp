@@ -1,8 +1,6 @@
-/* USA LEVEL_08.REL:0x19AD90, 328-byte candidate (21 November 2026).
- * Measured pinned --as: 3 differing words; first difference at 0x74.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_08:0x19AD90 -- drive one entity update through its table callbacks.
+ * The slot-0x20 callback is declared as returning int: its unused result
+ * keeps v0 live, as in the original code. */
 typedef struct Table Table;
 typedef struct List List;
 struct Obj;
@@ -14,7 +12,7 @@ typedef struct Ent {
 
 typedef struct Vt {
     char pad00[0x20];
-    void (*fn20)(float f, Ent *self, int a, int b, int c, int d, struct Obj *o);
+    int (*fn20)(float f, Ent *self, int a, int b, int c, int d, struct Obj *o);
 } Vt;
 
 typedef struct {

@@ -1,8 +1,5 @@
-/* USA LEVEL_01.REL:0x18D538, 448-byte candidate (22 November 2026).
- * Measured pinned: 8 differing words; first difference at 0x48.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_09:0x17C980 -- copy of the LEVEL_01 source at 0x18D538
+ * (src/levels/01_pokitaru/LEVEL_01_18D538.c), with this module's local names. */
 extern void SND_FadeATRACInstance__FP13ATRACInstanceff(void *, float, float);
 extern int SND_IsATRACPlaying(char *a0) __asm__("SND_IsATRACPlaying__FP13ATRACInstance");
 
@@ -36,14 +33,14 @@ typedef struct List {
     int count;
 } List;
 
-extern int D_00208700;
-extern Cur *D_002085F4;
+extern int D_001F2408;
+extern Cur *D_001F22FC;
 
-extern void func_18D3A8(List *l);
-extern int func_18D0F8(Track *t);
-extern void func_18D270(Cur *c);
-extern int func_18D528(void);
-extern void func_027AC8(float f);
+extern void func_17C7F0(List *l);
+extern int func_17C540(Track *t);
+extern void func_17C6B8(Cur *c);
+extern int func_17C970(void);
+extern void func_026AD0(float f);
 
 void func_18D538(List *l)
 {
@@ -55,9 +52,9 @@ void func_18D538(List *l)
     float f;
     Stream *st;
 
-    func_18D3A8(l);
-    if (D_00208700 > 0) {
-        D_00208700 = D_00208700 - 1;
+    func_17C7F0(l);
+    if (D_001F2408 > 0) {
+        D_001F2408 = D_001F2408 - 1;
         return;
     }
     best = -1;
@@ -67,31 +64,26 @@ void func_18D538(List *l)
         if (!(((Track *)p)->flags & 1)) {
             continue;
         }
-        if (func_18D0F8((Track *)p) == 0) {
+        if (func_17C540((Track *)p) == 0) {
             continue;
         }
         k = ((Track *)p)->meta->prio_14;
-        if (best < k) {
+        if (best < k || (k == best && cand == D_001F22FC)) {
             best = k;
             cand = (Cur *)p;
-        } else if (k == best) {
-            if (cand == D_002085F4) {
-                best = k;
-                cand = (Cur *)p;
-            }
         }
     }
-    if (cand != D_002085F4) {
-        func_18D270(cand);
+    if (cand != D_001F22FC) {
+        func_17C6B8(cand);
     }
-    if (D_002085F4 == 0) {
+    if (D_001F22FC == 0) {
         return;
     }
-    st = D_002085F4->stream;
+    st = D_001F22FC->stream;
     if (st->inst == 0) {
         return;
     }
-    if (func_18D528() != 0) {
+    if (func_17C970() != 0) {
         if (st->mix == 0) {
             SND_FadeATRACInstance__FP13ATRACInstanceff(st->inst, 1.0f, 0.4f);
             st->mix = 1;
@@ -104,11 +96,11 @@ void func_18D538(List *l)
     }
     f = *(float *)((char *)st->inst + 0x68);
     if (f < 0.99f) {
-        func_027AC8(f);
+        func_026AD0(f);
     }
     if (st->inst != 0) {
         if (SND_IsATRACPlaying((char *)st->inst) == 0) {
-            func_18D270(D_002085F4);
+            func_17C6B8(D_001F22FC);
         }
     }
 }
