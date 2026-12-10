@@ -1,8 +1,7 @@
-/* USA LEVEL_02.REL:0x1B4A28, 492-byte candidate (22 November 2026).
- * Measured pinned: 5 differing words; first difference at 0x3C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_02:0x1B4A28 -- update an object's proxy record, or report a state
+ * other than 9 (state 10 as mode 10, others as mode 16). The extra clear of
+ * the dead state value keeps the mode selection a branch, as in the original
+ * code, instead of a conditional move. */
 typedef struct { float x, y, z; } Vec3;
 typedef struct { char pad00[0x0C]; int w0C; int w10; int w14; char pad18[0x34 - 0x18]; } Rec34;
 typedef struct { char pad00[4]; Rec34 *recs; char pad08[0x3F - 8]; unsigned char b3F; } Type;
@@ -77,8 +76,10 @@ void func_1B4A28(Obj *obj)
     st = obj->state;
     if (r != 9) {
         mode = 0x10;
-        if (r == 10)
+        if (r == 10) {
             mode = 10;
+            r = 0;
+        }
         func_1B3F68(obj, obj->b45, mode);
         return;
     }

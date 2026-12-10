@@ -1,9 +1,7 @@
-/* USA LEVEL_02.REL:0x1B6E58, 472-byte candidate (22 November 2026).
- * Measured pinned --flag=-fno-gcse: 5 differing words; first difference at
- * 0x24.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_02:0x1B6E58 -- update an object's proxy record, or report a state
+ * other than 8 (state 9 as mode 9, others as mode 15). The extra clear of
+ * the dead state value keeps the mode selection a branch, as in the original
+ * code, instead of a conditional move. */
 typedef struct { float x, y, z; } Vec3;
 typedef struct { char pad00[0x0C]; int w0C; int w10; int w14; char pad18[0x34 - 0x18]; } Rec34;
 typedef struct { char pad00[4]; Rec34 *recs; char pad08[0x3F - 8]; unsigned char b3F; } Type;
@@ -78,8 +76,10 @@ void func_1B6E58(Obj *obj)
     r = func_1B6650(obj);
     if (r != 8) {
         mode = 0xF;
-        if (r == 9)
+        if (r == 9) {
             mode = 9;
+            r = 0;
+        }
         func_1B5FC0(obj, obj->b45, mode);
         return;
     }
