@@ -1,7 +1,9 @@
 /* USA boot 0x01EC6060, 72-byte RTC conversion wrapper.
- * sdk991111 gives 9 differing words after SN linking; first difference +0x4.
- * Revisit register assignment of the RTC pointer and timezone across
- * the two calls, then recheck the named terminal converter relocation. */
+ * Measured 10 December 2026: all 72 body bytes are exact after an isolated
+ * SN link under sdk991111 -O2 -G0 with the GNU assembler. The daylight
+ * offset is computed into its own local before it is added to the
+ * timezone. Rebuilt tools; unaccepted witness.
+ */
 /* Convert the RTC timestamp to local time using the configured offset. */
 extern int sceScfGetTimeZone(void);
 extern unsigned char sceScfGetSummerTime(void);
@@ -12,5 +14,6 @@ void sceScfGetLocalTimefromRTC(void *rtc)
     int timezone = sceScfGetTimeZone();
     int summer = sceScfGetSummerTime();
 
-    scf_rtc_convert_01EC5FD0(rtc, timezone + summer * 60 - 540);
+    int off = summer * 60 - 540;
+    scf_rtc_convert_01EC5FD0(rtc, timezone + off);
 }

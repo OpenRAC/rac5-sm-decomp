@@ -1,3 +1,9 @@
+/* USA boot asyncCmdSync, 200 body bytes.
+ * Measured 10 December 2026: all 200 body bytes are exact after an isolated
+ * SN link under sdk991111sq -O2 -G0 -fexceptions with the GNU assembler.
+ * Exception support changes the layout of the final reply test.
+ * Rebuilt tools; unaccepted witness.
+ */
 /* USA boot. Pinned ProDG with pinned GNU as links 208 of 200 bytes with 34 differing words,
    starting at +0x20. Revisit the two semaphore paths and return-value scheduling. */
 /* Wait for or poll an asynchronous file request and collect its outputs. */
