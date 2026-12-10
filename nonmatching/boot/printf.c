@@ -1,7 +1,8 @@
-/* printf 0x01EC7138 (14 November 2026).
- * Measured prodg2953 as=ps2eeas: 12 differing words; first difference at 0x8.
- * Recover the observed types, statement order and lifetimes before retrying.
- * No matching credit.
+/* printf 0x01EC7138, 100 body bytes.
+ * Measured 10 December 2026: all 100 body bytes are exact after an isolated
+ * SN link under pinned -O2 -G0 with the GNU assembler. The store into the
+ * standard output stream goes through its byte offset, so the reentrancy
+ * pointer is read again after it. Rebuilt tools; unaccepted witness.
  */
 struct _reent;
 struct _FILE {
@@ -22,7 +23,6 @@ int printf(const char *fmt, ...)
     char *ap = (char *)__builtin_next_arg(fmt) - 0x38;
     struct _FILE *fp;
 
-    fp = _impure_ptr->_stdout;
-    fp->_data = _impure_ptr;
+    *(struct _reent **)((char *)_impure_ptr->_stdout + 0x54) = _impure_ptr;
     return vfprintf(_impure_ptr->_stdout, fmt, ap);
 }

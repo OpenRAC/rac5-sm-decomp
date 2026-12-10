@@ -1,9 +1,9 @@
-/* USA boot 01EC3988.
- * sdk991111 -O2 -G0 links 236 of 236 bytes with 17 differing words, first at
- * +0x80.
- * The synchronous RPC reads the optional tray count and result from the
- * uncached response. Retry the two post-RPC semaphore call delay slots with
- * the existing RPC contract.
+/* USA boot sceCdTrayReq, 236 body bytes.
+ * Measured 10 December 2026: all 236 body bytes are exact after an isolated
+ * SN link under sdk991111 -O2 -G0 with the GNU assembler. The command
+ * semaphore is read as a volatile global, and the reply fields are read
+ * from the uncached result buffer without further qualifiers.
+ * Rebuilt tools; unaccepted witness.
  */
 extern int _sceCd_scmd_prechk(int command);
 extern int sceSifCallRpc(void *client, int function, int mode, void *send,
@@ -12,7 +12,7 @@ extern int sceSifCallRpc(void *client, int function, int mode, void *send,
 extern void sceSifWriteBackDCache(void *start, int size);
 extern int SignalSema(int id);
 extern int _sceCd_cd_scmd[];
-extern int _sceCd_scmd_semid;
+extern volatile int _sceCd_scmd_semid;
 extern int _sceCd_scmdsdata[];
 extern int _sceCd_scmdrdata[];
 
@@ -33,9 +33,9 @@ int sceCdTrayReq(int request, unsigned int *tray_count)
     }
 
     if (tray_count != 0)
-        *tray_count = *(const volatile unsigned int *)
+        *tray_count = *(const unsigned int *)
             ((unsigned int)(_sceCd_scmdrdata + 1) | 0x20000000);
-    result = *(const volatile unsigned int *)
+    result = *(const unsigned int *)
         ((unsigned int)_sceCd_scmdrdata | 0x20000000);
     SignalSema(_sceCd_scmd_semid);
     return result;

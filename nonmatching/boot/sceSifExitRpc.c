@@ -1,8 +1,9 @@
 /* USA boot 0x01ED3F28. Exit the command transport, then clear the RPC init flag.
- * The pinned 36-byte body differs in two words starting at +0x10.
- * Reopen with a measured compiler lowering for the store's address register.
+ * Measured 10 December 2026: all 36 body bytes are exact after an isolated
+ * SN link under pinned -O2 -G0 with the GNU assembler, with the transport
+ * exit declared as returning nothing. Rebuilt tools; unaccepted witness.
  */
-extern int sceSifExitCmd(void);
+extern void sceSifExitCmd(void);
 extern int D_01EFEF54;
 
 void sceSifExitRpc(void)
