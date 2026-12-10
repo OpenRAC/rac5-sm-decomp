@@ -42,10 +42,12 @@ focused PR. Reserve bodies under test through the existing coordination process.
 
 | Investigation | First useful test | Completion evidence |
 | --- | --- | --- |
+| Nested short-loop padding ([02](#blocker-02)) | Rebuild the experimental compiler that counts the pads it has already inserted. Replay the exact SIG witness and accepted same-route controls. | A reviewed per-source route and an exact qualifying BOOT gate. |
+| Shared REL bindings ([13](#blocker-13)) | Use the configured assembler for the control object. Check complete and low-half address constraints and verify the callee and import identities. | Twenty loader placements pass the normal complete-module gate. |
 | Anonymous boot body ownership ([18](#blocker-18)) | Review the four exact ATRAC bodies with trailing words. Establish each extent and whether its following word is alignment, code or unresolved. | An ownership proposal with direct and address-taken entry checks, then an exact complete boot gate for any admitted replacements. |
-| Boot FP padding ([09](#blocker-09)) | Replay both private sqrt-only exacts and compare against contradictory boot sites and accepted level controls. | A measured per-source route or a counterexample. Evaluate promotion of the already-linked divpad witnesses separately. |
+| FP padding ([09](#blocker-09)) | Qualify the two linked BOOT SQRT-only witnesses. Investigate the one-word REL spacing as a separate case with cross-placement controls. | Measured per-source routes and complete-program checks for affected placements. |
 | Host-sensitive assembler hashes ([15](#blocker-15)) | Re-run a known Ps2EeAs failure with identical input and binary in the qualified host environment. Compare the complete objects. | A reproducible invocation and the affected section. Any proposed alternate hash needs source and route binding and unchanged loadable bytes. |
-| 128-bit value generation ([16](#blocker-16)) | Isolate a computed DMA tag and a zero-quadword store in separate probes. Compare the compiler stage at which each first differs. | A source or profile explanation for the specific mechanism, checked against accepted 128-bit controls. |
+| 128-bit value generation ([16](#blocker-16)) | Hold the restored TI zero form fixed while measuring the matrix address lifetimes. Trace incoming upper halves for computed DMA tags. | A byte-exact matrix witness with independent controls and an input contract for the tag store. |
 
 ## Topic index
 
@@ -67,7 +69,10 @@ focused PR. Reserve bodies under test through the existing coordination process.
 errors first ([13](#blocker-13)). Exact witnesses have followed from correct
 callee return types, distinct value lifetimes and loop structure. For a
 persistent register-only tie, reopen with evidence for a different live range
-or a compiler-pass difference. [Measurements](matching-blockers-findings.md#blocker-01)
+or a compiler-pass difference. A small `static` inline helper or a separate
+constant local can also change local allocation priority; see the
+[near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026).
+[Measurements](matching-blockers-findings.md#blocker-01)
 
 ### Blocker 02
 
@@ -80,13 +85,27 @@ example is now accepted after correcting the getter call and adopting a
 returning-branch guard. See the [getter review](matching-blockers-findings.md#context-assisted-structural-search-27-november-2026)
 and [call scheduling measurements](matching-blockers-findings.md#blocker-02).
 
+**Nested loops.** Counting previously inserted padding in the post-delay-slot
+pass reproduces the 216-byte `SIG_CalcCaseInsensitiveSignature` witness.
+All 764 accepted default-route BOOT sources emit identical assembly between
+the two measured builds, as do the 1,576 accepted default-route REL sources
+selected for multiple loops. See the
+[audit](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026).
+
+**Nested calls.** Move a final call out of an inner `if` when its delay slot
+is empty and the branch offset is off. Assign a pointer argument to its own
+local before the guarding `if` when it lands in a branch delay slot. See the
+[near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026).
+
 ### Blocker 03
 
 **Partial — prologue and entry ordering.** The divpad route reproduces the
 measured GPR/FPR save order. Entry-local materialization and 128-bit callee
-saves are separate questions. A private quadword-save trial for
-`MCPFONT_DrawTextureSimpleArea` merits a per-source control comparison.
-See the [boot retries](matching-blockers-findings.md#retained-usa-boot-near-misses-revisited-28-november-2026)
+saves are separate questions. The experimental quadword-save route reproduces
+the 244-byte `MCPFONT_DrawTextureSimpleArea` body in the complete USA BOOT.
+All 23 accepted BOOT controls on the original GNU trial route emit different
+assembly when quadword saves are enabled. Route the font routine separately
+for qualification. See the [audit](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026)
 and [prologue measurements](matching-blockers-findings.md#blocker-03).
 
 ### Blocker 04
@@ -101,7 +120,10 @@ field offsets, types and destination aliases are established.
 **Recipe — preserve measured reloads and distinct globals.** Recover the
 holder and global boundaries from their actual accesses. The boot camera
 examples show when repeated access through a one-member holder preserves
-retail reloads. [Measurements](matching-blockers-findings.md#blocker-05)
+retail reloads. Declaring a global `const`, or as an array read at `[0]`,
+restores the retail order of global loads around structure accesses; see the
+[near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026).
+[Measurements](matching-blockers-findings.md#blocker-05)
 
 ### Blocker 06
 
@@ -145,7 +167,9 @@ argument and return contract. The approach has placement evidence in
 
 **Recipe — conditional moves.** A conditional pointer selection reproduces
 the measured `movn` pattern. Retry a concrete family only if the remaining
-operands, lifetimes and placement support that form.
+operands, lifetimes and placement support that form. Counter-case: retail
+keeps a real branch in `LEVEL_02_1B4A28` and `LEVEL_02_1B6E58`, where every
+tested form if-converts on the swept routes.
 [Measurements](matching-blockers-findings.md#blocker-10)
 
 ### Blocker 11
@@ -177,6 +201,13 @@ of each range. See [18](#blocker-18) for ambiguous tails.
   assigning a binding. Reopen when a standalone link passes but the full
   resolver cannot represent a measured site, with a minimal reproduction and
   complete-module controls. [Measurements](matching-blockers-findings.md#blocker-13)
+- **Relocation sites.** Reassemble the accepted control with its recorded
+  assembler before using object offsets to recover another placement's
+  bindings. A signed LO16 can share an earlier HI16 and must constrain that
+  same base. The
+  [FRONTEND loader replay](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026)
+  reproduces 20 USA level copies with that check. Subtract the implicit
+  addend stored in the control object before naming the local base.
 
 ### Blocker 14
 
@@ -202,15 +233,26 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
 **Open — separate code-generation limitations.**
 
 - **Computed quadwords.** DMA-tag shifts and ORs need a measured compiler form
-  that constructs a 128-bit value in registers. Ordinary scalar copies are
-  covered by [06](#blocker-06). `dlib_displist_send_dma` has a C form for
-  its `sync`; tag construction remains open.
-- **Zero quadword stores.** The missing `por` in `SYSTEM_UploadMatrix` is
-  a move-pattern difference. The [boot retries](matching-blockers-findings.md#retained-usa-boot-near-misses-revisited-28-november-2026)
-  identify other possible controls. Test a second body before generalizing.
+  that preserves the live inputs. The USA BOOT `dlib_displist_add_call` stores
+  the incoming upper half of its tag register, independently of the two C
+  arguments. A zero-extending conversion would change the stored bytes when
+  that incoming half is nonzero. `dlib_displist_send_dma` has a C form for its
+  `sync`; the incoming tag half and channel-control bits still need evidence.
+- **Zero quadword stores.** Disabling the GNU EE trial's post-reload TI-zero
+  fold restores the retail `por` in `SYSTEM_UploadMatrix`.
+  The resulting 308-byte body still differs in 37 words. The same change
+  restores the zero materialization and extent of `FlushTexTransform`,
+  whose accepted route is ProDG. See the
+  [two-body comparison](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026).
 - **Sound-state traps.** The five code-1 `break` bodies need a
   behavior-preserving compiler form or a reviewed assembly classification.
-  The measured `__builtin_trap` routes rejected the builtin.
+  Their fall-through leads into a call. A candidate debug-break primitive
+  must retain that path. The measured `__builtin_trap` routes reject the
+  builtin, and its GCC expansion models a nonreturning operation. A dedicated
+  breakpoint builtin emits code 1 and preserves the continuation in a
+  synthetic probe. Emitting `break 1` and its following `nop` as one
+  two-word instruction reproduces all five retail bodies locally; the route
+  still needs review and qualification.
   [Measurements](matching-blockers-findings.md#blocker-16)
 
 ### Blocker 17
