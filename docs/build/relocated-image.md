@@ -8,11 +8,12 @@ and writes the resulting **game-derived bytes only under ignored `build/`**.
 Nothing in that output belongs in Git or a pull request.
 
 Supply the module base measured in your own run; it is not a permanent
-address. These commands reproduce the three measured baselines:
+address. These commands reproduce the four measured baselines:
 
 ```sh
 python tools/relocate.py baserom/SCUS_976.15.iso FRONTEND.REL --base 0xF97B80
 python tools/relocate.py baserom/SCUS_976.15.iso LEVEL_01.REL --base 0xD4B380
+python tools/relocate.py baserom/SCUS_976.15.iso LEVEL_02.REL --base 0xD32B80
 python tools/relocate.py baserom/SCUS_976.15.iso LEVEL_20.REL --base 0xF72B80
 ```
 
@@ -35,25 +36,28 @@ and **before its constructor call**. The frontend and level 01 measurements
 used PCSX2 `d75a0ad` and obtained the base from the `modules` table and the
 `s2` register. The multiplayer lobby measurement on 28 November 2026 used
 PCSX2 2.8.2 with OpenPS2BIOS 0.5. It obtained the base from `s2` and read EE
-main memory from the save state at the breakpoint. Each comparison covered
+main memory from the save state at the breakpoint. On 9 December 2026, the
+same emulator and BIOS captured the frontend, Pokitaru and Ryllus during one
+USA new-game run with both memory card slots disabled. All three save states
+recorded PC `0x01E9BBA4` and the module base in `s2`. Each comparison covered
 the entire file in 4,096-byte chunks, including the final partial chunk.
 
 | Module | Observed base | Bytes compared | Matching chunks | Reconstructed SHA-256 |
 | --- | ---: | ---: | ---: | --- |
 | `FRONTEND.REL` | `0x00F97B80` | 2,052,794 | 502 / 502 | `9d97396dbc8dca5d26b139d303fefdc9a7001eadb308a819bf49fb35f545d6d6` |
 | `LEVEL_01.REL` | `0x00D4B380` | 3,901,822 | 953 / 953 | `a64703fde6edcd09007421bcc93a17fc02929477f6f07f5918d468db6aed3407` |
+| `LEVEL_02.REL` | `0x00D32B80` | 4,002,133 | 978 / 978 | `5442b2e7738a6f4b8cb7ef0ea31634104c6a39c9180b62ef94d28e2e9af76d64` |
 | `LEVEL_20.REL` | `0x00F72B80` | 2,204,815 | 539 / 539 | `eeb305b009b653be9cfb96ff4a2a427c82c8139dab91cbeacedc6c0ae81a7764` |
 
-The direct comparisons found **zero differing bytes**. The level 01 test
-exposed the named relocation's 24-bit symbol index: 17 final pointer sites
-refer to symbols numbered 256 or higher. The pinned boot reads the full
-index, not just its low byte ([format notes](rel-format.md)). All named
-imports resolved in the lobby reconstruction. No instruction listings, retail
-executables, relocated images or RAM dumps are committed.
+The direct comparisons found **zero differing bytes**. Pokitaru and Ryllus
+cover 17 and 16 named relocation sites, respectively, whose symbol indexes
+are 256 or higher. The pinned boot reads the full 24-bit index
+([format notes](rel-format.md)). All named imports resolved in the Pokitaru,
+Ryllus and lobby reconstructions. Save states and EE memory dumps remain local.
 
-This establishes the **loader output** for three modules at the measured
-bases. The remaining 18 module placements still need runtime comparison. See the
-[roadmap](../contributing/roadmap.md) for the next gates.
+This establishes the **loader output** for four modules at the measured
+bases. The remaining 17 module placements still need full pre-constructor
+comparison. See the [roadmap](../contributing/roadmap.md) for the next gates.
 
 Later [frontend](frontend-assembly.md) and
 [level 01](level-01-assembly.md) assembly experiments rebuilt candidate
@@ -79,8 +83,10 @@ the complete 2,112,896-byte candidate code interval `[0x80, 0x203E00)`.
 All 45,912 packed relocation sites and all 4,848 named relocation sites
 also agreed, including the 16 named sites with symbol indexes of 256 or
 higher. Across the 4,002,133 file-backed bytes, 488,698 differed, starting
-at offset `0x203EA8`. The timing of those changes remains unmeasured.
-Ryllus still needs a full comparison before its constructor runs.
+at offset `0x203EA8`. The 9 December pre-constructor capture at the same
+base agrees with the reconstruction across all file-backed bytes. The two
+captures bracket the differences between relocation return and gameplay
+without identifying the code that wrote them.
 
 ## Kalidon after initialization
 
