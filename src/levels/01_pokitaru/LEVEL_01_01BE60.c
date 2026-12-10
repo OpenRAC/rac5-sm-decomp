@@ -1,15 +1,5 @@
-/* USA LEVEL_01:01BE60, 216-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 216 bytes: 11 differing words; first difference +0x30. No matching credit.
- * Remaining issue: loop-invariant constant: retail keeps 1 in a hoisted register for the kind==1
- * movz (xor v0,v0,t1) so the table bases shift to t5/t6; ours folds it to xori; offset+base
- * order fixed with (i << 6) + (unsigned int)ents; switch forms 232 B; 7 flags x 3 profiles, 4
- * test forms same
- * Reopen with new caller/type evidence or a source hypothesis that resolves the recorded
- * difference without changing accepted callers.
- */
-
-/* LEVEL_01:0x01BE60 -- picks a preferred entry from a per-group table. */
+/* LEVEL_01:0x01BE60 -- find a free entry in group g's table, preferring the
+ * requested kind; the kind test recomputes the entry address from the index. */
 struct Ent {
     unsigned char used;
     char pad[11];
@@ -40,7 +30,7 @@ struct Ent *func_01BE60(int g)
             } else if (e->kind == 3) {
                 three = e;
             } else if (e->kind == 1) {
-                one = e;
+                one = (struct Ent *)((i << 6) + (unsigned int)D_001F0EE0[g].ents);
             }
         }
     }
