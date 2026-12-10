@@ -395,6 +395,26 @@ records counts and input hashes only.
 
 ## Contiguous switch-body review
 
+For an entry-screened shortlist, generate a local review and pass it to the
+candidate report.
+
+```sh
+python tools/level_entry_review.py --programs baserom \
+    --out build/level-functions/entry_review.tsv
+python tools/level_candidate_report.py --inventory build/level-functions/entry_review.tsv
+```
+
+The review uses the pinned USA modules, accepted C extents, reviewed call
+boundaries, packed direct calls, exports and registered class callbacks.
+A call or export with a stack frame and closed return flow can corroborate an
+extent. `--ghidra` adds independent contiguous bounds and `--switch-review`
+uses the private worklist after checking its committed digest. The review
+records interior labels, conflicting entry evidence and unresolved extents.
+The shortlist requires a compatible extent at the representative placement.
+Use `--include-unresolved` to see additional leads while retaining the
+interior-label exclusions. The review leaves the progression denominator
+and placement counts unchanged.
+
 Some statically labelled `no_return` entries are dispatchers for pointer-only
 case labels rather than separate tiny functions. The
 [`level_switch_bodies.py`](../../tools/level_switch_bodies.py) audit accepts a

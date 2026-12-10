@@ -1,14 +1,18 @@
-/* RAD_IOPQueueAsyncReadAtTop 0x01EAF658 (14 November 2026).
- * Measured pinned: 19 differing words; first difference at 0x1C.
- * Recover the observed types, statement order and lifetimes before retrying.
- * No matching credit.
+/* RAD_IOPQueueAsyncReadAtTop 0x01EAF658, 148 body bytes: if the IOP queue
+ * is ready, mark the request pending and push it at the head of the read
+ * queue with interrupts disabled, then wake the queue thread unless it is
+ * already busy. The request fields are shared with interrupt-time code and
+ * declared volatile: retail keeps their stores in source order and reads the
+ * link field again after storing it. Measured 10 December 2026: all 148 body
+ * bytes are exact after an isolated SN link under pinned -O2 -G0 with the
+ * GNU assembler. Rebuilt tools; unaccepted witness.
  */
 struct iop_req {
-    int state;                    /* 0x00 */
-    int result;                   /* 0x04 */
+    volatile int state;                    /* 0x00 */
+    volatile int result;                   /* 0x04 */
     int pad_8[6];
-    struct iop_req *prev;         /* 0x20 */
-    struct iop_req *next;         /* 0x24 */
+    struct iop_req * volatile prev; /* 0x20 */
+    struct iop_req * volatile next;         /* 0x24 */
 };
 
 extern int D_01EFC160;
