@@ -86595,3 +86595,14 @@ LEVEL_21.REL	0x0AEC58	344	src/levels/15_giant_clank_metalis/LEVEL_21_0AEC58.c
 LEVEL_21.REL	0x0BC630	300	src/levels/15_giant_clank_metalis/LEVEL_21_0BC630.c
 LEVEL_21.REL	0x0F2CA0	272	src/levels/15_giant_clank_metalis/LEVEL_21_0F2CA0.c
 LEVEL_21.REL	0x1370A0	388	src/levels/15_giant_clank_metalis/LEVEL_21_1370A0.c
+LEVEL_01.REL	0x146818	220	src/levels/01_pokitaru/LEVEL_01_146818.c
+LEVEL_02.REL	0x14D090	220	src/levels/02_ryllus/LEVEL_02_14D090.c
+LEVEL_03.REL	0x145CA8	220	src/levels/03_kalidon/LEVEL_03_145CA8.c
+LEVEL_04.REL	0x152F68	220	src/levels/04_metalis/LEVEL_04_152F68.c
+LEVEL_05.REL	0x142208	220	src/levels/05_medical_outpost/LEVEL_05_142208.c
+LEVEL_06.REL	0x13CF10	220	src/levels/06_challax/LEVEL_06_13CF10.c
+LEVEL_07.REL	0x149B40	220	src/levels/07_dreamtime/LEVEL_07_149B40.c
+LEVEL_08.REL	0x158C98	220	src/levels/08_dayni_moon/LEVEL_08_158C98.c
+LEVEL_09.REL	0x13F7F8	220	src/levels/09_inside_clank/LEVEL_09_13F7F8.c
+LEVEL_10.REL	0x143C18	220	src/levels/10_quodrona/LEVEL_10_143C18.c
+LEVEL_24.REL	0x002C30	476	src/levels/24_treehouse/LEVEL_24_002C30.c
