@@ -187,7 +187,7 @@ the unchanged level gate on unpinned local tools.
 - **Assembler ([15](#blocker-15)).** `LEVEL_01_0534C8` and `LEVEL_16_04BF10`
   were one branch offset away on GNU `as`. Ps2EeAs gives the retail offset
   and the trailing alignment word that the gate accepts as body padding.
-- **Counter-cases kept open.** `LEVEL_02_1B4A28` and `LEVEL_02_1B6E58` keep
+- **Counter-cases.** `LEVEL_02_1B4A28` and `LEVEL_02_1B6E58` keep
   a real branch in retail where every tested form (`if`/`else`, ternary,
   `switch`, early return, unsigned operand) if-converts to `movn`/`movz` on
   the swept routes ([10](#blocker-10)). Retail itself uses `movn` and `movz`
@@ -196,8 +196,15 @@ the unchanged level gate on unpinned local tools.
   argument (`a2`, set in the branch delay slot and then overwritten). Fourteen
   further forms (`switch`, `goto`, a constant local, `mode = r`, the
   conditional in the argument itself, narrower types) and the SDK 1999,
-  pinned and block-move profiles all keep the conditional move or do
-  worse. `LEVEL_01_0548B8` and
+  pinned and block-move profiles all keep the conditional move. In GCC 2.95
+  the conversion is made in `jump.c` before reload, only when the insn after
+  the branch is the whole `if` body and sets a register. A dead clear of the
+  tested value inside the body (`if (r == 10) { mode = 10; r = 0; }`) keeps
+  two insns through those passes; flow deletes it and both bodies link
+  exactly ([#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481)). A
+  one-pass `for` loop also keeps the branch but adds an eight-byte loop
+  alignment. Two separate calls are merged by cross-jumping but leave the
+  argument moves in the wrong order. `LEVEL_01_0548B8` and
   `LEVEL_01_13F898` need exactly one word between `add.s` and `sqrt.s`
   ([09](#blocker-09)). A `do { } while (0)` barrier restored a store/load
   order in `LEVEL_15_10D358` and `LEVEL_15_110B20` but adds a loop-alignment

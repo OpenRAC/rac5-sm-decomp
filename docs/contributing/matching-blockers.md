@@ -167,9 +167,12 @@ argument and return contract. The approach has placement evidence in
 
 **Recipe — conditional moves.** A conditional pointer selection reproduces
 the measured `movn` pattern. Retry a concrete family only if the remaining
-operands, lifetimes and placement support that form. Counter-case: retail
-keeps a real branch in `LEVEL_02_1B4A28` and `LEVEL_02_1B6E58`, where every
-tested form if-converts on the swept routes.
+operands, lifetimes and placement support that form. When retail keeps a
+real branch instead, add a dead statement to the `if` body, such as clearing
+the tested value: the early jump passes convert only a single-assignment
+body, and flow removes the dead statement later. This matches
+`LEVEL_02_1B4A28` and `LEVEL_02_1B6E58`
+([#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481)).
 [Measurements](matching-blockers-findings.md#blocker-10)
 
 ### Blocker 11
