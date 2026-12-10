@@ -1,9 +1,4 @@
-/*
- * USA LEVEL_01.REL, func_0C6958.
- * 384 retail and linked bytes, first difference at +0x68.
- * Reopen when the original mode dispatch and its shared stores can be represented with verified types.
- */
-
+/* LEVEL_01:0x0C6958 -- start a memory-card operation: pick the mode and header option, then lay out three 0x5800-byte buffers. */
 typedef struct SaveMenu SaveMenu;
 
 extern unsigned char D_00200BC8;
@@ -42,12 +37,17 @@ void func_0C6958(void)
 
     if (D_00200BA0 == 1)
         goto mode_write;
-    if (D_00200BA0 == 0 || D_00200BA0 == 3)
+    if (D_00200BA0 == 0)
         goto mode_read;
+    if (D_00200BA0 == 3)
+        goto mode_read3;
     goto configure;
 
 mode_write:
     D_00200C2C = 4;
+    goto configure;
+mode_read3:
+    D_00200C2C = 1;
     goto configure;
 mode_read:
     D_00200C2C = 1;
