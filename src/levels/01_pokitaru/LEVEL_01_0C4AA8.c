@@ -1,9 +1,4 @@
-/* USA LEVEL_01.REL:0x0C4AA8, 292 bytes. Dispatches menu input, adjusts the selected slot, and applies the two nonzero-slot settings.
- * Pinned GCC -O2 -G0 with GNU EE as and SN ld: 300 linked bytes,
- * 50 differing words by position, first differing byte +0x35.
- * Reopen when the next source hypothesis can be tested. Recover the shared unsigned clamp without merging the two input tests.
- */
-
+/* LEVEL_01:0x0C4AA8 -- handle menu input (close, confirm, two-way page toggle, otherwise pass the buttons on), then show the current entry's slot. */
 struct Menu;
 struct MenuEntry {
     char unknown[0xd4];
@@ -42,8 +37,13 @@ void func_0C4AA8(void)
             func_0B6020(7);
             func_01A828(4, 0);
         }
-    } else if (buttons & 0x300) {
-        int next = (buttons & 0x100) ? D_00200B08 - 1 : D_00200B08 + 1;
+    } else if (buttons & 0x100) {
+        int next = D_00200B08 - 1;
+        D_00200B08 = next;
+        if ((unsigned int)next >= 2)
+            D_00200B08 = 1;
+    } else if (buttons & 0x200) {
+        int next = D_00200B08 + 1;
         D_00200B08 = next;
         if ((unsigned int)next >= 2)
             D_00200B08 = 1;

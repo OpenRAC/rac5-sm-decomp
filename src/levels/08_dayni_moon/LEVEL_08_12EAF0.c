@@ -1,8 +1,4 @@
-/* USA LEVEL_01.REL:0x11DD10, 292-byte candidate (21 November 2026).
- * Measured pinned: 16 differing words; first difference at 0x24.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_08:0x12EAF0 -- copy of the LEVEL_01_11DD10.c source, with this module's local names: test whether a point lies within distance r*s of a box given by its centre, half extents and three axes. */
 extern float fabsf(float x);
 
 typedef struct {
@@ -20,22 +16,24 @@ static __inline__ float Out(float v)
 {
     return (v + fabsf(v)) * 0.5f;
 }
-
 int func_11DD10(float *p, float *c, float *e, float *ax, float *ay, float *az, float r, float s)
 {
     Vec3 d;
     float a, b, k;
 
-    r = r * s;
     d.x = p[0] - c[0];
     d.y = p[1] - c[1];
     d.z = p[2] - c[2];
-    a = fabsf(Dot(&d, ax)) - e[0] * s;
-    b = fabsf(Dot(&d, ay)) - e[1] * s;
-    k = fabsf(Dot(&d, az)) - e[2] * s;
+    a = fabsf(Dot(&d, ax));
+    b = fabsf(Dot(&d, ay));
+    k = fabsf(Dot(&d, az));
+    a -= e[0] * s;
+    b -= e[1] * s;
+    k -= e[2] * s;
     a = Out(a);
     b = Out(b);
     k = Out(k);
+    r = r * s;
     if (a * a + b * b + k * k < r) {
         return 1;
     }

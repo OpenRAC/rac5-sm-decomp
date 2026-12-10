@@ -1,8 +1,4 @@
-/* USA LEVEL_01.REL:0x094EA0, 300-byte candidate (21 November 2026).
- * Measured gnu-ee-trial: 26 differing words; first difference at 0x9C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_03:0x094AD0 -- copy of the LEVEL_01_094EA0.c source, with this module's local names: build a grid's bounds, inverse cell sizes and cell counts (at least one each way) from two corners and a cell size. */
 extern float ceilf(float x);
 
 void func_094EA0(float f, float *lo, float *hi, float *inv, int *cnt, float *c, float *d, float *h)
