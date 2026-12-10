@@ -231,5 +231,4306 @@
         ]
       }
     ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_01.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1267592,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1267608,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1267624,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1267640,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1267648,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1267656,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1267672,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1268864,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1269000,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1269032,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1267592
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1267608
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1267624
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1267640
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1267648
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1267656
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1267672
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1268864
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1269000
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1269032
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_01.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 2011168,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 2011576,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          2008184
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          2011168
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          2011576
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_02.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1293112,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1293128,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1293144,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1293160,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1293168,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1293176,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1293192,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1294384,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1294520,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1294552,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1293112
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1293128
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1293144
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1293160
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1293168
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1293176
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1293192
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1294384
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1294520
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1294552
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_02.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 2096312,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 2096720,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          2093328
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          2096312
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          2096720
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_03.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1260368,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1260384,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1260400,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1260416,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1260424,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1260432,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1260448,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1261640,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1261776,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1261808,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1260368
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1260384
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1260400
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1260416
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1260424
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1260432
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1260448
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1261640
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1261776
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1261808
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_03.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 2111152,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 2111560,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          2108168
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          2111152
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          2111560
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_04.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1317896,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1317912,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1317928,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1317944,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1317952,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1317960,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1317976,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1319168,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1319304,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1319336,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1317896
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1317912
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1317928
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1317944
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1317952
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1317960
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1317976
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1319168
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1319304
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1319336
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_04.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 2114016,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 2114424,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          2111032
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          2114016
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          2114424
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_05.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1249536,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1249552,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1249568,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1249584,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1249592,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1249600,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1249616,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1250808,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1250944,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1250976,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1249536
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1249552
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1249568
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1249584
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1249592
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1249600
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1249616
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1250808
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1250944
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1250976
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_05.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1942552,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1942960,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1939568
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1942552
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1942960
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_06.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1228376,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1228392,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1228408,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1228424,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1228432,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1228440,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1228456,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1229648,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1229784,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1229816,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1228376
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1228392
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1228408
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1228424
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1228432
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1228440
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1228456
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1229648
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1229784
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1229816
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_06.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1941352,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1941760,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1938368
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1941352
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1941760
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_07.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1279880,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1279896,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1279912,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1279928,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1279936,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1279944,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1279960,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1281152,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1281288,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1281320,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1279880
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1279896
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1279912
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1279928
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1279936
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1279944
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1279960
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1281152
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1281288
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1281320
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_07.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 2093976,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 2094384,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          2090992
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          2093976
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          2094384
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_08.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1338560,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1338576,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1338592,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1338608,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1338616,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1338624,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1338640,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1339832,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1339968,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1340000,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1338560
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1338576
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1338592
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1338608
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1338616
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1338624
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1338640
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1339832
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1339968
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1340000
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_08.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 2309032,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 2309440,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          2306048
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          2309032
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          2309440
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_09.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1238816,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1238832,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1238848,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1238864,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1238872,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1238880,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1238896,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1240088,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1240224,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1240256,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1238816
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1238832
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1238848
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1238864
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1238872
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1238880
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1238896
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1240088
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1240224
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1240256
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_09.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1920648,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1921056,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1917664
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1920648
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1921056
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "LEVEL_01.REL",
+      "LEVEL_10.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/LEVEL_01_108D80.c",
+        "symbol": "func_108E80",
+        "peer_target": 1088392,
+        "sites": [
+          120,
+          168
+        ]
+      },
+      {
+        "source": "src/levels/shared/LEVEL_01_108D80.c",
+        "symbol": "func_108E90",
+        "peer_target": 1088408,
+        "sites": [
+          216
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          1085056,
+          1088392
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          1085072,
+          1088408
+        ],
+        "size": 16
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_10.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1259016,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1259032,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1259048,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1259064,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1259072,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1259080,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1259096,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1260288,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1260424,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1260456,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1259016
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1259032
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1259048
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1259064
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1259072
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1259080
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1259096
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1260288
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1260424
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1260456
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_10.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 2048120,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 2048528,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          2045136
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          2048120
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          2048528
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_15.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1001040,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1001056,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1001072,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1001088,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1001096,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1001104,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1001120,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1002312,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1002448,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1002480,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1001040
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1001056
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1001072
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1001088
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1001096
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1001104
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1001120
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1002312
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1002448
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1002480
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_15.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1309976,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1310384,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1306992
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1309976
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1310384
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_16.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1121880,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1121896,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1121912,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1121928,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1121936,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1121944,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1121960,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1123152,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1123288,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1123320,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1121880
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1121896
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1121912
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1121928
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1121936
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1121944
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1121960
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1123152
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1123288
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1123320
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_16.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1665728,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1666136,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1662744
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1665728
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1666136
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_17.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1119184,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1119200,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1119216,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1119232,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1119240,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1119248,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1119264,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1120456,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1120592,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1120624,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1119184
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1119200
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1119216
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1119232
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1119240
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1119248
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1119264
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1120456
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1120592
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1120624
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_17.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1614088,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1614496,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1611104
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1614088
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1614496
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_18.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1116936,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1116952,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1116968,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1116984,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1116992,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1117000,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1117016,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1118208,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1118344,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1118376,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1116936
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1116952
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1116968
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1116984
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1116992
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1117000
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1117016
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1118208
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1118344
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1118376
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_18.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1671008,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1671416,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1668024
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1671008
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1671416
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_19.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1123576,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1123592,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1123608,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1123624,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1123632,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1123640,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1123656,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1124848,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1124984,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1125016,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1123576
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1123592
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1123608
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1123624
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1123632
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1123640
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1123656
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1124848
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1124984
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1125016
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_19.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1670280,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1670688,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1667296
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1670280
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1670688
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_20.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 937024,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 937040,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 937056,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 937072,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 937080,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 937088,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 937104,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 938296,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 938432,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 938464,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          937024
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          937040
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          937056
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          937072
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          937080
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          937088
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          937104
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          938296
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          938432
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          938464
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_20.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1020400,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1020808,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1017416
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1020400
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1020808
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_21.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1001040,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1001056,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1001072,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1001088,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1001096,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1001104,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1001120,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1002312,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1002448,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1002480,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1001040
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1001056
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1001072
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1001088
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1001096
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1001104
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1001120
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1002312
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1002448
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1002480
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_21.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1309976,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1310384,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1306992
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1309976
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1310384
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_22.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1100888,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1100904,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1100920,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1100936,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1100944,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1100952,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1100968,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1102160,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1102296,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1102328,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1100888
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1100904
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1100920
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1100936
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1100944
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1100952
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1100968
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1102160
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1102296
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1102328
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_22.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1352664,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1353072,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1349680
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1352664
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1353072
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_23.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1208064,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1208080,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1208096,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1208112,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1208120,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1208128,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1208144,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1209336,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1209472,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1209504,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1208064
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1208080
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1208096
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1208112
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1208120
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1208128
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1208144
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1209336
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1209472
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1209504
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_23.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1827936,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1828344,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1824952
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1827936
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1828344
+        ],
+        "size": 144
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_24.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A48",
+        "peer_target": 1225352,
+        "sites": [
+          204
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A58",
+        "peer_target": 1225368,
+        "sites": [
+          260,
+          328,
+          440,
+          560
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A68",
+        "peer_target": 1225384,
+        "sites": [
+          160
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A78",
+        "peer_target": 1225400,
+        "sites": [
+          104
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A80",
+        "peer_target": 1225408,
+        "sites": [
+          84
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A88",
+        "peer_target": 1225416,
+        "sites": [
+          676
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022A98",
+        "peer_target": 1225432,
+        "sites": [
+          488,
+          616
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022F40",
+        "peer_target": 1226624,
+        "sites": [
+          500
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FC8",
+        "peer_target": 1226760,
+        "sites": [
+          60,
+          416,
+          652
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_022C68.c",
+        "symbol": "func_022FE8",
+        "peer_target": 1226792,
+        "sites": [
+          644
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          141896,
+          1225352
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141912,
+          1225368
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141928,
+          1225384
+        ],
+        "size": 12
+      },
+      {
+        "pair": [
+          141944,
+          1225400
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141952,
+          1225408
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          141960,
+          1225416
+        ],
+        "size": 16
+      },
+      {
+        "pair": [
+          141976,
+          1225432
+        ],
+        "size": 8
+      },
+      {
+        "pair": [
+          143168,
+          1226624
+        ],
+        "size": 52
+      },
+      {
+        "pair": [
+          143304,
+          1226760
+        ],
+        "size": 32
+      },
+      {
+        "pair": [
+          143336,
+          1226792
+        ],
+        "size": 32
+      }
+    ]
+  },
+  {
+    "modules": [
+      "FRONTEND.REL",
+      "LEVEL_24.REL"
+    ],
+    "bindings": [
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FA0",
+        "peer_target": 1817848,
+        "sites": [
+          44
+        ]
+      },
+      {
+        "source": "src/levels/shared/FRONTEND_024140.c",
+        "symbol": "func_023FE0",
+        "peer_target": 1818256,
+        "sites": [
+          16
+        ]
+      }
+    ],
+    "callees": [
+      {
+        "pair": [
+          144376,
+          1814864
+        ],
+        "size": 300
+      },
+      {
+        "pair": [
+          147360,
+          1817848
+        ],
+        "size": 44
+      },
+      {
+        "pair": [
+          147424,
+          1818256
+        ],
+        "size": 144
+      }
+    ]
   }
 ]
