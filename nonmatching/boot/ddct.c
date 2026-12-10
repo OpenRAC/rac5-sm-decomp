@@ -1,8 +1,11 @@
-/* USA boot 0x01EB5A78. Independently recovered in-place cosine transform.
- * The pinned isolated SN link emits 588 bytes with five differing words,
- * first at +0x1A0. The forward butterfly keeps its first input in a
- * different FPR and schedules the sum and difference in the other order.
- * Reopen with evidence from allocation or scheduling dumps of that pair.
+/* USA BOOT ddct at 0x01EB5A78. Reconstructed in-place cosine transform.
+ * The 588-byte body includes the return delay slot. A separate four-byte
+ * zero alignment word precedes its first helper at 0x01EB5CC8.
+ * Measured 9 December 2026 with rebuilt default GNU EE tools, -O2 -G0
+ * and the pinned SN linker. Reusing the edge value in both directions
+ * reproduces the forward butterfly's register allocation and schedule.
+ * This body linked byte for byte in a complete USA BOOT reconstruction.
+ * Pinned compiler qualification is pending.
  */
 extern void func_01EB5CC8(int count, int *work, float *weights);
 extern void func_01EB9760(int count, int *work, float *cosines);
@@ -51,7 +54,6 @@ void ddct(int count, int direction, float *data, int *work, float *weights)
     cosines = weights + weight_count;
     func_01EBA3E8(count, data, cos_count, cosines);
     if (direction >= 0) {
-        float dc;
         float first;
         float second;
 
@@ -64,13 +66,13 @@ void ddct(int count, int direction, float *data, int *work, float *weights)
         first = data[0];
         second = data[1];
         data[0] = first + second;
-        dc = first - second;
+        edge = first - second;
         for (i = 2; i < count; i += 2) {
             float even = data[i];
             float odd = data[i + 1];
             data[i - 1] = even - odd;
             data[i] = even + odd;
         }
-        data[count - 1] = dc;
+        data[count - 1] = edge;
     }
 }

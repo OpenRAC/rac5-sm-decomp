@@ -1,5 +1,8 @@
 /* USA SCUS_976.15 boot next_stack_level, 0x01E97868..0x01E978F4.
  * Adapted from the accepted LEVEL_01_1EBC50.c with the measured boot call targets.
+ * A local saved-register value preserves the 64-bit load with SDK 991111
+ * GNU EE at -O2 -G0. With GNU as and the SN linker, the 140-byte
+ * body matches in a complete USA BOOT replay. Qualification is pending.
  */
 /* More subroutines needed by GCC output code on some machines.  */
 /* Compile this one with gcc.  */
@@ -47,9 +50,10 @@ void *func_1E97868(void *context, Input *input, void *key)
         return 0;
 
     index = *(unsigned short *)(entry + 0x298);
-    if (input->status[index] != 0)
-        *(int *)entry = (int)*func_1E97760(index, input, 0);
-    else
+    if (input->status[index] != 0) {
+        long long saved_register = *func_1E97760(index, input, 0);
+        *(int *)entry = (int)saved_register;
+    } else
         *(int *)entry = input->initial;
     *(int *)entry += *(int *)(entry + 8);
     return entry;
