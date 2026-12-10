@@ -47,7 +47,8 @@ focused PR. Reserve bodies under test through the existing coordination process.
 | Anonymous boot body ownership ([18](#blocker-18)) | Review the four exact ATRAC bodies with trailing words. Establish each extent and whether its following word is alignment, code or unresolved. | An ownership proposal with direct and address-taken entry checks, then an exact complete boot gate for any admitted replacements. |
 | FP padding ([09](#blocker-09)) | Qualify the two linked BOOT SQRT-only witnesses. Investigate the one-word REL spacing as a separate case with cross-placement controls. | Measured per-source routes and complete-program checks for affected placements. |
 | Host-sensitive assembler hashes ([15](#blocker-15)) | Re-run a known Ps2EeAs failure with identical input and binary in the qualified host environment. Compare the complete objects. | A reproducible invocation and the affected section. Any proposed alternate hash needs source and route binding and unchanged loadable bytes. |
-| 128-bit value generation ([16](#blocker-16)) | Hold the restored TI zero form fixed while measuring the matrix address lifetimes. Trace incoming upper halves for computed DMA tags. | A byte-exact matrix witness with independent controls and an input contract for the tag store. |
+| Register ties set before allocation ([01](#blocker-01)) | Take a retained body whose argument moves or stack stores are ordered by the first scheduling pass. Find a source shape that changes which values die at that point. | An exact body without scheduling flags, and the shape recorded as a recipe. |
+| 128-bit value generation ([16](#blocker-16)) | Recover the last matrix register (`a0` against `v1`) on the no-fold route. Capture the incoming upper half of the tag register at representative callers in an emulator. | A byte-exact matrix witness with independent controls, and a measured input contract for the tag store. |
 
 ## Topic index
 
@@ -65,14 +66,37 @@ focused PR. Reserve bodies under test through the existing coordination process.
 
 ### Blocker 01
 
-**Open — register allocation and live ranges.** Rule out contract and symbol
-errors first ([13](#blocker-13)). Exact witnesses have followed from correct
-callee return types, distinct value lifetimes and loop structure. For a
-persistent register-only tie, reopen with evidence for a different live range
-or a compiler-pass difference. A small `static` inline helper or a separate
-constant local can also change local allocation priority; see the
-[near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026).
-[Measurements](matching-blockers-findings.md#blocker-01)
+**Partial — register allocation and live ranges.** Rule out contract and
+symbol errors first ([13](#blocker-13)). A retained body of the retail size
+whose differing words differ only in register fields is the usual starting
+point; the [register near-miss pass](matching-blockers-findings.md#usa-register-only-near-misses-10-december-2026)
+lists how to find them.
+
+- **Remedies that produced exact bodies.**
+  - Declare a callee, or a callee reached through a function pointer, as
+    returning `int` when its ignored result keeps `v0` live.
+  - Give each value its own variable, or split a reused pointer into one
+    variable per region of use.
+  - Write one assignment block where retail appears to repeat it: the copy in
+    a branch delay slot is the filler's duplicate, not a second source block.
+  - Change allocation priority with a small `static` inline helper or a
+    separate constant local.
+  - Recover the loop shape from the control flow.
+- **Ties set before allocation.** The order of argument moves before a call,
+  and of two stack stores, can come from the first scheduling pass, which
+  prefers moves whose source register dies there. A diagnostic build with
+  that pass disabled gives retail's registers, so the next test is a source
+  shape that changes which values die at that point.
+- **Coupled store order and registers.** For two global stores, every
+  measured reordering that fixes the store order also swaps their base
+  registers. Reopen with a different live range for one of the two values.
+- **Stopping signal.** Changing compiler profile does not resolve a
+  floating-point allocation difference. A tie that survives three
+  formulations is a stopping signal, not a prompt for a fourth identical
+  trial.
+
+See the [near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026)
+and [measurements](matching-blockers-findings.md#blocker-01).
 
 ### Blocker 02
 
@@ -233,29 +257,27 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
 
 ### Blocker 16
 
-**Open — separate code-generation limitations.**
+**Partial — separate code-generation limitations.**
 
-- **Computed quadwords.** DMA-tag shifts and ORs need a measured compiler form
-  that preserves the live inputs. The USA BOOT `dlib_displist_add_call` stores
-  the incoming upper half of its tag register, independently of the two C
-  arguments. A zero-extending conversion would change the stored bytes when
-  that incoming half is nonzero. `dlib_displist_send_dma` has a C form for its
-  `sync`; the incoming tag half and channel-control bits still need evidence.
+- **Sound-state traps.** A dedicated GNU EE builtin that emits `break 1` and
+  its following `nop` as one two-word instruction, and keeps the
+  fall-through into the next call, reproduces all five retail bodies. The
+  route is proposed in [#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)
+  and needs review and qualification. The measured `__builtin_trap` routes
+  reject that builtin, and its GCC expansion does not return.
 - **Zero quadword stores.** Disabling the GNU EE trial's post-reload TI-zero
-  fold restores the retail `por` in `SYSTEM_UploadMatrix`.
-  The resulting 308-byte body still differs in 37 words. The same change
-  restores the zero materialization and extent of `FlushTexTransform`,
-  whose accepted route is ProDG. See the
+  fold restores the retail `por` and the 308-byte extent of
+  `SYSTEM_UploadMatrix`. With one display-list pointer per packet, the body
+  differs from retail in two words, one register choice. The same change
+  restores the zero materialization and extent of `FlushTexTransform`, whose
+  accepted route is ProDG. See the
   [two-body comparison](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026).
-- **Sound-state traps.** The five code-1 `break` bodies need a
-  behavior-preserving compiler form or a reviewed assembly classification.
-  Their fall-through leads into a call. A candidate debug-break primitive
-  must retain that path. The measured `__builtin_trap` routes reject the
-  builtin, and its GCC expansion models a nonreturning operation. A dedicated
-  breakpoint builtin emits code 1 and preserves the continuation in a
-  synthetic probe. Emitting `break 1` and its following `nop` as one
-  two-word instruction reproduces all five retail bodies locally; the route
-  still needs review and qualification.
+- **Computed quadwords.** The USA BOOT `dlib_displist_add_call` stores the
+  incoming upper half of its tag register, independently of its two C
+  arguments, so no C argument supplies those bits. Reopen with a runtime
+  capture of that half at representative callers.
+  `dlib_displist_send_dma` has a C form for its `sync`; the incoming tag half
+  and channel-control bits still need evidence.
   [Measurements](matching-blockers-findings.md#blocker-16)
 
 ### Blocker 17

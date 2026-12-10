@@ -15,6 +15,29 @@ Older measurements below preserve the routes, checks and candidate status at
 the time. Later evidence may supersede them. Keep game data, private logs,
 trial objects and instruction listings outside the public notes.
 
+## Mechanism index
+
+| Entry | Topic |
+| --- | --- |
+| [01](#blocker-01) | Register allocation on long bodies |
+| [02](#blocker-02) | The delay slot's filler and argument order |
+| [03](#blocker-03) | Prologue and entry-block ordering |
+| [04](#blocker-04) | Store order is a permutation, not one rotation |
+| [05](#blocker-05) | Strict aliasing and the reload the retail keeps |
+| [06](#blocker-06) | Sixteen-byte copies: a scalar `TImode` value |
+| [07](#blocker-07) | The `ldl`/`ldr` aggregate copy |
+| [08](#blocker-08) | The float copy, field by field |
+| [09](#blocker-09) | Division padding and the prologue save order |
+| [10](#blocker-10) | `movn` |
+| [11](#blocker-11) | Non-canonical pages and symbol naming |
+| [12](#blocker-12) | Two functions in one body |
+| [13](#blocker-13) | Erased calls, loader-patched calls and the harness/gate gap |
+| [14](#blocker-14) | A body that carries an absolute address |
+| [15](#blocker-15) | The assembler is chosen per object |
+| [16](#blocker-16) | What this toolchain has no spelling for |
+| [17](#blocker-17) | Compiler profiles and their measured effects |
+| [18](#blocker-18) | Body boundaries, `next_label` and alignment |
+
 ## USA BOOT and REL blocker audit (10 December 2026)
 
 The measurements use USA v1.00 (`SCUS_976.15`), with the retail input
@@ -105,8 +128,12 @@ evidence. Qualification and promotion require the configured gate.
   13 differing words (first at `+0x1C`) on the experimental GNU route. Its
   accepted ProDG route remains the reference. The 52-byte display-list copy
   and 436-byte Fade control keep their GNU-assembled object hashes and exact
-  links. The next test is to recover the remaining address lifetimes in the
-  matrix body with the zero form held fixed.
+  links. In a later trial on the same no-fold build, giving the second
+  packet its own display-list pointer, instead of reusing the first
+  packet's, reduces the difference to two words: the pointer used for the
+  zero store is in `a0` where retail uses `v1`. A local pointer, a zero
+  local, inline packet helpers, statement and declaration reorders, and
+  reusing other locals leave that word or add differences.
 - **Computed DMA tags ([16](#blocker-16)).** The 60-byte
   `dlib_displist_add_call` builds the low 64 bits in scalar operations and
   stores the full quadword at `+0x24`. The destination register's incoming
@@ -137,7 +164,8 @@ evidence. Qualification and promotion require the configured gate.
   word. With GNU `as` the bodies match and only that word is missing. The
   sources pass the C source policy, and 297 accepted BOOT sources emit
   identical assembly with the pinned and prototype compilers. The builtin
-  needs a reviewed compiler route before any qualification.
+  route is proposed in [#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)
+  and needs review before any qualification.
 
 ## USA level near-miss source shapes (9–10 December 2026)
 
@@ -187,28 +215,28 @@ the unchanged level gate on unpinned local tools.
 - **Assembler ([15](#blocker-15)).** `LEVEL_01_0534C8` and `LEVEL_16_04BF10`
   were one branch offset away on GNU `as`. Ps2EeAs gives the retail offset
   and the trailing alignment word that the gate accepts as body padding.
-- **Counter-cases.** `LEVEL_02_1B4A28` and `LEVEL_02_1B6E58` keep
-  a real branch in retail where every tested form (`if`/`else`, ternary,
-  `switch`, early return, unsigned operand) if-converts to `movn`/`movz` on
-  the swept routes ([10](#blocker-10)). Retail itself uses `movn` and `movz`
-  later in `LEVEL_02_1B4A28`, so the original compiler had the conversion;
-  at this site the conditional value goes straight into the third call
-  argument (`a2`, set in the branch delay slot and then overwritten). Fourteen
-  further forms (`switch`, `goto`, a constant local, `mode = r`, the
-  conditional in the argument itself, narrower types) and the SDK 1999,
-  pinned and block-move profiles all keep the conditional move. In GCC 2.95
-  the conversion is made in `jump.c` before reload, only when the insn after
-  the branch is the whole `if` body and sets a register. A dead clear of the
-  tested value inside the body (`if (r == 10) { mode = 10; r = 0; }`) keeps
-  two insns through those passes; flow deletes it and both bodies link
-  exactly ([#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481)). A
+- **Kept branches ([10](#blocker-10)).** `LEVEL_02_1B4A28`, `LEVEL_02_1B6E58`
+  and `LEVEL_02_1B7200` keep a real branch in retail where every tested form
+  (`if`/`else`, ternary, `switch`, early return, `goto`, a constant local,
+  narrower or unsigned types, the conditional in the call argument) converts
+  to `movn`/`movz` on the swept routes, including SDK 1999, pinned and
+  block-move. Retail uses `movn` and `movz` later in `LEVEL_02_1B4A28`, so the
+  original compiler had the conversion. In GCC 2.95 the conversion is made in
+  `jump.c` before reload, only when the insn after the branch is the whole
+  `if` body and sets a register. A dead statement inside the body, such as
+  clearing the tested value (`if (r == 10) { mode = 10; r = 0; }`), keeps two
+  insns through those passes; flow deletes it and all three bodies link
+  exactly ([#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481)). Where
+  the tested value is used later, clear another dead local instead. A
   one-pass `for` loop also keeps the branch but adds an eight-byte loop
   alignment. Two separate calls are merged by cross-jumping but leave the
-  argument moves in the wrong order. `LEVEL_01_0548B8` and
-  `LEVEL_01_13F898` need exactly one word between `add.s` and `sqrt.s`
-  ([09](#blocker-09)). A `do { } while (0)` barrier restored a store/load
-  order in `LEVEL_15_10D358` and `LEVEL_15_110B20` but adds a loop-alignment
-  word and shifts FP allocation, so it is not a remedy on its own.
+  argument moves in the wrong order. In `LEVEL_02_1CE3C0` the dead statement
+  restores the branch, but a register and the block layout still differ.
+- **Counter-cases.** `LEVEL_01_0548B8` and `LEVEL_01_13F898` need exactly one
+  word between `add.s` and `sqrt.s` ([09](#blocker-09)). A `do { } while (0)`
+  barrier restored a store/load order in `LEVEL_15_10D358` and
+  `LEVEL_15_110B20` but adds a loop-alignment word and shifts FP allocation,
+  so it is not a remedy on its own.
 - **Relocation mapping for reused sources ([13](#blocker-13)).** A private mapping tool that reads another placement's local names from the
   retail relocation sites must assemble the control with its configured
   assembler and subtract the implicit REL addends stored in the control object
@@ -232,32 +260,46 @@ the unchanged level gate on unpinned local tools.
   link exactly at all ten placements
   ([#478](https://github.com/OpenRAC/rac5-sm-decomp/pull/478)).
 
-## Mechanism index
+## USA register-only near misses (10 December 2026)
 
-| Entry | Topic |
-| --- | --- |
-| [01](#blocker-01) | Register allocation on long bodies |
-| [02](#blocker-02) | The delay slot's filler and argument order |
-| [03](#blocker-03) | Prologue and entry-block ordering |
-| [04](#blocker-04) | Store order is a permutation, not one rotation |
-| [05](#blocker-05) | Strict aliasing and the reload the retail keeps |
-| [06](#blocker-06) | Sixteen-byte copies: a scalar `TImode` value |
-| [07](#blocker-07) | The `ldl`/`ldr` aggregate copy |
-| [08](#blocker-08) | The float copy, field by field |
-| [09](#blocker-09) | Division padding and the prologue save order |
-| [10](#blocker-10) | `movn` |
-| [11](#blocker-11) | Non-canonical pages and symbol naming |
-| [12](#blocker-12) | Two functions in one body |
-| [13](#blocker-13) | Erased calls, loader-patched calls and the harness/gate gap |
-| [14](#blocker-14) | A body that carries an absolute address |
-| [15](#blocker-15) | The assembler is chosen per object |
-| [16](#blocker-16) | What this toolchain has no spelling for |
-| [17](#blocker-17) | Compiler profiles and their measured effects |
-| [18](#blocker-18) | Body boundaries, `next_label` and alignment |
+All 2,040 retained USA level attempts were compiled with the pinned and GNU
+trial routes and compared word by word with retail. A body qualifies when it
+has the retail size and each differing word differs only in its register
+fields. Thirty-one bodies qualified; twenty-two were already matched in open
+PRs. The nine others, plus one with a single non-register word, were retried
+with the known source shapes, first by Sonnet and then by Opus, at about
+twelve compiles per body.
+
+- **Matched ([01](#blocker-01)).** `LEVEL_08_19AD90` declares its slot-`0x20`
+  callback as returning `int`, and uses Ps2EeAs for its trailing word.
+  `LEVEL_01_18D538` writes the two tie cases of its selection as one
+  condition with one assignment block: retail's apparent second block is the
+  branch delay-slot copy. That source also links exactly at fifteen copies in
+  other modules ([#482](https://github.com/OpenRAC/rac5-sm-decomp/pull/482)).
+- **First scheduling pass.** In `LEVEL_08_1992C8` the argument moves before a
+  call come out in retail's order only when two arguments stay live after the
+  call. In `LEVEL_15_0F7BD0`, a diagnostic build without the first scheduling
+  pass gives retail's registers for two stack stores. Neither diagnostic is a
+  usable source.
+- **Coupled store order and registers.** In `LEVEL_01_0BE570`,
+  `LEVEL_01_0181A8` and `LEVEL_01_0D0EC0`, every reordering of two global
+  stores that fixes their order also swaps their base registers. Array and
+  `const` declarations, chained assignments, locals and declaration order
+  were tried.
+- **Other ties.** The prologue copies of two arguments in `LEVEL_02_0364B8`
+  are in the opposite order with the same registers; no source change,
+  profile or flag moved them. `LEVEL_01_04E6D8` swaps the index and pointer
+  registers of a clear loop over ten loop shapes. `LEVEL_02_1D20B8` gives a
+  switch hash `v1` where retail gives it `a1`.
+- **Tooling.** The RTL dump options of the GNU EE `cc1` (`-dR`, `-dS` and
+  others) crash with a buffer overflow, so pass dumps were not available.
 
 ## Measurements by blocker
 
 ### Blocker 01
+
+The [register near-miss pass](#usa-register-only-near-misses-10-december-2026) of 10 December 2026
+lists the current open register ties and the shapes that resolved two of them.
 
 Register allocation on long bodies (the dominant wall). Symptom: the instruction sequence is
 right and only the register numbers differ. Measured: the available `cc1` profiles derive from
