@@ -1,7 +1,11 @@
-/* USA boot. With the pinned GNU route, linked 192 of 192 bytes.
-   First difference +0x8, 24 differing words.
-   Recover the register lifetimes for the cache range and sync mode. */
-/* Poll or wait for the CD streaming command, according to the sync mode. */
+/* USA boot snd_StreamSafeCdSync, 192 body bytes.
+ * Wait for or poll the CD streaming command depending on the sync mode, and
+ * fall back to sceCdSync when streaming is off. Measured 10 December 2026:
+ * all 192 body bytes are exact after an isolated SN link under pinned
+ * -O2 -G0 with the GNU assembler. The busy flag is read through the reply
+ * record that ends at the cached end address. Rebuilt tools; unaccepted
+ * witness.
+ */
 typedef struct {
     volatile unsigned int busy;
     unsigned char rest[60];
@@ -17,12 +21,12 @@ extern void InvalidDCache(void *begin, void *end);
 
 int snd_StreamSafeCdSync(int mode) {
     unsigned char *end;
-    if (snd_streaming_state != 0) {
+    if (snd_streaming_state == 0) {
         return sceCdSync(mode);
     }
     end = snd_stream_reply_last;
     InvalidDCache((void *)((unsigned int)end - 63), end);
-    snd_stop_state = snd_stream_reply.busy == 0;
+    snd_stop_state = ((CdStreamReply *)(end - 63))->busy == 0;
     if (snd_stop_state == 1) {
         return 0;
     }
@@ -31,8 +35,8 @@ int snd_StreamSafeCdSync(int mode) {
     }
     while (snd_stop_state == 0) {
         snd_FlushSoundCommands();
-        InvalidDCache((void *)((unsigned int)end - 63), end);
-        snd_stop_state = snd_stream_reply.busy == 0;
+        InvalidDCache((void *)((unsigned int)snd_stream_reply_last - 63), end);
+        snd_stop_state = ((CdStreamReply *)(snd_stream_reply_last - 63))->busy == 0;
     }
     return 0;
 }

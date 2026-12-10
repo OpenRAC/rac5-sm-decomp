@@ -1,7 +1,6 @@
-/* USA LEVEL_01.REL:0x09FE90, 372-byte candidate (21 November 2026).
- * Measured gnu-ee-trial --as: 1 differing words; first difference at 0x174.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* USA LEVEL_01.REL:0x09FE90, 372-byte body (376 with the alignment word).
+ * Exact with gnu-ee-trial and the ps2eeas assembler, no extra flag; the
+ * default GNU assembler leaves one differing word.
  */
 struct Pad_09FE90 {
     unsigned char motor[2];

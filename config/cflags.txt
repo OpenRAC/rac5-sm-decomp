@@ -9,7 +9,6 @@
 # assembler, or says nothing at all. tools/cflags.py owns the format and the
 # checks; compile_boot_trial.py, boot_trial_gate.py and level_c_gate.py apply
 # the entries they compile.
-#
 # The selectors are bare tokens in front of the flags, each at most once. A
 # plain token names a compiler. Without one, the flags are extra cc1 flags for
 # the profile's pinned chain, on top of its global "-quiet -O2 -G0"; with one,
@@ -17,11 +16,9 @@
 # compiler selectors, both in config/boot/compiler_trial.json: "prodg2953" is
 # SN ProDG 3.01 ee-gcc2953 (GCC 2.95.3) and "sdk991111" is the Sony EE SDK
 # compiler 2.9-ee-991111-01.
-#
 # "as=NAME" names an assembler from the profile's "extra_assemblers". An entry
 # may select one with no flag at all, since moving the object to another
 # assembler is then the whole content of the line.
-#
 # -mno-check-zero-division (GCC 2.9 mips.md, divmodsi4, under
 # !TARGET_NO_CHECK_ZERO_DIV): the pinned chain always emits
 # "beql $rt,$zero ; break 0,7" before div/divu, while the retail boot leaves
@@ -31,7 +28,6 @@
 # dlib_displist_direct_end__FP13DLIB_DISPLIST is 128 bytes and byte-exact only
 # with the flag, and 136 bytes with the guard, which is the default.
 src/boot/dlib_displist_direct_end__FP13DLIB_DISPLIST.c  -mno-check-zero-division
-
 # Route P: the ps2fio/cdvdfs prebuilt bodies whose retail bytes come from SN
 # ProDG 3.01 rather than the pinned chain. The pinned chain reaches 66-140 of
 # their bytes; under ee-gcc2953 with -O2 -G0 each fills its owned interval
@@ -43,7 +39,6 @@ src/boot/ps2fioDopen.c        prodg2953 -O2 -G0
 src/boot/ps2fioGetStat.c      prodg2953 -O2 -G0
 src/boot/ps2fioFormatDevice.c prodg2953 -O2 -G0
 src/boot/cdvdfsFreeFS.c       prodg2953 -O2 -G0
-
 # Route Q: the libcd, fileio, sceSif and libgcc bodies whose retail bytes come
 # from the Sony EE SDK compiler. The pinned chain reaches 73-118 of their bytes
 # and its 8-byte save slots are the wrong frame shape; under 2.9-ee-991111 with
@@ -56,7 +51,6 @@ src/boot/read.c               sdk991111 -O2 -G0
 src/boot/write.c              sdk991111 -O2 -G0
 src/boot/sceSifSetDma.c       sdk991111 -O2 -G0
 src/boot/dpadd.c              sdk991111 -O2 -G0
-
 # Route R: the two boot bodies whose retail bytes come from another assembler,
 # the cc1 output being byte-right for them either way. The boot is not one
 # assembler build any more than it is one compiler build: its 64-bit `dli`
@@ -64,7 +58,6 @@ src/boot/dpadd.c              sdk991111 -O2 -G0
 # 64-bit `li.d` of a double is inlined by Ps2EeAs where the pinned `as` loads it
 # from the .rdata pool. Neither pinned extra assembler covers the other's case,
 # so the assembler is selected per source exactly as the compiler is.
-#
 # __pack_d (304 bytes, 0x01E95FF0) reaches 249/304 under the pinned `as`: one
 # `dli 0x800FFFFFFFFFFFFF` expands to seven instructions instead of the retail
 # six, from byte 243. Under the Sony EE SDK assembler it is 300/300, and its
@@ -72,7 +65,6 @@ src/boot/dpadd.c              sdk991111 -O2 -G0
 # authored bodies under the same assembler leaves every other body's bytes
 # identical, so this line moves one object and no other.
 src/boot/__pack_d.c           as=ee-sdk
-
 # sceKernelGetSystemTimeLow__Fv (160 bytes, 0x01E86280) reaches 155/156 under
 # the pinned `as`: the two double constants are loaded from the .rdata pool in
 # two instructions where the retail inlines four. Under Ps2EeAs the same cc1
@@ -81,7 +73,6 @@ src/boot/__pack_d.c           as=ee-sdk
 # the campaign (200 of 411 objects differ), which is why it is selected here for
 # one body rather than pinned as the chain.
 src/boot/sceKernelGetSystemTimeLow__Fv.c  as=ps2eeas
-
 # Route Q, second batch: libgcc soft-float conversions and comparisons, the
 # libc entry points and the libsif/libdma bodies the sweep measured exact under
 # the same pinned Sony compiler and the
@@ -104,7 +95,6 @@ src/boot/litodp.c    sdk991111 -O2 -G0
 src/boot/ps2fioLseekPartition.c    sdk991111 -O2 -G0
 src/boot/sceDmaPutEnv.c    sdk991111 -O2 -G0
 src/boot/sceSifSendCmd.c    sdk991111 -O2 -G0
-
 # Route Q, the GCC runtime library's remaining libgcc2.c functions, from the
 # public GCC text like __main and __fixunsdfdi above. Each is exact under the
 # same Sony compiler and pinned GNU as. The pinned chain misses all eight: 15
@@ -120,7 +110,6 @@ src/boot/__moddi3.c    sdk991111 -O2 -G0
 src/boot/__muldi3.c    sdk991111 -O2 -G0
 src/boot/__udivdi3.c    sdk991111 -O2 -G0
 src/boot/__umoddi3.c    sdk991111 -O2 -G0
-
 # Route R, second bench: the three libm bodies that are exact only when the
 # Sony compiler's output is assembled by the SDK `as` with -G0. That assembler
 # otherwise lowers a `li.s` float to a GP-relative lit4 entry, which the
@@ -132,7 +121,6 @@ src/boot/__umoddi3.c    sdk991111 -O2 -G0
 src/boot/__kernel_cosf.c        sdk991111 as=ee-sdk -O2 -G0
 src/boot/__kernel_sinf.c        sdk991111 as=ee-sdk -O2 -G0
 src/boot/scalbnf.c             sdk991111 as=ee-sdk -O2 -G0
-
 # Route Q, third batch: the GCC 2.9 RTTI accessors. Each is byte-exact under
 # the pinned Sony compiler with the pinned GNU as; the pinned chain reaches
 # 76 of the 80 bytes. Their external type-info nodes and name strings are
@@ -154,7 +142,6 @@ src/boot/__tf19__pointer_type_info.c    sdk991111 -O2 -G0
 src/boot/__tf8bad_cast.c    sdk991111 -O2 -G0
 src/boot/__tf9bad_alloc.c    sdk991111 -O2 -G0
 src/boot/__tf9type_info.c    sdk991111 -O2 -G0
-
 # Route Q, fourth batch: the two libm bodies whose only remaining difference was
 # the R5900 division pad. The retail pads every single-precision division with
 # two nops and never schedules one into a delay slot (208 COP1 sites measured);
@@ -164,7 +151,6 @@ src/boot/__tf9type_info.c    sdk991111 -O2 -G0
 # exactly; without it the same sources score 560/676 and 175/576.
 src/boot/__ieee754_expf.c   sdk-divpad as=ee-sdk -O2 -G0
 src/boot/__ieee754_fmodf.c  sdk-divpad as=ee-sdk -O2 -G0
-
 # Wave 10, route A: two libm bodies whose constants the retail code loads from
 # the shared .rodata pool instead of materialising them in place. They are
 # measured under the neighbouring libm profiles; the campaign pre-links each one
@@ -172,7 +158,6 @@ src/boot/__ieee754_fmodf.c  sdk-divpad as=ee-sdk -O2 -G0
 # final link takes retail data from boot_data.o and discards object .rodata.
 src/boot/__ieee754_logf.c   sdk-divpad as=ee-sdk -O2 -G0
 src/boot/__kernel_sin.c     sdk991111 as=ee-sdk -O2 -G0
-
 # Route Q, fifth batch: the SDK library and libdma bodies whose sources live in
 # the lombyte-upstream SDK tree. Each is byte-exact under the pinned Sony
 # compiler; the pinned chain reproduces only part of them.
@@ -185,7 +170,6 @@ src/boot/sceGsPutDrawEnv.c    sdk991111 -O2 -G0
 src/boot/sceGsResetGraph.c    sdk991111 -O2 -G0
 src/boot/sceGszbufaddr.c    sdk991111 -O2 -G0
 src/boot/sceScfGetTimeZone.c    sdk991111 -O2 -G0
-
 # Route Q, sixth batch: the memory-card RPC wrappers and the GS sync helper.
 # The SDK region of the retail boot carries 16-byte save slots (`sd $s0,0x0` /
 # `sd $ra,0x10`); the pinned chain has 8-byte slots and reproduces 73-140 of
@@ -201,16 +185,13 @@ src/boot/sceMcWrite.c    sdk991111 -O2 -G0
 src/boot/sceMcGetInfo.c    sdk991111 -O2 -G0
 src/boot/sceMcGetDir.c    sdk991111 -O2 -G0
 src/boot/sceGsSyncV.c    sdk991111 -O2 -G0
-
 # Same batch: two libm entry points. floor reads its threshold from the shared
 # .rodata through three distinct aliases of the same address (the retail emits
 # three independent lui/ld pairs); rint loads TWO52 the same way.
 src/boot/floor.c    sdk991111 -O2 -G0
 src/boot/rint.c    sdk991111 -O2 -G0
-
 # Same batch: the kernel init body whose source comes from the SDK tree.
 src/boot/InitExecPS2.c    sdk991111 -O2 -G0
-
 # Wall E: two libm bodies that need both measured axes of the libm tree at once
 # -- the div.s pad of the sdk-divpad profile and the authentic -fno-builtin
 # (the retail libm calls fabsf instead of inlining abs.s; without the flag the
@@ -219,7 +200,6 @@ src/boot/InitExecPS2.c    sdk991111 -O2 -G0
 # two libm bodies already exact under sdk-divpad byte-identical.
 src/boot/__ieee754_atan2f.c  sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
 src/boot/__kernel_tanf.c     sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
-
 # Wave 11, route P family: the libc/libm bodies whose 16-byte `sq` save slots
 # come from SN ProDG 3.01 (ee-gcc2953) with the pinned ProDG 2.0 assembler.
 # The pinned chain emits 8-byte `sd` slots and reproduces only part of each
@@ -230,7 +210,6 @@ src/boot/fflush.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/__srefill.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/_multadd.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/_calloc_r.c    prodg2953 as=ps2eeas -O2 -G0
-
 # Wave 11, route Q continued: memory-card, libsif, libcd and sibling-call
 # bodies measured exact under the pinned Sony compiler. The SetT2/sn_* family
 # and sceSifSetRpcQueue are the sibling-call (`j`) forms the pinned chain
@@ -254,14 +233,12 @@ src/boot/SetT2_MODE.c    sdk991111 -O2 -G0
 src/boot/SetT2_COMP.c    sdk991111 -O2 -G0
 src/levels/shared/sn_reg_frame.c    sdk991111 -O2 -G0 -malign-functions=2
 src/levels/shared/sn_dereg_frame.c    sdk991111 -O2 -G0 -malign-functions=2
-
 # Wave 11, route Q with the SDK assembler: three C++ runtime helpers and the
 # sceSif command body that need the Sony cc1 and `ee-as-sdk -G0`.
 src/boot/__eh_rtime_match.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/__throw_type_match.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/isceSifSendCmd.c    sdk991111 as=ee-sdk -O2 -G0
-
 # Wave 11 Batch B: public Newlib 1.9.0/fdlibm sources adapted for the pinned
 # RAC5 boot. Each route was measured per body; the level and boot profiles stay
 # separate. Pool bodies are pre-linked at their recorded retail .rodata base.
@@ -294,7 +271,6 @@ src/boot/__ieee754_rem_pio2.c    sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
 src/boot/__ieee754_sqrt.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/__ieee754_sqrtf.c    sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
 src/boot/__ieee754_acosf.c    sdk-divpad as=ee-sdk -O2 -G0 -fno-builtin
-
 # Wave 11 e4: the already pinned ProDG 3.01 compiler with the already pinned
 # ProDG 2.0 Ps2EeAs reproduces these seven bodies; no new assembler pin.
 src/boot/_i2b.c    prodg2953 as=ps2eeas -O2 -G0
@@ -304,7 +280,6 @@ src/boot/ps2fioRebootIop.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/ps2fioSync.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/ps2fioUmountPartition.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/ps2fioUnformatDevice.c    prodg2953 as=ps2eeas -O2 -G0
-
 # Wave 12 backlog: the newlib/libm members whose 16-byte sq slots and short
 # loop padding come from SN ProDG 3.01 with the pinned ProDG 2.0 assembler.
 # qsort is exact only at -O3 (the retail build inlines med3/swapfunc).
@@ -318,7 +293,6 @@ src/boot/sn_log.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/qsort.c    prodg2953 as=ps2eeas -O3 -G0
 src/boot/_malloc_trim_r.c    prodg2953 as=ps2eeas -O2 -G0
 src/boot/ps2fioLoadExec.c    prodg2953 as=ps2eeas -O2 -G0
-
 # Wave 12 backlog: the libcd/sif/kernel bodies exact under the pinned Sony
 # compiler, and the libgcc throw helper that needs it too.
 src/boot/sceSifRebootIop.c    sdk991111 -O2 -G0
@@ -328,20 +302,16 @@ src/boot/sceCdNcmdDiskReady.c    sdk991111 -O2 -G0
 src/boot/sceCdSync.c    sdk991111 -O2 -G0
 src/boot/sceOpen.c    sdk991111 -O2 -G0
 nonmatching/boot/__sjpopnthrow.c    sdk991111 -O2 -G0
-
 # Wave 12 backlog: the tty init body, exact under the Sony compiler with the
 # SDK assembler.
 src/boot/sceTtyInit.c    sdk991111 as=ee-sdk -O2 -G0
-
 # Wave 12 pools: the printf scanf body needs the ProDG 3.01 compiler with the
 # SDK assembler; its jump tables are placed by the campaign's pool prelink.
 src/boot/__svfscanf.c    prodg2953 as=ee-sdk -O2 -G0 -Ithird_party/newlib-1.8.2/newlib/libc/include -Ithird_party/newlib-1.8.2/newlib/libc/stdio
-
 # Wave 12 pool .data: the wide-character state body carries both a .rodata
 # constant and its initialised .data tables; the campaign prelink now places
 # and checks both against the retail sections.
 src/boot/_mbtowc_r.c    prodg2953 as=ps2eeas -O2 -G0
-
 # Wave 12 compiler-profile study: the three Gu rotation helpers reproduce the
 # retail descending callee-saved save order only with the trial GNU 2.9 cc1
 # built without the RAC2 "increasing saves" patch; the pinned cc1 keeps that
@@ -377,14 +347,12 @@ src/boot/VSync.c    sdk991111sync -O2 -G0
 src/boot/VSync2.c    sdk991111sync -O2 -G0
 src/boot/asyncPs2fioLseek.c    prodg2953 as=ee-sdk -O2 -G0
 src/boot/snDllLoaded.c    sdk991111sq as=ps2eeas -O2 -G0
-
 # Exact 44-byte level integer modulo bodies use the existing opt-in flag.
 src/levels/01_pokitaru/LEVEL_01_15D3A0.c  -mno-check-zero-division
 src/levels/03_kalidon/LEVEL_03_12CF00.c  -mno-check-zero-division
 src/levels/16_multiplayer_01/LEVEL_16_139FE0.c  -mno-check-zero-division
 src/levels/22_skyboard_kalidon/LEVEL_22_105888.c  -mno-check-zero-division
 src/levels/23_skyboard_challax/LEVEL_23_11FB10.c  -mno-check-zero-division
-
 # Exact 48-byte signed modulo wrappers use the measured opt-in division flag.
 src/levels/03_kalidon/LEVEL_03_12CF88.c  -mno-check-zero-division
 src/levels/06_challax/LEVEL_06_125338.c  -mno-check-zero-division
@@ -713,7 +681,6 @@ src/levels/01_pokitaru/LEVEL_01_0751B0.c  -mno-check-zero-division
 src/levels/02_ryllus/LEVEL_02_02AC78.c  -mno-check-zero-division
 src/levels/02_ryllus/LEVEL_02_07BA98.c  -mno-check-zero-division
 src/levels/02_ryllus/LEVEL_02_16ADC0.c  -mno-check-zero-division
-
 # The Boulder actor argument is separate from the global positional sound slot.
 src/levels/02_ryllus/LEVEL_02_161D38.c    -fargument-noalias-global
 src/levels/03_kalidon/LEVEL_03_02A2A8.c  -mno-check-zero-division
@@ -937,7 +904,6 @@ src/levels/shared/LEVEL_01_1338E4.c  -malign-functions=2
 src/levels/shared/LEVEL_01_1338EC.c  -malign-functions=2
 src/levels/shared/LEVEL_01_1338F4.c  -malign-functions=2
 src/levels/07_dreamtime/LEVEL_07_1FE2F0.c  -fno-expensive-optimizations
-
 # Boot bodies of at most 200 bytes accepted on 14 November 2026. Each route is the
 # measured one: the pinned chain does not reproduce these bodies (their pinned
 # negative controls differ); bodies the pinned chain also reproduces keep it.
@@ -1164,7 +1130,6 @@ src/levels/24_treehouse/LEVEL_24_19A2B0.c  -fno-gcse
 src/levels/shared/FRONTEND_0248D0.c  -fexceptions
 src/levels/frontend/__throw_FRONTEND.c  -fexceptions
 src/levels/frontend/__rethrow.c  -fexceptions
-
 # Boot bodies ported on 22 November 2026 from byte-identical C of sister OpenRAC
 # decompilations and of this project's level sources. Each route is the measured
 # one: the pinned chain does not reproduce these bodies (their pinned negative
@@ -1356,10 +1321,6 @@ src/levels/19_multiplayer_04/LEVEL_19_128F98.c  -fno-gcse
 src/levels/23_skyboard_challax/LEVEL_23_12CE98.c  -fno-gcse
 src/levels/24_treehouse/LEVEL_24_131230.c  -fno-gcse
 src/levels/05_medical_outpost/LEVEL_05_17DF88.c  -fno-gcse
-
-# Boot bodies of at most 200 bytes accepted on 14 November 2026. Each route is the
-# measured one: the pinned chain does not reproduce these bodies (their pinned
-# negative controls differ); bodies the pinned chain also reproduces keep it.
 src/boot/VEC_MakeMatFromYawPitchRoll__FP4VEC3N20fff.c    gnu-ee-trial -O2 -G0
 src/levels/shared/FRONTEND_0055B0.c  -malign-functions=2
 src/levels/shared/FRONTEND_011ED0.c  -fno-delayed-branch
@@ -1370,10 +1331,6 @@ src/levels/02_ryllus/LEVEL_02_171C18.c  -fno-schedule-insns
 src/levels/04_metalis/LEVEL_04_166598.c  -fno-schedule-insns
 src/levels/09_inside_clank/LEVEL_09_1A0718.c  -fno-expensive-optimizations
 src/levels/10_quodrona/LEVEL_10_18E018.c  -fno-schedule-insns
-
-# Boot bodies of at most 200 bytes accepted on 14 November 2026. Each route is the
-# measured one: the pinned chain does not reproduce these bodies (their pinned
-# negative controls differ); bodies the pinned chain also reproduces keep it.
 src/boot/PAR_CreateGroup__FP9PAR_Groupi13PAR_BlockMode.c    -mno-check-zero-division
 src/levels/01_pokitaru/LEVEL_01_015EE8.c  -fexceptions
 src/levels/shared/LEVEL_01_16F160.c  -fno-sched-interblock
@@ -1831,14 +1788,11 @@ src/boot/func_01ED5380.c  sdk991111 -O2 -G0
 src/boot/func_01ED9080.c  sdk991111 -O2 -G0
 src/boot/LoadExecPS2.c  sdk991111 -O2 -G0
 src/levels/shared/LEVEL_01_084708.c  -malign-functions=2
-
 # USA boot exhaust emitters use the measured GNU EE trial route.
 src/boot/ClankTransExhaust_EmitParticles__FiUiUiP30ClankTransExhaust_JointStorage.c  gnu-ee-trial -O2 -G0
 src/boot/SkyboardTransExhaust_EmitParticles__FiUiUiP33SkyboardTransExhaust_JointStorage.c  gnu-ee-trial -O2 -G0
-
 # USA Bink audio uses a hardware-only square root.
 src/boot/radfsqrt.c  gnu-ee-trial-divpad -O2 -G0 -ffast-math
-
 # USA reboot notification and RTC wrapper.
 src/boot/sceSifInitRebootNotify.c  sdk991111 -O2 -G0
 nonmatching/boot/sceScfGetLocalTimefromRTC.c  sdk991111 -O2 -G0
@@ -1910,22 +1864,17 @@ src/levels/24_treehouse/LEVEL_24_159FC8.c  -mno-check-zero-division
 src/levels/01_pokitaru/LEVEL_01_0E87A0.c  -malign-jumps=3
 src/levels/16_multiplayer_01/LEVEL_16_0D7728.c  -malign-jumps=3
 src/levels/16_multiplayer_01/LEVEL_16_17DAC8.c  -malign-jumps=3
-
 src/boot/IsT10K.c    sdk991111 -O2 -G0
-
 src/boot/func_1EA4058.c    sdk991111 -O2 -G0
 src/boot/ps2fioBglock.c    sdk991111sq -O2 -G0
 src/boot/__smakebuf.c    prodg2953 -O2 -G0
 src/boot/func_01ED1D40.c    sdk991111 -O2 -G0
 src/boot/H_slotalloc.c    sdk991111 -O2 -G0
 src/boot/F_iob_lookup.c    sdk991111 -O2 -G0
-
 src/boot/scf_read_system_identifier_01EC5B78.c    sdk991111 -O2 -G0
 src/boot/fs_ensure_ready_01ED4CE0.c    sdk991111 -O2 -G0
-
 src/boot/supplement_crt0.c    sdk991111 -O2 -G0
 src/boot/StartTimerSystemTime.c    sdk991111 -O2 -G0
-
 # Graphics enable setters keep the measured register order around the shared leaf return.
 src/levels/01_pokitaru/LEVEL_01_0A08C8.c -fno-schedule-insns
 src/levels/02_ryllus/LEVEL_02_0A71E0.c -fno-schedule-insns
@@ -1946,17 +1895,12 @@ src/levels/20_multiplayer_lobby/LEVEL_20_07A288.c -fno-schedule-insns
 src/levels/22_skyboard_kalidon/LEVEL_22_08EF48.c -fno-schedule-insns
 src/levels/23_skyboard_challax/LEVEL_23_097610.c -fno-schedule-insns
 src/levels/24_treehouse/LEVEL_24_09A148.c -fno-schedule-insns
-
 # The effect slot update preserves the measured order of its two stride calculations.
 src/levels/16_multiplayer_01/LEVEL_16_159930.c -fno-schedule-insns
-
 src/boot/dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG.c    prodg2953 -O2 -G0
-
 src/boot/copytoflat256format.c    sdk991111loopconstants -O2 -G0
 src/boot/mult64andshift.c    gnu-ee-trial-leaf-multiply-shift -O2 -G0
-
 src/levels/10_quodrona/LEVEL_10_1A6C30.c    -fstrict-aliasing
-
 src/levels/02_ryllus/LEVEL_02_1654C0.c    -fno-expensive-optimizations
 src/levels/07_dreamtime/LEVEL_07_15A788.c    -fno-expensive-optimizations
 src/levels/09_inside_clank/LEVEL_09_14F9C0.c    -fno-expensive-optimizations
@@ -2006,18 +1950,14 @@ src/levels/24_treehouse/LEVEL_24_09A338.c    -fopt-stack
 src/boot/ClankTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0
 src/boot/RatchetShipExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0
 src/boot/SkyboardTransExhaust_RegisterParticleSystem__Fi10DRAW_Layer17DRAW_ColorKeyMode17DRAW_AlphaKeyMode14DRAW_BloomMode14DRAW_BlendMode.c    prodg2953 -O2 -G0
-
 # Arrival mode setter: preserve the retail second scheduling decision.
 src/levels/04_metalis/LEVEL_04_1E7520.c    -fno-schedule-insns2
 src/levels/08_dayni_moon/LEVEL_08_20F0F0.c    -fno-schedule-insns2
-
 # Free-list setup: keep the first scheduler disabled for both local layouts.
 src/levels/shared/LEVEL_01_0F0998.c    -fno-schedule-insns
 src/levels/08_dayni_moon/LEVEL_08_203390.c    -fno-schedule-insns
-
 # ASCII lowercase copy: keep the measured exit scheduling.
 src/levels/shared/FRONTEND_01C9C0.c    -fno-schedule-insns
-
 # Sequence item callback: keep the measured first scheduler setting.
 src/levels/01_pokitaru/LEVEL_01_039AC8.c    -fno-schedule-insns
 src/levels/02_ryllus/LEVEL_02_03E510.c    -fno-schedule-insns
@@ -2038,7 +1978,6 @@ src/levels/20_multiplayer_lobby/LEVEL_20_030220.c    -fno-schedule-insns
 src/levels/22_skyboard_kalidon/LEVEL_22_02FA18.c    -fno-schedule-insns
 src/levels/23_skyboard_challax/LEVEL_23_032FF8.c    -fno-schedule-insns
 src/levels/24_treehouse/LEVEL_24_032BC0.c    -fno-schedule-insns
-
 # Termination relay: the one terminal call uses the existing sibling-call option.
 src/levels/01_pokitaru/LEVEL_01_1EA470.c    -mastra-sibcall
 src/levels/02_ryllus/LEVEL_02_1FF108.c    -mastra-sibcall
@@ -2060,12 +1999,9 @@ src/levels/22_skyboard_kalidon/LEVEL_22_149828.c    -mastra-sibcall
 src/levels/23_skyboard_challax/LEVEL_23_1BD8B0.c    -mastra-sibcall
 src/levels/24_treehouse/LEVEL_24_1BB148.c    -mastra-sibcall
 src/levels/frontend/FRONTEND_0233F0.c    -mastra-sibcall
-
 # Keep the measured exception control flow in these sources.
 src/levels/frontend/FRONTEND_0187E8.c  -fexceptions
 src/levels/frontend/FRONTEND_018CA0.c  -fexceptions
-
-# Keep the measured exception control flow in these sources.
 src/levels/frontend/FRONTEND_0243C8.c  -fexceptions
 src/levels/frontend/FRONTEND_024540.c  -fexceptions
 src/levels/01_pokitaru/LEVEL_01_1EB640.c  -fexceptions
@@ -2124,3 +2060,21 @@ src/levels/01_pokitaru/LEVEL_01_08C320.c  -fexceptions
 src/levels/frontend/FRONTEND_021730.c  -fexceptions -fno-builtin
 src/levels/01_pokitaru/LEVEL_01_0AFC70.c  -fno-gcse -fno-builtin
 src/levels/01_pokitaru/LEVEL_01_0B23A0.c  -fno-schedule-insns -fno-gcse
+src/levels/01_pokitaru/LEVEL_01_1EC1F8.c  -fexceptions
+src/levels/02_ryllus/LEVEL_02_200E90.c  -fexceptions
+src/levels/03_kalidon/LEVEL_03_204888.c  -fexceptions
+src/levels/04_metalis/LEVEL_04_2053B8.c  -fexceptions
+src/levels/05_medical_outpost/LEVEL_05_1DB5F0.c  -fexceptions
+src/levels/06_challax/LEVEL_06_1DB140.c  -fexceptions
+src/levels/07_dreamtime/LEVEL_07_200570.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_234D80.c  -fexceptions
+src/levels/09_inside_clank/LEVEL_09_1D6060.c  -fexceptions
+src/levels/10_quodrona/LEVEL_10_1F5250.c  -fexceptions
+src/levels/16_multiplayer_01/LEVEL_16_197C98.c  -fexceptions
+src/levels/17_multiplayer_02/LEVEL_17_18B2E0.c  -fexceptions
+src/levels/18_multiplayer_03/LEVEL_18_199138.c  -fexceptions
+src/levels/19_multiplayer_04/LEVEL_19_198E60.c  -fexceptions
+src/levels/20_multiplayer_lobby/LEVEL_20_0FA3C8.c  -fexceptions
+src/levels/22_skyboard_kalidon/LEVEL_22_14B5B0.c  -fexceptions
+src/levels/23_skyboard_challax/LEVEL_23_1BF638.c  -fexceptions
+src/levels/24_treehouse/LEVEL_24_1BCED0.c  -fexceptions

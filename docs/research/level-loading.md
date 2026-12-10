@@ -40,7 +40,7 @@ no C owner.
    result to EE memory before continuing past its constructor. Keep both
    outputs under ignored local storage.
 
-Three modules have this pre-constructor, byte-for-byte memory comparison.
+Four modules have this pre-constructor, byte-for-byte memory comparison.
 The synthetic relocation sweep covers all 21 USA modules. Constructor effects,
 later gameplay behavior and Europe need their own observations. Some named
 imports need boot or module symbols that are available only in the relevant
@@ -80,3 +80,11 @@ on the beach and the HUD showed 59/60 ammo. The exact first responsive
 frame was not measured. The Memory Card was busy at the relocation
 checkpoint, so PCSX2 declined the save state and this run did not repeat
 the earlier byte-for-byte memory comparison.
+
+For a new-game capture, disable both emulated memory card slots before
+booting the USA disc. Open the EE debugger and confirm the execution
+breakpoint at `0x01E9BBA4` is enabled. Save an emulator state while paused
+at each intended load, then resume execution. The 9 December run captured
+the frontend, Pokitaru and Ryllus in separate states before their
+constructors. All three [full memory comparisons](../build/relocated-image.md#what-was-verified)
+were exact.
