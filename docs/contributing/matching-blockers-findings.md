@@ -231,13 +231,11 @@ the unchanged level gate on unpinned local tools.
   exactly in local pinned replay. Where the tested value is used later,
   clearing another dead local has the same effect. The proposal,
   [#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481), was closed
-  without merge on 11 December 2026, and the merge commits of #486 and #490
-  record no reason. The dead statement exists only to steer code generation
-  (working rule 6), and #481 also added a per-file `-fno-gcse` entry for
-  `LEVEL_02_1B6E58` and `LEVEL_02_1B7200` without a recorded measured cause
-  (working rule 3). The three bodies stay retained near misses without
-  credit. Reopen with a form that has its own justification in the observed
-  behaviour, or after the maintainer classifies the dead-statement form. A
+  without merge on 11 December 2026 by maintainer decision: the dead
+  statement changes nothing at run time and only steers GCC's jump passes,
+  which working rule 6 excludes. The three bodies stay retained near misses
+  without credit under blocker 10. Reopen with a source form that keeps the
+  real branch without a dead statement. A
   one-pass `for` loop also keeps the branch but adds an eight-byte loop
   alignment. Two separate calls are merged by cross-jumping but leave the
   argument moves in the wrong order. In `LEVEL_02_1CE3C0` the dead statement

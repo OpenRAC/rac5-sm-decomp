@@ -196,9 +196,9 @@ real branch instead, the forms tried so far are not accepted. A dead
 statement in the `if` body, such as clearing the tested value, linked
 `LEVEL_02_1B4A28`, `LEVEL_02_1B6E58` and `LEVEL_02_1B7200` exactly, but
 [#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481) was closed
-without merge on 11 December 2026. The three bodies stay retained near
-misses. Do not reuse the dead-statement form without maintainer
-classification.
+without merge on 11 December 2026: working rule 6 excludes a statement
+added only to steer the jump passes. The three bodies stay retained near
+misses until a source form keeps the branch without a dead statement.
 [Measurements](matching-blockers-findings.md#blocker-10)
 
 ### Blocker 11
