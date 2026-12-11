@@ -6592,3 +6592,38 @@ witness is the same body as the accepted
 [`LEVEL_01_131E80`](../../src/levels/01_pokitaru/LEVEL_01_131E80.c). Placing
 that one source at the other twenty copies needs controls for its two table
 globals, which no accepted body references.
+
+### USA level frontier bodies without a previous attempt (11 December 2026)
+
+Taken from `tools/level_call_frontier.py` on master `c0d67ebf7`, keeping
+only bodies with no earlier recorded attempt; local unpinned tools:
+
+- [`LEVEL_17.REL:0x15B820`](../../src/levels/shared/LEVEL_17_15B820.c),
+  212 bytes, is exact under the pinned compiler and placed at LEVEL_17 and
+  LEVEL_19. Retail reloads the timer after storing the zero bound of the
+  clamp; that happens only when the countdown goes through a local
+  `float *`, not through a member access. The same body at
+  `LEVEL_18.REL:0x167E90` is not placed: the accepted idle-state callee
+  there (`LEVEL_18_168EA8`) is written with other data names than its
+  LEVEL_17 control, and LEVEL_18 has no other accepted caller to serve as a
+  call control. Reconciling the two callee sources would make it placeable.
+- [`LEVEL_06.REL:0x17E108`](../../src/levels/06_challax/LEVEL_06_17E108.c),
+  216 bytes, a single placement without calls, is exact under the pinned
+  compiler once a dead entry is cleared and fails the call before a live
+  one is stored.
+- [`LEVEL_17.REL:0x11C7D8`](../../nonmatching/levels/LEVEL_17_11C7D8.c),
+  276 bytes: with `r5900-mfc1` (no nop after `mfc1`) and an unsigned loop
+  index, 47 of 69 words; only the fade floor differs. Retail compares the
+  decremented value with a zero kept in a register from before the loop.
+  A conditional expression produces that register but then a conditional
+  move; plain and boolean forms test the sign directly.
+- [`LEVEL_17.REL:0x153070`](../../nonmatching/levels/LEVEL_17_153070.c),
+  400 bytes, reuses the key-search helper of the accepted `LEVEL_17_150C60`
+  four times (14 of 100 words). Retail enters the publishing code straight
+  from the first three loops and copies through a return register only in
+  the fourth; no helper form tried reproduces that mixture.
+- Three short frontier rows are tails of the preceding function, not
+  functions: `LEVEL_01.REL:0x0A79BC` (16 bytes), `LEVEL_01.REL:0x1847A8`
+  (36 bytes) and `LEVEL_04.REL:0x1C621C` (36 bytes). Each continues its
+  predecessor without a prologue. Merge them with that body before any
+  attempt.
