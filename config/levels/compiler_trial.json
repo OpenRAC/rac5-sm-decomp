@@ -825,6 +825,7 @@
         "src/levels/19_multiplayer_04/LEVEL_19_039E20.c",
         "src/levels/20_multiplayer_lobby/LEVEL_20_034CB0.c",
         "src/levels/shared/FRONTEND_00FC88.c",
+        "src/levels/shared/LEVEL_01_18D3A8.c",
         "src/levels/04_metalis/LEVEL_04_1F4D40.c",
         "src/levels/08_dayni_moon/LEVEL_08_220348.c",
         "src/levels/02_ryllus/LEVEL_02_1D6300.c",
