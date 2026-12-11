@@ -6740,11 +6740,15 @@ same day:
   [`LEVEL_01_123560`](../../nonmatching/levels/LEVEL_01_123560.c) are
   [blocker 09](matching-blockers.md#blocker-09) mixed-padding cases.
 
-Placement follow-up on the same day: the LEVEL_01 copies of
-`LEVEL_01_15F9B0` stay unplaced even with anchored rows, because the body
-addresses `D_00393C08` both at its base and at its slot array (+0x34), so
-its HI16/LO16 words carry two different addresses for one symbol, and
-`apply_local_data` compares each word with a single target. The level
+Placement follow-up on the same day: the 13 other USA copies of
+`LEVEL_01_15F9B0` are placed. The body addresses `D_00393C08` both at its
+base and at its slot array (+0x34). The object is REL, so that offset sits
+in the instruction immediates, and `apply_local_data` used to compare each
+retail HI16/LO16 word with the bare target, which no data row could
+satisfy. The check now adds the offset read from the compiled instruction;
+the two id tables bind through anchored rows. The targeted gate with all
+120 caller and control sources reports 152 placements and 21/21 complete
+modules exact. The level
 copies of `FRONTEND_021D18` are blocked earlier, at two callees
 (`func_008AC0` and `func_0214B8`) whose accepted level sources have other
 control signatures than the FRONTEND ones.
