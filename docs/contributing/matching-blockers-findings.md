@@ -6671,8 +6671,10 @@ measured the same day:
   (428 bytes) on the pinned compiler; and
   [`LEVEL_15.REL:0x0F6D20`](../../src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c)
   (364 bytes) on the pinned compiler with `-malign-jumps=3`. The LEVEL_21
-  copies of the two LEVEL_15 bodies, at the same offsets, wait for data
-  controls.
+  copies of the two LEVEL_15 bodies, at the same offsets, are placed with
+  anchored data rows: each unbound symbol sits at the same displacement
+  from a symbol referenced by an accepted source placed once in each of
+  LEVEL_15 and LEVEL_21.
 - A nop before a call after a barrier is an 8-byte label alignment. On the
   pinned compiler it comes from `-malign-jumps=3`, or from the loop-begin
   note of a non-empty `do { ... } while (0)` statement group, which aligns
@@ -6737,3 +6739,12 @@ same day:
   [`LEVEL_01_11F078`](../../nonmatching/levels/LEVEL_01_11F078.c) and
   [`LEVEL_01_123560`](../../nonmatching/levels/LEVEL_01_123560.c) are
   [blocker 09](matching-blockers.md#blocker-09) mixed-padding cases.
+
+Placement follow-up on the same day: the LEVEL_01 copies of
+`LEVEL_01_15F9B0` stay unplaced even with anchored rows, because the body
+addresses `D_00393C08` both at its base and at its slot array (+0x34), so
+its HI16/LO16 words carry two different addresses for one symbol, and
+`apply_local_data` compares each word with a single target. The level
+copies of `FRONTEND_021D18` are blocked earlier, at two callees
+(`func_008AC0` and `func_0214B8`) whose accepted level sources have other
+control signatures than the FRONTEND ones.
