@@ -6513,3 +6513,20 @@ These measurements compile one source in isolation and compare it with the retai
 - `MCPTRANS_UpdateStarStreaks` (0x01E6A1E0, 272 bytes) reaches the size with `ps2eeas` and 64 of 68 words; the 0.698 constant and the x component take each other's float registers. In the allocator both live three instructions with two references, and the constant wins the tie because it is created first.
 - `dlib_displist_add_call` (0x01E93E78, 72 bytes) builds a 128-bit tag in registers with 64-bit shifts and ors and stores it with one `sq`. Every available `cc1` rejects the TImode operations needed to express that in C ("unsupported wide integer operation").
 - `MCPFONT_DrawTextureSimpleArea` (0x01E676A8, 248 bytes) saves nine registers with `sq`; the pinned route uses `sd`, and `sdk991111sq` emits `sq` with a different slot order and allocation (25 of 62 words).
+
+### USA BOOT `ddct` checked in a complete replay (11 December 2026)
+
+The retained [`ddct`](../../nonmatching/boot/ddct.c) source (0x01EB5A78,
+588 bytes including the return delay slot) compiles to the exact body with
+the rebuilt default GNU EE, `-O2 -G0` and the GNU assembler, with no
+per-source flag. The four-byte word that follows is zero alignment before
+the first helper at 0x01EB5CC8; no other replacement owns that interval.
+Reusing one edge value in both directions of the transform gives the forward
+butterfly's register allocation and schedule.
+
+An SN link of this object alone, on master `c0d67ebf7`, reproduces boot
+`.text` (498,900 bytes), the file-backed load (809,872 bytes) and the complete
+856,120-byte USA BOOT ELF. The linked ELF has a global `ddct` function symbol
+at its address and size. The replay used local compiler builds
+(`qualifying_tools=false`), so the body stays provisional and earns no C
+credit until the pinned-tool gate qualifies it.
