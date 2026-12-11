@@ -14,21 +14,21 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 1,173 compiler-produced C objects. Its verified
-catalogue records 1,173 bodies (178,836 compiled bytes plus 2,208 zero alignment
-bytes). Of these, 1,157 reviewed placements supply 173,256 accepted C bytes.
+The current campaign contains 1,178 compiler-produced C objects. Its verified
+catalogue records 1,178 bodies (179,128 compiled bytes plus 2,228 zero alignment
+bytes). Of these, 1,162 reviewed placements supply 173,548 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
 [`config/cflags.txt`](../../config/cflags.txt) and applied by the gate; the profile
-keeps its global flags. Another pinned compiler handles 371 objects: 108 use
+keeps its global flags. Another pinned compiler handles 401 objects: 114 use
 SN ProDG 3.01 `ee-gcc2953` ([route P](../compiler/compiler-status.md#a-second-pinned-compiler-route-p)),
-211 use Sony SDK `2.9-ee-991111` ([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)),
-10 use its division-padding profile, 20 use the pre-patch GNU trial profile,
-three use the SDK synchronization profile and 5 use the SDK quadword profile.
-Ten provisional witnesses use the GNU division-padding level profiles: eight use
-`gnu-ee-trial-divpad` and two use `gnu-ee-trial-divpad-blockmove`.
-Another pinned assembler handles 131 objects.
+224 use Sony SDK `2.9-ee-991111` ([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)),
+11 use its division-padding profile, six its quadword profile, three its
+synchronization profile and one its loop-constants profile. Of the GNU trial
+profiles, 24 objects use the pre-patch profile, ten `gnu-ee-trial-divpad`, two
+`gnu-ee-trial-divpad-blockmove`, five `gnu-ee-trial-debug-break` and one
+`gnu-ee-trial-leaf-multiply-shift`. Another pinned assembler handles 136 objects.
 
 Both original and preprocessed C inputs must pass `tools/c_source_policy.py`:
 no instruction assembly, fixed registers or raw instruction words. The standalone
@@ -65,8 +65,10 @@ python3 tools/boot_trial_gate.py baserom/SCUS_976.15 \
 the `gnu-ee-trial` `cc1` and the four SDK compilers from public sources; [getting the
 tools](../contributing/toolchain.md) also says what the `gnu-ee-trial` stage
 directory holds. A rebuilt binary has another SHA-256 than its pin (only `span5`
-and `span5b` match, on the host that built their pins): add `--unpinned-tools`,
-and the gate records each differing compiler or per-source assembler instead of
+and `span5b` match, on the host that built their pins, and the
+`gnu-ee-trial-debug-break` `cc1` built in the script's default work directory):
+add `--unpinned-tools`, and the gate records each differing compiler or per-source
+assembler instead of
 refusing it, still requires every object hash below, and reports
 `"qualifying_tools": false`. Such a run checks a change; the maintainer's run with
 the pinned tools qualifies it.
@@ -114,7 +116,7 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 1157` and `counted_bytes: 173256`.
+`whole_elf_exact: true`, `counted_matches: 1162` and `counted_bytes: 173548`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,

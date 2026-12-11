@@ -299,7 +299,12 @@
     "src/boot/SND_IsAllAtracPaused__Fv.c",
     "src/boot/SND_IsLooping__FPC9GDE_Sound.c",
     "src/boot/SND_IsPlaying__FPC14SND_Positional.c",
+    "src/boot/SND_LevelInit__Fv.c",
+    "src/boot/SND_LevelShutdown__Fv.c",
+    "src/boot/SND_LevelUpdate__FPC7MATRIX4T0.c",
     "src/boot/SND_LockPositionalArray__Fv.c",
+    "src/boot/SND_MCPShutdown__Fv.c",
+    "src/boot/SND_MCPUpdate__FPC7MATRIX4T0.c",
     "src/boot/SND_PauseAndSyncATRAC__Fi.c",
     "src/boot/SND_PauseAtracResetLockId__Fv.c",
     "src/boot/SND_PausePositionalSound__FP14SND_Positionalb.c",
@@ -2572,6 +2577,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-debug-break": {
+      "id": "rac5-boot-resumable-debug-break",
+      "provenance": "The pinned GNU EE compiler with 0056-rac5-resumable-debug-break.patch. Adds __builtin_rac5_debug_break, which emits break 1 and its following nop as one volatile two-word instruction, so the break never fills a branch delay slot. Sources that do not call the builtin compile unchanged. Rebuilt twice with identical cc1 in the established 32-bit Linux GCC 3.3.5 environment; not yet qualified.",
+      "status": "measured and selected for five USA boot sound bodies with a resumable debug break",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0056-rac5-resumable-debug-break.patch",
+        "sha256_lf": "0bf34c4610cff1f4ef0007a2589ea92ee3a5a0cc02046ffc5d13f082e56d795a"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "9ca79d3eb5941bd0b50a7c353e85863f0eef9ded6473b767253e743e6f755300"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
@@ -2792,5 +2822,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1173
+  "expected_objects": 1178
 }

@@ -1,0 +1,56 @@
+--- a/gcc/tree.h
++++ b/gcc/tree.h
+@@ -128,6 +128,7 @@
+   /* END CYGNUS LOCAL -- branch prediction */
+ 
+   /* Upper bound on non-language-specific builtins. */
++  BUILT_IN_RAC5_DEBUG_BREAK,
+   END_BUILTINS
+ };
+ 
+--- a/gcc/c-decl.c
++++ b/gcc/c-decl.c
+@@ -3546,6 +3546,10 @@
+ 		    build_function_type (void_type_node, endlink),
+ 		    BUILT_IN_TRAP, NULL_PTR);
+ 
++  builtin_function ("__builtin_rac5_debug_break",
++                    build_function_type (void_type_node, endlink),
++                    BUILT_IN_RAC5_DEBUG_BREAK, NULL_PTR);
++
+   /* In an ANSI C program, it is okay to supply built-in meanings
+      for these functions, since applications cannot validly use them
+      with any other meaning.
+--- a/gcc/expr.c
++++ b/gcc/expr.c
+@@ -9728,6 +9728,13 @@
+ 	  return const0_rtx;
+ 	}
+ 
++    case BUILT_IN_RAC5_DEBUG_BREAK:
++      if (HAVE_rac5_debug_break)
++        emit_insn (gen_rac5_debug_break ());
++      else
++        error ("__builtin_rac5_debug_break requires R5900");
++      return const0_rtx;
++
+     case BUILT_IN_TRAP:
+ #ifdef HAVE_trap
+       if (HAVE_trap)
+--- a/gcc/config/mips/mips.md
++++ b/gcc/config/mips/mips.md
+@@ -10240,6 +10240,14 @@
+ ;; profiling call to mcount can use various registers that aren't
+ ;; saved or used to pass arguments.
+ 
++(define_insn "rac5_debug_break"
++  [(unspec_volatile [(const_int 0)] 19)]
++  "TARGET_MIPS5900"
++  "break 1\;nop"
++  [(set_attr "type" "unknown")
++   (set_attr "mode" "none")
++   (set_attr "length" "2")])
++
+ (define_insn "blockage"
+   [(unspec_volatile [(const_int 0)] 0)]
+   ""

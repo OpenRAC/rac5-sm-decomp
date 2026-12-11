@@ -163,9 +163,11 @@ evidence. Qualification and promotion require the configured gate.
   `SND_LevelUpdate` (56 each), with Ps2EeAs supplying the trailing alignment
   word. With GNU `as` the bodies match and only that word is missing. The
   sources pass the C source policy, and 297 accepted BOOT sources emit
-  identical assembly with the pinned and prototype compilers. The builtin
-  route is proposed in [#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)
-  and needs review before any qualification.
+  identical assembly with the pinned and prototype compilers. The
+  maintainer accepted the builtin route on 11 December 2026
+  ([#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)): the five
+  sources moved to `src/boot/` under `gnu-ee-trial-debug-break` with
+  Ps2EeAs, and the complete boot gate links them exactly.
 
 ## USA level near-miss source shapes (9–10 December 2026)
 
@@ -1711,6 +1713,19 @@ no instruction was emitted. The pinned `sdk991111` compiler and a local rebuild
 of the pinned chain (not hash-identical to its pins) gave the same diagnostic
 on the same three-line source. This rules out that builtin on these routes, not
 every possible source form. The five complete bodies were not retried.
+
+On 11 December 2026 the maintainer accepted a compiler builtin for this trap,
+as on 18 October 2026 for the `__builtin_rac5_sync` barrier of `sdk991111sync`.
+The pinned `gnu-ee-trial-debug-break` compiler is the pinned GNU EE chain plus
+`tools/compiler/patches/0056-rac5-resumable-debug-break.patch`, which adds
+`__builtin_rac5_debug_break`: one volatile two-word instruction, `break 1`
+and its `nop`, that keeps the fall-through. A rebuild from public sources
+with `tools/compiler/build_gnu_ee.sh` in its default work directory
+reproduces the pinned `cc1` hash; the same build in another work directory
+gave a different `cc1` hash, so the binary depends on that path. With
+Ps2EeAs supplying the alignment word, the five sources link exactly in the
+complete boot gate and are accepted boot C
+([#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)).
 
 ### Blocker 17
 

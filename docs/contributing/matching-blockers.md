@@ -259,12 +259,14 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
 
 **Partial — separate code-generation limitations.**
 
-- **Sound-state traps.** A dedicated GNU EE builtin that emits `break 1` and
-  its following `nop` as one two-word instruction, and keeps the
-  fall-through into the next call, reproduces all five retail bodies. The
-  route is proposed in [#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)
-  and needs review and qualification. The measured `__builtin_trap` routes
-  reject that builtin, and its GCC expansion does not return.
+- **Sound-state traps.** Resolved on 11 December 2026. The pinned
+  `gnu-ee-trial-debug-break` compiler adds `__builtin_rac5_debug_break`,
+  which emits `break 1` and its following `nop` as one two-word
+  instruction and keeps the fall-through into the next call. With
+  Ps2EeAs it reproduces all five retail bodies, now accepted boot C
+  ([#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)). The measured
+  `__builtin_trap` routes reject that builtin, and its GCC expansion does
+  not return.
 - **Zero quadword stores.** Disabling the GNU EE trial's post-reload TI-zero
   fold restores the retail `por` and the 308-byte extent of
   `SYSTEM_UploadMatrix`. With one display-list pointer per packet, the body
