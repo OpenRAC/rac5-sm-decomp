@@ -6627,3 +6627,28 @@ only bodies with no earlier recorded attempt; local unpinned tools:
   (36 bytes) and `LEVEL_04.REL:0x1C621C` (36 bytes). Each continues its
   predecessor without a prologue. Merge them with that body before any
   attempt.
+- [`LEVEL_01.REL:0x15F9B0`](../../src/levels/01_pokitaru/LEVEL_01_15F9B0.c),
+  408 bytes, is exact under the pinned compiler at its LEVEL_01 placement.
+  Three source facts decide it. The 20-entry id table is `const`; without it,
+  the first entry is no longer kept loaded across the item loop (42 of 102
+  words). The id is read into a local before the search. The 20 slots are a
+  field at +0x34 of the group passed to the last call. Its 13 other USA
+  copies wait for data controls: no accepted body in those modules
+  references the id tables or the group. Placing the copies of the
+  neighbouring `LEVEL_01_15F8D0`, `15F910` and `15F940`, which use the group,
+  would supply one of them.
+- [`LEVEL_01.REL:0x039B58`](../../nonmatching/levels/LEVEL_01_039B58.c),
+  376 bytes: control flow and calls match, but retail keeps three induction
+  pointers to the same matrix block where ee-gcc combines them, so the frame
+  and every saved register differ.
+- [`LEVEL_01.REL:0x108B78`](../../nonmatching/levels/LEVEL_01_108B78.c),
+  440 bytes, is another [blocker 09](matching-blockers.md#blocker-09)
+  mixed-padding case: two nops before the inline square root and the first
+  reciprocal, none before the step division (84 of 110 words on
+  `gnu-ee-trial-divpad` with `r5900-mfc1`).
+- [`LEVEL_01.REL:0x1D7958`](../../nonmatching/levels/LEVEL_01_1D7958.c),
+  472 bytes, 16 of 118 words: the loop constants and store schedule differ.
+- `FRONTEND.REL:0x006748` is original assembly already classified in
+  `config/handwritten_asm.tsv` (the level copy of `customGsSyncPath`, VU0
+  macro instructions); `tools/level_call_frontier.py` marks such rows `asm`
+  in its screen column. Filter on that column before choosing C work.
