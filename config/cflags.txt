@@ -1900,6 +1900,11 @@ src/levels/16_multiplayer_01/LEVEL_16_159930.c -fno-schedule-insns
 src/boot/dlib_displist_cnt_giftag_begin__FP13DLIB_DISPLISTG11DLIB_GIFTAG.c    prodg2953 -O2 -G0
 src/boot/copytoflat256format.c    sdk991111loopconstants -O2 -G0
 src/boot/mult64andshift.c    gnu-ee-trial-leaf-multiply-shift -O2 -G0
+src/boot/SND_LevelInit__Fv.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
+src/boot/SND_MCPShutdown__Fv.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
+src/boot/SND_LevelShutdown__Fv.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
+src/boot/SND_MCPUpdate__FPC7MATRIX4T0.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
+src/boot/SND_LevelUpdate__FPC7MATRIX4T0.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
 src/levels/10_quodrona/LEVEL_10_1A6C30.c    -fstrict-aliasing
 src/levels/02_ryllus/LEVEL_02_1654C0.c    -fno-expensive-optimizations
 src/levels/07_dreamtime/LEVEL_07_15A788.c    -fno-expensive-optimizations

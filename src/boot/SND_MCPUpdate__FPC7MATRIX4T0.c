@@ -1,6 +1,5 @@
 /* USA boot 0x01E91370. Update sound for the memory-card screen, breaking first if a level owns the sound system.
- * gnu-ee-trial-debug-break with Ps2EeAs. 56/56 linked bytes in a local trial; GNU as leaves out only the trailing alignment word.
- * The resumable `break 1` and its following `nop` need __builtin_rac5_debug_break from tools/compiler/patches/0056-rac5-resumable-debug-break.patch; the pinned compiler has no such builtin. Retained until that compiler route is reviewed and qualified.
+ * gnu-ee-trial-debug-break with Ps2EeAs: all 56 bytes are exact in the complete boot gate; GNU as leaves out only the trailing alignment word. The resumable `break 1` and its following `nop` come from __builtin_rac5_debug_break (tools/compiler/patches/0056-rac5-resumable-debug-break.patch); the pinned compiler has no such builtin.
  */
 typedef struct { int state; } SoundCtrl;
 extern SoundCtrl g_SoundCtrl;

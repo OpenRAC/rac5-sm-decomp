@@ -299,7 +299,12 @@
     "src/boot/SND_IsAllAtracPaused__Fv.c",
     "src/boot/SND_IsLooping__FPC9GDE_Sound.c",
     "src/boot/SND_IsPlaying__FPC14SND_Positional.c",
+    "src/boot/SND_LevelInit__Fv.c",
+    "src/boot/SND_LevelShutdown__Fv.c",
+    "src/boot/SND_LevelUpdate__FPC7MATRIX4T0.c",
     "src/boot/SND_LockPositionalArray__Fv.c",
+    "src/boot/SND_MCPShutdown__Fv.c",
+    "src/boot/SND_MCPUpdate__FPC7MATRIX4T0.c",
     "src/boot/SND_PauseAndSyncATRAC__Fi.c",
     "src/boot/SND_PauseAtracResetLockId__Fv.c",
     "src/boot/SND_PausePositionalSound__FP14SND_Positionalb.c",
@@ -2576,7 +2581,7 @@
     "gnu-ee-trial-debug-break": {
       "id": "rac5-boot-resumable-debug-break",
       "provenance": "The pinned GNU EE compiler with 0056-rac5-resumable-debug-break.patch. Adds __builtin_rac5_debug_break, which emits break 1 and its following nop as one volatile two-word instruction, so the break never fills a branch delay slot. Sources that do not call the builtin compile unchanged. Rebuilt twice with identical cc1 in the established 32-bit Linux GCC 3.3.5 environment; not yet qualified.",
-      "status": "proposed; not used by any accepted source",
+      "status": "measured and selected for five USA boot sound bodies with a resumable debug break",
       "host": "linux",
       "patch": {
         "path": "tools/compiler/patches/0056-rac5-resumable-debug-break.patch",
@@ -2817,5 +2822,5 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1173
+  "expected_objects": 1178
 }
