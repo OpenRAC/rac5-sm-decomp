@@ -1,7 +1,7 @@
 /* USA boot sceDclose (356 body bytes).
- * Isolated sdk991111 link gives 356 bytes and 4 differing words.
- * The first differing word starts at byte 308.
- * Recover the signed result clamp while preserving the established file-I/O call ABI.
+ * Measured 10 December 2026: all 356 body bytes are exact after an isolated
+ * SN link under sdk991111 -O2 -G0 with the GNU assembler. A negative result
+ * is returned as is, otherwise zero. Rebuilt tools; unaccepted witness.
  */
 struct FsIob {
     int fd;
@@ -81,8 +81,7 @@ int sceDclose(int fd)
     }
     WaitSema(sema);
     DeleteSema(sema);
-    queued = result;
-    if (queued > -1)
-        queued = 0;
-    return queued;
+    if (result < 0)
+        return result;
+    return 0;
 }

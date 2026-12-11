@@ -1,0 +1,68 @@
+/* LEVEL_18:0x09B8B0 -- copy of the FRONTEND source at 0x00FAC0, with this module's local names. */
+extern unsigned char D_001AB236;
+
+int *func_00FAC0(int *src, int *o0, int *o1, int *o2, int *o3, float t)
+{
+    int *p;
+    int *start;
+    unsigned int h, w1, w2, hi;
+    unsigned int y0, y1, y2, y3;
+    int a, b, c, d;
+    int r0, r1, r2, r3;
+    int m;
+    int i;
+
+    p = src + 1;
+    if (D_001AB236 == 0)
+        p = src;
+    start = p;
+    h = ((unsigned short *)p)[1];
+    y0 = h & 0xFFF;
+    if (h & 0x800)
+        a = y0 | 0xFFFFF000;
+    else
+        a = y0;
+    r0 = a;
+    w1 = *p++;
+    y1 = w1 & 0xFFF;
+    if (w1 & 0x800)
+        b = y1 | 0xFFFFF000;
+    else
+        b = y1;
+    r1 = b;
+    hi = *(unsigned int *)p >> 16;
+    y2 = hi & 0xFFF;
+    if (hi & 0x800)
+        c = y2 | 0xFFFFF000;
+    else
+        c = y2;
+    r2 = c;
+    w2 = *p++;
+    y3 = w2 & 0xFFF;
+    if (w2 & 0x800)
+        d = y3 | 0xFFFFF000;
+    else
+        d = y3;
+    r3 = d;
+    if (*(unsigned int *)start & 0x10000000) {
+        if (t == 0.0f)
+            m = 0;
+        else if (t == 1.0f)
+            m = 0x800;
+        else if (t == 0.0f)
+            m = 0;
+        else {
+            i = (int)t;
+            m = ((int)((t - (float)i) * 2047.0f)) | (i << 11);
+        }
+        r0 = (((*p++ - a) * m) >> 11) + a;
+        r1 = (((*p++ - b) * m) >> 11) + b;
+        r2 = (((*p++ - c) * m) >> 11) + c;
+        r3 = (((*p++ - d) * m) >> 11) + d;
+    }
+    *o0 = r0;
+    *o1 = r1;
+    *o2 = r2;
+    *o3 = r3;
+    return p;
+}

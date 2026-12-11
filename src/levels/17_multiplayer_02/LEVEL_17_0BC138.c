@@ -1,0 +1,34 @@
+/* LEVEL_17:0x0BC138 -- copy of the LEVEL_01_0CD4F8.c source, with this module's local names: colour the seven entries of the item set: the selected item, the usable ones and the rest. */
+struct Item {
+    unsigned char prefix[0xC];
+    unsigned char code;
+    unsigned char rest[3];
+};
+
+extern int D_0026B498[];
+extern struct Item D_001BC550[];
+
+extern int func_0A89C8(int *, unsigned int);
+extern unsigned int func_024828(int, int);
+extern unsigned int func_0248D0(int, unsigned int);
+extern int func_0A7DD0(int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+
+void func_0CD4F8(void)
+{
+    unsigned int i;
+    int *set = D_0026B498;
+
+    for (i = 0; i < 7; ++i) {
+        int entry = func_0A89C8(set, i);
+        if (entry != 0) {
+            struct Item *item = &D_001BC550[*(int *)(entry + 0xd0)];
+            if (func_024828(0x9b, 0xff) == item->code) {
+                func_0A7DD0(set, i, 0xff0080ffU, 0xff0080ffU, 0xff808080U, 0);
+            } else if (func_0248D0(0x9a, item->code)) {
+                func_0A7DD0(set, i, 0xffffffffU, 0xffffffffU, 0xff808080U, 0);
+            } else {
+                func_0A7DD0(set, i, 0xff808080U, 0xff808080U, 0xff808080U, 0);
+            }
+        }
+    }
+}

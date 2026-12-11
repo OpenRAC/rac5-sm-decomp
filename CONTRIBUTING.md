@@ -10,7 +10,7 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    [docs/build/building.md](docs/build/building.md)). The pinned USA input and the SNR2 and
    boot metadata are verified: **1,157** narrowly accepted boot placements
    (173,256 bytes), one 476-byte frontend function, two shared level
-   functions and, counted separately, 86,409 accepted level-body placements.
+   functions and, counted separately, 87,585 accepted level-body placements.
    The level compiler profiles, the complete function catalogue and
    the game-wide progress build remain open.
 2. **Choose a scope.** Check the open issues and pull requests, and keep one
@@ -30,9 +30,12 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    generated tables or progress claims. After a regenerated snapshot,
    `python tools/check_doc_figures.py --write` carries the new totals into the
    documents that restate them.
-5. **Open a pull request.** Branch from `master` of your fork, keep the
-   change focused, use short commits, and include your input version,
-   evidence, commands, results and remaining limitations in the description.
+5. **Open a pull request.** Branch from `master` of your fork, use short,
+   focused commits, and include your input version, evidence, commands,
+   results and remaining limitations in the description. Keep **one open
+   pull request** at a time: while it is open, push further work to its
+   branch as new commits instead of opening another
+   ([rule](AGENTS.md#one-open-pull-request-per-contributor)).
    **The maintainer merges accepted PRs manually.**
 
 For a game-derived finding, verify your own lawful USA disc against
@@ -90,6 +93,36 @@ multiplicity. Review function bounds, prior attempts in `nonmatching/` and the
 
 Use `--named` to require a symbol lead, `--json` for machine-readable output, or
 `--check-status progress/status.json` to check the totals against the snapshot.
+
+## Start from the call-graph frontier
+
+A body whose local callees are all accepted C is easier to match: the callees'
+accepted sources give its call contracts, including the return types that
+decide `v0`/`v1` use after a call. This report needs your pinned disc:
+
+```sh
+python tools/level_call_frontier.py PINNED_ISO --max-size 600 --min-placements 10
+```
+
+It lists one placement per unmatched masked body, with the number of
+placements that share it, and writes the full table with each callee's accepted
+source to `build/level-call-frontier.tsv`. It screens out two kinds of entries
+before they cost an attempt:
+
+- `tail`: the body restores the stack before allocating it. A data pointer,
+  such as an exception table entry, points into the end of another function;
+  this is not a function start, although the candidate inventory lists it as
+  `pointer_only`.
+- blocker signatures: VU0 coprocessor words, callee-saved quadword stores to
+  the stack ([blocker 03](docs/contributing/matching-blockers.md#blocker-03)),
+  a `por` zero feeding a quadword store ([blocker 16](docs/contributing/matching-blockers.md#blocker-16)),
+  and bodies classified in `config/handwritten_asm.tsv`.
+
+Add `--all` to see the screened bodies. Short leaf entries can still be the
+shared tail of a `switch` whose cases branch into them; check the code before
+them. The report does not know about open pull requests, so check those and
+[issue #99](https://github.com/OpenRAC/rac5-sm-decomp/issues/99) before
+starting. Matching one body of the frontier can move its callers onto it.
 
 ## Preserve measured properties during corrections
 
