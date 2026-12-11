@@ -1,11 +1,3 @@
-/*
- * USA FRONTEND.REL:0x0022C0, 660 bytes. A targeted local link reproduced
- * 660/660 body bytes and the 84-byte jump table at 0x106C00 with pinned and
- * the GNU EE assembler at -O2 -G0.
- * The focused replay reproduced all 21 USA modules with unpinned tools. No
- * matching credit. Reopen for pinned qualification and review of applicable
- * placements.
- */
 /* FRONTEND:0x0022C0, 660 bytes. Scans a list of option strings: each dash option sets a flag bit or a pending mode, and the following argument supplies the value. */
 extern void func_002CF0(int);
 extern void func_002CD8(int);
