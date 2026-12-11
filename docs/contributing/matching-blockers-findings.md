@@ -6652,3 +6652,55 @@ only bodies with no earlier recorded attempt; local unpinned tools:
   `config/handwritten_asm.tsv` (the level copy of `customGsSyncPath`, VU0
   macro instructions); `tools/level_call_frontier.py` marks such rows `asm`
   in its screen column. Filter on that column before choosing C work.
+
+A second set of twelve frontier bodies without a previous attempt was
+measured the same day:
+
+- Exact and accepted at their single reference placement:
+  [`LEVEL_15.REL:0x109AA8`](../../src/levels/15_giant_clank_metalis/LEVEL_15_109AA8.c)
+  (368 bytes) and
+  [`LEVEL_03.REL:0x19C9F8`](../../src/levels/03_kalidon/LEVEL_03_19C9F8.c)
+  (308 bytes) on `gnu-ee-trial`;
+  [`LEVEL_02.REL:0x0F0B70`](../../src/levels/02_ryllus/LEVEL_02_0F0B70.c)
+  (380 bytes),
+  [`LEVEL_06.REL:0x183968`](../../src/levels/06_challax/LEVEL_06_183968.c)
+  (220 bytes),
+  [`LEVEL_08.REL:0x1E3378`](../../src/levels/08_dayni_moon/LEVEL_08_1E3378.c)
+  (316 bytes) and
+  [`LEVEL_17.REL:0x150D40`](../../src/levels/17_multiplayer_02/LEVEL_17_150D40.c)
+  (428 bytes) on the pinned compiler; and
+  [`LEVEL_15.REL:0x0F6D20`](../../src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c)
+  (364 bytes) on the pinned compiler with `-malign-jumps=3`. The LEVEL_21
+  copies of the two LEVEL_15 bodies, at the same offsets, wait for data
+  controls.
+- A nop before a call after a barrier is an 8-byte label alignment. On the
+  pinned compiler it comes from `-malign-jumps=3`, or from the loop-begin
+  note of a non-empty `do { ... } while (0)` statement group, which aligns
+  the next label. `LEVEL_02_0F0B70`, `LEVEL_06_183968` and `LEVEL_15_0F6D20`
+  need the group form; the flag alone pads every such label (81 of 95 and
+  46 of 55 words). In `LEVEL_06_183968` the group also stops each slot's
+  load from moving above the previous slot's clear.
+- `LEVEL_08_1E3378`: the switch tests 2 first only when the machine's
+  terminal states 0x40 and 0x80 are listed as empty cases.
+- [`LEVEL_10.REL:0x1B1F68`](../../nonmatching/levels/LEVEL_10_1B1F68.c),
+  308 bytes, is byte-exact only when `D_00211A74` is read as the first field
+  of an aggregate, which keeps its load after the stores of a vector copy;
+  as a scalar it is 66 of 77 words. Accepted `LEVEL_10_1B3650` declares it
+  as a scalar `int`, so the body stays retained until the object's type is
+  established.
+- [`LEVEL_04.REL:0x07A640`](../../nonmatching/levels/LEVEL_04_07A640.c),
+  348 bytes, is a [blocker 09](matching-blockers.md#blocker-09) case: one
+  nop before the first division and two before the second; 57 of 87 words
+  pinned, 59 on `gnu-ee-trial-divpad`. The same source is exact on the
+  unaccepted load-feed and load-writeback padding trials, a regression
+  witness for qualifying such a rule.
+- [`LEVEL_17.REL:0x151390`](../../nonmatching/levels/LEVEL_17_151390.c),
+  412 bytes, 81 of 103 words with the `ps2eeas` assembler: GCC moves the
+  not-found return block next to the epilogue.
+- [`LEVEL_06.REL:0x02ED90`](../../nonmatching/levels/LEVEL_06_02ED90.c),
+  420 bytes, 41 of 105 words: retail keeps loads through the actor pointer
+  after stores to stack vectors. Only `ps2eeas` expands the 32-bit mask as
+  retail does.
+- [`LEVEL_15.REL:0x12FE08`](../../nonmatching/levels/LEVEL_15_12FE08.c),
+  404 bytes, 25 of 101 words: the exit region of the forward walk sits at
+  the 20-instruction copy limit of jump threading and is duplicated.
