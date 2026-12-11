@@ -2324,3 +2324,5 @@ src/levels/15_giant_clank_metalis/LEVEL_21_0E7D18.c  -mno-check-zero-division
 src/levels/22_skyboard_kalidon/LEVEL_22_0FB8D8.c  -mno-check-zero-division
 src/levels/23_skyboard_challax/LEVEL_23_1133B0.c  -mno-check-zero-division
 src/levels/24_treehouse/LEVEL_24_118500.c  -mno-check-zero-division
+src/levels/frontend/FRONTEND_021D18.c  -fno-builtin
+src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c  -malign-jumps=3

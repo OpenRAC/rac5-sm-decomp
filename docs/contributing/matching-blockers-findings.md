@@ -116,8 +116,12 @@ evidence. Qualification and promotion require the configured gate.
   catalogued `SIG_CalcSignature` placement. The existing resolver agrees
   with all 20 proposed call bindings and 40 proposed data bindings.
   The 21 independent accepted data controls were recompiled and linked
-  exactly under their recorded routes. Register the proposed bindings on
-  a shared source and recheck all placements through the complete gate.
+  exactly under their recorded routes. On 11 December 2026 the source moved
+  to `src/levels/shared/` with these bindings. A targeted run of the
+  unchanged level gate on master `c0d67ebf7` links the 21 placements and the
+  42 control placements exactly and keeps all 21 complete modules identical
+  to retail. It used unpinned local tools; the pinned gate still qualifies
+  the copies.
 - **Quadword zero materialization ([16](#blocker-16)).** Two builds of
   `gnu-ee-trial` differ only in the call to the TI-zero folding pass after
   reload. With `-O2 -G0`, removing that fold restores the register zero and
@@ -228,8 +232,14 @@ the unchanged level gate on unpinned local tools.
   `if` body and sets a register. A dead statement inside the body, such as
   clearing the tested value (`if (r == 10) { mode = 10; r = 0; }`), keeps two
   insns through those passes; flow deletes it and all three bodies link
-  exactly ([#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481)). Where
-  the tested value is used later, clear another dead local instead. A
+  exactly in local pinned replay. Where the tested value is used later,
+  clearing another dead local has the same effect. The proposal,
+  [#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481), was closed
+  without merge on 11 December 2026 by maintainer decision: the dead
+  statement changes nothing at run time and only steers GCC's jump passes,
+  which working rule 6 excludes. The three bodies stay retained near misses
+  without credit under blocker 10. Reopen with a source form that keeps the
+  real branch without a dead statement. A
   one-pass `for` loop also keeps the branch but adds an eight-byte loop
   alignment. Two separate calls are merged by cross-jumping but leave the
   argument moves in the wrong order. In `LEVEL_02_1CE3C0` the dead statement
@@ -2074,7 +2084,7 @@ excluded from its C size.
 | [`0x009D28`](../../nonmatching/levels/FRONTEND_009D28.c), 1,064 bytes | Pinned GNU EE links 1,072 bytes, first difference at byte 28 in allocation of the alpha indicator. | Review the indicator's type and lifetime before trying another profile. |
 | [`0x00D298`](../../nonmatching/levels/FRONTEND_00D298.c), 896 bytes | `gnu-ee-trial` links 872 bytes, first difference at byte 0; six call targets remain in order. Its C signature now agrees with the exact 212-byte callers' register roles, while the original formal argument order remains unproved. | Recover the missing saved-register and branch structure. |
 | [`0x00D948`](../../nonmatching/levels/FRONTEND_00D948.c), 744 bytes | `gnu-ee-trial-divpad` links 728 bytes, first difference at byte 16. | Resolve color-state register lifetime and glyph-unpacking schedule. |
-| [`0x00FC88`](../../src/levels/frontend/FRONTEND_00FC88.c) (accepted 6 December 2026), 732 bytes | `gnu-ee-trial` links 736 bytes, first difference at byte 8. | Recover lifetimes of the module base, flags pointer and checksum. |
+| [`0x00FC88`](../../src/levels/shared/FRONTEND_00FC88.c) (accepted 6 December 2026), 732 bytes | `gnu-ee-trial` links 736 bytes, first difference at byte 8. | Recover lifetimes of the module base, flags pointer and checksum. |
 | [`0x011AD8`](../../nonmatching/levels/FRONTEND_011AD8.c), 744 bytes | `sdk991111sq` links 760 bytes, first difference at byte 0; its stack frame and final tail calls differ. | Find a measured source/profile that retains the retail quadword frame and call endings. |
 | [`0x0149D0`](../../nonmatching/levels/FRONTEND_0149D0.c), 1,084 bytes | Pinned GNU EE links 1,064 bytes, first difference at byte 4; eleven calls retain their order but three branches are missing. | Recover the omitted control-flow paths and live ranges. |
 | [`0x016CD8`](../../src/levels/frontend/FRONTEND_016CD8.c) (accepted 22 November 2026), 1,012 bytes | Pinned GNU EE links 1,012 bytes, first difference at byte 470; the remaining register allocation differs despite equal length. | Recover the C expression and temporary lifetime that select the retail general registers. |
@@ -6158,7 +6168,7 @@ Five more FRONTEND functions link exactly. Each started from a retained attempt 
 - The [menu input dispatch](../../src/levels/frontend/FRONTEND_0175F8.c) at 0x0175F8 tests two helper results that retail does not merge: writing `!a() || !b()` as one condition shares the failure block, so the source repeats the block for each test. Its page counter wraps against a named constant (`int three = 3;`), which keeps the bound in a register and gives retail's `slt` instead of `slti`.
 - The [entry-stack update](../../src/levels/shared/FRONTEND_022C68.c) at 0x022C68 dispatches on `switch ((unsigned int)action)`. The unsigned operand removes the range check, and the compiler emits the linear compare chain 1, 0, 2, 3 that retail has, reusing a register that already holds 1. A small inline helper (`return st->depth != 8;`) gives the `xori` form of the depth test, and each method call reads its entry into a block-local variable, which settles the argument registers.
 - The [progress meters](../../src/levels/frontend/FRONTEND_01BFE8.c) at 0x01BFE8 draw both sprites through a small inline wrapper. Retail copies the first and third float arguments into the second and fourth argument registers; only the inlined wrapper's separate parameters reproduce those copies. It needs the `gnu-ee-trial-divpad` profile and the `r5900-mfc1` assembler, and is listed among that assembler's accepted sources.
-- The [module header check](../../src/levels/frontend/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
+- The [module header check](../../src/levels/shared/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
 - The [class dynamic cast](../../src/levels/shared/FRONTEND_0269E8.c) at 0x0269E8 is the C++ runtime's `__class_type_info::dcast` adapted from public GCC 2.95.3 `gcc/cp/tinfo.cc`. The plain loop over the base table matches under `sdk991111`: the compiler derives the stride-8 offset itself and keeps the object and the index on the stack because it runs out of saved registers. An earlier attempt emulated those stack slots with `volatile` and a hand-stepped offset; neither is needed.
 
 ### Texture transform stack saves and display-list bindings
@@ -6507,3 +6517,238 @@ These measurements compile one source in isolation and compare it with the retai
 - `MCPTRANS_UpdateStarStreaks` (0x01E6A1E0, 272 bytes) reaches the size with `ps2eeas` and 64 of 68 words; the 0.698 constant and the x component take each other's float registers. In the allocator both live three instructions with two references, and the constant wins the tie because it is created first.
 - `dlib_displist_add_call` (0x01E93E78, 72 bytes) builds a 128-bit tag in registers with 64-bit shifts and ors and stores it with one `sq`. Every available `cc1` rejects the TImode operations needed to express that in C ("unsupported wide integer operation").
 - `MCPFONT_DrawTextureSimpleArea` (0x01E676A8, 248 bytes) saves nine registers with `sq`; the pinned route uses `sd`, and `sdk991111sq` emits `sq` with a different slot order and allocation (25 of 62 words).
+
+### USA BOOT `ddct` checked in a complete replay (11 December 2026)
+
+The retained [`ddct`](../../nonmatching/boot/ddct.c) source (0x01EB5A78,
+588 bytes including the return delay slot) compiles to the exact body with
+the rebuilt default GNU EE, `-O2 -G0` and the GNU assembler, with no
+per-source flag. The four-byte word that follows is zero alignment before
+the first helper at 0x01EB5CC8; no other replacement owns that interval.
+Reusing one edge value in both directions of the transform gives the forward
+butterfly's register allocation and schedule.
+
+An SN link of this object alone, on master `c0d67ebf7`, reproduces boot
+`.text` (498,900 bytes), the file-backed load (809,872 bytes) and the complete
+856,120-byte USA BOOT ELF. The linked ELF has a global `ddct` function symbol
+at its address and size. The replay used local compiler builds
+(`qualifying_tools=false`), so the body stays provisional and earns no C
+credit until the pinned-tool gate qualifies it.
+
+### USA level call-graph frontier retries (11 December 2026)
+
+Measured with `tools/level_call_frontier.py` on master `c0d67ebf7`, local
+unpinned tools, one placement per masked body:
+
+- [`LEVEL_01.REL:0x18D3A8`](../../src/levels/shared/LEVEL_01_18D3A8.c),
+  244 bytes at 19 USA placements, is exact under the pinned compiler. The
+  retained attempt stored both volumes in a two-element array (57 of 61
+  words). Two separate floats, addressed through two pointer locals, keep the
+  first pointer in `$a0` and the retail schedule.
+- [`LEVEL_01.REL:0x038E78`](../../nonmatching/levels/LEVEL_01_038E78.c),
+  480 bytes: under `sdk991111` every word after the prologue matches. The
+  loop keeps the stride, the compared index and one high half in saved
+  registers. That profile spaces the saves 16 bytes apart where retail uses
+  doubleword slots, and the pinned profile, with the retail frame, hoists the
+  other two high halves instead (18 of 118 words). This is a compiler-route
+  question, not a source shape.
+- [`LEVEL_01.REL:0x07A5C8`](../../nonmatching/levels/LEVEL_01_07A5C8.c),
+  492 bytes, is a [blocker 09](matching-blockers.md#blocker-09) mixed-padding
+  case: two nops before the inline square root and the first reciprocal, none
+  before the second reciprocal. `gnu-ee-trial-divpad` with `r5900-mfc1`
+  reaches 96 of 125 words; the pinned route reaches 90 of 123.
+- [`LEVEL_01.REL:0x12BF28`](../../nonmatching/levels/LEVEL_01_12BF28.c),
+  464 bytes: 101 of 116 words; only the register assignment of the six-list
+  relocation loop differs.
+- `LEVEL_01.REL:0x0782C8` is listed as a 100-byte function but is the tail of
+  the jump-table body that starts at `0x0781D8`: it uses that body's copies
+  of `$a0` and `$a3` without a frame. Treat the two inventory rows as one
+  body before attempting either.
+- `LEVEL_01.REL:0x0346E8` builds 128-bit constants with `dsll32` and stores
+  them with `sq` ([blocker 16](matching-blockers.md#blocker-16)).
+- The retained near misses at `0x1394D0`, `0x1842C8` and `0x07C8C0` were
+  retried with new forms and did not improve. At `0x07C8C0`, assigning the
+  0x100 base before the level test gives the retail instruction order but
+  merges the base, the constant 13 and the result into one register
+  (67 of 74 words against 72).
+
+### USA FRONTEND switch bodies and their level copies (11 December 2026)
+
+Five byte-exact FRONTEND witnesses retained in #462 are accepted at their
+FRONTEND placement: `0x0022C0`, `0x00B0A0`, `0x01DAC0`, `0x021D18` and
+[`0x0260C0`](../../src/levels/shared/FRONTEND_0260C0.c). Each also occurs
+unchanged in all twenty USA level modules. Only `0x0260C0` is placed in the
+levels so far: its one local callee is the same shared source in every
+module. The others wait for a binding route:
+
+- `0x0022C0` and `0x01DAC0` call helpers whose accepted FRONTEND and level
+  sources are written differently, so the callee-control signatures differ.
+  Their string constants can already be bound by content.
+- `0x00B0A0` calls `0x00AF50` and `0x00EA70`, which are not accepted.
+- `0x021D18` reads mutable globals that no accepted control references.
+
+The retained [`FRONTEND_01FDD0`](../../nonmatching/levels/FRONTEND_01FDD0.c)
+witness is the same body as the accepted
+[`LEVEL_01_131E80`](../../src/levels/01_pokitaru/LEVEL_01_131E80.c). Placing
+that one source at the other twenty copies needs controls for its two table
+globals, which no accepted body references.
+
+### USA level frontier bodies without a previous attempt (11 December 2026)
+
+Taken from `tools/level_call_frontier.py` on master `c0d67ebf7`, keeping
+only bodies with no earlier recorded attempt; local unpinned tools:
+
+- [`LEVEL_17.REL:0x15B820`](../../src/levels/shared/LEVEL_17_15B820.c),
+  212 bytes, is exact under the pinned compiler and placed at LEVEL_17 and
+  LEVEL_19. Retail reloads the timer after storing the zero bound of the
+  clamp; that happens only when the countdown goes through a local
+  `float *`, not through a member access. The same body at
+  `LEVEL_18.REL:0x167E90` is not placed: the accepted idle-state callee
+  there (`LEVEL_18_168EA8`) is written with other data names than its
+  LEVEL_17 control, and LEVEL_18 has no other accepted caller to serve as a
+  call control. Reconciling the two callee sources would make it placeable.
+- [`LEVEL_06.REL:0x17E108`](../../src/levels/06_challax/LEVEL_06_17E108.c),
+  216 bytes, a single placement without calls, is exact under the pinned
+  compiler once a dead entry is cleared and fails the call before a live
+  one is stored.
+- [`LEVEL_17.REL:0x11C7D8`](../../nonmatching/levels/LEVEL_17_11C7D8.c),
+  276 bytes: with `r5900-mfc1` (no nop after `mfc1`) and an unsigned loop
+  index, 47 of 69 words; only the fade floor differs. Retail compares the
+  decremented value with a zero kept in a register from before the loop.
+  A conditional expression produces that register but then a conditional
+  move; plain and boolean forms test the sign directly.
+- [`LEVEL_17.REL:0x153070`](../../nonmatching/levels/LEVEL_17_153070.c),
+  400 bytes, reuses the key-search helper of the accepted `LEVEL_17_150C60`
+  four times (14 of 100 words). Retail enters the publishing code straight
+  from the first three loops and copies through a return register only in
+  the fourth; no helper form tried reproduces that mixture.
+- Three short frontier rows are tails of the preceding function, not
+  functions: `LEVEL_01.REL:0x0A79BC` (16 bytes), `LEVEL_01.REL:0x1847A8`
+  (36 bytes) and `LEVEL_04.REL:0x1C621C` (36 bytes). Each continues its
+  predecessor without a prologue. Merge them with that body before any
+  attempt.
+- [`LEVEL_01.REL:0x15F9B0`](../../src/levels/shared/LEVEL_01_15F9B0.c),
+  408 bytes, is exact under the pinned compiler at its LEVEL_01 placement.
+  Three source facts decide it. The 20-entry id table is `const`; without it,
+  the first entry is no longer kept loaded across the item loop (42 of 102
+  words). The id is read into a local before the search. The 20 slots are a
+  field at +0x34 of the group passed to the last call. Its 13 other USA
+  copies wait for data controls: no accepted body in those modules
+  references the id tables or the group. Placing the copies of the
+  neighbouring `LEVEL_01_15F8D0`, `15F910` and `15F940`, which use the group,
+  would supply one of them.
+- [`LEVEL_01.REL:0x039B58`](../../nonmatching/levels/LEVEL_01_039B58.c),
+  376 bytes: control flow and calls match, but retail keeps three induction
+  pointers to the same matrix block where ee-gcc combines them, so the frame
+  and every saved register differ.
+- [`LEVEL_01.REL:0x108B78`](../../nonmatching/levels/LEVEL_01_108B78.c),
+  440 bytes, is another [blocker 09](matching-blockers.md#blocker-09)
+  mixed-padding case: two nops before the inline square root and the first
+  reciprocal, none before the step division (84 of 110 words on
+  `gnu-ee-trial-divpad` with `r5900-mfc1`).
+- [`LEVEL_01.REL:0x1D7958`](../../nonmatching/levels/LEVEL_01_1D7958.c),
+  472 bytes, 16 of 118 words: the loop constants and store schedule differ.
+- `FRONTEND.REL:0x006748` is original assembly already classified in
+  `config/handwritten_asm.tsv` (the level copy of `customGsSyncPath`, VU0
+  macro instructions); `tools/level_call_frontier.py` marks such rows `asm`
+  in its screen column. Filter on that column before choosing C work.
+
+A second set of twelve frontier bodies without a previous attempt was
+measured the same day:
+
+- Exact and accepted at their single reference placement:
+  [`LEVEL_15.REL:0x109AA8`](../../src/levels/15_giant_clank_metalis/LEVEL_15_109AA8.c)
+  (368 bytes) and
+  [`LEVEL_03.REL:0x19C9F8`](../../src/levels/03_kalidon/LEVEL_03_19C9F8.c)
+  (308 bytes) on `gnu-ee-trial`;
+  [`LEVEL_02.REL:0x0F0B70`](../../src/levels/02_ryllus/LEVEL_02_0F0B70.c)
+  (380 bytes),
+  [`LEVEL_06.REL:0x183968`](../../src/levels/06_challax/LEVEL_06_183968.c)
+  (220 bytes),
+  [`LEVEL_08.REL:0x1E3378`](../../src/levels/08_dayni_moon/LEVEL_08_1E3378.c)
+  (316 bytes) and
+  [`LEVEL_17.REL:0x150D40`](../../src/levels/17_multiplayer_02/LEVEL_17_150D40.c)
+  (428 bytes) on the pinned compiler; and
+  [`LEVEL_15.REL:0x0F6D20`](../../src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c)
+  (364 bytes) on the pinned compiler with `-malign-jumps=3`. The LEVEL_21
+  copies of the two LEVEL_15 bodies, at the same offsets, are placed with
+  anchored data rows: each unbound symbol sits at the same displacement
+  from a symbol referenced by an accepted source placed once in each of
+  LEVEL_15 and LEVEL_21.
+- A nop before a call after a barrier is an 8-byte label alignment. On the
+  pinned compiler it comes from `-malign-jumps=3`, or from the loop-begin
+  note of a non-empty `do { ... } while (0)` statement group, which aligns
+  the next label. `LEVEL_02_0F0B70`, `LEVEL_06_183968` and `LEVEL_15_0F6D20`
+  need the group form; the flag alone pads every such label (81 of 95 and
+  46 of 55 words). In `LEVEL_06_183968` the group also stops each slot's
+  load from moving above the previous slot's clear.
+- `LEVEL_08_1E3378`: the switch tests 2 first only when the machine's
+  terminal states 0x40 and 0x80 are listed as empty cases.
+- [`LEVEL_10.REL:0x1B1F68`](../../nonmatching/levels/LEVEL_10_1B1F68.c),
+  308 bytes, is byte-exact only when `D_00211A74` is read as the first field
+  of an aggregate, which keeps its load after the stores of a vector copy;
+  as a scalar it is 66 of 77 words. Accepted `LEVEL_10_1B3650` declares it
+  as a scalar `int`, so the body stays retained until the object's type is
+  established.
+- [`LEVEL_04.REL:0x07A640`](../../nonmatching/levels/LEVEL_04_07A640.c),
+  348 bytes, is a [blocker 09](matching-blockers.md#blocker-09) case: one
+  nop before the first division and two before the second; 57 of 87 words
+  pinned, 59 on `gnu-ee-trial-divpad`. The same source is exact on the
+  unaccepted load-feed and load-writeback padding trials, a regression
+  witness for qualifying such a rule.
+- [`LEVEL_17.REL:0x151390`](../../nonmatching/levels/LEVEL_17_151390.c),
+  412 bytes, 81 of 103 words with the `ps2eeas` assembler: GCC moves the
+  not-found return block next to the epilogue.
+- [`LEVEL_06.REL:0x02ED90`](../../nonmatching/levels/LEVEL_06_02ED90.c),
+  420 bytes, 41 of 105 words: retail keeps loads through the actor pointer
+  after stores to stack vectors. Only `ps2eeas` expands the 32-bit mask as
+  retail does.
+- [`LEVEL_15.REL:0x12FE08`](../../nonmatching/levels/LEVEL_15_12FE08.c),
+  404 bytes, 25 of 101 words: the exit region of the forward walk sits at
+  the 20-instruction copy limit of jump threading and is duplicated.
+
+A third set of twelve frontier bodies, of 448 to 564 bytes, was measured the
+same day:
+
+- [`LEVEL_01.REL:0x078388`](../../src/levels/shared/LEVEL_01_078388.c),
+  536 bytes, is exact under the pinned compiler at all 17 USA placements.
+  The state is `unsigned int`; signed, the switch gets a range test
+  instead of the retail equality tests.
+- [`LEVEL_16.REL:0x1155F0`](../../src/levels/16_multiplayer_01/LEVEL_16_1155F0.c)
+  and [`LEVEL_16.REL:0x115860`](../../src/levels/16_multiplayer_01/LEVEL_16_115860.c),
+  448 and 460 bytes, are exact at LEVEL_16 with the hint call in a
+  `do { ... } while (0)` statement macro. Their LEVEL_17 to LEVEL_20 copies
+  wait for data controls, and the LEVEL_20 callee source differs from its
+  LEVEL_16 control.
+- Two byte-exact forms are retained, not accepted:
+  [`LEVEL_01_12FE40`](../../nonmatching/levels/LEVEL_01_12FE40.c) reads
+  `D_00206F34` as an array element, against the scalar declaration in
+  accepted `LEVEL_01_12F278`, and
+  [`LEVEL_16_0956D8`](../../nonmatching/levels/LEVEL_16_0956D8.c) keeps
+  comparisons on a constant zero through a helper that returns zero on both
+  paths.
+- [`LEVEL_01_02CEF8`](../../nonmatching/levels/LEVEL_01_02CEF8.c), 130 of
+  141 words with the 16-float copy helper of `LEVEL_01_01A398`: one row load
+  is scheduled above two stores.
+- [`LEVEL_01_11D330`](../../nonmatching/levels/LEVEL_01_11D330.c) (40 of
+  128) and [`LEVEL_01_1CEC70`](../../nonmatching/levels/LEVEL_01_1CEC70.c)
+  (31 of 120) differ in register allocation;
+  [`LEVEL_01_0A7058`](../../nonmatching/levels/LEVEL_01_0A7058.c) (18 of
+  126) is in the loop-invariant family of `LEVEL_01_0A76A0`.
+- [`LEVEL_01_1A51B8`](../../nonmatching/levels/LEVEL_01_1A51B8.c),
+  [`LEVEL_01_11F078`](../../nonmatching/levels/LEVEL_01_11F078.c) and
+  [`LEVEL_01_123560`](../../nonmatching/levels/LEVEL_01_123560.c) are
+  [blocker 09](matching-blockers.md#blocker-09) mixed-padding cases.
+
+Placement follow-up on the same day: the 13 other USA copies of
+`LEVEL_01_15F9B0` are placed. The body addresses `D_00393C08` both at its
+base and at its slot array (+0x34). The object is REL, so that offset sits
+in the instruction immediates, and `apply_local_data` used to compare each
+retail HI16/LO16 word with the bare target, which no data row could
+satisfy. The check now adds the offset read from the compiled instruction;
+the two id tables bind through anchored rows. The targeted gate with all
+120 caller and control sources reports 152 placements and 21/21 complete
+modules exact. The level
+copies of `FRONTEND_021D18` are blocked earlier, at two callees
+(`func_008AC0` and `func_0214B8`) whose accepted level sources have other
+control signatures than the FRONTEND ones.

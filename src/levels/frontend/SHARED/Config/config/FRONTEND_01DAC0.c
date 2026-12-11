@@ -1,11 +1,3 @@
-/*
- * USA FRONTEND.REL:0x01DAC0, 1304 bytes. A targeted local link reproduced
- * 1304/1304 body bytes and the 88-byte read-only section at 0x109640 with
- * pinned and the GNU EE assembler at -O2 -G0.
- * The focused replay reproduced all 21 USA modules with unpinned tools. No
- * matching credit. Reopen for pinned qualification and review of applicable
- * placements.
- */
 /* FRONTEND:0x01DAC0, 1304 bytes. Serializes a menu entry and its child fields. */
 typedef struct Entry {
     char *name;
