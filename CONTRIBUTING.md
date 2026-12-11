@@ -30,9 +30,12 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    generated tables or progress claims. After a regenerated snapshot,
    `python tools/check_doc_figures.py --write` carries the new totals into the
    documents that restate them.
-5. **Open a pull request.** Branch from `master` of your fork, keep the
-   change focused, use short commits, and include your input version,
-   evidence, commands, results and remaining limitations in the description.
+5. **Open a pull request.** Branch from `master` of your fork, use short,
+   focused commits, and include your input version, evidence, commands,
+   results and remaining limitations in the description. Keep **one open
+   pull request** at a time: while it is open, push further work to its
+   branch as new commits instead of opening another
+   ([rule](AGENTS.md#one-open-pull-request-per-contributor)).
    **The maintainer merges accepted PRs manually.**
 
 For a game-derived finding, verify your own lawful USA disc against

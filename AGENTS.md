@@ -240,6 +240,22 @@ the limit.
 These rules apply to all matching work, including AI-assisted work and
 matches carried from another OpenRAC decompilation.
 
+### One open pull request per contributor
+
+Each contributor keeps at most **one open pull request** at a time, counted
+across all their branches, forks and AI agents combined.
+
+While that pull request is open, add further work to it as new commits on
+its branch: more matches, a tool, documentation, or fixes after review. Do
+not open another pull request for it. Update the description so that it
+lists everything the pull request contains.
+
+Open a new pull request only after the maintainer has merged or closed the
+previous one, or when the maintainer asks for a change to be split out.
+
+AI agents must check whether their contributor already has an open pull
+request before opening one. If one exists, push the work to its branch.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md#review-and-promotion) for the review steps.
 Checks enforce structural invariants, not semantic truth: names/types, patch
 justification, intent and original behavior still require evidence and review.
