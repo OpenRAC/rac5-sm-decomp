@@ -7635,7 +7635,7 @@ shared	LEVEL_01_12A798	function	56	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_12
 shared	LEVEL_01_12A7D8	function	816	1	1	1	1	19	src/levels/01_pokitaru/SHARED/WAD/loader/LEVEL_01_12A7D8.c		SHARED/WAD/loader.cpp
 shared	LEVEL_01_12AB08	function	252	1	1	1	1	19	src/levels/01_pokitaru/SHARED/WAD/loader/LEVEL_01_12AB08.c		SHARED/WAD/loader.cpp
 shared	LEVEL_01_12AC08	function	784	1	0	1	0	14			SHARED/WAD/loader.cpp
-shared	LEVEL_01_12AF18	function	372	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_12AF18.c		SHARED/WAD/loader.cpp
+shared	LEVEL_01_12AF18	function	372	1	1	1	1	19	src/levels/01_pokitaru/SHARED/WAD/loader/LEVEL_01_12AF18.c		SHARED/WAD/loader.cpp
 shared	LEVEL_01_12B090	function	156	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_12B090.c		
 shared	LEVEL_01_12B130	function	140	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_12B130.c		
 shared	LEVEL_01_12B1C8	function	36	2	2	2	2	19	src/levels/01_pokitaru/LEVEL_01_12B1C8.c		

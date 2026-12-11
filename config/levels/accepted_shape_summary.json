@@ -1,7 +1,7 @@
 {
   "status": "accepted_bodies_by_masked_shape",
   "module_count": 20,
-  "bodies_table_sha256": "47a1063b3dcfc9931b51e07a332b3bfba2eba2f430b810ba0b5698485abf960b",
+  "bodies_table_sha256": "e45692ef3fcf9aef1775e28df26e1695948b0c783010d8bfafde8a6b33f70d3c",
   "shape_summary_sha256": "0b84a17077582c211603f07ef2a0cf8299774270499681112890d513cdc2fe47",
   "retained_placements": 84032,
   "identical_module_copy_placements": 3553,
@@ -57,7 +57,7 @@
   "accepted_masked_max_per_module_units": 8741,
   "accepted_shapes_outside_candidate_units": 97,
   "accepted_shape_bytes_outside_candidate_units": 20536,
-  "shape_units_sha256": "0746b9da188ea250080f2b01eb813a42f9e0ceb0f19aed080a2619438b0ba9e5",
+  "shape_units_sha256": "4ab246eb2448d929c9ac8f4798cd4ef00ad8cad8f48277b6df72fb93d08711dd",
   "function_names_sha256": "4737873e91700db1b558d44fb8cf45b3c8cfb076a49a60ccbd7cc6058f38fd6d",
   "source_files_sha256": "5f3caea6d061f18626a166272262a83c2d0ef94b28e71d305cc3dcd8ff6c8a59",
   "map_raw_bytes": 35015424,
