@@ -6571,3 +6571,24 @@ unpinned tools, one placement per masked body:
   0x100 base before the level test gives the retail instruction order but
   merges the base, the constant 13 and the result into one register
   (67 of 74 words against 72).
+
+### USA FRONTEND switch bodies and their level copies (11 December 2026)
+
+Five byte-exact FRONTEND witnesses retained in #462 are accepted at their
+FRONTEND placement: `0x0022C0`, `0x00B0A0`, `0x01DAC0`, `0x021D18` and
+[`0x0260C0`](../../src/levels/shared/FRONTEND_0260C0.c). Each also occurs
+unchanged in all twenty USA level modules. Only `0x0260C0` is placed in the
+levels so far: its one local callee is the same shared source in every
+module. The others wait for a binding route:
+
+- `0x0022C0` and `0x01DAC0` call helpers whose accepted FRONTEND and level
+  sources are written differently, so the callee-control signatures differ.
+  Their string constants can already be bound by content.
+- `0x00B0A0` calls `0x00AF50` and `0x00EA70`, which are not accepted.
+- `0x021D18` reads mutable globals that no accepted control references.
+
+The retained [`FRONTEND_01FDD0`](../../nonmatching/levels/FRONTEND_01FDD0.c)
+witness is the same body as the accepted
+[`LEVEL_01_131E80`](../../src/levels/01_pokitaru/LEVEL_01_131E80.c). Placing
+that one source at the other twenty copies needs controls for its two table
+globals, which no accepted body references.
