@@ -192,11 +192,13 @@ argument and return contract. The approach has placement evidence in
 **Recipe — conditional moves.** A conditional pointer selection reproduces
 the measured `movn` pattern. Retry a concrete family only if the remaining
 operands, lifetimes and placement support that form. When retail keeps a
-real branch instead, add a dead statement to the `if` body, such as clearing
-the tested value: the early jump passes convert only a single-assignment
-body, and flow removes the dead statement later. This matches
-`LEVEL_02_1B4A28`, `LEVEL_02_1B6E58` and `LEVEL_02_1B7200`
-([#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481)).
+real branch instead, the forms tried so far are not accepted. A dead
+statement in the `if` body, such as clearing the tested value, linked
+`LEVEL_02_1B4A28`, `LEVEL_02_1B6E58` and `LEVEL_02_1B7200` exactly, but
+[#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481) was closed
+without merge on 11 December 2026. The three bodies stay retained near
+misses. Do not reuse the dead-statement form without maintainer
+classification.
 [Measurements](matching-blockers-findings.md#blocker-10)
 
 ### Blocker 11
