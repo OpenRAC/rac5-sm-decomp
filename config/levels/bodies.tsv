@@ -87659,3 +87659,5 @@ LEVEL_15.REL	0x0F6D20	364	src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c
 LEVEL_06.REL	0x183968	220	src/levels/06_challax/LEVEL_06_183968.c
 LEVEL_08.REL	0x1E3378	316	src/levels/08_dayni_moon/LEVEL_08_1E3378.c
 LEVEL_17.REL	0x150D40	428	src/levels/17_multiplayer_02/LEVEL_17_150D40.c
+LEVEL_16.REL	0x1155F0	448	src/levels/16_multiplayer_01/LEVEL_16_1155F0.c
+LEVEL_16.REL	0x115860	460	src/levels/16_multiplayer_01/LEVEL_16_115860.c
