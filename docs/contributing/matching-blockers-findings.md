@@ -6704,3 +6704,36 @@ measured the same day:
 - [`LEVEL_15.REL:0x12FE08`](../../nonmatching/levels/LEVEL_15_12FE08.c),
   404 bytes, 25 of 101 words: the exit region of the forward walk sits at
   the 20-instruction copy limit of jump threading and is duplicated.
+
+A third set of twelve frontier bodies, of 448 to 564 bytes, was measured the
+same day:
+
+- [`LEVEL_01.REL:0x078388`](../../src/levels/shared/LEVEL_01_078388.c),
+  536 bytes, is exact under the pinned compiler at all 17 USA placements.
+  The state is `unsigned int`; signed, the switch gets a range test
+  instead of the retail equality tests.
+- [`LEVEL_16.REL:0x1155F0`](../../src/levels/16_multiplayer_01/LEVEL_16_1155F0.c)
+  and [`LEVEL_16.REL:0x115860`](../../src/levels/16_multiplayer_01/LEVEL_16_115860.c),
+  448 and 460 bytes, are exact at LEVEL_16 with the hint call in a
+  `do { ... } while (0)` statement macro. Their LEVEL_17 to LEVEL_20 copies
+  wait for data controls, and the LEVEL_20 callee source differs from its
+  LEVEL_16 control.
+- Two byte-exact forms are retained, not accepted:
+  [`LEVEL_01_12FE40`](../../nonmatching/levels/LEVEL_01_12FE40.c) reads
+  `D_00206F34` as an array element, against the scalar declaration in
+  accepted `LEVEL_01_12F278`, and
+  [`LEVEL_16_0956D8`](../../nonmatching/levels/LEVEL_16_0956D8.c) keeps
+  comparisons on a constant zero through a helper that returns zero on both
+  paths.
+- [`LEVEL_01_02CEF8`](../../nonmatching/levels/LEVEL_01_02CEF8.c), 130 of
+  141 words with the 16-float copy helper of `LEVEL_01_01A398`: one row load
+  is scheduled above two stores.
+- [`LEVEL_01_11D330`](../../nonmatching/levels/LEVEL_01_11D330.c) (40 of
+  128) and [`LEVEL_01_1CEC70`](../../nonmatching/levels/LEVEL_01_1CEC70.c)
+  (31 of 120) differ in register allocation;
+  [`LEVEL_01_0A7058`](../../nonmatching/levels/LEVEL_01_0A7058.c) (18 of
+  126) is in the loop-invariant family of `LEVEL_01_0A76A0`.
+- [`LEVEL_01_1A51B8`](../../nonmatching/levels/LEVEL_01_1A51B8.c),
+  [`LEVEL_01_11F078`](../../nonmatching/levels/LEVEL_01_11F078.c) and
+  [`LEVEL_01_123560`](../../nonmatching/levels/LEVEL_01_123560.c) are
+  [blocker 09](matching-blockers.md#blocker-09) mixed-padding cases.
