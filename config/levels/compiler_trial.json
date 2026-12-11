@@ -830,7 +830,7 @@
         "src/levels/frontend/FRONTEND_00B0A0.c",
         "src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c",
         "src/levels/frontend/FRONTEND_021D18.c",
-        "src/levels/frontend/FRONTEND_0260C0.c",
+        "src/levels/shared/FRONTEND_0260C0.c",
         "src/levels/04_metalis/LEVEL_04_1F4D40.c",
         "src/levels/08_dayni_moon/LEVEL_08_220348.c",
         "src/levels/02_ryllus/LEVEL_02_1D6300.c",
