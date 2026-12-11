@@ -6534,3 +6534,40 @@ An SN link of this object alone, on master `c0d67ebf7`, reproduces boot
 at its address and size. The replay used local compiler builds
 (`qualifying_tools=false`), so the body stays provisional and earns no C
 credit until the pinned-tool gate qualifies it.
+
+### USA level call-graph frontier retries (11 December 2026)
+
+Measured with `tools/level_call_frontier.py` on master `c0d67ebf7`, local
+unpinned tools, one placement per masked body:
+
+- [`LEVEL_01.REL:0x18D3A8`](../../src/levels/shared/LEVEL_01_18D3A8.c),
+  244 bytes at 19 USA placements, is exact under the pinned compiler. The
+  retained attempt stored both volumes in a two-element array (57 of 61
+  words). Two separate floats, addressed through two pointer locals, keep the
+  first pointer in `$a0` and the retail schedule.
+- [`LEVEL_01.REL:0x038E78`](../../nonmatching/levels/LEVEL_01_038E78.c),
+  480 bytes: under `sdk991111` every word after the prologue matches. The
+  loop keeps the stride, the compared index and one high half in saved
+  registers. That profile spaces the saves 16 bytes apart where retail uses
+  doubleword slots, and the pinned profile, with the retail frame, hoists the
+  other two high halves instead (18 of 118 words). This is a compiler-route
+  question, not a source shape.
+- [`LEVEL_01.REL:0x07A5C8`](../../nonmatching/levels/LEVEL_01_07A5C8.c),
+  492 bytes, is a [blocker 09](matching-blockers.md#blocker-09) mixed-padding
+  case: two nops before the inline square root and the first reciprocal, none
+  before the second reciprocal. `gnu-ee-trial-divpad` with `r5900-mfc1`
+  reaches 96 of 125 words; the pinned route reaches 90 of 123.
+- [`LEVEL_01.REL:0x12BF28`](../../nonmatching/levels/LEVEL_01_12BF28.c),
+  464 bytes: 101 of 116 words; only the register assignment of the six-list
+  relocation loop differs.
+- `LEVEL_01.REL:0x0782C8` is listed as a 100-byte function but is the tail of
+  the jump-table body that starts at `0x0781D8`: it uses that body's copies
+  of `$a0` and `$a3` without a frame. Treat the two inventory rows as one
+  body before attempting either.
+- `LEVEL_01.REL:0x0346E8` builds 128-bit constants with `dsll32` and stores
+  them with `sq` ([blocker 16](matching-blockers.md#blocker-16)).
+- The retained near misses at `0x1394D0`, `0x1842C8` and `0x07C8C0` were
+  retried with new forms and did not improve. At `0x07C8C0`, assigning the
+  0x100 base before the level test gives the retail instruction order but
+  merges the base, the constant 13 and the result into one register
+  (67 of 74 words against 72).
