@@ -116,8 +116,12 @@ evidence. Qualification and promotion require the configured gate.
   catalogued `SIG_CalcSignature` placement. The existing resolver agrees
   with all 20 proposed call bindings and 40 proposed data bindings.
   The 21 independent accepted data controls were recompiled and linked
-  exactly under their recorded routes. Register the proposed bindings on
-  a shared source and recheck all placements through the complete gate.
+  exactly under their recorded routes. On 11 December 2026 the source moved
+  to `src/levels/shared/` with these bindings. A targeted run of the
+  unchanged level gate on master `c0d67ebf7` links the 21 placements and the
+  42 control placements exactly and keeps all 21 complete modules identical
+  to retail. It used unpinned local tools; the pinned gate still qualifies
+  the copies.
 - **Quadword zero materialization ([16](#blocker-16)).** Two builds of
   `gnu-ee-trial` differ only in the call to the TI-zero folding pass after
   reload. With `-O2 -G0`, removing that fold restores the register zero and
@@ -2080,7 +2084,7 @@ excluded from its C size.
 | [`0x009D28`](../../nonmatching/levels/FRONTEND_009D28.c), 1,064 bytes | Pinned GNU EE links 1,072 bytes, first difference at byte 28 in allocation of the alpha indicator. | Review the indicator's type and lifetime before trying another profile. |
 | [`0x00D298`](../../nonmatching/levels/FRONTEND_00D298.c), 896 bytes | `gnu-ee-trial` links 872 bytes, first difference at byte 0; six call targets remain in order. Its C signature now agrees with the exact 212-byte callers' register roles, while the original formal argument order remains unproved. | Recover the missing saved-register and branch structure. |
 | [`0x00D948`](../../nonmatching/levels/FRONTEND_00D948.c), 744 bytes | `gnu-ee-trial-divpad` links 728 bytes, first difference at byte 16. | Resolve color-state register lifetime and glyph-unpacking schedule. |
-| [`0x00FC88`](../../src/levels/frontend/FRONTEND_00FC88.c) (accepted 6 December 2026), 732 bytes | `gnu-ee-trial` links 736 bytes, first difference at byte 8. | Recover lifetimes of the module base, flags pointer and checksum. |
+| [`0x00FC88`](../../src/levels/shared/FRONTEND_00FC88.c) (accepted 6 December 2026), 732 bytes | `gnu-ee-trial` links 736 bytes, first difference at byte 8. | Recover lifetimes of the module base, flags pointer and checksum. |
 | [`0x011AD8`](../../nonmatching/levels/FRONTEND_011AD8.c), 744 bytes | `sdk991111sq` links 760 bytes, first difference at byte 0; its stack frame and final tail calls differ. | Find a measured source/profile that retains the retail quadword frame and call endings. |
 | [`0x0149D0`](../../nonmatching/levels/FRONTEND_0149D0.c), 1,084 bytes | Pinned GNU EE links 1,064 bytes, first difference at byte 4; eleven calls retain their order but three branches are missing. | Recover the omitted control-flow paths and live ranges. |
 | [`0x016CD8`](../../src/levels/frontend/FRONTEND_016CD8.c) (accepted 22 November 2026), 1,012 bytes | Pinned GNU EE links 1,012 bytes, first difference at byte 470; the remaining register allocation differs despite equal length. | Recover the C expression and temporary lifetime that select the retail general registers. |
@@ -6164,7 +6168,7 @@ Five more FRONTEND functions link exactly. Each started from a retained attempt 
 - The [menu input dispatch](../../src/levels/frontend/FRONTEND_0175F8.c) at 0x0175F8 tests two helper results that retail does not merge: writing `!a() || !b()` as one condition shares the failure block, so the source repeats the block for each test. Its page counter wraps against a named constant (`int three = 3;`), which keeps the bound in a register and gives retail's `slt` instead of `slti`.
 - The [entry-stack update](../../src/levels/shared/FRONTEND_022C68.c) at 0x022C68 dispatches on `switch ((unsigned int)action)`. The unsigned operand removes the range check, and the compiler emits the linear compare chain 1, 0, 2, 3 that retail has, reusing a register that already holds 1. A small inline helper (`return st->depth != 8;`) gives the `xori` form of the depth test, and each method call reads its entry into a block-local variable, which settles the argument registers.
 - The [progress meters](../../src/levels/frontend/FRONTEND_01BFE8.c) at 0x01BFE8 draw both sprites through a small inline wrapper. Retail copies the first and third float arguments into the second and fourth argument registers; only the inlined wrapper's separate parameters reproduce those copies. It needs the `gnu-ee-trial-divpad` profile and the `r5900-mfc1` assembler, and is listed among that assembler's accepted sources.
-- The [module header check](../../src/levels/frontend/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
+- The [module header check](../../src/levels/shared/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
 - The [class dynamic cast](../../src/levels/shared/FRONTEND_0269E8.c) at 0x0269E8 is the C++ runtime's `__class_type_info::dcast` adapted from public GCC 2.95.3 `gcc/cp/tinfo.cc`. The plain loop over the base table matches under `sdk991111`: the compiler derives the stride-8 offset itself and keeps the object and the index on the stack because it runs out of saved registers. An earlier attempt emulated those stack slots with `volatile` and a hand-stepped offset; neither is needed.
 
 ### Texture transform stack saves and display-list bindings
