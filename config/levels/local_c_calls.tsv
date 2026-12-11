@@ -1291,3 +1291,10 @@ LEVEL_19.REL	src/levels/shared/LEVEL_01_078388.c	func_078CB8	LEVEL_01.REL	src/le
 LEVEL_22.REL	src/levels/shared/LEVEL_01_078388.c	func_078CB8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_078CB8.c	src/levels/22_skyboard_kalidon/LEVEL_22_06B678.c			0x174
 LEVEL_23.REL	src/levels/shared/LEVEL_01_078388.c	func_078CB8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_078CB8.c	src/levels/23_skyboard_challax/LEVEL_23_06FF90.c			0x174
 LEVEL_24.REL	src/levels/shared/LEVEL_01_078388.c	func_078CB8	LEVEL_01.REL	src/levels/01_pokitaru/LEVEL_01_078CB8.c	src/levels/24_treehouse/LEVEL_24_073420.c			0x174
+LEVEL_21.REL	src/levels/15_giant_clank_metalis/LEVEL_15_109AA8.c	func_12B2C0	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_12B2C0.c	src/levels/15_giant_clank_metalis/LEVEL_15_12B2C0.c			0xe0
+LEVEL_21.REL	src/levels/15_giant_clank_metalis/LEVEL_15_109AA8.c	func_12AF50	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_12AF50.c	src/levels/15_giant_clank_metalis/LEVEL_15_12AF50.c			0x124
+LEVEL_21.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c	func_022148	LEVEL_15.REL	src/levels/shared/LEVEL_01_028290.c	src/levels/shared/LEVEL_01_028290.c			0x74,0xe4
+LEVEL_21.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c	func_0995D8	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0995D8.c	src/levels/15_giant_clank_metalis/LEVEL_15_0995D8.c			0xa4,0x114
+LEVEL_21.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c	func_0214C0	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0214C0.c	src/levels/15_giant_clank_metalis/LEVEL_21_0214C0.c			0xb4,0x124
+LEVEL_21.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c	func_097980	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_097980.c	src/levels/15_giant_clank_metalis/LEVEL_15_097980.c			0x144
+LEVEL_21.REL	src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c	func_097898	LEVEL_15.REL	src/levels/15_giant_clank_metalis/LEVEL_15_097898.c	src/levels/15_giant_clank_metalis/LEVEL_15_097898.c			0x14c
