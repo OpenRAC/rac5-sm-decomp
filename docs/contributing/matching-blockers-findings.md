@@ -6627,7 +6627,7 @@ only bodies with no earlier recorded attempt; local unpinned tools:
   (36 bytes) and `LEVEL_04.REL:0x1C621C` (36 bytes). Each continues its
   predecessor without a prologue. Merge them with that body before any
   attempt.
-- [`LEVEL_01.REL:0x15F9B0`](../../src/levels/01_pokitaru/LEVEL_01_15F9B0.c),
+- [`LEVEL_01.REL:0x15F9B0`](../../src/levels/shared/LEVEL_01_15F9B0.c),
   408 bytes, is exact under the pinned compiler at its LEVEL_01 placement.
   Three source facts decide it. The 20-entry id table is `const`; without it,
   the first entry is no longer kept loaded across the item loop (42 of 102
