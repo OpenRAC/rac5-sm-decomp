@@ -90,6 +90,8 @@
 #                 the pinned compiler with patches/0021-rac5-local-call-range-order.patch
 #   gnu-ee-trial-leaf-return-split
 #                 the pinned compiler with patches/0020-rac5-leaf-return-split.patch
+#   gnu-ee-trial-repeated-argument
+#                 Explicit diagnostic only. Defer repeated nonzero arguments on ties.
 #   gnu-ee-trial-fp-mul-order
 #                 gnu-ee-trial with patches/0019-rac5-fp-multiply-ready-order.patch
 #   gnu-ee-trial-move-order
@@ -214,6 +216,9 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
     host_flags="$F$path_map"
   elif [ "$name" = gnu-ee-trial-leaf-return-split ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/leaf-return-split"
+    host_flags="$F$path_map"
+  elif [ "$name" = gnu-ee-trial-repeated-argument ]; then
+    path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/repeated-argument"
     host_flags="$F$path_map"
   elif [ "$name" = gnu-ee-trial-fp-mul-order ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/fp-mul-order"
@@ -645,6 +650,16 @@ SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;
+  gnu-ee-trial-repeated-argument)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
+      "$P/0058-rac5-repeated-argument.patch"
+    sums "$selector" <<< "$TRIAL_SUMS"
+    sums "$selector" <<'SUMS'
+48421d193cca57d6541892300f78c26fcbfdaaeceef4d1fa9d737b84853cae31  gcc/haifa-sched.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
   gnu-ee-trial-fp-mul-order)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
       "$P/0019-rac5-fp-multiply-ready-order.patch"
@@ -856,7 +871,7 @@ rows = []
 for selector in selectors:
     if selector == "pinned":
         rows += [(f"pinned/{name}", boot["tools"][f"{name}_sha256"]) for name in ("cpp", "cc1", "as")]
-    elif selector == "gnu-ee-trial-divpad-sqrt-only":
+    elif selector in ("gnu-ee-trial-divpad-sqrt-only", "gnu-ee-trial-repeated-argument"):
         digest = hashlib.sha256((out / selector / "cc1").read_bytes()).hexdigest()
         print(f"{selector}/cc1 {digest}  diagnostic only, unpinned")
     elif selector in ("span5", "span5b"):

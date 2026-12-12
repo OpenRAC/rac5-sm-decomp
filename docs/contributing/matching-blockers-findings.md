@@ -38,6 +38,41 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA BOOT repeated arguments (13 December 2026)
+
+At `0x01E7D6D8`, the retained [`BLOOM_Downsample`](../../nonmatching/boot/BLOOM_Downsample__FP12RenderTargetT0.c)
+differs in three words on `gnu-ee-trial` with `-O2 -G0`, GNU `as` and the SN
+linker. The three constant arguments of `SYSTEM_SetAlphaTestMode` tie in
+the post-reload scheduler. The first argument is set to the same constant
+again for `SYSTEM_SetBlendEnabled`.
+
+The explicit [diagnostic build](../../tools/compiler/build_gnu_ee.sh)
+`gnu-ee-trial-repeated-argument` adds [one tie breaker](../../tools/compiler/patches/0058-rac5-repeated-argument.patch)
+before original instruction order. It defers a nonzero constant argument when
+an explicit output dependency repeats that assignment after a dependent call.
+The unchanged C links exactly over 644 bytes, excluding four alignment bytes.
+
+Ranking by dependent call count alone also matched the target but changed
+the accepted objects for `main` and `VEC_MakeMatFromYawPitchRoll`. Deferring
+all repeated constants preserved those objects but broke the exact
+`MCPTRANS_DREAM_Render` and `MCPTRANS_SHRINK_Render` witnesses. Both first
+differed at +0x12C with two words swapped around `StencilOp`. Excluding
+copies of the zero register preserves both witnesses and the palette
+update. All 23 accepted BOOT objects tested on `gnu-ee-trial` retain their
+recorded hashes. The target, both transition controls and the three
+square-root witnesses below reproduced the complete 856,120-byte USA
+BOOT ELF with 4,344 bytes from six C functions.
+
+A separate `-O2 -G0` screen changed seven of 284 retained objects. In
+isolated SN links, differing word counts fell from 3 to 0 for the target
+and 276 to 275 for `MCPTRANS_Init`. They rose from 30 to 33 for `DRAW_PostInit`,
+246 to 249 for `RENDEREFFECT_Vignette` and 39 to 41 for `func_01E79380`.
+`TEXMGR_LoadTextureFromMemory` stayed at 332. `SYSTEM_EndFrame` requires
+a sync intrinsic unavailable on this route. Keep the existing profiles
+and seek a second independent exact case before considering qualification.
+The diagnostic remains outside default builds and gate profiles
+([PR #492](https://github.com/OpenRAC/rac5-sm-decomp/pull/492)).
+
 ## USA BOOT unsigned selection ([01](#blocker-01), 12 December 2026)
 
 The retained [`init_mix_info`](../../nonmatching/boot/init_mix_info.c) at

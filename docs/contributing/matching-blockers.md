@@ -114,6 +114,11 @@ example is now accepted after correcting the getter call and adopting a
 returning-branch guard. See the [getter review](matching-blockers-findings.md#context-assisted-structural-search-27-november-2026)
 and [call scheduling measurements](matching-blockers-findings.md#blocker-02).
 
+**Repeated nonzero arguments.** A post-reload tie breaker reproduces
+`BLOOM_Downsample` in a full USA BOOT replay and preserves 23 accepted
+objects. Investigate the three regressions and seek another exact case
+before qualification. See the [repeated argument controls](matching-blockers-findings.md#usa-boot-repeated-arguments-13-december-2026).
+
 **Argument reuse and decrements.** Two experimental scheduling changes
 reproduce the retained USA BOOT `BLOOM_Upsample` in a complete ELF replay.
 The argument reuse change breaks an exact palette update. Keep the

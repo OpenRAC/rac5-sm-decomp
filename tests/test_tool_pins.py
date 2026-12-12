@@ -78,16 +78,17 @@ class ToolPinsTests(unittest.TestCase):
         self.assertIn(profile["source"]["mips_c_before_patch_sha256"], script)
         self.assertIn(profile["source"]["mips_h_sha256"], script)
 
-    def test_sqrt_diagnostic_is_separate_from_gate_profiles(self) -> None:
-        name = "gnu-ee-trial-divpad-sqrt-only"
+    def test_diagnostics_are_separate_from_gate_profiles(self) -> None:
         script = (ROOT / "tools/compiler/build_gnu_ee.sh").read_text(encoding="utf-8")
         defaults = re.search(r'^ALL="([^"]*)"', script, re.MULTILINE).group(1).split()
-        self.assertIn(f"  {name})", script)
-        self.assertNotIn(name, defaults)
-        for area in ("boot", "levels"):
-            profile = compile_boot_trial.json.loads(
-                (ROOT / f"config/{area}/compiler_trial.json").read_text(encoding="utf-8"))
-            self.assertNotIn(name, profile.get("extra_compilers", {}))
+        for name in ("gnu-ee-trial-divpad-sqrt-only", "gnu-ee-trial-repeated-argument"):
+            with self.subTest(name=name):
+                self.assertIn(f"  {name})", script)
+                self.assertNotIn(name, defaults)
+                for area in ("boot", "levels"):
+                    profile = compile_boot_trial.json.loads(
+                        (ROOT / f"config/{area}/compiler_trial.json").read_text(encoding="utf-8"))
+                    self.assertNotIn(name, profile.get("extra_compilers", {}))
 
     def test_every_selector_names_a_pinned_tool(self) -> None:
         script = (ROOT / "tools/compiler/build_gnu_ee.sh").read_text(encoding="utf-8")
