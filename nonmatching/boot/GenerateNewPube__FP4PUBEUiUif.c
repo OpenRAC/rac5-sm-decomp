@@ -4,22 +4,13 @@
    four, stores it and the float argument, picks a random start point and heading, then walks
    the points with step 3, turning sharply every `kink` points and drifting slightly otherwise,
    truncating each coordinate through short. Unused tail points are parked at (255, 208, 0).
-   Measured 28 November 2026 (cc1 flags -O2 -G0 -mno-check-zero-division):
-     gnu-ee-trial cc1 + pinned as: 708/692 bytes, 414 equal, first difference at byte 288.
-     gnu-ee-trial cc1 + r5900-mfc1 as (a level-only assembler today): 700/692, 416 equal,
-     first difference at byte 288.
-   Remaining: (1) the pinned as inserts a load-delay nop after each mfc1 that the retail omits
-   (r5900-mfc1 removes them); (2) the three loop-invariant constant loads before the first loop
-   are hoisted in the order 3.0, 628, 400 where the retail has 400, 628, 3.0; (3) with that
-   loop label aligned, the assembler flushes the preceding mtc1 delay and pads with two nops
-   before the loop head, which the retail does not have. Register allocation, branch layout and
-   the second (aligned) loop already agree.
-   Reopen when a boot assembler without the mfc1 delay is qualified and a hypothesis explains
-   the movable order (loop.c) or the unaligned first loop.
-   Also measured 28 November 2026 with the SN Ps2EeAs assembler route (as=ps2eeas)
-   after gnu-ee-trial: 686 of the 692 body bytes equal, first difference +296 (the
-   object is 696 bytes with its trailing padding word); the remaining words are the
-   order of the three loop constants. */
+   Measured 12 December 2026 (gnu-ee-trial, -O2 -G0 -mno-check-zero-division, ps2eeas):
+   171 of 173 words. No matching credit. Holding the turn in a local and adding it once
+   after the branch restores the order of the three hoisted loop constants.
+   Remaining: before the cosf call, retail copies the angle argument and then advances the
+   counter in the delay slot; here the two instructions are swapped. About 330 source forms
+   leave it unchanged.
+   Reopen with evidence for the counter's type or for how the angle reaches the call. */
 typedef struct { float x, y, z; } VEC3;
 typedef struct { unsigned int count; float f4; char pad[8]; VEC3 pts[40]; } PUBE;
 extern int rand(void);
@@ -43,11 +34,14 @@ void GenerateNewPube__FP4PUBEUiUif(PUBE *p, unsigned int kink, unsigned int len,
     p->pts[0].x = x;
     p->pts[0].y = y;
     for (i = 1; i < len; i++) {
+        float turn;
+
         if (i % kink == 0) {
-            angle += (float)(rand() % 628) / 400.0f;
+            turn = (float)(rand() % 628) / 400.0f;
         } else {
-            angle += (float)(rand() % 628) / 10000.0f - 0.0628f;
+            turn = (float)(rand() % 628) / 10000.0f - 0.0628f;
         }
+        angle += turn;
         p->pts[i].x = (short)(p->pts[i - 1].x + cosf(angle) * 3.0f);
         p->pts[i].y = (short)(p->pts[i - 1].y + sinf(angle) * 3.0f);
     }

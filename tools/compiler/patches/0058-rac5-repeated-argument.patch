@@ -1,0 +1,47 @@
+--- a/gcc/haifa-sched.c
++++ b/gcc/haifa-sched.c
+@@ -4049,1 +4049,35 @@
++/* Break otherwise equal ties by deferring an outgoing constant which
++   is materialized again for the following call.  Only count explicit
++   output dependencies on the same register.  */
++static int
++ee_repeated_argument (insn)
++     rtx insn;
++{
++  rtx set, link;
++  int call = 0, repeated = 0;
++  if (GET_CODE (insn) != INSN)
++    return 0;
++  set = single_set (insn);
++  if (!set || GET_CODE (SET_DEST (set)) != REG
++      || !FUNCTION_ARG_REGNO_P (REGNO (SET_DEST (set)))
++      || SET_SRC (set) == const0_rtx
++      || GET_CODE (SET_SRC (set)) != CONST_INT)
++    return 0;
++  for (link = INSN_DEPEND (insn); link; link = XEXP (link, 1))
++    {
++      rtx next = XEXP (link, 0);
++      if (GET_CODE (next) == CALL_INSN
++          && (!call || INSN_LUID (next) < call))
++        call = INSN_LUID (next);
++      if (GET_CODE (next) == INSN && REG_NOTE_KIND (link) == REG_DEP_OUTPUT)
++        {
++          rtx other = single_set (next);
++          if (other && rtx_equal_p (SET_DEST (other), SET_DEST (set))
++              && rtx_equal_p (SET_SRC (other), SET_SRC (set)))
++            repeated = INSN_LUID (next);
++        }
++    }
++  return call && repeated > call;
++}
++
+ /* Returns a positive value if x is preferred; returns a negative value if
+@@ -4148,1 +4182,8 @@
++  if (reload_completed)
++    {
++      val = ee_repeated_argument (tmp) - ee_repeated_argument (tmp2);
++      if (val)
++        return val;
++    }
++
+   /* If insns are equally good, sort by INSN_LUID (original insn order),

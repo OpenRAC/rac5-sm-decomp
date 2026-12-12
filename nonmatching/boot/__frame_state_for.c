@@ -1,3 +1,8 @@
+/* USA boot 0x01E99388, 472 bytes.
+ * Measured 12 December 2026: all 472 body bytes are exact with sdk991111
+ * and the GNU assembler; each relocated symbol resolves to one retail
+ * address. Rebuilt tools; unaccepted witness.
+ */
 /* __frame_state_for -- gcc 2.9 frame.c (DWARF 2 unwinder for C++ EH).
    EE ABI: 32-bit pointers, 64-bit long.  Helpers are the static routines of
    the same translation unit, kept external here and pinned in the sidecar.  */

@@ -1,4 +1,9 @@
-/* Buffered write callback with a separate flush operation. */
+/* USA boot 0x01ECAC90, 264 bytes.
+ * Buffered write callback with a separate flush operation.
+ * Measured 12 December 2026 (sdk991111sq, -O2 -G0 -fno-gcse, GNU assembler):
+ * all 264 bytes are exact; 33 of 66 words without the option. The default
+ * route gives 48 of 66.
+ * Rebuilt tools; unaccepted witness. */
 extern int write(int fd, const void *buffer, int size);
 
 extern unsigned char D_01FE3048[128];

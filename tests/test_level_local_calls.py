@@ -224,6 +224,7 @@ class LocalCallTests(unittest.TestCase):
         struct.pack_into("<II", module, row["offset"], 0x3C020000, 0x24420160)
         struct.pack_into("<BIBI", module, 0x190, 1, 0x100, 0, 0x104)
         obj = {"symbols": [{"name": symbol, "shndx": 0, "bind": 1}],
+               "text": struct.pack("<II", 0x3C020000, 0x24420000),
                "relocs": [{"offset": offset, "type": kind, "sym": 0, "addend": 0}
                           for offset, kind in ((0, 5), (4, 6))]}
         key = row["module"], row["source"]
@@ -249,6 +250,34 @@ class LocalCallTests(unittest.TestCase):
             resolve(0x160, (content,))
         obj["relocs"][1]["type"] = 4
         with self.assertRaisesRegex(ValueError, "HI16 and LO16"):
+            resolve(0x160)
+
+    def test_data_links_add_the_compiled_offset_from_the_symbol(self) -> None:
+        symbol = "D_000150"
+        row = dict(self.row, offset=0x100)
+        module = bytearray(0x200)
+        header = [0] * 15
+        header[1], header[13] = 0x180, 0x190
+        HEADER.pack_into(module, 0, *header)
+        # The object addresses the symbol plus 0x34, a field of a structure.
+        struct.pack_into("<II", module, row["offset"], 0x3C020000, 0x24420194)
+        struct.pack_into("<BIBI", module, 0x190, 1, 0x100, 0, 0x104)
+        obj = {"symbols": [{"name": symbol, "shndx": 0, "bind": 1}],
+               "text": struct.pack("<II", 0x3C020000, 0x24420034),
+               "relocs": [{"offset": offset, "type": kind, "sym": 0, "addend": 0}
+                          for offset, kind in ((0, 5), (4, 6))]}
+
+        def resolve(target):
+            data = {(row["module"], row["source"]):
+                    [(symbol, target, "ref.c", "local.c", "D_000160")]}
+            return resolved_body_mapping(row, obj, "unused", bytes(module),
+                                         0x140, {}, {}, {}, source_data=data)[0]
+
+        self.assertEqual(resolve(0x160), {symbol: 0x160})
+        with self.assertRaisesRegex(ValueError, "LO16 differs"):
+            resolve(0x164)
+        obj["text"] = struct.pack("<II", 0x3C020001, 0x24420034)
+        with self.assertRaisesRegex(ValueError, "HI16 differs"):
             resolve(0x160)
 
     def test_relative_data_role_uses_both_compiled_anchors(self):
@@ -296,6 +325,7 @@ class LocalCallTests(unittest.TestCase):
         struct.pack_into("<II", module, 0x100, 0x3C020000, 0x244200A0)
         struct.pack_into("<BIBI", module, 0x190, 1, 0x100, 0, 0x104)
         obj = {"symbols": [{"name": symbol, "shndx": 0, "bind": 1}],
+               "text": struct.pack("<II", 0x3C020000, 0x24420000),
                "relocs": [{"offset": offset, "type": kind, "sym": 0, "addend": 0}
                           for offset, kind in ((0, 5), (4, 6))]}
 

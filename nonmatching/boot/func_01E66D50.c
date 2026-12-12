@@ -1,8 +1,11 @@
-/*
- * Isolated SN link, pinned (-O2 -G0). 548 bytes for a 548-byte body.
- * 11 differing words, first at +0x100.
- * Recover packet-field and state lifetimes around the second packet and
- * the fade update.
+/* USA boot 0x01E66D50, 548 bytes.
+ * Measured 12 December 2026: all 548 body bytes are exact on the pinned
+ * compiler with the GNU assembler, but only when g_FadeLevel is read as an
+ * array element, which keeps a display-list load after its store. As a
+ * scalar the body is 128 of 137 words. Accepted func_01E66B28 declares the
+ * same address as a scalar int, so this form is retained, not proposed.
+ * The packet words are cleared in ascending order.
+ * Reopen when the type of the object at 0x01EDDAD4 is established.
  */
 /* USA boot: finish rendering and apply the full-screen fade packet. */
 typedef struct { unsigned int words[4]; } GifTag;
@@ -13,7 +16,9 @@ typedef struct {
 } DisplayList;
 
 extern unsigned char D_01EDDAAC;
-extern unsigned int g_FadeLevel, g_FadeInRate, g_MCP_FrameSwapColor, g_mcpFrameCount;
+extern unsigned int g_FadeLevel[];
+extern unsigned int g_FadeInRate;
+extern unsigned int g_MCP_FrameSwapColor, g_mcpFrameCount;
 extern DisplayList *display_list_current;
 extern GifTag g_cntTag;
 
@@ -35,10 +40,10 @@ static __inline__ void append_fade_tag(DisplayList *list)
 
     *list->last = g_cntTag;
     tag = list->next;
-    tag->words[3] = 0x13000000;
+    tag->words[0] = 0;
     tag->words[1] = 0;
     tag->words[2] = 0;
-    tag->words[0] = 0;
+    tag->words[3] = 0x13000000;
     ++list->next;
     *(unsigned short *)list->last = 1;
     list->last = list->next;
@@ -60,16 +65,16 @@ void func_01E66D50(int update_particles)
     DRAW_EndUpdate__Fv();
     DRAW_PostUpdate__FUi(0);
 
-    if (g_FadeLevel < 255U) {
+    if (g_FadeLevel[0] < 255U) {
         list = display_list_current;
         dlib_displist_set_texture_state__FP13DLIB_DISPLISTiUlUlUlUl(
             list, 1, 0, 1, 68, (unsigned long)0xfe00 << 23);
         append_fade_tag(list);
         SYSTEM_SetDepthTestMode__FbUi(1, 1);
         UTIL_DrawFlatShadedRect__FssssUiUi(0, 0, 512, 416,
-                                           (255U - g_FadeLevel) << 24, 0xffffffU);
+                                           (255U - g_FadeLevel[0]) << 24, 0xffffffU);
         SYSTEM_SetDepthTestMode__FbUi(1, 2);
-        g_FadeLevel += g_FadeInRate;
+        g_FadeLevel[0] += g_FadeInRate;
         append_fade_tag(list);
     }
     SYSTEM_EndFrame__FbUi(1, g_MCP_FrameSwapColor);

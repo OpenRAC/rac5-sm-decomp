@@ -1,9 +1,11 @@
-/* USA boot 01EBACE0.
- * Pinned -O2 -G0 links 272 of 264 bytes with 51 differing words, first at
- * +0x18.
- * The direct caller uses a positive 48000 Hz output rate. Retry with a
- * measured no-division-check boot route before revisiting the conditional
- * moves and flag stores.
+/* USA boot 0x01EBACE0, 264 bytes.
+ * Measured 12 December 2026, pinned compiler, -mno-check-zero-division, GNU
+ * assembler: 264 bytes, 64 of 66 words; first difference +0x18. No credit.
+ * Remaining issue: GCC tests the channel count against the register that
+ * holds 1, retail against the immediate 2, for the first sample size.
+ * Sixty-four spellings of that choice, three inline helpers and other
+ * types leave it unchanged.
+ * Reopen with a reason for GCC to keep the immediate comparison.
  */
 typedef struct {
     unsigned int initial_step;
@@ -25,7 +27,7 @@ void init_mix_info(MixInfo *mix, unsigned int output_rate,
     unsigned int flags;
 
     if (input_bits >= 9)
-        sample_size *= 2;
+        sample_size <<= 1;
 
     if (output_rate < input_rate) {
         unsigned int frames = input_rate / output_rate;
@@ -40,12 +42,11 @@ void init_mix_info(MixInfo *mix, unsigned int output_rate,
         mix->fraction = mult64anddiv(0x80000000u, input_rate, output_rate);
     }
 
+    mix->fraction_even = mix->fraction & ~1u;
     flags = input_channels < 2 ? 0 : 4;
     if (output_channels >= 2)
         flags |= 2;
     if (input_bits >= 9)
         flags |= 1;
-
-    mix->fraction_even = mix->fraction & ~1u;
     mix->flags = flags;
 }

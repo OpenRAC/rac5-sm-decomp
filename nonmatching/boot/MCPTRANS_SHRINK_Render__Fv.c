@@ -1,6 +1,9 @@
-/* USA boot 0x01E6C7F8. Draw the shrink transition model.
- * gnu-ee-trial with pinned. 1336/1336 linked bytes.
- * First differing word at +0x350. Check matrix field grouping before scheduling to reproduce the shared four-store rotation.
+/* USA boot 0x01E6C7F8, 1336 bytes. Draw the shrink transition model.
+ * Measured 12 December 2026: all 1336 body bytes are exact on gnu-ee-trial
+ * with the GNU assembler, and every relocation resolves to its retail
+ * target. The light directions are written first, one light at a time, then
+ * the light colours; interleaving the two matrices rotates four stores.
+ * Rebuilt tools; unaccepted witness.
  */
 typedef struct {
     float values[16];
@@ -141,21 +144,21 @@ void MCPTRANS_SHRINK_Render__Fv(void)
     first = D_01F1E1A8;
     second = D_01F1E1B8;
 
-    lighting.matrix.values[0] = 127.0f;
-    lighting.matrix.values[1] = 127.0f;
-    lighting.matrix.values[5] = 127.0f;
-    lighting.matrix.values[6] = 127.0f;
     axes.matrix.values[0] = first.x;
     axes.matrix.values[4] = first.y;
     axes.matrix.values[8] = first.z;
     axes.matrix.values[1] = second.x;
     axes.matrix.values[5] = second.y;
     axes.matrix.values[9] = second.z;
-    lighting.matrix.values[2] = 50.0f;
     axes.matrix.values[2] = 0.0f;
     axes.matrix.values[6] = 0.0f;
     axes.matrix.values[10] = 0.0f;
+    lighting.matrix.values[0] = 127.0f;
+    lighting.matrix.values[1] = 127.0f;
+    lighting.matrix.values[2] = 50.0f;
     lighting.matrix.values[4] = 50.0f;
+    lighting.matrix.values[5] = 127.0f;
+    lighting.matrix.values[6] = 127.0f;
     lighting.matrix.values[8] = 0.0f;
     lighting.matrix.values[9] = 0.0f;
     lighting.matrix.values[10] = 0.0f;

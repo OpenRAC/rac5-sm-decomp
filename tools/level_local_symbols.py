@@ -287,6 +287,15 @@ def apply_local_calls(calls: list, row: dict, obj: dict, module: bytes,
         origin[symbol] = "qualified-local-c-call"
 
 
+def signed16(value: int) -> int:
+    return value - 0x10000 if value & 0x8000 else value
+
+
+def object_immediate(obj: dict, row: dict, site: int) -> int:
+    """Immediate of the compiled instruction at a module site of this placement."""
+    return struct.unpack_from("<I", obj["text"], site - row["offset"])[0] & 0xFFFF
+
+
 def apply_local_data(data: list, row: dict, obj: dict, module: bytes, code_end: int,
                      mapping: dict[str, int], origin: dict[str, str]) -> None:
     """Require object and retail HI/LO sites to agree with an accepted address role."""
@@ -324,13 +333,18 @@ def apply_local_data(data: list, row: dict, obj: dict, module: bytes, code_end: 
             if (reloc["addend"] != 0 or site in named or fixup is None or fixup.kind != kind
                     or (kind == 1 and sites.get(fixup.low_site, {}).get("type") != 6)):
                 raise ValueError("local C data sites do not match packed HI/LO relocations")
+            # REL objects keep the offset from the symbol (for example a
+            # field of a global structure) in the instruction immediates.
             if kind == 1:
+                offset = ((object_immediate(obj, row, site) << 16)
+                          + signed16(object_immediate(obj, row, fixup.low_site)))
                 high = struct.unpack_from("<I", module, site)[0] & 0xFFFF
-                if high != (target + 0x8000) >> 16:
+                if high != ((target + offset + 0x8000) >> 16) & 0xFFFF:
                     raise ValueError("packed HI16 differs from reviewed local C data target")
             else:
+                offset = signed16(object_immediate(obj, row, site))
                 low = struct.unpack_from("<I", module, site)[0] & 0xFFFF
-                if low != target & 0xFFFF:
+                if low != (target + offset) & 0xFFFF:
                     raise ValueError("packed LO16 differs from reviewed local C data target")
         mapping[symbol] = target
         origin[symbol] = "qualified-local-c-data"

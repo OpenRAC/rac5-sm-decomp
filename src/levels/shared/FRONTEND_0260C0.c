@@ -1,11 +1,3 @@
-/*
- * USA FRONTEND.REL:0x0260C0, 920 bytes. A targeted local link reproduced
- * 920/920 body bytes and the 188-byte jump table at 0x10A070 with sdk991111
- * and the GNU EE assembler at -O2 -G0.
- * The focused replay reproduced all 21 USA modules with unpinned tools. No
- * matching credit. Reopen for pinned qualification and review of applicable
- * placements.
- */
 /* FRONTEND:0x0260C0, 920 bytes. Interpret one DWARF frame instruction. */
 struct cie_info {
     char *augmentation;

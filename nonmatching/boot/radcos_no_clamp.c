@@ -1,6 +1,9 @@
-/* USA boot 0x01EB05B0. The callers do the angle reduction.
- * sdk991111 with pinned. 1012/1012 linked bytes.
- * First differing word at +0x14C. Recover branch-likely scheduling for the shared complement and the sine polynomial operand order.
+/* USA boot 0x01EB05B0, 1012 bytes. The callers do the angle reduction.
+ * Measured 12 December 2026: all 1012 body bytes are exact on the pinned
+ * compiler with the GNU assembler; the body has no relocation. Between pi/2 and 3pi/4 the argument is angle - pi/2: the
+ * earlier attempt subtracted the complement, whose register is only set on
+ * the other path. Each sine power has its own variable.
+ * Rebuilt tools; unaccepted witness.
  */
 static inline float small_cosine(float x)
 {
@@ -20,34 +23,30 @@ static inline float small_cosine(float x)
 static inline float small_sine(float x)
 {
     float square;
-    float power;
-    float result;
+    float cube;
+    float fifth;
+    float seventh;
 
     if (x < 2.0e-9f)
         return 0.0f;
     square = x * x;
-    power = square * x;
-    result = x + power * -0.166666567325592f;
-    power = square * power;
-    result += power * 0.00833220779895782f;
-    power *= square;
-    return result - power * 0.000195168948266655f;
+    cube = square * x;
+    fifth = square * cube;
+    seventh = fifth * square;
+    return x + cube * -0.166666567325592f + fifth * 0.00833220779895782f - seventh * 0.000195168948266655f;
 }
 
 float radcos_no_clamp(float angle)
 {
     if (angle <= 3.1415927410125732f) {
-        float complement;
-
         if (angle <= 1.5707963705062866f) {
             if (angle <= 0.7853981852531433f)
                 return small_cosine(angle);
             return small_sine(1.5707963705062866f - angle);
         }
-        complement = 3.1415927410125732f - angle;
         if (angle <= 2.356194496154785f)
-            return -small_sine(angle - complement);
-        return -small_cosine(complement);
+            return -small_sine(angle - 1.5707963705062866f);
+        return -small_cosine(3.1415927410125732f - angle);
     }
     if (angle <= 4.7123889923095703f) {
         if (angle <= 3.9269907474517822f)

@@ -1,0 +1,6 @@
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -9185,2 +9185,2 @@
+   src = SET_SRC (pattern);
+-  return GET_CODE (src) == DIV || GET_CODE (src) == SQRT;
++  return GET_CODE (src) == SQRT;

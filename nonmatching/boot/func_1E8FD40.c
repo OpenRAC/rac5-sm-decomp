@@ -1,6 +1,10 @@
-/* USA boot. With the pinned GNU route, linked 120 of 120 bytes.
-   First difference +0x24, 8 differing words.
-   Match the order of the links that publish the descriptor pool and chunk. */
+/* USA boot 0x01E8FD40, 120 bytes.
+ * Measured 12 December 2026, pinned compiler, GNU assembler: 120 bytes, 28
+ * of 30 words; first difference +0x24. No matching credit.
+ * The four list links now match. Remaining issue: retail sets the next-node
+ * cursor before the node cursor at the loop entry, GCC the reverse.
+ * More than 700 loop and initialisation forms leave it unchanged.
+ */
 /* Refill the heap's free descriptor list and link the chunk for disposal. */
 typedef struct HeapNode {
     struct HeapNode *next;
@@ -38,17 +42,13 @@ int func_1E8FD40(void) {
         return 1;
     }
     node = first;
-    next = node + 1;
-    for (i = 61; i >= 0; --i) {
-        node->next = next;
-        ++node;
-        ++next;
+    for (i = 0; i < 62; i++) {
+        node->next = &first[i + 1];
+        node++;
     }
-    old_pool = gPs2Heap.pool;
-    old_chunk = gPs2Heap.chunks;
-    gPs2Heap.chunks = chunk;
-    chunk->nodes[63].next = old_pool;
+    chunk->nodes[63].next = gPs2Heap.pool;
     gPs2Heap.pool = first;
-    chunk->next = old_chunk;
+    chunk->next = gPs2Heap.chunks;
+    gPs2Heap.chunks = chunk;
     return 0;
 }

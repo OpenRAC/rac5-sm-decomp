@@ -1,3 +1,8 @@
+/* USA boot 0x01E654F8, 180 bytes.
+ * Measured 12 December 2026: all 180 body bytes are exact with the pinned compiler
+ * and the GNU assembler; each relocated symbol resolves to one retail
+ * address. Rebuilt tools; unaccepted witness.
+ */
 /* higIoOpenInternal — RAC2-era high-level I/O open wrapper, adapted from the
    RAC5 retail shape at 0x01E654F8: expand a UMD path into a 0x100-byte
    buffer, retry while the UMD state handler asks to, then record the fd in

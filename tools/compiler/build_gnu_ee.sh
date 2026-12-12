@@ -21,6 +21,9 @@
 #                 its cc1: gnu-ee-trial-divpad + patches/0004-rac5-blockmove-loopcount.patch
 #   gnu-ee-trial-divpad-loadfeed
 #                 its cc1: gnu-ee-trial-divpad with 0013-rac5-divpad-loadfeed.patch
+#   gnu-ee-trial-divpad-sqrt-only
+#                 explicit diagnostic only, outside the default builds and gate profiles.
+#                 Keep divpad scheduling restrictions and pad only SFmode SQRT.
 #   gnu-ee-trial-divpad-division-only
 #                 its cc1: gnu-ee-trial-divpad with 0017-rac5-divpad-division-only.patch
 #   gnu-ee-trial-divpad-loadwriteback
@@ -87,6 +90,8 @@
 #                 the pinned compiler with patches/0021-rac5-local-call-range-order.patch
 #   gnu-ee-trial-leaf-return-split
 #                 the pinned compiler with patches/0020-rac5-leaf-return-split.patch
+#   gnu-ee-trial-repeated-argument
+#                 Explicit diagnostic only. Defer repeated nonzero arguments on ties.
 #   gnu-ee-trial-fp-mul-order
 #                 gnu-ee-trial with patches/0019-rac5-fp-multiply-ready-order.patch
 #   gnu-ee-trial-move-order
@@ -206,8 +211,14 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
   if [ "$name" = gnu-ee-trial-divpad-division-only ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/division-only"
     host_flags="$F$path_map"
+  elif [ "$name" = gnu-ee-trial-divpad-sqrt-only ]; then
+    path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/sqrt-only"
+    host_flags="$F$path_map"
   elif [ "$name" = gnu-ee-trial-leaf-return-split ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/leaf-return-split"
+    host_flags="$F$path_map"
+  elif [ "$name" = gnu-ee-trial-repeated-argument ]; then
+    path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/repeated-argument"
     host_flags="$F$path_map"
   elif [ "$name" = gnu-ee-trial-fp-mul-order ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/fp-mul-order"
@@ -639,6 +650,16 @@ SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;
+  gnu-ee-trial-repeated-argument)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
+      "$P/0058-rac5-repeated-argument.patch"
+    sums "$selector" <<< "$TRIAL_SUMS"
+    sums "$selector" <<'SUMS'
+48421d193cca57d6541892300f78c26fcbfdaaeceef4d1fa9d737b84853cae31  gcc/haifa-sched.c
+SUMS
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
   gnu-ee-trial-fp-mul-order)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
       "$P/0019-rac5-fp-multiply-ready-order.patch"
@@ -662,6 +683,14 @@ SUMS
       sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed \
         's|^ff5708db[0-9a-f]*  |06428491afd23d48c90d37bba68ef3bdb496d3073ce76437f66c2619406998e0  |')"
     fi
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-divpad-sqrt-only)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0002-rac5-div-pad.patch" "$P/0003-rac5-upstream-saves-divpad.patch" "$P/0057-rac5-divpad-sqrt-only.patch"
+    sums "$selector" <<< "$(echo "$DIVPAD_SUMS" | sed \
+      's|^ff5708db[0-9a-f]*  |2548705e1758acf1c7a848853d2ee037610c73c0230f9e7cda1e59b5d92ed97b  |')"
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;
@@ -842,6 +871,9 @@ rows = []
 for selector in selectors:
     if selector == "pinned":
         rows += [(f"pinned/{name}", boot["tools"][f"{name}_sha256"]) for name in ("cpp", "cc1", "as")]
+    elif selector in ("gnu-ee-trial-divpad-sqrt-only", "gnu-ee-trial-repeated-argument"):
+        digest = hashlib.sha256((out / selector / "cc1").read_bytes()).hexdigest()
+        print(f"{selector}/cc1 {digest}  diagnostic only, unpinned")
     elif selector in ("span5", "span5b"):
         tools = boot["extra_assemblers"][selector]["tools"]
         rows.append((f"{selector}/{tools['assembler']}", tools["assembler_sha256"]))

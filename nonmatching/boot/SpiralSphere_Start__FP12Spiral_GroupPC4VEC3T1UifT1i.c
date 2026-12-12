@@ -11,14 +11,11 @@
  * The function creates the particle group, stores the spiral parameters, and
  * computes an unused endpoint difference. It then emits 32 joints, or 64 when
  * closed, at evenly spaced parameters.
- * Reopen with gnu-ee-trial cc1 plus the SN Ps2EeAs assembler (as=ps2eeas,
- * a route already used by level sources), or with any qualified assembler that
- * does not pad a hazard before a label.
  * Group field names are local; only the offsets are evidenced by this body.
- * Also measured 28 November 2026 with the SN Ps2EeAs assembler route
- * (as=ps2eeas): 360 bytes, 284 equal under gnu-ee-trial (257 under the
- * default route). It removes the hazard nop before the loop label but also
- * another nop retail keeps, so neither assembler reproduces this body.
+ * Measured 12 December 2026: all 364 body bytes are exact with the
+ * gnu-ee-trial-divpad compiler and the SN Ps2EeAs assembler (as=ps2eeas).
+ * The compiler supplies the division padding that ps2eeas leaves out under
+ * plain gnu-ee-trial (360 bytes). Rebuilt tools; unaccepted witness.
  */
 typedef struct { float x, y, z; } VEC3;
 typedef struct { float t; } Spiral_Point;

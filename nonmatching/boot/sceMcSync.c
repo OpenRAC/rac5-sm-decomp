@@ -1,3 +1,8 @@
+/* USA boot 0x01EC44D8, 196 bytes.
+ * Measured 12 December 2026: all 196 body bytes are exact with sdk991111
+ * and the GNU assembler; each relocated symbol resolves to one retail
+ * address. Rebuilt tools; unaccepted witness.
+ */
 extern int MC_STATUS;
 extern int MC_SEMA;
 extern int MC_SEMA2;

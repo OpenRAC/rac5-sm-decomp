@@ -1,8 +1,4 @@
-/* USA LEVEL_01.REL:0x18D3A8, 244-byte candidate (21 November 2026).
- * Measured pinned: 4 differing words; first difference at 0x58.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
- */
+/* LEVEL_01:0x18D3A8 -- once the frame counter reaches its start time, starts the queued ATRAC voice stream at the louder of the two volume settings and clears the queued name; releases the stream when it has stopped. */
 typedef struct ATRACInst ATRACInst;
 
 typedef struct {
@@ -29,16 +25,17 @@ static __inline__ float *maxRef(float *a, float *b)
 
 void func_18D3A8(void)
 {
-    float v[2];
+    float a;
+    float b;
     float *p;
     float *q;
 
     if (!(D_001F3FB8 < D_00208704)) {
         if (D_00208600[0] != 0 && D_002085F8 == 0) {
-            p = &v[0];
-            q = &v[1];
-            v[0] = (float)D_001F3FAC->vol_b / 255.0f;
-            v[1] = (float)D_001F3FAC->vol_a / 255.0f;
+            p = &a;
+            q = &b;
+            a = (float)D_001F3FAC->vol_b / 255.0f;
+            b = (float)D_001F3FAC->vol_a / 255.0f;
             SND_SetVOVolume__Ff(*maxRef(p, q));
             D_002085F8 = SND_PlayATRAC__FPCcPifb(D_00208600, 0, 1.0f, 1);
             D_00208600[0] = 0;

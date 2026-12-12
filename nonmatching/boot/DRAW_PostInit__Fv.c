@@ -1,6 +1,8 @@
-/* USA boot draw allocation. The isolated link is 476 of 480 bytes with
- * its first difference at +0x58. Revisit the liveness of the context and
- * mesh end addresses across the allocator call and free-list setup. */
+/* USA boot 0x01E780C8, 480 bytes.
+ * Measured 12 December 2026: all 480 body bytes are exact with the pinned compiler, -fno-builtin
+ * and the GNU assembler; each relocated symbol resolves to one retail
+ * address. Rebuilt tools; unaccepted witness.
+ */
 typedef struct DrawMesh {
     unsigned char opaque[20];
 } DrawMesh;

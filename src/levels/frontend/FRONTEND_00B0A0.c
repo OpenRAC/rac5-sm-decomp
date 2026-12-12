@@ -1,11 +1,3 @@
-/*
- * USA FRONTEND.REL:0x00B0A0, 556 bytes. A targeted local link reproduced
- * 556/556 body bytes and the 72-byte jump table at 0x107780 with pinned and
- * the GNU EE assembler at -O2 -G0.
- * The focused replay reproduced all 21 USA modules with unpinned tools. No
- * matching credit. Reopen for pinned qualification and review of applicable
- * placements.
- */
 /* FRONTEND:0x00B0A0, 556 bytes. Draws up to three glyph quads for one character code: the code is decoded into a byte count and up to three table-driven texture cells, then the quads are emitted with the given colour. */
 
 extern int func_00AF50(unsigned short code, unsigned char *out);

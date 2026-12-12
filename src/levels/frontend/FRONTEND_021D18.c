@@ -1,11 +1,3 @@
-/*
- * USA FRONTEND.REL:0x021D18, 964 bytes. A targeted local link reproduced
- * 964/964 body bytes and the 28-byte jump table at 0x109DE0 with pinned and
- * the GNU EE assembler at -O2 -G0 -fno-builtin.
- * The focused replay reproduced all 21 USA modules with unpinned tools. No
- * matching credit. Reopen for pinned qualification and review of applicable
- * placements.
- */
 /* FRONTEND:0x021D18, 964 bytes. Per-frame state machine over the 0x824-byte stream records: picks the first usable record when none is selected, then advances its state (queued streaming copies in 0x6000-byte chunks, state 6 handling, closing the selection when done). */
 typedef struct {
     int pad00[2];

@@ -98,6 +98,11 @@ lists how to find them.
 See the [near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026)
 and [measurements](matching-blockers-findings.md#blocker-01).
 
+**Unsigned selection.** The retained USA BOOT `init_mix_info` links
+exactly in a complete replay with experimental comparison lowering and
+local allocation. The comparison change alone swaps the temporaries.
+See the [selection controls](matching-blockers-findings.md#usa-boot-unsigned-selection-01-12-december-2026).
+
 ### Blocker 02
 
 **Partial — call scheduling and delay slots.** Correct argument recovery has
@@ -108,6 +113,17 @@ order after the call contract is established. The 48-byte
 example is now accepted after correcting the getter call and adopting a
 returning-branch guard. See the [getter review](matching-blockers-findings.md#context-assisted-structural-search-27-november-2026)
 and [call scheduling measurements](matching-blockers-findings.md#blocker-02).
+
+**Repeated nonzero arguments.** A post-reload tie breaker reproduces
+`BLOOM_Downsample` in a full USA BOOT replay and preserves 23 accepted
+objects. Investigate the three regressions and seek another exact case
+before qualification. See the [repeated argument controls](matching-blockers-findings.md#usa-boot-repeated-arguments-13-december-2026).
+
+**Argument reuse and decrements.** Two experimental scheduling changes
+reproduce the retained USA BOOT `BLOOM_Upsample` in a complete ELF replay.
+The argument reuse change breaks an exact palette update. Keep the
+ordinary profile and look for independent evidence distinguishing the
+two call sites. See the [paired controls](matching-blockers-findings.md#usa-boot-scheduling-around-calls-02-12-december-2026).
 
 **Nested loops.** Counting previously inserted padding in the post-delay-slot
 pass reproduces the 216-byte `SIG_CalcCaseInsensitiveSignature` witness.
@@ -192,11 +208,13 @@ argument and return contract. The approach has placement evidence in
 **Recipe — conditional moves.** A conditional pointer selection reproduces
 the measured `movn` pattern. Retry a concrete family only if the remaining
 operands, lifetimes and placement support that form. When retail keeps a
-real branch instead, add a dead statement to the `if` body, such as clearing
-the tested value: the early jump passes convert only a single-assignment
-body, and flow removes the dead statement later. This matches
-`LEVEL_02_1B4A28`, `LEVEL_02_1B6E58` and `LEVEL_02_1B7200`
-([#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481)).
+real branch instead, the forms tried so far are not accepted. A dead
+statement in the `if` body, such as clearing the tested value, linked
+`LEVEL_02_1B4A28`, `LEVEL_02_1B6E58` and `LEVEL_02_1B7200` exactly, but
+[#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481) was closed
+without merge on 11 December 2026: working rule 6 excludes a statement
+added only to steer the jump passes. The three bodies stay retained near
+misses until a source form keeps the branch without a dead statement.
 [Measurements](matching-blockers-findings.md#blocker-10)
 
 ### Blocker 11

@@ -1,7 +1,10 @@
-/* USA boot 0x01E7E728. Isolated gnu-ee-trial/pinned body 1656 bytes.
- * First differing word at +0xD4.
- * Recover the original packet tag's alignment and aggregate copy from the display-list callers
- * around the first changed instruction.
+/* USA BOOT RENDEREFFECT_HDR__Fv at 0x01E7E728, 1672 body bytes.
+ * 12 December 2026, gnu-ee-trial -O2 -G0, GNU as and isolated SN link:
+ * 1656 compiled bytes, 361 differing words including the missing suffix.
+ * The first differing byte moves from +0xD4 to +0xDA.
+ * VRAM_InitGraphics uses the same dimension fields and halfword at +0x0C.
+ * The pyramid advances an unsigned index from one to four. Recover the
+ * separate address and format cursors before retrying the loop. No credit.
  */
 /* SCUS_976.15 HDR pass with optional display of the render-target pyramid. */
 typedef struct DLIB_DISPLIST {
@@ -38,7 +41,8 @@ typedef struct RenderTarget {
     unsigned int address;
     unsigned short width;
     unsigned short height;
-    unsigned int field0c;
+    unsigned short field0C;
+    unsigned short field0E;
     unsigned int format;
 } RenderTarget;
 
@@ -69,10 +73,10 @@ static __inline__ void make_pyramid(RenderTarget *targets)
 {
     unsigned int address = gRT_AuxBuffer.address;
     unsigned int format = gRT_AuxBuffer.format;
-    int i;
+    unsigned int i;
 
-    gRT_AuxBuffer.height = 256;
     gRT_AuxBuffer.width = 256;
+    gRT_AuxBuffer.height = 256;
     targets[0] = gRT_AuxBuffer;
     for (i = 1; i < 4; ++i) {
         RenderTarget *target = &targets[i];

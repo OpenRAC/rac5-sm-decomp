@@ -1,3 +1,8 @@
+/* USA boot 0x01EA3FD8, 120 bytes.
+ * Measured 12 December 2026: all 120 body bytes are exact with sdk991111
+ * and the GNU assembler; each relocated symbol resolves to one retail
+ * address. Rebuilt tools; unaccepted witness.
+ */
 /* scePadGetState — retail 0x01EA3FD8..0x01EA4050 (120 bytes).
  * libpad; the slot record sits at 0x01FD3650, stride 0x70 per port and
  * 0x1C per slot, `linked` at +0x10.
