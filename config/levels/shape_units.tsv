@@ -17,16 +17,16 @@ frontend	FRONTEND_001E10	function	112	1	1	1	1	1	src/levels/frontend/FRONTEND_001
 frontend	FRONTEND_001E80	function	44	1	1	1	1	1	src/levels/frontend/FRONTEND_001E80.c		
 frontend	FRONTEND_001EE8	function	232	1	1	1	1	1	src/levels/frontend/FRONTEND_001EE8.c		
 frontend	FRONTEND_002158	function	84	1	1	1	1	1	src/levels/frontend/FRONTEND_002158.c		
-frontend	FRONTEND_0022C0	function	276	1	0	1	0	1			
-frontend	FRONTEND_0023D4	function	8	1	0	1	0	1			
-frontend	FRONTEND_0023DC	function	36	1	0	1	0	1			
-frontend	FRONTEND_002400	function	8	1	0	1	0	1			
-frontend	FRONTEND_002408	function	36	1	0	1	0	1			
-frontend	FRONTEND_00242C	function	8	1	0	1	0	1			
-frontend	FRONTEND_002434	function	8	1	0	1	0	1			
-frontend	FRONTEND_00243C	function	8	1	0	1	0	1			
-frontend	FRONTEND_002444	function	216	1	0	1	0	1			
-frontend	FRONTEND_00251C	function	56	1	0	1	0	1			
+frontend	FRONTEND_0022C0	function	276	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_0023D4	function	8	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_0023DC	function	36	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_002400	function	8	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_002408	function	36	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_00242C	function	8	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_002434	function	8	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_00243C	function	8	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_002444	function	216	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
+frontend	FRONTEND_00251C	function	56	1	1	1	1	1	src/levels/frontend/FRONTEND_0022C0.c		
 frontend	FRONTEND_002830	fragment	12	1	0	0	0	1			
 frontend	FRONTEND_003364	fragment	56	1	0	0	0	1			
 frontend	FRONTEND_0033CC	fragment	32	1	0	0	0	1			
@@ -69,6 +69,8 @@ frontend	FRONTEND_00A8EC	fragment	24	1	0	0	0	1
 frontend	FRONTEND_00A91C	fragment	8	1	0	0	0	1			
 frontend	FRONTEND_00A988	fragment	20	1	0	0	0	1			
 frontend	FRONTEND_00ADF0	function	252	1	0	1	0	1			
+frontend	FRONTEND_00B090	fragment	12	1	0	0	0	1			
+frontend	FRONTEND_00B0A0	fragment	124	1	1	0	0	1	src/levels/frontend/FRONTEND_00B0A0.c		
 frontend	FRONTEND_00B66C	fragment	32	1	0	0	0	1			
 frontend	FRONTEND_00B6F8	fragment	36	1	0	0	0	1			
 frontend	FRONTEND_00B8D4	fragment	8	1	0	0	0	1			
@@ -131,6 +133,8 @@ frontend	FRONTEND_01B8E0	function	316	1	1	1	1	1	src/levels/frontend/FRONTEND_01B
 frontend	FRONTEND_01BA88	function	1376	1	0	1	0	1			
 frontend	FRONTEND_01BFE8	function	812	1	1	1	1	1	src/levels/frontend/FRONTEND_01BFE8.c		
 frontend	FRONTEND_01C8DC	fragment	32	1	0	0	0	1			
+frontend	FRONTEND_01DA9C	fragment	32	1	0	0	0	1			SHARED/Config/config.cpp
+frontend	FRONTEND_01DAC0	fragment	200	1	1	0	0	1	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		SHARED/Config/config.cpp
 frontend	FRONTEND_01DFD8	fragment	20	1	0	0	0	1			
 frontend	FRONTEND_01E6BC	fragment	432	1	0	0	0	1			
 frontend	FRONTEND_01E8C8	fragment	84	1	0	0	0	1			
@@ -156,7 +160,7 @@ frontend	FRONTEND_022790	function	48	1	1	1	1	1	src/levels/frontend/FRONTEND_0227
 frontend	FRONTEND_0227C0	fragment	4	1	0	0	0	1			
 frontend	FRONTEND_022840	function	44	1	1	1	1	1	src/levels/frontend/FRONTEND_022840.c		
 frontend	FRONTEND_022878	function	40	1	1	1	1	1	src/levels/frontend/FRONTEND_022878.c		
-frontend	alignment_padding	padding	2104	1	0	0	0	1			
+frontend	alignment_padding	padding	2112	1	0	0	0	1			
 01_pokitaru	LEVEL_01_015EE8	function	80	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_015EE8.c		
 01_pokitaru	LEVEL_01_01A320	fragment	20	1	0	0	0	1			
 01_pokitaru	LEVEL_01_0320E0	function	216	1	1	1	1	1	src/levels/01_pokitaru/LEVEL_01_0320E0.c		
@@ -390,7 +394,7 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 02_ryllus	LEVEL_02_0EF038	function	1860	1	0	1	0	1			
 02_ryllus	LEVEL_02_0EF780	function	44	1	1	1	1	1	src/levels/02_ryllus/LEVEL_02_0EF780.c		
 02_ryllus	LEVEL_02_0F0510	function	1632	1	0	1	0	1			
-02_ryllus	LEVEL_02_0F0B70	function	380	1	0	1	0	1			
+02_ryllus	LEVEL_02_0F0B70	function	380	1	1	1	1	1	src/levels/02_ryllus/LEVEL_02_0F0B70.c		
 02_ryllus	LEVEL_02_129E78	function	76	1	1	1	1	1	src/levels/02_ryllus/LEVEL_02_129E78.c		
 02_ryllus	LEVEL_02_129EC4	fragment	8	1	0	0	0	1			
 02_ryllus	LEVEL_02_12F694	fragment	64	1	0	0	0	1			
@@ -1043,7 +1047,7 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 03_kalidon	LEVEL_03_19C0E0	function	172	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_19C0E0.c		
 03_kalidon	LEVEL_03_19C198	function	172	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_19C198.c		
 03_kalidon	LEVEL_03_19C2A0	function	1880	1	0	1	0	1			
-03_kalidon	LEVEL_03_19C9F8	function	308	1	0	1	0	1			
+03_kalidon	LEVEL_03_19C9F8	function	308	1	1	1	1	1	src/levels/03_kalidon/LEVEL_03_19C9F8.c		
 03_kalidon	LEVEL_03_19CB90	function	316	1	0	1	0	1			
 03_kalidon	LEVEL_03_19CCCC	function	20	1	0	1	0	1			
 03_kalidon	LEVEL_03_19CCE0	function	156	1	0	1	0	1			
@@ -1588,7 +1592,7 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 06_challax	LEVEL_06_17CA78	function	144	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17CA78.c		
 06_challax	LEVEL_06_17DE30	function	292	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17DE30.c		
 06_challax	LEVEL_06_17DF58	function	68	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17DF58.c		
-06_challax	LEVEL_06_17E108	function	216	1	0	1	0	1			
+06_challax	LEVEL_06_17E108	function	216	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17E108.c		
 06_challax	LEVEL_06_17E1E8	function	256	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17E1E8.c		
 06_challax	LEVEL_06_17E2E8	function	56	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17E2E8.c		
 06_challax	LEVEL_06_17E320	function	64	1	1	1	1	1	src/levels/06_challax/LEVEL_06_17E320.c		
@@ -1626,7 +1630,7 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 06_challax	LEVEL_06_183258	function	116	1	1	1	1	1	src/levels/06_challax/LEVEL_06_183258.c		
 06_challax	LEVEL_06_1832D0	function	1152	1	0	1	0	1			
 06_challax	LEVEL_06_183800	function	356	1	0	1	0	1			
-06_challax	LEVEL_06_183968	function	220	1	0	1	0	1			
+06_challax	LEVEL_06_183968	function	220	1	1	1	1	1	src/levels/06_challax/LEVEL_06_183968.c		
 06_challax	LEVEL_06_183A48	function	980	1	0	1	0	1			
 06_challax	LEVEL_06_183E20	function	324	1	0	1	0	1			
 06_challax	LEVEL_06_1840A0	function	668	1	0	1	0	1			
@@ -2298,7 +2302,7 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 08_dayni_moon	LEVEL_08_1CAB60	function	40	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1CAB60.c		
 08_dayni_moon	LEVEL_08_1CAB88	function	136	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1CAB88.c		
 08_dayni_moon	LEVEL_08_1E3228	function	324	1	0	1	0	1			
-08_dayni_moon	LEVEL_08_1E3378	function	316	1	0	1	0	1			
+08_dayni_moon	LEVEL_08_1E3378	function	316	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1E3378.c		
 08_dayni_moon	LEVEL_08_1F3F38	function	732	1	0	1	0	1			
 08_dayni_moon	LEVEL_08_1F4218	function	584	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1F4218.c		
 08_dayni_moon	LEVEL_08_1F4460	function	72	1	1	1	1	1	src/levels/08_dayni_moon/LEVEL_08_1F4460.c		
@@ -3126,7 +3130,7 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_0F6778	function	100	1	1	1	1	1	src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS/LEVEL_15_0F6778.c		MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F67E0	function	1320	1	0	1	0	1			MOBYS/GCS/GCS.cpp
 15_giant_clank_metalis	LEVEL_15_0F6D08	function	20	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0F6D08.c		
-15_giant_clank_metalis	LEVEL_15_0F6D20	function	364	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_0F6D20	function	364	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0F6D20.c		
 15_giant_clank_metalis	LEVEL_15_0F6E90	function	688	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0F6E90.c		
 15_giant_clank_metalis	LEVEL_15_0F7140	function	56	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0F7140.c		
 15_giant_clank_metalis	LEVEL_15_0F7178	function	28	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_0F7178.c		
@@ -3306,7 +3310,7 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 15_giant_clank_metalis	LEVEL_15_108190	function	5696	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_1097F0	function	484	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1097F0.c		
 15_giant_clank_metalis	LEVEL_15_1099D8	function	208	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_1099D8.c		
-15_giant_clank_metalis	LEVEL_15_109AA8	function	368	1	0	1	0	1			
+15_giant_clank_metalis	LEVEL_15_109AA8	function	368	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_109AA8.c		
 15_giant_clank_metalis	LEVEL_15_109C18	function	384	1	1	1	1	1	src/levels/15_giant_clank_metalis/LEVEL_15_109C18.c		
 15_giant_clank_metalis	LEVEL_15_109D98	function	2124	1	0	1	0	1			
 15_giant_clank_metalis	LEVEL_15_10A5E8	function	268	1	0	1	0	1			
@@ -3944,11 +3948,11 @@ frontend	alignment_padding	padding	2104	1	0	0	0	1
 17_multiplayer_02	LEVEL_17_150B48	function	280	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_150B48.c		
 17_multiplayer_02	LEVEL_17_150C60	function	168	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_150C60.c		
 17_multiplayer_02	LEVEL_17_150D08	function	52	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_150D08.c		
-17_multiplayer_02	LEVEL_17_150D40	function	428	1	0	1	0	1			
+17_multiplayer_02	LEVEL_17_150D40	function	428	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_150D40.c		
 17_multiplayer_02	LEVEL_17_150EF0	function	172	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_150EF0.c		
 17_multiplayer_02	LEVEL_17_150FE8	fragment	12	1	0	0	0	1			
 17_multiplayer_02	LEVEL_17_150FF8	function	884	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_150FF8.c		
-17_multiplayer_02	LEVEL_17_151390	function	412	1	0	1	0	1			
+17_multiplayer_02	LEVEL_17_151390	function	412	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_151390.c		
 17_multiplayer_02	LEVEL_17_151540	function	392	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_151540.c		
 17_multiplayer_02	LEVEL_17_1526D8	function	108	1	1	1	1	1	src/levels/17_multiplayer_02/LEVEL_17_1526D8.c		
 17_multiplayer_02	LEVEL_17_152750	function	2336	1	0	1	0	1			
@@ -4603,11 +4607,10 @@ shared	FRONTEND_00AC9C	fragment	8	1	0	0	0	8
 shared	FRONTEND_00ACA8	function	324	1	0	1	0	20			
 shared	FRONTEND_00AEEC	fragment	8	4	0	0	0	19			
 shared	FRONTEND_00AF50	function	320	1	0	1	0	20			
-shared	FRONTEND_00B090	fragment	140	1	0	0	0	20			
-shared	FRONTEND_00B11C	function	8	1	0	1	0	20			
-shared	FRONTEND_00B124	function	16	1	0	1	0	20			
-shared	FRONTEND_00B134	function	20	1	0	1	0	20			
-shared	FRONTEND_00B148	function	388	1	0	1	0	20			
+shared	FRONTEND_00B11C	function	8	1	1	1	1	20	src/levels/frontend/FRONTEND_00B0A0.c		
+shared	FRONTEND_00B124	function	16	1	1	1	1	20	src/levels/frontend/FRONTEND_00B0A0.c		
+shared	FRONTEND_00B134	function	20	1	1	1	1	20	src/levels/frontend/FRONTEND_00B0A0.c		
+shared	FRONTEND_00B148	function	388	1	1	1	1	20	src/levels/frontend/FRONTEND_00B0A0.c		
 shared	FRONTEND_00B2CC	fragment	132	1	0	0	0	20			
 shared	FRONTEND_00B350	function	8	1	0	1	0	20			
 shared	FRONTEND_00B358	function	16	1	0	1	0	20			
@@ -4664,7 +4667,7 @@ shared	FRONTEND_00EE90	function	20	2	2	2	2	20	src/levels/shared/FRONTEND_00EE90.
 shared	FRONTEND_00EEC0	function	1556	1	0	1	0	20			
 shared	FRONTEND_00F4D8	function	1512	1	0	1	0	20			
 shared	FRONTEND_00FAC0	function	456	1	1	1	1	20	src/levels/frontend/FRONTEND_00FAC0.c		
-shared	FRONTEND_00FC88	function	732	1	1	1	1	20	src/levels/frontend/FRONTEND_00FC88.c		
+shared	FRONTEND_00FC88	function	732	1	1	1	1	20	src/levels/shared/FRONTEND_00FC88.c		
 shared	FRONTEND_00FF68	function	176	1	1	1	1	20	src/levels/frontend/FRONTEND_00FF68.c		
 shared	FRONTEND_010018	function	360	1	0	1	0	20			
 shared	FRONTEND_010180	function	76	1	1	1	1	20	src/levels/frontend/FRONTEND_010180.c		
@@ -4855,22 +4858,21 @@ shared	FRONTEND_01D7C0	function	172	1	0	1	0	20			SHARED/Config/config.cpp
 shared	FRONTEND_01D86C	function	180	1	0	1	0	20			SHARED/Config/config.cpp
 shared	FRONTEND_01D920	function	156	1	0	1	0	20			SHARED/Config/config.cpp
 shared	FRONTEND_01D9BC	function	224	1	0	1	0	20			SHARED/Config/config.cpp
-shared	FRONTEND_01DA9C	fragment	236	1	0	0	0	20			SHARED/Config/config.cpp
-shared	FRONTEND_01DB88	function	28	1	0	1	0	20			
-shared	FRONTEND_01DBA4	function	12	1	0	1	0	20			
-shared	FRONTEND_01DBB0	function	72	1	0	1	0	20			
-shared	FRONTEND_01DBF8	function	28	1	0	1	0	20			
-shared	FRONTEND_01DC14	function	28	1	0	1	0	20			
-shared	FRONTEND_01DC30	function	40	1	0	1	0	20			
-shared	FRONTEND_01DC58	function	52	1	0	1	0	20			
-shared	FRONTEND_01DC8C	function	240	1	0	1	0	20			
-shared	FRONTEND_01DD7C	function	32	1	0	1	0	20			
-shared	FRONTEND_01DD9C	function	88	1	0	1	0	20			
-shared	FRONTEND_01DDF4	function	32	1	0	1	0	20			
-shared	FRONTEND_01DE14	function	32	1	0	1	0	20			
-shared	FRONTEND_01DE34	function	56	1	0	1	0	20			
-shared	FRONTEND_01DE6C	function	68	1	0	1	0	20			
-shared	FRONTEND_01DEB0	function	296	1	0	1	0	20			
+shared	FRONTEND_01DB88	function	28	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DBA4	function	12	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DBB0	function	72	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DBF8	function	28	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DC14	function	28	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DC30	function	40	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DC58	function	52	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DC8C	function	240	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DD7C	function	32	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DD9C	function	88	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DDF4	function	32	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DE14	function	32	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DE34	function	56	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DE6C	function	68	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
+shared	FRONTEND_01DEB0	function	296	1	1	1	1	20	src/levels/frontend/SHARED/Config/config/FRONTEND_01DAC0.c		
 shared	FRONTEND_01DFF0	function	344	1	1	1	1	20	src/levels/frontend/HIT_fopen_internal__FPCcT0_FRONTEND.c	HIT_fopen_internal__FPCcT0	
 shared	FRONTEND_01E148	fragment	12	3	0	0	0	20			
 shared	FRONTEND_01E158	function	72	1	1	1	1	20	src/levels/frontend/HIT_fseek__FPii9SEEKPARAM_FRONTEND.c	HIT_fseek__FPii9SEEKPARAM	
@@ -4984,12 +4986,12 @@ shared	FRONTEND_021C2C	fragment	16	1	0	0	0	20
 shared	FRONTEND_021C40	function	52	1	1	1	1	20	src/levels/frontend/FRONTEND_021C40.c		
 shared	FRONTEND_021C78	function	48	1	1	1	1	20	src/levels/frontend/FRONTEND_021C78.c		
 shared	FRONTEND_021CB0	function	92	1	1	1	1	20	src/levels/frontend/FRONTEND_021CB0.c		
-shared	FRONTEND_021D18	function	212	1	0	1	0	20			
-shared	FRONTEND_021DEC	function	436	1	0	1	0	20			
-shared	FRONTEND_021FA0	function	200	1	0	1	0	20			
-shared	FRONTEND_022068	function	40	1	0	1	0	20			
-shared	FRONTEND_022090	function	40	1	0	1	0	20			
-shared	FRONTEND_0220B8	function	36	2	0	2	0	20			
+shared	FRONTEND_021D18	function	212	1	1	1	1	20	src/levels/frontend/FRONTEND_021D18.c		
+shared	FRONTEND_021DEC	function	436	1	1	1	1	20	src/levels/frontend/FRONTEND_021D18.c		
+shared	FRONTEND_021FA0	function	200	1	1	1	1	20	src/levels/frontend/FRONTEND_021D18.c		
+shared	FRONTEND_022068	function	40	1	1	1	1	20	src/levels/frontend/FRONTEND_021D18.c		
+shared	FRONTEND_022090	function	40	1	1	1	1	20	src/levels/frontend/FRONTEND_021D18.c		
+shared	FRONTEND_0220B8	function	36	2	1	2	1	20	src/levels/frontend/FRONTEND_021D18.c		
 shared	FRONTEND_0220E0	function	44	2	2	2	2	20	src/levels/frontend/FRONTEND_0220E0.c		
 shared	FRONTEND_022168	function	32	1	1	1	1	20	src/levels/frontend/FRONTEND_022168.c		
 shared	FRONTEND_022188	function	80	1	1	1	1	20	src/levels/frontend/FRONTEND_022188.c		
@@ -5118,23 +5120,24 @@ shared	FRONTEND_025D08	function	136	1	1	1	1	20	src/levels/shared/FRONTEND_025D08
 shared	FRONTEND_025D90	function	316	1	1	1	1	20	src/levels/frontend/FRONTEND_025D90.c		
 shared	FRONTEND_025ED0	function	228	1	1	1	1	20	src/levels/frontend/FRONTEND_025ED0.c		
 shared	FRONTEND_025FB8	function	260	1	1	1	1	20	src/levels/frontend/FRONTEND_025FB8.c		
-shared	FRONTEND_0260C0	function	156	1	0	1	0	20			
-shared	FRONTEND_02615C	function	20	1	0	1	0	20			
-shared	FRONTEND_026170	function	16	1	0	1	0	20			
-shared	FRONTEND_026180	function	40	1	0	1	0	20			
-shared	FRONTEND_0261A8	function	28	1	0	1	0	20			
-shared	FRONTEND_0261C4	function	80	1	0	1	0	20			
-shared	FRONTEND_026214	function	32	1	0	1	0	20			
-shared	FRONTEND_026234	function	72	1	0	1	0	20			
-shared	FRONTEND_02627C	function	48	1	0	1	0	20			
-shared	FRONTEND_0262AC	function	28	1	0	1	0	20			
-shared	FRONTEND_0262C8	function	28	1	0	1	0	20			
-shared	FRONTEND_0262E4	function	104	1	0	1	0	20			
-shared	FRONTEND_02634C	function	104	1	0	1	0	20			
-shared	FRONTEND_0263B4	function	100	1	0	1	0	20			
-shared	FRONTEND_026418	function	28	1	0	1	0	20			
-shared	FRONTEND_026434	function	8	1	0	1	0	20			
-shared	FRONTEND_02643C	fragment	68	1	0	0	0	20			
+shared	FRONTEND_0260C0	function	156	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_02615C	function	20	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_026170	function	16	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_026180	function	40	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_0261A8	function	28	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_0261C4	function	80	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_026214	function	32	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_026234	function	72	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_02627C	function	48	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_0262AC	function	28	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_0262C8	function	28	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_0262E4	function	104	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_02634C	function	104	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_0263B4	function	100	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_026418	function	28	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_026434	function	8	1	1	1	1	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_02643C	fragment	28	1	1	0	0	20	src/levels/shared/FRONTEND_0260C0.c		
+shared	FRONTEND_026458	fragment	40	1	0	0	0	20			
 shared	FRONTEND_026480	function	120	1	1	1	1	20	src/levels/frontend/FRONTEND_026480.c	__deregister_frame_info	
 shared	FRONTEND_0264F8	function	472	1	1	1	1	20	src/levels/frontend/FRONTEND_0264F8.c		
 shared	FRONTEND_0266D0	function	372	1	1	1	1	20	src/levels/shared/FRONTEND_0266D0.c		
@@ -6259,7 +6262,7 @@ shared	LEVEL_01_078298	function	48	1	0	1	0	19
 shared	LEVEL_01_0782C8	function	100	1	0	1	0	19			
 shared	LEVEL_01_078330	function	64	1	1	1	1	17	src/levels/shared/LEVEL_01_078330.c		
 shared	LEVEL_01_078370	function	24	1	1	1	1	16	src/levels/shared/LEVEL_01_078370.c		
-shared	LEVEL_01_078388	function	536	1	0	1	0	17			
+shared	LEVEL_01_078388	function	536	1	1	1	1	17	src/levels/shared/LEVEL_01_078388.c		
 shared	LEVEL_01_0785A0	function	484	1	1	1	1	17	src/levels/01_pokitaru/LEVEL_01_0785A0.c		
 shared	LEVEL_01_078788	function	572	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_078788.c		
 shared	LEVEL_01_0789C8	function	492	1	1	1	1	16	src/levels/01_pokitaru/LEVEL_01_0789C8.c		
@@ -6690,6 +6693,7 @@ shared	LEVEL_01_0A79D0	function	352	1	0	1	0	14
 shared	LEVEL_01_0A7B30	function	136	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_0A7B30.c		
 shared	LEVEL_01_0A7BB8	function	228	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A7BB8.c		
 shared	LEVEL_01_0A7CA0	function	544	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A7CA0.c		
+shared	LEVEL_01_0A8130	fragment	140	1	0	0	0	19			
 shared	LEVEL_01_0A86F8	function	80	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A86F8.c		
 shared	LEVEL_01_0A8748	function	80	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A8748.c		
 shared	LEVEL_01_0A87B0	function	76	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A87B0.c		
@@ -7417,6 +7421,7 @@ shared	LEVEL_01_117578	function	808	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_1
 shared	LEVEL_01_1178A0	function	1344	1	0	1	0	19			
 shared	LEVEL_01_117DE0	function	1688	1	0	1	0	19			
 shared	LEVEL_01_118478	function	812	1	0	1	0	19			
+shared	LEVEL_01_1198E4	fragment	236	1	0	0	0	19			SHARED/Config/config.cpp
 shared	LEVEL_01_119E20	fragment	28	1	0	0	0	19			
 shared	LEVEL_01_11A0C8	function	124	1	1	1	1	19	src/levels/01_pokitaru/HIT_freadAsync__FPvUiUiPi_LEVEL_01.c	HIT_freadAsync__FPvUiUiPi	
 shared	LEVEL_01_11A588	function	104	1	1	1	1	18	src/levels/shared/LEVEL_01_11A588.c		
@@ -7960,7 +7965,7 @@ shared	LEVEL_01_15F5E0	function	560	1	1	1	1	10	src/levels/01_pokitaru/LEVEL_01_1
 shared	LEVEL_01_15F8D0	function	60	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_15F8D0.c		
 shared	LEVEL_01_15F910	function	48	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_15F910.c		
 shared	LEVEL_01_15F940	function	112	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_15F940.c		
-shared	LEVEL_01_15F9B0	function	408	1	0	1	0	14			
+shared	LEVEL_01_15F9B0	function	408	1	1	1	1	14	src/levels/shared/LEVEL_01_15F9B0.c		
 shared	LEVEL_01_15FB48	function	868	1	0	1	0	14			
 shared	LEVEL_01_15FF08	function	684	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_15FF08.c		
 shared	LEVEL_01_160270	function	328	1	1	1	1	9	src/levels/01_pokitaru/LEVEL_01_160270.c		
@@ -8284,7 +8289,7 @@ shared	LEVEL_01_18D1C8	function	168	1	1	1	1	18	src/levels/01_pokitaru/LEVEL_01_1
 shared	LEVEL_01_18D290	function	80	1	1	1	1	18	src/levels/01_pokitaru/LEVEL_01_18D290.c		
 shared	LEVEL_01_18D2E0	function	92	1	1	1	1	18	src/levels/01_pokitaru/LEVEL_01_18D2E0.c		
 shared	LEVEL_01_18D340	function	104	1	1	1	1	18	src/levels/01_pokitaru/LEVEL_01_18D340.c		
-shared	LEVEL_01_18D3A8	function	244	1	0	1	0	18			
+shared	LEVEL_01_18D3A8	function	244	1	1	1	1	18	src/levels/shared/LEVEL_01_18D3A8.c		
 shared	LEVEL_01_18D4A0	function	132	1	1	1	1	18	src/levels/01_pokitaru/LEVEL_01_18D4A0.c		
 shared	LEVEL_01_18D538	function	448	1	1	1	1	18	src/levels/01_pokitaru/LEVEL_01_18D538.c		
 shared	LEVEL_01_18D750	function	68	1	1	1	1	4	src/levels/01_pokitaru/LEVEL_01_18D750.c		
@@ -10869,10 +10874,10 @@ shared	LEVEL_16_1154D8	function	64	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_
 shared	LEVEL_16_115518	function	72	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_115518.c		
 shared	LEVEL_16_115560	function	36	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_115560.c		
 shared	LEVEL_16_115598	function	72	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_115598.c		
-shared	LEVEL_16_1155F0	function	448	1	0	1	0	5			
+shared	LEVEL_16_1155F0	function	448	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_1155F0.c		
 shared	LEVEL_16_1157CC	fragment	8	1	0	0	0	5			
 shared	LEVEL_16_1157F8	function	104	1	1	1	1	5	src/levels/shared/LEVEL_16_1157F8.c		
-shared	LEVEL_16_115860	function	460	1	0	1	0	5			
+shared	LEVEL_16_115860	function	460	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_115860.c		
 shared	LEVEL_16_115A30	function	380	1	0	1	0	5			
 shared	LEVEL_16_115BB0	function	332	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_115BB0.c		
 shared	LEVEL_16_115D00	function	72	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_115D00.c		
@@ -11381,7 +11386,7 @@ shared	LEVEL_17_117FB8	fragment	596	1	0	0	0	3
 shared	LEVEL_17_15B578	function	408	1	0	1	0	3			
 shared	LEVEL_17_15B710	function	92	1	1	1	1	3	src/levels/17_multiplayer_02/LEVEL_17_15B710.c		
 shared	LEVEL_17_15B770	function	176	1	1	1	1	3	src/levels/17_multiplayer_02/LEVEL_17_15B770.c		
-shared	LEVEL_17_15B820	function	212	1	0	1	0	3			
+shared	LEVEL_17_15B820	function	212	1	1	1	1	3	src/levels/shared/LEVEL_17_15B820.c		
 shared	LEVEL_17_15B8F8	function	96	2	2	2	2	3	src/levels/17_multiplayer_02/LEVEL_17_15B8F8.c		
 shared	LEVEL_17_15B958	function	16	2	2	2	2	3	src/levels/shared/LEVEL_17_15B958.c		
 shared	LEVEL_17_15B968	function	12	1	1	1	1	3	src/levels/shared/LEVEL_17_15B968.c		

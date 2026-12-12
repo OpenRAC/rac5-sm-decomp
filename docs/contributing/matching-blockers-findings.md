@@ -6853,13 +6853,12 @@ same day:
   `do { ... } while (0)` statement macro. Their LEVEL_17 to LEVEL_20 copies
   wait for data controls, and the LEVEL_20 callee source differs from its
   LEVEL_16 control.
-- Two byte-exact forms are retained, not accepted:
-  [`LEVEL_01_12FE40`](../../nonmatching/levels/LEVEL_01_12FE40.c) reads
-  `D_00206F34` as an array element, against the scalar declaration in
-  accepted `LEVEL_01_12F278`, and
-  [`LEVEL_16_0956D8`](../../nonmatching/levels/LEVEL_16_0956D8.c) keeps
-  comparisons on a constant zero through a helper that returns zero on both
-  paths.
+- [`LEVEL_01_12FE40`](../../nonmatching/levels/LEVEL_01_12FE40.c) retains
+  the scalar type established by `LEVEL_01_12F278`. A trial array declaration
+  matched the bytes but conflicts with that evidence.
+- `LEVEL_16_0956D8`: a helper returning zero on both branches reproduced
+  the bytes. This artificial control flow was removed from the contribution.
+  Reopen when the original cell-type lookup is identified.
 - [`LEVEL_01_02CEF8`](../../nonmatching/levels/LEVEL_01_02CEF8.c), 130 of
   141 words with the 16-float copy helper of `LEVEL_01_01A398`: one row load
   is scheduled above two stores.
@@ -6971,7 +6970,7 @@ Fifteen retained USA boot bodies became exact, or were found exact, on the same 
   byte-exact on `sdk991111sq` only with a `volatile` `sOpControls`. The boot
   program never sets the two request flags and no USA module names the
   structure, so the other writer that would justify the qualifier is not
-  identified. Retained, not proposed for promotion.
+  identified. The retained source keeps the unqualified access without that qualifier.
 - [`SpiralSphere_Start`](../../nonmatching/boot/SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i.c)
   (364 bytes) is exact on `gnu-ee-trial-divpad` with `ps2eeas`. Neither
   change is enough alone: the compiler supplies the division padding and the

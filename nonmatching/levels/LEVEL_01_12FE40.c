@@ -1,14 +1,7 @@
-/* USA LEVEL_01:12FE40, 536-byte candidate; measured 11 December 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default. Compiled 536
- * bytes, 134 of 134 words with the array declaration below; 39 of 134 with
- * a scalar. No matching credit.
- * Remaining issue: declaration evidence. The sound handle at D_00206F34 is
- * read as an array element so that its load stays after the velocity
- * stores. Accepted LEVEL_01_12F278 declares it as a scalar int, and the
- * neighbouring words at D_00206F2C and D_00206F30 have other types in
- * other accepted sources.
- * Reopen with evidence for an array at D_00206F2C to D_00206F34 shared by
- * those sources, or a scalar form that keeps the load after the stores.
+/* USA LEVEL_01:12FE40, 536-byte candidate; no matching credit.
+ * Keep the scalar declaration from LEVEL_01_12F278. The previous scalar
+ * experiment reproduced 39 of 134 words on pinned GCC with GNU EE as.
+ * Reopen with a scalar form that keeps the load after the velocity stores.
  */
 typedef struct Mat {
     float a[4];
@@ -43,7 +36,7 @@ typedef struct Obj {
 } Obj;
 
 extern float D_00218280[3];
-extern int D_00206F34[1];
+extern int D_00206F34;
 extern void func_0809D0(Mat *m, int sound, int *handle, int loop, int c4, int b1, unsigned char prio, int b0,
                         float f0, float f1, float f2, float f3);
 
@@ -104,10 +97,10 @@ static __inline__ void AddTo3(float *d, float *s)
 
 static __inline__ void StartSound(Mat *m, int *handle)
 {
-    if (D_00206F34[0] != 0) {
-        func_0809D0(m, D_00206F34[0], handle, 0, 0, 0, 0, 1,
-                    ((Snd *)D_00206F34[0])->f14, ((Snd *)D_00206F34[0])->f18,
-                    ((Snd *)D_00206F34[0])->f1C, ((Snd *)D_00206F34[0])->f20);
+    if (D_00206F34 != 0) {
+        func_0809D0(m, D_00206F34, handle, 0, 0, 0, 0, 1,
+                    ((Snd *)D_00206F34)->f14, ((Snd *)D_00206F34)->f18,
+                    ((Snd *)D_00206F34)->f1C, ((Snd *)D_00206F34)->f20);
     }
 }
 

@@ -1,14 +1,7 @@
-/* USA LEVEL_10:1B1F68, 308-byte candidate; measured 11 December 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default. Compiled 308
- * bytes, 77 of 77 words with the aggregate declaration below; 66 of 77 when
- * D_00211A74 is a plain pointer object. No matching credit.
- * Remaining issue: declaration evidence. The pool handle is read as the first
- * field of an aggregate so that GCC keeps its load after the stores of the
- * offset copy; read as a scalar, the load is scheduled above them and the
- * argument registers differ. Accepted LEVEL_10_1B3650.c declares D_00211A74 as
- * a scalar int, and no code or symbol shows an enclosing object.
- * Reopen with evidence for an aggregate at D_00211A74 (shared by both sources),
- * or a scalar form that keeps the load after the copy.
+/* USA LEVEL_10:1B1F68, 308-byte candidate; no matching credit.
+ * Keep the scalar declaration from LEVEL_10_1B3650. The previous scalar
+ * experiment reproduced 66 of 77 words on pinned GCC with GNU EE as.
+ * Reopen with a scalar form that keeps the handle load after the copy.
  */
 typedef struct {
     int kind;
@@ -52,8 +45,7 @@ static __inline__ void vcopy(float *d, float *s)
     d[2] = s[2];
 }
 
-typedef struct { void *pool; } EffectPool;
-extern EffectPool D_00211A74;
+extern int D_00211A74;
 extern float D_00230918[];
 extern void func_07CCA0(Obj *o, int mode);
 extern int func_081278(void *argument, void (*callback)(void *), unsigned int key);
@@ -81,7 +73,7 @@ void func_1B1F68(Obj *o)
             state->count = state->count - 1;
             if (state->effect.color != 0) {
                 vcopy(state->effect.offset, state->effectOffset);
-                func_1B4400(D_00211A74.pool, &state->effect, D_00230918[state->count]);
+                func_1B4400((void *)D_00211A74, &state->effect, D_00230918[state->count]);
             }
             state->timer = 3.0f;
         }
