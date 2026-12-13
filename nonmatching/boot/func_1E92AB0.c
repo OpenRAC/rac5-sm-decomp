@@ -2,7 +2,11 @@
  * USA boot candidate at 0x01E92AB0; anonymous body extent 140 bytes.
  * Local GNU EE replay reproduces the complete body and the
  * boundary check verifies the following zero alignment word.
- * Pinned qualification is pending.
+ * Re-measured 13 December 2026: sweep.compare(force_link=True) returns
+ * linked_exact (compiled 140, 0 different words). The campaign declares the
+ * symbol but has no C owner for this span yet. The entry sits 16 bytes after
+ * SND_StopATRACInstance; no external branch into the body was observed.
+ * Promotion still needs an owner, boundary review and the complete boot gate.
  *
  * The body clears and initializes the observed fields of a positional record.
  */
