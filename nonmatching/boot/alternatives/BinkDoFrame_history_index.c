@@ -1,12 +1,11 @@
 /* USA BOOT 0x01EA61D0. Reconstructed from the retail program.
- * The history arrays are written through the current index field. The
- * original code reloads that field between stores. Only the adjustment
- * of the previous timestamp uses the saved index.
- * Pinned -O2 -G0, pinned GNU as and isolated SN link give 1552 bytes
- * against the provisional 1552-byte extent, 347 differing words from
- * +0x04. The retained local-index form gives 1496 bytes and 368 differences.
- * Check the lifetime of the video pointer and the frame history stores
- * before revisiting the audio loop. No matching credit.
+ * Reload the history index between writes and keep the previous index
+ * for timestamp correction. Missing audio tracks return -1. Capture the
+ * decoded byte count before disabling interrupts for the buffer update.
+ * Pinned -O2 -G0, pinned GNU as and isolated SN link give 1548 bytes
+ * against the provisional 1552-byte extent, 331 differing words from
+ * +0x04. Investigate the first timer call and the lifetime of the video
+ * pointer. No matching credit.
  */
 /* SCUS_976.15 Bink frame decode and sound ring update. */
 typedef unsigned int U32;
@@ -134,6 +133,24 @@ extern void radmemcpy(void *, const void *, U32);
 extern void radmemset(void *, int, U32);
 extern U32 ExpandBink(void *, unsigned char *, U32, const unsigned char *, U32, U32 *, U32, U32);
 
+static __inline__ int selected_track(Bink *video, int file_track)
+{
+    int track;
+
+    for (track = 0; track < video->sound_count; ++track)
+        if (video->selected_tracks[track] == file_track)
+            return track;
+    return -1;
+}
+
+static __inline__ void add_buffered(U32 *buffered, U32 bytes)
+{
+    int was_enabled = DIntr();
+    *buffered += bytes;
+    if (was_enabled)
+        EIntr();
+}
+
 int BinkDoFrame(Bink *video)
 {
     const unsigned char *cursor;
@@ -192,11 +209,8 @@ int BinkDoFrame(Bink *video)
         int track;
 
         cursor += 4;
-        for (track = 0; track < video->sound_count; ++track)
-            if (video->selected_tracks[track] == file_track)
-                break;
-
-        if (track < video->sound_count && chunk) {
+        track = selected_track(video, file_track);
+        if (track != -1 && chunk) {
             U32 remaining = *(const U32 *)cursor;
             const unsigned char *compressed = cursor + 4;
 
@@ -230,10 +244,7 @@ int BinkDoFrame(Bink *video)
                         ring->read -= ring->capacity;
                 }
                 ring = &video->sound[track];
-                was_enabled = DIntr();
-                ring->buffered += pcm_bytes;
-                if (was_enabled)
-                    EIntr();
+                add_buffered(&ring->buffered, pcm_bytes);
 
                 ring = &video->sound[track];
                 contiguous = ring->end - ring->write;
