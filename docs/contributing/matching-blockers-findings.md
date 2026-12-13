@@ -38,6 +38,33 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA shared 184-byte candidates (13 December 2026)
+
+The [shape catalogue](../../config/levels/shape_units.tsv) counts 20 modules
+for `FRONTEND_01D348` and 19 for `LEVEL_01_0A1968`. Checking the identical
+module copy omitted from that denominator gives 21 and 20 sites respectively.
+The two candidates have different ownership evidence.
+
+At `FRONTEND.REL + 0x01D348`, the configuration block is case 7 of a
+ten-entry switch. The dispatch at `0x01D154` uses the table at `0x109590`.
+All 21 sites have the same table index, two branches leaving the block
+at relative destinations +0x1F4 and +0x1F8, and no return inside it.
+Review the enclosing routine from the stack allocation at `0x01CFB8`
+through the return and delay slot ending at `0x01D5A0` before attempting
+the switch. The 184-byte block cannot stand alone.
+
+All 20 numbered level copies of `SYSTEM_BuildUploadVecs` have identical
+bytes and closed control flow. At `LEVEL_01.REL + 0x0A1968`, the rebuilt
+pinned, `gnu-ee-trial` and `sdk991111` front ends reject direct conversion
+of the computed DMA tag to an unsigned TImode value at `-O2 -G0`.
+With GNU `as` and the SN linker, the [two-half union](../../nonmatching/levels/alternatives/LEVEL_01_0A1968_tag_union.c)
+produces 176, 176 and 180 bytes respectively. Zeroing the quadword and
+setting its low word through a union gives 168, 168 and 172 bytes. Both
+forms stage the tag in memory and differ from byte zero. Keep the
+[four-argument attempt](../../nonmatching/levels/alternatives/LEVEL_01_0A1968_call_roles.c)
+as the better word comparison (43 of 46 positions differ). Reopen with
+independent evidence for register construction of a computed quadword.
+
 ## USA BOOT low product transfer (13 December 2026)
 
 The retained [`func_01EC5D28`](../../nonmatching/boot/func_01EC5D28.c)
