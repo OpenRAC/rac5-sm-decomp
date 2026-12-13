@@ -499,6 +499,21 @@ twelve compiles per body.
   stores that fixes their order also swaps their base registers. Array and
   `const` declarations, chained assignments, locals and declaration order
   were tried.
+  For `LEVEL_01_0181A8`, pinned `-O2 -G0` and SN linking leave three
+  differing words in 244 bytes (`+0xB8`, `+0xC4`, `+0xC8`). Clearing
+  `D_001EF3C4` before `D_001EF3C8` leaves six, starting at `+0x44`.
+  The packed HI/LO pairs connect `+0x18` to `+0xA4` and `+0x30` to
+  `+0x44`. Equal high halves alone cannot identify the intended global.
+  On this input the pinned compiler accepts `-dG -dg -dL` on a short
+  filename (`swap.i`). The GCSE dump already has separate high parts,
+  and global allocation reports equal reference counts and live lengths
+  for pseudos 114 and 115. Compare their creation order before changing
+  the allocator.
+- **Count initialization.** For `LEVEL_01_0982A0`, pinned `-O2 -G0
+  -mno-check-zero-division` and SN linking leave four differing words in
+  220 bytes (`+0x4C`, `+0x50`, `+0x54`, `+0x5C`). Retail prepares the
+  constant one after the address increment. Moving the count assignment
+  earlier or disabling either scheduling pass did not improve the match.
 - **Other ties.** The prologue copies of two arguments in `LEVEL_02_0364B8`
   are in the opposite order with the same registers; no source change,
   profile or flag moved them. `LEVEL_01_04E6D8` swaps the index and pointer
