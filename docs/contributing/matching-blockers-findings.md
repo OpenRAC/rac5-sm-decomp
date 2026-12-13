@@ -38,6 +38,30 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA BOOT low product transfer (13 December 2026)
+
+The retained [`func_01EC5D28`](../../nonmatching/boot/func_01EC5D28.c)
+subtracts six times the upper nibble from a packed byte. On `f807e8781`,
+the rebuilt `gnu-ee-trial` compiler with `-O2 -G0`, GNU `as` and the SN
+linker gives 28 of the required 32 bytes in length. Five word positions
+differ starting at +0x0C. The multiplication writes a general register
+directly, while the reference transfers the low product separately.
+
+In a private diagnostic build of the same GNU EE sources, the R5900
+32-bit multiply expander selected the existing `mulsi3_internal` pattern
+in place of `mulsi3_mult3_r5900`. The unchanged C then linked exactly over
+all 32 bytes. A four-object replay with the three SQRT witnesses below
+reproduced the 809,872-byte load image and the complete 856,120-byte ELF.
+
+The ordinary rebuild reproduced all 23 accepted BOOT object hashes tested
+on this route. The experiment changed three of them, the Clank and
+Skyboard exhaust emitters and `SND_PlayATRAC`. Separate SN links also
+moved [`CAMERA_Update`](../../nonmatching/boot/CAMERA_Update__Fv.c) from zero
+to 62 differing words and [`HIT_fread`](../../nonmatching/boot/HIT_fread__FPvUiUiPi.c)
+from zero to 33 with its additional `-mno-check-zero-division` flag.
+Keep the ordinary profile. Seek independent evidence for when the compiler
+selects the low product transfer before proposing a new route.
+
 ## USA BOOT SQRT integration checks (13 December 2026)
 
 On `6e3843017`, the retained [camera](../../nonmatching/boot/CAMERA_SetFovX__Ff.c)
