@@ -2,10 +2,16 @@
  * Reload the history index between writes and keep the previous index
  * for timestamp correction. Missing audio tracks return -1. Capture the
  * decoded byte count before disabling interrupts for the buffer update.
- * Pinned -O2 -G0, pinned GNU as and isolated SN link give 1548 bytes
- * against the provisional 1552-byte extent, 331 differing words from
- * +0x04. Investigate the first timer call and the lifetime of the video
- * pointer. No matching credit.
+ * Pinned -O2 -G0, pinned GNU as and isolated SN link reproduce 1552 of
+ * 1552 bytes; 341 words still differ, from +0x04. Retail keeps the video
+ * object in s3 where this source uses s2, so the prologue save order and
+ * every base derived from it diverge.
+ * Parked after three attempts on the allocation class: a single ring
+ * pointer, a chunk-first test order, and a reordered local declaration
+ * each reproduce the same 341 words at the same offsets.
+ * Reopen only with evidence that the retail prologue saves s3 before s2
+ * for a reason other than allocation, for example a shorter lifetime of
+ * the video parameter across the history block. No matching credit.
  */
 /* SCUS_976.15 Bink frame decode and sound ring update. */
 typedef unsigned int U32;
