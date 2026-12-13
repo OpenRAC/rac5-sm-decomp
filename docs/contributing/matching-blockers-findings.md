@@ -746,7 +746,7 @@ threshold. Caller, data-role and boundary review supports one placement for each
 Both sources use `pinned` / `gnu-ee-trial` with `-quiet -O2 -G0`. The complete gate produced
 65,505 distinct sources at 82,798 placements across all 21 pinned USA modules. The 20,259
 named-import checks passed with zero mismatches. Source and report checks run in the
-[repository workflow](../../.github/workflows/checks.yml).
+[repository workflow](../../.crow/checks.yaml).
 
 ### Blocker 11
 

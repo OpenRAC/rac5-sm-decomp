@@ -111,8 +111,8 @@ from this snapshot and the public shape map
 [`config/levels/shape_units.tsv`](../config/levels/shape_units.tsv), written with
 [`config/levels/accepted_shape_summary.json`](../config/levels/accepted_shape_summary.json)
 by [`tools/level_accepted_shapes.py`](../tools/level_accepted_shapes.py). On
-successful pushes to `master`, the progress workflow uploads
-`SCUS_976.15_report/report.json`; ByteMatch reads that artifact as its progress
+successful pushes to `master`, Crow CI's publish workflow puts `report.json` on
+the `progress` branch; ByteMatch reads it there as its progress
 graph. Its denominator combines the **496,140 boot `.text` code bytes** (the
 498,900 measured bytes less 2,760 bytes of zero alignment padding,
 [`config/boot/zero_padding.tsv`](../config/boot/zero_padding.tsv)) and the
