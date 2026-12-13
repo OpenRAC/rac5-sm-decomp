@@ -1,3 +1,8 @@
+/* USA SCUS_976.15, 0x01E98B98, 136-byte body (exception-frame vector walk).
+ * Measured 13 December 2026: linked_exact (0 different words) at body level.
+ * The span is interior to __tf9exception [0x01E98710,0x01E992E8): no
+ * global-function extent, so it is not an independent placement candidate.
+ */
 struct FrameEntry {
     unsigned int length;
     unsigned int cie_offset;

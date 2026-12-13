@@ -3,6 +3,11 @@
  * Measured 29 November 2026: all 184 body bytes are exact after independent
  * SN linking at the retail address under the rebuilt default GNU route (pinned),
  * with -O2 -G0 and the default GNU assembler.
+ * Re-measured 13 December 2026: sweep.compare(force_link=True) on the pinned
+ * gnu-ee-trial -O2 -G0 route returns linked_exact (compiled 184, 0 different
+ * words). The boot campaign has no C owner for this span yet (assembly
+ * baseline). Promotion needs a Replacement owner, accepted-set entry, boundary
+ * review and the complete private boot gate.
  * The default tools are rebuilt, not hash-qualified. This is an unaccepted
  * witness: complete-program integration, boundaries, types and qualification
  * require separate review. No promotion or matching credit is claimed here.
