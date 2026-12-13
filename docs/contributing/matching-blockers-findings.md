@@ -38,6 +38,24 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA BOOT SQRT integration checks (13 December 2026)
+
+On `6e3843017`, the retained [camera](../../nonmatching/boot/CAMERA_SetFovX__Ff.c)
+and [vector](../../nonmatching/boot/VEC_AngleBetweenVectors__FPC4VEC3T0b.c)
+sources reproduced their diagnostic object hashes with the SQRT-only driver
+at `-O2 -G0`. Substituting ordinary divpad failed the compiler identity check.
+Using `-O1 -G0` failed both object comparisons. Two direct BOOT calls target
+the camera entry and one targets the vector entry. No external direct branch
+enters either body after its start. None of the 21 USA modules imports either
+name. Indirect calls and the original C++ types remain open.
+
+A separate rebuild of the existing 1,178 BOOT objects matched 1,160 recorded
+object hashes. All 18 exceptions used Ps2EeAs. For each, the primary digest
+was reproduced by varying only one or two bytes in the second external symbol
+record of non-loadable `.mdebug` during hashing. The objects were unchanged.
+Review these host variants independently and rerun with pinned tools before
+considering either SQRT witness for promotion.
+
 ## USA BOOT repeated arguments (13 December 2026)
 
 At `0x01E7D6D8`, the retained [`BLOOM_Downsample`](../../nonmatching/boot/BLOOM_Downsample__FP12RenderTargetT0.c)
