@@ -95,6 +95,23 @@ compiler settings or level-format assumptions.
    notes in the commit message. Do not use private working vocabulary (*wave*, *lot*,
    *campaign*, *root*, *kit*) in repository text; describe a scope and a date.
 
+## Function roles
+
+Document every game function you add, revise, retain or promote in `src/`
+or `nonmatching/`, including BOOT, FRONTEND and shared level code. Put an
+English `RAC5 role` comment in its C or C++ file using the
+[contribution format](CONTRIBUTING.md#function-roles). Describe observable
+behavior, evidence, uncertainty and placement scope. Keep the compiled
+symbol stable. Reserve `recovered` for original names with direct evidence,
+use `descriptive` for verified behavior and `inferred` for hypotheses.
+A role description earns no matching credit.
+
+Regenerate [the role index](config/function_roles.tsv) with
+`python tools/function_roles.py --write` and commit it with the sources.
+Run `python tools/function_roles.py --check --base origin/master` before
+review. Backfill older bodies as you touch them. Recheck the affected
+source pins and gates when editing a qualified source, even for comments.
+
 ## Shared blocker knowledge
 
 Read the [matching blocker register](docs/contributing/matching-blockers.md),

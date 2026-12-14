@@ -1,42 +1,56 @@
-/* USA LEVEL_01:02CEF8, 564-byte candidate; measured 11 December 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default. Compiled 564
- * bytes, 130 of 141 words; first difference +0x4C. No matching credit.
- * Remaining issue: the load of the selected row's second float is scheduled
- * above the stores of the first matrix word and the angle update; retail
- * keeps it after them. Floating-point registers and store order match with
- * the accepted 16-float copy helper of LEVEL_01_01A398.
- * Retried 12 December 2026: nine changes to the row, angle and menu accesses
- * and to the statement order, and -fexceptions, give at most 130 words.
- * Reopen with the first scheduling pass dumps, to show why GCC moves the
- * row load above those stores.
+/* RAC5 role
+ * Symbol: func_02CEF8
+ * Name: UpdateSoundTestPreviewMatrix
+ * Kind: descriptive
+ * Subsystem: Audio / Sound test
+ * Confidence: high
+ * Behavior: Positions the preview from the selected row and variant, advances
+ *   its rotation angle and composes the result into the menu matrix.
+ * Evidence: func_02C330 passes the updated matrix to SND_LevelUpdate.
+ *   The variant flag selects an extra quarter turn before the angle rotation.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x02CEF8, 20 isolated links
+ */
+
+/* USA LEVEL_01.REL:0x02CEF8, 564 bytes. Pinned GNU EE and GNU as,
+ * -O2 -G0. The read-only row table restores the load order across the
+ * matrix and angle stores. The same object linked exactly at twenty USA
+ * placements in isolation. Confirm the table contract with the other
+ * readers and integrate reviewed bindings before promotion.
+ * Provisional witness only. No matching credit.
  */
 typedef struct {
     float m[16];
 } Matrix;
 
+typedef struct PositionalSound PositionalSound;
+
 typedef struct {
     float m[16];
-    char pad40[0xC0];
-    int w100;
-    int w104;
+    unsigned char pad40[0x60];
+    float scale;
+    unsigned char preview[0x58];
+    PositionalSound *sound;
+    int sound_id;
+    int selected;
+    unsigned int frame;
 } Menu;
 
 typedef struct {
-    float f0;
-    float f4;
-    float f8;
-    float fC;
-    unsigned char b10;
-    char pad11[3];
+    float x;
+    float y;
+    float scale;
+    float offset;
+    unsigned char rotate;
+    unsigned char pad11[3];
 } Row;
 
 typedef struct {
-    Row row[2];
+    Row variants[2];
 } Set;
 
 extern Menu D_002319B0;
 extern Matrix D_00217DC0;
-extern Set D_0020D350[];
+extern const Set D_0020D350[];
 extern unsigned char D_001F455D;
 extern float D_001F4568;
 
@@ -70,15 +84,15 @@ void func_02CEF8(void)
     Matrix local;
     Matrix rot;
 
-    func_0252D8(D_002319B0.w100, -1);
+    func_0252D8(D_002319B0.sound_id, -1);
     D_001F4568 += 0.10000001f;
     Copy16(D_002319B0.m, D_00217DC0.m);
-    D_002319B0.m[12] = D_0020D350[D_002319B0.w104].row[D_001F455D].f0;
-    D_002319B0.m[13] = D_0020D350[D_002319B0.w104].row[D_001F455D].f4;
+    D_002319B0.m[12] = D_0020D350[D_002319B0.selected].variants[D_001F455D].x;
+    D_002319B0.m[13] = D_0020D350[D_002319B0.selected].variants[D_001F455D].y;
     D_002319B0.m[14] = 10.0f;
     local = D_00217DC0;
-    local.m[13] = D_0020D350[D_002319B0.w104].row[D_001F455D].fC;
-    if (D_0020D350[D_002319B0.w104].row[D_001F455D].b10) {
+    local.m[13] = D_0020D350[D_002319B0.selected].variants[D_001F455D].offset;
+    if (D_0020D350[D_002319B0.selected].variants[D_001F455D].rotate) {
         func_123F10(&rot, 1.5707964f);
         func_125128(&local, &local, &rot);
     }

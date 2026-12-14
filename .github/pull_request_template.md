@@ -8,6 +8,9 @@
 retains an attempt, changes a compiler profile, or changes behavior separately.
 For promotions, explain owned bounds and relevant naming/type/layout evidence. -->
 
+<!-- For game code, describe the function roles, evidence and open questions.
+Include the updated config/function_roles.tsv and the role check against master. -->
+
 ## Checked
 
 <!-- Name the tested commit, exact commands and actual results. Include complete

@@ -5197,6 +5197,38 @@ existing pointer-typed declarations. All 35 retyped wrappers and 24 index
 readers preserve their object pins. Pinned GNU EE and SN ld reproduce the
 144-byte initializer at all twelve USA placements.
 
+### USA sound-test and bounded-scan source checks (14 December 2026)
+
+Isolated SN links against SCUS_976.15, based on master `0ceb048f0`. The
+following bodies remain in `nonmatching/` pending review. These checks
+cover individual linked bodies, including the names at imported call
+sites. They do not promote sources or change the published totals.
+
+- [Sound-test matrix update](../../nonmatching/levels/LEVEL_01_02CEF8.c).
+  Declaring the two-variant row table read-only lets pinned GNU EE keep
+  the second coordinate load after both stores. The linked body improves
+  from 11 different words to an exact 564 bytes in each of twenty levels.
+  The sibling menu-open source also reproduced its accepted object hash
+  with the read-only declaration at LEVEL_01. Review the table type across
+  the other readers before promotion.
+- [Sound-test frame update](../../nonmatching/levels/LEVEL_01_02C330.c).
+  Reload the unsigned frame from the menu, compare the converted frame
+  first, use a post-tested loop over the 32 active slots, and keep the
+  adjusted owner local to the pre-transition path. Read the preview
+  pointer through a read-only slot parameter, preserving the scalar
+  declaration used by the initializer. With GNU as, `pinned` leaves four
+  prologue differences while `gnu-ee-trial` pads the short loop.
+  `gnu-ee-trial-divpad` reproduces all 892 bytes at each of twenty sites.
+  All 80 named import calls agree. The two sound-test bodies still need
+  reviewed bindings in the shared-placement tables. The isolated probes
+  used corresponding controls and relative offsets, including inferred
+  callees that require independent review.
+- [Seven-entry scan](../../nonmatching/levels/LEVEL_02_1D9570.c). Pinned
+  GNU EE with GNU as emits 96 bytes instead of 80 when the bounded loop
+  advances the byte cursor before breaking on a non-null result. The
+  single Ryllus placement links exactly. Review the structure fields
+  against callers before accepting the source.
+
 ### USA sound-test initialization
 
 The [shared initializer](../../src/levels/shared/LEVEL_01_02D130.c) stores two resource-cache
@@ -5671,6 +5703,15 @@ placement, the direct callers pass 0, 1 or 0x40 as flags. The 32-bit
 incoming flags reduce the isolated link to 184 bytes for a 180-byte
 body, with 21 differing words beginning at +0x38. The remaining
 differences involve the argument copy and the shared return.
+
+On 14 December 2026, sharing the zero return and testing the exhausted
+path first recovered the 180-byte extent. Pinned GNU EE with
+`-O1 -fschedule-insns -fschedule-insns2 -malign-functions=2` and
+`ps2eeas` leaves four different words starting at +0x38 in all five USA
+copies. The argument and mask exchange registers. The point-address
+calculation now agrees without converting pointers to integers. Inspect
+the allocator's choice between the two dying operands before another
+trial.
 
 The [position transform](../../src/levels/07_dreamtime/LEVEL_07_198960.c) now links all 156 bytes
 at its USA placement. Its retained form had seven differing words

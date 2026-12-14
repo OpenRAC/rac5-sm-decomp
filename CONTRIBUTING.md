@@ -23,7 +23,8 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    boundary are qualified, write matching C or C++ in `src/`, with one
    definition per function. Before parking a function, commit its best useful,
    publishable C/C++ body in `nonmatching/` and explain its measured difference
-   and reopening condition. A scratch-only copy is not the shared record.
+   and reopening condition. Add the [function role](#function-roles) and
+   regenerate its index before submitting the change.
 4. **Check.** Run `python tools/check_source.py` for the public source and
    progress checks. It runs without a disc or private tools.
    Regenerate metadata and progress with the relevant tool; never hand-edit
@@ -74,6 +75,56 @@ progress from symbol names.
   paths, generated screening output and toolchain experiments stay out of Git.
   Keep useful variants under `nonmatching/` with their provenance, without
   turning them into matching credit.
+
+## Function roles
+
+Document each new or edited game function, including retained attempts,
+alternatives and promotions. Write the comment once in the source file.
+The [searchable index](config/function_roles.tsv) is generated from it.
+Keep existing licence notices and matching notes. For a shared source,
+describe the common behavior once and state which copies were checked.
+
+```c
+/* RAC5 role
+ * Symbol: func_1D9570
+ * Name: FindNextOccupiedSlotValue
+ * Kind: descriptive
+ * Subsystem: Table traversal
+ * Confidence: high
+ * Behavior: Scans up to seven slots from the saved cursor. Records each
+ *   visited index and advances with wraparound before returning the first
+ *   non-null value. Returns null if all seven slots are empty.
+ * Evidence: The loop updates previous and next before the result test.
+ *   The type of object stored in each slot still needs caller evidence.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x1D9570, one isolated link
+ */
+```
+
+Use the defined C/C++ identifier for `Symbol` and a readable label for
+`Name`. Keep the label separate from the compiled symbol. Give the release,
+program, address or module offset and known placement scope. Describe the
+inputs, state changes and return value that matter to a reader. Cite a
+caller, callee, symbol, table or observed side effect. Record gaps explicitly.
+
+| Kind | When to use it |
+| --- | --- |
+| `recovered` | The original name is attested. Identify its source and address correspondence. |
+| `descriptive` | The name summarizes behavior established by code and data. |
+| `inferred` | The proposed role is tentative. State what would confirm it. |
+
+Use `high`, `medium` or `low` confidence for the role. When only the
+mechanism is known, describe that mechanism and leave the wider purpose
+open. Keep byte comparisons and reopening conditions in the matching notes.
+A nonmatching function can have well-established behavior.
+
+Stage new source files so Git can find them. Run
+`python tools/function_roles.py --write`, review the generated rows, then
+stage the index and run `python tools/function_roles.py --check --base origin/master`.
+The PR check covers added and modified C/C++ body files. Existing files
+enter the index as they are documented. A move or promotion carries its
+comment to the new path. A change to a pinned source also needs refreshed
+source hashes and the applicable gate. Reviewers check the interpretation
+and the evidence, including any proposed original name.
 
 ## Shortlist USA level candidates
 

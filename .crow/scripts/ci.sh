@@ -45,6 +45,7 @@ job_checks() {
     say "Level functions: inventory, names, shapes"
     python3 tools/level_function_inventory.py --check
     python3 tools/level_function_names.py --check
+    python3 tools/function_roles.py --check
     python3 tools/level_accepted_shapes.py --check
     say "Level boundaries and translation leads"
     local tool
@@ -75,6 +76,10 @@ stage_reports() {
 
 # The committed reports (progress/, tools/gen_progress_report.py). No disc is needed.
 job_progress() {
+    if [ "$event" = pull_request ]; then
+        say "Function roles for changed sources"
+        python3 tools/function_roles.py --check --base "origin/$CI_COMMIT_TARGET_BRANCH"
+    fi
     say "The committed reports are current"
     quiet progress python3 tools/gen_progress_report.py --check
     echo "current"

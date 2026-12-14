@@ -163,6 +163,9 @@ examples show when repeated access through a one-member holder preserves
 retail reloads. Declaring a global `const`, or as an array read at `[0]`,
 restores the retail order of global loads around structure accesses; see the
 [near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026).
+The [sound-test checks](matching-blockers-findings.md#usa-sound-test-and-bounded-scan-source-checks-14-december-2026)
+also show how a read-only row table and a read-only view of a scalar sound
+slot affect scheduling. Both have exact isolated links pending review.
 [Measurements](matching-blockers-findings.md#blocker-05)
 
 ### Blocker 06

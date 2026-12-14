@@ -10,6 +10,7 @@ It follows the conventions of the OpenRAC RAC1 decompilation
 | What exactly is the disc input? | `target.json` | `splat.yaml` (segments) | we pin one boot executable and one USA disc |
 | Where are the code spans? | `boot/code_intervals.tsv` | `text.objects`, `core_text.objects` | generated next-label bounds, not function sizes |
 | What are the symbols? | `boot/symbols.tsv` | `symbol_addrs.txt`, `symbol_names.txt` | one table, `.text`/`.data`/`.bss` in a column |
+| What does a function do? | [`function_roles.tsv`](function_roles.tsv) | — | Generated from [source role comments](../CONTRIBUTING.md#function-roles) with `python tools/function_roles.py --write`. Names carry evidence and confidence independently of matching credit. |
 | What did a body compile to? | `boot/witness_boundaries.tsv` | — | generated witness extents, body plus alignment |
 | Which chain builds each source? | `cflags.txt` | `file_cflags.txt` | ours also names the compiler driver and the assembler |
 | Which toolchain is pinned? | `boot/compiler_trial.json`, `levels/compiler_trial.json` | `Makefile.sn` flags | hashes, provenance and source patches per selector |
