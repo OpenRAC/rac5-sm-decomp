@@ -19,6 +19,21 @@ from boot_c_campaign import source_path  # noqa: E402
 
 
 class CompileBootTrialTests(unittest.TestCase):
+    def test_windows_staging_keeps_long_source_names_and_separates_owners(self) -> None:
+        stage = Path("build/boot-prodg-stage")
+        name = "RegisterParticleSystem__" + "A" * 100
+        source = name + ".c"
+        self.assertGreaterEqual(len(str(stage / name / source)), 260)
+        directory = compile_boot_trial.stage_directory(stage, name, "windows")
+        self.assertEqual(directory.parent, stage)
+        self.assertLess(len(str(directory / source)), 260)
+        owners = [item.name for item in boot_c_campaign.REPLACEMENTS]
+        paths = {str(compile_boot_trial.stage_directory(stage, owner, "windows")).casefold()
+                 for owner in owners}
+        self.assertEqual(len(paths), len(owners))
+        self.assertEqual(compile_boot_trial.stage_directory(stage, name, "linux"),
+                         stage / name)
+
     def test_only_measured_sn_debug_variant_is_allowed(self) -> None:
         profile = json.loads(compile_boot_trial.PROFILE.read_text())
         for name in ("sceKernelGetSystemTimeLow__Fv", "snDllLoaded",

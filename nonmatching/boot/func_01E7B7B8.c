@@ -1,6 +1,10 @@
 /* USA SCUS_976.15, 0x01E7B7B8, 92-byte body.
  * Resets the particle pool with 0x2C-byte records. The boot body shares the
  * accepted LEVEL_01_098018 implementation's measured stride and links.
+ * Measured 13 December 2026: linked_exact (0 different words) at body level.
+ * The span is interior to PAR_UpdateAndTesselate__F10DRAW_LayerT0Uib
+ * [0x01E7B188,0x01E7BDF0): no global-function extent, so it is not an
+ * independent placement candidate. No promotion credit.
  */
 struct ParticleRecord2C {
     unsigned char fields[0x24];

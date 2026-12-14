@@ -315,6 +315,16 @@ def compile_pinned(profile: dict, per_source: dict[str, cflags.Entry], source: P
     return flags
 
 
+def stage_directory(stage: Path, name: str, host: str) -> Path:
+    """Keep long filenames within the Windows driver's path limit."""
+    stem = artifact_stem(name)
+    if host == "windows":
+        # Repeating the full symbol in the directory and filename can exceed
+        # MAX_PATH. Keep the original filename for preprocessing and debug info.
+        stem = hashlib.sha256(stem.encode("utf-8")).hexdigest()[:16]
+    return stage / stem
+
+
 def compile_extra(extra: dict, per_source: dict[str, cflags.Entry], source: Path,
                   output: Path, item) -> list[str]:
     """A pinned extra compiler driver, staged where that driver can read it.
@@ -326,7 +336,7 @@ def compile_extra(extra: dict, per_source: dict[str, cflags.Entry], source: Path
     cannot smuggle assembly into a routed body either.
     """
     stage = extra["stage"]
-    staged = stage / artifact_stem(item.name)
+    staged = stage_directory(stage, item.name, extra["host"])
     staged.mkdir(parents=True, exist_ok=True)
     (staged / source.name).write_bytes(source.read_bytes())
     for name, contents in pinned_headers(source, source.read_bytes()).items():

@@ -38,6 +38,75 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA shared 184-byte candidates (13 December 2026)
+
+The [shape catalogue](../../config/levels/shape_units.tsv) counts 20 modules
+for `FRONTEND_01D348` and 19 for `LEVEL_01_0A1968`. Checking the identical
+module copy omitted from that denominator gives 21 and 20 sites respectively.
+The two candidates have different ownership evidence.
+
+At `FRONTEND.REL + 0x01D348`, the configuration block is case 7 of a
+ten-entry switch. The dispatch at `0x01D154` uses the table at `0x109590`.
+All 21 sites have the same table index, two branches leaving the block
+at relative destinations +0x1F4 and +0x1F8, and no return inside it.
+Review the enclosing routine from the stack allocation at `0x01CFB8`
+through the return and delay slot ending at `0x01D5A0` before attempting
+the switch. The 184-byte block cannot stand alone.
+
+All 20 numbered level copies of `SYSTEM_BuildUploadVecs` have identical
+bytes and closed control flow. At `LEVEL_01.REL + 0x0A1968`, the rebuilt
+pinned, `gnu-ee-trial` and `sdk991111` front ends reject direct conversion
+of the computed DMA tag to an unsigned TImode value at `-O2 -G0`.
+With GNU `as` and the SN linker, the [two-half union](../../nonmatching/levels/alternatives/LEVEL_01_0A1968_tag_union.c)
+produces 176, 176 and 180 bytes respectively. Zeroing the quadword and
+setting its low word through a union gives 168, 168 and 172 bytes. Both
+forms stage the tag in memory and differ from byte zero. Keep the
+[four-argument attempt](../../nonmatching/levels/alternatives/LEVEL_01_0A1968_call_roles.c)
+as the better word comparison (43 of 46 positions differ). Reopen with
+independent evidence for register construction of a computed quadword.
+
+## USA BOOT low product transfer (13 December 2026)
+
+The retained [`func_01EC5D28`](../../nonmatching/boot/func_01EC5D28.c)
+subtracts six times the upper nibble from a packed byte. On `f807e8781`,
+the rebuilt `gnu-ee-trial` compiler with `-O2 -G0`, GNU `as` and the SN
+linker gives 28 of the required 32 bytes in length. Five word positions
+differ starting at +0x0C. The multiplication writes a general register
+directly, while the reference transfers the low product separately.
+
+In a private diagnostic build of the same GNU EE sources, the R5900
+32-bit multiply expander selected the existing `mulsi3_internal` pattern
+in place of `mulsi3_mult3_r5900`. The unchanged C then linked exactly over
+all 32 bytes. A four-object replay with the three SQRT witnesses below
+reproduced the 809,872-byte load image and the complete 856,120-byte ELF.
+
+The ordinary rebuild reproduced all 23 accepted BOOT object hashes tested
+on this route. The experiment changed three of them, the Clank and
+Skyboard exhaust emitters and `SND_PlayATRAC`. Separate SN links also
+moved [`CAMERA_Update`](../../nonmatching/boot/CAMERA_Update__Fv.c) from zero
+to 62 differing words and [`HIT_fread`](../../nonmatching/boot/HIT_fread__FPvUiUiPi.c)
+from zero to 33 with its additional `-mno-check-zero-division` flag.
+Keep the ordinary profile. Seek independent evidence for when the compiler
+selects the low product transfer before proposing a new route.
+
+## USA BOOT SQRT integration checks (13 December 2026)
+
+On `6e3843017`, the retained [camera](../../nonmatching/boot/CAMERA_SetFovX__Ff.c)
+and [vector](../../nonmatching/boot/VEC_AngleBetweenVectors__FPC4VEC3T0b.c)
+sources reproduced their diagnostic object hashes with the SQRT-only driver
+at `-O2 -G0`. Substituting ordinary divpad failed the compiler identity check.
+Using `-O1 -G0` failed both object comparisons. Two direct BOOT calls target
+the camera entry and one targets the vector entry. No external direct branch
+enters either body after its start. None of the 21 USA modules imports either
+name. Indirect calls and the original C++ types remain open.
+
+A separate rebuild of the existing 1,178 BOOT objects matched 1,160 recorded
+object hashes. All 18 exceptions used Ps2EeAs. For each, the primary digest
+was reproduced by varying only one or two bytes in the second external symbol
+record of non-loadable `.mdebug` during hashing. The objects were unchanged.
+Review these host variants independently and rerun with pinned tools before
+considering either SQRT witness for promotion.
+
 ## USA BOOT repeated arguments (13 December 2026)
 
 At `0x01E7D6D8`, the retained [`BLOOM_Downsample`](../../nonmatching/boot/BLOOM_Downsample__FP12RenderTargetT0.c)
@@ -430,6 +499,21 @@ twelve compiles per body.
   stores that fixes their order also swaps their base registers. Array and
   `const` declarations, chained assignments, locals and declaration order
   were tried.
+  For `LEVEL_01_0181A8`, pinned `-O2 -G0` and SN linking leave three
+  differing words in 244 bytes (`+0xB8`, `+0xC4`, `+0xC8`). Clearing
+  `D_001EF3C4` before `D_001EF3C8` leaves six, starting at `+0x44`.
+  The packed HI/LO pairs connect `+0x18` to `+0xA4` and `+0x30` to
+  `+0x44`. Equal high halves alone cannot identify the intended global.
+  On this input the pinned compiler accepts `-dG -dg -dL` on a short
+  filename (`swap.i`). The GCSE dump already has separate high parts,
+  and global allocation reports equal reference counts and live lengths
+  for pseudos 114 and 115. Compare their creation order before changing
+  the allocator.
+- **Count initialization.** For `LEVEL_01_0982A0`, pinned `-O2 -G0
+  -mno-check-zero-division` and SN linking leave four differing words in
+  220 bytes (`+0x4C`, `+0x50`, `+0x54`, `+0x5C`). Retail prepares the
+  constant one after the address increment. Moving the count assignment
+  earlier or disabling either scheduling pass did not improve the match.
 - **Other ties.** The prologue copies of two arguments in `LEVEL_02_0364B8`
   are in the opposite order with the same registers; no source change,
   profile or flag moved them. `LEVEL_01_04E6D8` swaps the index and pointer
