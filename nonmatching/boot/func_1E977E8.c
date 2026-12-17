@@ -1,4 +1,19 @@
+/* RAC5 role
+ * Symbol: func_1E977E8
+ * Name: CopySavedRegister
+ * Kind: descriptive
+ * Subsystem: Runtime / Stack unwinding
+ * Confidence: high
+ * Behavior: Copies a saved register between two contexts and returns the copy
+ *   result. The register number selects a width of 16, 4 or 8 bytes.
+ * Evidence: func_1E97760 resolves both addresses. The thresholds at 31 and 64
+ *   determine the length supplied to func_1EC614C.
+ * Scope: SCUS_976.15, BOOT 0x01E977E8, one provisional placement
+ */
+
 /* USA SCUS_976.15 boot copy_reg, 0x01E977E8..0x01E97864.
+ * Isolated SN link with sdk991111 -O2 -G0 and the GNU assembler reproduces
+ * the 124-byte body. The next four alignment bytes are excluded.
  * Adapted from the accepted LEVEL_01_1EBBD0.c with the measured boot call targets.
  */
 /* More subroutines needed by GCC output code on some machines.  */
