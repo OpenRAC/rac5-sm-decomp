@@ -1,4 +1,24 @@
-extern int func_1C5E78(char *, int);
+/* RAC5 role
+ * Symbol: func_1C33E0
+ * Name: SetColoredState
+ * Kind: inferred
+ * Subsystem: Moby / State
+ * Confidence: medium
+ * Behavior: Requests a new state for an object. Does nothing when the object
+ *   is in a state that refuses changes, or when it is already in the new state
+ *   and the third argument is 0. Otherwise it stores the state and the
+ *   animation number that belongs to it and sets the color of the state.
+ *   Without the third argument it also plays a sound and shows a short streak.
+ * Evidence: func_1C5E78 tests the current state, func_1C61B0 sets the color,
+ *   func_083E30 starts a positional sound from D_003B392C and func_1C34F8
+ *   creates a streak particle. The class of the object and the names of the
+ *   states are not known.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x1C33E0; 3 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_04.REL:0x1C33E0 */
+extern int func_1C5E78(char *);
 extern void func_1C61B0(char *, int);
 extern void func_1C34F8(char *, int, int);
 extern void func_083E30(char *, char *, int, int, int, int, int, int, float, float, float, float);
@@ -11,7 +31,7 @@ void func_1C33E0(char *self, int val, int flag)
     char *g;
 
     v = (unsigned char)val;
-    if (!func_1C5E78(self, val)) {
+    if (!func_1C5E78(self)) {
         return;
     }
     sub = *(char **)(self + 0x58);

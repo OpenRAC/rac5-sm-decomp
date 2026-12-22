@@ -1,4 +1,22 @@
-/* LEVEL_01:0x05D000. Initializes effect state and resolves its asset references. */
+/* RAC5 role
+ * Symbol: func_05D000
+ * Name: ResetFlightState
+ * Kind: inferred
+ * Subsystem: Vehicle / Reset
+ * Confidence: medium
+ * Behavior: Resets the flight record D_00238F78: sets one value to 150,
+ *   clears six fields, and looks up seven sounds by their signatures. Adjusts
+ *   volume and range values of three of these sounds when they are found. The
+ *   argument, the player in the known caller, is not read.
+ * Evidence: func_12A068 returns a sound resource for a signature; the
+ *   changed values 0.7, 0.5 and 50 lie at the volume and distance fields of
+ *   the sound record. The player start-up function calls this function with
+ *   the player. What the value 150 means is not established.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x05D000; 13 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_01.REL:0x05D000 */
 typedef struct {
     char pad00[0x14];
     float field14, field18, field1c;
@@ -23,7 +41,7 @@ typedef struct {
 extern EffectState D_00238F78;
 extern EffectAsset *func_12A068(unsigned int);
 
-void func_05D000(void)
+void func_05D000(void *unused)
 {
     D_00238F78.field130 = 150.0f;
     D_00238F78.field164 = 0;

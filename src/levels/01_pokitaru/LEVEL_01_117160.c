@@ -1,12 +1,41 @@
-/* LEVEL_01:0x117160 -- placement copy of LEVEL_15_0DAD88.c: forwards eight argument words to a helper with a local output buffer and reports whether it returned non-zero. */
+/* RAC5 role
+ * Symbol: func_117160
+ * Name: SweepSphereHitsMesh
+ * Kind: descriptive
+ * Subsystem: Collision / Mesh sweep
+ * Confidence: high
+ * Behavior: Tests whether a sphere that moves along a direction hits a mesh.
+ *   Passes the origin, the direction, the length, the radius, the mesh, its
+ *   matrix and a buffer for the vertices to func_116F20 with a local array for
+ *   the weights. Returns 1 when that function finds a triangle, otherwise 0.
+ *   The point, the travelled length and the squared distance are written
+ *   through the first three arguments.
+ * Evidence: func_116F20 moves the sphere against every triangle near the
+ *   path and returns the triangle that is hit first, or null. The callers use
+ *   the result as a yes or no answer.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x117160; 20 complete USA placements
+ *   share this behavior
+ */
 
-int func_116F20(unsigned char *buf, int a, int b, int c, int d, int e, int f, int g, int h);
+/* LEVEL_01.REL:0x117160 */
+typedef struct CollisionMesh CollisionMesh;
+typedef struct CollisionTriangle CollisionTriangle;
 
-int func_117160(int a, int b, int c, int d, int e, int f, int g, int h)
+extern CollisionTriangle *func_116F20(float *weights, float *distance_squared,
+                                      float *hit_travel, float *hit_point,
+                                      float *origin, float *direction, float travel,
+                                      float radius, CollisionMesh *mesh,
+                                      float *matrix, float *scratch_vertices);
+
+int func_117160(float *distance_squared, float *hit_travel, float *hit_point,
+                float *origin, float *direction, float travel, float radius,
+                CollisionMesh *mesh, float *matrix, float *scratch_vertices)
 {
-    unsigned char buf[16];
-    int r;
+    float weights[3];
+    CollisionTriangle *triangle;
 
-    r = func_116F20(buf, a, b, c, d, e, f, g, h);
-    return r != 0;
+    triangle = func_116F20(weights, distance_squared, hit_travel, hit_point,
+                           origin, direction, travel, radius, mesh, matrix,
+                           scratch_vertices);
+    return triangle != 0;
 }

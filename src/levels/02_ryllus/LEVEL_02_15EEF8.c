@@ -58,7 +58,7 @@ typedef struct {
 } Obj;
 
 extern float sqrtf(float x);
-extern void func_037288(Obj *o, Vec3 *velocity);
+extern void func_037288(Obj *o, Vec3 *velocity, float time);
 extern void func_15D640(Obj *o, int mode);
 extern void func_15F968(Obj *o);
 
@@ -144,7 +144,7 @@ void func_15EEF8(Obj *o)
     }
     Scale3(&velocity, &o->forward, time);
     AddScaled3(&velocity, &o->up, speed);
-    ((void (*)(Obj *o, Vec3 *velocity, float time))func_037288)(o, &velocity, time * 1.4f);
+    func_037288(o, &velocity, time * 1.4f);
     func_15D640(o, 2);
     func_15F968(o);
 }

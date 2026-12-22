@@ -1,3 +1,21 @@
+/* RAC5 role
+ * Symbol: func_05D000
+ * Name: ResetFlightState
+ * Kind: inferred
+ * Subsystem: Vehicle / Reset
+ * Confidence: medium
+ * Behavior: Resets the flight record D_001810A8: sets one value to 150,
+ *   clears six fields, and looks up seven sounds by their signatures. Adjusts
+ *   volume and range values of three of these sounds when they are found. The
+ *   argument, the player in the known caller, is not read.
+ * Evidence: func_0EDE90 returns a sound resource for a signature; the
+ *   changed values 0.7, 0.5 and 50 lie at the volume and distance fields of
+ *   the sound record. The player start-up function calls this function with
+ *   the player. What the value 150 means is not established.
+ * Scope: SCUS_976.15, LEVEL_21.REL + 0x04E290; 13 complete USA placements
+ *   share this behavior
+ */
+
 /* USA LEVEL_21.REL copy of the accepted LEVEL_01.REL source src/levels/01_pokitaru/LEVEL_01_05D000.c
    (LEVEL_01.REL 0x05D000), placed at 0x04E290..+284. Calls and data
    use this module's local addresses; the comments below describe the original. */
@@ -26,7 +44,7 @@ typedef struct {
 extern EffectState D_001810A8;
 extern EffectAsset *func_0EDE90(unsigned int);
 
-void func_05D000(void)
+void func_05D000(void *unused)
 {
     D_001810A8.field130 = 150.0f;
     D_001810A8.field164 = 0;

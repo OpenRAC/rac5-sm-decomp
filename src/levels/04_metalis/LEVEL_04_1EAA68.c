@@ -1,4 +1,19 @@
-/* LEVEL_04:0x1EAA68 -- placement copy of LEVEL_01_1D3A80.c: walks the object's list of nodes and calls func_1E9180 for each of the node's 0x30-byte records with the object's word at +0x1C. */
+/* RAC5 role
+ * Symbol: func_1EAA68
+ * Name: StopParticleStreamSounds
+ * Kind: descriptive
+ * Subsystem: Effects / Particle stream
+ * Confidence: high
+ * Behavior: Goes through all blocks of a particle stream and stops the sound
+ *   of every particle record with func_1E9180, passing the settings of the
+ *   stream along.
+ * Evidence: The blocks form a linked list with an array of records of 0x30
+ *   bytes and its count. func_1E9180 stops the positional sound of one record.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x1EAA68; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_04.REL:0x1EAA68 */
 typedef struct Node {
     struct Node *next;
     char pad04[0xC - 4];
@@ -13,7 +28,7 @@ typedef struct {
     int arg;
 } Obj;
 
-extern void func_1E9180(char *record);
+extern void func_1E9180(char *, int);
 
 void func_1EAA68(Obj *o)
 {
@@ -29,7 +44,7 @@ void func_1EAA68(Obj *o)
             p = n->items;
             end = p + n->count * 0x30;
             do {
-                ((void (*)(char *, int))func_1E9180)(p, arg);
+                func_1E9180(p, arg);
                 p += 0x30;
             } while (p != end);
             n = n->next;

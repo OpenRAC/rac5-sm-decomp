@@ -1,10 +1,25 @@
-/* LEVEL_22:0x0FFB18 -- scale each of the twelve floats of a block by one
-   of three factors, the factor cycling every three elements. */
+/* RAC5 role
+ * Symbol: func_0FFB18
+ * Name: ScalePackedMatrixRows
+ * Kind: descriptive
+ * Subsystem: Math / Matrix
+ * Confidence: high
+ * Behavior: Multiplies the x, y and z values of the four rows of a packed
+ *   matrix of twelve floats by three factors. All values are read before the
+ *   first one is written, so input and output may be the same matrix. The
+ *   third argument, 0 in the known calls, is not read.
+ * Evidence: The factors repeat every three floats. A caller copies a frame
+ *   by passing three factors of 1.
+ * Scope: SCUS_976.15, LEVEL_07.REL + 0x12BC98, LEVEL_22.REL + 0x0FFB18,
+ *   LEVEL_23.REL + 0x119AF8; 3 complete USA placements share this behavior
+ */
+
+/* LEVEL_07.REL:0x12BC98 */
 typedef struct {
     float v[12];
 } Block;
 
-void func_0FFB18(Block *dst, Block *src, float m0, float m1, float m2)
+void func_0FFB18(Block *dst, Block *src, int unused, float m0, float m1, float m2)
 {
     float t0 = src->v[0] * m0;
     float t1 = src->v[1] * m1;

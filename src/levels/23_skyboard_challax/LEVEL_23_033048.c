@@ -1,7 +1,25 @@
-/* LEVEL_23:0x033048 -- placement copy of LEVEL_01_039B18.c: looks up a record entry by byte index and calls a helper. */
+/* RAC5 role
+ * Symbol: func_033048
+ * Name: UpdateAttachedPartPose
+ * Kind: descriptive
+ * Subsystem: Animation / Attached parts
+ * Confidence: medium
+ * Behavior: Builds the joint matrices of the animation data of an attached
+ *   object. Takes the entry of the model table chosen by the byte at 0x44 and
+ *   the pose value at 0xE4 of the record at 0x48, and passes both to
+ *   func_081678. The second argument, the player in the known callers, is not
+ *   read. Returns nothing.
+ * Evidence: func_081678 reserves one matrix per joint and fills them from
+ *   the pose. The callers go through the armor parts of the player and draw
+ *   each of them right after this call.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x033048; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x033048 */
 extern void func_081678(int, int);
 
-void func_033048(char *record)
+void func_033048(char *record, void *unused)
 {
     char *first = *(char **)(record + 0x40);
     unsigned int off = (unsigned char)record[0x44] * 0x34;

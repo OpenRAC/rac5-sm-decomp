@@ -1,4 +1,22 @@
-/* LEVEL_02:0x067E78. Clears state fields and looks up two sound assets. */
+/* RAC5 role
+ * Symbol: func_067E78
+ * Name: ResetPlayerPartSounds
+ * Kind: inferred
+ * Subsystem: Hero / Reset
+ * Confidence: low
+ * Behavior: Clears six fields of the record D_00250668 and looks up two
+ *   sounds by their signatures. The argument, the player in the known caller,
+ *   is not read.
+ * Evidence: func_130418 returns a sound resource for a signature, and both
+ *   results are kept in the globals D_002099B0 and D_002099B4. The player
+ *   start-up function calls this function with the player, between the reset
+ *   functions of other player parts. Which part the record belongs to is not
+ *   established.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x067E78; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_02.REL:0x067E78 */
 typedef struct GDE_Sound GDE_Sound;
 typedef struct {
     char pad00[0x2c];
@@ -12,7 +30,7 @@ extern State D_00250668;
 extern GDE_Sound *D_002099B0, *D_002099B4;
 extern GDE_Sound *func_130418(unsigned int);
 
-void func_067E78(void)
+void func_067E78(void *unused)
 {
     D_00250668.field44 = 0;
     D_00250668.field2c = 0;

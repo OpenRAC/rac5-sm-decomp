@@ -1,4 +1,24 @@
-/* LEVEL_15:0x0FE440 -- builds the joint rig: for every piece initialises its matrices, applies the offset vector to the two root frames and derives the two mirrored axis frames from the definition. */
+/* RAC5 role
+ * Symbol: func_0FE440
+ * Name: BuildGiantClankPoseMatrices
+ * Kind: inferred
+ * Subsystem: Giant Clank / Pose
+ * Confidence: medium
+ * Behavior: Builds the matrix sets of several body parts from one animation
+ *   pose. Evaluates the pose of an animator, then for each part takes the
+ *   matrices of two joints, scales them, moves them by an offset and stores
+ *   them with their inverses, and derives further matrices from two sets of
+ *   three angles, with one axis turned around when the part asks for it.
+ * Evidence: func_13BAF0 prepares an animator, func_06D880 evaluates its
+ *   pose, func_13BBD8 collects the matrix of a joint, func_0EB490 inverts a
+ *   matrix, func_0EC3A0 multiplies two and func_0EB120 builds a rotation from
+ *   three angles. The parts are records of 0x250 bytes. What the parts are is
+ *   not known.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x0FE440; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_15.REL:0x0FE440 */
 struct Rec;
 
 typedef struct V3 {
@@ -59,7 +79,7 @@ extern void func_06D880(Scene *s);
 extern void func_0E98E8(void *a0);
 extern void func_13BBD8(Mat *m, int a, void *b, int c);
 extern void func_0ECB58(struct Rec *v, float a, float b, float c);
-extern void func_0EB490(float *out, float *m);
+extern void func_0EB490(float *, float *, int);
 extern void func_0EC3A0(float *out, float *a, float *b);
 extern void func_0EB120(float *m, float *b, float *c, float x, float y, float z);
 extern void func_0EB5F8(float *out, float *in, int flag);
@@ -130,7 +150,7 @@ void func_0FE440(Piece *recs, Def *defs, int n, Cfg *cfg, void *p5, void *p6, V3
             r->m[0].r[3].x += ox;
             r->m[0].r[3].y += oy;
             r->m[0].r[3].z += oz;
-            ((void (*)(float *, float *, int))func_0EB490)((float *)m1, (float *)r, 0);
+            func_0EB490((float *)m1, (float *)r, 0);
         }
         if (d->w8 != -1) {
             func_13BBD8(m2, auxw, D_001858B0, d->w8);
@@ -141,7 +161,7 @@ void func_0FE440(Piece *recs, Def *defs, int n, Cfg *cfg, void *p5, void *p6, V3
             m2->r[3].x += ox;
             m2->r[3].y += oy;
             m2->r[3].z += oz;
-            ((void (*)(float *, float *, int))func_0EB490)((float *)m3, (float *)m2, 0);
+            func_0EB490((float *)m3, (float *)m2, 0);
         }
         m4 = &r->m[4];
         func_0EC3A0((float *)m4, (float *)r, (float *)m3);

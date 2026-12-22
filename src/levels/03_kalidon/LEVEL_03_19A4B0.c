@@ -1,4 +1,20 @@
-/* LEVEL_03:0x19A4B0 -- placement copy of LEVEL_01_193E50.c: copies a byte of the object's record into the object and runs the shared reset with the state byte. */
+/* RAC5 role
+ * Symbol: func_19A4B0
+ * Name: ActivateMootator
+ * Kind: descriptive
+ * Subsystem: Weapons / Mootator
+ * Confidence: medium
+ * Behavior: Copies the variant byte of the weapon data into the object and
+ *   puts the weapon into its idle state with func_19AA18, passing the current
+ *   state and 0.
+ * Evidence: func_19AA18 clears the charge, the target and the markers of the
+ *   Mootator. That this is the activation step is inferred from the restored
+ *   variant byte; the callback table entry was not checked.
+ * Scope: SCUS_976.15, LEVEL_03.REL + 0x19A4B0; 16 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_03.REL:0x19A4B0 */
 typedef struct {
     char pad00[0x4E];
     unsigned char b4E;
@@ -12,10 +28,10 @@ typedef struct {
     Rec *rec;
 } Obj;
 
-extern void func_19AA18(Obj *o);
+extern void func_19AA18(Obj *, int, int);
 
 void func_19A4B0(Obj *o)
 {
     o->b44 = o->rec->b4E;
-    ((void (*)(Obj *, int, int))func_19AA18)(o, o->state, 0);
+    func_19AA18(o, o->state, 0);
 }

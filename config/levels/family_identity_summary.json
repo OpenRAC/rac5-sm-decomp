@@ -4112,7 +4112,7 @@
       "placements": 12,
       "body_bytes": 44,
       "accepted_C_controls": 12,
-      "normalized_C_sha256": "2fe6eb6ba54281bcfde4776034de0fcf904236d888b59a2cb857c6b7a1cca77a",
+      "normalized_C_sha256": "3a98857975bd5c0469a747499584190daad5e20831ac2bf1b36b21d45797bd11",
       "caller_context_sha256": "ecc1b850ea9526ada7cdeb41e9cd8e794c8e1aa07f1d90190817f119a4a6d228",
       "data_window_sha256": {},
       "local_callee_roles": {},

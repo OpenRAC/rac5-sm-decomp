@@ -1,4 +1,22 @@
-/* LEVEL_23:0x056328 -- placement copy of LEVEL_22_0527F8.c: resets a block of state and resolves six hashed resources, tuning three of them. */
+/* RAC5 role
+ * Symbol: func_056328
+ * Name: ResetFlightState
+ * Kind: inferred
+ * Subsystem: Vehicle / Reset
+ * Confidence: medium
+ * Behavior: Resets the flight record D_002063F8: sets one value to 150,
+ *   clears six fields, and looks up seven sounds by their signatures. Adjusts
+ *   volume and range values of three of these sounds when they are found. The
+ *   argument, the player in the known caller, is not read.
+ * Evidence: func_11AEE0 returns a sound resource for a signature; the
+ *   changed values 0.7, 0.5 and 50 lie at the volume and distance fields of
+ *   the sound record. The player start-up function calls this function with
+ *   the player. What the value 150 means is not established.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x056328; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x056328 */
 typedef struct {
     char pad0[0x14];
     float f14;
@@ -31,7 +49,7 @@ typedef struct {
 extern Blk D_002063F8;
 extern struct GDE_Sound *func_11AEE0(unsigned hash);
 
-void func_056328(void)
+void func_056328(void *unused)
 {
     D_002063F8.f130 = 150.0f;
     D_002063F8.i164 = 0;

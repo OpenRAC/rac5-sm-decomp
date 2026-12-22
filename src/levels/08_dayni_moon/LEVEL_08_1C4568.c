@@ -1,3 +1,22 @@
+/* RAC5 role
+ * Symbol: func_1C4568
+ * Name: ResetMootatorAim
+ * Kind: descriptive
+ * Subsystem: Weapons / Mootator
+ * Confidence: medium
+ * Behavior: Puts the Mootator back to its idle state: clears its charge, its
+ *   state and its target, starts animation 0 with a short blend, stops the
+ *   running sound and frees the two target markers when they exist. The state
+ *   and the aiming flag in the last two arguments are not read.
+ * Evidence: func_084C98 starts an animation of an object, func_088AA8 stops
+ *   the sound of a record and func_1199B8 releases an effect. The update
+ *   function of the Mootator calls this function with its old state and an
+ *   aiming flag when the fire button is released or no target is left.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1C4568; 16 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x1C4568 */
 typedef struct {
     char pad_00[0x04];
     int f_04;
@@ -21,7 +40,7 @@ extern void func_084C98(Obj *o, int a, int b, int c, float f, float g);
 extern void func_088AA8(void *p);
 extern void func_1199B8(void *p);
 
-void func_1C4568(Obj *a0)
+void func_1C4568(Obj *a0, int state, int aiming)
 {
     Sub *s = a0->f_58;
 

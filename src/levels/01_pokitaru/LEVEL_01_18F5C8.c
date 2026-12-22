@@ -1,4 +1,25 @@
-/* LEVEL_01:0x18F5C8 -- per-frame update of an attached object: either clears two record bytes and forwards a helper result as the next state, or lowers a byte counter in the configuration; then refreshes the pooled bounding box of its record (unlinking the previous registration). */
+/* RAC5 role
+ * Symbol: func_18F5C8
+ * Name: UpdatePathWalk
+ * Kind: descriptive
+ * Subsystem: Moby / Path enemies
+ * Confidence: medium
+ * Behavior: Runs one frame of the walking state of an enemy that follows a
+ *   path. Steers it around its neighbors and moves it along the path; when it
+ *   can neither move on nor is blocked by a neighbor, it clears two flags and
+ *   changes to the state that func_18EFC0 selects. Otherwise it keeps the
+ *   enemy inside the current path section when the section index has to go
+ *   down. At the end it files the bounds of the object in the collision grid
+ *   again.
+ * Evidence: func_18F7D0 aims the enemy and reports whether a neighbor is in
+ *   the way, func_0321B8 moves an actor along a corridor, func_18EBB0 changes
+ *   the state, func_032890 moves a position back inside a section, and
+ *   func_081D90 with func_095570 compute the bounds and insert the node. The
+ *   class of the enemy is not named here.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x18F5C8; one complete USA placement
+ */
+
+/* LEVEL_01.REL:0x18F5C8 */
 typedef struct Obj Obj;
 
 typedef struct {
@@ -60,7 +81,7 @@ struct Obj {
 extern char D_00223E30[];
 extern Pool D_0022F6F8[];
 
-extern int func_18F7D0(void);
+extern int func_18F7D0(Obj *o);
 extern int func_0321B8(Cfg *cfg, Obj *o, char *data, int z);
 extern int func_18EFC0(Obj *p);
 extern void func_18EBB0(Obj *p, int a, int b);
@@ -104,7 +125,7 @@ void func_18F5C8(Obj *o)
 
     cfg = o->cfg;
     out = o->rec;
-    r = func_18F7D0();
+    r = func_18F7D0(o);
     if (func_0321B8(cfg, o, D_00223E30, 0) == 0 && r == 0) {
         out->b4F9 = 0;
         out->b4FC = 0;

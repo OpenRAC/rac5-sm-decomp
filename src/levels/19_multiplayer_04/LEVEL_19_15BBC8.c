@@ -34,7 +34,7 @@ struct Rec15BBC8 {
 
 void func_06F9A8(struct Obj15BBC8 *o, int unused);
 int func_15D040(char *a, int b);
-int func_15B170(struct Obj15BBC8 *o, int a, int b);
+void func_15B170(struct Obj15BBC8 *o, int a, int b);
 unsigned char func_15D0C0(char *a);
 
 int func_15BBC8(struct Obj15BBC8 *o)

@@ -1,0 +1,289 @@
+/* RAC5 role
+ * Symbol: func_13E8B8
+ * Name: ArmorPickup_Update
+ * Kind: descriptive
+ * Subsystem: Pickups / ArmorPickup
+ * Confidence: high
+ * Behavior: Runs one frame of the armor pickup. While its base object is in
+ *   state 0 the pickup stays hidden. In the waiting state it turns by 3
+ *   degrees, follows the movement of its base, and starts the pick-up scene
+ *   when the player is within 1.5 units: it replaces the update hook of the
+ *   player, faces the pickup along a stored direction, and starts the camera
+ *   and the player animation. In the second state it waits for that animation
+ *   and then completes the pickup. A visible pickup is queued for its glow
+ *   effect.
+ * Evidence: The module names this callback ArmorPickup::update; D_00220E40
+ *   is the player, whose hook is saved and replaced by func_13EF80,
+ *   func_07A140 tests the end of animation 0x51, func_13EE30 completes the
+ *   pickup, and func_13E868 is the queued draw callback. The meaning of the
+ *   special flag and of pickup kind 8 is unknown.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x13E8B8; 9 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_05.REL:0x13E8B8 */
+typedef struct {
+    float x, y, z;
+} Vec3;
+
+typedef struct {
+    float x, y, z, w;
+} Vec4;
+
+typedef struct {
+    float m[12];
+} Rotation;
+
+typedef struct {
+    Vec4 right;
+    Vec4 up;
+    Vec4 forward;
+    Vec4 position;
+} Matrix;
+
+typedef struct Pickup Pickup;
+
+typedef struct {
+    float height;
+    float distance;
+    float lift;
+    float pitch;
+    float yaw;
+    Pickup *base;
+    char pad18[8];
+    unsigned char special;
+} PickupConfig;
+
+typedef struct {
+    char pad00[0x30];
+    Matrix matrix;
+    float basePosition[3];
+    char pad7C[8];
+    void (*update)(void *moby);
+} PickupState;
+
+struct Pickup {
+    Matrix matrix;
+    char pad40[5];
+    unsigned char state;
+    unsigned char kind;
+    char pad47[0x0D];
+    PickupConfig *config;
+    PickupState *data;
+    char pad5C[8];
+    int flags;
+};
+
+typedef struct {
+    char pad00[0xDC];
+    void (*update)(void *moby);
+} Hooks;
+
+typedef struct {
+    char pad00[0x48];
+    Hooks *hooks;
+} PlayerMoby;
+
+typedef struct {
+    char pad00[0x30];
+    Vec3 position;
+    char pad3C[0xC4];
+    short mode;
+    short nextMode;
+    char pad104[0x498];
+    PlayerMoby *moby;
+} Player;
+
+extern char D_00001370[];
+extern Vec4 D_001F5CA0;
+extern Pickup *D_001F6234;
+extern Vec4 D_00206D88;
+extern Vec4 D_0020B060;
+extern Player D_00220E40;
+extern char D_0037D7D8[];
+
+extern float sqrtf(float x);
+extern void func_0010F0(int index, char *update, char *camera);
+extern void func_00D6C8(char *camera, Vec4 *target, float yaw, float pitch, float height, float distance, float lift);
+extern int func_0147E8(float *value, int a, int b, float f);
+extern void func_022CE0(Player *player, int mode);
+extern int func_036748(Player *player);
+extern void func_0399D8(int value);
+extern void func_049B38(Player *player, Matrix *matrix);
+extern void func_052768(Player *player);
+extern int func_07A140(PlayerMoby *moby, int mode);
+extern void func_07A1C8(PlayerMoby *moby, float time, unsigned int animation);
+extern void func_07A398(PlayerMoby *moby, unsigned int animation, float blend, int a, int b, float rate);
+extern void func_07ABF0(float value);
+extern void func_096B38(void (*callback)(void *context, Pickup *pickup), Pickup *pickup, int a, int b);
+extern void func_102458(PickupState *state, Vec4 *step, int count);
+extern void func_11FD88(Rotation *out, float angle);
+extern void func_120C88(Matrix *out, Matrix *a, Rotation *b);
+extern void func_121920(Vec3 *out, Matrix *matrix, Vec4 *in);
+extern void func_13E868(void *context, Pickup *pickup);
+extern void func_13EE30(Pickup *pickup);
+extern void func_13EF80(void *moby);
+
+static __inline__ void Subtract(Vec3 *out, Vec4 *a, float *b)
+{
+    out->x = a->x - b[0];
+    out->y = a->y - b[1];
+    out->z = a->z - b[2];
+}
+
+static __inline__ void Add(Vec4 *v, Vec3 *a)
+{
+    v->x += a->x;
+    v->y += a->y;
+    v->z += a->z;
+}
+
+static __inline__ void Store3(float *out, Vec4 *in)
+{
+    out[0] = in->x;
+    out[1] = in->y;
+    out[2] = in->z;
+}
+
+static __inline__ void Copy4(Vec4 *out, Vec4 *in)
+{
+    out->x = in->x;
+    out->y = in->y;
+    out->z = in->z;
+    out->w = in->w;
+}
+
+static __inline__ void Follow(Vec4 *position, Vec4 *base, float *previous)
+{
+    Vec3 delta;
+
+    Subtract(&delta, base, previous);
+    Add(position, &delta);
+    Store3(previous, base);
+}
+
+static __inline__ void Set3(Vec4 *out, float x, float y, float z)
+{
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
+static __inline__ void AddScaled(Vec4 *v, Vec4 *a, float scale)
+{
+    v->x += a->x * scale;
+    v->y += a->y * scale;
+    v->z += a->z * scale;
+}
+
+static __inline__ float DistanceSquared(Vec4 *a, Vec3 *b)
+{
+    float x = a->x - b->x;
+    float y = a->y - b->y;
+    float z = a->z - b->z;
+
+    return x * x + y * y + z * z;
+}
+
+static __inline__ void Cross(Vec4 *o, Vec4 *a, Vec4 *b)
+{
+    o->x = a->y * b->z - a->z * b->y;
+    o->y = a->z * b->x - a->x * b->z;
+    o->z = a->x * b->y - a->y * b->x;
+}
+
+static __inline__ void Normalize(Vec4 *v)
+{
+    float len = v->x * v->x + v->y * v->y + v->z * v->z;
+
+    if (!(len < 2.384185791015625e-07f)) {
+        float inv = 1.0f / sqrtf(len);
+
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
+}
+
+static __inline__ void CompleteBasis(Matrix *m, Vec4 *up)
+{
+    Cross(&m->right, up, &m->forward);
+    m->right.w = 0.0f;
+    Normalize(&m->right);
+    Cross(&m->up, &m->forward, &m->right);
+    m->up.w = 0.0f;
+}
+
+void func_13E8B8(Pickup *pickup)
+{
+    PickupConfig *config = pickup->config;
+    PickupState *data = pickup->data;
+    Player *player = &D_00220E40;
+    if (config->base) {
+        if (config->base->state == 0) {
+            pickup->flags |= 0x20;
+            return;
+        }
+        pickup->flags &= ~0x20;
+    }
+    switch (pickup->state) {
+    case 0: {
+        Rotation rotation;
+
+        func_11FD88(&rotation, 0.052359883f);
+        func_120C88(&pickup->matrix, &pickup->matrix, &rotation);
+        if (config->base)
+            Follow(&pickup->matrix.position, &config->base->matrix.position, data->basePosition);
+        if (DistanceSquared(&pickup->matrix.position, &player->position) <= 2.25f) {
+            Vec3 position;
+
+            if ((unsigned char)func_036748(&D_00220E40)) {
+                func_13EE30(pickup);
+                return;
+            }
+            pickup->state = 1;
+            player->mode = 0x43;
+            player->nextMode = 0x43;
+            func_022CE0(player, 0);
+            data->update = player->moby->hooks->update;
+            player->moby->hooks->update = func_13EF80;
+            D_001F6234 = pickup;
+            func_07ABF0(0.0f);
+            Copy4(&pickup->matrix.forward, &data->matrix.forward);
+            CompleteBasis(&pickup->matrix, &D_00206D88);
+            func_121920(&position, &data->matrix, &D_0020B060);
+            Set3(&pickup->matrix.position, position.x, position.y, position.z);
+            if (config->special) {
+                func_07A398(player->moby, 0x51, 0.125f, 0, 1, 0.0f);
+                func_052768(player);
+            } else {
+                func_00D6C8(D_0037D7D8, &pickup->matrix.position, config->yaw, config->pitch, config->height, config->distance, config->lift);
+                func_0010F0(0, D_00001370, D_0037D7D8);
+                func_0147E8(&data->matrix.position.x, 0, 1, 1.0f);
+                if (pickup->kind == 8) {
+                    pickup->matrix.position.y = 27.861f;
+                    AddScaled(&pickup->matrix.position, &pickup->matrix.forward, -0.2f);
+                }
+                func_049B38(&D_00220E40, &data->matrix);
+                func_07A1C8(D_00220E40.moby, 0.0f, 0x51);
+                func_0399D8(1);
+            }
+        }
+        break;
+    }
+    case 1:
+        if (func_07A140(player->moby, 0)) {
+            pickup->flags |= 0x20;
+            func_13EE30(pickup);
+        } else if (config->special) {
+            func_052768(player);
+        } else {
+            func_0399D8(1);
+        }
+        break;
+    }
+    if (!(pickup->flags & 0x20)) {
+        func_102458(data, &D_001F5CA0, 2);
+        func_096B38(func_13E868, pickup, 0, 0);
+    }
+}

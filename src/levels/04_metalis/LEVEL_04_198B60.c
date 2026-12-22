@@ -83,7 +83,7 @@ static __inline__ float Normalize(Vec3 *v)
     return len;
 }
 
-void func_198B60(void *obj, State *st, Vec3 *n, void *arg)
+void func_198B60(void *obj, State *st, Vec3 *n, void *arg, void *to, void *from)
 {
     float dot;
     float len;

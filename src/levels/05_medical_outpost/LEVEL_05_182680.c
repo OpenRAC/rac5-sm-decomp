@@ -53,7 +53,7 @@ extern const float D_00210F60[3];
 extern Hero D_00220E40[1];
 extern Particle D_00383788[][150];
 
-extern Obj *func_1847F8(void *owner, void *target);
+extern Obj *func_1847F8(void *owner);
 extern void func_182E40(Particle *particle);
 extern void func_11E898(int *object);
 extern float sqrtf(float x);
@@ -82,7 +82,7 @@ Obj *func_182680(float *frame, void *target)
     float t;
     float from;
 
-    o = func_1847F8(frame, target);
+    o = func_1847F8(frame);
     s = o->state;
     particle = D_00383788[s->slot];
     end = particle + 150;

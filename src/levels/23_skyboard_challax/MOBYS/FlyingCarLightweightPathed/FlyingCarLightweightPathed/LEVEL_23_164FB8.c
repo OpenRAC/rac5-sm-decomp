@@ -1,4 +1,21 @@
-/* LEVEL_23:0x164FB8 -- placement copy of LEVEL_01_1776C0.c: allocates and clears one 0xCC-byte slot per entry of the object's table, records the count and initialises each slot from its 0x34-byte table entry. */
+/* RAC5 role
+ * Symbol: func_164FB8
+ * Name: CreateFlyingCarTable
+ * Kind: descriptive
+ * Subsystem: Lightweight models / Flying cars
+ * Confidence: medium
+ * Behavior: Allocates and clears one slot of 0xCC bytes for every model of
+ *   an object class, keeps the table and its count in two globals, and
+ *   prepares each slot with the resource of its model.
+ * Evidence: func_101FC8 allocates the table with the name of a source file,
+ *   whose folder is a FlyingCarLightweight class, and func_164F70 sets up one
+ *   slot. The models are the 0x34-byte entries of the class record with their
+ *   count at 0x3C.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x164FB8; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x164FB8 */
 extern void *memset(void *p, int c, unsigned long n);
 
 typedef struct {
@@ -13,7 +30,7 @@ extern unsigned int D_001DB0D8;
 extern char D_001F3218[];
 
 extern void *func_101FC8(int size, int a, char *file, int line);
-extern void func_164F70(char *slot, long long entry);
+extern void func_164F70(char *record, void *resource);
 
 void func_164FB8(Obj *o)
 {
@@ -23,6 +40,6 @@ void func_164FB8(Obj *o)
     memset(D_001DB0D4, 0, o->count * 0xCC);
     D_001DB0D8 = o->count;
     for (i = 0; i < D_001DB0D8; i++) {
-        func_164F70(D_001DB0D4 + i * 0xCC, *(int *)(o->tab + i * 0x34 + 4));
+        func_164F70(D_001DB0D4 + i * 0xCC, *(void **)(o->tab + i * 0x34 + 4));
     }
 }

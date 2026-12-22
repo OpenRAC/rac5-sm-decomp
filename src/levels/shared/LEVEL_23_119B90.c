@@ -1,6 +1,22 @@
-/* LEVEL_23:0x119B90 -- multiplies twelve floats of the source vector by the
-   three scale factors, cycling, and writes them back contiguously. */
-void func_119B90(float *out, float *in, float s0, float s1, float s2)
+/* RAC5 role
+ * Symbol: func_119B90
+ * Name: ScaleMatrixRows
+ * Kind: descriptive
+ * Subsystem: Math / Matrix
+ * Confidence: high
+ * Behavior: Multiplies the x, y and z values of the four rows of a matrix
+ *   with 16-byte rows by three factors and writes them without the fourth
+ *   values, as twelve floats in a row. The third argument, 0 in the known
+ *   calls, is not read.
+ * Evidence: The input is read at words 0 to 2, 4 to 6, 8 to 10 and 12 to 14,
+ *   and the output is packed. A caller passes the frame of an object and three
+ *   equal factors.
+ * Scope: SCUS_976.15, LEVEL_22.REL + 0x0FFBB0, LEVEL_23.REL + 0x119B90; 2
+ *   complete USA placements share this behavior
+ */
+
+/* LEVEL_22.REL:0x0FFBB0 */
+void func_119B90(float *out, float *in, int unused, float s0, float s1, float s2)
 {
     float t0 = in[0] * s0;
     float t1 = in[1] * s1;

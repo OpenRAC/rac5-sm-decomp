@@ -1,7 +1,23 @@
-/* LEVEL_04.REL:11C298 -- forwards a value record to func_11C2D8: the
-   destination is the optional a2 (a stack buffer when it is null), the
-   context comes from the global pointer D_002201C8, and the float is read
-   from the value record at 0xC. */
+/* RAC5 role
+ * Symbol: func_11C298
+ * Name: SphereTouchesFace
+ * Kind: descriptive
+ * Subsystem: Collision / Level faces
+ * Confidence: high
+ * Behavior: Tests whether a sphere touches one face of the level collision.
+ *   Takes the vertex table of the loaded collision data and the radius of the
+ *   sphere and passes them to func_11C2D8. Uses a local buffer when the caller
+ *   gives no place for the contact point. Returns 1 when the sphere touches
+ *   the face, otherwise 0.
+ * Evidence: func_11C2D8 finds the point of a triangle nearest to a sphere
+ *   and returns whether it lies inside the sphere. The caller that pushes a
+ *   sphere out of the level walks the faces of the grid cells and tests the
+ *   result.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x11C298; 16 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_04.REL:0x11C298 */
 typedef struct {
     char pad_00[0xC];
     float f_0C;
@@ -14,11 +30,11 @@ typedef struct {
 
 extern Ctx *D_002201C8;
 
-extern void func_11C2D8(void *a0, void *a1, int a2, Val *a3, float a4);
+extern int func_11C2D8(void *a0, void *a1, int a2, Val *a3, float a4);
 
-void func_11C298(void *a0, Val *a1, void *a2)
+int func_11C298(void *a0, Val *a1, void *a2)
 {
     char buf[0x10];
 
-    func_11C2D8(a2 ? a2 : buf, a0, D_002201C8->f_08, a1, a1->f_0C);
+    return func_11C2D8(a2 ? a2 : buf, a0, D_002201C8->f_08, a1, a1->f_0C);
 }

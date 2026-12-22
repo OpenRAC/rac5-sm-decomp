@@ -1,5 +1,24 @@
-/* LEVEL_15:0x0EB490 -- inverts a 3x3 matrix with a translation row (twelve floats). */
-void func_0EB490(float *out, float *m)
+/* RAC5 role
+ * Symbol: func_0EB490
+ * Name: InvertPackedMatrix
+ * Kind: descriptive
+ * Subsystem: Math / Matrix
+ * Confidence: high
+ * Behavior: Writes the inverse of a packed matrix with three axes and a
+ *   position, twelve floats in all. Divides the cofactors of the three by
+ *   three part by its determinant and transforms the negated position by the
+ *   result. The third argument, 0 in the known calls, is not read. A
+ *   determinant of zero is not handled.
+ * Evidence: The nine products and the determinant are the usual cofactor
+ *   form. The callers use the result as the inverse of a joint or a surface
+ *   frame.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x0EB490, LEVEL_21.REL + 0x0EB490,
+ *   LEVEL_22.REL + 0x0FE788 and 1 more placements of this source; 4 complete
+ *   USA placements share this behavior
+ */
+
+/* LEVEL_15.REL:0x0EB490 */
+void func_0EB490(float *out, float *m, int unused)
 {
     float m00, m01, m02;
     float m10, m11, m12;

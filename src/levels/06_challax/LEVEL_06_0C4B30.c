@@ -1,0 +1,70 @@
+/* RAC5 role
+ * Symbol: func_0C4B30
+ * Name: UpdateSelectedMenuSlot
+ * Kind: inferred
+ * Subsystem: Menu / Slots
+ * Confidence: medium
+ * Behavior: While the current menu slot is selected, cycles its color and
+ *   marks it when its entry is not empty.
+ * Evidence: Its case table has 11 entries. The meaning of the single values
+ *   is not confirmed.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x0C4B30; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_06.REL:0x0C4B30 */
+typedef struct {
+    unsigned char unknown_00[0x10];
+    int *entries;
+} SlotEntryTable;
+
+typedef struct {
+    unsigned int state;
+    unsigned char unknown_04[0x10];
+    int entry_index;
+    unsigned char unknown_18[8];
+    unsigned int color;
+    unsigned char unknown_24[0x38];
+    unsigned char entry_active;
+    unsigned char unknown_5d[0x0b];
+    SlotEntryTable *table;
+} SlotRecord;
+
+extern int D_1F0164;
+extern SlotRecord D_1F0418[];
+extern void func_0B5D88(void);
+
+static inline int GetItem(SlotRecord *slot, int index)
+{
+    return slot->table->entries[index];
+}
+
+void func_0C4B30(void)
+{
+    SlotRecord *slot = &D_1F0418[D_1F0164];
+    unsigned int color;
+
+    if (slot->table == 0)
+        return;
+
+    switch (slot->state) {
+    case 2:
+        color = slot->color + 0x00070707u;
+        slot->color = (color & 0xf0u) == 0xf0u ? 0xff606060u : color;
+        if (GetItem(&D_1F0418[D_1F0164], slot->entry_index) != 0)
+            slot->entry_active = 1;
+        func_0B5D88();
+        break;
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+        break;
+    }
+}

@@ -1,4 +1,24 @@
-/* LEVEL_03:0x0C56B8 -- placement copy of LEVEL_01_0C58D0.c: spawns an effect aimed along a direction taken from a table vector. */
+/* RAC5 role
+ * Symbol: func_0C56B8
+ * Name: DrawMapPlayerArrow
+ * Kind: descriptive
+ * Subsystem: User interface / Map
+ * Confidence: medium
+ * Behavior: Draws the direction arrow on the map page at a screen position.
+ *   The angle comes from the forward direction in D_00346898 and is mirrored
+ *   when the mirrored mode is on. The arrow is drawn in both colors of the
+ *   animated value from func_0B28A0 with the size of D_002191F8, and the
+ *   drawing state is then restored. The size and the two colors in the last
+ *   three arguments are not read.
+ * Evidence: func_02A1E8 tests a bit of the game settings, atan2f gives the
+ *   angle, func_0AD010 draws a turned picture by its number and func_0A8E28
+ *   resets the clip rectangle. The caller draws the map picture first and
+ *   passes the position of the marker on it.
+ * Scope: SCUS_976.15, LEVEL_03.REL + 0x0C56B8; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_03.REL:0x0C56B8 */
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 extern Vec4 D_00346898;
 extern float D_002191F8;
@@ -11,7 +31,7 @@ extern void func_0AD010(int id, int a, int b, unsigned int c, unsigned int d,
                         int e, int f, int g, int h, float p, float q, float r);
 extern void func_0A8E28(void);
 
-void func_0C56B8(short a, short b)
+void func_0C56B8(short a, short b, int size, unsigned int back, unsigned int front)
 {
     float v[4];
     float *p = v;

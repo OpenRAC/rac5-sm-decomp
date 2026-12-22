@@ -1,7 +1,22 @@
-/* USA LEVEL_02.REL:0x0380B8.
- * Dampen the contact on its first update and reflect its position across the
- * plane through the pivot when the signed projection is negative.
+/* RAC5 role
+ * Symbol: func_0380B8
+ * Name: BounceThrownObject
+ * Kind: descriptive
+ * Subsystem: Physics / Thrown objects
+ * Confidence: medium
+ * Behavior: Lets a thrown object bounce off a surface. On the first contact
+ *   it reduces the two horizontal speed values to 4 percent, reports the
+ *   contact and plays the bounce sound. When the new position lies behind the
+ *   surface it is mirrored back to the front. Marks the contact as handled.
+ *   The old position and the rest flag in the last two arguments are not read.
+ * Evidence: func_038250 receives the object, the hit point and the normal,
+ *   func_0872A0 starts a positional sound with the values of D_0024A5E0, and
+ *   the position is moved by twice its distance from the hit point. The caller
+ *   moves the object along its speed and passes the hit it found.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x0380B8; one complete USA placement
  */
+
+/* LEVEL_02.REL:0x0380B8 */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -33,7 +48,7 @@ extern void func_0872A0(Obj *obj, GDE_Sound *preset, Voice **handle, int loop,
                         float volume_ratio, float pitch_ratio,
                         float distance_ratio, float falloff_ratio);
 
-void func_0380B8(Obj *obj, Contact *contact, Vec3 *axis, Vec3 *pivot, Vec3 *pos)
+void func_0380B8(Obj *obj, Contact *contact, Vec3 *axis, Vec3 *pivot, Vec3 *pos, Vec3 *from, int rest)
 {
     Vec3 diff;
     GDE_Sound *preset;

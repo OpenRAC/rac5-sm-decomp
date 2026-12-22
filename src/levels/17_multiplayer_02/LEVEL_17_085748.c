@@ -1,4 +1,24 @@
-/* LEVEL_17:0x085748 -- placement copy of LEVEL_01_093AB0.c: packs a level, flags and a 16-bit id into one command word, submits it, and returns a cleared 0x70-byte record obtained for the resulting handle (0 when there is none). */
+/* RAC5 role
+ * Symbol: func_085748
+ * Name: CreatePriorityParticle
+ * Kind: descriptive
+ * Subsystem: Particles / Allocation
+ * Confidence: medium
+ * Behavior: Allocates one particle in a group that is chosen by a priority
+ *   from 0 to 4, a texture number and a blend number, and clears its 0x70
+ *   bytes. Returns the particle, or 0 when no group or no free particle is
+ *   available. With a kind of 1 it takes the particle from another allocator.
+ *   The last argument is not read.
+ * Evidence: The values are packed into the first word of the group key,
+ *   func_087F70 fills the key, func_088210 finds or creates the group and
+ *   func_088C08 and func_088CE8 return a free particle. func_0835C0 and
+ *   func_084DC0 are stored in the key as functions of the group. The caller
+ *   that creates beams passes a flag as the last argument.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x085748; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x085748 */
 struct PAR_Group;
 
 extern void func_087F70(unsigned int *, unsigned int, unsigned int, int, int, int, unsigned int);
@@ -9,7 +29,7 @@ extern void func_084DC0(void);
 extern void func_0835C0(struct PAR_Group *);
 extern void *memset(void *, int, unsigned int);
 
-void *func_085748(int a, int b, unsigned int c, int kind)
+void *func_085748(int a, int b, unsigned int c, int kind, int unused)
 {
     unsigned int buf[4];
     int level;

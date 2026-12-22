@@ -1,0 +1,154 @@
+/* RAC5 role
+ * Symbol: func_05D220
+ * Name: EnterHeroMovementState
+ * Kind: inferred
+ * Subsystem: Hero / Animation
+ * Confidence: medium
+ * Behavior: Starts the hero animation, the trail and the acceleration of a
+ *   new movement state.
+ * Evidence: Its case table has 10 entries. The meaning of the single values
+ *   is not confirmed.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x05D220; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x05D220 */
+struct Animation {
+    char pad00[8];
+    float speed;
+};
+
+struct Moby {
+    char pad00[0x48];
+    struct Animation *animation;
+};
+
+struct Hero {
+    char pad000[0x108];
+    unsigned short step;
+    unsigned short lastStep;
+    char pad10C[0x5C];
+    int fast;
+    char pad16C[0x4C];
+    float speed;
+    char pad1BC[0x84];
+    float groundSpeed;
+    char pad244[0x128];
+    int animation;
+    char pad370[0x22C];
+    struct Moby *body;
+    char pad5A0[4];
+    struct Moby *weapon;
+    char pad5A8[0x6F0];
+    float velocity[3];
+    char padCA4[0x10];
+    float turn;
+    float swimSpeed;
+    float acceleration;
+    char padCC0[4];
+    int swimState;
+    char padCC8[4];
+    float depth;
+    char padCD0[0x10];
+    int stroke;
+    char padCE4[0xC];
+    void *trail;
+    void *bubbles;
+};
+
+extern unsigned char D_002881C0;
+extern float sqrtf(float x);
+extern void func_195B80(void **trail, struct Moby *body, int flag);
+extern void func_195CC0(void **bubbles);
+extern int func_05D530(struct Hero *hero);
+extern void func_195B10(struct Moby *body, int kind);
+extern int func_052B78(struct Hero *hero, unsigned int animation, float blend, int c, int d, float start);
+extern void func_1429A0(struct Moby *weapon);
+extern void func_084C98(struct Moby *moby, unsigned int animation, float blend, int c, int d, float start);
+extern void func_195BF8(void *trail);
+
+static inline void StopTrail(struct Hero *hero)
+{
+    if (hero->trail != 0) {
+        func_195BF8(hero->trail);
+        hero->trail = 0;
+    }
+}
+
+static inline float LengthXZ(float *v)
+{
+    return sqrtf(v[0] * v[0] + v[2] * v[2]);
+}
+
+void func_05D220(struct Hero *hero)
+{
+    if (hero->step == hero->swimState) {
+        return;
+    }
+    switch (hero->swimState) {
+    case 1:
+        if (hero->trail == 0 && D_002881C0 == 0) {
+            func_195B80(&hero->trail, hero->body, 0);
+        }
+        func_195CC0(&hero->bubbles);
+        break;
+    case 10:
+        if (func_05D530(hero) != 0) {
+            hero->swimState = 2;
+            hero->depth = 60.001194f;
+        } else {
+            hero->swimState = 3;
+        }
+    case 3:
+        func_195B10(hero->body, 1);
+        if (func_052B78(hero, 69, 0.25f, 0, 1, 0.0f) != 0) {
+            hero->body->animation->speed = 0.8f;
+        }
+        hero->swimSpeed = 0.15999681f;
+        hero->acceleration = 0.0063997447f;
+        hero->turn = 0.0f;
+        StopTrail(hero);
+        break;
+    case 2:
+    case 4:
+        hero->acceleration = 0.0063997447f;
+        break;
+    case 5:
+        if (hero->swimSpeed > 0.0f) {
+            hero->fast = 1;
+        } else {
+            hero->fast = 2;
+        }
+        hero->acceleration = 0.0063997447f;
+        hero->speed = hero->swimSpeed;
+        hero->groundSpeed = LengthXZ(hero->velocity);
+        func_052B78(hero, 5, 0.2f, 0, 1, 0.0f);
+        break;
+    case 6:
+        func_1429A0(hero->weapon);
+        if (func_052B78(hero, 70, 0.25f, 0, 1, 0.4f) != 0) {
+            hero->body->animation->speed = 1.5f;
+        }
+        hero->stroke = 0;
+        break;
+    case 7:
+        func_195B10(hero->body, 4);
+        if (func_052B78(hero, 19, 0.25f, 0, 1, 0.0f) != 0) {
+            hero->body->animation->speed = 1.0f;
+        }
+        hero->acceleration = 0.0063997447f;
+        StopTrail(hero);
+        break;
+    case 8:
+        hero->animation = 61;
+        func_084C98(hero->body, 61, 0.25f, 0, 1, 0.0f);
+        hero->body->animation->speed = 1.0f;
+        hero->acceleration = 0.0063997447f;
+        StopTrail(hero);
+        break;
+    case 9:
+        break;
+    }
+    hero->step = hero->swimState;
+    hero->lastStep = hero->swimState;
+}

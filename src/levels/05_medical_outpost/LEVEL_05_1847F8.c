@@ -115,7 +115,7 @@ static __inline__ void Play(Obj *o, const Sound *sound, Voice **handle)
         func_07E070(o, (int)sound, handle, 0, 0, 0, 0, 1, sound->f14, sound->f18, sound->f1C, sound->f20);
 }
 
-Obj *func_1847F8(void *owner, void *target)
+Obj *func_1847F8(void *owner)
 {
     float frame[16];
     int slot;

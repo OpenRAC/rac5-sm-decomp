@@ -1,0 +1,245 @@
+/* RAC5 role
+ * Symbol: func_1271B8
+ * Name: DrawAcidSplash
+ * Kind: descriptive
+ * Subsystem: Weapons / Acid bomb
+ * Confidence: medium
+ * Behavior: Drawing function of an acid splash. While the splash is active
+ *   it draws a flash moved a quarter of the way toward the camera, visible
+ *   only in the given view. For the first view it also throws fifteen drops
+ *   and two rings of ten streaks around the line from the splash to the
+ *   camera, with colours that depend on whether the weapon is upgraded.
+ * Evidence: The state layout is the one of the Acidbomb update
+ *   LEVEL_16:126168, with the splash position at 0x30 and the level at 0x48;
+ *   the second argument holds an object at 4 whose position gives the
+ *   direction and an index at 8 that is used as a bit and compared with zero.
+ *   That this object is a camera and the index a view is an inference from
+ *   this use.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x1271B8; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x1271B8 */
+typedef struct {
+    float x, y, z, w;
+} Vec4;
+
+typedef struct {
+    Vec4 right;
+    Vec4 up;
+    Vec4 forward;
+    Vec4 position;
+} Matrix;
+
+typedef struct {
+    char pad00[0x30];
+    Vec4 start;
+    char pad40[8];
+    unsigned int level;
+    char pad4C[0xC];
+    unsigned int flags;
+} BombState;
+
+typedef struct {
+    Matrix matrix;
+    char pad40[0x18];
+    BombState *state;
+} Actor;
+
+typedef struct {
+    int pad00;
+    Actor *camera;
+    int index;
+} View;
+
+typedef struct Streak {
+    int (*update)(struct Streak *streak);
+    char pad04[0x58];
+    Actor *owner;
+} Streak;
+
+extern Vec4 D_001C01B8;
+extern const unsigned int D_001C3D88[2];
+extern const unsigned int D_001C3D90[2];
+extern const unsigned int D_001C3DA8[2];
+extern const unsigned int D_001C3DC0[2][10];
+extern int D_001C3E10[10];
+extern int D_001C3E38[10];
+extern int D_001C3E60[10];
+
+extern int rand(void);
+extern float sqrtf(float x);
+extern void func_0CADC0(int group, const Vec4 *position, const Vec4 *velocity, float life, float fade, float width,
+                        unsigned int color, unsigned int endColor, float gravity, float drag, int kind, float bounce,
+                        int count, int first);
+extern Streak *func_0D2138(int group, const Vec4 *position, const Vec4 *velocity, float life, float gravity,
+                           float width, float height, unsigned int color, float spin, float grow, float scale,
+                           int blend, int kind, int count, int first, int a, int b);
+extern void func_0D3560(int group, const Vec4 *position, const Vec4 *velocity, unsigned int color, float life,
+                        float grow, float start, float end, float fadeIn, float fadeOut, float a, int blend, int kind, float b,
+                        int count, int first, int c, unsigned int views);
+extern void func_102B88(Matrix *out, float x, float y, float z, float angle);
+extern void func_103D88(Vec4 *out, const Matrix *matrix, const Vec4 *in);
+extern int func_126888(Streak *streak);
+
+static __inline__ float RandomUnit(void)
+{
+    return (float)rand() * 4.656612873077393e-10f;
+}
+
+static __inline__ float RandomUpTo(float limit)
+{
+    return RandomUnit() * limit;
+}
+
+static __inline__ float RandomRange(float low, float high)
+{
+    float range = high - low;
+
+    return low + RandomUnit() * range;
+}
+
+static __inline__ float RandomSpread(float range)
+{
+    return RandomUnit() * range - range * 0.5f;
+}
+
+static __inline__ void Subtract(Vec4 *out, const Vec4 *a, const Vec4 *b)
+{
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static __inline__ void Add(Vec4 *out, const Vec4 *a, const Vec4 *b)
+{
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static __inline__ void Scale(Vec4 *v, float scale)
+{
+    v->x *= scale;
+    v->y *= scale;
+    v->z *= scale;
+}
+
+static __inline__ float Sqrt(float x)
+{
+    return sqrtf(x);
+}
+
+static __inline__ void SetLength(Vec4 *v, float length)
+{
+    float square = v->x * v->x + v->y * v->y + v->z * v->z;
+
+    if (!(square < 2.384185791015625e-07f)) {
+        float scale = length / Sqrt(square);
+
+        v->x *= scale;
+        v->y *= scale;
+        v->z *= scale;
+    }
+}
+
+static __inline__ void Scatter(Vec4 *out, const Vec4 *center)
+{
+    out->x = center->x + RandomRange(-0.6f, 0.6f);
+    out->y = center->y + RandomRange(-0.6f, 0.6f);
+    out->z = center->z + RandomRange(-0.6f, 0.6f);
+}
+
+static __inline__ void Flash(const Vec4 *position, unsigned int color, int index)
+{
+    func_0D3560(1, position, &D_001C01B8, color, 0.5f, 0.0f, 20.000399f, 7.5001493f, 0.060000002f, 0.20000002f, 0.0f,
+                3, 0x18, 0.0f, 1, 0, 0, 1 << index);
+}
+
+void func_1271B8(Actor *actor, View *view)
+{
+    BombState *state = actor->state;
+
+    if (state->flags & 1) {
+        Actor *camera = view->camera;
+        const Vec4 *start = &state->start;
+        Vec4 direction;
+        Vec4 middle;
+        int upgraded = state->level >= 2;
+
+        Subtract(&direction, &camera->matrix.position, start);
+        Scale(&direction, 0.25f);
+        Add(&middle, start, &direction);
+        SetLength(&direction, 1.0f);
+        Flash(&middle, D_001C3D88[upgraded], view->index);
+        if (view->index == 0) {
+            unsigned int i;
+            unsigned int drop;
+            float angle;
+            float side;
+            float step;
+
+            for (i = 0; i < 15; i++) {
+                {
+                    Matrix spin;
+                    Vec4 velocity;
+
+                    func_102B88(&spin, direction.x, direction.y, direction.z, RandomUpTo(6.2831855f));
+                    func_103D88(&velocity, &spin, &camera->matrix.right);
+                    func_0CADC0(0, start, &velocity, 0.24000001f, 1.0f, 0.2f, D_001C3D90[upgraded], 0xA0FFA0, 0.004f,
+                                2.0f, 0, 1.0f, 3, 0);
+                }
+            }
+            angle = 0.0f;
+            side = 1.0f;
+            step = 0.31415927f;
+            for (drop = 0; drop < 10; drop++) {
+                {
+                    Vec4 position;
+                    Matrix spin;
+                    Vec4 velocity;
+                    Streak *streak;
+
+                    Scatter(&position, start);
+                    func_102B88(&spin, direction.x, direction.y, direction.z, angle + RandomSpread(0.17453294f));
+                    angle -= step;
+                    func_103D88(&velocity, &spin, &camera->matrix.right);
+                    Scale(&velocity, 0.10000001f);
+                    velocity.y += 0.09000001f;
+                    streak = func_0D2138(0, &position, &velocity, 0.15f, 0.01f, 80.001595f, 5.0000997f,
+                                         D_001C3DA8[upgraded], side * 0.030000001f, 0.030000001f, 1.0f, 1, 8, 1, 0, 0,
+                                         0);
+                    side = -side;
+                    if ((drop == 0 || drop == 9) && streak != 0) {
+                        streak->owner = actor;
+                        streak->update = func_126888;
+                    }
+                }
+            }
+            angle = 0.0f;
+            for (drop = 0; drop < 10; drop++) {
+                {
+                    Vec4 position;
+                    Matrix spin;
+                    Vec4 velocity;
+                    Streak *streak;
+
+                    Scatter(&position, start);
+                    func_102B88(&spin, direction.x, direction.y, direction.z, angle + RandomSpread(0.17453294f));
+                    func_103D88(&velocity, &spin, &camera->matrix.right);
+                    Scale(&velocity, 0.04f);
+                    velocity.y += 0.08f;
+                    streak = func_0D2138(D_001C3E60[drop], &position, &velocity, 0.5f, 0.01f, 80.001595f, 5.0000997f,
+                                         D_001C3DC0[upgraded][drop], side * 0.030000001f, 0.030000001f, 1.0f,
+                                         D_001C3E38[drop], D_001C3E10[drop], 0, 0, 0, 0);
+                    if (streak != 0 && drop != 4 && drop != 6) {
+                        streak->owner = actor;
+                        streak->update = func_126888;
+                    }
+                    angle -= step;
+                    side = -side;
+                }
+            }
+        }
+    }
+}

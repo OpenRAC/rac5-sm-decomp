@@ -1,7 +1,24 @@
-/* LEVEL_06:0x163FC8 -- placement copy of LEVEL_01_175398.c: allocates and clears a table of 0xCC-byte records sized by the owner's count, then initialises each record from the matching owner entry. */
+/* RAC5 role
+ * Symbol: func_163FC8
+ * Name: CreateFlyingCarTable
+ * Kind: descriptive
+ * Subsystem: Lightweight models / Flying cars
+ * Confidence: medium
+ * Behavior: Allocates and clears one slot of 0xCC bytes for every model of
+ *   an object class, keeps the table and its count in two globals, and
+ *   prepares each slot with the resource of its model.
+ * Evidence: func_105D70 allocates the table with the name of a source file,
+ *   whose folder is a FlyingCarLightweight class, and func_163F80 sets up one
+ *   slot. The models are the 0x34-byte entries of the class record with their
+ *   count at 0x3C.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x163FC8; 13 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_06.REL:0x163FC8 */
 typedef struct {
     int w0;
-    int w4;
+    void *w4;
     char pad_08[0x2C];
 } Ent;
 
@@ -17,7 +34,7 @@ extern char *D_001F654C;
 extern unsigned int D_001F6550;
 extern void *memset(void *, int, unsigned int);
 extern void *func_105D70(int size, int zero, char *file, int line);
-extern void func_163F80(char *record, long long value);
+extern void func_163F80(char *record, void *resource);
 
 void func_163FC8(Owner *o)
 {
