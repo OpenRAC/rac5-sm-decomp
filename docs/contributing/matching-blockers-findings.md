@@ -561,12 +561,16 @@ the unchanged level gate on unpinned local tools.
   alignment. Two separate calls are merged by cross-jumping but leave the
   argument moves in the wrong order. In `LEVEL_02_1CE3C0` the dead statement
   restores the branch, but a register and the block layout still differ.
+  [`LEVEL_02_1CE3C0`](../../src/levels/02_ryllus/LEVEL_02_1CE3C0.c) is accepted
+  since 22 December 2026 without that statement: the result of the third lookup
+  is only tested, not stored.
 - **Counter-cases.** `LEVEL_01_0548B8` and `LEVEL_01_13F898` need exactly one
   word between `add.s` and `sqrt.s` ([09](#blocker-09)). On 22 December 2026
   [`LEVEL_01_13F898`](../../src/levels/shared/LEVEL_01_13F898.c)
   is accepted with `gnu-ee-trial` and `-g`
   ([debug line labels](#debug-line-labels-and-floating-point-padding-22-december-2026));
-  `LEVEL_01_0548B8` stays open. A `do { } while (0)`
+  [`LEVEL_01_0548B8`](../../src/levels/shared/LEVEL_01_0548B8.c) followed on
+  the same day, with the length helper on one source line. A `do { } while (0)`
   barrier restored a store/load order in `LEVEL_15_10D358` and
   `LEVEL_15_110B20` but adds a loop-alignment word and shifts FP allocation,
   so it is not a remedy on its own. Both are accepted since 22 December 2026
@@ -654,9 +658,10 @@ twelve compiles per body.
   and [`LEVEL_01_0D0EC0`](../../src/levels/01_pokitaru/LEVEL_01_0D0EC0.c).
   Because the local names differ per module, the first form is exact at eight
   of its twenty USA placements and the second at eighteen (not at
-  `LEVEL_03.REL:0x0D0CA8` and `LEVEL_04.REL:0x0D6758`). The remaining copies
-  stay open. Reopen them with a source form that gives the bucket count those
-  modules need.
+  `LEVEL_03.REL:0x0D0CA8` and `LEVEL_04.REL:0x0D6758`). Those two are accepted
+  since 22 December 2026: the same source is exact there with the SN compiler,
+  whose choice does not depend on the names. Other copies that differ in this
+  way can be tried with the same route.
 - **Count initialization.** For `LEVEL_01_0982A0`, pinned `-O2 -G0
   -mno-check-zero-division` and SN linking leave four differing words in
   220 bytes (`+0x4C`, `+0x50`, `+0x54`, `+0x5C`). Retail prepares the
@@ -1122,7 +1127,7 @@ assignment for that last check, the pinned GNU EE compiler reproduces
 the complete body. A comparison assignment of the same value keeps
 the size but changes the last two instructions at offset `0x30`.
 
-The [four-slot timer update](../../nonmatching/levels/LEVEL_04_0B79F0.c)
+The [four-slot timer update](../../src/levels/04_metalis/LEVEL_04_0B79F0.c) (accepted 22 December 2026)
 adjusts intensity after decrementing each active timer and clamps the
 level to its byte range. The single-record source links to 128 bytes
 against a 172-byte retail body, first differing at offset `0x04`.
@@ -2530,7 +2535,9 @@ pure C for `LEVEL_01.REL:0x0A2630` linked **656/948 bytes**, first differing
 at byte 0. An accepted leaf control stayed exact; a nonleaf control regressed.
 This is not a qualified general replacement. Reopen with a C body and a
 measured per-source profile that match all 948 linked bytes, then prove its
-20 placements and the complete-module gates. No C bytes are credited.
+20 placements and the complete-module gates. Settled on 22 December 2026:
+[`LEVEL_01_0A2630`](../../src/levels/01_pokitaru/LEVEL_01_0A2630.c) takes nine
+parameters, the color on the stack, and matches with `gnu-ee-trial-stack-slots`.
 
 ### Further level C attempts (4 November 2026)
 
@@ -2599,7 +2606,7 @@ provisional where the retail callee has not established them.
 | [`LEVEL_01:0x0B9E90`](../../src/levels/01_pokitaru/LEVEL_01_0B9E90.c) (accepted 21 November 2026), 200 bytes | Pinned GNU EE with source-specific `-mno-check-zero-division`: 200 bytes, first difference at body byte 118, 46/50 words identical; without that flag the linked body is 208 bytes. | Recover the argument-register live ranges for `right - 16` and constant `2`, then reprove all 20 related placements. | The local helper's integer return is supported by retail arithmetic and preserves all 21 accepted helper poses; the UI record layout remains provisional. |
 | [`LEVEL_01:0x19CEB0`](../../src/levels/01_pokitaru/LEVEL_01_19CEB0.c) (accepted 11 November 2026), 436 bytes | `gnu-ee-trial`: 428 bytes; first difference at byte 76 in the x-coordinate load. Four local calls are eight bytes early in the C. | Recover the x/y/z load-and-store order while preserving callee register flow. | The local callee's detailed prototype is an ABI hypothesis from retail register use. |
 | [`LEVEL_01:0x1B4330`](../../src/levels/01_pokitaru/LEVEL_01_1B4330.c) (accepted 22 December 2026), 628 bytes | `gnu-ee-trial-divpad`: 588 bytes; first difference at byte 6 in register allocation. | Recover basis-local scheduling and record-search control flow before other placements. | One `sqrtf` import and two local calls are measured; record and service types remain provisional. |
-| [`LEVEL_01:0x1CAAE8`](../../nonmatching/levels/LEVEL_01_1CAAE8.c), 296 bytes | Pinned GNU EE: 276 bytes; first difference at byte 1 in the object-pointer register (`t4` retail, `t2` compiled). | Recover the pointer and float-temporary lifetimes or copy shape, then relink the pilot. | No calls or imports; both lazy record initializations are retained but field roles are provisional. |
+| [`LEVEL_01:0x1CAAE8`](../../src/levels/01_pokitaru/LEVEL_01_1CAAE8.c) (accepted 22 December 2026), 296 bytes | Pinned GNU EE: 276 bytes; first difference at byte 1 in the object-pointer register (`t4` retail, `t2` compiled). | Recover the pointer and float-temporary lifetimes or copy shape, then relink the pilot. | No calls or imports; both lazy record initializations are retained but field roles are provisional. |
 | [`FRONTEND:0x0073B8`](../../src/levels/frontend/SYSTEM_SetAlphaTestMode__FbUcUi_FRONTEND.c) (accepted 27 November 2026), 284 bytes | `gnu-ee-trial`: 284 bytes; first difference at byte 172 in UI-field load scheduling. | Recover the four UI-field register live ranges or qualify a new compiler profile. | Three named display-list calls and the two named data imports are retained; the local UI state is 20 bytes. |
 
 | [`LEVEL_01:0x001740`](../../src/levels/01_pokitaru/LEVEL_01_001740.c) (accepted 22 December 2026), 260 bytes | Pinned GNU EE: 260 bytes; first difference at body byte 9 in float-register allocation. All 20 structural placements retain two named local calls but none matches. | Recover the float-register lifetime and field-store order while preserving the 64-byte copy and call identities. Settled on 22 December 2026: `func_001088` returns nothing, as in its accepted definition, and `func_123068` receives the matrix as its second argument. Exact at twenty USA placements. | Record field roles and the registration helper's return type remain provisional. |
@@ -3401,7 +3408,7 @@ Previous source and placement pins are unchanged.
 
 Sixteen other representative C attempts remain in `nonmatching/levels/` with
 measured first differences and specific reopening conditions. For example,
-the [200-byte effect call](../../nonmatching/levels/LEVEL_01_0DC120.c) links to
+the [200-byte effect call](../../src/levels/01_pokitaru/LEVEL_01_0DC120.c) (accepted 22 December 2026) links to
 the right length under the already qualified `gnu-ee-trial-divpad` route but
 first differs at byte 4 in 64-bit mask construction. The
 [196-byte pointer clamp](../../src/levels/01_pokitaru/LEVEL_01_055018.c) (accepted 9 November 2026) links to
@@ -3410,7 +3417,7 @@ division-pad compiler routes emit the same 200-byte object for that source. The
 [196-byte refcounted list removal](../../src/levels/frontend/__cp_pop_exception_FRONTEND.c) (accepted 27 November 2026)
 links 220 bytes and first differs at byte 8 because the fallback call extends
 the link-pointer lifetime. The
-[200-byte path CRC](../../nonmatching/levels/LEVEL_01_10F380.c) links 108 bytes
+[200-byte path CRC](../../src/levels/01_pokitaru/LEVEL_01_10F380.c) (accepted 22 December 2026) links 108 bytes
 and differs from its first byte; its separator scan remains unresolved.
 The other 327 candidate sites receive no new matching credit; masked
 structural similarity remains a research lead only.
@@ -3603,7 +3610,11 @@ retained under `nonmatching/levels/` and none counted:
   register of the second `addiu 0x1F` differs, and the rest follows from it.
 - `LEVEL_01.REL:0x036F58` (160 B) links 148 bytes. The loop body is identical
   instruction by instruction, but the prologue loses a second `heap` register
-  and merges the guard's `end - heap` with the count's.
+  and merges the guard's `end - heap` with the count's. Settled on
+  22 December 2026 as
+  [C++](../../src/levels/01_pokitaru/LEVEL_01_036F58.cc): the type-tag helpers
+  of the standard library heap take the iterator by reference, which keeps the
+  second register.
 
 Another 1,666 bounded USA candidate sites of 129–200 bytes were measured in
 November 2026. Seventeen C forms reproduced 361 placements exactly; see
@@ -3655,7 +3666,9 @@ new evidence adds four reusable facts:
 
 Two forms need a different allocation behaviour rather than a new source form:
 `LEVEL_02.REL:0x0E3A10` and `LEVEL_03.REL:0x0B9E58` differ only in the register
-holding a live temporary, across all six qualified cc1 profiles.
+holding a live temporary, across all six qualified cc1 profiles. Both are
+accepted since 22 December 2026 with the SN compiler; the cells of the second
+are an array inside the row record.
 
 Another 559 bounded USA candidates of 148–192 bytes were measured in the next
 scope. Eighteen forms reproduced 334 placements exactly; twelve representative
@@ -5352,8 +5365,9 @@ both additions and their corrected callers.
   width, so its definition does not decide the question.
 - The retained `LEVEL_02:0x1156C8` path hash needs separate lookahead and main
   cursors. The main cursor resumes at its old position plus one even after
-  scanning separators. The recovered C is 220 of 200 bytes, with 53 differing
-  words, and remains nonmatching. Host checks cover 97,657 finite inputs at
+  scanning separators. The first recovered C was 220 of 200 bytes, with 53
+  differing words; [`LEVEL_02_1156C8`](../../src/levels/02_ryllus/LEVEL_02_1156C8.c)
+  is accepted since 22 December 2026. Host checks cover 97,657 finite inputs at
   each of `-O0` and `-O2`; they do not establish EE-runtime correctness or a
   byte match. Preserve this control flow before revisiting register lifetimes.
 
@@ -5853,7 +5867,7 @@ no boot duplicates.
 
 The [state-nine proxy update](../../src/levels/17_multiplayer_02/LEVEL_17_16F840.c) (accepted 22 December 2026)
 still needs the shared forwarding path. The
-[Challax spray routine](../../nonmatching/levels/LEVEL_06_17FB18.c)
+[Challax spray routine](../../src/levels/06_challax/LEVEL_06_17FB18.c) (accepted 22 December 2026)
 links to the right length with three differing words after the first
 anchor load, where the floating-point operand registers differ.
 
@@ -6325,7 +6339,7 @@ exact hashes.
 The [indexed slot update](../../src/levels/16_multiplayer_01/LEVEL_16_159930.c)
 previously linked 116 bytes with five differing words after keeping the original
 index address for the maximum calculation. The
-[graphics record update](../../nonmatching/levels/LEVEL_01_08CD10.c)
+[graphics record update](../../src/levels/01_pokitaru/LEVEL_01_08CD10.c) (accepted 22 December 2026)
 now links 168 bytes at the representative placement, using the
 original count reload after the first record copy.
 
@@ -6917,7 +6931,7 @@ The [bounded input scan](../../src/levels/02_ryllus/LEVEL_02_13B290.c) retains t
 
 The USA [melee hit dispatch](../../src/levels/10_quodrona/LEVEL_10_1738C8.c) passes the damage float and level used by the matching caller. Reversing the equality operands reproduces the duplicate-target check. The only remaining differences with the default compiler were the two scratch registers in the callback-table load and indirect call. The source-specific GNU EE profile gives the single-use call target priority over its single-use table address. Two compiler builds agree, and 24 accepted indirect-call control objects keep their hashes. The original 180-byte USA placement matches.
 
-The [path signature](../../nonmatching/levels/LEVEL_03_10D048.c) is a separate retained witness. The reference and linked C hash each separator as a backslash even when the independent cursor scans ahead over a run. The verified table, null and empty guards, and 132 distinct inputs agree at all twenty USA placements. The pinned GNU EE body with its measured option still differs by 45 words.
+The [path signature](../../src/levels/03_kalidon/LEVEL_03_10D048.c) (accepted 22 December 2026) is a separate retained witness. The reference and linked C hash each separator as a backslash even when the independent cursor scans ahead over a run. The verified table, null and empty guards, and 132 distinct inputs agree at all twenty USA placements. The pinned GNU EE body with its measured option still differs by 45 words.
 
 ### Reloads entering the shared multiplayer flag test
 
@@ -7079,7 +7093,8 @@ unpinned tools, one placement per masked body:
   uses one variable for the converted product and then for the result of
   `func_07C820`, and computes the scale factor in a `do { ... } while (0)`
   macro; it is exact at fifteen.
-  `0x1394D0` stays open.
+  [`LEVEL_01_1394D0`](../../src/levels/01_pokitaru/LEVEL_01_1394D0.c) followed
+  on the same day: its loop names the slot array and the slot separately.
 
 ### USA FRONTEND switch bodies and their level copies (11 December 2026)
 
@@ -7255,9 +7270,13 @@ same day:
   22 December 2026: `D_00206F34` is declared as an array of one pointer. That
   is the same four-byte object as the scalar in `LEVEL_01_12F278`, and it
   keeps the load after the velocity stores. Exact at seventeen USA placements.
-- `LEVEL_16_0956D8`: a helper returning zero on both branches reproduced
-  the bytes. This artificial control flow was removed from the contribution.
-  Reopen when the original cell-type lookup is identified.
+- [`LEVEL_16_0956D8`](../../src/levels/16_multiplayer_01/LEVEL_16_0956D8.c): a
+  helper returning zero on both branches reproduced the bytes. This artificial
+  control flow was removed from the contribution until the original cell-type
+  lookup was identified. Settled on 22 December 2026: it is the lookup of the
+  accepted twin `LEVEL_01_0A6458`, a range check and then the map buffer when
+  it is not null. The multiplayer modules have no map buffer; the accepted
+  `LEVEL_16_0961C8` addresses the same map from 0.
 - [`LEVEL_01_02CEF8`](../../src/levels/01_pokitaru/LEVEL_01_02CEF8.c) (accepted 22 December 2026), 130 of
   141 words with the 16-float copy helper of `LEVEL_01_01A398`: one row load
   is scheduled above two stores. The read-only row table settles it

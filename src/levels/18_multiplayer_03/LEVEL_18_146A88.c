@@ -60,10 +60,10 @@ extern int func_075B30(const struct TriggerVolume *volume, const float *point);
 extern void func_06F008(char *record, int k);
 extern void func_146BD8(Obj *o);
 extern void func_1491C8(Own *own, Info *info);
-extern char *func_146DE8(Own *own, char *buf, float dt, unsigned char *flag);
-extern void func_1471D8(char *buf, char *e);
-extern void func_147D48(char *buf, char *e, char *a, int flag);
-extern void func_146F50(char *buf, char *e);
+extern int func_146DE8(Own *own, char *buf, float dt, unsigned char *flag);
+extern void func_1471D8(char *buf, int count);
+extern void func_147D48(char *buf, int count, char *a, int flag);
+extern void func_146F50(char *buf, int count);
 
 void func_146A88(Obj *o, float dt)
 {
@@ -73,7 +73,7 @@ void func_146A88(Obj *o, float dt)
     Info *info;
     Own *own;
     unsigned int i;
-    char *e;
+    int count;
 
     info = o->info;
     own = o->own;
@@ -98,12 +98,12 @@ void func_146A88(Obj *o, float dt)
     if (own->f158 != 0) {
         func_1491C8(own, info);
     }
-    e = func_146DE8(own, buf, dt, &flag);
-    if (e != 0) {
-        func_1471D8(buf, e);
+    count = func_146DE8(own, buf, dt, &flag);
+    if (count != 0) {
+        func_1471D8(buf, count);
         if (info->f14 != 0) {
-            func_147D48(buf, e, own->f159, flag);
+            func_147D48(buf, count, own->f159, flag);
         }
-        func_146F50(buf, e);
+        func_146F50(buf, count);
     }
 }

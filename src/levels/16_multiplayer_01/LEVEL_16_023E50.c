@@ -1,3 +1,24 @@
+/* RAC5 role
+ * Symbol: func_023E50
+ * Name: PlayMovieFile
+ * Kind: descriptive
+ * Subsystem: Movies / Playback
+ * Confidence: medium
+ * Behavior: Plays one movie. It allocates the buffer cache when it is not in
+ *   use and waits for it. It then waits for the active byte of the shared
+ *   state, opens the movie with the two arguments, waits until it is open,
+ *   plays it and closes it. When the active byte drops during the wait, the
+ *   movie is opened again. Releases the buffer cache and returns the result of
+ *   the playback, or 0 when a movie was already open.
+ * Evidence: func_023DB8 opens the movie, func_0230E0 tells whether one is
+ *   open, func_0240A0 plays and closes it and returns the playback result, and
+ *   func_024688 clears one flag of the player. LEVEL_01:0x026938 passes the
+ *   stored movie name and 1.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x023E50; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_16.REL:0x023E50 */
 typedef void (*MovieCompletion)(void *context);
 
 /* LEVEL_16:0x023E50 -- placement copy of LEVEL_01_0262F0.c: placement copy of FRONTEND_001240.c: waits for the buffer cache, then runs the load loop until it finishes. */
@@ -22,7 +43,7 @@ extern void func_090390(int a, unsigned b);
 extern void func_090220(int a);
 extern int func_023DB8(void *a, int b);
 extern int func_0270A0(void);
-extern int func_0230E0(void);
+extern int func_0230E0(char *);
 extern int func_0240A0(void);
 extern void func_024688(void);
 
@@ -53,7 +74,7 @@ int func_023E50(void *a, int b)
                 f = D_001E00A8->b34;
                 r = ((int (*)(int))func_0270A0)(0);
                 D_001A19EF = (f ^ 1) | (r != 0);
-            } while (!((int (*)(char *))func_0230E0)(D_001DEA00) && !D_001A19EF);
+            } while (!func_0230E0(D_001DEA00) && !D_001A19EF);
             if (!D_001A19EF) {
                 result = func_0240A0();
             } else {

@@ -1,4 +1,24 @@
-/* LEVEL_07:0x181130 -- snapshots a transform, rebuilds it, and scales a copied template table. */
+/* RAC5 role
+ * Symbol: func_181130
+ * Name: StartFlyingCarImpact
+ * Kind: inferred
+ * Subsystem: Dreamtime / Flying car
+ * Confidence: medium
+ * Behavior: Starts the impact effect of a flying car. It copies the
+ *   transform of the object, puts the stored offset of the car through it to
+ *   get the position, scales nine sizes of a copied effect template by the
+ *   factor of the car and starts the effect. It then removes the object and
+ *   returns 3. Only the object is read; the six further arguments have the
+ *   order of a damage call.
+ * Evidence: func_128E80 transforms the point, func_0734A0 takes the matrix,
+ *   the template and the record D_00223F30, and func_07E7F0 releases an
+ *   object. FlyingCar::update at LEVEL_07:0x180660 calls it with the numbers 1
+ *   and 3, position, forward axis, the car itself and 1.0 when the impact flag
+ *   is set. The names of the unread arguments follow that call.
+ * Scope: SCUS_976.15, LEVEL_07.REL + 0x181130; one complete USA placement
+ */
+
+/* LEVEL_07.REL:0x181130 */
 typedef struct {
     char pad0[0x78];
     char mat[1];
@@ -20,7 +40,7 @@ extern void func_128E80(float *pos, Obj *obj, char *mat);
 extern void func_0734A0(float *m, Big *b, char *g);
 extern void func_07E7F0(Obj *obj, int n);
 
-int func_181130(Obj *obj)
+int func_181130(Obj *obj, int kind, int type, void *position, void *direction, void *source, float damage)
 {
     float m[16];
     Big b;

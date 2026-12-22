@@ -1700,7 +1700,7 @@
       "placements": 5,
       "body_bytes": 28,
       "accepted_C_controls": 5,
-      "normalized_C_sha256": "f26d5229767c3470f6ae70059c8b15393803a1ef22e0cd60cd595eb91104356c",
+      "normalized_C_sha256": "d088712f5c8bcee9d3f5cbbacc3614243feeed53d83e0f702cdfe9d539faf995",
       "caller_context_sha256": "346fbd7a41f7d044595eeace9178d46a9d08a5add0a774889c5053147acf378c",
       "data_window_sha256": {},
       "local_callee_roles": {

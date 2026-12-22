@@ -1,4 +1,28 @@
-/* LEVEL_10:0x16A308 -- placement copy of LEVEL_01_16CCA0.c: per-frame update of an object's attached effect: stops its record slots when the target is hit, otherwise builds and refreshes the effect from the owner. */
+/* RAC5 role
+ * Symbol: func_16A308
+ * Name: EnemyController::update
+ * Kind: recovered
+ * Subsystem: Enemies / Controller
+ * Confidence: high
+ * Behavior: Per-frame update of an enemy controller. When the reference
+ *   point is inside the trigger volume of the controller, it removes the
+ *   objects in its twelve slots, and the controller too when its settings ask
+ *   for that. It then steps its proximity light and stops in state 2.
+ *   Otherwise it runs a step over its slots when objects are left to start,
+ *   and collects the targets in use; for these it handles collisions among
+ *   them, moves their positions when the settings ask for it and pushes them
+ *   out of the circle around the player.
+ * Evidence: The class table of the module names this function as the update
+ *   callback of EnemyController. func_16A6E0 fills the local array and returns
+ *   the number of entries, which the three following calls take as their
+ *   count. func_07CCA0 removes an object, func_084D08 tests a point against a
+ *   volume and func_16A4D0 steps the light. That the point of func_019938 is
+ *   the player is inferred.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x16A308; 10 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_10.REL:0x16A308 */
 typedef struct {
     float x;
     float y;
@@ -41,10 +65,10 @@ extern int func_084D08(const struct TriggerVolume *volume, const float *point);
 extern void func_07CCA0(char *record, int k);
 extern void func_16A4D0(Obj *o);
 extern void func_16CB00(Own *own, Info *info);
-extern char *func_16A6E0(Own *own, char *buf, float dt, unsigned char *flag);
-extern void func_16AAD0(char *buf, char *e);
-extern void func_16B640(char *buf, char *e, char *a, int flag);
-extern void func_16A848(char *buf, char *e);
+extern int func_16A6E0(Own *own, char *buf, float dt, unsigned char *flag);
+extern void func_16AAD0(char *buf, int count);
+extern void func_16B640(char *buf, int count, char *a, int flag);
+extern void func_16A848(char *buf, int count);
 
 void func_16A308(Obj *o, float dt)
 {
@@ -54,7 +78,7 @@ void func_16A308(Obj *o, float dt)
     Info *info;
     Own *own;
     unsigned int i;
-    char *e;
+    int count;
 
     info = o->info;
     own = o->own;
@@ -79,12 +103,12 @@ void func_16A308(Obj *o, float dt)
     if (own->f158 != 0) {
         func_16CB00(own, info);
     }
-    e = func_16A6E0(own, buf, dt, &flag);
-    if (e != 0) {
-        func_16AAD0(buf, e);
+    count = func_16A6E0(own, buf, dt, &flag);
+    if (count != 0) {
+        func_16AAD0(buf, count);
         if (info->f14 != 0) {
-            func_16B640(buf, e, own->f159, flag);
+            func_16B640(buf, count, own->f159, flag);
         }
-        func_16A848(buf, e);
+        func_16A848(buf, count);
     }
 }

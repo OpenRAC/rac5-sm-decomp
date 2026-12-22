@@ -1,5 +1,24 @@
-/* LEVEL_01:0x126628 -- normalises the first row of the caller's matrix by the inverse of its squared length, then transposes the 3x3 part into the top left of the caller's 4x4 output. */
-void func_126628(float *a0, float *a1)
+/* RAC5 role
+ * Symbol: func_126628
+ * Name: InvertScaledRotation
+ * Kind: descriptive
+ * Subsystem: Math / Matrix
+ * Confidence: high
+ * Behavior: Writes the inverse of the 3 by 3 part of a matrix that holds a
+ *   rotation with one uniform scale. It transposes the nine values and
+ *   multiplies them by 1 divided by the squared length of the first row. The
+ *   fourth column and the position of the output are not written. The third
+ *   argument, 0 in the known call, is not read.
+ * Evidence: All nine values are read before the first one is written.
+ *   LEVEL_01:0x016A98 passes a reference matrix, sets the position of the
+ *   output itself and transforms vectors into the reference frame with it.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x126628, LEVEL_02.REL + 0x12C960,
+ *   LEVEL_03.REL + 0x1247E8 and 5 more placements of this source; 8 complete
+ *   USA placements share this behavior
+ */
+
+/* LEVEL_01.REL:0x126628 */
+void func_126628(float *a0, float *a1, int unused)
 {
     float m00 = a1[0];
     float m01 = a1[1];

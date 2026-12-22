@@ -46,7 +46,7 @@ typedef struct {
 extern void *memset(void *p, int c, unsigned int n);
 extern Rec *func_090580(int *out, void *owner, int n);
 
-void func_0D5958(void *owner, float *pos, unsigned int color, int e, float f18, float b, int h, float a, int j)
+void func_0D5958(void *owner, float *pos, float f18, unsigned int color, float b, float a, int e, int h, int j)
 {
     int ok;
     Rec *r;

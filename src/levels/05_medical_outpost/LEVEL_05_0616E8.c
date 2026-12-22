@@ -1,4 +1,24 @@
-/* LEVEL_05:0x0616E8 -- placement copy of LEVEL_01_063A80.c: steps a damped spring with a clamped speed and updates object state. */
+/* RAC5 role
+ * Symbol: func_0616E8
+ * Name: UpdateSwingState
+ * Kind: inferred
+ * Subsystem: Hero / Movement
+ * Confidence: low
+ * Behavior: Per-frame update of one movement state of the hero. After the
+ *   axis step and the refresh of the camera data it moves a value toward its
+ *   target with a damped spring whose speed is limited, up to two times per
+ *   frame. It then measures the distance to the followed object, steps the
+ *   fade value, sets the input flag 0x10 except in states 11 and 12, handles a
+ *   pending reset and sets bit 6 of the object flags.
+ * Evidence: func_0470C8 moves the object along its axis, func_052B10
+ *   refreshes the position, func_062660 stores a planar distance, func_062A58
+ *   steps the shared fade value and func_061218 resets a helper state. What
+ *   the spring value controls is not established.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x0616E8; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_05.REL:0x0616E8 */
 typedef struct {
     char pad0[0x108];
     unsigned short state;
@@ -19,7 +39,7 @@ typedef struct {
 
 extern float D_001DE61C;
 extern Glob D_00224E58;
-extern void func_0470C8(Obj *o, int a, int b, float f0, float f1, float f2);
+extern void func_0470C8(Obj *o, float f0, float f1, float f2, int a, int b);
 extern void func_052B10(Obj *o);
 extern void func_062660(Obj *o, void *a, void *b);
 extern void func_062A58(Obj *o);
@@ -42,7 +62,7 @@ void func_0616E8(Obj *o)
     float k;
     float damp;
     float lim;
-    func_0470C8(o, 0x68, 0, 0.4f, 0.3f, 0.1f);
+    func_0470C8(o, 0.4f, 0.3f, 0.1f, 0x68, 0);
     func_052B10(o);
     cnt = MinInt((int)(D_001DE61C * 59.998802185058594f), 2);
     target = o->target;

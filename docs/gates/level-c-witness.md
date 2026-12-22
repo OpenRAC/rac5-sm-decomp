@@ -752,8 +752,8 @@ table loop and a sound-bank teardown.
 Seven other representative C attempts were retained with measured first
 differences and reopening conditions. The [lowercase copy](../../src/levels/shared/FRONTEND_01C9C0.c)
 now links all 160 bytes in each of its 21 USA placements. The
-[heap extraction helper](../../nonmatching/levels/LEVEL_01_036F58.c) links 148 of
-160 bytes. The other 142 candidate sites receive no match credit. All 21
+[heap extraction helper](../../src/levels/01_pokitaru/LEVEL_01_036F58.cc) linked 148 of
+160 bytes then, and matches as C++ since 22 December 2026. The other 142 candidate sites receive no match credit. All 21
 complete USA modules remain exact. The
 [frontend range lookup](../../src/levels/frontend/FRONTEND_014838.c) has since
 been matched at its frontend placement.

@@ -1,0 +1,92 @@
+/* RAC5 role
+ * Symbol: func_1DFC08
+ * Name: BindStaticEmitterRecords
+ * Kind: inferred
+ * Subsystem: Effects / Setup
+ * Confidence: medium
+ * Behavior: Gives an object its two shared records on first use. When the
+ *   pointer at +0x10 is empty it is set to D_003B0808, that holder is marked
+ *   active and gets the record D_003B07E0 of kind 5 with two vectors copied
+ *   from constant tables, and the scale at +0x28 becomes 0.5. When the pointer
+ *   at +0x0C is empty the same is done with D_003B07D8 and D_003B07B0, whose
+ *   first vector is (0, -0.5, 0, 0). The word at +0x14 is always cleared.
+ * Evidence: Callers run it on a record of their own object before they use
+ *   it. The two holders and the two records are separate static objects of the
+ *   module. What kind 5 means and what the vectors control is not established.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x1DFC08; 14 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_02.REL:0x1DFC08 */
+typedef struct Vec4 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec4;
+
+typedef struct Record {
+    unsigned int kind;
+    Vec4 a;
+    Vec4 b;
+} Record;
+
+typedef struct Holder {
+    unsigned char active;
+    Record *record;
+} Holder;
+
+typedef struct Object {
+    char pad_00[0x0C];
+    Holder *second;
+    Holder *first;
+    unsigned int reset;
+    char pad_18[0x10];
+    float scale;
+} Object;
+
+extern Holder D_003B0808;
+extern Holder D_003B07D8;
+extern Record D_003B07E0;
+extern Record D_003B07B0;
+extern const Vec4 D_002419B0;
+extern const Vec4 D_002419D8;
+extern const Vec4 D_00241968;
+
+static __inline__ void Copy(Vec4 *d, const Vec4 *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+    d->w = s->w;
+}
+
+static __inline__ void Set(Vec4 *d, float x, float y, float z, float w)
+{
+    d->x = x;
+    d->y = y;
+    d->z = z;
+    d->w = w;
+}
+
+void func_1DFC08(Object *object)
+{
+    if (object->first == 0) {
+        object->first = &D_003B0808;
+        D_003B0808.active = 1;
+        object->first->record = &D_003B07E0;
+        D_003B07E0.kind = 5;
+        Copy(&D_003B07E0.b, &D_002419D8);
+        Copy(&D_003B07E0.a, &D_002419B0);
+        object->scale = 0.5f;
+    }
+    if (object->second == 0) {
+        object->second = &D_003B07D8;
+        D_003B07D8.active = 1;
+        object->second->record = &D_003B07B0;
+        D_003B07B0.kind = 5;
+        Copy(&D_003B07B0.b, &D_00241968);
+        Set(&D_003B07B0.a, 0.0f, -0.5f, 0.0f, 0.0f);
+    }
+    object->reset = 0;
+}

@@ -1,4 +1,26 @@
-/* LEVEL_08:0x1585B0 -- placement copy of LEVEL_01_146130.c: clears and sets up the control record, installs its handler and mirrors two settings into the flags. */
+/* RAC5 role
+ * Symbol: func_1585B0
+ * Name: BeeMineGlove::activate
+ * Kind: recovered
+ * Subsystem: Weapons / Bee Mine Glove
+ * Confidence: high
+ * Behavior: Activates the Bee Mine Glove. It clears the state record of the
+ *   weapon, prepares the animation request at 0x1C of the record, sets the
+ *   step to 0 and installs the event handler of the weapon in its class
+ *   record. Two option bits are cleared or set after two availability tests
+ *   for gadget 6 and the current item, the throw settings are stored with
+ *   three floats, and the flags of the item are refreshed with a level of -1.
+ *   Finally flag 0x40000 of the object is set and 1 is returned.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of BeeMineGlove. func_07FA60 fills an animation request,
+ *   func_025518 is the availability test that func_023F50 also uses, and
+ *   D_00158958 is the handler. The names of the option bits are not
+ *   established.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1585B0; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x1585B0 */
 typedef struct Rec {
     char pad0[0x1C];
     char blk[0x2C];
@@ -35,7 +57,7 @@ extern char D_00158958[];
 extern void func_07FA60(void *p, int a, int b, int c, void *d);
 extern int func_025518(int a, int b, int c);
 extern void func_070600(float a, float b, float c, Cfg *cfg, void *p, void *q, int z);
-extern void func_023F50(void *p, int a, int b, long long c);
+extern void func_023F50(void *p, int a, int b, int c);
 
 int func_1585B0(Obj *o)
 {

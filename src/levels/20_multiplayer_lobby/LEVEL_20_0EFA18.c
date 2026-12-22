@@ -1,0 +1,135 @@
+/* RAC5 role
+ * Symbol: func_0EFA18
+ * Name: UpdatePulses
+ * Kind: descriptive
+ * Subsystem: HUD / Animation
+ * Confidence: medium
+ * Behavior: Per-frame update of the pulse records of the current row
+ *   (D_002049C8) of one of two tables, chosen by func_0E59A8. Records in mode
+ *   2 or 4 get a rate from their time and period and their amount swings
+ *   between 0.1333 and 1.0, turning around at each end; in mode 4 the pulse
+ *   runs only in the first millisecond of a second. Then the shared level
+ *   D_0011AC3C is cleared while the counter D_0011B8C8 runs, or lowered by 8
+ *   when one of two tests holds and raised by 8 otherwise, and kept between 0
+ *   and 204.
+ * Evidence: LEVEL_16:0x11DA48 claims slots in the same two tables with the
+ *   same row index and counts. What the level is used for and the meaning of
+ *   the modes are not known.
+ * Scope: SCUS_976.15, LEVEL_20.REL + 0x0EFA18; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_20.REL:0x0EFA18 */
+typedef struct {
+    unsigned char pad_00[8];
+    int direction_08;
+    unsigned char pad_0C[4];
+    int mode_10;
+    float amount_14;
+    float time_18;
+    float period_1C;
+    unsigned char pad_20[4];
+    unsigned char rising_24;
+    unsigned char pad_25[3];
+} Pulse;
+
+extern unsigned int D_00130F90[];
+extern unsigned int D_00130FA8[];
+extern Pulse D_0011AC40[][8];
+extern Pulse D_0011B280[][8];
+extern int D_002049C8;
+extern int D_0011B8C8;
+extern int D_0011AC3C;
+
+extern unsigned int func_0E59A8(void);
+extern unsigned int func_0F9448(float value);
+extern int func_08F230(void);
+extern int func_08E138(void);
+
+static __inline__ unsigned int GetCount(void)
+{
+    if (func_0E59A8()) {
+        return D_00130FA8[D_002049C8];
+    }
+    return D_00130F90[D_002049C8];
+}
+
+static __inline__ Pulse *GetPulse(unsigned int i)
+{
+    if (func_0E59A8()) {
+        return &D_0011B280[D_002049C8][i];
+    }
+    return &D_0011AC40[D_002049C8][i];
+}
+
+/* Moves the amount up or down by one frame and turns around at 1.0 and at 0.1333. */
+static __inline__ void Bounce(Pulse *p, float rate)
+{
+    unsigned char rising = p->rising_24;
+
+    if (rising) {
+        p->amount_14 += rate * 0.025000002f;
+        if (p->amount_14 > 1.0f) {
+            p->amount_14 = 1.0f;
+            rising = 0;
+            p->rising_24 = rising;
+        }
+    } else {
+        p->amount_14 -= rate * 0.025000002f;
+        if (p->amount_14 < 0.133300006f) {
+            p->amount_14 = 0.133300006f;
+            rising = 1;
+            p->rising_24 = rising;
+        }
+    }
+}
+
+static __inline__ void Clamp(int *value, int low, int high)
+{
+    if (*value > high) {
+        *value = high;
+    }
+    if (*value < low) {
+        *value = low;
+    }
+}
+
+void func_0EFA18(void)
+{
+    unsigned int count = GetCount();
+    unsigned int i;
+
+    for (i = 0; i < count; i++) {
+        Pulse *item = GetPulse(i);
+        float rate = 0.0f;
+
+        if (item->mode_10 == 2) {
+            if (item->direction_08 == 1) {
+                rate = item->period_1C / item->time_18;
+            } else if (item->direction_08 == 0) {
+                rate = item->time_18 / item->period_1C * 8.0f;
+            }
+        } else if (item->mode_10 == 4) {
+            float time = item->time_18;
+            unsigned int seconds = func_0F9448(time * 0.001f);
+
+            time -= (float)seconds * 1000.0f;
+            if (seconds != 2 && time == 1.0f) {
+                rate = time / item->period_1C * 8.0f;
+            } else {
+                item->rising_24 = 0;
+                item->amount_14 = 1.0f;
+            }
+        }
+        Bounce(item, rate);
+    }
+    if (D_0011B8C8 > 0) {
+        D_0011AC3C = 0;
+        D_0011B8C8--;
+    } else if (func_08F230() || func_08E138()) {
+        D_0011AC3C -= 8;
+    } else {
+        D_0011AC3C += 8;
+    }
+    Clamp(&D_0011AC3C, 0, 0xCC);
+}

@@ -1,6 +1,23 @@
-/* USA LEVEL_01.REL:0x0DBFF0. Exact with gnu-ee-trial-divpad-blockmove, assembler gnu-ee-trial, flags -fexceptions.
- * The float parameters are interleaved among the int parameters in declaration order, which only changes the order of the prologue copies.
+/* RAC5 role
+ * Symbol: func_0DBFF0
+ * Name: StartScreenEffect
+ * Kind: inferred
+ * Subsystem: Particles / Viewer effects
+ * Confidence: medium
+ * Behavior: Reserves one record of an effect and, when one is available,
+ *   clears it and fills it: the optional position, the color with its alpha
+ *   byte stored apart, three float settings, a mode, a mask and a flag byte.
+ *   Without a position a flag of the record is set instead. The sixth float
+ *   field is 1/30 divided by the duration.
+ * Evidence: func_097658 returns the record and reports success through its
+ *   first argument, and memset clears 0x6C bytes. LEVEL_01:0x0DC120 finds the
+ *   effect of a viewer and passes its request on to this function. What the
+ *   mode and the mask select is not established.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x0DBFF0; 20 complete USA placements
+ *   share this behavior
  */
+
+/* LEVEL_01.REL:0x0DBFF0 */
 typedef struct {
     float a;
     float b;
@@ -29,7 +46,7 @@ typedef struct {
 extern void *memset(void *p, int c, unsigned int n);
 extern Rec *func_097658(int *out, void *owner, int n);
 
-void func_0DBFF0(void *owner, float *pos, unsigned int color, int e, float f18, float b, int h, float a, int j)
+void func_0DBFF0(void *owner, float *pos, float f18, unsigned int color, float b, float a, int e, int h, int j)
 {
     int ok;
     Rec *r;
