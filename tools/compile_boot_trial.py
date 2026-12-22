@@ -20,6 +20,9 @@ assembler the project holds reproduces both the retail expansion and the
 pinned chain's hazard fill on every object -- so the assembler is measured per
 source exactly as the compiler is. Without a selector an object is assembled
 by the pinned ``as``, which is what every pre-existing entry does.
+
+A ``.cc`` source selects a pinned C++ compiler (``prodg2953cxx``), whose driver
+runs ``cc1plus`` for that suffix.
 """
 
 from __future__ import annotations
@@ -28,17 +31,20 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
 
 import cflags
 import tool_pins
+import windows_runner
 from boot_c_campaign import (ACCEPTED_SOURCES, REPLACEMENTS, accepted_replacements,
                              artifact_stem, object_digest_matches, source_path,
                              validate_replacements)
 from r5900_assembly import ASSEMBLER_SHA256, LINKER_SHA256
-from c_source_policy import require_c_source
+from c_source_policy import cxx_entry, is_cxx, require_source
+from level_body_link import read_object, require_cxx_object
 from level_source_layout import pinned_headers
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,6 +96,13 @@ def windows_path(path: Path) -> str:
         return str(path)
     converted = done.stdout.strip()
     return converted if done.returncode == 0 and converted else str(path)
+
+
+def tool_path(extra: dict, path: Path) -> str:
+    """A path as the driver of an extra compiler sees it."""
+    if extra["host"] == "windows" and not windows_runner.serves(extra.get("driver", "")):
+        return windows_path(path)
+    return str(path)
 
 
 def check_profile(cpp: Path, cc1: Path, assembler: Path) -> dict[str, object]:
@@ -281,13 +294,14 @@ def compiler_flags(extra: dict, per_source: dict[str, cflags.Entry],
     for flag in entry.flags:
         if flag.startswith("-I") and len(flag) > 2 and not Path(flag[2:]).is_absolute():
             resolved = (ROOT / flag[2:]).resolve()
-            flag = "-I" + (windows_path(resolved)
-                           if extra["host"] == "windows" else str(resolved))
+            flag = "-I" + tool_path(extra, resolved)
         flags.append(flag)
     return [*extra["flags"]["driver"], *flags]
 
 
 def run(command: list[str], cwd: Path, log: Path, stdout: Path | None = None) -> None:
+    name = Path(command[0]).name
+    command = windows_runner.command(command)
     if stdout is None:
         result = subprocess.run(command, cwd=cwd, capture_output=True, text=True,
                                 timeout=120, check=False)
@@ -298,7 +312,18 @@ def run(command: list[str], cwd: Path, log: Path, stdout: Path | None = None) ->
                                     stderr=subprocess.PIPE, timeout=120, check=False)
         log.write_bytes(result.stderr)
     if result.returncode:
-        raise ValueError(f"{Path(command[0]).name} failed; see {log}")
+        raise ValueError(f"{name} failed; see {log}")
+
+
+def without_build_directory(assembly: bytes) -> bytes:
+    """Drop the build directory that ``cc1 -g`` records, so an object has one hash on every host.
+
+    A Windows ``cc1`` writes a drive or network path, which still ends with ``/``; the
+    source name has its own directive and stays. The debug line labels stay too: the
+    assembler counts from them when it pads ``div.s`` and ``sqrt.s``. The removed
+    directive emits no code.
+    """
+    return re.sub(rb'(?m)^\t?\.stabs "[^"\n]*/",100,0,0,\$Ltext0\n', b"", assembly, count=1)
 
 
 def compile_pinned(profile: dict, per_source: dict[str, cflags.Entry], source: Path,
@@ -309,7 +334,8 @@ def compile_pinned(profile: dict, per_source: dict[str, cflags.Entry], source: P
     flags = cc1_flags(profile, per_source, source)
     run([str(cpp.resolve()), *profile["flags"]["cpp"], source.name], output,
         output / f"{artifact_stem(item.name)}.cpp.log", preprocessed)
-    require_c_source(preprocessed.read_text(encoding="utf-8"), f"{item.name} preprocessed input")
+    require_source(preprocessed.read_text(encoding="utf-8"), source,
+                   f"{item.name} preprocessed input")
     run([str(cc1.resolve()), *flags, preprocessed.name,
          "-o", assembly.name], output, output / f"{artifact_stem(item.name)}.cc1.log")
     return flags
@@ -342,15 +368,14 @@ def compile_extra(extra: dict, per_source: dict[str, cflags.Entry], source: Path
     for name, contents in pinned_headers(source, source.read_bytes()).items():
         (staged / name).write_bytes(contents)
     assembly = staged / f"{artifact_stem(item.name)}.s"
-    libexec = (windows_path(extra["libexec"]) if extra["host"] == "windows"
-               else str(extra["libexec"]))
+    libexec = tool_path(extra, extra["libexec"])
     prefix = [str(extra["driver"].resolve()), f"-B{libexec}/"]
     flags = compiler_flags(extra, per_source, source)
     pre = [flag for flag in flags if flag.startswith(("-I", "-D", "-U"))]
     run([*prefix, *pre, "-E", source.name], staged, output / f"{artifact_stem(item.name)}.cpp.log",
         output / f"{artifact_stem(item.name)}.i")
-    require_c_source((output / f"{artifact_stem(item.name)}.i").read_text(encoding="utf-8"),
-                     f"{item.name} preprocessed input")
+    require_source((output / f"{artifact_stem(item.name)}.i").read_text(encoding="utf-8"),
+                   source, f"{item.name} preprocessed input")
     run([*prefix, *flags, source.name, "-o", assembly.name], staged,
         output / f"{artifact_stem(item.name)}.driver.log")
     if not assembly.is_file():
@@ -385,6 +410,7 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
     as_bins = extra_as_bins or {}
     alt_assemblers = {name: check_extra_assembler(profile, name, as_bins.get(name))
                       for name in sorted(selected_as)}
+    cxx_compilers = cflags.cxx_compilers(profile)
     manifest = {"profile": profile["id"], "status": "qualified_boot_only",
                 "compilers": {name: extra["id"] for name, extra in extras.items()},
                 "assemblers": {name: extra["id"]
@@ -392,12 +418,13 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
                 "objects": []}
     for item in REPLACEMENTS:
         source = source_path(item.name)
-        require_c_source(source.read_text(encoding="utf-8"), item.name)
+        require_source(source.read_text(encoding="utf-8"), source, item.name)
         if normalized_digest(source) != item.source_sha256:
             raise ValueError(f"C source differs from measured trial: {item.name}")
         (output / source.name).write_bytes(source.read_bytes())
         obj = output / f"{artifact_stem(item.name)}.o"
         entry = boot_entries[item.name]
+        cflags.require_language(source, entry.compiler, cxx_compilers)
         if entry.pinned:
             for name, contents in pinned_headers(source, source.read_bytes()).items():
                 (output / name).write_bytes(contents)
@@ -410,8 +437,14 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
                   else alt_assemblers[entry.assembler]["binary"])
         chosen_flags = (() if entry.assembler_pinned
                         else alt_assemblers[entry.assembler]["flags"]["as"])
-        run([str(chosen.resolve()), *chosen_flags, "-o", obj.name,
-             f"{artifact_stem(item.name)}.s"], output, output / f"{artifact_stem(item.name)}.as.log")
+        stem = artifact_stem(item.name)
+        if "-g" in entry.flags:
+            assembly = output / f"{stem}.s"
+            assembly.write_bytes(without_build_directory(assembly.read_bytes()))
+        run([str(chosen.resolve()), *chosen_flags, "-o", obj.name, f"{stem}.s"],
+            output, output / f"{stem}.as.log")
+        if is_cxx(source):
+            require_cxx_object(read_object(obj), cxx_entry(source.read_text(encoding="utf-8")))
         observed_digest = digest(obj)
         if not object_digest_matches(item, observed_digest, profile):
             raise ValueError(f"compiled object differs from measured trial: {item.name}")
@@ -457,6 +490,7 @@ def add_extra_arguments(parser: argparse.ArgumentParser) -> None:
                              "rebuilt by tools/compiler/build_gnu_ee.sh) instead of "
                              "refusing them; every object must still match, and the "
                              "run does not qualify a match")
+    windows_runner.add_argument(parser)
 
 
 def main() -> None:
@@ -469,6 +503,7 @@ def main() -> None:
     add_extra_arguments(parser)
     args = parser.parse_args()
     tool_pins.allow(args.unpinned_tools)
+    windows_runner.configure(args.windows_runner, json.loads(PROFILE.read_text(encoding="utf-8")))
     compile_objects(args.cpp, args.cc1, args.assembler,
                     args.output_dir, args.export_dir,
                     dict(args.extra_bin), dict(args.extra_stage),

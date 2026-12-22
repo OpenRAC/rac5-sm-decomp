@@ -118,6 +118,34 @@ def defined_functions(obj: dict) -> dict[str, tuple[int, int]]:
             and symbol["type"] == STT_FUNC and symbol["name"]}
 
 
+# Sections of a C++ object that may hold bytes: the entry, its constants or switch
+# tables, and metadata that is not loaded or that every object has.
+CXX_LOADED = (".text", ".rodata", ".reginfo")
+SHF_ALLOC = 2
+
+
+def require_cxx_object(obj: dict, entry: str) -> None:
+    """Require that a C++ object holds its entry function and nothing else that is loaded.
+
+    This refuses static constructors, initialized or zeroed data, exception tables,
+    virtual tables, and the out-of-line copy of an inline function or template.
+    """
+    functions = defined_functions(obj)
+    if set(functions) != {entry} or functions[entry][0] != 0:
+        names = ", ".join(sorted(functions)) or "no function"
+        raise BodyLinkError(f"C++ object must define {entry} at offset 0 and no other function: {names}")
+    extra = sorted(section["name"] for section in obj["sections"]
+                   if section["flags"] & SHF_ALLOC and section["size"]
+                   and section["name"] not in CXX_LOADED)
+    if extra:
+        raise BodyLinkError("C++ object has loaded sections besides its function: "
+                            + ", ".join(extra))
+    mangled = sorted(symbol["name"] for symbol in undefined_symbols(obj)
+                     if re.match(r"(?:func|D)_[0-9A-Fa-f]{6,8}__", symbol["name"]))
+    if mangled:
+        raise BodyLinkError('address-named functions need extern "C": ' + ", ".join(mangled))
+
+
 def resolve_symbols(obj: dict, imports: dict[str, int],
                     exports: dict[str, int],
                     qualified_local: dict[str, int] | None = None

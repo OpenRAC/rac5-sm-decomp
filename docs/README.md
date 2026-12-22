@@ -80,6 +80,7 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | `tools/level_class_callbacks.py` | Class names and callback roles from the level class registries (`config/levels/class_callbacks.tsv`) |
 | `tools/lookup_address.py` | Names, extents and compiled ownership for a USA boot address or module offset |
 | `tools/boot_zero_padding.py` | The zero alignment padding of the boot `.text`, left out of the counted code |
+| `tools/level_function_bounds.py` | Whole level functions that the inventory cuts at switch labels and exception handlers, `config/levels/function_bounds.tsv` |
 | `tools/level_accepted_shapes.py` | Accepted level C by masked shape, and the per-shape map `config/levels/shape_units.tsv` |
 | `tools/gen_progress_report.py` | The objdiff v2 report ByteMatch reads, one unit per candidate function |
 | `tools/progress_status.py` | The scoped progress snapshot and its summary table |

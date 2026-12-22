@@ -122,6 +122,8 @@ def pinned_module(ctx, module):
 def qualify(ctx, t):
     base = json.loads((ctx.repo / 'config/boot/compiler_trial.json').read_text(encoding='utf-8-sig'))
     levels = json.loads((ctx.repo / 'config/levels/compiler_trial.json').read_text(encoding='utf-8-sig'))
+    if base.get('extra_compilers', {}).get(t['profile'], {}).get('language') == 'c++':
+        raise ValueError(f"This adapter compiles C only, not the profile {t['profile']}")
     rt = ctx.runtime
     cpp, cc1 = Path(rt['cpp']), Path(rt['compilers'][t['profile']])
     default_as = Path(rt['assemblers']['gnu-ee-trial'])

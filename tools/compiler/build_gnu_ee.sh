@@ -12,6 +12,9 @@
 #   span5b        the archive + patches/0005-rac5-gas-span5.patch + patches/0006-rac5-gas-span5b.patch
 #   gnu-ee-trial  its cc1: the archive + 0000 + patches/0007-rac5-gnu-ee-trial.patch, which gives
 #                 the sources of OpenRAC/rac2-decomp's compiler recipe at commit 7fccf735
+#   gnu-ee-trial-stack-slots
+#                 gnu-ee-trial with 0001 and patches/0060-rac5-stack-parameter-slots.patch: 16-byte save
+#                 slots in functions that receive a parameter on the stack
 #   gnu-ee-trial-divpad
 #                 its cc1: the archive + 0000 + 0001 + patches/0002-rac5-div-pad.patch
 #                 + patches/0003-rac5-upstream-saves-divpad.patch
@@ -118,6 +121,9 @@
 #                 rac2-decomp's recipe at commit e07c4844,
 #                 + patches/0009-rac5-gas-r5900-generic-dli.patch, which removes that recipe's
 #                 top-down 64-bit immediate expansion (the pinned binary uses GNU's generic one)
+#   r5900-loop6   the assembler of the same name: the archive + 0000 + 0008
+#                 + patches/0059-rac5-gas-r5900-loop6.patch, which gives it the loop padding,
+#                 label, division and constant rules measured on the retail modules
 #   sdk991111     cpp, cc1 and the xgcc driver of Sony EE-GCC 2.9-ee-991111-01: the GPL sources of
 #                 the SDK's GNU toolchain, from the public snapshot SSXModding/ps2-ee-toolchain at
 #                 commit b595ded (fetched with git; SDK_SOURCE may name a local clone), with
@@ -131,7 +137,7 @@
 #                 route's three sources to the same objects (measured 12 November 2026)
 # Default: all of them. OUT defaults to build/toolchain/ (ignored by Git) and receives
 # OUT/pinned/{cpp,cc1,as}, OUT/span5/as-rac5span5, OUT/span5b/as-rac5span5b, OUT/<trial>/cc1,
-# OUT/r5900-mfc1/as, OUT/<sdk>/{xgcc,cpp,cc1} and OUT/ee-frozen/as, the names the gates look for.
+# OUT/r5900-mfc1/as, OUT/r5900-loop6/as, OUT/<sdk>/{xgcc,cpp,cc1} and OUT/ee-frozen/as, the names the gates look for.
 #
 # Run it on x86-64 Linux or WSL with a 32-bit capable gcc (gcc -m32), make, patch, curl and git.
 # It downloads gnu-ee-binutils-gcc-1.1.tar.gz and bison-1.28.tar.gz to build/downloads/ and
@@ -147,7 +153,7 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-debug-break gnu-ee-trial-unsigned-cap-prologue gnu-ee-trial-indirect-target-first gnu-ee-trial-shared-mask-call-join gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1
+ALL="pinned gnu-ee-trial-stack-slots gnu-ee-trial-debug-break gnu-ee-trial-unsigned-cap-prologue gnu-ee-trial-indirect-target-first gnu-ee-trial-shared-mask-call-join gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1 r5900-loop6
      sdk991111 sdk991111loopconstants sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
@@ -222,6 +228,9 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
     host_flags="$F$path_map"
   elif [ "$name" = gnu-ee-trial-fp-mul-order ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/fp-mul-order"
+    host_flags="$F$path_map"
+  elif [ "$name" = gnu-ee-trial-stack-slots ]; then
+    path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/stack-slots"
     host_flags="$F$path_map"
   elif [ "$name" = gnu-ee-trial-static-arg-order ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/static-arg-order"
@@ -356,6 +365,13 @@ SUMS
   gnu-ee-trial)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch"
     sums "$selector" <<< "$TRIAL_SUMS"
+    build_gcc "$selector" cc1
+    mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
+    ;;
+  gnu-ee-trial-stack-slots)
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
+      "$P/0007-rac5-gnu-ee-trial.patch" "$P/0060-rac5-stack-parameter-slots.patch"
+    sums "$selector" <<< "$(echo "$TRIAL_SUMS" | sed 's|^4a6a1ae14448e504eef4f58450973ebcd6c3ba45fdf204961642f0b97138fb8a  |e1472f784c4ca59bae9a63cfc75948024b1147faeb3e2195c8c4884ba2e2725e  |')"
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;
@@ -794,6 +810,15 @@ afc3bc78dad9e53dfb1d9745800addad15c5095b6bd41c5d035f03901bd5188e  gas/config/tc-
 SUMS
     build_gas "$selector" "$OUT/$selector/as"
     ;;
+  r5900-loop6)
+    # Without 0009: its generic constants are not the ones of the SN assembler.
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0008-rac5-gas-r5900-mfc1.patch" \
+      "$P/0059-rac5-gas-r5900-loop6.patch"
+    sums "$selector" <<'SUMS'
+f88f1d74f38e4425762055f965ed485c48de415304b3fa00674294008c1de835  gas/config/tc-mips.c
+SUMS
+    build_gas "$selector" "$OUT/$selector/as"
+    ;;
   sdk991111)
     sdk_tree "$selector"
     sums "$selector" <<'SUMS'
@@ -877,7 +902,7 @@ for selector in selectors:
     elif selector in ("span5", "span5b"):
         tools = boot["extra_assemblers"][selector]["tools"]
         rows.append((f"{selector}/{tools['assembler']}", tools["assembler_sha256"]))
-    elif selector in ("r5900-mfc1", "ee-frozen"):
+    elif selector in ("r5900-mfc1", "r5900-loop6", "ee-frozen"):
         rows.append((f"{selector}/as", level["extra_assemblers"][selector]["tools"]["as_sha256"]))
     elif selector.startswith("sdk") or selector == "gnu-ee-trial-p2align":
         tools = boot["extra_compilers"][selector]["tools"]

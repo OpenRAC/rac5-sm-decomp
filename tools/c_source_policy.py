@@ -6,10 +6,18 @@ A reviewed public runtime-library target primitive (GCC longlong.h's __mips__
 umul_ppmm) is accepted only in its exact upstream form: its template and
 constraints are fixed and its operands are plain C expressions.
 The compiler gate also checks preprocessed input so macros cannot hide assembly.
+
+A C++ source (``.cc``) also defines exactly one external function, in ``extern "C"``:
+the retail linker symbol is then the name in the source, as in the C sources, and
+calls keep the address names that the gates resolve. Inline functions, templates and
+class members serve that function and may not leave code of their own in the object
+(level_body_link.require_cxx_object).
 """
 from __future__ import annotations
 
 import re
+from pathlib import PurePath
+from typing import NamedTuple
 
 TOKEN = re.compile(
     r'(?P<comment>/\*.*?\*/|//[^\n]*)|'
@@ -128,7 +136,106 @@ def policy_errors(source: str) -> list[str]:
     return problems
 
 
+CXX_SUFFIX = ".cc"
+SOURCE_SUFFIXES = (".c", CXX_SUFFIX)
+INTERNAL = {"static", "inline", "__inline", "__inline__", "template"}
+
+
+class Definition(NamedTuple):
+    """One function definition at file or namespace scope of a C++ source."""
+
+    name: str
+    internal: bool
+    c_linkage: bool
+
+
+def is_cxx(path: str | PurePath) -> bool:
+    return PurePath(path).suffix == CXX_SUFFIX
+
+
+def _without_attributes(tokens: list[str]) -> list[str]:
+    """Drop each ``__attribute__((...))``: its parentheses are not parameters."""
+    out: list[str] = []
+    depth = 0
+    skipping = False
+    for token in tokens:
+        if skipping:
+            depth += (token == "(") - (token == ")")
+            skipping = depth > 0
+        elif token in ("__attribute__", "__attribute"):
+            skipping = True
+        else:
+            out.append(token)
+    return out
+
+
+def cxx_definitions(source: str) -> list[Definition]:
+    """Functions that a C++ source defines outside classes, in source order."""
+    text = re.sub(r'\\\r?\n', '', source)
+    text = re.sub(r'(?m)^[ \t]*#[^\n]*', '', text)
+    tokens = _without_attributes([match[0] for match in TOKEN.finditer(text)
+                                  if match.lastgroup != "comment"])
+    found: list[Definition] = []
+    linkage = [False]  # one entry per open extern "C" or namespace block
+    declared: set[str] = set()  # a definition takes the linkage of an earlier declaration
+    statement: list[str] = []
+    depth = 0  # braces inside a class, an initializer or a function body
+    function = False
+    for token in tokens:
+        if depth:
+            depth += (token == "{") - (token == "}")
+            if not depth and function:
+                statement = []
+        elif token == ";":
+            if "(" in statement[1:] and (linkage[-1] or statement[:2] == ["extern", '"C"']):
+                declared.add(statement[statement.index("(") - 1])
+            statement = []
+        elif token == "}":
+            linkage.pop()
+            if not linkage:
+                raise ValueError("unbalanced braces")
+            statement = []
+        elif token != "{":
+            statement.append(token)
+        elif statement == ["extern", '"C"'] or statement[:1] == ["namespace"]:
+            linkage.append(linkage[-1] or statement[0] == "extern")
+            statement = []
+        else:
+            depth = 1
+            head = statement[:statement.index("(")] if "(" in statement else []
+            function = "operator" in head or bool(head) and "=" not in head
+            if function:
+                name = "operator" if "operator" in head else head[-1]
+                found.append(Definition(name, bool(INTERNAL & set(head)),
+                                        linkage[-1] or head[:2] == ["extern", '"C"']
+                                        or "::" not in "".join(head) and name in declared))
+    if depth or len(linkage) != 1:
+        raise ValueError("unbalanced braces")
+    return found
+
+
+def cxx_entry(source: str) -> str:
+    """Name of the one external function of a C++ source."""
+    entries = [item for item in cxx_definitions(source) if not item.internal]
+    if len(entries) != 1:
+        names = ", ".join(item.name for item in entries) or "none"
+        raise ValueError(f"a C++ source defines exactly one external function, found {names}")
+    if not entries[0].c_linkage:
+        raise ValueError(f'{entries[0].name} needs extern "C": the source names the retail symbol')
+    return entries[0].name
+
+
 def require_c_source(source: str, label: str) -> None:
     problems = policy_errors(source)
     if problems:
         raise ValueError(f"{label}: " + "; ".join(problems))
+
+
+def require_source(source: str, path: str | PurePath, label: str) -> None:
+    """Check a C source, or a C++ source and its one external function."""
+    require_c_source(source, label)
+    if is_cxx(path):
+        try:
+            cxx_entry(source)
+        except ValueError as error:
+            raise ValueError(f"{label}: {error}") from error

@@ -83,6 +83,11 @@ padding.
 Pass it as `--extra-cc1 prodg2953=path/to/cc1.exe`. On Linux the same Windows
 executable compatibility layer used for the SN linker can run this compiler.
 The level gate uses the pinned GNU preprocessor and assembler.
+`prodg2953cxx` is the C++ compiler `cc1plus.exe` of the same package. It serves
+`.cc` sources only, and a `.cc` source accepts no other profile
+([rules](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)).
+`gnu-ee-trial-stack-slots` is `gnu-ee-trial` with 16-byte save slots in functions that
+receive a parameter on the stack, described in the same section.
 
 `sdk991111` and `sdk991111sync` are the Sony EE-GCC 2.9-ee-991111 builds the
 boot trial profile already pins (cc1 SHA-256 `1305725c…` and `eaf94d2a…`); a few
@@ -400,6 +405,7 @@ python3 tools/level_c_gate.py baserom/SCUS_976.15.iso \
   --cpp build/toolchain/pinned/cpp --cc1 build/toolchain/pinned/cc1 --as build/toolchain/pinned/as \
   --linker /mnt/c/path/to/ld.exe \
   --extra-cc1 gnu-ee-trial=build/toolchain/gnu-ee-trial/cc1 \
+  --extra-cc1 gnu-ee-trial-stack-slots=build/toolchain/gnu-ee-trial-stack-slots/cc1 \
   --extra-cc1 gnu-ee-trial-divpad=build/toolchain/gnu-ee-trial-divpad/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-division-only=build/toolchain/gnu-ee-trial-divpad-division-only/cc1 \
   --extra-cc1 gnu-ee-trial-divpad-blockmove=build/toolchain/gnu-ee-trial-divpad-blockmove/cc1 \
@@ -414,10 +420,17 @@ python3 tools/level_c_gate.py baserom/SCUS_976.15.iso \
   --extra-cc1 sdk991111sumstore=build/toolchain/sdk991111sumstore/cc1 \
   --extra-cc1 sdk991111sync=build/toolchain/sdk991111sync/cc1 \
   --extra-as r5900-mfc1=build/toolchain/r5900-mfc1/as \
+  --extra-as r5900-loop6=build/toolchain/r5900-loop6/as \
   --extra-as ee-frozen=build/toolchain/ee-frozen/as \
-  --extra-as ps2eeas=/mnt/c/path/to/Ps2EeAs.exe \
+  --extra-as ps2eeas=/mnt/c/path/to/ProDG-2.0/ee/bin/Ps2EeAs.exe \
   --output-dir /home/you/rac5-level-c-trial
 ```
+
+Each route needs its tool once a source selects it, also `--extra-cc1
+prodg2953=PATH/cc1.exe` and `--extra-cc1 prodg2953cxx=PATH/cc1plus.exe` from ProDG
+3.01. `--windows-runner PATH` starts these tools and the linker through a pinned
+loader instead of WSL interop
+([details](../contributing/toolchain.md#starting-the-windows-tools-without-interop)).
 
 With the GNU tools rebuilt by `tools/compiler/build_gnu_ee.sh`
 ([getting the tools](../contributing/toolchain.md)), add `--unpinned-tools`: the gate
@@ -428,6 +441,12 @@ still requires every object and module hash, and reports `"qualifying_tools": fa
 full pass. Keep it out of ordinary runs: a stale hash must fail, not be repaired
 silently. It refuses `--unpinned-tools`: hashes recorded with other tools would not
 qualify.
+
+The gates drop the build directory that `cc1 -g` records, for Windows paths too. On
+22 December 2026 this changed the recorded object hashes of 42 `prodg2953` sources with
+`-g`, which had held the directory of one PC in their debug symbols. Their code,
+relocations and symbols are the same as before. A `-g` source whose hash was recorded
+by an older gate through a Windows path needs one `--refresh-bodies` run.
 
 `--jobs N` compiles independently named body sources concurrently and, in the
 default linking mode, links their objects concurrently within each module.
@@ -457,6 +476,13 @@ both sections from the same pinned object, compares their bytes,
 substitutes both ranges into the module and checks the full image hash.
 The tables contribute to placement data bytes in the gate report. Only
 the compiled function body contributes to C code progress.
+
+The function inventory starts an entry at every case label, so its entries
+show such a function in pieces. Take the start, the end and the jump tables
+from `config/levels/function_bounds.tsv` instead and place the whole function.
+`python tools/level_function_bounds.py --check` refuses accepted C that covers
+only part of a listed function, and a `switch_tables.tsv` row whose table is
+not the measured one.
 
 
 The ignored `build/level-c-gate/report.json` starts as `incomplete` with zero

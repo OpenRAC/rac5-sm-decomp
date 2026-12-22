@@ -46,6 +46,19 @@ class FunctionRoleTests(unittest.TestCase):
         self.source.write_text('char *text = "/* RAC5 role */";\n', encoding="utf-8")
         self.assertEqual(roles.roles(self.source), [])
 
+    def test_cxx_source_needs_the_role_of_its_entry_only(self):
+        body = """struct Cursor { int value; int Get() const { return value; } };
+template <class T> inline T Twice(T n) { return n + n; }
+extern "C" { int func_A(Cursor *c) { return Twice(c->Get()); } }
+"""
+        self.source = self.source.with_suffix(".cc")
+        self.source.write_text(SOURCE[:SOURCE.index("static int")] + body, encoding="utf-8")
+        self.assertEqual([item["Symbol"] for item in roles.roles(self.source)], ["func_A"])
+        self.source.write_text(SOURCE[:SOURCE.index("static int")].replace("func_A", "Twice") + body,
+                               encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "role symbol"):
+            roles.roles(self.source)
+
     def test_invalid_or_ambiguous_entry(self):
         for source, error in (
             (SOURCE.replace("high", "unsure"), "Confidence"),

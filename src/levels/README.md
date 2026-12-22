@@ -1,6 +1,6 @@
 # Level sources
 
-The level C sources are grouped the way the Ratchet & Clank and Going
+The level C and C++ sources are grouped the way the Ratchet & Clank and Going
 Commando decompilations group theirs: one directory per level module and a
 `shared/` directory for code that several modules link. Size Matters ships its
 levels as SNR2 modules, so a directory stands for one `*.REL` module.
@@ -46,6 +46,10 @@ Most files are named `<MODULE>_<offset>.c` after the placement where the body
 was first matched; a shared file keeps that first name, and the placement
 table lists every module and offset where it links. File names are unique
 across the tree because the level gate compiles each source by its name.
+
+A file that ends in `.cc` is C++ and selects the profile `prodg2953cxx`. It defines
+one external function, in `extern "C"`, under the same name as a C source would.
+`X.c` and `X.cc` count as one name.
 
 ## Original source files
 

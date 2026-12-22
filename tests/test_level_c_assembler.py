@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -51,6 +52,13 @@ class LevelBodyAssemblerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expects NAME=PATH"):
             extra_as_paths(["trial"])
 
+    def test_both_profiles_pin_the_same_loop_assembler(self) -> None:
+        root = Path(level_c_gate.ROOT)
+        boot, levels = (json.loads((root / f"config/{area}/compiler_trial.json").read_text(
+            encoding="utf-8"))["extra_assemblers"]["r5900-loop6"] for area in ("boot", "levels"))
+        self.assertEqual(boot["tools"]["assembler_sha256"], levels["tools"]["as_sha256"])
+        self.assertEqual((boot["host"], boot["flags"]), (levels["host"], levels["flags"]))
+
     def test_debug_objects_do_not_record_the_build_directory(self) -> None:
         body = (b'\t.file\t1 "x.c"\n$Ltext0:\n'
                 b'.stabs "%s",100,0,0,$Ltext0\n'
@@ -58,6 +66,9 @@ class LevelBodyAssemblerTests(unittest.TestCase):
         first = level_c_gate.without_build_directory(body % b"/tmp/a/")
         second = level_c_gate.without_build_directory(body % b"/root/elsewhere/deep/")
         self.assertEqual(first, second)
+        # A Windows compiler reached from WSL, and the same one through a loader.
+        for folder in (rb"\\\\wsl.localhost\\Distribution\\root\\gate\\x.c/", rb"Z:\\tmp\\gate\\x.c/"):
+            self.assertEqual(level_c_gate.without_build_directory(body % folder), first)
         self.assertNotIn(b"/tmp", first)
         self.assertIn(b'.stabs "x.c"', first)
         self.assertIn(b"$LM1:", first)

@@ -1,0 +1,432 @@
+--- a/gas/config/tc-mips.c
++++ b/gas/config/tc-mips.c
+@@ -723,6 +723,16 @@
+ 
+ static int rac2_mtc1_nop_ok PARAMS ((struct mips_cl_insn *ip));
+ 
++/* RAC5: hazard nops that a .set noreorder boundary left in front of the
++   instruction being output, once their number is final.  */
++static int rac5_kept_nops;
++
++/* RAC5: the label defined last.  */
++static symbolS *rac5_last_label;
++
++static long rac5_offset_of PARAMS ((symbolS *, long *));
++static long rac5_section_offset PARAMS ((void));
++static int rac5_loop_words PARAMS ((expressionS *));
+ static int insn_uses_reg PARAMS ((struct mips_cl_insn *ip,
+ 				  unsigned int reg, enum mips_regclass class));
+ static int reg_needs_delay PARAMS ((int));
+@@ -765,6 +775,7 @@
+ static void my_getExpression PARAMS ((expressionS * ep, char *str));
+ static symbolS *get_symbol PARAMS ((void));
+ static void mips_align PARAMS ((int to, int fill, symbolS *label));
++static void s_rac5_p2align PARAMS ((int));
+ static void s_align PARAMS ((int));
+ static void s_change_sec PARAMS ((int));
+ static void s_cons PARAMS ((int));
+@@ -838,6 +849,7 @@
+  /* These pseudo-ops are defined in read.c, but must be overridden
+      here for one reason or another.  */
+   {"align", s_align, 0},
++  {"p2align", s_rac5_p2align, 0},
+   {"byte", s_cons, 0},
+   {"data", s_change_sec, 'd'},
+   {"double", s_float_cons, 'd'},
+@@ -1504,6 +1516,69 @@
+     }
+ }
+ 
++/* RAC5: offset of the current position in its section, or -1 when it is not
++   known yet.  Follow the section from its start, so that an alignment has its
++   real size.  When SYM is a label of the section, store its offset in *AT.  */
++
++static long
++rac5_offset_of (sym, at)
++     symbolS *sym;
++     long *at;
++{
++  fragS *frag;
++  long here = 0;
++
++  for (frag = frchain_now->frch_root; ; frag = frag->fr_next)
++    {
++      if (frag == NULL)
++	return -1;
++      if (sym != NULL && frag == sym->sy_frag)
++	*at = here + (long) S_GET_VALUE (sym);
++      if (frag == frag_now)
++	return here + (long) frag_now_fix ();
++      here += frag->fr_fix;
++      if (frag->fr_type == rs_align || frag->fr_type == rs_align_code)
++	{
++	  long skip = - here & ((1L << frag->fr_offset) - 1);
++
++	  if (frag->fr_subtype == 0 || skip <= (long) frag->fr_subtype)
++	    here += skip;
++	}
++      else if (frag->fr_type != rs_fill || frag->fr_offset != 0)
++	return -1;
++    }
++}
++
++static long
++rac5_section_offset ()
++{
++  long offset = rac5_offset_of ((symbolS *) NULL, (long *) NULL);
++
++  return offset < 0 ? 0 : offset;
++}
++
++/* RAC5: words emitted between the target of a backward branch and the current
++   position, or -1 when the target is not a label already placed in this
++   section at a known distance.  */
++
++static int
++rac5_loop_words (address_expr)
++     expressionS *address_expr;
++{
++  symbolS *sym;
++  long here, target = -1;
++
++  if (address_expr == NULL || address_expr->X_op != O_symbol)
++    return -1;
++  sym = address_expr->X_add_symbol;
++  if (sym == NULL || S_GET_SEGMENT (sym) != now_seg)
++    return -1;
++  here = rac5_offset_of (sym, &target);
++  if (target < 0 || here < target || ((here - target) & 3) != 0)
++    return -1;
++  return (int) ((here - target) / 4);
++}
++
+ /* Output an instruction.  PLACE is where to put the instruction; if
+    it is NULL, this uses frag_more to get room.  IP is the instruction
+    information.  ADDRESS_EXPR is an operand of the instruction to be
+@@ -1522,6 +1597,8 @@
+   fixS *fixp;
+   int nops = 0;
+   int rac2_div_keep_labels = 0;
++  int rac5_held = prev_nop_frag != NULL && prev_nop_frag_since == 0;
++  int rac5_label_nops = 0;
+ 
+   /* Mark instruction labels in mips16 mode.  */
+   if (mips_opts.mips16)
+@@ -1730,6 +1807,7 @@
+ 	  int rac2_need = 2 - rac2_div_code_distance ();
+ 	  if (nops < rac2_need)
+ 	    nops = rac2_need;
++	  rac5_label_nops = rac2_need;
+ 
+ 	  /* A division label denotes the inserted padding, as in the oracle. */
+ 	  if (insn_labels != NULL && ! mips_opts.noreorder
+@@ -1757,6 +1835,11 @@
+       if (prev_insn_unreordered)
+ 	nops = 0;
+ 
++      /* RAC5: that holds for hazards.  The floor of a label stays, for example
++	 when a line label follows a call.  */
++      if (nops < rac5_label_nops)
++	nops = rac5_label_nops;
++
+       /* RAC2: the floor also starts at the end of a branch group.  This test
+    runs after the noreorder reset on purpose: the measured site keeps its
+    branch and delay slot inside a compiler .set noreorder block and its
+@@ -1847,7 +1930,8 @@
+ 	      frag_grow (40);
+ 	    }
+ 
+-	  for (l = rac2_div_keep_labels ? NULL : insn_labels; l != NULL; l = l->next)
++	  /* RAC5: a label stays in front of the nops, as in Ps2EeAs.  */
++	  for (l = mips_opts.mips16 ? insn_labels : NULL; l != NULL; l = l->next)
+ 	    {
+ 	      assert (S_GET_SEGMENT (l->label) == now_seg);
+ 	      l->label->sy_frag = frag_now;
+@@ -1889,6 +1973,7 @@
+ 		++prev_nop_frag_required;
+ 	    }
+ 
++	  rac5_kept_nops = prev_nop_frag_holds;
+ 	  if (prev_nop_frag_holds <= prev_nop_frag_required)
+ 	    prev_nop_frag = NULL;
+ 
+@@ -1901,6 +1986,34 @@
+ 	}
+     }
+ 
++  /* RAC5: a loop of an R5900 program has at least six instructions, counted
++     from the target of the backward branch through its delay slot.  Nops in
++     front of the branch make up the difference, in a noreorder block too.  A
++     hazard nop that is already there counts as one of them.  */
++  if (place == NULL
++      && ! mips_opts.mips16
++      && mips_cpu == 5900
++      && reloc_type == BFD_RELOC_16_PCREL_S2)
++    {
++      int words = rac5_loop_words (address_expr);
++      int there = mips_opts.noreorder ? 0 : nops;
++
++      if (rac5_held)
++	there = prev_nop_frag != NULL ? prev_nop_frag_holds : rac5_kept_nops;
++      if (words >= 0 && words - there + 2 < 6)
++	{
++	  int wanted = 6 - 2 - (words - there);
++
++	  if (rac5_held && prev_nop_frag != NULL && prev_nop_frag_holds <= wanted)
++	    prev_nop_frag = NULL;
++	  for (; there < wanted; ++there)
++	    {
++	      emit_nop ();
++	      ++nops;
++	    }
++	}
++    }
++
+   if (reloc_type > BFD_RELOC_UNUSED)
+     {
+       /* We need to set up a variant frag.  */
+@@ -2585,7 +2698,8 @@
+ 	      frag_new (0);
+ 	    }
+ 
+-	  for (l = insn_labels; l != NULL; l = l->next)
++	  /* RAC5: a label stays in front of the nops, as in Ps2EeAs.  */
++	  for (l = mips_opts.mips16 ? insn_labels : NULL; l != NULL; l = l->next)
+ 	    {
+ 	      assert (S_GET_SEGMENT (l->label) == now_seg);
+ 	      l->label->sy_frag = frag_now;
+@@ -2637,6 +2751,10 @@
+      struct mips_cl_insn *ip;
+ {
+   unsigned int gpr, fpr;
++  /* RAC5: Ps2EeAs always keeps the nop between mtc1 and the instruction that
++     reads the register; the two exemptions below are not its.  */
++  if (mips_cpu == 5900)
++    return 1;
+   if (prev_insn.insn_mo == 0 || strcmp (prev_insn.insn_mo->name, "mtc1") != 0)
+     return 1;
+   if (prev_prev_insn.insn_mo != 0 && prev_prev_insn.insn_mo != &dummy_opcode)
+@@ -3287,6 +3405,36 @@
+       hi32.X_add_number = generic_bignum[2] + (generic_bignum[3] << 16);
+     }
+ 
++  /* RAC5: Ps2EeAs shifts -1 for 0xffffffff and for a run of ones above 32 or
++     more zeros.  */
++  {
++    unsigned long hi = hi32.X_add_number & 0xffffffff;
++    unsigned long lo = lo32.X_add_number & 0xffffffff;
++    int zeros = -1;
++
++    if (lo == 0 && (hi & 0x80000000) != 0)
++      {
++	zeros = 0;
++	while ((hi & (1UL << zeros)) == 0)
++	  ++zeros;
++	if (((~ hi & 0xffffffff) >> zeros) != 0)
++	  zeros = -1;
++      }
++    if (zeros >= 0 || (hi == 0 && lo == 0xffffffff))
++      {
++	expressionS ones;
++
++	ones.X_op = O_constant;
++	ones.X_add_number = (offsetT) -1;
++	macro_build ((char *) NULL, counter, &ones, "addiu", "t,r,j", reg, 0,
++		     (int) BFD_RELOC_LO16);
++	macro_build ((char *) NULL, counter, NULL,
++		     zeros >= 0 ? "dsll32" : "dsrl32", "d,w,<", reg, reg,
++		     zeros >= 0 ? zeros : 0);
++	return;
++      }
++  }
++
+   if (hi32.X_add_number == 0)
+     freg = 0;
+   else
+@@ -3333,28 +3481,45 @@
+          first version of this change handled and values the generic search
+          below would build with lui/dsll32.  Two shapes keep their existing
+          expansion because the listings show them that way: a plain low mask
+-         2^n - 1 (li -1 ; dsrl) and values whose high word is all ones.  */
++         2^n - 1 (li -1 ; dsrl) and values whose high word is all ones.
++         RAC5: a value with sixteen leading ones starts with lui instead,
++         which supplies the sign; its first zero is the second bit of the
++         field.  */
+       {
+         unsigned long long wide = ((unsigned long long) (unsigned long)
+                                    (hi32.X_add_number & 0xffffffff)) << 32
+           | (unsigned long long) (unsigned long)
+             (lo32.X_add_number & 0xffffffff);
+ 
+-        if ((hi32.X_add_number & 0xffffffff) != 0xffffffff
+-            && (wide & (wide + 1)) != 0)
++        if ((wide & (wide + 1)) != 0)
+           {
+             expressionS field;
+             int top, cur, next, amount;
++            int placed = 0;
+             unsigned long long rest;
+ 
+-            top = 63;
+-            while (((wide >> top) & 1) == 0)
+-              top--;
+-            cur = top - 15;
+             field.X_op = O_constant;
+-            field.X_add_number = (valueT) (offsetT) (wide >> cur);
+-            macro_build ((char *) NULL, counter, &field, "ori", "t,r,i",
+-                         reg, 0, (int) BFD_RELOC_LO16);
++            top = 63;
++            if ((wide >> 48) == 0xffff)
++              {
++                while (((wide >> top) & 1) != 0)
++                  top--;
++                cur = top - 14;
++                field.X_add_number = (valueT) (offsetT)
++                  (((wide >> cur) & 0xffff) << 16);
++                macro_build ((char *) NULL, counter, &field, "lui", "t,u",
++                             reg, (int) BFD_RELOC_HI16);
++                placed = 16;
++              }
++            else
++              {
++                while (((wide >> top) & 1) == 0)
++                  top--;
++                cur = top - 15;
++                field.X_add_number = (valueT) (offsetT) (wide >> cur);
++                macro_build ((char *) NULL, counter, &field, "ori", "t,r,i",
++                             reg, 0, (int) BFD_RELOC_LO16);
++              }
+             for (;;)
+               {
+                 rest = wide & ((1ULL << cur) - 1);
+@@ -3367,7 +3532,8 @@
+                       top--;
+                     next = (top < 16) ? 0 : top - 15;
+                   }
+-                amount = cur - next;
++                amount = cur - next - placed;
++                placed = 0;
+                 if (amount != 0)
+                   macro_build ((char *) NULL, counter, NULL,
+                                (amount >= 32) ? "dsll32" : "dsll", "d,w,<",
+@@ -4496,6 +4662,18 @@
+ 	  offset_expr.X_op = O_constant;
+ 	}
+ 
++      /* RAC5: Ps2EeAs adds a 16-bit offset to the base with one addiu.  */
++      if (mips_cpu == 5900
++	  && breg != 0
++	  && offset_expr.X_op == O_constant
++	  && offset_expr.X_add_number >= -0x8000
++	  && offset_expr.X_add_number < 0x8000)
++	{
++	  macro_build ((char *) NULL, &icnt, &offset_expr, "addiu", "t,r,j",
++		       treg, breg, (int) BFD_RELOC_LO16);
++	  return;
++	}
++
+       if (treg == breg)
+ 	{
+ 	  tempreg = AT;
+@@ -4932,7 +5110,9 @@
+ 		     ((bfd_arch_bits_per_address (stdoutput) == 32
+ 		       || mips_opts.isa < 3)
+ 		      ? "addu" : "daddu"),
+-		     "d,v,t", treg, tempreg, breg);
++		     "d,v,t", treg,
++		     mips_cpu == 5900 ? breg : tempreg,
++		     mips_cpu == 5900 ? tempreg : breg);
+ 
+       if (! used_at)
+ 	return;
+@@ -8286,11 +8466,14 @@
+ 		    else
+ 		      imm_expr.X_add_number = bfd_getb32 (temp);
+ 		  }
++		/* RAC5: Ps2EeAs also builds every double constant of a
++		   general register inline.  */
+ 		else if (length > 4
+-			 && ((temp[0] == 0 && temp[1] == 0)
+-			     || (temp[2] == 0 && temp[3] == 0))
+-			 && ((temp[4] == 0 && temp[5] == 0)
+-			     || (temp[6] == 0 && temp[7] == 0)))
++			 && ((*args == 'F' && mips_cpu == 5900)
++			     || (((temp[0] == 0 && temp[1] == 0)
++				  || (temp[2] == 0 && temp[3] == 0))
++				 && ((temp[4] == 0 && temp[5] == 0)
++				     || (temp[6] == 0 && temp[7] == 0)))))
+ 		  {
+ 		    /* The value is simple enough to load with a
+                        couple of instructions.  In mips1 mode, set
+@@ -10594,6 +10777,63 @@
+     }
+ }
+ 
++/* RAC5: .p2align with the label rule of Ps2EeAs: the last label moves behind
++   the padding when nothing was emitted after it.  An earlier label stays.  */
++
++static void
++s_rac5_p2align (ignore)
++     int ignore;
++{
++  symbolS *label = rac5_last_label;
++  int fill = 0, max = 0;
++  long temp = get_absolute_expression ();
++
++  if (temp < 0 || temp > 15)
++    {
++      as_bad (_("Alignment out of range: %ld"), temp);
++      temp = 0;
++    }
++  if (*input_line_pointer == ',')
++    {
++      ++input_line_pointer;
++      if (*input_line_pointer != ',')
++	fill = get_absolute_expression ();
++      if (*input_line_pointer == ',')
++	{
++	  ++input_line_pointer;
++	  max = get_absolute_expression ();
++	}
++    }
++  if (label != NULL
++      && (S_GET_SEGMENT (label) != now_seg
++	  || label->sy_frag != frag_now
++	  || S_GET_VALUE (label) != (valueT) frag_now_fix ()))
++    label = NULL;
++  if (temp != 0)
++    {
++      long skip = - rac5_section_offset () & ((1L << temp) - 1);
++
++      /* The padding counts as instructions behind the label.  */
++      if (max == 0 || skip <= max)
++	for (; skip >= 4; skip -= 4)
++	  {
++	    if (rac2_div_insns_since_label < 2)
++	      ++rac2_div_insns_since_label;
++	    if (rac2_div_insns_since_branch < 2)
++	      ++rac2_div_insns_since_branch;
++	  }
++      rac2_div_last_code_label = 0;
++      frag_align ((int) temp, fill, max);
++      record_alignment (now_seg, (int) temp);
++      if (label != NULL)
++	{
++	  label->sy_frag = frag_now;
++	  S_SET_VALUE (label, (valueT) frag_now_fix ());
++	}
++    }
++  demand_empty_rest_of_line ();
++}
++
+ /* Align to a given power of two.  .align 0 turns off the automatic
+    alignment used by the data creating pseudo-ops.  */
+ 
+@@ -12151,6 +12391,7 @@
+   l->label = sym;
+   l->next = insn_labels;
+   insn_labels = l;
++  rac5_last_label = sym;
+ 
+   /* RAC2: a code label starts a new padding distance, even when no branch
+    targets it. */

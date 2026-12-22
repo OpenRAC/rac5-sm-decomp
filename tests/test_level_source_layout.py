@@ -87,10 +87,34 @@ class LevelSourceLayoutTest(unittest.TestCase):
         self.assertEqual(layout.repeated_names(rows), [])
         rows.append(row("LEVEL_05.REL", "src/levels/05_medical_outpost/LEVEL_04_000400.c"))
         self.assertEqual(layout.repeated_names(rows), ["LEVEL_04_000400.c"])
+        # A C and a C++ source of one name would build the same object.
+        rows[-1]["source"] = "src/levels/05_medical_outpost/LEVEL_01_000100.cc"
+        self.assertEqual(layout.repeated_names(rows), ["LEVEL_01_000100.c", "LEVEL_01_000100.cc"])
+
+    def test_cxx_source_takes_references_and_its_twin_name(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = "src/levels/01_pokitaru/LEVEL_01_001000.cc"
+            (root / source).parent.mkdir(parents=True)
+            (root / source).write_text(
+                'extern "C" {\nextern int func_002000(int);\n'
+                'static inline bool Ready(int id) { return func_002000(id) != 0; }\n'
+                'bool func_001000(int id)\n{\n    return !Ready(id);\n}\n}\n', encoding="utf-8")
+            with patch.object(layout, "ROOT", root), \
+                 patch.object(layout, "FAMILY_CONTROLS", root / "absent.tsv"):
+                self.assertEqual(layout.definitions(source), [(True, "Ready"), (False, "func_001000")])
+                self.assertEqual(layout.defined_function(source), "func_001000")
+                self.assertEqual(
+                    layout.twin_names([row("LEVEL_01.REL", source, "0x001000")],
+                                      [twin("LEVEL_01.REL", 0x1000, "GAME_IsIdle__Fi")]),
+                    {source: ("GAME_IsIdle__Fi", "src/levels/01_pokitaru/GAME_IsIdle__Fi.cc")})
+        self.assertEqual(layout.REFERENCE.findall(f"See `{source}` and {source}x."), [source])
 
     def test_original_file_folders(self) -> None:
         self.assertTrue(layout.valid_source("src/levels/shared/CORE/Breakable/X.c"))
         self.assertTrue(layout.valid_source("src/levels/01_pokitaru/X.c"))
+        self.assertTrue(layout.valid_source("src/levels/01_pokitaru/X.cc"))
+        self.assertFalse(layout.valid_source("src/levels/01_pokitaru/X.cpp"))
         self.assertFalse(layout.valid_source("src/levels/bodies/X.c"))
         self.assertFalse(layout.valid_source("src/levels/shared/CORE/x-y/X.c"))
         cited = {("LEVEL_01.REL", 0x100): "CORE/Breakable.cpp",

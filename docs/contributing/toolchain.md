@@ -53,7 +53,7 @@ tools are proprietary and stay your own.
 
    - `-g` adds debug line labels, which set the padding before `div.s` and
      `sqrt.s` ([measurements](matching-blockers-findings.md#debug-line-labels-and-floating-point-padding-22-december-2026)).
-     The level gate drops the build directory that `cc1` records with it, so a
+     The gates drop the build directory that `cc1` records with it, so a
      manual build has another object hash and the same code.
    - `-fopt-stack` belongs to `prodg2953`. It selects the stack frame and the
      register saves that most level sources of that route need.
@@ -148,6 +148,9 @@ Counts are accepted sources on 21 November 2026.
 | `prodg2953` | 79 boot sources; on 22 December 2026, 118 boot and 146 level sources | SN Systems ProDG for PlayStation 2 3.01 | your own copy |
 | `ps2eeas` (Ps2EeAs 1.8.19.316) | 50 boot and 216 level sources, the assembly baselines | SN Systems ProDG 2.0 | your own copy |
 | SN linker (`ee-ld.exe`) | the gates and the assembly baselines | SN Systems | your own copy |
+| `prodg2953cxx` | C++ (`.cc`) sources | `cc1plus.exe` of the same ProDG 3.01 package | your own copy |
+| `r5900-loop6` assembler | sources of the [common command line](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026) | the pinned chain's assembler with [`0008-rac5-gas-r5900-mfc1.patch`](../../tools/compiler/patches/0008-rac5-gas-r5900-mfc1.patch) and [`0059-rac5-gas-r5900-loop6.patch`](../../tools/compiler/patches/0059-rac5-gas-r5900-loop6.patch) | `build_gnu_ee.sh r5900-loop6` |
+| `gnu-ee-trial-stack-slots` | sources with a stack parameter and saved registers | `gnu-ee-trial` with [`0001`](../../tools/compiler/patches/0001-rac5-short-loop-six.patch) and [`0060-rac5-stack-parameter-slots.patch`](../../tools/compiler/patches/0060-rac5-stack-parameter-slots.patch) | `build_gnu_ee.sh gnu-ee-trial-stack-slots` |
 
 The division-only selector maps its compiler build path to a fixed prefix. Its GCC pin can be reproduced in different build directories with the same host toolchain.
 
@@ -163,6 +166,25 @@ selects. With the script's tools, the level C gate needs only your own SN tools
 (`Ps2EeAs`, the linker and the `cc1.exe` of ProDG 3.01); the boot gate also needs
 the exact `ee-sdk` assembler below. Writing and compiling new C needs only the pinned
 chain; say in the pull request which tools you used.
+
+## Starting the Windows tools without interop
+
+In WSL every call of an SN tool goes through Windows interop: a new Windows
+process and file access across the two systems. `--windows-runner PATH` starts
+the same pinned binaries through [wibo](https://github.com/decompals/wibo), a
+loader for Windows command-line programs, in the boot gate, the level gate and
+the preflight. The option is off by default. Measured on 22 December 2026 on one
+laptop, a small link took 0.72 s through interop and 0.01 s through wibo.
+
+The loader is pinned (`windows_runner` in
+[`config/boot/compiler_trial.json`](../../config/boot/compiler_trial.json)), and the
+pin lists the tools it may start: `cc1.exe`, `cc1plus.exe` and the driver of ProDG
+3.01, and the linker. Their outputs are identical to native Windows runs. A run with
+the pinned loader may qualify matches: every object is still compared with its
+recorded hash and every link with the retail bytes, so the loader cannot create a
+match. The gate reports record it. Ps2EeAs 1.8.19.316 always starts natively: it
+writes uninitialized memory into the unloaded `.mdebug` section, so its complete
+object depends on the host.
 
 ## Exact ee-sdk assembler
 
@@ -262,6 +284,9 @@ surrounding lines moved, so the script applies it with fuzz 3 and checks the res
 `0005` and `0006` are this project's R5900 assembler rules: short-loop
 padding to a five-word target-to-branch span, the load-to-base `nop` at a branch
 target, the `dli` form of `Ps2EeAs` and a `jal` that does not suppress the padding.
+`0059` and `0060` are this project's too: the loop, label and constant rules of the
+SN assembler, and the save slots of functions with stack parameters
+([evidence](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)).
 `sdk/bison-grammar.patch` is the one of RAC2's SDK compiler recipe: it adds the type
 tag of four mid-rule actions in `gcc/c-parse.in`, which newer bisons require, and
 changes no generated code.

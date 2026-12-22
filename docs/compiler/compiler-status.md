@@ -702,3 +702,81 @@ measured route and the complete gate.
 In use on 22 December 2026: 146 level sources at 150 placements select
 `prodg2953`, of which 83 use `-fopt-stack`, 42 use `-fopt-stack -g` and 21 use
 neither. In the boot, 118 sources select it, one of them with `-fopt-stack`.
+
+## One command line for the level code, C++ and short loops (22 December 2026)
+
+One command line of the ProDG 3.01 compilers reproduces most level code without
+any option that belongs to one file:
+
+```
+cc1plus -quiet -O2 -G0 -fopt-stack -fbyte-bool -fno-exceptions -mno-check-zero-division -g
+```
+
+`cc1` with the same options, except `-fbyte-bool` and `-fno-exceptions`, does it
+for C sources. The comparison used 1,500 random accepted level bodies of
+different shapes, each at one placement, with their accepted C (`long` in place
+of `long long`). It compares the code words with retail and masks the relocation
+fields, so it is a compiler measurement and not a link:
+
+| Assembler after `cc1` | Bodies without a differing word |
+| --- | ---: |
+| Ps2EeAs 1.8.19.316 (`ps2eeas`) | 1,301 |
+| Ps2EeAs 1.9.25.758, unmodified | 1,352 |
+| the pinned GNU `as` | 1,354 |
+| `r5900-mfc1` | 1,359 |
+| the GNU `as` with the loop rule below (`r5900-loop6`) | **1,418** |
+
+Without `-fopt-stack` the last row falls to 620, and without `-g` to 1,343. The
+other 82 bodies include library code that another compiler built, and sources
+shaped for the GNU compilers. This is strong evidence for the compiler family.
+It does not prove the exact release or the original source.
+
+**C++ sources.** The level modules still name 52 `.cpp` files
+([source_files.tsv](../../config/levels/source_files.tsv)). A one-byte `bool`,
+reference temporaries and small inline methods give code that C reproduces only
+with awkward types. The profile `prodg2953cxx` pins `cc1plus.exe` of the package
+that is already pinned as `prodg2953` (SHA-256 `78a0df90…`). A `.cc` source selects
+it, and only a `.cc` source can. Such a file defines one external function, in
+`extern "C"`, so the retail linker symbol stays the name in the source.
+`tools/c_source_policy.py` checks this in the source and in the preprocessed text.
+The gate then requires that the object holds that function at offset 0, no other
+function, and no initialized or zeroed data, static constructor, exception table or
+out-of-line copy of an inline function.
+
+**Short loops.** The assembler adds nops to a loop that is too short for the
+R5900. Counted from the branch target through the delay slot, Ps2EeAs 1.8.19.316
+adds nothing, and 1.9.6.516 and 1.9.25.758 pad to seven instructions. In the 21
+USA level modules 5,503 backward branches close a loop of exactly six
+instructions. The only shorter loops, two of five instructions in each module, are
+in `__do_global_ctors` and `__cp_pop_exception`, runtime library code that
+`sdk991111` reproduces. The retail assembler therefore padded to six.
+
+No release of Ps2EeAs with that rule is available to this project, so the rule is a
+source patch of the rebuilt GNU `as`: the route `r5900-loop6`
+([`0059-rac5-gas-r5900-loop6.patch`](../../tools/compiler/patches/0059-rac5-gas-r5900-loop6.patch)).
+The patch pads loops to six instructions and follows the SN assembler in five other
+places: a label behind a `noreorder` block still counts for the padding before `div.s`
+and `sqrt.s`, a label stays in front of added nops, the last label in front of an
+alignment moves behind it, 64-bit constants and doubles in general registers have its
+expansion, and `la` adds a 16-bit offset with one instruction. An independent private
+comparison with the SN assembler, its loops padded to six, gave the same instructions
+and relocation sites on 20,000 random accepted level sources and 1,240 boot sources.
+
+**Save slots of functions with stack parameters.** Under `-fopt-stack` the ProDG
+compiler saves the `$s` registers in eight-byte slots with `sd`. In the 104,846
+candidate bodies of the 21 USA level modules, all 632 that read a stack parameter and
+save such registers keep 16-byte slots instead: `sq`, ascending, with `$ra` by `sd` on
+top. None of the 43,566 bodies with eight-byte slots reads one. The only other shape
+with the wide frame (`LEVEL_01:0x0355E8` and its copies) never reads its ninth
+parameter, but its accepted caller passes nine arguments. No option and no form of the
+source brings this frame out of the pinned ProDG compiler (GCC 2.95.3 SN BUILD 1.36),
+so the difference is one between compiler builds.
+
+The profile `gnu-ee-trial-stack-slots` adds the rule to `compute_frame_size` of the rebuilt
+GNU compiler
+([`0060-rac5-stack-parameter-slots.patch`](../../tools/compiler/patches/0060-rac5-stack-parameter-slots.patch)):
+`gnu-ee-trial` with six-instruction loops (`0001`) and wide slots for every function
+that receives a parameter on the stack, whether it reads it or not. A source selects
+it explicitly. On 22 December 2026, the C or C++ of 26 bodies with this frame is known.
+Twenty link exactly with the profile. Of the other six, one is C++ and five differ in
+other instructions of the GNU compiler.

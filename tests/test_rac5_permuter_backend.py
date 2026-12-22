@@ -81,6 +81,11 @@ class ReferenceInputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'contradicts canonical module pin'):
             backend.target(ctx,'func_demo',source)
 
+    def test_cxx_is_refused_before_any_tool_runs(self):
+        ctx=SimpleNamespace(repo=REPO,runtime={})
+        with self.assertRaisesRegex(ValueError,'compiles C only'):
+            backend.qualify(ctx,{'profile':'prodg2953cxx','assembler':'gnu-ee-trial'})
+
     def test_unfinished_bounds_cannot_escape_the_module(self):
         route={'source':'nonmatching/example.c','profile':'pinned','as':'gnu-ee-trial',
                'placements':[{'module':'TEST.REL','offset':len(self.data)-2,'size':4}]}

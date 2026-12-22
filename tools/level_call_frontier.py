@@ -95,7 +95,8 @@ def frontier(entries: dict, calls: dict, done: set) -> list[list]:
 
 def retained_attempts() -> set[tuple[str, int]]:
     found = set()
-    for path in (ROOT / "nonmatching/levels").rglob("*.c"):
+    folder = ROOT / "nonmatching/levels"
+    for path in (*folder.rglob("*.c"), *folder.rglob("*.cc")):
         parts = path.stem.split("_")
         try:
             if parts[0] == "FRONTEND":

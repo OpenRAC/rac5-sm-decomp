@@ -7,6 +7,7 @@ import struct
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 tools_dir = Path(__file__).resolve().parents[1] / "tools"
 if __name__ == "__main__":
@@ -103,6 +104,27 @@ class RelTests(unittest.TestCase):
         self.assertEqual([item.site for item in original], [0x100, 0x120, 0x108])
         self.assertEqual([item.site for item in indexed], [0x100, 0x108, 0x120])
         self.assertEqual(indexed[0].low_site, 0x120)
+
+    def test_remembered_fixups_follow_the_contents(self) -> None:
+        data = bytearray(0x200)
+        stream = b"\x03" + struct.pack("<I", 0x100) + b"\x07" + b"\0" * 5
+        data[0x180:0x180 + len(stream)] = stream
+        module = bytes(data)
+        first = list(iter_packed_relocations(module, 0x180, 0x180))
+        self.assertEqual([item.site for item in first], [0x100, 0x104])
+        with patch("rel._decode_relocations", side_effect=AssertionError("decoded again")):
+            self.assertEqual(list(iter_packed_relocations(module, 0x180, 0x180)), first)
+            self.assertEqual(list(iter_packed_relocations(bytes(data), 0x180, 0x180)), first)
+        # Other contents, another payload end and a mutable buffer are decoded anew.
+        data[0x181:0x185] = struct.pack("<I", 0x108)
+        self.assertEqual([item.site for item in iter_packed_relocations(bytes(data), 0x180, 0x180)],
+                         [0x108, 0x10C])
+        with self.assertRaisesRegex(ValueError, "invalid packed relocation site"):
+            list(iter_packed_relocations(module, 0x180, 0x104))
+        self.assertEqual(len(list(iter_packed_relocations(data, 0x180, 0x180))), 2)
+        data[0x181:0x185] = struct.pack("<I", 0x110)
+        self.assertEqual([item.site for item in iter_packed_relocations(data, 0x180, 0x180)],
+                         [0x110, 0x114])
 
     def test_packed_fixups_reject_bad_sites_and_unpaired_hi16(self) -> None:
         data = bytearray(0x190)

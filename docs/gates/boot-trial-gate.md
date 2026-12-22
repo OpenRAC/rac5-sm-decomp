@@ -11,7 +11,7 @@ The reviewed sources are in `src/boot/`, the profile lists them explicitly in
 
 The pinned 2.9 preprocessors read a line continuation as a backslash followed
 by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
-body with a macro continuation. `.gitattributes` pins `*.c` and `*.h` to LF for
+body with a macro continuation. `.gitattributes` pins `*.c`, `*.cc` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
 The current campaign contains 1,262 compiler-produced C objects. Its verified
@@ -29,6 +29,13 @@ synchronization profile and one its loop-constants profile. Of the GNU trial
 profiles, 30 objects use the pre-patch profile, 15 `gnu-ee-trial-divpad`, two
 `gnu-ee-trial-divpad-blockmove`, five `gnu-ee-trial-debug-break` and one
 `gnu-ee-trial-leaf-multiply-shift`. Another pinned assembler handles 144 objects.
+
+A boot source can be C++: list its owner in `CXX_SOURCES`
+(`tools/boot_c_campaign.py`), name the file `<owner>.cc` and select `prodg2953cxx` in
+`config/cflags.txt`. The ProDG driver then runs `cc1plus`, and the gate applies the
+[C++ rules](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)
+of the level sources. `as=r5900-loop6` selects the GNU assembler with the loop rule
+described there. No boot source uses either on 22 December 2026.
 
 Both original and preprocessed C inputs must pass `tools/c_source_policy.py`:
 no instruction assembly, fixed registers or raw instruction words. The standalone
@@ -71,7 +78,9 @@ add `--unpinned-tools`, and the gate records each differing compiler or per-sour
 assembler instead of
 refusing it, still requires every object hash below, and reports
 `"qualifying_tools": false`. Such a run checks a change; the maintainer's run with
-the pinned tools qualifies it.
+the pinned tools qualifies it. `--windows-runner PATH` starts the ProDG 3.01 tools and
+the linker through a pinned loader instead of interop
+([details](../contributing/toolchain.md#starting-the-windows-tools-without-interop)).
 
 The command checks the patch and tool identities, copies each public C source
 to the Linux work directory, compiles **every campaign object**, and requires

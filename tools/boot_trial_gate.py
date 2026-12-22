@@ -21,6 +21,7 @@ from boot_promotion_audit import (catalogue_rows, input_fingerprint,
 from compile_boot_trial import PROFILE, add_extra_arguments, compile_objects
 from elf import inspect_elf
 import tool_pins
+import windows_runner
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "build/boot-compiled-objects"
@@ -80,6 +81,7 @@ def main() -> None:
     args = parser.parse_args()
 
     tool_pins.allow(args.unpinned_tools)
+    windows_runner.configure(args.windows_runner, json.loads(PROFILE.read_text(encoding="utf-8")))
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps({"gate": "boot_trial", "status": "incomplete",
                                   "counted_matches": 0}, indent=2) + "\n",
@@ -92,7 +94,8 @@ def main() -> None:
     run_tool("boot_dvp.py", "catalogue", str(boot))
     run_tool("boot_c_campaign.py", str(boot), "--objects-dir", str(EXPORT),
              "--assembler", str(args.assembler.resolve()),
-             "--linker", str(args.linker.resolve()))
+             "--linker", str(args.linker.resolve()), *windows_runner.arguments(),
+             *(["--unpinned-tools"] if args.unpinned_tools else []))
     linked = ROOT / "build/boot-c-campaign/boot_multi.elf"
     run_tool("boot_witness_boundaries.py", str(boot), str(linked))
     matches = accepted_matches()
@@ -128,6 +131,7 @@ def main() -> None:
         "accepted_functions": [row["symbol"] for row in matches],
         "note": "full ELF metadata was regenerated from the pinned numeric catalogue; non-code loaded data came from retail; original compiler identity and full gameplay remain unverified",
         **tool_pins.report_fields(),
+        **windows_runner.report_fields(),
     }
     if not report["raw_load_and_header_exact"] or not report["whole_elf_exact"]:
         raise ValueError("gate report does not reflect the measured complete boot")

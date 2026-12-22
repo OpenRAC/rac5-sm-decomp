@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from c_source_policy import policy_errors
+from c_source_policy import cxx_definitions, cxx_entry, policy_errors, require_source
 import compile_boot_trial as boot
 import level_c_gate as level
 
@@ -88,6 +88,47 @@ void f(void) { char brace = '}'; }
         self.assertTrue(policy_errors(
             f'void f(void) {{ __asm__ ("multu %2,%3" {operands}); __asm__ ("nop"); }}'))
         self.assertTrue(policy_errors(self.UMUL_PPMM.replace('"multu', '"nop\\n\\tmultu')))
+
+    CXX = '''/* int comment(void) { return 0; } */
+# 1 "unit.cc"
+struct Item { int count; Item() : count(0) {} bool Empty() const { return !count; } };
+enum Kind { FIRST, SECOND };
+static const int table[] = { 1, 2 };
+template <class T> inline const T &Min(const T &a, const T &b) { return a < b ? a : b; }
+extern "C" {
+extern int func_000200(int);
+static __inline__ bool Off(const Item &item) { return item.Empty(); }
+int func_000100(int value) { Item item; { if (Off(item)) return func_000200(value); } return table[0]; }
+}
+'''
+
+    def test_cxx_reader_finds_the_one_external_function(self):
+        self.assertEqual([(item.name, item.internal, item.c_linkage)
+                          for item in cxx_definitions(self.CXX)],
+                         [("Min", True, False), ("Off", True, True), ("func_000100", False, True)])
+        self.assertEqual(cxx_entry(self.CXX), "func_000100")
+        require_source(self.CXX, "a/unit.cc", "unit")
+        single = 'extern "C" __attribute__((noreturn)) void func_000100(void) { for (;;) ; }'
+        self.assertEqual(cxx_entry(single), "func_000100")
+        self.assertEqual(cxx_entry('extern "C" { int func_000100(int); }\nint func_000100(int a) { return a; }'),
+                         "func_000100")
+        self.assertEqual(cxx_entry("namespace n { static int a() { return 1; } }\n" + single),
+                         "func_000100")
+
+    def test_cxx_source_has_one_entry_with_the_retail_symbol(self):
+        for source, message in (
+            ("int func_000100(void) { return 1; }", 'needs extern "C"'),
+            ("int Item::Count() const { return count; }", 'needs extern "C"'),
+            ('extern "C" int Count(); int Item::Count() { return 1; }', 'needs extern "C"'),
+            ('extern "C" { int a(void) { return 1; } int b(void) { return 2; } }', "found a, b"),
+            ("struct Item { int Count() { return 1; } };", "found none"),
+            ('extern "C" { int a(void) { return 1; }', "unbalanced braces"),
+            ('extern "C" int a(void) { __asm__("nop"); return 1; }', "assembly"),
+        ):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, message):
+                require_source(source, "unit.cc", "unit")
+        # The rule belongs to C++ only: a C source may define local helpers without static.
+        require_source("int a(void) { return 1; } int b(void) { return a(); }", "unit.c", "unit")
 
     def test_boot_gate_rejects_preprocessed_assembly_before_cc1(self):
         with tempfile.TemporaryDirectory() as directory:

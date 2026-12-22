@@ -46,6 +46,7 @@ job_checks() {
     python3 tools/level_function_inventory.py --check
     python3 tools/level_function_names.py --check
     python3 tools/function_roles.py --check
+    python3 tools/level_function_bounds.py --check
     python3 tools/level_accepted_shapes.py --check
     say "Level boundaries and translation leads"
     local tool

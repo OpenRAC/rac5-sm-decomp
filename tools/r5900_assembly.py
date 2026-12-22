@@ -11,6 +11,8 @@ import re
 import subprocess
 from pathlib import Path
 
+import windows_runner
+
 ASSEMBLER_SHA256 = "c839dd63facabe7b76573c114056be61eaa7b3aa2329dd546930ab8f98898c76"
 LINKER_SHA256 = "80f3724a63ce3c77c8b00d075f5c49448636518700ae251e5d6a6c809bbf5f48"
 
@@ -105,7 +107,8 @@ def render_assembly(words: tuple[int, ...], start: int, *, symbol: str,
 
 
 def run_tool(command: list[str], output: Path, log: Path) -> None:
-    result = subprocess.run(command, cwd=output, capture_output=True, text=True,
+    result = subprocess.run(windows_runner.command(command), cwd=output,
+                            capture_output=True, text=True,
                             timeout=300, check=False)
     log.write_text(result.stdout + result.stderr, encoding="utf-8")
     if result.returncode:

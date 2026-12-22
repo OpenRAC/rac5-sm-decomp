@@ -24,6 +24,7 @@ ROUTE_Q = "src/boot/sceCdSyncS.c"
 ROUTE_R_DLI = "src/boot/__pack_d.c"
 ROUTE_R_FLOAT = "src/boot/sceKernelGetSystemTimeLow__Fv.c"
 SECOND = "prodg2953"
+CXX = "prodg2953cxx"
 SONY = "sdk991111"
 DIVPAD = "sdk-divpad"
 SYNC = "sdk991111sync"
@@ -31,6 +32,7 @@ SQ = "sdk991111sq"
 LEVEL_DIVPAD = "gnu-ee-trial-divpad"
 SDK_AS = "ee-sdk"
 PS2_AS = "ps2eeas"
+LOOP_AS = "r5900-loop6"
 SPAN5_AS = "span5"
 SPAN5B_AS = "span5b"
 
@@ -62,8 +64,8 @@ class CFlagsTests(unittest.TestCase):
         self.assertEqual(cflags.pinned_compilers(),
                          (cflags.DEFAULT_COMPILER, "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-affine-preheader", "gnu-ee-trial-arg-clear", "gnu-ee-trial-branch-immediates", "gnu-ee-trial-byte-branch-frame", "gnu-ee-trial-call-field-base", "gnu-ee-trial-call-range-order", "gnu-ee-trial-callback-load", "gnu-ee-trial-callback-result", "gnu-ee-trial-callback-state-order", "gnu-ee-trial-counter-order", "gnu-ee-trial-debug-break",
                           LEVEL_DIVPAD, "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
-                          "gnu-ee-trial-entry-address", "gnu-ee-trial-epilogue-store", "gnu-ee-trial-fallthrough-latch", "gnu-ee-trial-fp-join-store", "gnu-ee-trial-fp-mul-order", "gnu-ee-trial-fp-store-base", "gnu-ee-trial-indexed-bound", "gnu-ee-trial-indexed-call-result", "gnu-ee-trial-indirect-target-first", "gnu-ee-trial-latch-increment", "gnu-ee-trial-leaf-multiply-shift", "gnu-ee-trial-leaf-return-split", "gnu-ee-trial-loop-cursor-first", "gnu-ee-trial-mixed-arg-clear", "gnu-ee-trial-mode-mask-update", "gnu-ee-trial-move-order", "gnu-ee-trial-p2align", "gnu-ee-trial-predicate-return", "gnu-ee-trial-returned-slot-address", "gnu-ee-trial-saved-register-order", "gnu-ee-trial-scaled-load-address", "gnu-ee-trial-scaled-table-base", "gnu-ee-trial-shared-mask-call-join", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-static-arg-save-order", "gnu-ee-trial-static-call-status", "gnu-ee-trial-static-float-store", "gnu-ee-trial-stride-cse", "gnu-ee-trial-stride-split", "gnu-ee-trial-unsigned-cap-prologue", "gnu-ee-trial-vector-field-order",
-                          SECOND, DIVPAD, SONY, "sdk991111loopconstants", SQ, "sdk991111sumstore", SYNC))
+                          "gnu-ee-trial-entry-address", "gnu-ee-trial-epilogue-store", "gnu-ee-trial-fallthrough-latch", "gnu-ee-trial-fp-join-store", "gnu-ee-trial-fp-mul-order", "gnu-ee-trial-fp-store-base", "gnu-ee-trial-indexed-bound", "gnu-ee-trial-indexed-call-result", "gnu-ee-trial-indirect-target-first", "gnu-ee-trial-latch-increment", "gnu-ee-trial-leaf-multiply-shift", "gnu-ee-trial-leaf-return-split", "gnu-ee-trial-loop-cursor-first", "gnu-ee-trial-mixed-arg-clear", "gnu-ee-trial-mode-mask-update", "gnu-ee-trial-move-order", "gnu-ee-trial-p2align", "gnu-ee-trial-predicate-return", "gnu-ee-trial-returned-slot-address", "gnu-ee-trial-saved-register-order", "gnu-ee-trial-scaled-load-address", "gnu-ee-trial-scaled-table-base", "gnu-ee-trial-shared-mask-call-join", "gnu-ee-trial-stack-slots", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-static-arg-save-order", "gnu-ee-trial-static-call-status", "gnu-ee-trial-static-float-store", "gnu-ee-trial-stride-cse", "gnu-ee-trial-stride-split", "gnu-ee-trial-unsigned-cap-prologue", "gnu-ee-trial-vector-field-order",
+                          SECOND, CXX, DIVPAD, SONY, "sdk991111loopconstants", SQ, "sdk991111sumstore", SYNC))
         self.assertTrue(cflags.Entry(SECOND, ("-O2",)).compiler != cflags.DEFAULT_COMPILER)
         self.assertTrue(cflags.DEFAULT_ENTRY.pinned)
 
@@ -152,15 +154,50 @@ class CFlagsTests(unittest.TestCase):
                 ("nonmatching/boot/absent.c  prodg2953 -O0\n", "source file does not exist"),
                 ("src/levels/other.c  -O0\n", "not a campaign C source"),
                 ("src/levels/other.c  prodg2953 -O2\n", "not a campaign C source"),
-                ("/abs/unit.c  -O0\n", "not a repository-relative C source"),
-                ("../nonmatching/boot/unit.c  -O0\n", "not a repository-relative C source"),
-                ("nonmatching/boot/unit.cc  -O0\n", "not a repository-relative C source"),
+                ("/abs/unit.c  -O0\n", "not a repository-relative C or C\\+\\+ source"),
+                ("../nonmatching/boot/unit.c  -O0\n", "not a repository-relative C or C\\+\\+ source"),
+                ("nonmatching/boot/unit.cpp  -O0\n", "not a repository-relative C or C\\+\\+ source"),
             ):
                 with self.subTest(line=line), patch.object(cflags, "ROOT", root), \
                      patch.object(cflags, "campaign_sources", return_value=known):
                     file.write_text(line)
                     with self.assertRaisesRegex(ValueError, message):
                         cflags.load(file)
+
+    def test_language_of_the_source_and_the_compiler_agree(self) -> None:
+        self.assertEqual(cflags.cxx_compilers(), {CXX})
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "nonmatching/boot").mkdir(parents=True)
+            for name in ("unit.c", "unit.cc"):
+                (root / "nonmatching/boot" / name).write_text("int f;\n")
+            file = root / "cflags.txt"
+            with patch.object(cflags, "ROOT", root), \
+                 patch.object(cflags, "campaign_sources", return_value=frozenset(
+                     {"nonmatching/boot/unit.c", "nonmatching/boot/unit.cc"})):
+                file.write_text("nonmatching/boot/unit.cc  prodg2953cxx -O2 -fno-exceptions\n")
+                self.assertEqual(cflags.load(file)["nonmatching/boot/unit.cc"],
+                                 cflags.Entry(CXX, ("-O2", "-fno-exceptions")))
+                # A level source names its compiler in body_sources.tsv, not here.
+                file.write_text("nonmatching/boot/unit.cc  -fbyte-bool\n")
+                self.assertTrue(cflags.load(file)["nonmatching/boot/unit.cc"].pinned)
+                for line, message in (
+                    ("nonmatching/boot/unit.c  prodg2953cxx -O2\n", "does not compile C sources"),
+                    ("nonmatching/boot/unit.cc  prodg2953 -O2\n", r"does not compile C\+\+ sources"),
+                ):
+                    with self.subTest(line=line), self.assertRaisesRegex(ValueError, message):
+                        file.write_text(line)
+                        cflags.load(file)
+        cflags.require_language("a/b.cc", CXX, cflags.cxx_compilers())
+        with self.assertRaisesRegex(ValueError, r"pinned does not compile C\+\+"):
+            cflags.require_language("a/b.cc", "pinned", cflags.cxx_compilers())
+
+    def test_cxx_pin_shares_the_prodg_driver(self) -> None:
+        profile = json.loads(cflags.PROFILE.read_text(encoding="utf-8"))
+        c, cxx = (profile["extra_compilers"][name]["tools"] for name in (SECOND, CXX))
+        self.assertEqual({key: cxx[key] for key in cxx if not key.startswith("cc1")},
+                         {key: c[key] for key in c if not key.startswith("cc1")})
+        self.assertEqual(cxx["cc1"], "cc1plus.exe")
 
     def test_for_source_matches_only_listed_repository_sources(self) -> None:
         entries = {"nonmatching/boot/unit.c": cflags.Entry(SECOND, ("-O0",))}
@@ -353,7 +390,7 @@ class CFlagsTests(unittest.TestCase):
                 int(pinned["tools"]["assembler_sha256"], 16)
                 self.assertGreater(len(pinned["provenance"]), 80)
         self.assertEqual(cflags.pinned_assemblers(),
-                         (cflags.DEFAULT_ASSEMBLER, SDK_AS, PS2_AS, SPAN5_AS, SPAN5B_AS))
+                         (cflags.DEFAULT_ASSEMBLER, SDK_AS, PS2_AS, LOOP_AS, SPAN5_AS, SPAN5B_AS))
         # Ps2EeAs is one binary with one identity: the pin an entry selects must
         # be the same file the boot assembly base and the campaign linker pin.
         self.assertEqual(profile["extra_assemblers"][PS2_AS]["tools"]["assembler_sha256"],

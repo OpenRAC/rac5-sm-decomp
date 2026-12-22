@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from level_accepted_shapes import (OUTPUT, PADDING, UNBOUNDED, accepted_counts,  # noqa: E402
                                    check_summary, covering_source, map_totals,
-                                   residual_pieces, shape_unit_rows)
+                                   residual_pieces, shape_unit_rows, whole_units)
 
 
 class LevelAcceptedShapesTests(unittest.TestCase):
@@ -52,13 +52,23 @@ class LevelAcceptedShapesTests(unittest.TestCase):
         pieces, padding, unbounded = residual_pieces(
             bytes(data), static, units, [(0x60, 0x70, "src/x.c")], [(0x80, 0x98)], set())
         # A no_return entry is a candidate function, the code after a last return
-        # a fragment; accepted C is its own piece; zeros are padding; switch
-        # leftovers stay unbounded. Every byte lands in exactly one place.
+        # a fragment, also after a whole function; accepted C is its own piece;
+        # zeros are padding. Every byte lands in exactly one place.
         self.assertEqual(pieces, [(0x20, 0x18, True, ""), (0x50, 0x10, False, ""),
-                                  (0x60, 0x10, True, "src/x.c"), (0x70, 0x10, False, "")])
-        self.assertEqual((padding, unbounded), (16, 8))
+                                  (0x60, 0x10, True, "src/x.c"), (0x70, 0x10, False, ""),
+                                  (0x98, 0x08, False, "")])
+        self.assertEqual((padding, unbounded), (16, 0))
         self.assertEqual(sum(b - a for a, b in units) + sum(p[1] for p in pieces)
                          + padding + unbounded, len(data))
+
+    def test_a_whole_function_replaces_the_units_cut_at_its_labels(self) -> None:
+        # The last label's unit runs on into the code after the function.
+        units = [(0x00, 0x18), (0x40, 0x48), (0x48, 0x50), (0x50, 0x70), (0x80, 0x98)]
+        self.assertEqual(whole_units(units, [(0x40, 0x60)]),
+                         [(0x00, 0x18), (0x40, 0x60), (0x80, 0x98)])
+        self.assertEqual(whole_units(units, []), units)
+        with self.assertRaisesRegex(ValueError, "runs into the function at 0x000010"):
+            whole_units(units, [(0x10, 0x60)])
 
     def test_map_rows_count_each_shape_once_at_its_largest_multiplicity(self) -> None:
         front = "src/levels/frontend/FRONTEND_000108.c"

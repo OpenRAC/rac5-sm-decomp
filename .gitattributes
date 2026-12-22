@@ -10,6 +10,7 @@ config/levels/shape_units.tsv whitespace=-blank-at-eol
 # return and the preprocessor reports "stray '\' in program", so a body with a
 # macro continuation only compiles from an LF tree.
 *.c text eol=lf
+*.cc text eol=lf
 *.h text eol=lf
 *.patch text eol=lf
 LICENSE text eol=lf
@@ -45,3 +46,5 @@ tools/compiler/patches/0053-rac5-shared-mask-call-join.patch whitespace=-blank-a
 tools/compiler/patches/0054-rac5-indirect-target-first.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
 tools/compiler/patches/0055-rac5-unsigned-cap-prologue.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
 tools/compiler/patches/0056-rac5-resumable-debug-break.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
+tools/compiler/patches/0059-rac5-gas-r5900-loop6.patch whitespace=-blank-at-eol,-space-before-tab
+tools/compiler/patches/0060-rac5-stack-parameter-slots.patch whitespace=-blank-at-eol,-space-before-tab

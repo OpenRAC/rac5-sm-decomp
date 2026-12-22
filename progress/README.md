@@ -5,8 +5,8 @@ after the private boot and level-program gates pass. It records **1,260 accepted
 boot C functions (202,236 bytes) in the 498,900-byte boot `.text`**, **one 476-byte C
 function in `FRONTEND.REL`**, plus **two shared C functions (8 + 72 bytes)
 at twenty numbered level placements** and, counted separately, the
-**97,245 accepted level-body placements**
-(19,607,152 placement bytes carried by 77,346 sources, 17,185,756 distinct-source
+**97,144 accepted level-body placements**
+(19,611,492 placement bytes carried by 77,359 sources, 17,187,848 distinct-source
 bytes; **1,225,640 bytes in 8,140 relocation-masked shape units** when each shape
 is counted once, at its largest per-module multiplicity, like the level
 denominator). The shared pair counts as two authored functions, not forty
@@ -88,6 +88,7 @@ python tools/level_switch_bodies.py --write baserom/SCUS_976.15.iso --full-ghidr
 python tools/level_switch_bodies.py --check
 python tools/level_shape_scenario.py --write baserom/SCUS_976.15.iso
 python tools/level_shape_scenario.py --check
+python tools/level_function_bounds.py --write baserom/SCUS_976.15.iso
 python tools/level_accepted_shapes.py --write baserom/SCUS_976.15.iso
 python tools/level_accepted_shapes.py --check
 python tools/level_context_translation.py --write baserom/SCUS_976.15.iso --full-ghidra-dir build/level-functions/full-ghidra
@@ -121,6 +122,8 @@ graph. Its denominator combines the **496,140 boot `.text` code bytes** (the
 bytes**. The level map splits each of the 35,015,424 retained candidate
 interval bytes once: the candidate units of the
 [optimistic masked-shape audit](../docs/research/level-function-inventory.md#optimistic-relocation-masked-shape-scenario),
+with one unit for each of the
+[functions that the inventory cuts at their labels](../docs/research/level-function-inventory.md#functions-cut-at-their-labels),
 then, in the code they leave out, accepted C where it lies, a candidate function
 for each `no_return` interval (an entry with no return before the next entry),
 fragments for the code after a function's last return or between the selected

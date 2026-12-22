@@ -16,6 +16,7 @@ import cflags
 import compile_boot_trial as boot
 import level_c_gate as levels
 import tool_pins
+import windows_runner
 from r5900_assembly import check_tool
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,6 +129,7 @@ def parse_args() -> argparse.Namespace:
             stage.add_argument("--extra-cc1", action="append", default=[], metavar="SELECTOR=PATH")
             stage.add_argument("--extra-as", action="append", default=[], metavar="SELECTOR=PATH")
             stage.add_argument("--unpinned-tools", action="store_true")
+            windows_runner.add_argument(stage)
             stage.add_argument("--probe-sn", action="store_true", help="rebuild one recorded level object")
     return parser.parse_args()
 
@@ -152,6 +154,8 @@ def main() -> None:
     if not all((args.cpp, args.cc1, args.gnu_as, args.linker)):
         raise ValueError("tool checks need --cpp, --cc1, --as and --linker")
     tool_pins.allow(args.unpinned_tools)
+    windows_runner.configure(args.windows_runner,
+                             json.loads(boot.PROFILE.read_text(encoding="utf-8")))
     if args.target == "boot":
         check_boot(args, scratch)
     else:

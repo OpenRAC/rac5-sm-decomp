@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild accepted shared-level and frontend C at their exact SNR2 placements.
 
+Body sources are C, or C++ in ``.cc`` files that select a pinned C++ compiler.
 The two additional C sources are compiler controls only. All objects, linker
 outputs and reconstructed modules remain private under ignored build/.
 """
@@ -16,20 +17,22 @@ import struct
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from c_source_policy import require_c_source
+from c_source_policy import cxx_entry, is_cxx, require_c_source, require_source
 from import_guard import check_import_call_identity, named_import_calls
 
 import cflags
 import tool_pins
+import windows_runner
 from boot_symbols import read_boot
-from compile_boot_trial import digest, normalized_digest, require_private_output, run
+from compile_boot_trial import (digest, normalized_digest, require_private_output, run,
+                                without_build_directory)
 from disc import IsoDisc, verify_disc
 from elf import inspect_elf, read_global_functions
 from level_called_boundaries import closed_return_body
 from level_function_inventory import control_flow, relocations
 from level_exception_handlers import HandlerPlacements, qualify_handler_placement, read_handler_placements
 from level_body_link import (SOFT_DOUBLE_HELPERS, BodyLinkError, defined_functions, read_object,
-                             resolve_symbols, undefined_symbols)
+                             require_cxx_object, resolve_symbols, undefined_symbols)
 from level_function_names import NAMES as FUNCTION_NAMES, inputs_note, read_table
 from level_local_call_graph import read_call_graphs
 from level_frame_registration import (FRAME_SOURCES, FrameRegistration,
@@ -63,10 +66,13 @@ WORD = struct.Struct("<I")
 BODY_HEADER = ["module", "offset", "size", "source"]
 SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
 BODY_PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-byte-branch-frame", "gnu-ee-trial-call-field-base", "gnu-ee-trial-call-range-order", "gnu-ee-trial-callback-load", "gnu-ee-trial-divpad",
-                 "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-static-arg-save-order", "gnu-ee-trial-indirect-target-first", "gnu-ee-trial-unsigned-cap-prologue", "gnu-ee-trial-static-call-status", "gnu-ee-trial-shared-mask-call-join", "gnu-ee-trial-static-float-store", "gnu-ee-trial-stride-cse", "gnu-ee-trial-stride-split", "gnu-ee-trial-vector-field-order", "gnu-ee-trial-callback-result", "gnu-ee-trial-callback-state-order", "gnu-ee-trial-fallthrough-latch", "gnu-ee-trial-counter-order", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
+                 "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-static-arg-save-order", "gnu-ee-trial-indirect-target-first", "gnu-ee-trial-unsigned-cap-prologue", "gnu-ee-trial-static-call-status", "gnu-ee-trial-shared-mask-call-join", "gnu-ee-trial-stack-slots", "gnu-ee-trial-static-float-store", "gnu-ee-trial-stride-cse", "gnu-ee-trial-stride-split", "gnu-ee-trial-vector-field-order", "gnu-ee-trial-callback-result", "gnu-ee-trial-callback-state-order", "gnu-ee-trial-fallthrough-latch", "gnu-ee-trial-counter-order", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
                  "gnu-ee-trial-leaf-return-split", "gnu-ee-trial-mixed-arg-clear", "gnu-ee-trial-mode-mask-update", "gnu-ee-trial-move-order", "gnu-ee-trial-entry-address", "gnu-ee-trial-epilogue-store", "gnu-ee-trial-fp-join-store", "gnu-ee-trial-fp-mul-order", "gnu-ee-trial-fp-store-base", "gnu-ee-trial-indexed-bound", "gnu-ee-trial-indexed-call-result", "gnu-ee-trial-affine-preheader", "gnu-ee-trial-latch-increment", "gnu-ee-trial-loop-cursor-first", "gnu-ee-trial-arg-clear", "gnu-ee-trial-branch-immediates", "gnu-ee-trial-p2align", "gnu-ee-trial-predicate-return", "gnu-ee-trial-returned-slot-address", "gnu-ee-trial-saved-register-order", "gnu-ee-trial-scaled-load-address", "gnu-ee-trial-scaled-table-base",
-                 "prodg2953", "sdk991111", "sdk991111sumstore", "sdk991111sync")
+                 "prodg2953", "prodg2953cxx", "sdk991111", "sdk991111sumstore", "sdk991111sync")
 BODY_ASSEMBLER = "gnu-ee-trial"
+# What a C++ driver adds for the pinned preprocessor: C++ comments and operators, and
+# the macro that a header shared with C sources can test.
+CXX_CPP_FLAGS = ("-lang-c++", "-D__cplusplus")
 LOCAL_LIBCALL_FORMAT = "# format: rac5-local-libcall-v1"
 LOCAL_LIBCALL_HEADER = ["module", "source", "object_sha256", "symbol",
                         "target", "helper_size", "helper_sha256", "reloc_offsets"]
@@ -142,15 +148,6 @@ def compile_sources(profile: dict, sources: list[dict], cpp: Path, cc1: Path,
         if digest(obj) != row["object_sha256"]:
             raise ValueError(f"level C object differs from measured trial: {stem}")
         shutil.copyfile(obj, OUTPUT / obj.name)
-
-
-def without_build_directory(assembly: bytes) -> bytes:
-    """Drop the build directory that ``cc1 -g`` records, so an object has one hash on every host.
-
-    The debug line labels stay: the assembler counts from them when it pads
-    ``div.s`` and ``sqrt.s``. The removed directive emits no code.
-    """
-    return re.sub(rb'(?m)^\t?\.stabs "/[^"\n]*/",100,0,0,\$Ltext0\n', b"", assembly, count=1)
 
 
 def linked_body(row: dict, linker: Path) -> bytes:
@@ -589,13 +586,15 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
     per_source = cflags.load()
     by_source = {row["source"]: row for row in rows}
     alternates = body_object_alternates(rows, level_profile)
+    cxx_compilers = cflags.cxx_compilers(base_profile)
 
     def compile_one(item: tuple[str, dict]) -> tuple[str, tuple[Path, dict, str]]:
         source_path, row = item
         source = ROOT / source_path
         if not source.is_file():
             raise ValueError(f"level body source is missing: {source_path}")
-        require_c_source(source.read_text(encoding="utf-8"), source_path)
+        source_text = source.read_text(encoding="utf-8")
+        require_source(source_text, source_path, source_path)
         source_hash = normalized_digest(source)
         if source_path in alternates and source_hash != row["source_sha256_lf"]:
             raise ValueError(f"stale level object hash alternatives: source changed: {source_path}")
@@ -605,6 +604,7 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         cc1 = args.cc1 if profile == "pinned" else extra_cc1.get(profile)
         if cc1 is None:
             raise ValueError(f"profile {profile} needs --extra-cc1 {profile}=PATH")
+        cflags.require_language(source_path, profile, cxx_compilers)
         assembler, as_flags = select_body_assembler(
             row["as"], args.gnu_as, extra_as, level_profile)
         entry = cflags.for_source(per_source, source)
@@ -624,12 +624,14 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
             (work / name).write_bytes(contents)
         (work / source.name).write_bytes(source_bytes)
         stem = source.stem
-        run([str(args.cpp.resolve()), source.name], work, work / f"{stem}.cpp.log",
-            work / f"{stem}.i")
-        require_c_source((work / f"{stem}.i").read_text(encoding="utf-8"),
-                         f"{source_path} preprocessed input")
+        cxx = is_cxx(source_path)
+        preprocessed = work / f"{stem}.{'ii' if cxx else 'i'}"
+        run([str(args.cpp.resolve()), *(CXX_CPP_FLAGS if cxx else ()), source.name],
+            work, work / f"{stem}.cpp.log", preprocessed)
+        require_source(preprocessed.read_text(encoding="utf-8"), source_path,
+                       f"{source_path} preprocessed input")
         run([str(cc1.resolve()), *flags, *entry.flags,
-             f"{stem}.i", "-o", f"{stem}.s"],
+             preprocessed.name, "-o", f"{stem}.s"],
             work, work / f"{stem}.cc1.log")
         if "-g" in entry.flags:
             assembly = work / f"{stem}.s"
@@ -638,9 +640,14 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
              "-o", f"{stem}.o", f"{stem}.s"],
             work, work / f"{stem}.as.log")
         obj = work / f"{stem}.o"
-        if not any(value == 0 for value, _size
-                   in defined_functions(read_object(obj)).values()):
+        compiled = read_object(obj)
+        if not any(value == 0 for value, _size in defined_functions(compiled).values()):
             raise ValueError(f"level body has no global function at offset 0: {source_path}")
+        if cxx:
+            try:
+                require_cxx_object(compiled, cxx_entry(source_text))
+            except BodyLinkError as error:
+                raise ValueError(f"{source_path}: {error}") from error
         object_digest = digest(obj)
         if (object_digest != row["object_sha256"]
                 and object_digest not in alternates.get(source_path, ())
@@ -863,8 +870,12 @@ def write_bodies(rows: list[dict],
     alternative preserves its canonical pin; compilation records retain the
     actual observed hash.
     """
-    source_sha = {row["source"]: normalized_digest(ROOT / row["source"])
-                  for row in rows}
+    # A source is read once, not once per placement, and several at a time: on a
+    # Windows drive seen from WSL this step alone took ten minutes.
+    sources = sorted({row["source"] for row in rows})
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        source_sha = dict(zip(sources, pool.map(
+            lambda source: normalized_digest(ROOT / source), sources)))
     object_sha = {source: value[2] for source, value in objects.items()}
     alternates = body_object_alternates(rows, level_profile or {})
     by_source = {row["source"]: row for row in rows}
@@ -1096,6 +1107,10 @@ def main() -> None:
                              "run does not qualify a match")
     parser.add_argument("--refresh-bodies", action="store_true",
                         help="rewrite config/levels/bodies.tsv hashes after a full pass")
+    windows_runner.add_argument(parser)
+    parser.add_argument("--link-dir", type=Path,
+                        help="directory for objects, linker scripts and linked files (default: "
+                             "build/level-c-gate); a Linux directory is faster with --windows-runner")
     parser.add_argument("--jobs", type=int, default=1,
                         help="parallel body compilations and links per module (default: 1)")
     parser.add_argument("--batch-link-size", type=int, default=0,
@@ -1108,12 +1123,19 @@ def main() -> None:
     if args.unpinned_tools and args.refresh_bodies:
         parser.error("--refresh-bodies needs the pinned tools, not --unpinned-tools")
     tool_pins.allow(args.unpinned_tools)
+    if args.link_dir is not None:
+        global OUTPUT
+        OUTPUT = require_private_output(args.link_dir)
+        if OUTPUT == args.output_dir.resolve():
+            parser.error("--link-dir and --output-dir must differ")
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps({"status": "incomplete", "counted_matches": 0},
                                  indent=2) + "\n", encoding="utf-8", newline="\n")
     check_tool(args.linker, LINKER_SHA256)
     profile, sources = profile_and_sources(args.cpp, args.cc1, args.gnu_as)
     base_profile = json.loads(BASE_PROFILE.read_text(encoding="utf-8"))
+    windows_runner.configure(args.windows_runner, base_profile)
     extra_cc1 = extra_cc1_paths(args.extra_cc1)
     for selector, path in extra_cc1.items():
         entry = base_profile.get("extra_compilers", {}).get(selector)
@@ -1465,7 +1487,8 @@ def main() -> None:
                                        "FRONTEND.REL:0x2CD8:12"],
               "runtime_measured_placements": ["FRONTEND.REL", "LEVEL_01.REL"],
               "bodies": body_summary,
-              **tool_pins.report_fields()}
+              **tool_pins.report_fields(),
+              **windows_runner.report_fields()}
     REPORT.write_text(json.dumps(report, indent=2) + "\n",
                       encoding="utf-8", newline="\n")
     if args.batch_link_size:

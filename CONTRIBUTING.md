@@ -10,7 +10,7 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    [docs/build/building.md](docs/build/building.md)). The pinned USA input and the SNR2 and
    boot metadata are verified: **1,260** narrowly accepted boot placements
    (202,236 bytes), one 476-byte frontend function, two shared level
-   functions and, counted separately, 97,245 accepted level-body placements.
+   functions and, counted separately, 97,144 accepted level-body placements.
    The level compiler profiles, the complete function catalogue and
    the game-wide progress build remain open.
 2. **Choose a scope.** Check the open issues and pull requests, and keep one
@@ -65,6 +65,11 @@ progress from symbol names.
   label for a retail ELF symbol (including C++ names); this names a symbol and
   does not emit instructions. The repository and boot compiler gates enforce
   this distinction, including a check of the preprocessed boot input.
+- **C++ where it is natural.** A `.cc` source selects the pinned C++ compiler
+  (`prodg2953cxx`), follows the rules above and defines one external function in
+  `extern "C"`. Inline functions, templates and class members may serve it, but the
+  object may hold nothing else that is loaded
+  ([rules](docs/compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)).
 - **A function is matched only when the complete retail program bytes
   reproduce at every applicable placement.** The boot-only scope and its
   remaining caveats are documented in

@@ -16,6 +16,7 @@ import json
 import struct
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Iterator
 
@@ -69,7 +70,22 @@ def iter_packed_relocations(data: bytes, start: int, payload_end: int) -> Iterat
     site delta from each byte. A zero delta is followed by a 32-bit absolute
     file offset; an offset of zero ends the stream. HI16 sites look ahead for
     a later LO16 site but do not consume it from the main stream.
+
+    The level gate asks for the same module once per body, so the fixups of the last
+    modules stay in memory. Only immutable ``bytes`` are remembered.
     """
+    if type(data) is bytes:
+        yield from _remembered_relocations(data, start, payload_end)
+    else:
+        yield from _decode_relocations(data, start, payload_end)
+
+
+@lru_cache(maxsize=4)
+def _remembered_relocations(data: bytes, start: int, payload_end: int) -> tuple[PackedRelocation, ...]:
+    return tuple(_decode_relocations(data, start, payload_end))
+
+
+def _decode_relocations(data: bytes, start: int, payload_end: int) -> Iterator[PackedRelocation]:
     if start == 0:
         return
     if not 0 < start < len(data):

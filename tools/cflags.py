@@ -2,7 +2,7 @@
 """Per-source compiler, assembler and cc1 flags measured against the retail boot.
 
 ``config/cflags.txt`` holds one entry per line: the repository-relative path of
-a campaign C source, optional selectors, then the flags measured for that file.
+a campaign C or C++ source, optional selectors, then the flags measured for that file.
 A source without an entry compiles with the profile's global flags and its own
 chain, so its pinned object stays valid without requalification.
 
@@ -16,6 +16,9 @@ how that file was built. An entry must name an existing C source of a repository
 compiler campaign and must carry either a flag or an assembler selector, so a
 mistyped path, an unknown selector, a duplicate or a flag on a file no gate
 compiles fails instead of being ignored silently.
+
+A pinned compiler states its language when it is not C. A ``.cc`` source needs a
+C++ compiler and a ``.c`` source a C compiler, so the two cannot be crossed.
 """
 
 from __future__ import annotations
@@ -24,6 +27,8 @@ import csv
 import json
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
+
+from c_source_policy import SOURCE_SUFFIXES, is_cxx
 
 ROOT = Path(__file__).resolve().parent.parent
 CFLAGS = ROOT / "config/cflags.txt"
@@ -80,7 +85,7 @@ def campaign_sources() -> frozenset[str]:
         base = ROOT / folder
         if base.is_dir():
             names.update(path.relative_to(ROOT).as_posix()
-                         for path in base.glob("*.c"))
+                         for suffix in SOURCE_SUFFIXES for path in base.glob("*" + suffix))
     return frozenset(names)
 
 
@@ -88,6 +93,20 @@ def pinned_compilers() -> tuple[str, ...]:
     """Every compiler selector a line may name: the profile chain and its extras."""
     profile = json.loads(PROFILE.read_text(encoding="utf-8"))
     return (DEFAULT_COMPILER, *sorted(profile.get("extra_compilers", {})))
+
+
+def cxx_compilers(profile: dict | None = None) -> frozenset[str]:
+    """Compiler selectors whose pin says that they compile C++."""
+    profile = profile or json.loads(PROFILE.read_text(encoding="utf-8"))
+    return frozenset(name for name, pin in profile.get("extra_compilers", {}).items()
+                     if pin.get("language", "c") == "c++")
+
+
+def require_language(source: str | Path, compiler: str, cxx: frozenset[str]) -> None:
+    """Refuse a C++ source on a C compiler, and a C source on a C++ compiler."""
+    if is_cxx(source) != (compiler in cxx):
+        raise ValueError(f"{Path(source).name}: compiler {compiler} does not compile "
+                         f"{'C++' if is_cxx(source) else 'C'} sources")
 
 
 def pinned_assemblers() -> tuple[str, ...]:
@@ -101,6 +120,7 @@ def load(path: Path = CFLAGS) -> dict[str, Entry]:
     known = campaign_sources()
     selectors = pinned_compilers()
     assemblers = pinned_assemblers()
+    cxx = cxx_compilers()
     entries: dict[str, Entry] = {}
     problems: list[str] = []
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -114,8 +134,8 @@ def load(path: Path = CFLAGS) -> dict[str, Entry]:
             continue
         if (PurePosixPath(name).is_absolute() or Path(name).is_absolute()
                 or ".." in PurePosixPath(name).parts
-                or not name.endswith(".c")):
-            problems.append(f"line {number}: {name}: not a repository-relative C source")
+                or not name.endswith(SOURCE_SUFFIXES)):
+            problems.append(f"line {number}: {name}: not a repository-relative C or C++ source")
             continue
         if not (ROOT / name).is_file():
             problems.append(f"line {number}: {name}: source file does not exist")
@@ -149,6 +169,10 @@ def load(path: Path = CFLAGS) -> dict[str, Entry]:
                 compiler = token
             if problem:
                 break
+        # A level entry names no compiler: config/levels/body_sources.tsv does.
+        if not problem and compiler != DEFAULT_COMPILER and is_cxx(name) != (compiler in cxx):
+            problem = (f"compiler {compiler} does not compile "
+                       f"{'C++' if is_cxx(name) else 'C'} sources")
         if problem:
             problems.append(f"line {number}: {name}: {problem}")
             continue

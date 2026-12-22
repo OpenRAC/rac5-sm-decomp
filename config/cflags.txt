@@ -16,6 +16,8 @@
 # compiler selectors, both in config/boot/compiler_trial.json: "prodg2953" is
 # SN ProDG 3.01 ee-gcc2953 (GCC 2.95.3) and "sdk991111" is the Sony EE SDK
 # compiler 2.9-ee-991111-01.
+# "prodg2953cxx" is the C++ compiler of the same SN package. It takes .cc sources
+# and only those; a .cc level source names no compiler here either.
 # "as=NAME" names an assembler from the profile's "extra_assemblers". An entry
 # may select one with no flag at all, since moving the object to another
 # assembler is then the whole content of the line.
@@ -895,11 +897,6 @@ src/levels/24_treehouse/LEVEL_24_0E1C88.c  -mno-check-zero-division
 src/levels/24_treehouse/LEVEL_24_162028.c  -fno-gcse
 src/levels/24_treehouse/LEVEL_24_178050.c  -fno-gcse
 src/levels/24_treehouse/LEVEL_24_19AF08.c  -fno-gcse
-src/levels/shared/LEVEL_01_1338D4.c  -malign-functions=2
-src/levels/shared/LEVEL_01_1338DC.c  -malign-functions=2
-src/levels/shared/LEVEL_01_1338E4.c  -malign-functions=2
-src/levels/shared/LEVEL_01_1338EC.c  -malign-functions=2
-src/levels/shared/LEVEL_01_1338F4.c  -malign-functions=2
 src/levels/07_dreamtime/LEVEL_07_1FE2F0.c  -fno-expensive-optimizations
 # Boot bodies of at most 200 bytes accepted on 14 November 2026. Each route is the
 # measured one: the pinned chain does not reproduce these bodies (their pinned
@@ -1320,8 +1317,6 @@ src/levels/24_treehouse/LEVEL_24_131230.c  -fno-gcse
 src/levels/05_medical_outpost/LEVEL_05_17DF88.c  -fno-gcse
 src/boot/VEC_MakeMatFromYawPitchRoll__FP4VEC3N20fff.c    gnu-ee-trial -O2 -G0
 src/levels/shared/FRONTEND_0055B0.c  -malign-functions=2
-src/levels/shared/FRONTEND_011ED0.c  -fno-delayed-branch
-src/levels/shared/FRONTEND_02129C.c  -malign-functions=2
 src/levels/shared/LEVEL_01_03C0E8.c  -malign-functions=2
 src/levels/shared/LEVEL_01_16F100.c  -fno-sched-interblock
 src/levels/02_ryllus/LEVEL_02_171C18.c  -fno-schedule-insns

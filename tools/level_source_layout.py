@@ -56,6 +56,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import level_function_names  # noqa: E402
+from c_source_policy import cxx_definitions, is_cxx  # noqa: E402
 from level_names import LEVEL_NAMES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,9 +71,9 @@ TABLES = ("config/levels/bodies.tsv", "config/levels/body_sources.tsv",
           "config/levels/compiler_trial.json", "config/cflags.txt")
 DOCUMENT_TREES = ("config", "docs", "progress", "src")
 SHARED = "shared"
-REFERENCE = re.compile(r"src/levels/(?:[A-Za-z0-9_]+/)+[A-Za-z0-9_]+\.c(?![A-Za-z0-9_])")
+REFERENCE = re.compile(r"src/levels/(?:[A-Za-z0-9_]+/)+[A-Za-z0-9_]+\.cc?(?![A-Za-z0-9_])")
 SOURCE_PATH = re.compile(r"src/levels/(?P<home>[A-Za-z0-9_]+)/(?:[A-Za-z0-9_]+/)*"
-                         r"[A-Za-z0-9_]+\.c")
+                         r"[A-Za-z0-9_]+\.cc?")
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 PINNED_INCLUDE = re.compile(
@@ -108,7 +109,7 @@ def home(modules) -> str:
 
 
 def valid_source(source: str) -> bool:
-    """A level body source path: src/levels/<directory>/[<folders>/]<name>.c."""
+    """A level body source path: src/levels/<directory>/[<folders>/]<name>.c or .cc."""
     match = SOURCE_PATH.fullmatch(source)
     return match is not None and match.group("home") in SOURCE_DIRS
 
@@ -199,9 +200,13 @@ def definitions(source: str) -> list[tuple[bool, str]]:
     """(is static, name) of each function a level body source defines, in order.
 
     Scans the top-level braces; a brace that follows `name(parameters)` opens a
-    definition.
+    definition.  In a C++ source, an inline function or a template counts as
+    static, because it leaves no code of its own (c_source_policy.py).
     """
-    text = COMMENT.sub(" ", (ROOT / source).read_text(encoding="utf-8"))
+    text = (ROOT / source).read_text(encoding="utf-8")
+    if is_cxx(source):
+        return [(item.internal, item.name) for item in cxx_definitions(text)]
+    text = COMMENT.sub(" ", text)
     found: list[tuple[bool, str]] = []
     depth = 0
     for brace in re.finditer(r"[{}]", text):
@@ -273,7 +278,9 @@ def twin_names(rows, names: list[dict[str, str]]) -> dict[str, tuple[str, str]]:
         modules = placed[source]
         tag = (next(iter(modules)).removesuffix(".REL") if len(modules) == 1
                else tags.get(source.split("/")[2], SHARED))
-        wanted[source] = f"{symbol}.c" if counts[symbol] == 1 else f"{symbol}_{tag}.c"
+        suffix = Path(source).suffix
+        wanted[source] = (f"{symbol}{suffix}" if counts[symbol] == 1
+                          else f"{symbol}_{tag}{suffix}")
     repeats = Counter(wanted.values())
     current = Counter(row["source"].replace("\\", "/").rsplit("/", 1)[-1]
                       for row in {row["source"]: row for row in rows}.values())
@@ -351,10 +358,14 @@ def refresh_family_logic(renamed: set[str]) -> int:
 
 
 def repeated_names(rows) -> list[str]:
-    """File names carried by more than one source (the gates compile sources by name)."""
-    names = Counter(source.rsplit("/", 1)[-1]
-                    for source in {row["source"].replace("\\", "/") for row in rows})
-    return sorted(name for name, count in names.items() if count > 1)
+    """File names carried by more than one source (the gates name objects after them).
+
+    ``X.c`` and ``X.cc`` repeat one name: both would build the object ``X.o``.
+    """
+    names = [source.rsplit("/", 1)[-1]
+             for source in {row["source"].replace("\\", "/") for row in rows}]
+    stems = Counter(Path(name).stem for name in names)
+    return sorted({name for name in names if stems[Path(name).stem] > 1})
 
 
 def documents() -> list[Path]:
@@ -447,7 +458,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     invalid = sorted({row["source"] for row in rows if not valid_source(row["source"])})
     if invalid:
-        print("source names outside src/levels/<directory>/[<folders>/]<name>.c: "
+        print("source names outside src/levels/<directory>/[<folders>/]<name>.c or .cc: "
               + ", ".join(invalid[:20]))
         return 1
     sources = {row["source"] for row in rows}

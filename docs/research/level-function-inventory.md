@@ -429,6 +429,43 @@ placement-byte savings before data and callgraph checks. Their private
 worklist is pinned by [`switch_body_summary.json`](../../config/levels/switch_body_summary.json).
 This is function-ownership evidence, not a counted C match.
 
+### Functions cut at their labels
+
+[`level_function_bounds.py`](../../tools/level_function_bounds.py) measures the
+same defect from the pinned modules alone, without Ghidra, and records the
+result in
+[`function_bounds.tsv`](../../config/levels/function_bounds.tsv). The inventory
+starts a candidate at every relocated code pointer. The entries of a jump
+table and the handler addresses of an exception table are such pointers, so a
+function with a `switch` or a handler is cut at its first label. Its last piece
+ends with the epilogue of the whole function and looks like a small function
+that restores registers it never saved.
+
+The tool separates labels from entries. A computed jump names its table with a
+HI16/LO16 pair, and the `sltiu` before it gives the number of cases. The
+unwind records name the exception tables. Every other pointer, relocated
+`jal`, export, unwind start or code address starts a function. The code reached
+from that entry, through the jump tables, gives the end.
+
+At the 22 December 2026 snapshot the table lists **1,854 functions**
+(2,735,336 bytes) in the 21 USA modules. **19,565 candidate starts** are labels
+inside them. 1,716 functions have at least one jump table; 124 have only
+exception handlers; the other 14 have no interior candidate, but code after the
+last return of their interval. The table contains the 1,117 contiguous switch
+bodies above, with the same ranges. Two checks run before the table is
+written: every interior candidate is a label of the function's own tables, and
+no branch, jump or call from other code enters the function after its start.
+
+`--check` needs no disc. It also refuses accepted C that covers only part of a
+listed function. Seven sources of an earlier snapshot did: six matched the
+pieces of the function at `FRONTEND.REL` `0x021240`, one the last piece of the
+function at `0x011E30`. The whole function replaces the pieces of the first;
+the second is open again.
+
+The inventory itself keeps its candidates, and the shape scenario below keeps
+its units: both are pinned inputs of later audits. The progress map uses the
+whole functions.
+
 ## Optimistic relocation-masked shape scenario
 
 The separate [`level_shape_scenario.py`](../../tools/level_shape_scenario.py)

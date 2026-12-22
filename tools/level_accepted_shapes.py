@@ -14,13 +14,14 @@ function catalogue.
 
 The same pass writes config/levels/shape_units.tsv, the public map behind the
 progress report. It splits every retained candidate interval byte into pieces:
-the candidate units of the shape scenario, then the code they leave out. In that
-code, accepted C becomes its own piece; trailing zero words are alignment
+the candidate units of the shape scenario, then the code they leave out. Each
+function of config/levels/function_bounds.tsv is one unit; it replaces the
+pieces that its switch labels or exception handlers cut it into. In the
+remaining code, accepted C becomes its own piece; trailing zero words are alignment
 padding; the rest of a no_return interval (an entry with no return before the
 next entry) is a candidate function, and the code after a function's last return
 or between the selected segments of a split interval is a fragment of the
-function before it. Code left in reviewed switch ranges stays unbounded. Each
-row is one relocation-masked shape of these pieces at its largest per-module
+function before it. Each row is one relocation-masked shape of these pieces at its largest per-module
 multiplicity, and the part of it that accepted C covers (a candidate unit counts
 as matched when one accepted placement of its own module covers all of its
 bytes; accepted C never covers part of a unit) at the largest covered
@@ -49,6 +50,7 @@ from level_ghidra_crosscheck import rows
 from level_source_layout import MODULE_DIRS, SHARED, SOURCE_DIRS
 from zero_padding import trailing_zero_padding
 import level_class_callbacks
+import level_function_bounds
 import level_function_names
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,6 +127,25 @@ def accepted_spans() -> dict[str, list[tuple[int, int, str]]]:
     return spans
 
 
+def whole_units(units: list[tuple[int, int]], bounds: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Replace the units that start inside a bounded function by the function itself.
+
+    The unit of a function's last label can run on into the code after the
+    function; that code returns to the residual pieces.
+    """
+    starts = [start for start, _end in bounds]
+    kept = []
+    for left, right in units:
+        index = bisect.bisect_right(starts, left)
+        if index and left < bounds[index - 1][1]:
+            continue
+        if index < len(bounds) and starts[index] < right:
+            raise ValueError(f"candidate unit 0x{left:06X} runs into the function "
+                             f"at 0x{starts[index]:06X}")
+        kept.append((left, right))
+    return sorted(kept + bounds)
+
+
 def covering_source(spans: dict[str, list[tuple[int, int, str]]], starts: dict[str, list[int]],
                     module: str, offset: int, size: int) -> str | None:
     """The accepted source covering all of [offset, offset + size), if any.
@@ -180,31 +201,30 @@ def carve(start: int, end: int, accepted: list[tuple[int, int, str]]) -> list[tu
 
 
 def residual_pieces(data: bytes, static: list[dict[str, str]], units: list[tuple[int, int]],
-                    accepted: list[tuple[int, int, str]], switches: list[tuple[int, int]],
+                    accepted: list[tuple[int, int, str]], functions: list[tuple[int, int]],
                     split_parents: set[int]) -> tuple[list[tuple[int, int, bool, str]], int, int]:
     """Split one module's code outside candidate units into candidate pieces.
 
     static: the module's candidate intervals (start, limit, status); units: the
-    sorted candidate unit spans; accepted: the sorted accepted C spans; switches:
-    the reviewed switch ranges; split_parents: starts of split parent intervals.
+    sorted candidate unit spans; accepted: the sorted accepted C spans; functions:
+    the functions of function_bounds.tsv; split_parents: starts of split parent intervals.
     Accepted C outside candidate units becomes its own piece. Elsewhere trailing
     zero words are alignment padding (the delay slot of a final branch or jump
     stays code), and the code before them becomes a piece:
     a candidate function when it starts at a no_return interval (an entry without
     a return before the next entry), otherwise a fragment of the function before
     it (code after its last return, or the parts of a split interval between its
-    selected segments). Code left in reviewed switch ranges stays unbounded.
+    selected segments). An interval that starts inside a bounded function holds
+    only code after that function, also a fragment.
     Returns (pieces as (offset, size, is_function, source), padding, unbounded).
     """
-    switch_starts = [left for left, _right in switches]
+    function_starts = [left for left, _right in functions]
     pieces: list[tuple[int, int, bool, str]] = []
     padding = unbounded = 0
     for row in static:
         start, limit = int(row["start"], 16), int(row["limit"], 16)
-        position = bisect.bisect_right(switch_starts, start) - 1
-        if position >= 0 and start < switches[position][1]:
-            kind = "switch"
-        elif start in split_parents:
+        position = bisect.bisect_right(function_starts, start) - 1
+        if (position >= 0 and start < functions[position][1]) or start in split_parents:
             kind = "fragment"
         elif row["status"] == "no_return":
             kind = "entry"
@@ -222,7 +242,7 @@ def residual_pieces(data: bytes, static: list[dict[str, str]], units: list[tuple
                 padding += part_right - end
                 if end == part_left:
                     continue
-                if kind in ("switch", "padding"):
+                if kind == "padding":
                     unbounded += end - part_left
                 else:
                     pieces.append((part_left, end - part_left,
@@ -387,22 +407,21 @@ def measure(image: Path) -> tuple[dict[str, object], str, str]:
     units = [(module, size, raw, masked) for module, _offset, size, raw, masked in records]
     unit_keys = {(size, masked) for _module, size, _raw, masked in units}
     unit_spans: dict[str, list[tuple[int, int]]] = defaultdict(list)
-    for module, offset, size, _raw, _masked in records:
+    unit_shapes: dict[tuple[str, int, int], str] = {}
+    for module, offset, size, _raw, masked in records:
         unit_spans[module].append((offset, offset + size))
+        unit_shapes[module, offset, offset + size] = masked
     spans = accepted_spans()
     starts = {module: [start for start, _end, _source in items] for module, items in spans.items()}
     work = level_shape_scenario.WORK
-    switches: dict[str, list[tuple[int, int]]] = defaultdict(list)
-    for row in rows(work / "switch_body_review.tsv"):
-        switches[row["module"]].append((int(row["start"], 16), int(row["end"], 16)))
+    bounds = {module: [(item.start, item.end) for item in items]
+              for module, items in level_function_bounds.check()[0].items()}
     split_parents: dict[str, set[int]] = defaultdict(set)
     for row in rows(work / "split_boundary_review.tsv"):
         split_parents[row["module"]].add(int(row["parent_start"], 16))
-    map_placements: list[tuple[str, int, int, str, bool, str]] = [
-        (module, offset, size, masked, True,
-         covering_source(spans, starts, module, offset, size) or "")
-        for module, offset, size, _raw, masked in records]
+    map_placements: list[tuple[str, int, int, str, bool, str]] = []
     extras: dict[str, tuple[int, int]] = {}
+    replaced = 0
     keys: list[tuple[str, int, str]] = []
     with IsoDisc(image) as disc:
         verify_disc(disc, target)
@@ -419,15 +438,22 @@ def measure(image: Path) -> tuple[dict[str, object], str, str]:
                     raise ValueError(f"{module} accepted placement escapes candidate code")
                 masked, _count = masked_body(data[offset:offset + size], offset, indexed, sites)
                 keys.append((module, size, masked))
+            whole = whole_units(sorted(unit_spans[module]), bounds.get(module, []))
+            replaced += len(set(unit_spans[module]) - set(whole))
+            for left, right in whole:
+                masked = (unit_shapes.get((module, left, right))
+                          or masked_body(data[left:right], left, indexed, sites)[0])
+                map_placements.append((module, left, right - left, masked, True, covering_source(
+                    spans, starts, module, left, right - left) or ""))
             pieces, padding, unbounded = residual_pieces(
-                data, rows(work / f"{module}.tsv"), sorted(unit_spans[module]),
-                spans.get(module, []), sorted(switches[module]), split_parents[module])
+                data, rows(work / f"{module}.tsv"), whole, spans.get(module, []),
+                bounds.get(module, []), split_parents[module])
             for offset, size, is_function, source in pieces:
                 masked, _count = masked_body(data[offset:offset + size], offset, indexed, sites)
                 map_placements.append((module, offset, size, masked, is_function, source))
             extras[module] = (padding, unbounded)
             pieces_bytes = sum(size for _offset, size, _function, _source in pieces)
-            if (sum(right - left for left, right in unit_spans[module]) + pieces_bytes
+            if (sum(right - left for left, right in whole) + pieces_bytes
                     + padding + unbounded != int(code[module]["interval_bytes"])):
                 raise ValueError(f"{module}: candidate pieces do not partition its code")
     counts = accepted_counts(keys)
@@ -459,7 +485,9 @@ def measure(image: Path) -> tuple[dict[str, object], str, str]:
         **counts,
         "accepted_shapes_outside_candidate_units": len(outside),
         "accepted_shape_bytes_outside_candidate_units": sum(size for size, _hash in outside),
+        "candidate_units_inside_whole_functions": replaced,
         "shape_units_sha256": units_hash,
+        "function_bounds_sha256": digest(level_function_bounds.TABLE),
         "function_names_sha256": digest(level_function_names.NAMES),
         "source_files_sha256": digest(level_function_names.FILES),
         "map_raw_bytes": retained_bytes,
@@ -512,6 +540,7 @@ def check_summary(summary: dict[str, object]) -> None:
 def check_units(summary: dict[str, object], shape: dict[str, object]) -> None:
     """The committed map table belongs to this summary and closes on the denominator."""
     if (digest(UNITS) != summary.get("shape_units_sha256")
+            or digest(level_function_bounds.TABLE) != summary.get("function_bounds_sha256")
             or digest(level_function_names.NAMES) != summary.get("function_names_sha256")
             or digest(level_function_names.FILES) != summary.get("source_files_sha256")):
         raise ValueError("shape unit table is stale")
@@ -543,7 +572,8 @@ def check_units(summary: dict[str, object], shape: dict[str, object]) -> None:
             or summary["map_raw_bytes"] != shape["retained_candidate_interval_bytes"]
             or not (summary["candidate_masked_max_per_module_bytes"] <= summary["map_bytes"]
                     <= shape["masked_max_per_module_scenario_bytes"])
-            or summary["map_functions"] < summary["candidate_masked_max_per_module_units"]
+            or summary["map_functions"] + summary["candidate_units_inside_whole_functions"]
+            < summary["candidate_masked_max_per_module_units"]
             or len(set(names)) != len(names)
             or any(wrong(row) for row in table)):
         raise ValueError("shape unit table does not close on the level denominator")

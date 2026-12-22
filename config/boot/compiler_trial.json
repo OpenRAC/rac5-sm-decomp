@@ -1310,6 +1310,29 @@
         "as": []
       }
     },
+    "prodg2953cxx": {
+      "id": "rac5-boot-sn-prodg-3.01-cc1plus-2.95.3",
+      "provenance": "SN Systems 'ProDG for PlayStation 2' 3.01, the package already pinned as prodg2953: the same driver and preprocessor with its C++ compiler cc1plus.exe (GCC 2.95.3 SN BUILD 1.36), which the driver selects for a .cc source. Pinned per source, never rebuilt here and never committed.",
+      "status": "measured per source; C++ sources only",
+      "host": "windows",
+      "stage": "build/boot-prodg-stage",
+      "tools": {
+        "driver": "ee-gcc2953.exe",
+        "driver_sha256": "522d28f9d74ddfce89568437156c8ee323c806de525d99907f698050dee8d81e",
+        "libexec": "../lib/gcc-lib/ee/2.95.3",
+        "cpp": "cpp.exe",
+        "cpp_sha256": "b9c50aa66f9cf5dbd80b2affe9874ec7674b7328965c629476f6ad7c77943154",
+        "cc1": "cc1plus.exe",
+        "cc1_sha256": "78a0df900a396098986cbc97a8d3eab6dbbc587a343d4dbd22929a4112c003fb"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      },
+      "language": "c++"
+    },
     "sdk991111": {
       "id": "rac5-boot-sony-ee-gcc-2.9-ee-991111-01",
       "provenance": "Sony EE-GCC 2.9-ee-991111-01, the EE compiler of the PlayStation 2 SDK, rebuilt unmodified from the public snapshot github.com/SSXModding/ps2-ee-toolchain at b595ded by RAC2's tools/compiler/sdk/build.py (32-bit host build; its bison-grammar patch only lets an old grammar parse under a modern bison and changes no generated code). The driver reports 2.9-ee-991111. tools/compiler/build_gnu_ee.sh sdk991111 rebuilds it from the same snapshot and recipe (patches/sdk/bison-grammar.patch is that recipe's patch). Pinned per source and never committed.",
@@ -2700,6 +2723,31 @@
         ],
         "as": []
       }
+    },
+    "gnu-ee-trial-stack-slots": {
+      "id": "rac5-level-stack-parameter-slots",
+      "provenance": "gnu-ee-trial with 0001-rac5-short-loop-six.patch and 0060-rac5-stack-parameter-slots.patch (tools/compiler/build_gnu_ee.sh gnu-ee-trial-stack-slots). A function that receives a parameter on the stack keeps 16-byte save slots for $s0 to $fp. All 632 USA level bodies that read a stack parameter and save such registers have that frame, and none with eight-byte slots reads one. Its compiler path is mapped to a fixed prefix.",
+      "status": "measured per source; opt-in for level bodies",
+      "host": "linux",
+      "patch": {
+        "path": "tools/compiler/patches/0060-rac5-stack-parameter-slots.patch",
+        "sha256_lf": "82d7aac94fbe6ed630e0e02dfa90a1db48eb5798c155425e357946064f2e7ca3"
+      },
+      "tools": {
+        "driver": "xgcc",
+        "driver_sha256": "4c8149cc96021253ac9863d670ada372e29f71af80ae91934c195cc4c6a3b2d6",
+        "libexec": ".",
+        "cpp": "cpp",
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1": "cc1",
+        "cc1_sha256": "5f32f8c6b75c9bf1966967b928e6590d81f4013ba906f12213ad059a9904d9c0"
+      },
+      "flags": {
+        "driver": [
+          "-S"
+        ],
+        "as": []
+      }
     }
   },
   "extra_assemblers": {
@@ -2759,6 +2807,19 @@
         "as": [
           "-G0"
         ]
+      }
+    },
+    "r5900-loop6": {
+      "id": "rac5-boot-gnu-ee-r5900-loop6-20261222",
+      "provenance": "GNU EE assembler built from the public archive with 0000-rac5-pinned-base.patch, 0008-rac5-gas-r5900-mfc1.patch and 0059-rac5-gas-r5900-loop6.patch (tools/compiler/build_gnu_ee.sh r5900-loop6). The last patch pads a loop to six instructions, the minimum in the game code of the 21 USA level modules, and follows the SN assembler in the padding behind a label, the place of labels next to nops and alignments, 64-bit constants, and la with a base register.",
+      "status": "measured per source; boot-only",
+      "host": "linux",
+      "tools": {
+        "assembler": "as",
+        "assembler_sha256": "b60db9cc75e70e6f57039c2ec76df009cce074e746f4ff91628c06e8339a000b"
+      },
+      "flags": {
+        "as": []
       }
     }
   },
@@ -2920,5 +2981,16 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1262
+  "expected_objects": 1262,
+  "windows_runner": {
+    "id": "wibo-1.0.0-beta.1",
+    "provenance": "wibo, a loader for Windows command-line programs on Linux. Optional: --windows-runner starts the listed tools through it instead of WSL interop. Their outputs are byte-identical to native Windows runs (22 December 2026), and every object and link is checked against its pinned hash as before. Ps2EeAs 1.8.19.316 stays native: it writes uninitialized memory into .mdebug.",
+    "sha256": "b230e9024070130fe847450e1328793a3419364ac6001916d72222a8957924d9",
+    "tools": {
+      "cc1.exe": "0393bcd31f91a6b9f0255db97f1cc99eba78ee8fc003e9a04dfabed1ae1d522e",
+      "cc1plus.exe": "78a0df900a396098986cbc97a8d3eab6dbbc587a343d4dbd22929a4112c003fb",
+      "ee-gcc2953.exe": "522d28f9d74ddfce89568437156c8ee323c806de525d99907f698050dee8d81e",
+      "ee-ld.exe": "80f3724a63ce3c77c8b00d075f5c49448636518700ae251e5d6a6c809bbf5f48"
+    }
+  }
 }

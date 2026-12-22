@@ -22,7 +22,9 @@ from elf import inspect_elf
 from level_body_link import defined_functions, read_object
 from r5900_assembly import (ASSEMBLER_SHA256, LINKER_SHA256, check_tool,
                             render_assembly, run_tool)
-from c_source_policy import require_c_source
+from c_source_policy import CXX_SUFFIX, SOURCE_SUFFIXES, require_source
+import tool_pins
+import windows_runner
 from exception_handlers import DEFAULT_UNEXPECTED, HANDLERS, verify_handler_object
 
 OUTPUT = ROOT / "build/boot-c-campaign"
@@ -1297,6 +1299,11 @@ ACCEPTED_SOURCES = frozenset({
 })
 
 
+# Owners whose source is C++: its file ends in .cc and config/cflags.txt selects
+# a C++ compiler for it. Every other owner has a C source.
+CXX_SOURCES: frozenset[str] = frozenset()
+
+
 def artifact_stem(name: str) -> str:
     """Keep the EE kernel wrapper and libc exit portable on case-folding filesystems."""
     return "kernel_exit" if name == "Exit" else name
@@ -1323,7 +1330,7 @@ def source_path(name: str) -> Path:
         if name in level_sources:
             return ROOT / level_sources[name]
     folder = "src/boot" if name in ACCEPTED_SOURCES else "nonmatching/boot"
-    return ROOT / folder / f"{artifact_stem(name)}.c"
+    return ROOT / folder / f"{artifact_stem(name)}{CXX_SUFFIX if name in CXX_SOURCES else '.c'}"
 
 
 def accepted_replacements() -> tuple[Replacement, ...]:
@@ -1335,7 +1342,8 @@ def accepted_replacements() -> tuple[Replacement, ...]:
     for item in owners:
         if not source_path(item.name).is_file():
             raise ValueError(f"accepted boot source is missing: {item.name}")
-        if (ROOT / "nonmatching/boot" / f"{artifact_stem(item.name)}.c").exists():
+        if any((ROOT / "nonmatching/boot" / f"{artifact_stem(item.name)}{suffix}").exists()
+               for suffix in SOURCE_SUFFIXES):
             raise ValueError(
                 f"accepted boot source is still staged in nonmatching/: {item.name}")
     return owners
@@ -6706,7 +6714,7 @@ def check_inputs(objects_dir: Path) -> None:
     for item in REPLACEMENTS:
         source = source_path(item.name)
         normalized = source.read_text(encoding="utf-8").replace("\r\n", "\n")
-        require_c_source(normalized, item.name)
+        require_source(normalized, source, item.name)
         if hashlib.sha256(normalized.encode("utf-8")).hexdigest() != item.source_sha256:
             raise ValueError(f"{item.name} source differs from measured trial")
         obj = objects_dir / f"{artifact_stem(item.name)}.o"
@@ -6905,7 +6913,13 @@ def main() -> None:
     parser.add_argument("--objects-dir", type=Path, required=True)
     parser.add_argument("--assembler", type=Path, required=True)
     parser.add_argument("--linker", type=Path, required=True)
+    parser.add_argument("--unpinned-tools", action="store_true",
+                        help="accept another --windows-runner than the pinned one")
+    windows_runner.add_argument(parser)
     args = parser.parse_args()
+    tool_pins.allow(args.unpinned_tools)
+    windows_runner.configure(args.windows_runner, json.loads(
+        (ROOT / "config/boot/compiler_trial.json").read_text(encoding="utf-8")))
     check_tool(args.assembler, ASSEMBLER_SHA256)
     check_tool(args.linker, LINKER_SHA256)
     check_inputs(args.objects_dir)
