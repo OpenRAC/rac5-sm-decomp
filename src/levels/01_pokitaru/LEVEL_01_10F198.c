@@ -1,0 +1,71 @@
+/* RAC5 role
+ * Symbol: func_10F198
+ * Name: EmitParticleInRange
+ * Kind: descriptive
+ * Subsystem: Particles / Emission
+ * Confidence: high
+ * Behavior: Emits one particle with the given tag, a random position between
+ *   the source's two bounds, scale 1, and a direction pair whose first
+ *   component is random in -1..1 and whose second is the matching positive
+ *   root.
+ * Evidence: func_097690 is this module's PAR_Emit. rand is scaled by 1/2^31
+ *   for both values. The second component is the square root of one minus the
+ *   first one squared.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x10F198; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_01.REL:0x10F198 */
+typedef struct Bounds {
+    char pad0[0xC];
+    float lo;
+    float hi;
+} Bounds;
+
+typedef struct Src {
+    char pad0[0x30];
+    Bounds *bounds;
+} Src;
+
+typedef struct Particle {
+    int id;
+    float pos;
+    int tag;
+    float s;
+    float c;
+    float scale;
+    char flag;
+} Particle;
+
+extern int rand(void);
+extern float sqrtf(float x);
+extern Particle *func_097690(int *tmp, Src *src, int n);
+
+static __inline__ float RandRange(float lo, float hi)
+{
+    float range;
+
+    range = hi - lo;
+    return lo + range * ((float)rand() * 4.656613e-10f);
+}
+
+void func_10F198(Src *src, int tag)
+{
+    int tmp = 0;
+    Particle *p;
+    Bounds *b;
+    float c;
+
+    p = func_097690(&tmp, src, 1);
+    if (p != 0) {
+        b = src->bounds;
+        p->id = 0;
+        p->scale = 1.0f;
+        p->flag = 0;
+        p->pos = RandRange(b->lo, b->hi);
+        p->tag = tag;
+        c = RandRange(-1.0f, 1.0f);
+        p->c = c;
+        p->s = sqrtf(1.0f - c * c);
+    }
+}

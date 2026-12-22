@@ -1,0 +1,68 @@
+/* RAC5 role
+ * Symbol: func_086068
+ * Name: ConfigureGridMapping
+ * Kind: descriptive
+ * Subsystem: Rendering / Grid mapping
+ * Confidence: medium
+ * Behavior: Builds a grid's bounds and cell factors from two corners and a
+ *   cell size. Then stores the extents and the scale factors that convert
+ *   between grid cells, height and fixed-size units.
+ * Evidence: func_085F38 writes the bounds, inverse cell sizes and cell
+ *   counts. The derived factors use 512 across the plane and 4096 for the
+ *   height, each with its inverse. The consumer of the factors is not
+ *   identified.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x086068; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x086068 */
+struct Pair094FD0 {
+    float x;
+    float y;
+};
+struct Box094FD0 {
+    int cnt_00[2];
+    float a_08[3];
+    float b_14[3];
+    float d_20[3];
+    struct Pair094FD0 p_2C;
+    float v_34[2];
+    float f_3C;
+    float f_40;
+    float f_44;
+    float f_48;
+    float f_4C;
+    float f_50;
+    float f_54;
+    float f_58;
+    float f_5C;
+};
+
+extern void func_085F38(float f, float *lo, float *hi, float *inv, int *cnt, float *c, float *d, float *h);
+
+void func_086068(struct Box094FD0 *o, float *p1, float *p2, struct Pair094FD0 *pr, float f)
+{
+    float *a;
+    float *b;
+    float *c;
+    float *d;
+
+    a = o->a_08;
+    b = o->b_14;
+    c = o->v_34;
+    func_085F38(f, a, b, c, o->cnt_00, p1, p2, (float *)pr);
+    o->f_3C = c[0] * 0.5f;
+    o->f_40 = c[1] * 0.5f;
+    d = o->d_20;
+    d[0] = b[0] - a[0];
+    d[1] = b[1] - a[1];
+    d[2] = b[2] - a[2];
+    o->p_2C = *pr;
+    o->f_5C = f;
+    o->f_44 = o->v_34[0] * 512.0f;
+    o->f_4C = o->v_34[1] * 512.0f;
+    o->f_48 = 4096.0f / (o->b_14[1] - o->a_08[1]);
+    o->f_54 = (o->b_14[1] - o->a_08[1]) * 0.000244140625f;
+    o->f_50 = o->p_2C.x * 0.001953125f;
+    o->f_58 = o->p_2C.y * 0.001953125f;
+}

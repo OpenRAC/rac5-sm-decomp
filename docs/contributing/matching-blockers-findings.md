@@ -515,8 +515,9 @@ twelve compiles per body.
   constant one after the address increment. Moving the count assignment
   earlier or disabling either scheduling pass did not improve the match.
 - **Other ties.** The prologue copies of two arguments in `LEVEL_02_0364B8`
-  are in the opposite order with the same registers; no source change,
-  profile or flag moved them. `LEVEL_01_04E6D8` swaps the index and pointer
+  were in the opposite order with the same registers. The cause was a missing
+  callee argument: passing the vector to `func_160D58` as its second argument
+  reproduces three USA placements (21 December 2026). `LEVEL_01_04E6D8` swaps the index and pointer
   registers of a clear loop over ten loop shapes. `LEVEL_02_1D20B8` gives a
   switch hash `v1` where retail gives it `a1`.
 - **Tooling.** The RTL dump options of the GNU EE `cc1` (`-dR`, `-dS` and
@@ -2272,7 +2273,7 @@ not been claimed.
 | [`0x0C0F50`](../../nonmatching/levels/LEVEL_01_0C0F50.c), 1,996 bytes | `gnu-ee-trial-divpad`: 2,020 bytes; first difference at byte 56 in a branch displacement, first different non-branch code at byte 376. Sixty call targets remain in the same order. | Review global index arithmetic and division padding before treating the structural family as one source identity. |
 | [`0x0588A8`](../../src/levels/01_pokitaru/LEVEL_01_0588A8.c) (accepted 21 November 2026), 280 bytes | Pinned GNU EE links 276 bytes; first difference at body byte 25 changes the initial float register (`f3` retail, `f1` C). Both local calls keep their targets but occur four bytes early. All 20 structural placements differ. | Recover the state-field initialization order and float live ranges that add the missing instruction before the calls. |
 | [`0x094098`](../../src/levels/01_pokitaru/LEVEL_01_094098.c) (accepted 21 November 2026), 280 bytes | Pinned GNU EE links 280 bytes; first difference at body byte 37 is the outer-loop index register. All 20 structural placements differ, while the named `g_MaterialHasBloomedThisFrame` import is retained. | Recover nested-loop register lifetimes and field-store scheduling before another family-wide linked comparison. |
-| [`0x098108`](../../nonmatching/levels/LEVEL_01_098108.c), 236 bytes | Pinned GNU EE links 240 bytes; first difference at body byte 1 is list-owner register allocation. The compiler also adds a divide-by-zero check absent from retail. Only the representative is measured. | Qualify a compiler route for the retail `divu` shape and recover the entry register lifetimes before deriving placements. |
+| [`0x098108`](../../src/levels/01_pokitaru/LEVEL_01_098108.c) (accepted 21 December 2026), 236 bytes | Pinned GNU EE links 240 bytes; first difference at body byte 1 is list-owner register allocation. The compiler also adds a divide-by-zero check absent from retail. On 21 December 2026, `-mno-check-zero-division`, one block pointer shared by both branches and the pool offset read after the free-list stores reproduce the body at twenty USA placements. | Try the same source form for the retained boot copy `func_01E7B8A8`. |
 | [`0x164708`](../../src/levels/01_pokitaru/LEVEL_01_164708.c) (accepted 9 November 2026), 124 bytes | Pinned GNU EE links 124 bytes; first difference at body byte 0 loads `D_00207558` before the retail float constant. Only the representative is measured. | Recover the global-load and float-constant scheduling in pure C before deriving the 16 structural placements. |
 | [`0x11E9A8`](../../src/levels/01_pokitaru/LEVEL_01_11E9A8.c) (accepted 21 November 2026), 264 bytes | Pinned GNU EE links 264 bytes; first difference at body byte 88 is a branch displacement. Both local calls keep their sites and targets; all 20 structural placements differ at byte 88. | Recover the float return-value lifetime and store/branch form after the second call while preserving the retail comparison's NaN behavior. |
 | [`0x0CD700`](../../nonmatching/levels/LEVEL_01_0CD700.c), 1,880 bytes | `gnu-ee-trial`: 1,848 bytes; first difference at body byte 0 for the retained clean source. A structural probe moved the first difference to byte 72 but did not match the six-entry copy loop. | Verify loop register lifetimes, source ABI and the candidate boundary before testing another form. |
@@ -5093,6 +5094,8 @@ Boundary and source-method cases remain separate:
 - The ordinary typed byte-loop endpoint at `LEVEL_03:0x18C090` differs by
   11 words, first at byte 40 (0x28). Reusing an unrelated float pointer only to alter
   alias analysis is retained privately for source-method review, not credited.
+  On 21 December 2026, passing the position array to inline subtraction and dot
+  product helpers reproduces the body without that reuse.
 
 ### Context-assisted structural search (27 November 2026)
 
@@ -5128,8 +5131,11 @@ both additions and their corrected callers.
   arguments and the accepted `Voice **` handle slot. The mixed event helper
   uses `(Obj *, unsigned int, float, int, int, float)`, with the integer values
   zero then one. Correct declarations alone do not resolve their scheduling
-  differences. `LEVEL_01:0x031268` must keep its flags as 64-bit
-  `unsigned long`; narrowing them for a smaller difference is not a remedy.
+  differences. The earlier review kept the flags of `LEVEL_01:0x031268` as
+  64-bit `unsigned long`. On 21 December 2026 the body matched at its five
+  USA placements, and only when the call passes the flags as 32 bits. The
+  accepted callee at `LEVEL_01:0x02FFC0` links to the same bytes with either
+  width, so its definition does not decide the question.
 - The retained `LEVEL_02:0x1156C8` path hash needs separate lookahead and main
   cursors. The main cursor resumes at its old position plus one even after
   scanning separators. The recovered C is 220 of 200 bytes, with 53 differing
@@ -5766,8 +5772,10 @@ the relocated address in its first motion-handler slot.
 The [point bounds update](../../src/levels/08_dayni_moon/LEVEL_08_12BAA0.c) reproduces 192 bytes
 at fourteen placements. The measured float temporary lifetimes preserve
 the absolute-difference and addition order before the stores. The
-[complex rotation attempt](../../nonmatching/levels/LEVEL_24_0FC988.c)
-retains its measured 168-byte size and differing pointer sequence.
+[planar rotation pairs](../../src/levels/shared/LEVEL_01_104D78.c) (accepted 21 December 2026)
+earlier kept their 168-byte size with a differing pointer sequence.
+Advancing the source row pointer through the inner loop itself reproduces
+fourteen USA placements.
 
 
 ### Display record setter and short helper measurements
@@ -5781,7 +5789,7 @@ placements use the same source and object.
 
 The [midpoint copy](../../src/levels/05_medical_outpost/LEVEL_05_17E828.c) previously
 linked to all 92 bytes with two differing words in the final stores.
-The [packed-action helper](../../nonmatching/levels/LEVEL_03_030ED0.c)
+The [packed-action helper](../../src/levels/03_kalidon/LEVEL_03_030ED0.c) (accepted 21 December 2026)
 uses the four-byte action argument of the known callee. At the reviewed
 placement, the direct callers pass 0, 1 or 0x40 as flags. The 32-bit
 incoming flags reduce the isolated link to 184 bytes for a 180-byte
@@ -5796,6 +5804,11 @@ copies. The argument and mask exchange registers. The point-address
 calculation now agrees without converting pointers to integers. Inspect
 the allocator's choice between the two dying operands before another
 trial.
+
+On 21 December 2026, returning 1 inside the success path, forming the
+point address from the byte offset first and passing the flags as 32 bits
+reproduce all five USA copies with pinned GNU EE, `ps2eeas` and
+`-malign-functions=2`.
 
 The [position transform](../../src/levels/07_dreamtime/LEVEL_07_198960.c) now links all 156 bytes
 at its USA placement. Its retained form had seven differing words
@@ -6941,12 +6954,14 @@ measured the same day:
   load from moving above the previous slot's clear.
 - `LEVEL_08_1E3378`: the switch tests 2 first only when the machine's
   terminal states 0x40 and 0x80 are listed as empty cases.
-- [`LEVEL_10.REL:0x1B1F68`](../../nonmatching/levels/LEVEL_10_1B1F68.c),
+- [`LEVEL_10.REL:0x1B1F68`](../../src/levels/10_quodrona/LEVEL_10_1B1F68.c) (accepted 21 December 2026),
   308 bytes, is byte-exact only when `D_00211A74` is read as the first field
   of an aggregate, which keeps its load after the stores of a vector copy;
-  as a scalar it is 66 of 77 words. Accepted `LEVEL_10_1B3650` declares it
-  as a scalar `int`, so the body stays retained until the object's type is
-  established.
+  as a scalar it is 66 of 77 words. Accepted `LEVEL_10_1B3650` declared it
+  as a scalar `int`, so the body stayed retained until 21 December 2026.
+  The class callback table names the two bodies as the update and the level
+  setup of `ShieldBubble`. Both, and their LEVEL_04 and LEVEL_08 copies,
+  link exactly with the global declared as an array of `int`.
 - [`LEVEL_04.REL:0x07A640`](../../nonmatching/levels/LEVEL_04_07A640.c),
   348 bytes, is a [blocker 09](matching-blockers.md#blocker-09) case: one
   nop before the first division and two before the second; 57 of 87 words

@@ -1,8 +1,24 @@
+/* RAC5 role
+ * Symbol: func_01E7B8A8
+ * Name: AllocateLargeParticlePage
+ * Kind: descriptive
+ * Subsystem: Particles / Page pool
+ * Confidence: high
+ * Behavior: Takes a page from the pool's free list and raises the use count of
+ *   its block. When the list is empty, takes a new block and a backing buffer
+ *   from the global pool, links the other seven pages into the list and
+ *   returns the first.
+ * Evidence: The accepted level copy at LEVEL_01.REL + 0x098108 reproduces the
+ *   same behavior at twenty USA placements. This boot form still differs from
+ *   retail.
+ * Scope: SCUS_976.15, BOOT 0x01E7B8A8, one provisional placement
+ */
+
 /* SCUS_976.15 boot 0x01E7B8A8. Allocates one page from the large particle pool. The empty path
  * consumes a backing page and chains the other seven slots at 512-byte
  * offsets. The occupied path unlinks one page and increments its block
- * count. The 236-byte level-relative form is retained in
- * nonmatching/levels/LEVEL_01_098108.c.
+ * count. The accepted level form is
+ * src/levels/01_pokitaru/LEVEL_01_098108.c (21 December 2026).
  * Isolated SN link under pinned, as=pinned, -O2 -G0: 236 linked bytes,
  * 52 differing words, first at +0x0.
  * Confirm the inherited unguarded division route, then recover the separate list-head and return-pointer lifetimes.

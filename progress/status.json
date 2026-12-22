@@ -1339,19 +1339,19 @@
     "accepted_frontend_c_bytes": 476,
     "accepted_c_bytes_per_unique_source": 80,
     "accepted_c_bytes_by_placement": 1600,
-    "accepted_level_body_placements": 87695,
-    "accepted_level_body_unique_sources": 68604,
-    "accepted_level_body_placement_bytes": 12088828,
-    "accepted_level_body_unique_source_bytes": 10288040,
-    "accepted_level_body_masked_shape_bytes": 1397900,
-    "accepted_level_body_masked_shape_units": 8761,
+    "accepted_level_body_placements": 88022,
+    "accepted_level_body_unique_sources": 68902,
+    "accepted_level_body_placement_bytes": 12184320,
+    "accepted_level_body_unique_source_bytes": 10376544,
+    "accepted_level_body_masked_shape_bytes": 1415960,
+    "accepted_level_body_masked_shape_units": 8822,
     "level_map_bytes": 4675408,
     "level_map_zero_padding_bytes": 195528,
     "level_map_functions": 13094,
-    "accepted_level_map_bytes": 1397052,
-    "accepted_level_map_functions": 8827,
+    "accepted_level_map_bytes": 1415112,
+    "accepted_level_map_functions": 8888,
     "accepted_level_body_profiles": {
-      "gnu-ee-trial": 4134,
+      "gnu-ee-trial": 4186,
       "gnu-ee-trial-addu-inplace": 4,
       "gnu-ee-trial-affine-preheader": 99,
       "gnu-ee-trial-arg-clear": 1,
@@ -1363,7 +1363,7 @@
       "gnu-ee-trial-callback-result": 15,
       "gnu-ee-trial-callback-state-order": 1,
       "gnu-ee-trial-counter-order": 2,
-      "gnu-ee-trial-divpad": 3153,
+      "gnu-ee-trial-divpad": 3220,
       "gnu-ee-trial-divpad-blockmove": 459,
       "gnu-ee-trial-divpad-division-only": 66,
       "gnu-ee-trial-divpad-loadfeed": 46,
@@ -1399,7 +1399,7 @@
       "gnu-ee-trial-stride-split": 1,
       "gnu-ee-trial-unsigned-cap-prologue": 15,
       "gnu-ee-trial-vector-field-order": 1,
-      "pinned": 77344,
+      "pinned": 77552,
       "prodg2953": 20,
       "sdk991111": 1947,
       "sdk991111sumstore": 17,
@@ -1407,9 +1407,9 @@
     },
     "accepted_level_body_assembler_profiles": {
       "ee-frozen": 62,
-      "gnu-ee-trial": 86564,
-      "ps2eeas": 688,
-      "r5900-mfc1": 381
+      "gnu-ee-trial": 86862,
+      "ps2eeas": 696,
+      "r5900-mfc1": 402
     },
     "accepted_level_body_modules": [
       "FRONTEND.REL",
@@ -2986,15 +2986,15 @@
       },
       "bodies": {
         "table": "config/levels/bodies.tsv",
-        "table_sha256": "9e2b193750bc887f8982e006c686634aa075b1cf2780fb6819954f24a671f032",
+        "table_sha256": "bf307f4c837637ec73cebdbef79730a0c8b0ebc714b19cf4bf675593b7523878",
         "sources_table": "config/levels/body_sources.tsv",
-        "sources_table_sha256": "e444d5595c7b35a92471ca7fdf5a4993c75adfd36a8607957dc6f37d18435dfc",
-        "placements": 87695,
-        "unique_sources": 68604,
-        "placement_bytes": 12088828,
-        "unique_source_bytes": 10288040,
+        "sources_table_sha256": "2eb5177c0c0bce59c60c699b279de40ef58cb9547ec280773d1fb0004e96ddc0",
+        "placements": 88022,
+        "unique_sources": 68902,
+        "placement_bytes": 12184320,
+        "unique_source_bytes": 10376544,
         "profiles": {
-          "gnu-ee-trial": 4134,
+          "gnu-ee-trial": 4186,
           "gnu-ee-trial-addu-inplace": 4,
           "gnu-ee-trial-affine-preheader": 99,
           "gnu-ee-trial-arg-clear": 1,
@@ -3006,7 +3006,7 @@
           "gnu-ee-trial-callback-result": 15,
           "gnu-ee-trial-callback-state-order": 1,
           "gnu-ee-trial-counter-order": 2,
-          "gnu-ee-trial-divpad": 3153,
+          "gnu-ee-trial-divpad": 3220,
           "gnu-ee-trial-divpad-blockmove": 459,
           "gnu-ee-trial-divpad-division-only": 66,
           "gnu-ee-trial-divpad-loadfeed": 46,
@@ -3042,7 +3042,7 @@
           "gnu-ee-trial-stride-split": 1,
           "gnu-ee-trial-unsigned-cap-prologue": 15,
           "gnu-ee-trial-vector-field-order": 1,
-          "pinned": 77344,
+          "pinned": 77552,
           "prodg2953": 20,
           "sdk991111": 1947,
           "sdk991111sumstore": 17,
@@ -3105,9 +3105,9 @@
         },
         "assembler_profiles": {
           "ee-frozen": 62,
-          "gnu-ee-trial": 86564,
-          "ps2eeas": 688,
-          "r5900-mfc1": 381
+          "gnu-ee-trial": 86862,
+          "ps2eeas": 696,
+          "r5900-mfc1": 402
         },
         "as_sha256": {
           "ee-frozen": "d2f76ccfa6a7efcbe8605a6f52fe602354370b4d8dce55650c281dc95ebab9de",
@@ -3162,10 +3162,10 @@
           "LEVEL_24.REL": "2feea61ac6fc1dd9b6bdb343b4c0cd1cebcce51b9472ebc8b048dcead6f0ca6e"
         },
         "import_identity": {
-          "body_row_sites": 23464,
+          "body_row_sites": 23581,
           "accepted_witness_sites": 24,
           "accepted_witness_placements_checked": 41,
-          "total_sites": 23488,
+          "total_sites": 23605,
           "mismatches": 0
         },
         "switch_tables": {
@@ -3174,7 +3174,7 @@
           "placement_data_bytes": 13532
         },
         "batch_link_size": 25,
-        "body_batch_linker_invocations": 4861
+        "body_batch_linker_invocations": 4869
       },
       "provisional_controls": [
         "LEVEL_01.REL:0x190:24",
@@ -3189,11 +3189,11 @@
   "public_inputs_sha256": {
     "target": "043f3679a3a7f4e861986aeed303dd30e344c837c34303fc8591b71271a0f96f",
     "compiler_profile": "c786d3b1c1ee67b86243f9d5052e8a6c10cb8fb909aba534a8f7f44ed64ca3fe",
-    "per_source_cflags": "0a61108d31a00a5e51810ac251089656d458d5e6697c0205153025738d7886b5",
+    "per_source_cflags": "38e68382a587081c93cd6fc7ceeb808df4ccdbebc5b18c4c03fe598d77d93a3f",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
     "accepted_boot_c_sources_lf": "84302ec112200dc0bf0ac47db373d8dbdaaf1771463bbe44549647f480958a2c",
-    "level_compiler_profile": "808225a1a9e5c8348d5f92443e0be6c77dce9dfa9186ef2d62d282d8f92d5cd2",
+    "level_compiler_profile": "bfc6c722508ce91acbfe29c6b0da287b8780d2f6f623b953af6ef7dca2f8c357",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",
     "accepted_frontend_c_source_lf": "bb1626a4f47d509dec32ee92d5b046051827bc94e7f93daf6e37bc5e44325749",
@@ -3204,7 +3204,7 @@
     "level_full_module_flow": "0a153c6a1fec77a20deed23d52846ccb8ce4f65f8349bceaac56ee969d608352",
     "level_split_dedupe": "b3b2a6e5526b06be3b7fbf1405910f3fa42ba48b444301e1ecc1cf847a08bb85",
     "level_shape_scenario": "0b84a17077582c211603f07ef2a0cf8299774270499681112890d513cdc2fe47",
-    "level_accepted_shapes": "89937b6173cee4ab0a278c2dfe6dc13e0cf1ffcbe3c32b773d7785a43c5488ca",
+    "level_accepted_shapes": "363b981017ac386b2796d6ae86bf2f66b661c4a9c68dd475842989838ac194dd",
     "boot_zero_padding": "c2f438947f1b011b53339d08d8aadb8c73383e357bdd6f2bba4b0dc9c9aa2e16",
     "level_switch_body": "e5332627ffa1817ffa79178b85cd03a885c13eeb9721fbe1728d99330c32b0d3",
     "level_context_translation": "b22efea1dc6ee0d0e5661dab312042028fe6c8a213c6f7f260bd4ce00b4eac89",
