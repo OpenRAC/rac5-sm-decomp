@@ -1,4 +1,23 @@
-/* LEVEL_19:0x0852D0 -- placement copy of LEVEL_01_093BC8.c: builds a packed request word, looks up a slot and returns a cleared entry for it. */
+/* RAC5 role
+ * Symbol: func_0852D0
+ * Name: CreateEffectParticle
+ * Kind: descriptive
+ * Subsystem: Particles / Creation
+ * Confidence: high
+ * Behavior: Creates one particle and returns its cleared 0x70-byte record,
+ *   or null. The group key is packed from the layer, the blend mode, the
+ *   texture number and fixed bits. With the value 1 in the fourth argument the
+ *   record comes from the reserve function func_088758, otherwise from the
+ *   emit function func_088678. The fifth argument is not read.
+ * Evidence: func_0879E0 fills the four-word group key, func_087C80 finds or
+ *   creates its record, and func_088678 is the body named PAR_Emit. The effect
+ *   spawners write color, size, position and an update callback into the
+ *   returned record. All callers pass 0 or 1 as the fifth argument.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x0852D0; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x0852D0 */
 struct PAR_Group;
 
 extern void func_0879E0(unsigned int *, unsigned int, unsigned int, int, int, int, unsigned int);
@@ -9,7 +28,7 @@ extern void *memset(void *p, int c, unsigned int n);
 extern void func_083D30(void);
 extern void func_083030(struct PAR_Group *);
 
-void *func_0852D0(int a, int b, unsigned int c, int kind)
+void *func_0852D0(int a, int b, unsigned int c, int kind, int unused)
 {
     unsigned int buf[4];
     int level;

@@ -79,7 +79,7 @@ extern float func_173528(float value);
 extern unsigned int func_01A758(Entity **out, int max, float *position, int a, int b, int c, int d, float range);
 extern int func_015320(char *record, int kind, Entity *entity, int result);
 extern long long func_065200(Object *o);
-extern void func_065418(Object *o, int a, long long, long long, float);
+extern void func_065418(Object *o, int a, float x, int kind, int owner);
 
 static __inline__ void Copy3(Vec3 *r, Vec3 *a)
 {
@@ -181,7 +181,7 @@ void func_1737B0(Object *o)
             if (kind && owner)
                 func_015320(owner, kind, entity, result);
             if (((int (*)(Object *o))func_065200)(o))
-                ((void (*)(Object *o, int a, float x, int kind, int owner))func_065418)(o, 0x52, 0.0f, kind, (int)owner);
+                func_065418(o, 0x52, 0.0f, kind, (int)owner);
         }
     }
 }

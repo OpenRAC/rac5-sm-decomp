@@ -1,4 +1,23 @@
-/* LEVEL_16:0x177320 -- rebases the resource offsets of a freshly placed object; when the first check fails it releases the object, otherwise it starts the looping sound and the effect. */
+/* RAC5 role
+ * Symbol: func_177320
+ * Name: SiloDoors_Activate
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Silo doors
+ * Confidence: high
+ * Behavior: Activates a pair of silo doors. Turns the eight stored offsets
+ *   of its record into addresses and returns 0 when one of them is not valid.
+ *   In game mode other than 0 it shuts down the fourth linked object, or
+ *   clears its flag when it is not active, runs func_1784C0 and returns -1.
+ *   Otherwise it registers the use trigger, starts the door animation handle,
+ *   enters state 1 and returns 1.
+ * Evidence: The class table names this callback SiloDoors::activate.
+ *   func_112E00 returns the game mode word, func_159930 adds a trigger record
+ *   with the player test func_177888, and func_11DA48 claims a slot. The
+ *   meaning of the game mode value is not known here.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x177320; one complete USA placement
+ */
+
+/* LEVEL_16.REL:0x177320 */
 typedef struct Res {
     char pad_00[0x40];
     int field_40;
@@ -36,7 +55,7 @@ extern int D_001B48A4;
 extern unsigned int func_112E00(void);
 extern int func_112E48(void);
 extern void func_0176D8(char *a0);
-extern void func_06F940(int a);
+extern void func_06F940(int a, int b);
 extern void func_1784C0();
 typedef int (*EffectPredicate)(void *object, int player);
 
@@ -100,7 +119,7 @@ int func_177320(Obj *self)
         return 0;
     if (func_112E00() != 0) {
         if ((((Res *)rec->fourth)->flags & 1) != 0)
-            ((void (*)(int a, int b))func_06F940)(rec->fourth, 1);
+            func_06F940(rec->fourth, 1);
         else
             func_0176D8((char *)rec->fourth);
         func_1784C0(self);

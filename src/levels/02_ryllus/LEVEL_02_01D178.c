@@ -1,3 +1,23 @@
+/* RAC5 role
+ * Symbol: func_01C818
+ * Name: FindNearestObjectInRadius
+ * Kind: descriptive
+ * Subsystem: Collision / Object query
+ * Confidence: high
+ * Behavior: Collects candidate objects from two spatial sets with the box
+ *   around a sphere, given by a point and a radius. Returns the one whose
+ *   position is nearest to the point and closer than the radius, among those
+ *   whose class bit is set in the mask, or null.
+ * Evidence: func_09C170 appends candidates to the list at D_00246CC8 for
+ *   each of the two sets in D_00246BF8. The class number is the byte at +0x3F
+ *   of the object's class record and the position is at +0x30. The two
+ *   integers passed on to func_09C170 are filters whose bits are not
+ *   documented. The callers pass a fifth integer argument that this function
+ *   does not read.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x01D178; 12 complete USA placements
+ *   share this behavior
+ */
+
 /* USA LEVEL_02.REL copy of the LEVEL_01.REL source src/levels/01_pokitaru/LEVEL_01_01C818.c
    (LEVEL_01.REL 0x01C818, matched in PR #477), placed at 0x01D178. Calls and data
    use this module's local addresses. */
@@ -48,7 +68,7 @@ static __inline__ Rec **Gather(float *lo, float *hi, int a, int b)
     return cur;
 }
 
-Obj *func_01C818(float *c, int a, int b, int mask, float r)
+Obj *func_01C818(float *c, int a, int b, int mask, int unusedFlag, float r)
 {
     Box box;
     Entry *e;

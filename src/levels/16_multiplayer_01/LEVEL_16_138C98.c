@@ -1,5 +1,21 @@
-/* LEVEL_16:0x138C98. Track a multiplayer target or update the
- * collision proxy, then select the fallback state when the probe hits. */
+/* RAC5 role
+ * Symbol: func_138C98
+ * Name: UpdateAdvanceState
+ * Kind: inferred
+ * Subsystem: Multiplayer / Behavior state
+ * Confidence: medium
+ * Behavior: Updates one state of an actor. Changes to state 5 when
+ *   func_139E98 returns nonzero. Otherwise moves the actor along its path with
+ *   func_02DD18, registers its bounds again in the collision pool, and changes
+ *   to state 4 when the move returned 0 or the actor has entered its trigger
+ *   volume.
+ * Evidence: func_02DD18 returns the result code of the path step,
+ *   func_0763F8 tests a point against a volume, and func_1394D0 receives the
+ *   old and the new state. The names of the states are not known.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x138C98; one complete USA placement
+ */
+
+/* LEVEL_16.REL:0x138C98 */
 typedef struct Obj Obj;
 
 typedef struct {
@@ -64,7 +80,7 @@ extern char D_001D2078[];
 extern Pool D_001DE3F8[];
 
 extern int func_139E98(char *obj);
-extern int func_02DD18(float amount, char *out, char *actor, float *other, unsigned long flags);
+extern int func_02DD18(float amount, char *out, char *actor, float *other, unsigned int flags);
 extern void func_1394D0(Obj *o, unsigned char mode, unsigned char next);
 struct TriggerVolume;
 extern int func_0763F8(const struct TriggerVolume *volume, const float *point);

@@ -1,5 +1,33 @@
-/* LEVEL_09:0x0160B0 -- placement copy of LEVEL_10_0160C8.c: steps a damped, clamped spring on a direction vector and re-orthonormalises the basis. */
-#define Norm(x0, v) { float l2_ = (x0) * (x0) + (v)[1] * (v)[1] + (v)[2] * (v)[2]; if (!(l2_ < 2.3841858e-07f)) { float len_ = sqrtf(l2_); float inv_ = 1.0f / len_; (x0) *= inv_; (v)[1] *= inv_; (v)[2] *= inv_; } }
+/* RAC5 role
+ * Symbol: func_0160B0
+ * Name: SpringOrientation
+ * Kind: descriptive
+ * Subsystem: Math / Springs
+ * Confidence: high
+ * Behavior: Turns the second axis of a set of three axes toward a target
+ *   direction with a damped spring for each component, then makes the set
+ *   orthonormal again. Runs up to two spring steps per frame and limits the
+ *   speed of each component.
+ * Evidence: The step count is the frame time D_001D909C times 59.9988,
+ *   limited to 2. The three settings are the pull, the damping and the speed
+ *   limit. The third and the first axis are then rebuilt with cross products,
+ *   and the second and third are divided by their length.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x0160B0; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_09.REL:0x0160B0 */
+#define Norm(x0, v)                                                    \
+    {                                                                  \
+        float l2_ = (x0) * (x0) + (v)[1] * (v)[1] + (v)[2] * (v)[2];   \
+        if (!(l2_ < 2.3841858e-07f)) {                                 \
+            float len_ = sqrtf(l2_);                                   \
+            float inv_ = 1.0f / len_;                                  \
+            (x0) *= inv_;                                              \
+            (v)[1] *= inv_;                                            \
+            (v)[2] *= inv_;                                            \
+        }                                                              \
+    }
 
 typedef struct {
     float a[3];

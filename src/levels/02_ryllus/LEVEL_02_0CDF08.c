@@ -30,8 +30,8 @@ extern int D_00215B98[];
 
 extern int func_138FA8(int unused);
 extern int func_139190(int unused);
-extern int func_139288(void);
-extern unsigned int func_1391B0(void);
+extern int func_139288(int unused);
+extern unsigned int func_1391B0(int unused);
 extern int func_1392A8(void);
 extern int func_138860(int id);
 extern void func_13BA78(int *machine, int state);
@@ -78,9 +78,9 @@ void func_0CDF08(int *machine)
         func_13BA78(machine, 0x1C);
     } else if (func_139190(0) == 0) {
         func_13BA90(machine, 0x1A);
-    } else if (((int (*)(int unused))func_139288)(0) == 0) {
+    } else if (func_139288(0) == 0) {
         Leave(machine, 0xA65);
-    } else if (((unsigned int (*)(int unused))func_1391B0)(0) == 0) {
+    } else if (func_1391B0(0) == 0) {
         Leave(machine, 0xA65);
     } else if (func_1392A8()) {
         Leave(machine, 0xA68);

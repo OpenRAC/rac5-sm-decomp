@@ -1,4 +1,24 @@
-/* LEVEL_01:0x0CCCE8 -- draws one entry of a two-column menu: looks up the current table row, lays out its labels and values with the text helpers, then prints the stored value. */
+/* RAC5 role
+ * Symbol: func_0CCCE8
+ * Name: DrawShopPage
+ * Kind: inferred
+ * Subsystem: Frontend / Shop
+ * Confidence: medium
+ * Behavior: Draws a shop page. Prints the labels at their named rectangles,
+ *   the price of the selected entry unless it is already owned, and the amount
+ *   that the player has, in white when it covers the price or the entry is
+ *   owned and in another color otherwise. Then draws the list and the turning
+ *   object.
+ * Evidence: The entry is a 16-byte row of D_00214210 chosen by the current
+ *   item of the menu D_0032C118. func_0274B0 tests whether the entry is owned,
+ *   func_0284F0 returns the amount, func_0AE708 returns a named rectangle and
+ *   func_1324B0 a text. func_0CD700 receives the angle D_00202C98. The kind of
+ *   the entries is not established.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x0CCCE8; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_01.REL:0x0CCCE8 */
 extern int sprintf(char *buf, const char *fmt, ...);
 
 struct vec;
@@ -41,7 +61,7 @@ extern void func_0AAEA0(short x, short y, char *s);
 extern void func_0AD550(int index, void *rect, unsigned int color);
 extern unsigned char func_0A8CC0(void);
 extern void func_0A8CB0(unsigned char value);
-extern void func_0284F0(void);
+extern int func_0284F0(void);
 extern void func_0A8CA0(unsigned int value);
 extern void func_0BA460(struct vec *v);
 extern void func_0CD700(float f);
@@ -91,7 +111,7 @@ void func_0CCCE8(void)
     func_0A8CB0(0);
     func_0A98C0(r.x, r.h, buf);
     func_0A8CB0(old);
-    val = ((int (*)(void))func_0284F0)();
+    val = func_0284F0();
     if (val >= row->w4 || hit)
         color = 0xFFFFFFFF;
     else

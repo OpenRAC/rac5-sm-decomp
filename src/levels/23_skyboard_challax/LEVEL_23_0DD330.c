@@ -1,4 +1,22 @@
-/* LEVEL_23:0x0DD330 -- placement copy of LEVEL_01_0E9620.c: spawns a batch of objects around a source. */
+/* RAC5 role
+ * Symbol: func_0DD330
+ * Name: SpawnConeParticles
+ * Kind: descriptive
+ * Subsystem: Particles / Creation
+ * Confidence: medium
+ * Behavior: Creates the configured number of particles at the position of a
+ *   source and, when an output array is given, stores them there. Each
+ *   particle gets the update callback func_0DD448 unless the last argument is
+ *   set, its settings, source and kind, and is initialized with func_0DD588.
+ *   Returns the number created; it stops when no particle is left.
+ * Evidence: func_0895E8 returns a cleared particle record for a layer, a
+ *   blend mode and a texture number. func_0DD588 chooses the color and a start
+ *   point inside a cone from the settings.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x0DD330; 16 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x0DD330 */
 typedef struct {
     float x, y, z;
 } V3_t;
@@ -35,7 +53,7 @@ typedef struct {
 } Tbl_t;
 
 extern Tbl_t D_00269200;
-extern Spawn_t *func_0895E8(int a, int b, int c, int d);
+extern Spawn_t *func_0895E8(int a, int b, int c, int d, int e);
 extern void func_0DD588(Spawn_t *s);
 extern void func_0DD448(void *);
 
@@ -52,7 +70,7 @@ int func_0DD330(Spawn_t **out, Def_t *def, Src_t *src, int kind, int flag)
     p = out;
     sp = &src->pos;
     while (n < def->count) {
-        s = ((Spawn_t * (*)(int a, int b, int c, int d, int e))func_0895E8)(2, 3, D_00269200.id, 1, 1);
+        s = func_0895E8(2, 3, D_00269200.id, 1, 1);
         if (s == 0)
             break;
         if (flag)

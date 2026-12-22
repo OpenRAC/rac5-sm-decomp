@@ -1,5 +1,21 @@
-extern void func_121A38(void);
+/* RAC5 role
+ * Symbol: func_1214B8
+ * Name: ForwardMatrixToQuaternion
+ * Kind: descriptive
+ * Subsystem: Vector math / Quaternion
+ * Confidence: high
+ * Behavior: Passes an output quaternion and a matrix to func_121A38 and
+ *   returns nothing.
+ * Evidence: func_121A38 converts the rotation part of a matrix into a
+ *   quaternion. This function adds no work of its own. The camera history
+ *   passes the address of a quaternion and the axes of the camera.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x1214B8; 22 complete USA placements
+ *   share this behavior
+ */
 
-void func_1214B8(void) {
-    func_121A38();
+/* LEVEL_10.REL:0x1214B8 */
+extern void func_121A38(float *out, const float *matrix);
+
+void func_1214B8(float *out, const float *matrix) {
+    func_121A38(out, matrix);
 }

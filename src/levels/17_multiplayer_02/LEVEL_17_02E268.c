@@ -1,4 +1,21 @@
-/* LEVEL_17:0x02E268 -- tests an actor against a target: asks the helper for a reach result, passes the normalised offset on when it returns zero, and for result 2 reports whether the actor stands near the saved position. */
+/* RAC5 role
+ * Symbol: func_02E268
+ * Name: StepActorTowardTarget
+ * Kind: descriptive
+ * Subsystem: Actors / Movement
+ * Confidence: high
+ * Behavior: Remembers the position of an actor and runs one path step of 0.2
+ *   with func_02D698. When the step returns 0, turns the two direction values
+ *   of the path record toward the target object with func_013200 and returns
+ *   0. When the step returns 2, returns 1 if the actor moved at most 0.3 units
+ *   in the horizontal plane. In every other case returns 0.
+ * Evidence: The direction passed to func_013200 is the normalized offset
+ *   between the two positions at 0x30, and the squared distance is compared
+ *   with 0.09. The last argument holds the path flags and is only passed on.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x02E268; one complete USA placement
+ */
+
+/* LEVEL_17.REL:0x02E268 */
 typedef struct {
     char pad_00[0x30];
     float pos[4];
@@ -12,7 +29,7 @@ typedef struct {
 
 extern float sqrtf(float x);
 
-extern int func_02D698(float amount, Rec *r, Obj *o, void *c, unsigned long flags);
+extern int func_02D698(float amount, Rec *r, Obj *o, void *c, unsigned int flags);
 extern void func_013200(Obj *o, float *a, float *b, float *d, float *e);
 
 static __inline__ void vsub(float *d, float *a, float *b)

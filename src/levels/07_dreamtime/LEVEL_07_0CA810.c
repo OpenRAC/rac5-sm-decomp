@@ -30,10 +30,10 @@ extern unsigned char D_00214EB0;
 extern int func_135DE0(int unused);
 extern unsigned char func_136910(unsigned int slot);
 extern int func_135BF8(int unused);
-extern int func_135ED8(void);
+extern int func_135ED8(int unused);
 extern int func_136730(void);
 extern int func_135EF8(void);
-extern int func_135E00(void);
+extern int func_135E00(int unused);
 extern void func_1386C8(struct S *menu, int state);
 extern void func_1386E0(int *menu, int state);
 extern void func_138710(int *menu);
@@ -50,7 +50,7 @@ void func_0CA810(int *menu)
     status = func_136910(D_00214E9C);
     if (func_135BF8(1)) {
         func_1386C8((struct S *)menu, 0x1c);
-    } else if (((int (*)(int unused))func_135ED8)(0) == 0) {
+    } else if (func_135ED8(0) == 0) {
         func_1386E0(menu, 9);
     } else if (func_136730() == 0) {
         if (D_00214EB0)
@@ -59,7 +59,7 @@ void func_0CA810(int *menu)
             func_1386E0(menu, 0x0e);
     } else if (func_135EF8()) {
         func_1386E0(menu, 0x0b);
-    } else if (((int (*)(int unused))func_135E00)(0) == 0) {
+    } else if (func_135E00(0) == 0) {
         func_1386E0(menu, 7);
     } else {
         switch (status) {

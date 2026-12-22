@@ -1,4 +1,22 @@
-/* LEVEL_19:0x128CF0 -- placement copy of LEVEL_16_1283B8.c: validates the object's two linked targets (the first one is dropped when its state nibble is not 1); when both are usable, calls the first target's class handler with the global scale (multiplied in modes 1 and 2) and the object data, and finishes through the shared helper when the handler reports 3 or anything was missing. */
+/* RAC5 role
+ * Symbol: func_128CF0
+ * Name: AcidbombEpoxy_Update
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Acid bomb
+ * Confidence: high
+ * Behavior: Per-frame update of the acid that sticks to a target. When the
+ *   target or the second linked object is no longer active it shuts itself
+ *   down. Otherwise it calls the damage callback of the target with a scaled
+ *   damage from D_001CEE28, its own position and direction, and shuts itself
+ *   down when the result is 3.
+ * Evidence: The class table names this callback AcidbombEpoxy::update. An
+ *   object is active when the low four bits of its flags are 1. The damage is
+ *   multiplied by D_001E07B0 while the mode of the damage record is 1 or 2.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x128CF0; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x128CF0 */
 typedef struct Class {
     char pad_00[0x20];
     int (*fn)(float scale, void *target, int a, int b, void *c, void *d, void *e);
@@ -31,7 +49,7 @@ typedef struct Cfg {
 
 extern Cfg D_001CEE28;
 extern float D_001E07B0;
-extern void func_06F9A8(char *obj);
+extern void func_06F9A8(char *obj, int a1);
 
 static __inline__ int GetMode(Cfg *c)
 {
@@ -61,7 +79,7 @@ void func_128CF0(char *obj)
     t = d->first;
     if (t == 0 || d->second == 0 || (d->second->flags & 0xF) != 1) {
 fail:
-        ((void (*)(char *obj, int a1))func_06F9A8)(obj, 1);
+        func_06F9A8(obj, 1);
         return;
     }
     d = (Data *)((char *)d + 0xC);
@@ -80,6 +98,6 @@ fail:
         r = cls->fn(f, t, s->b, s->c, pos, d, obj);
     }
     if (r == 3) {
-        ((void (*)(char *obj, int a1))func_06F9A8)(obj, 1);
+        func_06F9A8(obj, 1);
     }
 }

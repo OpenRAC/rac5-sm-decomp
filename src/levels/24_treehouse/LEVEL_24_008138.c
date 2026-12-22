@@ -54,7 +54,7 @@ typedef struct Blend {
 } Blend;
 
 extern float sqrtf(float x);
-extern float *func_118FD8(float *m);
+extern float *func_118FD8(float *m, float *q);
 extern void func_001F90(float angle_a, float angle_b, float length, Vec3 *out, float *matrix, Vec3 *base);
 extern void func_007F30(Pose *out, float t, Pose *a, Pose *b);
 
@@ -84,7 +84,7 @@ static __inline__ void Track(Vec3 *out, Pose *p)
 {
     float m[16];
 
-    ((float * (*)(float *m, float *q))func_118FD8)(m, p->q);
+    func_118FD8(m, p->q);
     func_001F90(p->yaw, p->s0, p->s1, out, m, &p->p);
 }
 

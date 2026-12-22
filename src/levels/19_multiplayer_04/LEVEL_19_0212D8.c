@@ -1,4 +1,22 @@
-/* LEVEL_19:0x0212D8 -- placement copy of LEVEL_01_023D48.c: switches the record between its two states: with the flag set, leaves state 12 for state 2 and restarts the state helper; otherwise enters state 12, releasing the linked part and clearing the record's counters, flag bit and byte. */
+/* RAC5 role
+ * Symbol: func_0212D8
+ * Name: SetGadgetHidden
+ * Kind: inferred
+ * Subsystem: Multiplayer / Player gadgets
+ * Confidence: medium
+ * Behavior: Switches the gadget state of a player record. With a nonzero
+ *   mode, state 12 changes to state 2 and func_020710 restarts the gadget.
+ *   With mode 0, any other state changes to 12, the attached part is shut down
+ *   and released, two words and a byte are cleared, and one flag bit is
+ *   removed.
+ * Evidence: func_06F9A8 shuts the part down and func_06FA88 ends it when it
+ *   is marked. func_020710 updates the gadget transition of the player. That
+ *   state 12 means hidden is an inference.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x0212D8; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x0212D8 */
 typedef struct Rec Rec;
 
 struct Rec {
@@ -21,7 +39,7 @@ typedef struct {
 } Part;
 
 extern void func_020710(Rec *r, float t);
-extern void func_06F9A8(Part *p);
+extern void func_06F9A8(Part *p, int mode);
 extern void func_06FA88(Part *p);
 
 void func_0212D8(Rec *r, int mode)
@@ -38,7 +56,7 @@ void func_0212D8(Rec *r, int mode)
             part = (Part *)r->link;
             r->state = 12;
             if (part != 0) {
-                ((void (*)(Part *p, int mode))func_06F9A8)(part, 1);
+                func_06F9A8(part, 1);
                 if ((part->flags & 6) != 0) {
                     func_06FA88(part);
                 }

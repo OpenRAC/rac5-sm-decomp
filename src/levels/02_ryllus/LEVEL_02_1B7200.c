@@ -64,7 +64,7 @@ extern char D_0023D938[];
 extern Pool D_00246BF8[];
 
 extern int func_1B6650(Obj *o);
-extern int func_031758(void *, void *cfg, Obj *o);
+extern int func_031758(float f, void *cfg, Obj *o, char *data);
 extern int func_0833A0(Obj *o, int z);
 extern void func_1B5FC0(Obj *o, int arg, int mode);
 extern int func_088610(float *lo, float *hi, Obj *o);
@@ -108,7 +108,7 @@ void func_1B7200(Obj *o)
 
     st = func_1B6650(o);
     if (st == 10 || st == 7) {
-        r1 = ((int (*)(float f, void *cfg, Obj *o, char *data))func_031758)(0.9f, o->cfg, o, D_0023D938);
+        r1 = func_031758(0.9f, o->cfg, o, D_0023D938);
         if (func_0833A0(o, 0) != 0) {
             if (r1 != 0) {
                 sendMode(o, st == 10 ? 10 : 7);

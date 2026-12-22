@@ -1,0 +1,132 @@
+/* RAC5 role
+ * Symbol: func_195438
+ * Name: ThrowGadgetSpark
+ * Kind: descriptive
+ * Subsystem: Effects / Gadget
+ * Confidence: medium
+ * Behavior: Does nothing when the effect state has no target actor.
+ *   Otherwise it takes the position of the target through func_080DE0, a
+ *   random unit direction, a random value between 0.07 and 0.15 and a random
+ *   color between the two colors selected by func_024808 for gadget 13 and the
+ *   player of the holder, picks one of the two particle systems D_00211660 and
+ *   D_00211664 at random and adds one particle through func_1D9F30.
+ * Evidence: func_024808 returns whether the level of a gadget is above 2;
+ *   the four bytes of the two colors are interpolated with the same random
+ *   weight. The meaning of the four float parameters given to func_1D9F30,
+ *   among them the random value, is not established.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x195438; 16 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_10.REL:0x195438 */
+typedef struct Vec3 {
+    float x;
+    float y;
+    float z;
+} Vec3;
+
+typedef struct Vec4 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec4;
+
+typedef struct Holder {
+    char pad00[0xF8];
+    int player;
+} Holder;
+
+typedef struct Actor Actor;
+
+typedef struct State {
+    Holder *holder;
+    char pad04[4];
+    Actor *target;
+} State;
+
+struct Actor {
+    char pad00[0x58];
+    State *state;
+};
+
+extern void *D_00211660;
+extern void *D_00211664;
+extern unsigned int D_0022D408[2];
+extern unsigned int D_0022D410[2];
+
+extern int rand(void);
+extern float cosf(float x);
+extern float sqrtf(float x);
+extern void func_080DE0(Actor *actor, Vec4 *out, int follow, int drift);
+extern int func_024808(int gadget, int player);
+extern void func_1D9F30(void *system, Vec4 *position, Vec4 *direction, float a, float b, float c, float d, int color, float e, float f);
+
+static inline float Sqrt(float x)
+{
+    return sqrtf(x);
+}
+
+static inline float RandomFloat(float low, float high)
+{
+    float range = high - low;
+
+    return low + range * ((float)rand() * 4.656612873077393e-10f);
+}
+
+static inline float RandomUnit(void)
+{
+    return (float)rand() * 4.656612317965880e-10f;
+}
+
+static inline void RandomDirection(Vec4 *out)
+{
+    float angle;
+    float cosine;
+    float sine;
+    float radial;
+
+    out->z = (float)rand() * 9.313225746154785e-10f - 1.0f;
+    angle = (float)rand() * 2.925836239953128e-09f - 3.1415927410125732f;
+    cosine = cosf(angle);
+    sine = Sqrt(1.0f - cosine * cosine);
+    if (angle < 0.0f)
+        sine = -sine;
+    radial = Sqrt(1.0f - out->z * out->z);
+    out->x = cosine * radial;
+    out->y = sine * radial;
+}
+
+static inline unsigned int LerpColor(const unsigned int a, const unsigned int b, float t)
+{
+    float s = 1.0f - t;
+    int red = (int)((a & 0xFF) * s + (b & 0xFF) * t);
+    int green = (int)(((a >> 8) & 0xFF) * s + ((b >> 8) & 0xFF) * t);
+    int blue = (int)(((a >> 16) & 0xFF) * s + ((b >> 16) & 0xFF) * t);
+    int alpha = (int)(((a >> 24) & 0xFF) * s + ((b >> 24) & 0xFF) * t);
+
+    return (alpha << 24) | (blue << 16) | (green << 8) | red;
+}
+
+void func_195438(Actor *actor)
+{
+    State *state = actor->state;
+    Vec4 position;
+    Vec4 direction;
+    float size;
+    int upgraded;
+    unsigned int color;
+    void *system;
+
+    if (state->target == 0)
+        return;
+    func_080DE0(state->target, &position, 0, 0);
+    RandomDirection(&direction);
+    size = RandomFloat(0.07000000029802322f, 0.15000000596046448f);
+    upgraded = func_024808(13, state->holder->player);
+    color = LerpColor(D_0022D408[upgraded], D_0022D410[upgraded], RandomUnit());
+    system = D_00211660;
+    if (rand() >> 30)
+        system = D_00211664;
+    func_1D9F30(system, &position, &direction, 0.10000000894069672f, 0.4000000357627869f, size, 8.000159f, color, 3.0000596f, 0.0f);
+}

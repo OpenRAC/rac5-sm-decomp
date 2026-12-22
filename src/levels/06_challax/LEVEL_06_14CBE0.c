@@ -91,7 +91,7 @@ typedef struct {
 extern int D_001F5994;
 extern Entry D_0021C478[];
 extern int func_15BD78(char *a, Obj *b, int c, float x, float y);
-extern int func_02DCB0(State *st);
+extern int func_02DCB0(State *st, Obj *o);
 extern int func_07B530(Vec4 *lo, Vec4 *hi, Obj *o);
 extern void func_08E1C0(Entry *e, Node *n, Vec4 *a, Vec4 *b, unsigned int fl);
 
@@ -156,7 +156,7 @@ int func_14CBE0(Obj *o)
     if (!Reloc(&st->link_30)) {
         return 0;
     }
-    ((int (*)(State *st, Obj *o))func_02DCB0)(st, o);
+    func_02DCB0(st, o);
     o->cfg_40->recs_04[o->idx_44].scale_28 = 1.0f;
     n = o->node_58;
     n->kind_0E = 2;

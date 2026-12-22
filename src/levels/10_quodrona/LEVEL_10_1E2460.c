@@ -1,4 +1,20 @@
-/* LEVEL_10:0x1E2460 -- per-frame update of an attached collision proxy: runs a probe against the owner, moves the proxy's bounds to the target, re-registers it with the target's flag set and, when the probe missed, calls the two state hooks of the object's vtable (the second with the first one's result). */
+/* RAC5 role
+ * Symbol: func_1E2460
+ * Name: UpdatePathActorState
+ * Kind: inferred
+ * Subsystem: Actors / Movement
+ * Confidence: medium
+ * Behavior: Updates one state of an actor: moves it one step along its path
+ *   with func_02FEE8, registers the bounds of its linked owner again in the
+ *   collision pool and, when the move returned 0, asks the first function of
+ *   the state table for the next state and passes it to the second one.
+ * Evidence: func_02FEE8 returns the result code of the path step and
+ *   receives flag 2. func_095BC8 and func_0955E0 remove and add a node of the
+ *   pools at D_00238AF8. The state numbers and the class are not known.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x1E2460; one complete USA placement
+ */
+
+/* LEVEL_10.REL:0x1E2460 */
 typedef struct { float x, y, z; } Vec3;
 typedef struct { char pad00[0x0C]; int w0C; int w10; int w14; char pad18[0x34 - 0x18]; } Rec34;
 typedef struct { char pad00[4]; Rec34 *recs; char pad08[0x3F - 8]; unsigned char b3F; } Type;
@@ -46,7 +62,7 @@ extern Rec68 D_00238AF8[];
 extern char D_00234310[];
 
 extern float D_002167C0;
-extern void func_02FEE8(float f, Owner *owner, Obj *o, char *tbl, unsigned long n);
+extern int func_02FEE8(float, Owner *, Obj *, char *, unsigned int);
 extern void func_095BC8(Rec68 *r, unsigned int idx);
 extern void func_0955E0(Rec68 *r, Proxy *p, Vec3 *lo, Vec3 *hi, unsigned int bits);
 
@@ -111,7 +127,7 @@ void func_1E2460(Obj *obj)
 
     owner = obj->owner;
     st = obj->state;
-    res = ((int (*)(float, Owner *, Obj *, char *, unsigned long))func_02FEE8)(D_002167C0, owner, obj, D_00234310, 2);
+    res = func_02FEE8(D_002167C0, owner, obj, D_00234310, 2);
     UpdateProxy(st);
     if (res == 0) {
         vt = st->vt;

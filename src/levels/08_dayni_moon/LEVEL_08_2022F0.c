@@ -1,4 +1,21 @@
-/* LEVEL_08:0x2022F0 -- spawns an animated lightweight object at a position and registers its spatial bounds. */
+/* RAC5 role
+ * Symbol: func_2022F0
+ * Name: SpawnAnimatedPiece
+ * Kind: descriptive
+ * Subsystem: Effects / Pooled objects
+ * Confidence: medium
+ * Behavior: Creates an animated object from the pool D_003EB140 at a
+ *   position. Sets up its matrix, starts its animation at the first frame,
+ *   gives it a random life of 20 to 21 frames and registers its bounds in the
+ *   small or large collision grid. Does nothing when the pool is full.
+ * Evidence: func_0AA518 returns a free record and reports failure,
+ *   func_20FC68 and func_2100F8 set the animation, and func_089D30 and
+ *   func_09D490 compute and register the bounds. That the random value is a
+ *   life time is an inference. What the object looks like is not known.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x2022F0; one complete USA placement
+ */
+
+/* LEVEL_08.REL:0x2022F0 */
 typedef struct {
     float x;
     float y;
@@ -64,7 +81,7 @@ extern int rand(void);
 extern int func_089D30(Vec4 *lo, Vec4 *hi, void *owner);
 extern void func_09D490(Region *r, SpatialNode *node, Vec4 *lo, Vec4 *hi, unsigned int flags);
 
-void func_2022F0(Vec3 *a0, float d)
+void func_2022F0(Vec3 *a0)
 {
     Vec4 lo;
     Vec4 hi;
@@ -74,7 +91,6 @@ void func_2022F0(Vec3 *a0, float d)
     SpatialNode *node;
     float t;
     float minLife;
-    (void)d;
 
     obj = func_0AA518(&ok, &D_003EB140, 1);
     if (ok == 0) {

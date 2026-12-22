@@ -1,5 +1,23 @@
+/* RAC5 role
+ * Symbol: func_128A88
+ * Name: TranslateMatrixLocal
+ * Kind: descriptive
+ * Subsystem: Vector math / Matrix
+ * Confidence: high
+ * Behavior: Copies a 4x4 matrix and moves its translation by an offset given
+ *   in the axes of the matrix. The fourth column of the output is set to 0, 0,
+ *   0 and 1. The integer argument between output and input is not read.
+ * Evidence: The new fourth row is the offset times the three axis rows plus
+ *   the old translation. The callers pass 0 or a context pointer that is 0 as
+ *   the unread argument.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x128A88, LEVEL_02.REL + 0x12EDC0,
+ *   LEVEL_03.REL + 0x126C48 and 17 more placements of this source; 20 complete
+ *   USA placements share this behavior
+ */
+
+/* LEVEL_01.REL:0x128A88 */
 void func_128A88(float x, float y, float z, float *out,
-                 long long unused, const float *matrix)
+                 int unused, const float *matrix)
 {
     float m0 = matrix[0];
     float m1 = matrix[1];

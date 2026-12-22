@@ -1,4 +1,22 @@
-/* LEVEL_08:0x078E00 -- placement copy of LEVEL_04_075198.c: spawns an effect object from a definition at a source position. */
+/* RAC5 role
+ * Symbol: func_078E00
+ * Name: SpawnTextureParticle
+ * Kind: descriptive
+ * Subsystem: Particles / Creation
+ * Confidence: medium
+ * Behavior: Creates one particle at the position of a source with a texture
+ *   chosen at random from the list of its settings. Sets color and size,
+ *   computes the second point with func_079070, installs the update callback
+ *   func_079668 and stores owner, settings and source. Returns the particle,
+ *   or 0 when none is left.
+ * Evidence: func_09BAE8 returns a cleared particle record for a layer, a
+ *   blend mode and a texture number. The texture numbers come from D_002E7040.
+ *   What func_079070 computes was not read in detail.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x078E00; 3 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x078E00 */
 struct Vec3 {
     float x, y, z;
 };
@@ -38,7 +56,7 @@ struct Ent {
     unsigned short pad;
 };
 extern struct Ent D_002E7040[];
-extern struct Fx *func_09BAE8(int a, int b, int c, int d);
+extern struct Fx *func_09BAE8(int a, int b, int c, int d, int e);
 extern void func_079070(struct Vec3 *a, struct Vec3 *b, void *c, struct Def *d);
 extern void func_079668(void);
 extern int rand(void);
@@ -58,7 +76,7 @@ struct Fx *func_078E00(void *owner, struct Def *def, struct Src *src)
     } else {
         r = 0;
     }
-    fx = ((struct Fx * (*)(int a, int b, int c, int d, int e))func_09BAE8)(0, 1, D_002E7040[def->list[r]].id, 1, 1);
+    fx = func_09BAE8(0, 1, D_002E7040[def->list[r]].id, 1, 1);
     if (fx == 0) {
         return 0;
     }

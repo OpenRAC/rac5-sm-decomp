@@ -1,6 +1,22 @@
-/* USA LEVEL_01.REL:0x10F6F0, complete 140-byte body.
- * The usage helper receives both the asset kind and consumed bytes, including
- * alignment padding. Its second argument is live in the retail call. */
+/* RAC5 role
+ * Symbol: func_10F6F0
+ * Name: MEM_memalign
+ * Kind: recovered
+ * Subsystem: Memory / Level heap
+ * Confidence: high
+ * Behavior: Takes an aligned block from the level heap. When size plus
+ *   alignment fit in the remaining bytes, it moves the cursor, counts the
+ *   block, books the used bytes for the asset type and returns the address;
+ *   otherwise it returns 0. The name and the last argument are not read.
+ * Evidence: The boot program contains the same routine under the symbol
+ *   MEM_memalign__FUiUi12MEMAssetTypePcUi. D_00331738 holds cursor, last
+ *   block, remaining bytes and block count, and func_10F630 adds the used
+ *   bytes to a table by asset type.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x10F6F0; 21 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_01.REL:0x10F6F0 */
 /* USA LEVEL_01:10F6F0, 140-byte candidate; measured 26 November 2026.
  * Profile pinned, assembler gnu-ee-trial; options: default.
  * Compiled 140 bytes: 13 differing words; first difference +0x38. No matching credit.
@@ -25,7 +41,7 @@ typedef struct Arena {
 extern Arena D_00331738;
 extern void func_10F630(int arg, int consumed);
 
-unsigned int func_10F6F0(unsigned int align, unsigned int size, int arg)
+unsigned int func_10F6F0(unsigned int align, unsigned int size, int arg, const char *name, unsigned int extra)
 {
   Arena *a = &D_00331738;
   unsigned int remaining = a->remaining;

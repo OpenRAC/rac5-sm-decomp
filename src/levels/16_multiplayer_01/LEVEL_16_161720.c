@@ -1,5 +1,21 @@
-/* LEVEL_16:0x161720 -- integrates the object's vertical speed, flags a helper while it moves, and calls a fallback when the new height drops below -30. */
+/* RAC5 role
+ * Symbol: func_161720
+ * Name: FallToGround
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Movement
+ * Confidence: high
+ * Behavior: Lets an object fall for one step with an acceleration of 3 units
+ *   per second squared and looks for ground within 0.4 units with func_013A40.
+ *   Returns 1 when ground was found within reach, otherwise 0. Below a height
+ *   of -30 it shuts the object down and returns 0.
+ * Evidence: The position and the fall speed are stored in the state record,
+ *   and flag 8 of a collision record is set only during the probe so that the
+ *   probe skips the object itself. func_013A40 stores the ground height in the
+ *   position.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x161720; one complete USA placement
+ */
 
+/* LEVEL_16.REL:0x161720 */
 typedef struct {
     char pad0[0x30];
     float x30;
@@ -26,7 +42,7 @@ typedef struct {
     Sub *sub58;
 } Obj;
 
-void func_06F940(Obj *o);
+void func_06F940(Obj *o, int a);
 int func_013A40(void *p, int a, int b, float f);
 
 int func_161720(Obj *o, float f12)
@@ -45,7 +61,7 @@ int func_161720(Obj *o, float f12)
     f1 = s->y34 + f0 * f12;
     s->y34 = f1;
     if (f1 < -30.0f) {
-        ((void (*)(Obj *o, int a))func_06F940)(o, 1);
+        func_06F940(o, 1);
         return 0;
     }
     q = (Sub2 *)((char *)s + 0x84);

@@ -1,4 +1,23 @@
-/* LEVEL_01:0x1C2888 -- per-frame update of an attached object: counts down its timer and runs its check, then refreshes the pooled bounding box around its current target (unregistering the previous pool entry first) and picks the next state. */
+/* RAC5 role
+ * Symbol: func_1C2888
+ * Name: UpdateTimedAdvanceState
+ * Kind: inferred
+ * Subsystem: Enemies / Behavior state
+ * Confidence: medium
+ * Behavior: Updates one state of an actor and lowers its timer. Requests a
+ *   state of kind 3 when func_1C1DF8 returns nonzero. While time remains and
+ *   the path node is not marked, moves the actor by a stored vector with
+ *   func_02FF10 and registers its bounds again in the collision pool. Requests
+ *   a state of kind 0 when the time is over, the node is marked or the move
+ *   does not return 1.
+ * Evidence: func_02FF10 returns the result code of the path step,
+ *   func_1C1E90 receives the old state and the kind of the next one, and
+ *   func_095858 and func_095270 remove and add a node of the pools at
+ *   D_0022F6F8. The meaning of the kinds is not known.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x1C2888; one complete USA placement
+ */
+
+/* LEVEL_01.REL:0x1C2888 */
 typedef struct Obj Obj;
 
 typedef struct {
@@ -87,7 +106,7 @@ extern char D_00229510[];
 extern Pool D_0022F6F8[];
 
 extern int func_1C1DF8(Obj *o);
-extern unsigned int func_02FF10(void *out, void *actor, void *offset, float *other, unsigned long flags, float amount);
+extern unsigned int func_02FF10(void *out, void *actor, void *offset, float *other, unsigned int flags, float amount);
 extern void func_1C1E90(Obj *o, int arg, int mode);
 extern void func_095858(Pool *pool, unsigned int index);
 extern void func_095270(Pool *pool, unsigned short *handle, float *lo, float *hi, unsigned int flags);

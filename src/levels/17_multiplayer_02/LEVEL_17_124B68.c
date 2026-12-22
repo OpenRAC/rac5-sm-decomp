@@ -1,6 +1,25 @@
-/* LEVEL_17:0x124B68 -- placement copy of LEVEL_16_125140.c: when a global flag is set and a probe returns 1, formats a label and draws it. */
+/* RAC5 role
+ * Symbol: func_124B68
+ * Name: DrawFadingCounter
+ * Kind: inferred
+ * Subsystem: Multiplayer / Screen display
+ * Confidence: low
+ * Behavior: Does nothing unless D_001B0AA4 is set and func_112590 returns 1.
+ *   Otherwise it builds a white color with the alpha from D_001B0AA4, draws
+ *   sprite list 7 in it with func_09C690, draws one more sprite, formats the
+ *   number D_002D3DA0 and draws the text so that it ends at a fixed screen
+ *   position.
+ * Evidence: func_09C690 draws every sprite of a list with a color and a
+ *   rotation, and func_098CE0 draws scaled text that ends at a position.
+ *   func_112590 returns the stored word that this function compares with 1.
+ *   What the number counts is not established.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x124B68; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x124B68 */
 int func_112590(void);
-int func_09C690(int a, int b, float c);
+void func_09C690(int a, int b, float c);
 void func_09B0C0(int a, int b, int c, int d, int e, int f);
 void func_096858(int a);
 void func_098CE0(int a, int b, char *c, float d, float e);

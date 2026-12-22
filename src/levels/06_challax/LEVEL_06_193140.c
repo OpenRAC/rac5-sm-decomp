@@ -1,11 +1,29 @@
-/* LEVEL_06:0x193140 -- placement copy of LEVEL_01_19D568.c: forwards five arguments to a handler when the key matches the current one, otherwise reports 1. */
-extern int D_0022245C;
-extern void func_0383B8(long long first, long long second, long long third, long long fourth, long long fifth);
+/* RAC5 role
+ * Symbol: func_193140
+ * Name: DamagePlayerCallback
+ * Kind: descriptive
+ * Subsystem: Combat / Damage
+ * Confidence: high
+ * Behavior: Hit callback of the player. When the hit object is the player
+ *   object, applies the hit with func_0383B8 and returns its result; for any
+ *   other object returns 1.
+ * Evidence: The object is compared with D_0022245C. func_0383B8 passes the
+ *   damage, element, hit class, point, direction and source to the damage
+ *   routine of the player.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x193140; 13 complete USA placements
+ *   share this behavior
+ */
 
-int func_193140(int key, int a, int b, int c, int d, int e)
+/* LEVEL_06.REL:0x193140 */
+extern int D_0022245C;
+extern int func_0383B8(float duration, int effect, int mode, const float *position,
+                       const float *axis, void *object);
+
+int func_193140(float duration, int key, int effect, int mode, const float *position,
+                const float *axis, void *object)
 {
-    if (key != D_0022245C) {
-        return 1;
+    if (key == D_0022245C) {
+        return func_0383B8(duration, effect, mode, position, axis, object);
     }
-    func_0383B8(a, b, c, d, e);
+    return 1;
 }

@@ -1,4 +1,26 @@
-/* LEVEL_23:0x041890 -- placement copy of LEVEL_01_0484B0.c: turns stick and button input into movement axes and updates the control-active flag. */
+/* RAC5 role
+ * Symbol: func_041890
+ * Name: UpdateMoveFromStick
+ * Kind: descriptive
+ * Subsystem: Player / Input
+ * Confidence: high
+ * Behavior: Turns two stick bytes and the button word into the movement of
+ *   an actor. Unless the state is 0x48, held direction buttons replace the
+ *   stick axes, flag bit 52 is set while a button of the mask 0xC00 is held or
+ *   the input mode is 2, and otherwise a stick axis above 0.01 clears it. The
+ *   bit is also cleared when func_030958 returns 0 or the state is 1.
+ *   func_0415F8 then writes the movement vector and its value is returned. The
+ *   last argument is not read.
+ * Evidence: func_0309B8 converts a stick byte to an axis value, func_07E118
+ *   and func_07E150 test the left and right buttons, and func_0415F8 projects
+ *   the axes on the ground plane and returns the length. The caller stores the
+ *   result as the strength of the movement. The byte at 0x392 is cleared when
+ *   flag bit 52 becomes set; its use is not known.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x041890; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x041890 */
 typedef struct {
     char pad0[0x24];
     int mode;
@@ -20,9 +42,9 @@ extern float func_0309B8(long);
 extern int func_07E118(int);
 extern int func_07E150(int);
 extern long long func_030958(Obj *);
-extern void func_0415F8(Obj *, int, float, float);
+extern float func_0415F8(Obj *, float *, float, float);
 
-void func_041890(Obj *obj, int a1, int a2, int a3, int in)
+float func_041890(Obj *obj, float *move, long a2, long a3, int in, int unused)
 {
     float x, y;
     unsigned long long was;
@@ -55,5 +77,5 @@ void func_041890(Obj *obj, int a1, int a2, int a3, int in)
         if (now)
             obj->b392 = 0;
     }
-    func_0415F8(obj, a1, x, y);
+    return func_0415F8(obj, move, x, y);
 }

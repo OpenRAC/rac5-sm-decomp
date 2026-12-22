@@ -63,9 +63,9 @@ class GenProgressReportTests(unittest.TestCase):
         self.assertEqual(report["version"], 2)
         m = report["measures"]
         self.assertEqual(m["total_code"], "5171336")
-        self.assertEqual(m["matched_code"], "1826176")
-        self.assertAlmostEqual(m["matched_code_percent"], 35.3134, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (10542, 14616))
+        self.assertEqual(m["matched_code"], "2652852")
+        self.assertAlmostEqual(m["matched_code_percent"], 51.2992, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (11467, 14616))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
@@ -87,8 +87,8 @@ class GenProgressReportTests(unittest.TestCase):
         _by_module, unique_bytes, unique_sources = gen_progress_report.accepted_us_level_bodies(
             json.loads(gen_progress_report.STATUS.read_text(encoding="utf-8"))
         )
-        self.assertEqual(unique_bytes, 11646024)
-        self.assertEqual(unique_sources, 71350)
+        self.assertEqual(unique_bytes, 17185756)
+        self.assertEqual(unique_sources, 77346)
 
     def test_map_tiles_follow_the_source_tree_and_sum_to_the_headline(self) -> None:
         units = self.us["units"]

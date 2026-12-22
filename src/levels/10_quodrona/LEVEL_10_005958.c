@@ -1,5 +1,23 @@
-/* LEVEL_10:0x005958 -- placement copy of LEVEL_01_005B98.c: builds a point at base + camera forward * dist + normalized (camera forward x direction) * side. */
+/* RAC5 role
+ * Symbol: func_005958
+ * Name: BuildOffsetViewPoint
+ * Kind: descriptive
+ * Subsystem: Camera
+ * Confidence: medium
+ * Behavior: Writes the end point of a camera line. func_0058F0 first
+ *   computes the view direction from two points, a third vector and a scale.
+ *   The function then adds the forward axis of the camera times its forward
+ *   offset to the base point, and the normalized cross product of that axis
+ *   and the direction times the side offset.
+ * Evidence: The camera record is read through D_001F8254, with the forward
+ *   axis at 0x60 and the two offsets at 0x288 and 0x28C. The obstruction test
+ *   calls this function twice with two camera distances. func_0058F0 subtracts
+ *   a scaled vector from the second point.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x005958; 20 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_10.REL:0x005958 */
 typedef struct Cam {
     char pad_00[0x60];
     float fwd[3];
@@ -10,7 +28,7 @@ typedef struct Cam {
 
 extern Cam *D_001F8254[1];
 extern float sqrtf(float x);
-extern void func_0058F0(int a, int b, float *dir);
+extern void func_0058F0(int a, int b, float *dir, float scale);
 
 static __inline__ void Cross(float *o, float *a, float *b)
 {
@@ -36,11 +54,11 @@ static __inline__ void AddScaled(float *o, float *a, float *b, float s)
     o[2] = a[2] + b[2] * s;
 }
 
-void func_005958(float *out, int a, float *base, int b, float *dir)
+void func_005958(float *out, int a, float *base, int b, float *dir, float scale)
 {
     float c[3];
 
-    func_0058F0(a, b, dir);
+    func_0058F0(a, b, dir, scale);
     Cross(c, D_001F8254[0]->fwd, dir);
     Norm(c);
     AddScaled(out, base, D_001F8254[0]->fwd, D_001F8254[0]->dist);

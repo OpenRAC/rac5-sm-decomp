@@ -1,6 +1,23 @@
-extern void func_029A70(int);
+/* RAC5 role
+ * Symbol: HIT_fclose__FPi
+ * Name: HIT_fclose
+ * Kind: recovered
+ * Subsystem: File system / High level I/O
+ * Confidence: high
+ * Behavior: Closes an open file: passes the file number minus one to
+ *   func_029A70 and returns its result.
+ * Evidence: The boot program contains the same routine under the symbol
+ *   HIT_fclose__FPi. func_029A70 releases the handle and repeats the close
+ *   call while the disc check asks for it; it returns the value of the last
+ *   close call.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x11A148; 21 complete USA placements
+ *   share this behavior
+ */
 
-void HIT_fclose__FPi(int index)
+/* LEVEL_01.REL:0x11A148 */
+extern int func_029A70(int);
+
+int HIT_fclose__FPi(int index)
 {
-    func_029A70(index - 1);
+    return func_029A70(index - 1);
 }

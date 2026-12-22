@@ -20,6 +20,12 @@ class FamilyIdentityTests(unittest.TestCase):
         self.assertEqual(normalized_control(first), normalized_control(renamed))
         self.assertNotEqual(normalized_control(first), normalized_control(swapped))
 
+    def test_comments_are_not_control_logic(self) -> None:
+        body = 'void func_0010(void)\n{\n    func_0020("/* kept */");\n}\n'
+        described = "/* RAC5 role\n * Scope: LEVEL_02.REL + 0x30\n */\n\n" + body.replace("0010", "0030")
+        self.assertEqual(normalized_control(body), normalized_control(described))
+        self.assertIn("/* kept */", normalized_control(described))
+
     def test_data_policy_requires_independent_target_identity(self) -> None:
         self.assertTrue(data_policy("no_local_data", [{}, {}]))
         self.assertFalse(data_policy("no_local_data", [{}, {0: ("unexpected", True, 0)}]))

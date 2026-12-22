@@ -1,6 +1,24 @@
+/* RAC5 role
+ * Symbol: func_120C70
+ * Name: GetLockedOptionMask
+ * Kind: inferred
+ * Subsystem: Multiplayer / Options page
+ * Confidence: medium
+ * Behavior: Returns the bit mask of the options that may not be changed: 0
+ *   while the settings are disabled, 0x20 in mode 2, 0x22 in mode 3 and 0 in
+ *   every other mode. The argument is not read; the values are taken from
+ *   D_001BD510.
+ * Evidence: The options page shifts the result by the number of the selected
+ *   entry and refuses the change when the bit is set. The caller passes the
+ *   address of the same settings record. The names of the modes are not known.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x120C70; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_18.REL:0x120C70 */
 typedef struct { int before; int disabled; int mode; } State;
 extern State D_001BD510;
-int func_120C70(void)
+int func_120C70(State *unused)
 {
     int result = 0;
     if (D_001BD510.disabled == 0) {

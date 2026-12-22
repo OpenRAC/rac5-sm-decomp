@@ -1,4 +1,24 @@
-/* LEVEL_20:0x05E948 -- placement copy of LEVEL_16_06F940.c: releases an object's link when its flag is set. */
+/* RAC5 role
+ * Symbol: func_05E948
+ * Name: ShutDownObject
+ * Kind: descriptive
+ * Subsystem: Objects / Lifetime
+ * Confidence: high
+ * Behavior: Shuts down an active object and does nothing for an inactive
+ *   one. Stops its positional sounds, calls the release callback of its class,
+ *   lowers the active count of the class and clears the active flag. When the
+ *   class data has flag 0x80 it ends the object at once with func_05EA28;
+ *   otherwise it sets flags 2 and 4 and raises the count of ended objects. The
+ *   second argument is not read.
+ * Evidence: func_0635C0 stops the looping sounds of the object. The
+ *   single-player version of this function has the same steps and uses its
+ *   second argument to report the end of some objects. All callers pass 0 or
+ *   1. The names of the two counters follow from their use.
+ * Scope: SCUS_976.15, LEVEL_20.REL + 0x05E948; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_20.REL:0x05E948 */
 typedef struct Obj Obj;
 
 typedef struct {
@@ -26,7 +46,7 @@ struct Obj {
 extern void func_0635C0(Obj *o);
 extern void func_05EA28(Obj *o);
 
-void func_05E948(Obj *o)
+void func_05E948(Obj *o, int unused)
 {
     if (o->flags & 1) {
         func_0635C0(o);

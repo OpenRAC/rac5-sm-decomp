@@ -1,4 +1,22 @@
-/* LEVEL_08:0x1C1A48 -- per-frame update of an attached object: when its check passes picks a state, otherwise refreshes the pooled bounding box around its current target (unregistering the previous pool entry first) and picks the next state. */
+/* RAC5 role
+ * Symbol: func_1C1A48
+ * Name: UpdateAdvanceState
+ * Kind: inferred
+ * Subsystem: Enemies / Behavior state
+ * Confidence: medium
+ * Behavior: Updates one state of an actor. Changes to state 7 when
+ *   func_01AE08 returns nonzero for its trigger and to state 6 when the
+ *   current path node is marked. Otherwise moves the actor along its path with
+ *   func_030678, registers its bounds again in the collision pool, and changes
+ *   to state 3 when the move does not return 1.
+ * Evidence: func_030678 returns the result code of the path step,
+ *   func_09D778 and func_09D190 remove and add a node of the pools at
+ *   D_0027E978, and func_1C1258 receives the old and the new state. The
+ *   meaning of the state numbers is not known.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1C1A48; one complete USA placement
+ */
+
+/* LEVEL_08.REL:0x1C1A48 */
 typedef struct Obj Obj;
 
 typedef struct {
@@ -69,8 +87,8 @@ extern float D_002574C0;
 extern char D_00271678[];
 extern Pool D_0027E978[];
 
-extern void func_01AE08(void *value);
-extern int func_030678(float amount, char *out, char *actor, float *other, unsigned long flags);
+extern int func_01AE08(void *value);
+extern int func_030678(float amount, char *out, char *actor, float *other, unsigned int flags);
 extern void func_1C1258(Obj *o, int arg, int mode);
 extern void func_09D778(Pool *pool, unsigned int index);
 extern void func_09D190(Pool *pool, Rec *rec, float *lo, float *hi, unsigned int flags);
@@ -145,7 +163,7 @@ void func_1C1A48(Obj *o)
 
     cfg = o->cfg;
     rec = o->rec;
-    c = (unsigned char)((int (*)(void *value))func_01AE08)(cfg->w2C);
+    c = (unsigned char)func_01AE08(cfg->w2C);
     if (c != 0) {
         func_1C1258(o, o->b45, 7);
         return;

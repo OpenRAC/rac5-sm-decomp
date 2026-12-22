@@ -77,7 +77,7 @@ extern void func_0A7468(void);
 extern void func_0A7510(int index, char *name, int flag, int value);
 extern void func_0A57A0(unsigned int index, unsigned int value);
 extern void func_0A56A8(int index, int value);
-extern void func_06FF78(Obj *o);
+extern void func_06FF78(Obj *, int);
 
 static __inline__ unsigned int *MinRef(unsigned int *a, unsigned int *b)
 {
@@ -107,7 +107,7 @@ void func_1652D0(Obj *o, Msg *m)
             item = (Item *)func_021A90(st->weapon, -1);
             sprintf(D_002D6AF0, func_10E8A8(0x238), func_10E8A8(item->name));
             Announce(m);
-            ((void (*)(Obj *, int))func_06FF78)(o, 1);
+            func_06FF78(o, 1);
         }
     }
     if (st->flags & 2) {
@@ -129,7 +129,7 @@ void func_1652D0(Obj *o, Msg *m)
                 func_10E6F8((unsigned char *)D_002D6AF0, 0x40);
             }
             Announce(m);
-            ((void (*)(Obj *, int))func_06FF78)(o, 1);
+            func_06FF78(o, 1);
         }
     }
 }

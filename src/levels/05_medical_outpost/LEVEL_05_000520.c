@@ -1,16 +1,31 @@
-/* LEVEL_05.REL 0x000520 -- takes one twenty-byte record out of the level's
-   table and hands two of its fields to the shared helper. */
+/* RAC5 role
+ * Symbol: func
+ * Name: IsLevelRecordUnlocked
+ * Kind: inferred
+ * Subsystem: Save data / Unlock bits
+ * Confidence: medium
+ * Behavior: Copies one 20-byte record of a table and returns the unlock bit
+ *   named by two of its words. func_0004F8 receives the fourth word as byte
+ *   index and the second word as bit number.
+ * Evidence: func_0004F8 returns 1 for index 0 and else one bit of the bytes
+ *   at 0x859 of the save record. The slot menu shows another text when the
+ *   result is 0. What the records of the table stand for is not established.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x000520; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_05.REL:0x000520 */
 typedef struct {
     int w[5];
 } Rec;
 
 extern Rec D_1FA400[];
 
-extern void func_0004F8(int first, int second);
+extern int func_0004F8(int first, int second);
 
-void func(int index)
+int func(int index)
 {
     Rec tmp = D_1FA400[index];
 
-    func_0004F8(tmp.w[3], tmp.w[1]);
+    return func_0004F8(tmp.w[3], tmp.w[1]);
 }

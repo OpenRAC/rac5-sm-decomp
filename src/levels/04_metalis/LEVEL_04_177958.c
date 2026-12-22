@@ -1,4 +1,21 @@
-/* LEVEL_04:0x177958 -- placement copy of LEVEL_01_16CA18.c: marks one entry flag, bumps a small counter, and conditionally runs a helper on the entry. */
+/* RAC5 role
+ * Symbol: func_177958
+ * Name: MarkGroupMemberReady
+ * Kind: inferred
+ * Subsystem: AI / Group positions
+ * Confidence: medium
+ * Behavior: Marks one member of a group as ready and counts it, once for
+ *   each member. While the count is not above the limit of the settings it
+ *   also sets the second flag of the member and places the group again with
+ *   func_17A050.
+ * Evidence: The members are 28 bytes apart with their flags at 0x18, the
+ *   count is the byte at 0x158 of the group and the limit the byte at 0x15 of
+ *   the settings. The meaning of the two flags is inferred from their use.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x177958; 9 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_04.REL:0x177958 */
 typedef struct {
     char pad_00[0x15];
     unsigned char f_15;
@@ -21,7 +38,7 @@ typedef struct {
     Ctx *f_58;
 } Obj;
 
-extern void func_17A050(long long first, long long second);
+extern void func_17A050(Ctx *group, Sub *settings);
 
 void func_177958(Obj *a0, int a1)
 {
@@ -39,7 +56,7 @@ void func_177958(Obj *a0, int a1)
         c->f_158 = c->f_158 + 1;
         if (t->f_15 >= c->f_158) {
             e->f_18 = e->f_18 | 2;
-            func_17A050((long long)c, (long long)t);
+            func_17A050(c, t);
         }
     }
 }

@@ -1,6 +1,25 @@
+/* RAC5 role
+ * Symbol: func_0b7e48
+ * Name: SetGridCellColors
+ * Kind: inferred
+ * Subsystem: Menus / Grid list
+ * Confidence: medium
+ * Behavior: Stores three colors in one cell of a menu row, clears the byte
+ *   at 0x24 of the cell and marks the cell with func_0B7DA8. Returns 0 without
+ *   a change when the row does not exist, else the result of func_0B7DA8. The
+ *   last argument is not read.
+ * Evidence: Rows are reached through the pointer table of the menu, whose
+ *   second word is the row count, and cells are 0x30 bytes apart. The item
+ *   menu passes the same gray three times for unavailable rows. All callers
+ *   pass 0 as the last argument.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x0B7E48; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_05.REL:0x0B7E48 */
 extern int func_0B7DA8(int *set, unsigned int index, int slot, int value);
 
-int func_0b7e48(int *set, unsigned int index, int slot, int a, int b, int c)
+int func_0b7e48(int *set, unsigned int index, int slot, int a, int b, int c, int unused)
 {
     int stride;
 

@@ -33,7 +33,7 @@ typedef struct Ring {
 
 extern float D_00206D08[3];
 extern float sqrtf(float);
-extern void func_11A870(float *q, float *g, float *s);
+extern void func_11A870(float *q, float *g, float *s, float ang);
 
 static inline void vcopy(float *o, float *a)
 {
@@ -95,7 +95,7 @@ void func_0D82D0(Ring *r, Pos *e, float scale, float f28)
             if (idx == 2)
                 vcopy(el->q, D_00206D08);
             else
-                ((void (*)(float *q, float *g, float *s, float ang))func_11A870)(el->q, D_00206D08, v, (idx - 2) * 0.7853982f);
+                func_11A870(el->q, D_00206D08, v, (idx - 2) * 0.7853982f);
             vscale(el->q, scale);
             el++;
             idx++;

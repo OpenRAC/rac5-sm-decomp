@@ -1,5 +1,23 @@
-/* LEVEL_22:0x055508 -- conditional update of a record after a probe call. */
+/* RAC5 role
+ * Symbol: func_055508
+ * Name: NotePlayerGatePass
+ * Kind: inferred
+ * Subsystem: Skyboard race / Gates
+ * Confidence: medium
+ * Behavior: Reacts to the player passing a gate, unless func_057DD8 returns
+ *   0. Calls func_0573D0 with the player, the state byte at 0x108 and 5, plays
+ *   an effect at the player position, starts animation 0x3D of the attached
+ *   model and sets two values of D_0018AB78 to about 160 and its byte at 0x1B6
+ *   to 3.
+ * Evidence: D_00186D40 is the player object of the race and the gate update
+ *   calls this function when the current racer passes. func_0573D0 receives
+ *   the current state and the new state 5. The meaning of the two stored
+ *   values is not known.
+ * Scope: SCUS_976.15, LEVEL_22.REL + 0x055508; 2 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_22.REL:0x055508 */
 extern char D_00186D40[];
 extern char D_0018AB78[];
 
@@ -8,7 +26,7 @@ void func_0573D0(void *a0, int a1, int a2);
 void func_0D5840(int a0, void *a1);
 void func_06F718(void *a0, int a1, int a2, int a3, float f12, float f13);
 
-void func_055508(void *a0)
+void func_055508(void)
 {
     unsigned char *s0 = (unsigned char *)D_00186D40;
     char *g;

@@ -1,4 +1,23 @@
-/* LEVEL_18:0x17EEB0 -- placement copy of LEVEL_16_17E878.c: replaces a spawned object tied to a context and fills its bit masks from a table. */
+/* RAC5 role
+ * Symbol: func_17EEB0
+ * Name: RespawnWeaponPack
+ * Kind: inferred
+ * Subsystem: Multiplayer / Weapon pack
+ * Confidence: medium
+ * Behavior: Replaces the weapon pack of a player. Shuts down the active pack
+ *   that belongs to the player, creates a new object of the class 0x7367AAD1
+ *   at the player position and throws it with func_17F300; when that fails the
+ *   object is shut down again. Then stores which of the gadgets 2 to 15 the
+ *   player owns, their levels and their mods as bit masks.
+ * Evidence: func_06EEF8 creates an object of a class and func_021710 returns
+ *   the gadget record of a player by slot. The masks come from the words at
+ *   0x50 and 0x3C and the three bytes at 0x48 of each gadget record. That the
+ *   object is the dropped weapon pack is inferred from its contents.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x17EEB0; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_18.REL:0x17EEB0 */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -67,7 +86,7 @@ typedef struct {
 } Ctx;
 
 extern World *D_001B5D20;
-extern void func_06F008(void *o);
+extern void func_06F008(void *o, int f);
 extern Obj *func_06EEF8(void *e, unsigned key, Ctx *c, int n);
 extern int func_17F300(Obj *o);
 extern Rec *func_021710(unsigned a, int b);
@@ -98,7 +117,7 @@ void func_17EEB0(Ctx *c)
     for (; p != end; p += 0x80) {
         Elem *el = (Elem *)p;
         if ((el->flags & 1) && el->link->p4 == c) {
-            ((void (*)(void *o, int f))func_06F008)(p, 1);
+            func_06F008(p, 1);
             break;
         }
     }
@@ -123,7 +142,7 @@ void func_17EEB0(Ctx *c)
     info->a = c;
     info->b = c;
     if (!func_17F300(o)) {
-        ((void (*)(void *o, int f))func_06F008)(o, 1);
+        func_06F008(o, 1);
         return;
     }
     info->mask = 0;

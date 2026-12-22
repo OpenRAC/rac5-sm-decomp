@@ -1,11 +1,28 @@
-/* LEVEL_05:0x11FED0 -- placement copy of LEVEL_01_124208.c: builds a 4x4 matrix from the point and transforms the source vector by it into the destination. */
+/* RAC5 role
+ * Symbol: func_11FED0
+ * Name: RotateVectorAroundAxis
+ * Kind: descriptive
+ * Subsystem: Vector math / Rotation
+ * Confidence: high
+ * Behavior: Builds a rotation matrix from an axis and an angle with
+ *   func_11FA90 and writes the source vector transformed by it to the
+ *   destination. Returns nothing.
+ * Evidence: The angle arrives in the first float argument and func_11FA90
+ *   receives it with the axis. func_121920 puts a point through a 4x4 matrix
+ *   and accepts the same address for source and destination. The callers pass
+ *   angles in radians.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x11FED0; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_05.REL:0x11FED0 */
 extern void func_11FA90(void *a0, float *a1, float v);
 extern void func_121920(float *out, float *m, float *src);
 
-void func_11FED0(float *dst, float *src, float *p)
+void func_11FED0(float *dst, float *src, float *p, float angle)
 {
     float m[16];
 
-    ((void (*)(void *, float *))func_11FA90)(m, p);
+    func_11FA90(m, p, angle);
     func_121920(dst, m, src);
 }

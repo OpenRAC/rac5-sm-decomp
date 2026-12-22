@@ -1,3 +1,21 @@
+/* RAC5 role
+ * Symbol: func_155138
+ * Name: UpdateAdvanceState
+ * Kind: inferred
+ * Subsystem: Multiplayer / Behavior state
+ * Confidence: medium
+ * Behavior: Updates one state of an actor. Changes to state 7 when its
+ *   target test succeeds and to state 6 when the current path node is marked.
+ *   Otherwise moves the actor along its path with func_02DAC0, registers its
+ *   bounds again in the collision pool, and changes to state 3 when the move
+ *   does not return 1.
+ * Evidence: func_02DAC0 returns the result code of the path step and
+ *   func_154A90 receives the old and the new state. The meaning of the state
+ *   numbers is not known.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x155138; one complete USA placement
+ */
+
+/* LEVEL_19.REL:0x155138 */
 typedef struct Obj Obj;
 
 typedef struct {
@@ -72,7 +90,7 @@ extern Pool D_001DE578[];
 
 typedef struct { char reserved[0x59C]; int w59C; } Hit;
 extern Hit *func_113128(float *position, void *filter, float *distance);
-extern int func_02DAC0(float amount, char *out, char *actor, float *other, unsigned long flags);
+extern int func_02DAC0(float amount, char *out, char *actor, float *other, unsigned int flags);
 extern void func_154A90(Obj *o, int arg, int mode);
 extern void func_0868F0(Pool *pool, unsigned int index);
 extern void func_086308(Pool *pool, Rec *rec, float *lo, float *hi, unsigned int flags);

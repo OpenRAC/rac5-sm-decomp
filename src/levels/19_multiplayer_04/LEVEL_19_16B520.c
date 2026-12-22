@@ -1,4 +1,21 @@
-/* LEVEL_19:0x16B520 -- placement copy of LEVEL_03_1AE2B0.c: polls the object's record: when the poll succeeds it starts the record's item (and finishes the object when no hold is armed), otherwise it releases the held entry once the record is armed. */
+/* RAC5 role
+ * Symbol: func_16B520
+ * Name: PositionalSound_Update
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Positional sound
+ * Confidence: high
+ * Behavior: Per-frame update of a sound object. While the player is inside
+ *   its trigger volume it starts the sound: a looping one is started once and
+ *   its handle kept, a single one is started and the object is shut down. When
+ *   the player leaves the volume, a looping sound is stopped.
+ * Evidence: The class table names this callback PositionalSound::update.
+ *   func_076698 tests a point against a volume, func_018440 returns the player
+ *   position, func_073660 starts a sound with four floats of its record and
+ *   func_0737C8 stops it.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x16B520; one complete USA placement
+ */
+
+/* LEVEL_19.REL:0x16B520 */
 typedef struct {
     char pad0[0x14];
     float f14;
@@ -25,7 +42,7 @@ extern char *func_018440(void);
 struct TriggerVolume;
 extern int func_076698(const struct TriggerVolume *volume, const float *point);
 extern void func_073660(Obj *o, Item *item, char **slot, int a, int b, int c, int d, int e, float f0, float f1, float f2, float f3);
-extern void func_06F9A8(Obj *o);
+extern void func_06F9A8(Obj *o, int v);
 extern void func_0737C8(char *record);
 
 void func_16B520(Obj *o)
@@ -46,7 +63,7 @@ void func_16B520(Obj *o)
             it = r->item8;
             if (it != 0)
                 func_073660(o, it, 0, 0, 0, 0, 0, 1, it->f14, it->f18, it->f1C, it->f20);
-            ((void (*)(Obj *o, int v))func_06F9A8)(o, 1);
+            func_06F9A8(o, 1);
         }
     } else if (r->b18 != 0 && r->wC != 0) {
         func_0737C8(r->wC);

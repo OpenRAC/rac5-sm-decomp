@@ -59,7 +59,7 @@ extern unsigned int D_002B25DC[1];
 extern char D_0023D1E0[];
 extern void func_197F80(Obj *o);
 extern void *memset(void *p, int c, unsigned n);
-extern void func_013FF0(float *p, float *out, int b, float);
+extern int func_013FF0(float *p, float *out, int b, float x);
 
 static __inline__ void InitBody(Body *b, void *owner)
 {
@@ -76,7 +76,7 @@ int func_197780(Obj *o)
     memset(r, 0, 0x64);
     InitBody(&r->b, o);
     r->b.w_00 = 0;
-    ((int (*)(float *p, float *out, int b, float x))func_013FF0)(o->pos, 0, 0, 0.20000000298023224f);
+    func_013FF0(o->pos, 0, 0, 0.20000000298023224f);
     o->flags_64 |= 0x20;
     r->vt = D_0023D1E0;
     o->sub_48->w_DC = (int)func_197F80;

@@ -1,5 +1,23 @@
-/* LEVEL_18:0x0D55F0 -- placement copy of LEVEL_01_0E88A8.c: allocates up to the configured number of objects, fills each from the source position and stores them into the output array. */
+/* RAC5 role
+ * Symbol: func_0D55F0
+ * Name: SpawnFollowerParticles
+ * Kind: inferred
+ * Subsystem: Particles / Creation
+ * Confidence: medium
+ * Behavior: Creates the configured number of particles at the position of a
+ *   source and writes them to the output array. The first one uses another
+ *   layer when the last argument is set. Each particle gets the update
+ *   callback func_0D5730 unless the fifth argument is set, its settings,
+ *   source and kind, and is initialized with func_0D5870. Returns the number
+ *   created; it stops when no particle is left.
+ * Evidence: func_084768 returns a cleared particle record for a layer, a
+ *   blend mode and a texture number, here the one at 0x78 of D_0024E5C0. The
+ *   meaning of the settings record is not known.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x0D55F0; 14 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_18.REL:0x0D55F0 */
 typedef struct Cfg0E88A8 {
     char pad_00[0x2C];
     unsigned int f_2C;
@@ -35,7 +53,7 @@ extern Tab0E88A8 D_0024E5C0;
 
 void func_0D5730(struct Obj0E88A8 *o);
 void func_0D5870(Obj0E88A8 *o);
-Obj0E88A8 *func_084768(int a, int b, int c, int d);
+Obj0E88A8 *func_084768(int a, int b, int c, int d, int e);
 
 static inline void Copy3(float *dst, float *src)
 {
@@ -59,9 +77,9 @@ int func_0D55F0(Obj0E88A8 **out, Cfg0E88A8 *cfg, Src0E88A8 *src, int a3, int fla
     n = 0;
     while (n < cfg->f_2C) {
         if (n == 0 && flag_b) {
-            p = ((Obj0E88A8 * (*)(int a, int b, int c, int d, int e))func_084768)(1, 3, D_0024E5C0.h_78, 1, 1);
+            p = func_084768(1, 3, D_0024E5C0.h_78, 1, 1);
         } else {
-            p = ((Obj0E88A8 * (*)(int a, int b, int c, int d, int e))func_084768)(0, 1, D_0024E5C0.h_78, 1, 1);
+            p = func_084768(0, 1, D_0024E5C0.h_78, 1, 1);
         }
         if (p == 0) {
             break;

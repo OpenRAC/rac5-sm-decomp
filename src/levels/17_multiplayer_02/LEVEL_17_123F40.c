@@ -1,4 +1,25 @@
-/* LEVEL_17:0x123F40 -- placement copy of LEVEL_16_124518.c: options page input: handles the pending confirm dialog, otherwise closes on back, opens help, moves the cursor over the two columns of four toggles (wrapping inside a column), flips the selected toggle unless it is locked, and passes other input to the page. */
+/* RAC5 role
+ * Symbol: func_123F40
+ * Name: HandleOptionsPageInput
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Options page
+ * Confidence: high
+ * Behavior: Handles the input of a page with eight on/off options in two
+ *   columns. While a question is open it waits for the answer, and answer 2
+ *   closes the page. When func_0794A8 returns 0 it opens a question. Otherwise
+ *   button 0x1000 closes the page, button 0x4000 calls func_018598 and sets
+ *   the byte D_001AFFC2, the direction buttons move the selection inside a
+ *   column or to the other column, and button 0x8000 toggles the selected
+ *   option unless func_1215E0 reports it as locked. All other input goes to
+ *   the page object.
+ * Evidence: The selection is D_001B0540 with entries 0 to 3 and 4 to 7, and
+ *   the option bits are the word at 0x1C of D_001AF688. func_0A4590 plays a
+ *   menu sound by number. What func_018598 starts is not known.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x123F40; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x123F40 */
 typedef struct {
     int before_00;
     int disabled_04;
@@ -32,7 +53,7 @@ extern int func_0A8998(void *p);
 extern int func_0A4590(int index);
 extern int func_0AB448(int a0);
 extern int func_018598(int a0, int a1);
-extern int func_1215E0();
+extern int func_1215E0(void *settings);
 extern int func_0A7C38(struct Obj *o, int arg);
 
 void func_123F40(void)

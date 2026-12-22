@@ -30,7 +30,7 @@ extern int D_001AFE20;
 extern int func_1102F8(int unused);
 extern unsigned char func_110D20(unsigned int slot);
 extern int func_110118(int unused);
-extern int func_110370(void);
+extern int func_110370(int unused);
 extern int func_110390(void);
 extern char *func_10F9D0(int key);
 extern void func_112438(struct S *menu, int state);
@@ -52,7 +52,7 @@ void func_0B7170(int *menu)
         return;
     }
 
-    if (((int (*)(int unused))func_110370)(0) == 0) {
+    if (func_110370(0) == 0) {
         char *label = func_10F9D0(0xa65);
         D_001AFE1C = label;
         D_001AFE20 = 30;

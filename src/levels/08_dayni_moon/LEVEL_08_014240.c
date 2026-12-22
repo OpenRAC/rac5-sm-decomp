@@ -1,13 +1,30 @@
-/* LEVEL_08:0x014240 -- placement copy of LEVEL_05_0141D8.c: round-trips two floats of the object through a local buffer, then stores a copy and a negated value. */
+/* RAC5 role
+ * Symbol: func_014240
+ * Name: TurnFacingTowardVelocity
+ * Kind: inferred
+ * Subsystem: Movement / Steering
+ * Confidence: medium
+ * Behavior: Turns the horizontal facing of an object with func_013DD8, which
+ *   receives the x and z of the forward axis and the three other arguments.
+ *   Writes the new direction back to the forward axis and rebuilds the side
+ *   axis from it with zero height.
+ * Evidence: func_013DD8 moves a 2D direction toward a target with one damped
+ *   spring per axis and renormalizes it. The forward axis is at 0x20 and the
+ *   side axis at the start of the object. That the third argument is a
+ *   velocity follows the use inside func_013DD8.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x014240; 4 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_08.REL:0x014240 */
 struct Pair0141D8 {
     float a;
     float b;
 };
 
-extern void func_013DD8(float *a0);
+extern void func_013DD8(float *heading, void *work, const float *velocity, const char *settings);
 
-void func_014240(char *a0)
+void func_014240(char *a0, void *w, float *b, char *tbl)
 {
     char *o;
     struct Pair0141D8 buf;
@@ -20,7 +37,7 @@ void func_014240(char *a0)
     buf.a = t;
     t = q[2];
     buf.b = t;
-    func_013DD8(&buf.a);
+    func_013DD8(&buf.a, w, b, tbl);
     q[0] = buf.a;
     q[2] = buf.b;
     *(int *)(o + 0x4) = 0;

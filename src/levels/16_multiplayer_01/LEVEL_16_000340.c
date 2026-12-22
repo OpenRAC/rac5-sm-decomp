@@ -1,5 +1,20 @@
-/* LEVEL_16:0x000340 -- the indexed entry of the table is copied on the
-   stack, then two of its pointers are given to the next routine. */
+/* RAC5 role
+ * Symbol: func_000340
+ * Name: IsLevelRecordUnlocked
+ * Kind: inferred
+ * Subsystem: Save data / Unlock bits
+ * Confidence: medium
+ * Behavior: Copies one 20-byte record of a table and returns the unlock bit
+ *   named by two of its words. func_000318 receives the fourth word as byte
+ *   index and the second word as bit number.
+ * Evidence: func_000318 returns 1 for index 0 and else one bit of the bytes
+ *   at 0x859 of the save record. The slot menu shows another text when the
+ *   result is 0. What the records of the table stand for is not established.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x000340; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_16.REL:0x000340 */
 typedef union {
     float f[5];
     void *p[5];
@@ -7,11 +22,11 @@ typedef union {
 } Item;
 
 extern Item D_001C0480[];
-extern void func_000318(void *a, void *b);
+extern int func_000318(void *a, void *b);
 
-void func_000340(int index)
+int func_000340(int index)
 {
     Item it = D_001C0480[index];
 
-    func_000318(it.p[3], it.p[1]);
+    return func_000318(it.p[3], it.p[1]);
 }

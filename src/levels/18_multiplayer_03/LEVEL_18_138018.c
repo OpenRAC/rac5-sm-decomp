@@ -60,7 +60,7 @@ extern char D_002E4C38[];
 extern void func_186220(void *value);
 extern void func_000BF0(int index);
 extern char *func_000E40(void);
-extern void func_06F008(void *o);
+extern void func_06F008(void *, int);
 extern void func_138300(Ent *e);
 
 static __inline__ float DistSq(Vec3 *a, Vec3 *b)
@@ -92,7 +92,7 @@ static __inline__ void Drop(Ent *e)
     Handle *h = e->handle;
 
     if (h->obj != 0) {
-        ((void (*)(void *, int))func_06F008)(h->obj, 0);
+        func_06F008(h->obj, 0);
         h->obj = 0;
     }
 }

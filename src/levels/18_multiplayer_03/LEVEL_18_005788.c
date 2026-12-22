@@ -1,8 +1,23 @@
-/* LEVEL_18:0x005788 -- subtracts the vector the helper computes from the
-   source vector and stores the result in the destination vector. */
+/* RAC5 role
+ * Symbol: func_005788
+ * Name: SubtractViewOffset
+ * Kind: inferred
+ * Subsystem: Camera
+ * Confidence: medium
+ * Behavior: Writes the source point minus a view offset to the destination.
+ *   The offset is computed by func_0056B8 from the third argument and the
+ *   scale.
+ * Evidence: func_0056B8 combines the given vector with the forward axis of
+ *   the camera, each times a stored length and the scale. The camera functions
+ *   pass a point, a base point, a direction and a scale.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x005788; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_18.REL:0x005788 */
 extern void func_0056B8(float *out, float *in, float s);
 
-void func_005788(float *out, float *in, void *a2, void *a3, float s)
+void func_005788(float *out, float *in, void *a2, float s)
 {
     float v[3];
 

@@ -1,6 +1,21 @@
-/* LEVEL_15:0x0EB6D0 -- projects a 3-vector onto three axis rows, normalised by the squared length. */
+/* RAC5 role
+ * Symbol: func_0EB6D0
+ * Name: TransformToScaledAxes
+ * Kind: descriptive
+ * Subsystem: Math / Matrix
+ * Confidence: high
+ * Behavior: Projects a vector on the three axis rows of a matrix and divides
+ *   each part by the squared length of the first axis, which removes a uniform
+ *   scale. Writes the three parts to the output. The fourth argument is not
+ *   read.
+ * Evidence: The three rows are 12 bytes apart. A caller turns a push vector
+ *   into the axes of a view matrix and passes 0 as the fourth argument.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x0EB6D0, LEVEL_21.REL + 0x0EB6D0; 2
+ *   complete USA placements share this behavior
+ */
 
-void func_0EB6D0(float *out, float *a, float *w)
+/* LEVEL_15.REL:0x0EB6D0 */
+void func_0EB6D0(float *out, float *a, float *w, int unused)
 {
     float *r1;
     float *r2;

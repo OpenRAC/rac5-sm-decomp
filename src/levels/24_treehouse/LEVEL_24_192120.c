@@ -1,5 +1,22 @@
-/* LEVEL_24:0x192120 -- placement copy of LEVEL_04_1C34F8.c: allocates a timed effect record owned by the object, fills its fields and positions it at the object position offset by a scaled constant vector. */
+/* RAC5 role
+ * Symbol: func_192120
+ * Name: SpawnOwnedStreak
+ * Kind: descriptive
+ * Subsystem: Particles / Creation
+ * Confidence: medium
+ * Behavior: Creates one streak particle at the position of an object. The
+ *   far end lies 1.5 times the vector D_001E8C08 away, both widths are 0.6,
+ *   and the color comes from the object state with zero opacity at the far
+ *   end. Installs the update callback func_1941E8 and stores the object and
+ *   the two other arguments. Does nothing when no particle is left.
+ * Evidence: func_08C9C8 returns a cleared particle record for a layer, a
+ *   blend mode and a texture number. The color is the word at 0x24 of the
+ *   object state. The meaning of the two stored arguments is not known.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x192120; 3 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_24.REL:0x192120 */
 typedef struct {
     void *owner;
     int a;
@@ -42,7 +59,7 @@ typedef struct {
 
 extern unsigned short D_00263CB4;
 extern Vec3 D_001E8C08;
-extern Rec *func_08C9C8(int a, int b, unsigned short c, int d);
+extern Rec *func_08C9C8(int a, int b, unsigned short c, int d, int e);
 extern void func_1941E8(struct Particle *particle);
 
 static __inline__ void VecCopy(Vec3 *d, Vec3 *s)
@@ -74,7 +91,7 @@ void func_192120(Obj *o, int a, int b)
     Vec3 loc;
 
     s = o->sub_58;
-    r = ((Rec * (*)(int a, int b, unsigned short c, int d, int e))func_08C9C8)(1, 1, D_00263CB4, 0, 0);
+    r = func_08C9C8(1, 1, D_00263CB4, 0, 0);
     if (r != 0) {
         r->w_08 = s->w_24;
         r->w_1C = s->w_24 & 0xFFFFFF;

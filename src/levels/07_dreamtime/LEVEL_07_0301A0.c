@@ -1,4 +1,22 @@
-/* LEVEL_07.REL:0x0301A0 -- scales a local vector before dispatch. */
+/* RAC5 role
+ * Symbol: func_0301A0
+ * Name: StepAlongPathByMode
+ * Kind: descriptive
+ * Subsystem: Movement / Path following
+ * Confidence: high
+ * Behavior: Updates the radius of a path follower with func_02FE60, scales
+ *   the forward direction of the actor by the stored radius and moves the
+ *   actor by that vector with func_030248. Returns the result code of the
+ *   move.
+ * Evidence: func_030248 selects the kind of step from the mode byte of the
+ *   path record. The direction is read at 0x20 of the actor and the scale at
+ *   0x1C of the record, the value that func_02FE60 moves with a damped spring.
+ *   Several callers test the result.
+ * Scope: SCUS_976.15, LEVEL_07.REL + 0x0301A0; 13 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_07.REL:0x0301A0 */
 typedef struct {
     float x;
     float y;
@@ -13,12 +31,11 @@ static inline void copy_vec3(Vec3 *dst, const Vec3 *src)
 }
 
 extern void func_02FE60(void *out, float *state, float *other,
-                         unsigned long flags);
-extern int func_030248(void *out, void *actor, Vec3 *offset,
-                        float *other, unsigned long flags, float amount);
+                         unsigned int flags);
+extern int func_030248(void *out, void *actor, Vec3 *offset, float *other, unsigned int flags, float amount);
 
-void func_0301A0(float amount, char *out, char *actor, float *other,
-                 unsigned long flags)
+int func_0301A0(float amount, char *out, char *actor, float *other,
+                 unsigned int flags)
 {
     Vec3 offset;
     float scale;
@@ -29,5 +46,5 @@ void func_0301A0(float amount, char *out, char *actor, float *other,
     offset.x *= scale;
     offset.y *= scale;
     offset.z *= scale;
-    func_030248(out, actor, &offset, other, flags, amount);
+    return func_030248(out, actor, &offset, other, flags, amount);
 }

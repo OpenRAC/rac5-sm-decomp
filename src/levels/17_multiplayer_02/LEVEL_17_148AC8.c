@@ -1,0 +1,39 @@
+/* RAC5 role
+ * Symbol: func_148AC8
+ * Name: SpawnParticlePair
+ * Kind: descriptive
+ * Subsystem: Effects / Particles
+ * Confidence: medium
+ * Behavior: Creates two particles at the given point with the shared vector
+ *   D_001C01B8. Both use the same width and height values and opposite spin
+ *   values, but differ in size, kind and colour, and each takes its mode from
+ *   a global, D_001B1074 or D_001B1078.
+ * Evidence: Both calls go to func_0D3560, which looks up a batch by blend,
+ *   mode and kind and then stores the point, the vector and the colour in a
+ *   new record. The names of the size and spin parameters are inferred from
+ *   how that callee stores them.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x148AC8; 16 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x148AC8 */
+extern int D_001B1074;
+extern int D_001B1078;
+extern char D_001C01B8[];
+
+extern void func_0D3560(int blend, void *pos, char *dir, float size, float f1, float width, float height,
+                        float spin, float f5, unsigned int color, float f6, int kind, int mode, float f7,
+                        int d, int e, int f, unsigned int tint);
+
+static __inline__ void SpawnParticle(int blend, void *pos, float size, float f1, float width, float height,
+                                     float spin, float f5, unsigned int color, float f6, int kind, int mode, float f7)
+{
+    func_0D3560(blend, pos, D_001C01B8, size, f1, width, height, spin, f5, color, f6, kind, mode, f7,
+                1, 0, 0, 0xFFFFFFFF);
+}
+
+void func_148AC8(void *pos)
+{
+    SpawnParticle(1, pos, 0.15f, 0.0f, 7.0001397f, 5.0000997f, 0.20000002f, 0.0f, 0xCC05E775, 0.0f, 3, D_001B1074, 0.0f);
+    SpawnParticle(0, pos, 0.075f, 0.0f, 7.0001397f, 5.0000997f, -0.20000002f, 0.0f, 0xCC05E7CF, 0.0f, 1, D_001B1078, 0.0f);
+}

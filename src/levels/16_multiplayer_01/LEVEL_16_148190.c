@@ -1,4 +1,23 @@
-/* LEVEL_16:0x148190 -- placement copy of LEVEL_01_16CCA0.c: per-frame update of an object's attached effect: stops its record slots when the target is hit, otherwise builds and refreshes the effect from the owner. */
+/* RAC5 role
+ * Symbol: func_148190
+ * Name: EnemyController_Update
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Enemy spawner
+ * Confidence: medium
+ * Behavior: Per-frame update of an enemy controller. When the player
+ *   position lies inside its trigger volume, it shuts down its up to twelve
+ *   spawned objects and, when asked for, itself. Otherwise it runs func_1482E0
+ *   and, unless the state is 2, finds the next entry with func_1484F0 and
+ *   builds and starts an object from it.
+ * Evidence: The class table names this callback EnemyController::update.
+ *   func_0763F8 tests a point against a volume and func_018710 returns the
+ *   player position. func_1488E0 and func_148658 receive the entry and a work
+ *   buffer; how they share the work was not read in detail.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x148190; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_16.REL:0x148190 */
 typedef struct {
     float x;
     float y;
@@ -38,7 +57,7 @@ typedef struct {
 extern void func_018710(Vec4 *a0);
 struct TriggerVolume;
 extern int func_0763F8(const struct TriggerVolume *volume, const float *point);
-extern void func_06F940(char *record);
+extern void func_06F940(char *record, int k);
 extern void func_1482E0(Obj *o);
 extern void func_14A8D0(Own *own, Info *info);
 extern char *func_1484F0(Own *own, char *buf, float dt, unsigned char *flag);
@@ -63,11 +82,11 @@ void func_148190(Obj *o, float dt)
         if (func_0763F8((const struct TriggerVolume *)info->target, &v.x) != 0) {
             for (i = 0; i < 12; i++) {
                 if (own->slots[i].rec != 0) {
-                    ((void (*)(char *record, int k))func_06F940)(own->slots[i].rec, 0);
+                    func_06F940(own->slots[i].rec, 0);
                 }
             }
             if (info->f16 != 0) {
-                ((void (*)(char *record, int k))func_06F940)((char *)o, 0);
+                func_06F940((char *)o, 0);
                 return;
             }
         }

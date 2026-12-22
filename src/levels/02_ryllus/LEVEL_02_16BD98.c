@@ -1,4 +1,21 @@
-/* LEVEL_02:0x16BD98 -- activates a slot (releasing it first when active), advances its counter and queues the slot when the counter passes the limit. */
+/* RAC5 role
+ * Symbol: func_16BD98
+ * Name: AddGroupMember
+ * Kind: inferred
+ * Subsystem: Enemies / Group positions
+ * Confidence: medium
+ * Behavior: Activates one slot of a group manager for an owner. Releases the
+ *   slot first when it is active, stores the owner and the active flag, and
+ *   raises the member count of the owner. When the count is above the limit at
+ *   0x109 of the manager, it sets flag 2 of the slot and assigns places to the
+ *   group with func_16E5B0.
+ * Evidence: func_16BF78 clears the active flag of a slot and lowers the same
+ *   count, and func_16E5B0 places the members of one owner around a point. The
+ *   names of the two counters are not known.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x16BD98; one complete USA placement
+ */
+
+/* LEVEL_02.REL:0x16BD98 */
 typedef struct {
     char pad0[0x18];
     unsigned char flags;
@@ -17,7 +34,7 @@ typedef struct {
 } Obj;
 
 extern void func_16BF78(Obj *o, unsigned char idx);
-extern void func_16E5B0(long long first, long long second);
+extern void func_16E5B0(char *manager, int owner);
 
 void func_16BD98(Obj *o, unsigned char i, int j)
 {
@@ -39,6 +56,6 @@ void func_16BD98(Obj *o, unsigned char i, int j)
     if (!(((unsigned char *)base)[0x109] < *c)) {
         e->b1A = 0;
         e->flags = e->flags | 2;
-        func_16E5B0((long long)(int)base, (long long)j);
+        func_16E5B0((char *)base, j);
     }
 }

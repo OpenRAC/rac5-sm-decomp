@@ -1,4 +1,23 @@
-/* LEVEL_09:0x158388 -- placement copy of LEVEL_06_1564C0.c: relocates the offset fields of the record behind the object's pointer by the global base (the pointer fields are dropped when their target is invalid), registers the last one through func_163230 when it is valid, clears the byte flag of the attached block and returns 1. */
+/* RAC5 role
+ * Symbol: func_158388
+ * Name: ActivateScriptedCamera
+ * Kind: descriptive
+ * Subsystem: Challax / Scripted camera
+ * Confidence: medium
+ * Behavior: Turns the stored offsets of a camera record into addresses.
+ *   Clears two of the linked records when they are not valid, registers
+ *   func_158FB8 for the trigger object when that one is valid, clears the
+ *   started byte of the state and returns 1.
+ * Evidence: The class table names this function CutCamera::activate. The
+ *   offsets are relative to D_001F0894 and a linked record counts as valid
+ *   when its word at 0x40 is not zero. func_163230 receives the trigger
+ *   object, this object and the function, and func_158FB8 starts the camera.
+ *   The meaning of the first two links is not known.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x158388; 3 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_09.REL:0x158388 */
 extern int D_001F0894;
 
 typedef struct {
@@ -22,7 +41,7 @@ typedef struct {
 } Owner;
 
 extern void func_163230(char *object, char *member, int value);
-extern void func_158FB8(void);
+extern void func_158FB8(void *object);
 
 static __inline__ int FixChecked(int *p)
 {

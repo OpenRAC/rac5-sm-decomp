@@ -1,5 +1,20 @@
-/* LEVEL_08:0x2024A0 -- picks an effect by distance: near calls a helper, mid range spawns a pooled object, far starts a random-angle effect. */
+/* RAC5 role
+ * Symbol: func_2024A0
+ * Name: SpawnPieceByDistance
+ * Kind: descriptive
+ * Subsystem: Effects / Pooled objects
+ * Confidence: medium
+ * Behavior: Chooses one of three effects for a position by a distance. Below
+ *   20 units it creates an animated object with func_2022F0, below 38 units a
+ *   lighter record from another pool with a random end value, and beyond that
+ *   it starts the emitter D_003EB1C0 at a random angle.
+ * Evidence: func_0AA518 returns a free pool record and func_115710 starts an
+ *   emitter with an angle up to a full turn. The caller passes a depth
+ *   measured along the view, so far pieces get cheaper effects.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x2024A0; one complete USA placement
+ */
 
+/* LEVEL_08.REL:0x2024A0 */
 struct Pt {
     float x;
     float y;
@@ -16,7 +31,7 @@ extern char D_003EB180[];
 extern char D_003EB090[];
 extern char D_003EB1C0[];
 
-extern void func_2022F0(struct Pt *p, float d);
+extern void func_2022F0(struct Pt *p);
 extern struct Fx *func_0AA518(int *n, char *tab, int k);
 extern void func_202030(char *buf, char *tab);
 extern void func_134E80(struct Fx *fx, char *buf);
@@ -32,7 +47,7 @@ void func_2024A0(struct Pt *p, float d)
     float tau;
 
     if (d < 20.0f) {
-        func_2022F0(p, d);
+        func_2022F0(p);
         return;
     }
     if (d < 38.0f) {

@@ -64,7 +64,7 @@ struct Object {
     unsigned int flags_64;
 };
 
-extern void func_024410(float *from, float *to);
+extern int func_024410(float *from, float *to);
 extern int func_037638(Character *character);
 extern int func_1632E0(Object *o);
 extern int func_037648(Character *character, Object *source);
@@ -111,7 +111,7 @@ int func_162FA8(Object *o, int event, int element, float damage, const Vec4 *poi
             Copy3(&to.x, &link->character_00->pos_30.x);
             AddScaled3(&to.x, &link->character_00->up_10.x, 0.6f);
             collision->flags_0C |= 8;
-            visible = ((int (*)(float *from, float *to))func_024410)(&from.x, &to.x);
+            visible = func_024410(&from.x, &to.x);
             collision->flags_0C &= ~8;
             if (visible == 0) {
                 return 0;

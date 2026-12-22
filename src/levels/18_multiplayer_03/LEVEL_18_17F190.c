@@ -1,4 +1,23 @@
-/* LEVEL_18:0x17F190 -- placement copy of LEVEL_16_17EB58.c: moves the object by its velocity for the frame time, applies gravity to the velocity, then probes the world: a hit stores its result byte as the object's state, a miss runs the fall-through handler; an early out hands the object to func_06F008 instead. */
+/* RAC5 role
+ * Symbol: func_17F190
+ * Name: FallWeaponPack
+ * Kind: inferred
+ * Subsystem: Multiplayer / Weapon pack
+ * Confidence: medium
+ * Behavior: Moves a thrown object for one step. Below the lower bound of the
+ *   level it shuts the object down. Otherwise it applies the velocity and
+ *   gravity, and unless the object has expired it tests for ground: on a hit
+ *   it stores the new state, else it checks the players near it with
+ *   func_17FB60.
+ * Evidence: func_014D70 compares the height with the lower bound of the
+ *   level, func_18F300 ends the object after 5 seconds, and func_17FA80 is the
+ *   collision test that reports the new state. The gravity is 9.8 units per
+ *   second squared.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x17F190; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_18.REL:0x17F190 */
 typedef struct {
     char pad00[8];
     float vel[3];
@@ -16,7 +35,7 @@ typedef struct {
 } Obj;
 
 extern int func_014D70(int a, float f);
-extern void func_06F008(Obj *o);
+extern void func_06F008(Obj *o, int a);
 extern int func_18F300(Obj *o);
 extern int func_17FA80(Obj *o, int *out);
 extern int func_17FB60(Obj *o);
@@ -42,7 +61,7 @@ void func_17F190(Obj *o, float dt)
     Aux *a = o->aux;
 
     if (func_014D70(0, *(float *)((char *)o + 0x34)) != 0) {
-        ((void (*)(Obj *o, int a))func_06F008)(o, 1);
+        func_06F008(o, 1);
         return;
     }
     Scale3(d, a->vel, dt);

@@ -1,4 +1,21 @@
-/* LEVEL_18:0x175398 -- placement copy of LEVEL_16_172210.c: advances the object by its velocity scaled by ten times the step, plays the two-step effect, adds the scaled step to the linked record's timer, drops the record's two links when their targets are flagged, then lets the object finish when its check passes. */
+/* RAC5 role
+ * Symbol: func_175398
+ * Name: SentryTurretMPShot_Update
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Sentry turret
+ * Confidence: high
+ * Behavior: Per-frame update of a sentry turret shot. Moves the shot along
+ *   its velocity by ten times the frame time, queues it for both players, adds
+ *   the step to its age, drops links to objects that have ended, and shuts the
+ *   shot down when func_1756D0 reports a hit or the end of its range.
+ * Evidence: The class table names this callback SentryTurretMPShot::update.
+ *   An ended object has flag 2 or 4. func_0899A0 receives the shot and the
+ *   player number, and func_06F008 shuts an object down.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x175398; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_18.REL:0x175398 */
 struct Tgt {
     char pad00[0x64];
     unsigned int w64;
@@ -23,7 +40,7 @@ extern char D_00175948[];
 
 extern void func_0899A0(char *a, struct Obj *o, int b, int idx);
 extern int func_1756D0(struct Obj *o);
-extern void func_06F008(struct Obj *o);
+extern void func_06F008(struct Obj *o, int flag);
 
 static __inline__ void Scale3(float *out, float *in, float k)
 {
@@ -63,6 +80,6 @@ void func_175398(struct Obj *o, float dt)
         }
     }
     if (func_1756D0(o) != 0) {
-        ((void (*)(struct Obj *o, int flag))func_06F008)(o, 1);
+        func_06F008(o, 1);
     }
 }

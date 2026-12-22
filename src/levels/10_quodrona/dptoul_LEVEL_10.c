@@ -1,3 +1,20 @@
+/* RAC5 role
+ * Symbol: dptoul
+ * Name: dptoul
+ * Kind: recovered
+ * Subsystem: Compiler support / Software floating point
+ * Confidence: high
+ * Behavior: Converts a double to an unsigned 32-bit integer. Returns 0 for
+ *   zero, negative values, values below one and not-a-number, and the largest
+ *   value for infinity and for values that do not fit.
+ * Evidence: The boot program contains the same routine under the symbol
+ *   dptoul. func_1F3600 splits the double into class, sign, exponent and
+ *   fraction, and the fraction is shifted by the exponent.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x1F3FD8; 21 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_10.REL:0x1F3FD8 */
 typedef struct {
     unsigned int mode;
     int flag;
@@ -8,9 +25,9 @@ typedef struct {
 
 extern void func_1F3600(void *input, Params *output);
 
-unsigned int dptoul(long long argument)
+unsigned int dptoul(double argument)
 {
-    long long input;
+    double input;
     Params params;
 
     input = argument;

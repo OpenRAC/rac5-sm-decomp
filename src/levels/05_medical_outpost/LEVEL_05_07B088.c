@@ -110,7 +110,7 @@ extern void func_080178(void);
 extern void func_0198C0(Vec4 *out);
 extern char *func_0011D8(void);
 extern void func_079E58(Item *item);
-extern void func_01AD08(int);
+extern void func_01AD08(void);
 
 static __inline__ float DistSq3(Vec3 *a, Vec3 *b)
 {
@@ -210,5 +210,5 @@ void func_07B088(float dt)
     }
     game = &D_00220E40;
     if (game != 0 && clock != game->clock)
-        ((void (*)(void))func_01AD08)();
+        func_01AD08();
 }

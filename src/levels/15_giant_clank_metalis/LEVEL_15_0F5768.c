@@ -1,4 +1,22 @@
-/* LEVEL_15:0x0F5768 -- dispatches by type through a handler table, falling back to a hashed id search. */
+/* RAC5 role
+ * Symbol: func_0F5768
+ * Name: FindObjectSlotNumber
+ * Kind: inferred
+ * Subsystem: Resources / Slot table
+ * Confidence: medium
+ * Behavior: Returns the slot number of an object plus 6, or -1. Looks up the
+ *   type of the object in the five handlers of D_0016F368 and uses the number
+ *   that the handler returns. When the handler returns a negative number, it
+ *   compares the id of the object with the hashed slot name of each of 1024
+ *   slots.
+ * Evidence: func_0D4D38 builds the same hash from the name D_0016F168 and
+ *   the slot number as the function that fills the table. The meaning of the
+ *   offset 6 is not known.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x0F5768, LEVEL_21.REL + 0x0F5768; 2
+ *   complete USA placements share this behavior
+ */
+
+/* LEVEL_15.REL:0x0F5768 */
 struct Info {
     char pad0[0x24];
     int type;
@@ -17,7 +35,7 @@ struct Handler {
 };
 extern struct Handler D_0016F368[5];
 extern char D_0016F168[];
-extern int func_0D4D38(unsigned int a, void *b, int c);
+extern int func_0D4D38(unsigned int hash, const char *name, ...);
 
 int func_0F5768(struct Obj *o)
 {

@@ -1,4 +1,22 @@
-/* LEVEL_02:0x1C0038 -- counts a hit timer down, re-picks its pose when it runs out or the probe fails, and re-registers the part's two tracked points with the world. */
+/* RAC5 role
+ * Symbol: func_1C0038
+ * Name: UpdateCircleState
+ * Kind: inferred
+ * Subsystem: Enemies / Behavior state
+ * Confidence: medium
+ * Behavior: Updates one state of an actor. Lowers a frame counter and moves
+ *   the actor along its path with func_030820. When the counter is over or the
+ *   move does not return 1, changes the side value between 1 and 2 and
+ *   requests the state chosen by func_1BF9A8. Then registers the bounds of the
+ *   linked owner again in its collision pool.
+ * Evidence: func_030820 returns the result code of one path step,
+ *   func_1BEE60 changes the state, and func_09BF28 and func_09B940 remove and
+ *   add a node of the pools at D_00246BF8. That the actor circles is inferred
+ *   from the side value.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x1C0038; one complete USA placement
+ */
+
+/* LEVEL_02.REL:0x1C0038 */
 typedef struct {
     float v[2];
     unsigned short pad8;
@@ -75,7 +93,7 @@ extern float D_002227C0;
 extern float D_0023E648[];
 extern Obj D_00246BF8[];
 
-extern void func_030820(float amount, char *out, char *actor, float *other, unsigned long flags);
+extern int func_030820(float, char *, char *, float *, unsigned int);
 extern void func_09BF28(Obj *o, unsigned int index);
 extern int func_1BF9A8(Owner *o);
 extern void func_1BEE60(Owner *o, int a, int b);
@@ -116,7 +134,7 @@ void func_1C0038(Owner *o)
     part = o->part;
     link = o->link;
     part->timer--;
-    if ((float)part->timer <= 0.0f || ((int (*)(float, char *, char *, float *, unsigned long))func_030820)(D_002227C0, link, (char *)o, D_0023E648, 0) != 1) {
+    if ((float)part->timer <= 0.0f || func_030820(D_002227C0, link, (char *)o, D_0023E648, 0) != 1) {
         part->side = 3 - part->side;
         func_1BEE60(o, 0xFF, func_1BF9A8(o));
     }

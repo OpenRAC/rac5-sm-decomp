@@ -1,10 +1,23 @@
-/* LEVEL_16:0x0FA698 -- the global vector is staged on the stack, then one of
-   its words is handed to the helper.
+/* RAC5 role
+ * Symbol: HIT_fseek__FPii9SEEKPARAM
+ * Name: HIT_fseek
+ * Kind: recovered
+ * Subsystem: File system / High level I/O
+ * Confidence: high
+ * Behavior: Moves the position of an open file. Copies the table of three
+ *   seek constants to the stack, selects one with the last argument and passes
+ *   the file number minus one, the offset and the constant to func_027160.
+ *   Returns the value of that call.
+ * Evidence: The boot program contains the same routine under the symbol
+ *   HIT_fseek__FPii9SEEKPARAM. func_027160 is the routine named
+ *   higIoLseek__Fiii and returns the new file position. The loader of the
+ *   player archive passes 0 and the third constant to reach the end of the
+ *   file.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x0FA698; 21 complete USA placements
+ *   share this behavior
+ */
 
-   The retail loads the global with a non canonical page: `lui 0x1D` then
-   `addiu -0x33A8`, which is 0x1CC58.  The symbol therefore carries the page
-   the retail loads and the offset stays in the expression. */
-
+/* LEVEL_16.REL:0x0FA698 */
 typedef struct {
     float x;
     float y;
@@ -18,12 +31,12 @@ typedef union {
 
 extern char D_001D0000[];
 
-extern void func_027160(int, int, int);
+extern int func_027160(int, int, int);
 
-void HIT_fseek__FPii9SEEKPARAM(int a, int b, int index)
+int HIT_fseek__FPii9SEEKPARAM(int a, int b, int index)
 {
     Mix m;
 
     m.v = *(V3 *)((char *)D_001D0000 - 0x33A8);
-    func_027160(a - 1, b, m.w[index]);
+    return func_027160(a - 1, b, m.w[index]);
 }

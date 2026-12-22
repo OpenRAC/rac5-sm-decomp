@@ -96,7 +96,7 @@ extern Slot D_0022F6F8[];
 extern void func_15D3D0(Vec4 *a0);
 extern int func_084708(int a, float *b);
 extern void func_01A2A0(Vec4 *a0);
-extern void func_0300D8(float, char *out, char *actor, float *other, unsigned long flags);
+extern int func_0300D8(float amount, char *out, char *actor, float *other, unsigned int flags);
 extern void func_095858(Slot *o, unsigned int index);
 extern void func_095270(Slot *o, unsigned short *handle, float *a, float *b, unsigned int flags);
 extern void func_15C260(struct Obj *o, int a, int b);
@@ -175,7 +175,7 @@ void func_15B738(struct Obj *o)
     }
     if (in->f60 > 0) {
         Vec4_Copy(buf, o->pos);
-        r = ((int (*)(float amount, char *out, char *actor, float *other, unsigned long flags))func_0300D8)(D_0020D840, info, (char *)o, (float *)D_0021E9C8, 0);
+        r = func_0300D8(D_0020D840, info, (char *)o, (float *)D_0021E9C8, 0);
         h = &in->st;
         p = h->owner;
         lp = a;

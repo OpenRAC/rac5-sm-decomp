@@ -38,7 +38,7 @@ typedef struct {
 } Obj;
 
 extern float sqrtf(float x);
-extern void func_01AE08(int a);
+extern unsigned char func_01AE08(int a);
 extern char *func_01ACA0(void);
 extern int func_1C1068(void *a0, void *a1, float a2);
 
@@ -83,7 +83,7 @@ int func_1C10C8(Obj *o)
     Info *info;
 
     info = o->info;
-    ok = ((unsigned char (*)(int a))func_01AE08)(info->w44) ^ 1;
+    ok = func_01AE08(info->w44) ^ 1;
     if (ok) {
         return info->w40 == 0 ? 3 : 0x11;
     }

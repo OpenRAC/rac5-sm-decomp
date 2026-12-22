@@ -1,9 +1,29 @@
-extern char *func_01BC08(void *, int, int, int, int);
+/* RAC5 role
+ * Symbol: func_133430
+ * Name: FindNearestObjectAndDistance
+ * Kind: descriptive
+ * Subsystem: Collision / Object query
+ * Confidence: high
+ * Behavior: Finds the nearest object within a radius of a point with
+ *   func_01BC08 and fixed filters. When an object is found and an output is
+ *   given, stores the distance between the point and the object position
+ *   there. Returns the object or null.
+ * Evidence: func_01BC08 returns the nearest candidate inside the radius, and
+ *   the position it compares is at 0x30. The caller loads the radius into the
+ *   first float register, and it passes on unchanged. The filter values 0x529
+ *   and 0x101 and the fifth argument, which func_01BC08 does not read, are not
+ *   documented.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x133430; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_09.REL:0x133430 */
+extern char *func_01BC08(void *, int, int, int, int, float);
 extern float sqrtf(float);
 
-char *func_133430(float *origin, float *distance)
+char *func_133430(float *origin, float *distance, float radius)
 {
-    char *found = func_01BC08(origin, 0x529, 0x101, 2, 1);
+    char *found = func_01BC08(origin, 0x529, 0x101, 2, 1, radius);
     float *position;
     float dx;
     float dy;

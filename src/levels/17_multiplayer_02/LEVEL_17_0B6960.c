@@ -30,7 +30,7 @@ extern unsigned char D_001A2228;
 extern int func_10F1D0(int unused);
 extern unsigned char func_10FBF8(unsigned int slot);
 extern int func_10EFF0(int unused);
-extern int func_10F248(void);
+extern int func_10F248(int unused);
 extern int func_10FA10(void);
 extern int func_10F268(void);
 extern int func_10F1F0(int unused);
@@ -50,7 +50,7 @@ void func_0B6960(int *menu)
     status = func_10FBF8(D_001A2214);
     if (func_10EFF0(1)) {
         func_111310((struct S *)menu, 0x1c);
-    } else if (((int (*)(int unused))func_10F248)(0) == 0) {
+    } else if (func_10F248(0) == 0) {
         func_111328(menu, 9);
     } else if (func_10FA10() == 0) {
         if (D_001A2228)

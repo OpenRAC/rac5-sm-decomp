@@ -1,4 +1,21 @@
-/* LEVEL_08:0x031438 -- placement copy of LEVEL_02_031C28.c: steps the actor along its path: once the dispatch reports arrival, advances the byte cursor and copies the next waypoint's x and z, returning 1 when the cursor runs past the last record. */
+/* RAC5 role
+ * Symbol: func_031438
+ * Name: FollowWaypointList
+ * Kind: descriptive
+ * Subsystem: Movement / Path following
+ * Confidence: high
+ * Behavior: Moves an actor toward the current waypoint with func_030678 and
+ *   flag bits 0 and 1 added. When the move returns 0, advances the waypoint
+ *   index and copies the x and z of the next point to the path record. Returns
+ *   1 when the index has passed the last point, otherwise 0.
+ * Evidence: The waypoints are four-float records with their count at 0x14 of
+ *   the list, and the index is a byte of the caller. The step length limit is
+ *   0.2.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x031438; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x031438 */
 typedef struct Ent031C28 {
     float x;
     float y;
@@ -13,13 +30,13 @@ typedef struct Tbl031C28 {
     unsigned short count_14;
 } Tbl031C28;
 
-extern int func_030678(float, char *out, char *actor, float *other, long long);
+extern int func_030678(float amount, char *out, char *actor, float *other, int flags);
 
 int func_031438(float *out, char *actor, float *other, Tbl031C28 *tbl, unsigned char *cnt, int flags)
 {
     Ent031C28 *e;
 
-    if (((int (*)(float amount, char *out, char *actor, float *other, int flags))func_030678)(0.2f, (char *)out, actor, other, flags | 3) == 0) {
+    if (func_030678(0.2f, (char *)out, actor, other, flags | 3) == 0) {
         (*cnt)++;
         if (*cnt >= tbl->count_14)
             return 1;

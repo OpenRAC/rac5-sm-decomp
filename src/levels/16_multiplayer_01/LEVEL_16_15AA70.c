@@ -1,4 +1,20 @@
-/* LEVEL_16:0x15AA70 -- timed fade object: in state 0 it counts its timer down and switches to state 1 (flag 0x40, timer 1.0) when the timer runs out or the height is below 40; in state 1 it counts down by 1/30, finishes at zero, otherwise packs a fading colour word from the timer; every pass then moves the object by the linked record's vector. */
+/* RAC5 role
+ * Symbol: func_15AA70
+ * Name: Meteor_Update
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Meteor
+ * Confidence: high
+ * Behavior: Per-frame update of a meteor. In state 0 it lowers a frame
+ *   counter and changes to state 1 when the counter is over or the height is
+ *   below 40. In state 1 it fades the color over 30 steps and then shuts the
+ *   object down. In both states it adds the velocity to the position.
+ * Evidence: The class table names this callback Meteor::update. The color
+ *   word at 0x68 is packed from four values that func_196D18 converts to
+ *   integers, and func_06F940 ends the object.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x15AA70; one complete USA placement
+ */
+
+/* LEVEL_16.REL:0x15AA70 */
 typedef struct Rec {
     float v[3];
 } Rec;
@@ -18,7 +34,7 @@ typedef struct Obj {
 } Obj;
 
 extern unsigned int func_196D18(float input);
-extern void func_06F940(Obj *o);
+extern void func_06F940(Obj *o, int flag);
 
 static __inline__ float Mix(float t, float a, float b)
 {
@@ -49,7 +65,7 @@ void func_15AA70(Obj *o)
         t = o->f70 - 0.033333335f;
         o->f70 = t;
         if (t <= 0.0f) {
-            ((void (*)(Obj *o, int flag))func_06F940)(o, 1);
+            func_06F940(o, 1);
             return;
         }
         c = func_196D18(Mix(t, 255.0f, 0.0f)) << 24;

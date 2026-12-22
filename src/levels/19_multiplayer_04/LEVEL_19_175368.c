@@ -1,8 +1,26 @@
-/* LEVEL_19:0x175368 -- placement copy of LEVEL_01_1B27C0.c: state handler: copies the linked record's position into the object, steps the record's two timers and, when the first runs out, switches state and releases the effect; otherwise decays the second and re-arms the callback. */
+/* RAC5 role
+ * Symbol: func_175368
+ * Name: Splash_Update
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Splash effect
+ * Confidence: high
+ * Behavior: Per-frame update of a splash in state 0. Follows the linked
+ *   position when there is one, steps the size and the opacity, and lowers the
+ *   opacity rate. When the opacity reaches zero it changes to state 1 and
+ *   shuts the object down unless it is kept; otherwise it queues its draw
+ *   function.
+ * Evidence: The class table names this callback Splash::update. func_0738D8
+ *   appends a draw record with the function func_175960. Which value is the
+ *   size and which the opacity follows from the end test.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x175368; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x175368 */
 typedef struct St { float f0; float f4; float f8; float fC; void *w10; char pad14[6]; unsigned char b1A; } St;
 typedef struct Obj { char pad00[0x30]; float pos[3]; char pad3C[9]; unsigned char b45; char pad46[0xE]; St *f54; } Obj;
 extern void func_175960(void *o);
-extern void func_06F9A8(char *a0);
+extern void func_06F9A8(char *a0, int a1);
 extern int func_0738D8(void *argument, void (*callback)(void *), unsigned int key);
 static __inline__ void Copy3(float *d, float *s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; }
 void func_175368(Obj *o)
@@ -15,7 +33,7 @@ void func_175368(Obj *o)
     s->f0 += s->f8;
     if (s->f4 <= 0.0f) {
         o->b45 = 1;
-        if (s->b1A == 0) ((void (*)(char *a0, int a1))func_06F9A8)((char *)o, 1);
+        if (s->b1A == 0) func_06F9A8((char *)o, 1);
         return;
     }
     s->fC -= 0.016666668f;

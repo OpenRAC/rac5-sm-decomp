@@ -1,5 +1,21 @@
-/* LEVEL_17.REL:0x013B60 -- asks the sample routine for the current value and
-   copies it into the two records the caller handed over. */
+/* RAC5 role
+ * Symbol: func_013B60
+ * Name: SampleGroundHeight
+ * Kind: descriptive
+ * Subsystem: World query / Ground probe
+ * Confidence: high
+ * Behavior: Looks for ground within the given reach of a point with
+ *   func_013BB0. When it is found, stores its height as the y of the point.
+ *   Stores the height through the second argument when that is set, and
+ *   returns whether ground was found.
+ * Evidence: func_013BB0 casts down from the point and reports whether the
+ *   ground is within reach. One caller tests the result before it accepts a
+ *   new position. The third argument is only passed on.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x013B60; 14 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x013B60 */
 typedef struct {
     float f_00;
     float f_04;
@@ -7,10 +23,13 @@ typedef struct {
 
 int func_013BB0(Rec *a0, float *out, int b, float x);
 
-void func_013B60(Rec *a0, Rec *a1, int b, float x)
+int func_013B60(Rec *a0, Rec *a1, int b, float x)
 {
     float v;
+    int hit;
 
-    if (func_013BB0(a0, &v, b, x)) a0->f_04 = v;
+    hit = func_013BB0(a0, &v, b, x);
+    if (hit) a0->f_04 = v;
     if (a1) a1->f_00 = v;
+    return hit;
 }

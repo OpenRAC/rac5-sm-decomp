@@ -101,7 +101,7 @@ extern float D_0023E618[];
 extern Pool D_00246BF8[];
 extern int func_1C0DD0(Obj *o);
 extern void func_1BEE60(Obj *o, unsigned char state, unsigned char next);
-extern void func_030820(float, Cfg *out, Obj *actor, float *other, unsigned long flags);
+extern int func_030820(float amount, Cfg *out, Obj *actor, float *other, unsigned int flags);
 extern void func_09BF28(Pool *pool, unsigned int index);
 extern void func_09B940(Pool *pool, Slot *slot, Vec3 *low, Vec3 *high, unsigned int flags);
 extern int func_083710(Obj *o);
@@ -169,7 +169,7 @@ void func_1BF658(Obj *o)
     }
     slot = &rec->slot_44;
     Copy4(position, &o->pos_30.x);
-    res = ((int (*)(float amount, Cfg *out, Obj *actor, float *other, unsigned long flags))func_030820)(D_002227C0, cfg, o, D_0023E618, 0);
+    res = func_030820(D_002227C0, cfg, o, D_0023E618, 0);
     owner = slot->owner_04;
     lowCorner = Add3(&low, &slot->low_08, &owner->pos_30);
     Add3(&high, &slot->high_14, &owner->pos_30);

@@ -30,7 +30,7 @@ extern int D_001A2250[];
 
 extern int func_10EFF0(int unused);
 extern int func_10F1D0(int unused);
-extern int func_10F248(void);
+extern int func_10F248(int unused);
 extern unsigned int func_10F1F0(int unused);
 extern int func_10F268(void);
 extern int func_10E8A8(int id);
@@ -78,7 +78,7 @@ void func_0B57A8(int *machine)
         func_111310(machine, 0x1C);
     } else if (func_10F1D0(0) == 0) {
         func_111328(machine, 0x1A);
-    } else if (((int (*)(int unused))func_10F248)(0) == 0) {
+    } else if (func_10F248(0) == 0) {
         Leave(machine, 0xA65);
     } else if (func_10F1F0(0) == 0) {
         Leave(machine, 0xA65);

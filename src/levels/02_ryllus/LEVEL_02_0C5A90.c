@@ -64,7 +64,7 @@ extern int func_0C0A30(void *menu, u32 item, int zero, u32 text,
                         u32 first, int second, int other, u32 attr);
 extern int func_0C0980(void *menu);
 extern int func_0C0520(void *menu);
-extern int func_0C01B0(void *menu, int row, int slot, u32 red, u32 green, u32 blue);
+extern int func_0C01B0(void *menu, int row, int slot, u32 red, u32 green, u32 blue, int zero);
 extern int func_0C02B8(void *menu, int selected);
 
 #define MENU (&D_003401D0)
@@ -136,10 +136,10 @@ void func_0C5A90(void)
     do {
         int row = index2 - 1;
         if (!func_027D10(0x82, ((u32)D_00227730[row] - 1u) & 0xffu)) {
-            ((int (*)(void *menu, int row, int slot, u32 red, u32 green, u32 blue, int zero))func_0C01B0)(MENU, row, 0, 0xff808080u, 0xff808080u, 0xff808080u, 0);
-            ((int (*)(void *menu, int row, int slot, u32 red, u32 green, u32 blue, int zero))func_0C01B0)(MENU, row, 1, 0xff808080u, 0xff808080u, 0xff808080u, 0);
-            ((int (*)(void *menu, int row, int slot, u32 red, u32 green, u32 blue, int zero))func_0C01B0)(MENU, row, 2, 0xff808080u, 0xff808080u, 0xff808080u, 0);
-            ((int (*)(void *menu, int row, int slot, u32 red, u32 green, u32 blue, int zero))func_0C01B0)(MENU, row, 3, 0xff808080u, 0xff808080u, 0xff808080u, 0);
+            func_0C01B0(MENU, row, 0, 0xff808080u, 0xff808080u, 0xff808080u, 0);
+            func_0C01B0(MENU, row, 1, 0xff808080u, 0xff808080u, 0xff808080u, 0);
+            func_0C01B0(MENU, row, 2, 0xff808080u, 0xff808080u, 0xff808080u, 0);
+            func_0C01B0(MENU, row, 3, 0xff808080u, 0xff808080u, 0xff808080u, 0);
         }
         ++index2;
     } while (index2 < 14u);

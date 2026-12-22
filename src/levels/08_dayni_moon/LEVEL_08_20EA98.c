@@ -1,4 +1,23 @@
-/* LEVEL_08:0x20EA98 -- placement copy of LEVEL_04_1E6EC8.c: steps a three-state effect object: state 0 queues a copy of the transform pushed along its axis (sign from the argument), state 2 finishes it and registers the follow-up effect. */
+/* RAC5 role
+ * Symbol: func_20EA98
+ * Name: StepSpawnEffect
+ * Kind: inferred
+ * Subsystem: Actors / Spawn
+ * Confidence: medium
+ * Behavior: Runs one step of a small effect state. State 0 copies the
+ *   transform, moves it one unit along its third axis with a direction given
+ *   by the sign of the last argument, lowers the count D_00252A6C and creates
+ *   an object there with func_1FD128. State 2 calls func_082C38 and starts a
+ *   positional sound when none is attached. Every state ends in state 3.
+ * Evidence: func_1FD128 creates an object from a fixed class at a transform,
+ *   and links it to the owner and the extra argument. func_088940 starts a
+ *   positional sound with the four floats of the record D_003E54A4. The class
+ *   of the created object is not named.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x20EA98; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x20EA98 */
 typedef struct {
     float m[16];
 } Mat;
@@ -24,9 +43,9 @@ extern int D_00252A6C;
 
 extern void func_082C38(Obj *o);
 extern void func_088940(Mat *m, Rec *r, int *out, int e, int f, int g, int h, int i, float a, float b, float c, float d);
-extern void func_1FD128(Mat *buf, Mat *m);
+extern void *func_1FD128(Mat *buf, Mat *m, void *target);
 
-void func_20EA98(Obj *obj, Mat *m, void *unused, float sign)
+void func_20EA98(Obj *obj, Mat *m, void *target, float sign)
 {
     Mat buf;
     float dx;
@@ -65,7 +84,7 @@ void func_20EA98(Obj *obj, Mat *m, void *unused, float sign)
             buf.m[14] = buf.m[14] + buf.m[10];
         }
         D_00252A6C = D_00252A6C - 1;
-        func_1FD128(&buf, m);
+        func_1FD128(&buf, m, target);
         break;
     case 1:
         break;

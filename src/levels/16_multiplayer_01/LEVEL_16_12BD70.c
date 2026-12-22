@@ -1,6 +1,22 @@
-/* LEVEL_16:0x12BD70 -- placement copy of LEVEL_01_147058.c: runs the record helper on the embedded block, then wakes the linked body (if any) and reruns its handler when its status bits 1/2 are set. */
+/* RAC5 role
+ * Symbol: func_12BD70
+ * Name: Blaster_Deactivate
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Blaster
+ * Confidence: high
+ * Behavior: Ends the blaster object. Releases the embedded block at 0x8C of
+ *   the state with func_109040 and shuts down the linked object, ending it at
+ *   once when it is already marked.
+ * Evidence: The class table names this callback Blaster::deactivate.
+ *   func_06F940 shuts an object down and func_06FA20 ends it when flag 2 or 4
+ *   is set. The use of the embedded block was not read here.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x12BD70; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_16.REL:0x12BD70 */
 extern void func_109040();
-extern void func_06F940(char *a0);
+extern void func_06F940(char *a0, int a1);
 extern void func_06FA20(char *record);
 
 void func_12BD70(char *o)
@@ -10,7 +26,7 @@ void func_12BD70(char *o)
     func_109040(s + 0x8C);
     s = *(char **)(s + 0xC);
     if (s != 0) {
-        ((void (*)(char *a0, int a1))func_06F940)(s, 1);
+        func_06F940(s, 1);
         if ((*(unsigned int *)(s + 0x64) & 6) != 0) {
             func_06FA20(s);
         }

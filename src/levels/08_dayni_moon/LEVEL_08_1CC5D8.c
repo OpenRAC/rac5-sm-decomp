@@ -1,3 +1,23 @@
+/* RAC5 role
+ * Symbol: func_169FF8
+ * Name: SpawnPulsingBeam
+ * Kind: inferred
+ * Subsystem: Effects / Beams
+ * Confidence: medium
+ * Behavior: Creates one beam particle around a point. Its two ends lie a
+ *   quarter of the object direction before and behind the point, moved by 0.3
+ *   along one vector and by -0.175 along another. The particle keeps the
+ *   object, the point, the two vectors, a kind, a phase of 0 and a rate of
+ *   1/30, and is updated by the callback D_001CC860. Does nothing when no
+ *   particle is left.
+ * Evidence: func_09BAE8 returns a cleared particle record for a layer, a
+ *   blend mode and a texture number. The color of both ends is 0xAAFFC000 and
+ *   both widths start at zero. The object that owns the beam is not
+ *   identified.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1CC5D8; 14 complete USA placements
+ *   share this behavior
+ */
+
 /* USA LEVEL_08.REL copy of the accepted LEVEL_19.REL source src/levels/19_multiplayer_04/LEVEL_19_169FF8.c
    (LEVEL_19.REL 0x169FF8), placed at 0x1CC5D8..+644. Calls and data
    use this module's local addresses; the comments below describe the original. */
@@ -42,7 +62,7 @@ static inline void Mad3(float *o, float *a, float k)
 }
 
 extern unsigned short D_002E70FC;
-extern Fx *func_09BAE8(int a, int b, unsigned short c, int d);
+extern Fx *func_09BAE8(int a, int b, unsigned short c, int d, int e);
 extern void D_001CC860(void);
 
 void func_169FF8(Ob *o, float *p, void *a2, float *s, float *r, int k)
@@ -51,7 +71,7 @@ void func_169FF8(Ob *o, float *p, void *a2, float *s, float *r, int k)
     float t[3];
     float zero;
     Ext *e;
-    fx = ((Fx * (*)(int a, int b, unsigned short c, int d, int e))func_09BAE8)(3, 1, D_002E70FC, 0, 1);
+    fx = func_09BAE8(3, 1, D_002E70FC, 0, 1);
     if (!fx) return;
     e = &fx->ext;
     fx->fn = D_001CC860;

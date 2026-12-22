@@ -32,7 +32,7 @@ typedef struct Tg {
 
 extern float sqrtf(float x);
 extern int func_171D48(char *context, char *argument);
-extern void func_02D7F8(float amount, char *out, char *actor, float *other, unsigned long flags);
+extern void func_02D7F8(float amount, char *out, char *actor, float *other, unsigned int flags);
 extern int func_02F078(unsigned char *o, float *v);
 extern void func_013200(void *h, float *vx, float *vz, float *target, float *k);
 extern int func_02E100(unsigned char *o, float *v, int check, float f);
@@ -78,7 +78,7 @@ static __inline__ void SubXZ(float *d, Mv *m, float *p)
     d[2] = m->z - p[2];
 }
 
-int func_02E758(Mv *m, Tg *t, float *out)
+int func_02E758(float unused, Mv *m, Tg *t, float *out)
 {
     float v[4];
     float sv[2];

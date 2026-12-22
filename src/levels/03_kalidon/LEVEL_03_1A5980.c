@@ -66,7 +66,7 @@ extern Table D_00232D00;
 extern int func_01F118(float x, Vec3 *a, void *items, int n, float *v);
 extern int func_111788(float scale, Vec3 *pos, void *box, float *m);
 extern int func_028170(void);
-extern void func_039E80(long long a, long long b, long long pos, long long c, long long o);
+extern int func_039E80(float damage, int element, int hit_class, Vec3 *point, Vec3 *direction, Obj *source);
 extern void func_1A20A0(char *record);
 extern void func_1A4B98(Obj *o, int state);
 
@@ -104,7 +104,7 @@ void func_1A5980(Obj *o)
     if (hit != 0) {
         table = &D_00232D00;
         idx = func_028170();
-        ((void (*)(long long a, long long b, long long pos, long long c, long long o, float f))func_039E80)(2, 2, (int)&o->pos, 0, (int)o, Value(table, idx, 1));
+        func_039E80(Value(table, idx, 1), 2, 2, &o->pos, 0, o);
         func_1A20A0(rec[4]);
         func_1A4B98(o, 9);
     }

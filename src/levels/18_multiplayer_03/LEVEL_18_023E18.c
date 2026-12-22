@@ -1,8 +1,26 @@
-/* LEVEL_18:0x023E18 -- placement copy of LEVEL_01_026D38.c: builds a normalized direction from an object position to a point and forwards it with its length. */
-extern float sqrtf(float);
-extern void func_023D38(float *, float *, float);
+/* RAC5 role
+ * Symbol: func_023E18
+ * Name: TraceLineToPoint
+ * Kind: descriptive
+ * Subsystem: Collision / Line test
+ * Confidence: medium
+ * Behavior: Computes the unit direction and the distance from one point to
+ *   another and passes the start, the direction and the distance to
+ *   func_023D38. Returns its result. The length is 0 when both points are
+ *   almost equal.
+ * Evidence: func_023D38 walks up to 16 found entries and returns 0 when one
+ *   of them blocks the line, else 1. Callers use it as a line of sight test
+ *   between an actor and the player. Which kinds of entries count is not
+ *   described here.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x023E18; 9 complete USA placements
+ *   share this behavior
+ */
 
-void func_023E18(float *obj, float *p)
+/* LEVEL_18.REL:0x023E18 */
+extern float sqrtf(float);
+extern int func_023D38(float *, float *, float);
+
+int func_023E18(float *obj, float *p)
 {
     float d[3];
     float len;
@@ -22,5 +40,5 @@ void func_023E18(float *obj, float *p)
         d[2] = d[2] * inv;
         len = r;
     }
-    func_023D38(obj, d, len);
+    return func_023D38(obj, d, len);
 }

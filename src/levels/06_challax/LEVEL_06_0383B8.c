@@ -1,9 +1,26 @@
-extern char D_00221EC0[];
-extern void func_037BF0(void *, long long, long long, long long,
-                        long long, long long);
+/* RAC5 role
+ * Symbol: func_0383B8
+ * Name: DamagePlayer
+ * Kind: descriptive
+ * Subsystem: Combat / Damage
+ * Confidence: high
+ * Behavior: Applies a hit to the player: passes the player record D_00221EC0
+ *   with the damage, element, hit class, hit point, direction and source to
+ *   func_037BF0 and returns its result.
+ * Evidence: func_037BF0 takes the damage from the health of the player and
+ *   picks the reaction; it returns 0 when the hit is ignored, 1 when it is
+ *   absorbed, 2 when the player is hurt and 3 when the player is killed.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x0383B8; 15 complete USA placements
+ *   share this behavior
+ */
 
-void func_0383B8(long long first, long long second, long long third,
-                 long long fourth, long long fifth)
+/* LEVEL_06.REL:0x0383B8 */
+extern char D_00221EC0[];
+extern int func_037BF0(void *player, float damage, int element, int hit_class,
+                       const float *point, const float *direction, void *source);
+
+int func_0383B8(float damage, int element, int hit_class, const float *point,
+                const float *direction, void *source)
 {
-    func_037BF0(D_00221EC0, first, second, third, fourth, fifth);
+    return func_037BF0(D_00221EC0, damage, element, hit_class, point, direction, source);
 }

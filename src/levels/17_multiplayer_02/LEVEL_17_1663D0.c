@@ -1,5 +1,19 @@
-/* LEVEL_17:0x1663D0 -- placement copy of LEVEL_02_1C1E38.c: when the owner's source is active, plays two sounds and spawns an effect at its position; then unlinks the owner's list node and notifies it. */
+/* RAC5 role
+ * Symbol: func_1663D0
+ * Name: BreakLinkedObject
+ * Kind: inferred
+ * Subsystem: Multiplayer / Objects
+ * Confidence: medium
+ * Behavior: Ends an object. When the sound mark of its resource is set,
+ *   plays two sounds and starts one effect at its position. Then removes its
+ *   list node and shuts it down with func_06FF78.
+ * Evidence: func_0EDA60 receives a sound number and a sound record, and
+ *   func_0D3560 a position with colors and rates. func_06FF78 calls the
+ *   release callback of the class. The kind of object is not known.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x1663D0; one complete USA placement
+ */
 
+/* LEVEL_17.REL:0x1663D0 */
 struct Src1C1E38 {
     char pad00[0x1C];
     unsigned char b1C;
@@ -27,7 +41,7 @@ extern char D_001C01B8[];
 
 extern void func_0EDA60(int h, int a, int b, void *p, float x, float y);
 extern void func_0D3560(int a0, float *pos, void *p, float f0, float f1, float f2, float f3, float f4, float f5, unsigned int color, float f6, int t0, int t1, float f7, int t2, int t3, int s0, unsigned int s1);
-extern void func_06FF78(void *o);
+extern void func_06FF78(void *o, int a);
 
 static __inline__ void Snd(int h, int a, int b, void *p)
 {
@@ -51,5 +65,5 @@ void func_1663D0(struct Obj1C1E38 *o, int a, int b)
         }
         n->prev = 0;
     }
-    ((void (*)(void *o, int a))func_06FF78)(o, 1);
+    func_06FF78(o, 1);
 }

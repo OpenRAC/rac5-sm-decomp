@@ -31,7 +31,7 @@ extern void *D_0015B80C;
 extern unsigned int D_00177C90[];
 extern unsigned char D_00143F14;
 
-extern void func_0EE2E0(unsigned int signature, int type);
+extern unsigned int *func_0EE2E0(unsigned int signature, int type);
 extern void *GetBufferCachePtr__Fv(void);
 extern unsigned int *func_0EDCF8(unsigned int signature, int type, void *header);
 extern void func_0EE188(void *first, void *second);
@@ -73,7 +73,7 @@ void func_014388(const char *config)
     unsigned int i;
     int n;
 
-    a = ((unsigned int * (*)(unsigned int signature, int type))func_0EE2E0)(0xAA32989D, 4);
+    a = func_0EE2E0(0xAA32989D, 4);
     b = func_0EDCF8(0xAA32989E, 4, GetBufferCachePtr__Fv());
     if (a != 0 && b != 0) {
         a += 0x30;

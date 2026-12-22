@@ -82,7 +82,7 @@ extern int func_01F8D0(int slot, int bank);
 extern void func_079A50(void);
 extern void func_028778(int handle, float *position, Emitter *emitter);
 extern void func_013508(unsigned char *object, int id);
-extern void func_0C7760(void);
+extern void func_0C7760(void *slot);
 extern void func_016950(int mode, int argument);
 extern int func_01F568(int slot, int bank);
 extern int func_026FF8(Menu *menu, int id, int level);
@@ -147,7 +147,7 @@ void func_026830(void)
         SND_StopPositionalSound(D_00138030.sound, 1);
         slot = D_00138170;
         do {
-            ((void (*)(void *slot))func_0C7760)(slot);
+            func_0C7760(slot);
             ++slot;
         } while (slot < D_00138170 + 32);
         func_016950(4, 0);

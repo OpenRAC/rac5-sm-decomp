@@ -1,4 +1,23 @@
-/* LEVEL_01:0x014358 -- notifies the objects found around a probe point. */
+/* RAC5 role
+ * Symbol: func_014358
+ * Name: TryMeleeHit
+ * Kind: inferred
+ * Subsystem: Combat / Melee
+ * Confidence: medium
+ * Behavior: Notifies every object around a point in front of the attacker
+ *   and returns whether the player stands in reach. The point lies half the
+ *   reach along the facing of the attacker; each object found there gets its
+ *   class callback with kind 2. The result is that of func_014478 for the
+ *   height limit, the squared reach and the facing limit.
+ * Evidence: func_01C3E8 collects up to 16 objects around the point, the
+ *   facing is read at 0x20 and the position at 0x30. func_014478 tests height,
+ *   distance and facing toward a reference point, which is taken to be the
+ *   player. Two attack updates apply damage when the result is not 0.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x014358; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_01.REL:0x014358 */
 typedef struct Hit Hit;
 
 typedef struct {
@@ -29,7 +48,7 @@ static inline void Copy4(float *d, float *s)
 extern int func_01C3E8(float h, Hit **out, int max, float *p, int a, int b, int c, int d);
 extern int func_014478(Obj *o, float a, float b, float c);
 
-void func_014358(Obj *o, float a, float b, float c)
+int func_014358(Obj *o, float a, float b, float c)
 {
     Hit *hits[16];
     float p[4];
@@ -47,5 +66,5 @@ void func_014358(Obj *o, float a, float b, float c)
             hits[i]->vtbl->notify(hits[i], 2, 0.0f, 0, o->pos, 0, 0);
         }
     }
-    func_014478(o, a, b * b, c);
+    return func_014478(o, a, b * b, c);
 }

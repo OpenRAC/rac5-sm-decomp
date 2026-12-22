@@ -45,7 +45,7 @@ typedef struct {
     unsigned int limit;
 } Ring;
 
-extern void func_029050(Part *p, float *v, float *w);
+extern void func_029050(Part *p, float *v, float *w, float x);
 extern void func_029298(Part *p, float *v, int a, float *w, float x, float y);
 
 static inline u8 ring_push(Ring *r, Part *p)
@@ -99,7 +99,7 @@ void func_029608(Part *p, Ring *r, float *v, int a, float *w, float x, float y)
     p->vel[1] = p->vel[1] + w[0];
     if ((p->flags & 0x15) == 0x10) {
         p->fade = p->fade - 1.0f;
-        func_029050(p, v, w);
+        func_029050(p, v, w, x);
     }
     if ((p->flags & 0x19) == 0) {
         if (ring_push(r, p))

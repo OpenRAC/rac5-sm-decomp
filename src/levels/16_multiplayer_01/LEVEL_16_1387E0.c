@@ -86,7 +86,7 @@ extern Pool D_001DE3F8[];
 
 extern int func_06FDC0(char *a0);
 extern int func_139988(Obj *a);
-extern int func_02EA00(char *cfg, Obj *o, char *data, int w, Col col, unsigned long z);
+extern int func_02EA00(char *cfg, Obj *o, char *data, int w, Col col, unsigned int z);
 extern void func_1394D0(Obj *o, int arg, int mode);
 extern void func_086440(Pool *pool, unsigned int index);
 extern void func_085E58(Pool *pool, Slot *slot, float *lo, float *hi, unsigned int flags);

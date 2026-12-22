@@ -1,4 +1,22 @@
-/* LEVEL_08:0x1C1C80 -- counts a timer down, switches state when the check passes or the timer runs out, and otherwise probes the target and re-registers the part's two tracked points with the world. */
+/* RAC5 role
+ * Symbol: func_1C1C80
+ * Name: UpdateFollowState
+ * Kind: inferred
+ * Subsystem: Moby classes / State machine
+ * Confidence: medium
+ * Behavior: Per-frame update of one state of an object. Counts its timer
+ *   down and changes to state 7 when a trigger volume test passes, or to state
+ *   3 when the timer is over or func_183158 reports a result. In the remaining
+ *   frames it moves the bounds of its target to the target position and files
+ *   them again in a collision grid.
+ * Evidence: func_01AE08 tests a fixed point against a volume, func_1C1258
+ *   changes the state, and func_09D778 and func_09D190 remove and add an entry
+ *   of the grid D_0027E978. The names of the states and the class of the
+ *   object are not known.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1C1C80; one complete USA placement
+ */
+
+/* LEVEL_08.REL:0x1C1C80 */
 typedef struct {
     float v[2];
     unsigned short pad8;
@@ -84,7 +102,7 @@ typedef struct Owner {
 extern char D_00271678[];
 extern Obj D_0027E978[];
 
-extern void func_01AE08(void *value);
+extern int func_01AE08(void *);
 extern int func_183158(char *a0, unsigned int a1, char *a2);
 extern void func_09D778(Obj *o, unsigned int index);
 extern void func_1C1258(Owner *o, int state, int next);
@@ -125,7 +143,7 @@ void func_1C1C80(Owner *o)
     link = o->link;
     part = o->part;
     o->timer = o->timer - 1.0f;
-    if ((unsigned char)((int (*)(void *))func_01AE08)(link->p2C)) {
+    if ((unsigned char)func_01AE08(link->p2C)) {
         func_1C1258(o, o->state, 7);
     } else if (o->timer <= 0.0f) {
         func_1C1258(o, o->state, 3);

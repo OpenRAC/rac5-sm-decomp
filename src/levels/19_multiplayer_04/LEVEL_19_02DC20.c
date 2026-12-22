@@ -1,4 +1,22 @@
-/* LEVEL_19.REL:0x02DC20 -- scales a local vector before dispatch. */
+/* RAC5 role
+ * Symbol: func_02DC20
+ * Name: StepAlongPathForward
+ * Kind: descriptive
+ * Subsystem: Movement / Path following
+ * Confidence: high
+ * Behavior: Updates the radius of a path follower with func_02D780, scales
+ *   the forward direction of the actor by the stored radius and moves the
+ *   actor by that vector with func_02DCC8. Returns the result code of the
+ *   move.
+ * Evidence: The direction is read at 0x20 of the actor and the scale at 0x1C
+ *   of the path record. func_02D780 moves that value with a damped spring and
+ *   func_02DCC8 moves the actor inside its corridor. Two callers test the
+ *   result.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x02DC20; 10 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x02DC20 */
 typedef struct {
     float x;
     float y;
@@ -13,12 +31,11 @@ static inline void copy_vec3(Vec3 *dst, const Vec3 *src)
 }
 
 extern void func_02D780(void *out, float *state, float *other,
-                         unsigned long flags);
-extern int func_02DCC8(void *out, void *actor, Vec3 *offset,
-                        float *other, unsigned long flags, float amount);
+                         unsigned int flags);
+extern int func_02DCC8(void *out, void *actor, Vec3 *offset, float *other, unsigned int flags, float amount);
 
-void func_02DC20(float amount, char *out, char *actor, float *other,
-                 unsigned long flags)
+int func_02DC20(float amount, char *out, char *actor, float *other,
+                 unsigned int flags)
 {
     Vec3 offset;
     float scale;
@@ -29,5 +46,5 @@ void func_02DC20(float amount, char *out, char *actor, float *other,
     offset.x *= scale;
     offset.y *= scale;
     offset.z *= scale;
-    func_02DCC8(out, actor, &offset, other, flags, amount);
+    return func_02DCC8(out, actor, &offset, other, flags, amount);
 }

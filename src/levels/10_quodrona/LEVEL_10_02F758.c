@@ -1,5 +1,23 @@
-/* LEVEL_10:0x02F758 -- placement copy of LEVEL_02_030090.c: rebases three link fields by a global offset, then reports whether the chained record is ready. */
+/* RAC5 role
+ * Symbol: func_02F758
+ * Name: ResolvePathLinks
+ * Kind: descriptive
+ * Subsystem: Movement / Path following
+ * Confidence: high
+ * Behavior: Turns the stored offsets of a path record into addresses. Clears
+ *   the third link when it is not valid. Returns 0 when the shape set in the
+ *   second link has another count than 2 at 0x14; otherwise sets the mode byte
+ *   at 0x29 to 0 and the byte at 0x28 to 2 and returns 1. The second argument
+ *   is not read.
+ * Evidence: The offsets are relative to D_0020F9F4 and a link counts as
+ *   valid when its word at 0x40 is not zero. The path step reads the same mode
+ *   byte. The activation functions that call it pass their object as the
+ *   second argument.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x02F758; 5 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_10.REL:0x02F758 */
 typedef struct Obj030090 {
     unsigned char pad_00[0x10];
     int f_10;
@@ -20,7 +38,7 @@ static __inline__ int Rebase(int *p)
     return 1;
 }
 
-int func_02F758(Obj030090 *o) {
+int func_02F758(Obj030090 *o, void *object) {
     int p;
 
     if (o->f_10 != 0) {

@@ -1,0 +1,82 @@
+/* RAC5 role
+ * Symbol: func_04D628
+ * Name: UpdateStrengthSpring
+ * Kind: descriptive
+ * Subsystem: Physics / Springs
+ * Confidence: medium
+ * Behavior: Chooses a gain for the object's spring: 0.02 when the value from
+ *   func_04D8D0 exceeds 20 degrees and the target is above 0.003, twice the
+ *   stored gain when the target is zero, 1.5 times it when the target lies
+ *   below the current position, and the stored gain otherwise. It then steps
+ *   the position and velocity towards the target one or two times, depending
+ *   on the frame rate global, and clamps the velocity to the stored limit in
+ *   each step.
+ * Evidence: The first threshold equals pi divided by nine, so the value
+ *   returned by func_04D8D0 is read as an angle. The step count is D_00203F1C
+ *   multiplied by about 60 and limited to 2; what the spring drives is still
+ *   unknown.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x04D628; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_02.REL:0x04D628 */
+typedef struct Spring {
+    char pad0[0x23C];
+    float pos;
+    float target;
+    float vel;
+    float gain;
+    float damp;
+    float limit;
+} Spring;
+
+extern float D_00203F1C;
+extern float func_04D8D0(Spring *obj);
+
+static __inline__ int *MinRef(int *a, int *b)
+{
+    return *a < *b ? a : b;
+}
+
+static __inline__ void StepSpring(float *pos, float *vel, float target, float gain, float damp, float limit, int count)
+{
+    float accel;
+    int i;
+
+    for (i = 0; i < count; i++) {
+        accel = (target - *pos) * gain - *vel * damp;
+        *vel = accel;
+        if (accel > limit) {
+            *vel = limit;
+        } else if (accel < -limit) {
+            *vel = -limit;
+        }
+        *pos = *pos + *vel;
+    }
+}
+
+static __inline__ int MinInt(int a, int b)
+{
+    return *MinRef(&a, &b);
+}
+
+void func_04D628(Spring *obj)
+{
+    float dt;
+    float gain;
+    float target;
+    int count;
+
+    dt = func_04D8D0(obj);
+    gain = obj->gain;
+    if (dt > 3.1415927f / 9.0f && obj->target > 0.0030000003f) {
+        gain = 0.02f;
+    } else if (obj->target == 0.0f) {
+        gain = gain * 2.0f;
+    } else if (obj->target < obj->pos) {
+        gain = gain * 1.5f;
+    }
+    target = obj->target;
+    count = MinInt((int)(D_00203F1C * (1.0f / 0.016667f)), 2);
+    StepSpring(&obj->pos, &obj->vel, target, gain, obj->damp, obj->limit, count);
+}

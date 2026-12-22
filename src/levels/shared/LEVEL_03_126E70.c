@@ -1,6 +1,22 @@
-/* LEVEL_03:0x126E70 -- scales the nine floats of the record *a1 by the
-   three multipliers m0, m1, m2 (cycled) into the record *a0. */
-void func_126E70(float *a0, float *a1, float m0, float m1, float m2)
+/* RAC5 role
+ * Symbol: func_126E70
+ * Name: ScaleMatrixColumns
+ * Kind: descriptive
+ * Subsystem: Math / Matrix
+ * Confidence: high
+ * Behavior: Multiplies the nine floats of a 3 by 3 matrix by three factors,
+ *   one for each position inside a row, and writes the result to another
+ *   matrix, which may be the same one. The third argument is not read.
+ * Evidence: All values are read before the first one is written. A caller
+ *   passes the same matrix twice, 0 as the third argument and one factor three
+ *   times to scale an object evenly.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x128CB0, LEVEL_02.REL + 0x12EFE8,
+ *   LEVEL_03.REL + 0x126E70 and 4 more placements of this source; 7 complete
+ *   USA placements share this behavior
+ */
+
+/* LEVEL_01.REL:0x128CB0 */
+void func_126E70(float *a0, float *a1, int unused, float m0, float m1, float m2)
 {
     float v0 = a1[0] * m0;
     float v1 = a1[1] * m1;

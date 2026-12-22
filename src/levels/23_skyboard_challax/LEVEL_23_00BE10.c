@@ -1,5 +1,21 @@
-/* LEVEL_23:0x00BE10 -- placement copy of LEVEL_01_00BE00.c: keeps the nearest hit of a plane test, copying its point and its source record. */
+/* RAC5 role
+ * Symbol: func_00BE10
+ * Name: KeepNearestFaceHit
+ * Kind: descriptive
+ * Subsystem: Collision / Queries
+ * Confidence: high
+ * Behavior: Tests one face of a box with func_00BCC8 and keeps the hit when
+ *   it is nearer than the best one so far. The distance, the hit point and the
+ *   face normal are then stored. When the best distance is almost zero, a hit
+ *   with a larger depth is refused. The sixth argument is not read.
+ * Evidence: The plane offset is the dot product of the normal and the first
+ *   corner. The caller tests the faces of a swept box in turn, passes the
+ *   matrix as the sixth argument and reads the three outputs at the end.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x00BE10; 20 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_23.REL:0x00BE10 */
 struct V3_00BE00 {
     float x;
     float y;
@@ -9,7 +25,7 @@ struct V3_00BE00 {
 extern int func_00BCC8(float *a0, struct V3_00BE00 *a1, void *a2, int a3, int a4, int a5,
                        float f12, float f13, float f14, float f15, float f16, float f17);
 
-void func_00BE10(float *best, struct V3_00BE00 *hit, struct V3_00BE00 *src, float *n, struct V3_00BE00 *p,
+void func_00BE10(float *best, struct V3_00BE00 *hit, struct V3_00BE00 *src, float *n, struct V3_00BE00 *p, void *unused,
                  float f12, float f13, float f14, float f15, float f16)
 {
     struct V3_00BE00 pos;

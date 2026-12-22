@@ -1,4 +1,23 @@
-/* LEVEL_08:0x171880 -- placement copy of LEVEL_01_1603D8.c: caches the module found by hash on first use, clears the record's field, resets the object's byte and starts the handler. */
+/* RAC5 role
+ * Symbol: func_171880
+ * Name: ActivateHealthCrate
+ * Kind: descriptive
+ * Subsystem: Crates / Health crate
+ * Confidence: medium
+ * Behavior: Finds the model entry with id 0x804865E2 on first use and keeps
+ *   it in D_002506FC, clears the word at 0x10 of the placement record and the
+ *   state byte of the object, and registers the collision proxy of the object
+ *   with func_207E10. Always returns 1.
+ * Evidence: The class table names this function CrateHealth::activate. The
+ *   entry is searched in the list of D_0024FC50 by the word at 0x24.
+ *   func_207E10 builds a box around the object and registers it for its link
+ *   record in the holder D_003E4A60. The use of the kept entry is not seen
+ *   here.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x171880; 9 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x171880 */
 typedef struct Mod {
     char pad_00[0x24];
     unsigned int hash;
@@ -26,7 +45,7 @@ typedef struct Obj {
 extern Mgr *D_0024FC50;
 extern Mod *D_002506FC;
 extern char D_003E4A60[];
-extern int func_207E10(char *a0, Obj *a1);
+extern void func_207E10(char *a0, Obj *a1);
 
 static __inline__ Mod *FindMod(unsigned int hash)
 {

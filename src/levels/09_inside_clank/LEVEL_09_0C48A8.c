@@ -30,8 +30,8 @@ extern int D_001EA9D8[];
 
 extern int func_12BB90(int unused);
 extern int func_12BD78(int unused);
-extern int func_12BE70(void);
-extern unsigned int func_12BD98(void);
+extern int func_12BE70(int unused);
+extern unsigned int func_12BD98(int unused);
 extern int func_12BE90(void);
 extern int func_12B448(int id);
 extern void func_12E660(int *machine, int state);
@@ -78,9 +78,9 @@ void func_0C48A8(int *machine)
         func_12E660(machine, 0x1C);
     } else if (func_12BD78(0) == 0) {
         func_12E678(machine, 0x1A);
-    } else if (((int (*)(int unused))func_12BE70)(0) == 0) {
+    } else if (func_12BE70(0) == 0) {
         Leave(machine, 0xA65);
-    } else if (((unsigned int (*)(int unused))func_12BD98)(0) == 0) {
+    } else if (func_12BD98(0) == 0) {
         Leave(machine, 0xA65);
     } else if (func_12BE90()) {
         Leave(machine, 0xA68);

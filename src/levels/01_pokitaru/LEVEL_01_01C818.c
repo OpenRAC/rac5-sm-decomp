@@ -1,6 +1,24 @@
-/* USA LEVEL_01.REL:0x01C818. Exact with gnu-ee-trial-divpad-blockmove, flags -fno-builtin.
- * The gather loop is an inline helper taking both bound arrays, as in LEVEL_01_01C230, which keeps the lower bound's address as in retail.
+/* RAC5 role
+ * Symbol: func_01C818
+ * Name: FindNearestObjectInRadius
+ * Kind: descriptive
+ * Subsystem: Collision / Object query
+ * Confidence: high
+ * Behavior: Collects candidate objects from two spatial sets with the box
+ *   around a sphere, given by a point and a radius. Returns the one whose
+ *   position is nearest to the point and closer than the radius, among those
+ *   whose class bit is set in the mask, or null.
+ * Evidence: func_095AA0 appends candidates to the list at D_0022F7C8 for
+ *   each of the two sets in D_0022F6F8. The class number is the byte at +0x3F
+ *   of the object's class record and the position is at +0x30. The two
+ *   integers passed on to func_095AA0 are filters whose bits are not
+ *   documented. The callers pass a fifth integer argument that this function
+ *   does not read.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x01C818; 12 complete USA placements
+ *   share this behavior
  */
+
+/* LEVEL_01.REL:0x01C818 */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -48,7 +66,7 @@ static __inline__ Rec **Gather(float *lo, float *hi, int a, int b)
     return cur;
 }
 
-Obj *func_01C818(float *c, int a, int b, int mask, float r)
+Obj *func_01C818(float *c, int a, int b, int mask, int unusedFlag, float r)
 {
     Box box;
     Entry *e;

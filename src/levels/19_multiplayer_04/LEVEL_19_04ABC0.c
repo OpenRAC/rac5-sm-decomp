@@ -1,4 +1,23 @@
-/* LEVEL_19:0x04ABC0 -- placement copy of LEVEL_01_050FF8.c: sets up several parameters from a global object's fields. */
+/* RAC5 role
+ * Symbol: func_04ABC0
+ * Name: SetupRideCamera
+ * Kind: inferred
+ * Subsystem: Camera / Guided ride
+ * Confidence: medium
+ * Behavior: Prepares the camera for a guided ride of an object. Calls
+ *   func_037058 for the object, clears two values, sets four camera values
+ *   from the ride settings with a rate of 0.15 and sets or clears four camera
+ *   options.
+ * Evidence: The settings are the record at 0x54 of the object D_001EB798 and
+ *   the values are at 0x28 to 0x34. The called functions write fields and flag
+ *   bits of the camera record. The caller is the per-frame update of the ride,
+ *   which passes the player. Which camera value each field sets is not stated
+ *   here.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x04ABC0; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x04ABC0 */
 typedef struct {
     char pad0[0x28];
     float f28;
@@ -24,10 +43,10 @@ extern void func_003788(int a);
 extern void func_002FA0(int a);
 extern void func_002FE0(int a, int b, int c);
 
-void func_04ABC0(void)
+void func_04ABC0(void *object)
 {
     S050FF8 *s = D_001EB798->p54;
-    ((void (*)(void))func_037058)();
+    func_037058(object);
     func_002FC8(0.0f, 0.0f);
     func_0032E0(10, 0, s->f2C, 0.15f);
     func_003310(10, 0, s->f30, 0.15f);

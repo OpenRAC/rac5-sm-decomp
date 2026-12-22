@@ -1,5 +1,24 @@
-/* LEVEL_01:0x126A00 -- builds the inverse of a scaled rigid transform: the 3x3 part is transposed and divided by the squared length of its first row, and the translation is rotated back and negated. */
-void func_126A00(float *a0, float *a1)
+/* RAC5 role
+ * Symbol: func_126A00
+ * Name: InvertScaledTransform
+ * Kind: descriptive
+ * Subsystem: Vector math / Matrix
+ * Confidence: high
+ * Behavior: Writes the inverse of a transform with uniform scale as a 3 by 4
+ *   matrix. The rotation part is transposed and divided by the squared length
+ *   of its first row, and the translation is rotated back and negated. The
+ *   third argument is not read.
+ * Evidence: The input is a 4x4 matrix with the translation in its fourth
+ *   row, and the output holds nine rotation values followed by three
+ *   translation values. All callers pass 0 as the third argument; its purpose
+ *   is not known.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x126A00, LEVEL_02.REL + 0x12CD38,
+ *   LEVEL_03.REL + 0x124BC0 and 14 more placements of this source; 17 complete
+ *   USA placements share this behavior
+ */
+
+/* LEVEL_01.REL:0x126A00 */
+void func_126A00(float *a0, float *a1, int unused)
 {
     float m00 = a1[0];
     float m01 = a1[1];

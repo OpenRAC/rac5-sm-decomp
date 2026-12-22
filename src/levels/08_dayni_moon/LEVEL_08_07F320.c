@@ -1,4 +1,22 @@
-/* LEVEL_08:0x07F320 -- placement copy of LEVEL_04_07A7A0.c: spawns an effect record from a parameter block, a position and a direction. */
+/* RAC5 role
+ * Symbol: func_07F320
+ * Name: SpawnStreakParticle
+ * Kind: descriptive
+ * Subsystem: Particles / Creation
+ * Confidence: high
+ * Behavior: Creates one streak particle from a position along a direction.
+ *   The far end lies the configured length away; its color is the configured
+ *   one with zero opacity and its width is larger by a configured factor.
+ *   Installs the update callback func_07F5F0 and stores the owner. Does
+ *   nothing when no particle is left.
+ * Evidence: func_09BAE8 returns a cleared particle record for a layer, a
+ *   blend mode and a texture number. The settings hold color, width, length
+ *   and width factor at 0, 4, 8 and 0x0C.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x07F320; 3 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x07F320 */
 typedef struct {
     float x;
     float y;
@@ -28,7 +46,7 @@ typedef struct {
 } Fx07A7A0;
 
 extern unsigned short D_002E7074;
-extern Fx07A7A0 *func_09BAE8(int a, int b, int c, int d);
+extern Fx07A7A0 *func_09BAE8(int a, int b, int c, int d, int e);
 extern void func_07F5F0(struct Effect *effect);
 
 static inline void scale3(Vec07A7A0 *d, Vec07A7A0 *s, float k)
@@ -55,7 +73,7 @@ static inline void add3(Vec07A7A0 *d, Vec07A7A0 *a, Vec07A7A0 *b)
 void func_07F320(void *obj, Params07A7A0 *a, Vec07A7A0 *pos, Vec07A7A0 *dir)
 {
     Vec07A7A0 tmp;
-    Fx07A7A0 *e = ((Fx07A7A0 * (*)(int a, int b, int c, int d, int e))func_09BAE8)(1, 1, D_002E7074, 0, 0);
+    Fx07A7A0 *e = func_09BAE8(1, 1, D_002E7074, 0, 0);
 
     if (e != 0) {
         e->p8 = a->w0;

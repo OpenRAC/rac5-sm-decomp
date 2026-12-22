@@ -43,7 +43,13 @@ FIELDS = ("family_id", "module", "start", "end_exclusive", "body_bytes",
 
 
 def normalized_control(text: str) -> str:
-    """Keep the roles and order of each external symbol while removing offsets."""
+    """Keep the roles and order of each external symbol while removing offsets.
+
+    Comments are not C logic: a role comment names the module and address of
+    its own copy, so it is left out of the comparison.
+    """
+    text = re.sub(r'("(?:\\.|[^"\\\n])*")|/\*.*?\*/|//[^\n]*',
+                  lambda match: match.group(1) or "", text, flags=re.S).lstrip("\n")
     mapping: dict[str, str] = {}
     counts: Counter[str] = Counter()
 

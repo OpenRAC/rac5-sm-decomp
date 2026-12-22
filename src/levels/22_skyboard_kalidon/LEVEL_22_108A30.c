@@ -1,4 +1,23 @@
-/* LEVEL_22:0x108A30 -- placement copy of LEVEL_01_131560.c: gathers the objects around a point, aims at each one and runs its class reaction handler, optionally recording the result. */
+/* RAC5 role
+ * Symbol: func_108A30
+ * Name: DamageObjectsInRadius
+ * Kind: descriptive
+ * Subsystem: Combat / Area damage
+ * Confidence: high
+ * Behavior: Hits the objects around a point. Collects up to sixteen objects
+ *   within a radius with func_018848, skips the given one, those without a hit
+ *   handler and those that func_031E18 refuses, and calls the hit handler of
+ *   each with the damage preset of the given index, its position and the
+ *   direction from the point. Passes each result to func_013B88 when a record
+ *   and a kind are given. Returns the number of objects found.
+ * Evidence: The radius arrives in the first float register and passes on
+ *   unchanged. The presets are the 16-byte rows of D_001761D8, and an amount
+ *   of kind 2 is halved. That func_031E18 compares the sides of two actors is
+ *   an inference.
+ * Scope: SCUS_976.15, LEVEL_22.REL + 0x108A30; one complete USA placement
+ */
+
+/* LEVEL_22.REL:0x108A30 */
 extern float sqrtf(float x);
 
 typedef struct Item Item;
@@ -32,7 +51,7 @@ typedef struct DamageInfo {
 /* The attack damage table: 259 entries of 16 bytes (kind, damage, element, hit class). */
 extern DamageInfo D_001761D8[];
 
-extern unsigned int func_018848(Item **buf, int cap, float *pos, int p6, int p7, int p8, int one);
+extern unsigned int func_018848(Item **buf, int cap, float *pos, int p6, int p7, int p8, int one, float radius);
 extern int func_013C60(Item *item);
 extern int func_031E18(int first, Item *skip);
 extern int func_013B88(void *a, int b, Item *item, int result);
@@ -51,7 +70,7 @@ static __inline__ void Sub3(float *out, float *a, float *b)
     out[2] = a[2] - b[2];
 }
 
-unsigned int func_108A30(float *pos, int idx, Item *skip, int x, int y, int p6, int p7, int p8)
+unsigned int func_108A30(float *pos, int idx, Item *skip, int x, int y, int p6, int p7, int p8, float radius)
 {
     Item *buf[16];
     float d[4];
@@ -71,7 +90,7 @@ unsigned int func_108A30(float *pos, int idx, Item *skip, int x, int y, int p6, 
     float scale;
     int result;
 
-    n = func_018848(buf, 0x10, pos, p6, p7, p8, 1);
+    n = func_018848(buf, 0x10, pos, p6, p7, p8, 1, radius);
     i = 0;
     if (i < n) {
         off = idx << 4;

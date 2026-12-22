@@ -1,0 +1,105 @@
+/* RAC5 role
+ * Symbol: func_1EE258
+ * Name: AdvanceOrStartInteraction
+ * Kind: inferred
+ * Subsystem: Actors / Movement
+ * Confidence: medium
+ * Behavior: Does nothing and returns 0 while the byte at state + 0xBE is
+ *   set. When func_1EEA08 reports something ahead within 0.5, it looks for a
+ *   partner object with a fixed key within radius 1; a partner at nearly the
+ *   same height has a counter lowered and mode 29 is started, otherwise mode 2
+ *   is started, and 0 is returned. With a free path the object moves 0.025
+ *   along its facing vector, func_1EF3C0 runs and 1 is returned.
+ * Evidence: func_1EEA08 casts along the object's direction and returns a
+ *   distance or zero, func_1EED20 searches nearby objects for a matching key,
+ *   and the position at 0x30 gains the scaled vector from 0x20. The meaning of
+ *   modes 2 and 29 is still unknown.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1EE258; 3 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x1EE258 */
+typedef struct Vec3 {
+    float x;
+    float y;
+    float z;
+} Vec3;
+
+typedef struct Cnt {
+    char pad00[4];
+    int n_04;
+} Cnt;
+
+typedef struct Part {
+    char pad00[0x34];
+    float y_34;
+    char pad38[0x1C];
+    Cnt *cnt_54;
+} Part;
+
+typedef struct Rec {
+    char pad00[0xBE];
+    unsigned char busy_BE;
+} Rec;
+
+typedef struct Obj {
+    char pad00[0x20];
+    Vec3 dir_20;
+    float pad2C;
+    Vec3 pos_30;
+    char pad3C[0x1C];
+    Rec *rec_58;
+} Obj;
+
+extern float func_1EEA08(Obj *o, float distance);
+extern Part *func_1EED20(Obj *o, unsigned int key, float radius, int nearest);
+extern void func_1EE3B8(Obj *o, int a);
+extern void func_1EF3C0(Obj *o);
+
+static __inline__ void ScaleVec(Vec3 *out, Vec3 *in, float k)
+{
+    out->x = in->x * k;
+    out->y = in->y * k;
+    out->z = in->z * k;
+}
+
+static __inline__ void AddVec(Vec3 *a, Vec3 *b)
+{
+    a->x = a->x + b->x;
+    a->y = a->y + b->y;
+    a->z = a->z + b->z;
+}
+
+static __inline__ unsigned char IsNear(float a, float b, float limit)
+{
+    if (!(__builtin_fabsf(a - b) <= limit)) return 0;
+    return 1;
+}
+
+int func_1EE258(Obj *o)
+{
+    Vec3 d;
+    Part *p;
+    Cnt *c;
+
+    if (o->rec_58->busy_BE == 0) {
+        if (func_1EEA08(o, 0.5f) != 0.0f) {
+            p = func_1EED20(o, 0x4B929E8Fu, 1.0f, 0);
+            if (p != 0 && IsNear(p->y_34, o->pos_30.y, 0.15f)) {
+                c = p->cnt_54;
+                if (c->n_04 != 0) {
+                    c->n_04 = c->n_04 - 1;
+                }
+                func_1EE3B8(o, 0x1D);
+            } else {
+                func_1EE3B8(o, 2);
+            }
+            return 0;
+        }
+        ScaleVec(&d, &o->dir_20, 0.02500000223517418f);
+        AddVec(&o->pos_30, &d);
+        func_1EF3C0(o);
+        return 1;
+    }
+    return 0;
+}

@@ -29,7 +29,7 @@ typedef struct Path {
     unsigned short count;
 } Path;
 
-extern int func_02FFC0(void *m, void *actor, float *other, Col s, unsigned long flags);
+extern int func_02FFC0(void *, void *, float *, Col, int);
 
 int func_031268(float *out, void *a, float *b, Path *path, unsigned char *index, Col col, int flags)
 {
@@ -37,7 +37,7 @@ int func_031268(float *out, void *a, float *b, Path *path, unsigned char *index,
     Col c;
 
     c = col;
-    if (((int (*)(void *, void *, float *, Col, int))func_02FFC0)(out, a, b, c, flags | 3) == 0) {
+    if (func_02FFC0(out, a, b, c, flags | 3) == 0) {
         *index = *index + 1;
         if (*index >= path->count) {
             return 1;

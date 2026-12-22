@@ -1,4 +1,21 @@
-/* LEVEL_03:0x155218 -- placement copy of LEVEL_01_155D88.c: when func_081EF0 succeeds, moves both points by the object's position and lowers the first by 0.5; returns whether it did. */
+/* RAC5 role
+ * Symbol: func_155218
+ * Name: GetObjectBounds
+ * Kind: descriptive
+ * Subsystem: Collision / Bounds
+ * Confidence: medium
+ * Behavior: Computes the bounding box of the current collision part of an
+ *   object with func_081EF0, moves both corners by the object position and
+ *   lowers the first corner by half a unit. Returns 0 when the object has no
+ *   such part, otherwise 1.
+ * Evidence: func_081EF0 writes the two corners relative to the object and
+ *   returns whether it found a shape. The position is at 0x30. Why the lower
+ *   corner gets the extra half unit is not known.
+ * Scope: SCUS_976.15, LEVEL_03.REL + 0x155218; 6 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_03.REL:0x155218 */
 typedef struct {
     float x;
     float y;
@@ -10,13 +27,13 @@ typedef struct {
     Vec3 pos;
 } Obj;
 
-extern int func_081EF0(void);
+extern int func_081EF0(Vec3 *a, Vec3 *b, Obj *o);
 
 int func_155218(Vec3 *a, Vec3 *b, Obj *o)
 {
     Vec3 *p;
 
-    if (func_081EF0() == 0)
+    if (func_081EF0(a, b, o) == 0)
         return 0;
     p = &o->pos;
     a->x = a->x + p->x;

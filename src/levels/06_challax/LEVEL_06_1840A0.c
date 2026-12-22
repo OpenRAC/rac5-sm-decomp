@@ -107,7 +107,7 @@ extern void func_1864F0(Obj *o);
 extern void func_186740(Obj *o);
 
 extern void *memset(void *p, int c, unsigned int n);
-extern int func_02DCB0(Holder *h);
+extern int func_02DCB0(Holder *h, Obj *o);
 extern void func_15EB70(Peer *p, Obj *o, void (*cb)(Obj *));
 extern void func_187A78(Obj *o);
 extern int func_15BD78(int a, Obj *o, Holder *h, float x, float y);
@@ -176,7 +176,7 @@ int func_1840A0(Obj *o)
     if (!Relocate(&h->w_30)) {
         return 0;
     }
-    ((int (*)(Holder *h, Obj *o))func_02DCB0)(h, o);
+    func_02DCB0(h, o);
     if (h->w_48 != 0) {
         BindPeer(o, &h->w_48, func_187A78);
     }

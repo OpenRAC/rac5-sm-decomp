@@ -1,4 +1,22 @@
-/* LEVEL_01:0x15ACC0 -- hands over to the next state while the target is in range, otherwise probes it, re-registers the part's two tracked points with the world and switches state when the probe or the follow-up check hits. */
+/* RAC5 role
+ * Symbol: func_15ACC0
+ * Name: UpdateAdvanceState
+ * Kind: inferred
+ * Subsystem: Enemies / Behavior state
+ * Confidence: medium
+ * Behavior: Updates one state of an actor. Changes to state 5 when
+ *   func_15D2C0 returns nonzero. Otherwise moves the actor along its path with
+ *   func_02FE68, registers its bounds again in the collision pool, and changes
+ *   to state 17 when the move returned 0 or the actor has entered its trigger
+ *   volume.
+ * Evidence: func_02FE68 returns the result code of the path step,
+ *   func_084708 tests a point against a volume, and func_095858 and
+ *   func_095270 remove and add a node of the pools at D_0022F6F8. func_15C260
+ *   receives the old and the new state.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x15ACC0; one complete USA placement
+ */
+
+/* LEVEL_01.REL:0x15ACC0 */
 typedef struct {
     float v[2];
     unsigned short pad8;
@@ -82,7 +100,7 @@ extern float D_0021E9C8[];
 extern Pool D_0022F6F8[];
 
 extern int func_15D2C0(Obj *o);
-extern int func_02FE68(float amount, char *out, char *actor, float *other, unsigned long flags);
+extern int func_02FE68(float amount, char *out, char *actor, float *other, unsigned int flags);
 extern void func_095858(Pool *o, unsigned int index);
 extern void func_15C260(void *object, unsigned char old_state, unsigned char new_state);
 struct TriggerVolume;

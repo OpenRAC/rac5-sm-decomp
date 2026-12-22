@@ -49,7 +49,7 @@ extern int func_13F078(int unused);
 extern int func_13F260(int unused);
 extern void func_0E0778(void);
 extern int func_0E0A08(unsigned char value);
-extern void func_01B3F0(int);
+extern void func_01B3F0(void);
 
 static __inline__ void RequestSaveScreen(void)
 {
@@ -93,7 +93,7 @@ void func_0E0810(void)
         D_0021FCE4 = 0;
     }
     if (D_0021FCE4 != 0) {
-        ((void (*)(void))func_01B3F0)();
+        func_01B3F0();
         D_0021FCF0 = D_0021FCF0 + 0.25f;
     }
 }

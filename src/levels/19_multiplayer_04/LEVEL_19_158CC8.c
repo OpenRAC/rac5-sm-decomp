@@ -1,5 +1,19 @@
-/* LEVEL_19:0x158CC8 -- placement copy of LEVEL_01_13FF30.c: enables the object stored in the first word of the record's state, when there is one. */
-extern void func_06F9A8(void *object);
+/* RAC5 role
+ * Symbol: func_158CC8
+ * Name: MP04Controller_Deactivate
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Level controller
+ * Confidence: high
+ * Behavior: Ends the controller of the level: shuts down the object that its
+ *   state record refers to, when there is one.
+ * Evidence: The class table names this callback MP04Controller::deactivate.
+ *   func_06F9A8 calls the release callback of the class and marks the object
+ *   as ended.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x158CC8; one complete USA placement
+ */
+
+/* LEVEL_19.REL:0x158CC8 */
+extern void func_06F9A8(void *object, int enable);
 
 void func_158CC8(char *record)
 {
@@ -7,6 +21,6 @@ void func_158CC8(char *record)
     void *target = *(void **)state;
 
     if (target != 0) {
-        ((void (*)(void *object, int enable))func_06F9A8)(target, 1);
+        func_06F9A8(target, 1);
     }
 }

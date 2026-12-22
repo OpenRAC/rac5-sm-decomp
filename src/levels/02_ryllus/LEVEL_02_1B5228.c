@@ -31,7 +31,7 @@ typedef struct {
 extern Table D_0022ED80;
 extern int D_0022F770;
 extern float func_083378(void *o);
-extern void func_014DA0(Obj *o, float, float, float);
+extern int func_014DA0(Obj *o, float a, float b, float c);
 extern int func_028A78(void);
 extern int func_01AE10(int a, int b, float *pos, int c, int d, float unused, float dy);
 extern int func_0833A0(Obj *o, int a);
@@ -44,7 +44,7 @@ void func_1B5228(Obj *o)
     int idx;
     Table *table;
 
-    if (t >= 0.56666666f && t < 0.7f && ((int (*)(Obj *o, float a, float b, float c))func_014DA0)(o, 1.0f, 2.0f, 0.7f) != 0) {
+    if (t >= 0.56666666f && t < 0.7f && func_014DA0(o, 1.0f, 2.0f, 0.7f) != 0) {
         table = &D_0022ED80;
         idx = func_028A78();
         func_01AE10(2, 1, o->pos30, (int)o->dir20, (int)o, table->values[D_0022F770 - 1][idx][0], 0.5f);

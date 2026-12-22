@@ -1,4 +1,24 @@
-/* LEVEL_17:0x12A538 -- placement copy of LEVEL_16_12AAE8.c: when the other object has the expected class and shares the same record, unlinks the object's data block, copies its start point from the other object's record and releases the first N resource slots; for other class bytes 0x0B/0x0D it forwards to the follow-up call and reports state 3. */
+/* RAC5 role
+ * Symbol: func_12A538
+ * Name: HandleSharedOwnerHit
+ * Kind: inferred
+ * Subsystem: Multiplayer / Weapons
+ * Confidence: medium
+ * Behavior: Damage callback of an object. When it is hit in state 5 by an
+ *   object of class 0x9707D8E6 with the same owner, it unlinks its record,
+ *   copies a start position from the owner, changes to state 1 and releases
+ *   its extra slots; it returns 0. A hit from an object of kind 11 or 13 of
+ *   another team shuts its linked object down and returns 3. All other hits
+ *   return 0.
+ * Evidence: func_037C18 compares the owner with the hitting object,
+ *   func_036DA0 returns a record of the owner, and func_088DF0 releases one
+ *   slot. That func_037C18 separates the teams is an inference. The weapon is
+ *   not identified.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x12A538; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x12A538 */
 typedef struct Link {
     struct Link *next;
     char pad_04[0x10];
@@ -70,7 +90,7 @@ extern const unsigned int D_001C42A4;
 extern Rec *func_036DA0(Key *k);
 extern void func_088DF0(int *address);
 extern int func_037C18(const void *actor, const void *other);
-extern void func_06FF78(int *h);
+extern void func_06FF78(int *h, int a);
 
 static __inline__ void Unlink(Link *l)
 {
@@ -132,7 +152,7 @@ int func_12A538(Obj *o, int a1, int a2, int a3, int a4, Other *other)
                 return 0;
             if (*(int **)((char *)d + 0x28) == 0)
                 return 0;
-            ((void (*)(int *h, int a))func_06FF78)(*(int **)((char *)d + 0x28), 1);
+            func_06FF78(*(int **)((char *)d + 0x28), 1);
             return 3;
         }
     }

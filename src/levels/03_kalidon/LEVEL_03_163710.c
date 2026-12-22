@@ -80,7 +80,7 @@ extern Table D_00232D00;
 
 extern int func_028170(void);
 extern Object *func_16A388(int region, int group, Vec4 *from, Vec4 *to);
-extern void func_039E80(long long, long long, long long, long long, long long);
+extern int func_039E80(float amount, int a, int b, Vec3 *at, Vec4 *direction, Object *source);
 extern Pair func_039F10(void);
 extern void func_01A0B0(Vec4 *v);
 extern int func_01A218(float amount, float lift, int a, int b, Vec3 *at, Vec4 *direction, Object *source);
@@ -149,7 +149,7 @@ int func_163710(Object *o)
     Raise(&from, &player->position, 1.0f);
     Difference(&to, &from, &o->position);
     if (LengthSquared(&to) < 0.4f)
-        return ((int (*)(float amount, int a, int b, Vec3 *at, Vec4 *direction, Object *source))func_039E80)(1.0f, 1, 1, &o->position, &to, o);
+        return func_039E80(1.0f, 1, 1, &o->position, &to, o);
     if (!(func_039F10().low & 0x400)) {
         func_01A0B0(&from);
         from.y += 1.0f;

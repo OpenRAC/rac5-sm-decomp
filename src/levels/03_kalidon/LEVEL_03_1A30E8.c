@@ -1,4 +1,20 @@
-/* LEVEL_03:0x1A30E8 -- initialises the object: sets the packed state field and flag bits, registers the handler in its owner, clears the 0x18-byte sub-record and links it back to the object. */
+/* RAC5 role
+ * Symbol: func_1A30E8
+ * Name: MungoDrone_Activate
+ * Kind: descriptive
+ * Subsystem: Enemies / Mungo drone
+ * Confidence: medium
+ * Behavior: Activates a drone. Resolves its path record with func_02F6C0,
+ *   sets three object flags and a packed state field, installs func_1A5BF0 in
+ *   the callback record of the object, clears the 24-byte state record, links
+ *   it to the object and sets its proxy kind to 2. Always returns 1.
+ * Evidence: The class table names this function MungoDrone::activate.
+ *   func_02F6C0 turns the stored offsets of a path record into addresses; its
+ *   result is not used here.
+ * Scope: SCUS_976.15, LEVEL_03.REL + 0x1A30E8; one complete USA placement
+ */
+
+/* LEVEL_03.REL:0x1A30E8 */
 extern void *memset(void *p, int c, unsigned int n);
 
 typedef struct {
@@ -27,7 +43,7 @@ typedef struct {
     unsigned int packed;
 } Obj;
 
-extern int func_02F6C0(char *p);
+extern int func_02F6C0(char *p, Obj *o);
 extern void func_1A5BF0(void);
 
 int func_1A30E8(Obj *o)
@@ -35,7 +51,7 @@ int func_1A30E8(Obj *o)
     Sub *s;
 
     o->packed = (o->packed & 0xFFF0FFFF) | 0x10000;
-    ((int (*)(char *p, Obj *o))func_02F6C0)(o->p54 + 0x14, o);
+    func_02F6C0(o->p54 + 0x14, o);
     o->flags |= 0x430;
     o->owner->handler = (void *)func_1A5BF0;
     o->packed = (o->packed & 0xFFF0FFFF) | 0x10000;

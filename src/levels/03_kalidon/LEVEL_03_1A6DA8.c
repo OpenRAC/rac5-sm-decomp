@@ -72,7 +72,7 @@ extern int D_002336F0;
 
 extern void func_01A0B0(float *a0);
 extern int func_028170(void);
-extern void func_039E80(long long, long long, long long, long long, long long);
+extern int func_039E80(float amount, int a, int b, Vec3 *pos, Vec4 *dir, Obj *source);
 extern int func_1A3010(char *object);
 
 static __inline__ void SubXZ(Vec2 *d, Vec3 *a, Vec3 *b)
@@ -127,7 +127,7 @@ void func_1A6DA8(Obj *o)
             off = (idx << 4) + 4;
             off += (D_002336F0 - 1) << 6;
             values = tbl->values;
-            ((void (*)(float amount, int a, int b, Vec3 *pos, Vec4 *dir, Obj *source))func_039E80)(*(float *)((char *)values + off), 0, 2, &o->pos, &o->dir, o);
+            func_039E80(*(float *)((char *)values + off), 0, 2, &o->pos, &o->dir, o);
         }
     }
     links = cfg->owner->links;

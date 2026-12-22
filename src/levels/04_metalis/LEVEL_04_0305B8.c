@@ -42,7 +42,7 @@ typedef struct Turn {
 } Turn;
 
 extern float sqrtf(float x);
-extern int func_02FC60(void *m, void *actor, float *other, Col s, unsigned long flags);
+extern int func_02FC60(void *, void *, float *, Col, int);
 extern char *func_019FA8(void);
 extern void func_013690(Obj *h, float *vx, float *vz, float *target, float *k);
 
@@ -83,7 +83,7 @@ int func_0305B8(Turn *a, Obj *o, float *c, Col col, int flags)
 
     Copy4(start, &o->pos.x);
     col2 = col;
-    r = ((int (*)(void *, void *, float *, Col, int))func_02FC60)(a, o, c, col2, flags);
+    r = func_02FC60(a, o, c, col2, flags);
     if (r == 0) {
         Vec3 *p = (Vec3 *)func_019FA8();
 

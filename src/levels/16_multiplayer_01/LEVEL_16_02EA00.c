@@ -30,7 +30,7 @@ typedef struct Obj {
 } Obj;
 
 extern float sqrtf(float x);
-extern int func_02DE70(char *m, Obj *actor, char *other, Bytes_t s, unsigned long flags);
+extern int func_02DE70(char *m, Obj *actor, char *other, Bytes_t s, unsigned int flags);
 extern void func_013260(Obj *o, char *a, char *b, float *d, char *c);
 
 static __inline__ void Copy4(Vec4 *d, Vec4 *s)
@@ -72,7 +72,7 @@ static __inline__ int Normalize(Vec3 *d, Vec3 *s)
     return 1;
 }
 
-int func_02EA00(char *a, Obj *o, char *c, Obj *t, Bytes_t s, unsigned long e)
+int func_02EA00(char *a, Obj *o, char *c, Obj *t, Bytes_t s, unsigned int e)
 {
     Vec4 save;
     Bytes_t tmp;

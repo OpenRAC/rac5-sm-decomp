@@ -1,4 +1,22 @@
-/* LEVEL_16:0x02DE70 -- placement copy of LEVEL_01_02FFC0.c: compares the actor's current action with the stored one; when equal it clears the motion block and restarts the action, otherwise it steers the actor and forwards the result to the input dispatcher. */
+/* RAC5 role
+ * Symbol: func_02DE70
+ * Name: FollowPathWithReactions
+ * Kind: descriptive
+ * Subsystem: Movement / Path following
+ * Confidence: medium
+ * Behavior: Moves an actor one step along its path unless it plays the
+ *   animation given by the third byte of the animation set. While that
+ *   animation runs it returns 5 and, once it has ended, clears the speed
+ *   values and starts the animation of the first byte. Otherwise it runs
+ *   func_02DD18 with 0.2, reports every result except 0 and 2 to func_02F620
+ *   and returns the result.
+ * Evidence: This is the multiplayer copy of the single-player function.
+ *   func_02DD18 returns the result code of the path step. The flags are only
+ *   passed on.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x02DE70; one complete USA placement
+ */
+
+/* LEVEL_16.REL:0x02DE70 */
 typedef struct {
     unsigned char b0, b1, b2, b3;
 } Bytes_t;
@@ -14,11 +32,11 @@ extern int func_06FDC0(void *actor);
 extern int func_06FB50(void *actor, int a);
 extern void func_06FCA8(void *actor, int id, int a, int b, float f, float g);
 extern int func_02DD18(float amount, Motion *out, void *actor, float *other,
-                       unsigned long flags);
+                       unsigned int flags);
 extern void func_02F620(void *obj, int sel, Bytes_t s, int cur);
 
 int func_02DE70(Motion *m, void *actor, float *other, Bytes_t s,
-                unsigned long flags)
+                unsigned int flags)
 {
     int cur;
     int r;

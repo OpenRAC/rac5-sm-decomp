@@ -1,0 +1,114 @@
+/* RAC5 role
+ * Symbol: func_003C10
+ * Name: UpdateCameraAxes
+ * Kind: descriptive
+ * Subsystem: Camera / Orientation
+ * Confidence: high
+ * Behavior: Turns the camera's up vector toward the reference vector with
+ *   func_117708 and rebuilds the other two axes from it with func_11DC18. When
+ *   flag bit 15 is set and bit 16 is clear it requests a turn to the measured
+ *   heading with func_003600. It then clears three one-frame flag bits. While
+ *   bit 12 is clear and bit 10 is set it counts the frames in which input mask
+ *   0x1802 is held, and a release after one to four frames stores the measured
+ *   heading and sets flag bit 8. When bit 8 is set, or any of five state words
+ *   is 3, it resets the camera with func_0026E8.
+ * Evidence: func_0024C0 returns the heading of a vector in the camera's axes
+ *   through atan2f, func_080D28 returns the input record whose flag 0x100 is
+ *   tested, and D_001DE154 is the camera record used by the frame update. The
+ *   names of the five state words are not known.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x003C10; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_06.REL:0x003C10 */
+typedef struct Hit {
+    char pad00[4];
+    unsigned int flags;
+} Hit;
+
+typedef struct Camera {
+    char pad00[0x20];
+    float v20[3];
+    char pad2C[0x40 - 0x2C];
+    unsigned long flags;
+    char pad48[0x50 - 0x48];
+    float v50[1];
+    float v54[3];
+    float v60[3];
+    float v6C[3];
+    char pad78[0x88 - 0x78];
+    int s88;
+    char pad8C[0x9C - 0x8C];
+    int s9C;
+    char padA0[0xA8 - 0xA0];
+    float fA8;
+    int fAC;
+    int sB0;
+    char padB4[0xBC - 0xB4];
+    int fBC;
+    char padC0[0xC4 - 0xC0];
+    int sC4;
+    char padC8[0x1D8 - 0xC8];
+    float v1D8[3];
+    char pad1E4[0x1F4 - 0x1E4];
+    int s1F4;
+    char pad1F8[0x264 - 0x1F8];
+    int cnt264;
+} Camera;
+
+extern Camera *D_001DE154[1];
+extern float D_002188A0;
+
+extern void func_117708(float a, float b, float *p60, float *p50, float *p44, float *p20);
+extern void func_11DC18(float *x, float *z, const float *up, const float *hint, const float *other);
+extern float func_0024C0(float *a, float *b);
+extern void func_003600(float a, float b, int c, int d);
+extern Hit *func_080D28(int id);
+extern void func_0026E8(void);
+
+#define CAM (D_001DE154[0])
+#define BIT(v, n) ((unsigned char)((v) >> (n)) & 1)
+
+static __inline__ void SetUp(float *axes, const float *up)
+{
+    float *d;
+
+    func_11DC18(axes, axes + 6, up, axes + 6, axes);
+    d = axes + 3;
+    d[0] = up[0];
+    d[1] = up[1];
+    d[2] = up[2];
+}
+
+void func_003C10(void)
+{
+    Hit *h;
+    float a;
+
+    func_117708(0.33333334f, D_002188A0, CAM->v60, CAM->v50, (float *)((char *)CAM + 0x44), CAM->v20);
+    SetUp(CAM->v54, CAM->v60);
+    if (BIT(CAM->flags, 15) != 0 && BIT(CAM->flags, 16) == 0) {
+        a = func_0024C0(CAM->v1D8, CAM->v54);
+        func_003600(a, 1.0f, CAM->fAC, 3);
+    }
+    CAM->flags &= ~0x4000;
+    CAM->flags &= ~0x8000;
+    CAM->flags &= ~0x40;
+    if (BIT(CAM->flags, 12) == 0) {
+        if (BIT(CAM->flags, 10) != 0) {
+            h = func_080D28(0x1802);
+            if (h->flags & 0x100) {
+                CAM->cnt264++;
+            } else if ((unsigned int)(CAM->cnt264 - 1) < 4) {
+                a = func_0024C0(CAM->v1D8, CAM->v54);
+                CAM->fBC = 0;
+                CAM->fA8 = a;
+                CAM->flags |= 0x100;
+                CAM->cnt264 = 0;
+            }
+        }
+    }
+    if (BIT(CAM->flags, 8) != 0 || CAM->s88 == 3 || CAM->s9C == 3 || CAM->sB0 == 3 || CAM->sC4 == 3 || CAM->s1F4 == 3) {
+        func_0026E8();
+    }
+}

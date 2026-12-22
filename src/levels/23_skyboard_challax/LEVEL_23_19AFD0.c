@@ -70,7 +70,7 @@ extern float D_001F7318[];
 extern float D_001F7320[];
 extern float D_001F7328[];
 extern unsigned int func_0261D8(unsigned int first, unsigned int second);
-extern void func_013B40(void *a0, float *a1, int a2);
+extern int func_013B40(void *a0, float *a1, int a2, float f);
 extern void func_0DE6E8(Swing *p, float a, float b, float c, float d);
 
 int func_19AFD0(Obj *o)
@@ -91,7 +91,7 @@ int func_19AFD0(Obj *o)
         return -1;
     }
     bolt->mat = o->mat;
-    ((int (*)(void *a0, float *a1, int a2, float f))func_013B40)(&bolt->mat.row[3], 0, 1, 1.0f);
+    func_013B40(&bolt->mat.row[3], 0, 1, 1.0f);
     o->flags |= 0x4000;
     o->b_77 = o->b_76 = 0x3C;
     for (i = 0; i < 2; i++) {
