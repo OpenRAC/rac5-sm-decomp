@@ -1,3 +1,21 @@
+/* RAC5 role
+ * Symbol: func_134590
+ * Name: BlendMatrixRotation
+ * Kind: descriptive
+ * Subsystem: Vector math / Quaternion
+ * Confidence: high
+ * Behavior: Writes a matrix whose rotation lies between two source matrices
+ *   and whose position is that of the first one. Below a factor of 1 it
+ *   converts both rotations to quaternions, interpolates them and converts the
+ *   result back; from 1 on it copies the rotation of the second matrix.
+ * Evidence: func_134380 converts a matrix to a quaternion, func_134050 is
+ *   the body named Quat_Slerp and func_134218 the one named
+ *   Quat_ConvertToMatrix. The position is saved first, so the output may be
+ *   one of the sources. The callers and their purpose are not described here.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x134590; 8 complete USA placements
+ *   share this behavior
+ */
+
 /* LEVEL_08:0x134590 -- placement copy of LEVEL_01_1232B8.c: blends two orientations by slerp when the factor is below one, else copies the target; keeps the source position. */
 
 struct Rot1232B8 {
@@ -9,7 +27,7 @@ struct Mat1232B8 {
     float p[3];
 };
 
-void func_134380(float *q);
+void func_134380(float *q, struct Mat1232B8 *m);
 void func_134050(float *out, float *a, float *b, float t);
 void func_134218(struct Mat1232B8 *m, float *q);
 
@@ -29,8 +47,8 @@ void func_134590(struct Mat1232B8 *dst, struct Mat1232B8 *src, struct Mat1232B8 
 
     vcopy(pos, src->p);
     if (t < 1.0f) {
-        ((void (*)(float *q, struct Mat1232B8 *m))func_134380)(qa, src);
-        ((void (*)(float *q, struct Mat1232B8 *m))func_134380)(qb, other);
+        func_134380(qa, src);
+        func_134380(qb, other);
         func_134050(qc, qa, qb, t);
         func_134218(dst, qc);
     } else {

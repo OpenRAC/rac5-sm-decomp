@@ -1,3 +1,21 @@
+/* RAC5 role
+ * Symbol: func_15D3F0
+ * Name: InitPatrolObjectFromRecord
+ * Kind: inferred
+ * Subsystem: Actors / Patrol
+ * Confidence: medium
+ * Behavior: Clears the 0x3B8-byte state of an object and turns the offsets
+ *   of its resource record and of up to eleven segment records into addresses.
+ *   Copies each valid segment into the state, sets the default parameters and,
+ *   when the first segment exists, stores the object position, enters state 0
+ *   through func_15EA78 and returns 1. Returns 0 otherwise.
+ * Evidence: The offsets are relative to D_001B5A24 and a segment counts as
+ *   valid when its word at +0x40 is not zero. func_15EA78 stores the new actor
+ *   state and does its entry work. The meaning of the default parameters is
+ *   not established.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x15D3F0; one complete USA placement
+ */
+
 /* LEVEL_19:0x15D3F0 -- initializes a rope-like object from its resource record: relocates the record, relocates and validates the eleven segment records and copies the valid ones into packed frames, then sets the default sway parameters and anchors the first segment at the object's position. */
 extern void *memset(void *p, int c, unsigned int n);
 
@@ -46,7 +64,7 @@ static __inline__ int Fix(int *p)
     return 1;
 }
 
-extern int func_15EA78(Obj *o, int a);
+extern void func_15EA78(Obj *o, int a);
 
 int func_15D3F0(Obj *o)
 {

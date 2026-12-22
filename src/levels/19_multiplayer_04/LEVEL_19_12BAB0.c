@@ -1,3 +1,21 @@
+/* RAC5 role
+ * Symbol: func_12BAB0
+ * Name: SetupEquipmentObject
+ * Kind: inferred
+ * Subsystem: Multiplayer / Equipment
+ * Confidence: medium
+ * Behavior: Clears the 0x48-byte record of an object, fills a block inside
+ *   it, clears its mode byte and installs D_0012BE58 as a handler. Sets two
+ *   option bits from two slot queries, submits one effect with fixed factors,
+ *   fills the state bits for kind 6, sets flag 0x40000 and returns 1.
+ * Evidence: func_020E28 is the routine that writes the state bits of one
+ *   equipment kind. The two queries ask for kind 6, slots 13 and 14, with the
+ *   column stored at +0xF8 of the shared record. The effect and the kind
+ *   itself are not identified.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x12BAB0; 16 complete USA placements
+ *   share this behavior
+ */
+
 /* LEVEL_19:0x12BAB0 -- placement copy of LEVEL_01_146130.c: clears and sets up the control record, installs its handler and mirrors two settings into the flags. */
 typedef struct Rec {
     char pad0[0x1C];
@@ -35,7 +53,7 @@ extern char D_0012BE58[];
 extern void func_069348(void *p, int a, int b, int c, void *d);
 extern int func_0222A0(int a, int b, int c);
 extern void func_05CD70(float a, float b, float c, Cfg *cfg, void *p, void *q, int z);
-extern void func_020E28(void *p, int a, int b, long long c);
+extern void func_020E28(void *p, int a, int b, int c);
 
 int func_12BAB0(Obj *o)
 {

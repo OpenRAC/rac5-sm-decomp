@@ -49,6 +49,17 @@ tools are proprietary and stay your own.
    build/toolchain/pinned/as body.s -o body.o
    ```
 
+   Three of the per-source options in use need care:
+
+   - `-g` adds debug line labels, which set the padding before `div.s` and
+     `sqrt.s` ([measurements](matching-blockers-findings.md#debug-line-labels-and-floating-point-padding-22-december-2026)).
+     The level gate drops the build directory that `cc1` records with it, so a
+     manual build has another object hash and the same code.
+   - `-fopt-stack` belongs to `prodg2953`. It selects the stack frame and the
+     register saves that most level sources of that route need.
+   - `-fsjlj-exceptions` goes with `-fexceptions` for boot sources. It keeps the
+     frame table out of the object.
+
 4. Run the gates with `--unpinned-tools` (below), and open a pull request. The
    maintainer runs the qualifying gates with the pinned binaries before merging.
 
@@ -134,7 +145,7 @@ Counts are accepted sources on 21 November 2026.
 | `r5900-mfc1` assembler | 271 level sources | the pinned chain's assembler with [`0008-rac5-gas-r5900-mfc1.patch`](../../tools/compiler/patches/0008-rac5-gas-r5900-mfc1.patch), the assembler of OpenRAC/rac2-decomp's recipe at `e07c4844`, and [`0009-rac5-gas-r5900-generic-dli.patch`](../../tools/compiler/patches/0009-rac5-gas-r5900-generic-dli.patch) | `build_gnu_ee.sh r5900-mfc1` |
 | `ee-sdk` assembler | 59 boot sources | GNU assembler 2.9-ee-991111; the pinned binary is distributed in decomp.me's public `ee-gcc2.9-991111-01` archive. The public source rebuild and `span5` have measured differences and are not interchangeable with it. | extract the exact binary as described below |
 | `ee-frozen` assembler | 3 level sources | a privately recovered EE assembler, whose sources are not public; the public archive's own assembler, unpatched, assembles these three sources to the same objects (12 November 2026) | `build_gnu_ee.sh ee-frozen` builds that equivalent |
-| `prodg2953` | 79 boot sources | SN Systems ProDG for PlayStation 2 3.01 | your own copy |
+| `prodg2953` | 79 boot sources; on 22 December 2026, 118 boot and 146 level sources | SN Systems ProDG for PlayStation 2 3.01 | your own copy |
 | `ps2eeas` (Ps2EeAs 1.8.19.316) | 50 boot and 216 level sources, the assembly baselines | SN Systems ProDG 2.0 | your own copy |
 | SN linker (`ee-ld.exe`) | the gates and the assembly baselines | SN Systems | your own copy |
 
@@ -149,8 +160,8 @@ sdk991111=build/toolchain/sdk991111`).
 
 A gate compiles every accepted source, so it needs every route that some source
 selects. With the script's tools, the level C gate needs only your own SN tools
-(`Ps2EeAs` and the linker); the boot gate also needs the exact `ee-sdk` assembler
-below and your own ProDG 3.01. Writing and compiling new C needs only the pinned
+(`Ps2EeAs`, the linker and the `cc1.exe` of ProDG 3.01); the boot gate also needs
+the exact `ee-sdk` assembler below. Writing and compiling new C needs only the pinned
 chain; say in the pull request which tools you used.
 
 ## Exact ee-sdk assembler

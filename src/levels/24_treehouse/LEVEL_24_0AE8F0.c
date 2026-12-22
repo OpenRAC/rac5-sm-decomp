@@ -1,0 +1,60 @@
+/* RAC5 role
+ * Symbol: func_0AE8F0
+ * Name: DrawOverlaySlotText
+ * Kind: descriptive
+ * Subsystem: HUD / Overlay text
+ * Confidence: medium
+ * Behavior: Draws one overlay slot when its timer is not zero. It loads the
+ *   reference rectangle, resizes it around its centre to the width of the slot
+ *   text plus a margin, draws the box, the text centred in it and one marker
+ *   at each end.
+ * Evidence: func_0A1EF8 and func_0A1F28 return the horizontal and vertical
+ *   centre of a rectangle, func_0A5D28 draws a filled rectangle and
+ *   func_0A4008 receives a position and the text pointer. D_001CD2E8 is
+ *   counted down by another accepted function. The markers are the graphics
+ *   0x4A9 and 0x4AA.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x0AE8F0; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_24.REL:0x0AE8F0 */
+typedef unsigned int u32;
+
+extern int D_001CD2E8[];
+extern char *D_001CD310[];
+extern u32 D_001CD320[];
+
+extern void func_0A26F8(int mode, float *offs);
+extern int func_0A7F80(unsigned int id, int *out, float value);
+extern int func_0A1EF8(int *rect);
+extern void func_0A5D28(short x, short y, short right, short bottom, u32 color);
+extern void func_0A2518(u32 color);
+extern void func_0A4008(short x, short y, const char *text);
+extern int func_0A1F28(int *rect);
+extern void func_0A8C78(int id, int a, int b, int c,
+                        float x, float y, float z, u32 field, float w);
+
+void func_0AE8F0(int idx)
+{
+    int buf[4];
+    int center;
+    u32 half;
+    float one = 1.0f;
+
+    if (D_001CD2E8[idx] == 0) {
+        return;
+    }
+    func_0A26F8(idx, 0);
+    func_0A7F80(0x7F, buf, 0.0f);
+    center = func_0A1EF8(buf);
+    half = D_001CD320[idx] >> 1;
+    buf[0] = center - half - 4;
+    buf[1] -= 1;
+    buf[2] = center + half + 4;
+    buf[3] += 1;
+    func_0A5D28(buf[0], buf[1], buf[2], buf[3], 0x80404040);
+    func_0A2518(0xFFFFFFFF);
+    func_0A4008(func_0A1EF8(buf), buf[3] - 3, D_001CD310[idx]);
+    func_0A8C78(0x4A9, 1, buf[0], func_0A1F28(buf), one, one, 0.0f, 0xFFFFFFFF, 0.0f);
+    func_0A8C78(0x4AA, 1, buf[2], func_0A1F28(buf), one, one, 0.0f, 0xFFFFFFFF, 0.0f);
+}

@@ -1,0 +1,50 @@
+/* RAC5 role
+ * Symbol: func_0229C0
+ * Name: GetGadgetUpgradeProgress
+ * Kind: inferred
+ * Subsystem: Gadgets / Upgrades
+ * Confidence: medium
+ * Behavior: Returns how far a gadget is towards its next upgrade level as a
+ *   value from 0 to 1. It divides a counter of the gadget record by the amount
+ *   stored in the statistics of the current level, with a small constant that
+ *   avoids a division by zero. Returns 0 when there is no further level.
+ * Evidence: func_0226C8 returns the gadget record, func_023320 its upgrade
+ *   level, func_022770 the statistics of a level, and func_0227C8 tests
+ *   whether the next level index is below 8. An accepted menu function passes
+ *   the result to a routine that draws icons. That the counter is experience
+ *   is inferred.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x0229C0; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x0229C0 */
+typedef struct {
+    char pad_00[0x44];
+    unsigned int earned_44;
+} GadgetRecord;
+
+typedef struct {
+    char pad_00[0x20];
+    unsigned int required_20;
+} LevelStats;
+
+extern long long func_0227C8(int slot, int bank);
+extern GadgetRecord *func_0226C8(int slot, int bank);
+extern int func_023320(int slot, int bank);
+extern LevelStats *func_022770(int slot, int entry, int bank);
+
+float func_0229C0(int slot, int bank)
+{
+    GadgetRecord *record;
+    unsigned int required;
+    float progress;
+
+    if (!func_0227C8(slot, bank))
+        return 0.0f;
+    record = func_0226C8(slot, bank);
+    required = func_022770(slot, func_023320(slot, bank), bank)->required_20;
+    progress = (float)record->earned_44 / ((float)required + 0.000001f);
+    if (progress > 1.0f)
+        progress = 1.0f;
+    return progress;
+}

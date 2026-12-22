@@ -12,22 +12,22 @@ The boot also retains 1,803 names in its embedded SNR2 table
 ([`boot-symbols.md`](../build/boot-symbols.md)); names and address ranges are useful
 for selecting witnesses but do not prove a compiler profile.
 
-The current catalogue records **179,128 boot `.text` bytes in 1,178 C bodies**
+The current catalogue records **202,728 boot `.text` bytes in 1,262 C bodies**
 across several code areas, built by the locally reconstructed GNU EE chain and,
-for 371 of them, by another pinned per-source compiler profile
+for 445 of them, by another pinned per-source compiler profile
 ([witness evidence](compiler-witnesses.md)).
 All of them link together into the complete boot text while preserving the
 retail raw `PT_LOAD` bytes and program header
 ([combined witness](../gates/boot-c-witness.md#combined-provisional-c-witness)); the
 generated `config/boot/witness_boundaries.tsv` catalogue lists each linked body
 with its compiled extent, its following zero alignment and the kind of control
-transfer it ends in. 1092 reviewed placements (157,588 bytes,
+transfer it ends in. 1,260 reviewed placements (202,236 bytes,
 starting with
 `MEMCARD_Busy__Fv`) are in `src/boot/`; the other bodies remain in
 `nonmatching/` pending their own acceptance reviews.
 The [boot gate](../gates/boot-trial-gate.md) pins the isolated compiler identities,
-rebuilds all 1,178 objects from authored C and checks that full link in one run;
-its machine-readable report accepts 1,162 boot-only placements (173,548 bytes) after
+rebuilds all 1,262 objects from authored C and checks that full link in one run;
+its machine-readable report accepts 1,260 boot-only placements (202,236 bytes) after
 passing, each from its own owned compiled range.
 The original trial compiler missed the `FOG_PreUpdate__Fv` loop by one extra
 `nop`. An [isolated RAC5 short-loop threshold trial](compiler-loop-trial.md)
@@ -41,7 +41,7 @@ families still need controls before qualifying a general compiler profile.
 In particular, RAC2's reconstructed GNU EE-GCC game profile and its Sony SDK
 profile have **not** been qualified for Size Matters. The repository now has
 a [boot-only compiler profile](../../config/boot/compiler_trial.json) accepted
-for its 1,162 reviewed placements and one
+for its 1,260 reviewed placements and one
 [RAC5-only patch](../../tools/compiler/patches/0001-rac5-short-loop-six.patch).
 Its per-source compiler and options live in
 [`config/cflags.txt`](../../config/cflags.txt); it is not a game-wide C/C++
@@ -140,6 +140,9 @@ Controls for this route:
 The related body `sceCdSyncS` is **not** route P: it is byte-exact under the
 unmodified Sony 2.9-ee SDK compiler (108/108) and reaches 100/108 under
 `ee-gcc2953`. That is the Q family, pinned separately below.
+
+The same compiler also builds level sources. See
+[the level measurements](#the-prodg-compiler-on-level-sources-22-december-2026).
 
 ## The Sony SDK compiler (route Q)
 
@@ -650,3 +653,52 @@ passes **21/21 USA modules exact**, with 2,374 SN batch links. The
 22,831 previously accepted source rows and their object SHA-256 pins are
 unchanged. The gate receipt records the hashes of the default,
 `r5900-mfc1` and `ee-frozen` assemblers.
+
+## The ProDG compiler on level sources (22 December 2026)
+
+The unmodified ProDG 3.01 compiler, already pinned as `prodg2953`, was compared
+with the accepted routes of the level sources. The base options were `-O2 -G0`
+and the other options of each source, but `-fno-gcse` only where stated. The
+output was assembled with the pinned GNU assembler.
+
+The first sample was 1,200 random accepted level sources from the four GNU
+profiles `pinned`, `gnu-ee-trial`, `gnu-ee-trial-divpad` and
+`gnu-ee-trial-divpad-blockmove`:
+
+| Added options | Same code as the accepted route |
+| --- | ---: |
+| none | 662 |
+| `-fopt-stack` | 1,100 |
+| `-fopt-stack`, and `-fno-gcse` for the seven sources that have it | 1,103 |
+| `-fopt-stack -g` | 1,113 |
+| any of these | 1,117 |
+
+Of the other 83 sources, 31 use `long long`, which this compiler does not
+compile. The rest differ in some words. They were written for the GNU
+compilers, so part of that difference may come from the source.
+
+The second sample was 1,213 level bodies that were still open. For 448 of them
+a retained or new source had no differing word with this compiler: at least 399
+with the pinned GNU assembler, and the others with the assembler that ProDG 3.01
+ships, which is not pinned here. This compares body words, before the link
+and the review that acceptance requires. For 441 of the 448 an exact form was
+already recorded, on various routes.
+
+**Memory and common subexpressions.** In global common subexpression
+elimination, this compiler treats every store and every call in a block as
+killing every load in it, without an alias check. The GNU compilers used here
+check whether the store can alias the load, so they carry some loads across
+a store where retail reloads. This explains several bodies that needed
+`-fno-gcse` or stayed open. The two rules give different results in 85
+compared sources, and the pass dumps of the ProDG compiler follow the first
+rule in all 85.
+
+**Limits.** This is measured evidence that the ProDG compiler is close to the
+one that built the levels. It is not proof of identity: 52 sources of the
+sample that it compiles still differ, and the original options are unknown.
+Accepted sources keep their routes, and each new source needs its own
+measured route and the complete gate.
+
+In use on 22 December 2026: 146 level sources at 150 placements select
+`prodg2953`, of which 83 use `-fopt-stack`, 42 use `-fopt-stack -g` and 21 use
+neither. In the boot, 118 sources select it, one of them with `-fopt-stack`.

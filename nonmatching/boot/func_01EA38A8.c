@@ -1,10 +1,25 @@
-/* SCUS_976.15 boot 0x01EA38A8. Initializes four slots on each pad port and issues setup RPC
- * command 16 through the shared request and response buffer. On success,
- * install command handler 0x80000019 and restore interrupts when DIntr
- * reported 1.
- * Isolated SN link under sdk991111, as=pinned, -O2 -G0: 244 linked bytes,
- * 5 differing words, first at +0x60.
- * Recover the request initialization order across the client-address calculation.
+/* RAC5 role
+ * Symbol: func_01EA38A8
+ * Name: StartPadServerLink
+ * Kind: descriptive
+ * Subsystem: Input / Pad server
+ * Confidence: medium
+ * Behavior: Clears the slot records of both pad ports and sends setup command 16
+ *   to the pad server with the suspend flag. On success, installs the handler
+ *   of command 0x80000019 and returns the fourth word of the reply. Returns 0
+ *   when the call fails.
+ * Evidence: sceSifCallRpc uses one 128-byte buffer for request and reply.
+ *   func_01EA3860 is registered with interrupts disabled. The meaning of the
+ *   returned word still needs evidence.
+ * Scope: SCUS_976.15, BOOT 0x01EA38A8, one retained attempt
+ */
+
+/* USA boot 0x01EA38A8, 244 bytes. Compiler sdk991111, GNU assembler, -O2 -G0,
+ * isolated SN link: 3 of 61 words differ, first at +0x60 (21 December 2026).
+ * The handler registration returns nothing, which settles the registers of
+ * the interrupt test. The store of zero to word 4 still comes after the client
+ * address. About 700 orders, views and helper forms leave it there. Reopen
+ * with a reason for this store to precede the other request words.
  */
 struct PadSlot {
     unsigned int unknown00[4];
@@ -26,7 +41,7 @@ extern int sceSifCallRpc(void *client, unsigned int command, unsigned int mode,
                          int receive_size, void *end_func, void *end_arg);
 extern int DIntr(void);
 extern int EIntr(void);
-extern unsigned int sceSifAddCmdHandler(unsigned int id, void *handler, void *data);
+extern void sceSifAddCmdHandler(unsigned int id, void *handler, void *data);
 extern void func_01EA3860(struct SifPacket *packet, void *arg);
 
 int func_01EA38A8(void)

@@ -1,0 +1,80 @@
+/* RAC5 role
+ * Symbol: func_14A5A8
+ * Name: ActivateFlamethrower
+ * Kind: descriptive
+ * Subsystem: Weapons / Flamethrower
+ * Confidence: medium
+ * Behavior: Installs func_14B958 as the callback in the object's handler
+ *   table and clears the object's 0x27C-byte state record. It stores a value
+ *   of 12 in that record when func_0221E8 accepts mode 10 for the shared
+ *   object's field at 0xF8 and 6 otherwise, copies D_0023F540 into the upper
+ *   half of the packed word D_001B109C, registers the object's part at 0x74
+ *   and calls func_05D340 for the shared object. It sets flag 0x40000 on the
+ *   object and returns 1.
+ * Evidence: The function is the activate slot of the Flamethrower class
+ *   table. func_05D340 receives two records and the values 0.6, 0.4 and 3.0;
+ *   its accepted copy names them as samples. The meaning of mode 10, of the 12
+ *   and 6 values and of the packed field is not established.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x14A5A8; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x14A5A8 */
+typedef struct Handlers {
+    char pad00[0xDC];
+    void (*cb)(void);
+} Handlers;
+
+typedef struct Shared {
+    char pad00[0xF8];
+    int wF8;
+} Shared;
+
+typedef struct Rec {
+    char pad00[0x278];
+    float f278;
+} Rec;
+
+typedef struct Obj {
+    char pad00[0x48];
+    Handlers *handlers;
+    char pad4C[0xC];
+    Rec *rec;
+    char pad5C[8];
+    unsigned int flags;
+    char pad68[0xC];
+    char sub[1];
+} Obj;
+
+typedef struct Packed {
+    unsigned int word;
+} Packed;
+
+extern Shared *D_00195714;
+extern Packed D_001B109C;
+extern unsigned int D_0023F540;
+extern char D_001C6938[];
+extern char D_001C6948[];
+extern void func_14B958(void);
+extern void *memset(void *, int, unsigned int);
+extern int func_0221E8(int a, int b);
+extern void func_020B68(char *sub, int a, int b, int c);
+extern void func_05D340(Shared *s, char *a, char *b, int c, float x, float y, float z);
+
+int func_14A5A8(Obj *o)
+{
+    Rec *r = o->rec;
+
+    o->handlers->cb = func_14B958;
+    memset(o->rec, 0, 0x27C);
+    if (func_0221E8(10, D_00195714->wF8) != 0) {
+        r->f278 = 12.0f;
+    } else {
+        r->f278 = 6.0f;
+    }
+    D_001B109C.word = (D_001B109C.word & 0xF800FFFF) | (D_0023F540 << 16);
+    func_020B68(o->sub, 10, D_00195714->wF8, -1);
+    func_05D340(D_00195714, D_001C6938, D_001C6948, 1, 0.6000000238418579f, 0.4000000059604645f, 3.0f);
+    o->flags |= 0x40000;
+    return 1;
+}

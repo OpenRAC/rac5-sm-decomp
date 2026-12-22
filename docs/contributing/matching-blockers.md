@@ -44,8 +44,7 @@ focused PR. Reserve bodies under test through the existing coordination process.
 | --- | --- | --- |
 | Nested short-loop padding ([02](#blocker-02)) | Rebuild the experimental compiler that counts the pads it has already inserted. Replay the exact SIG witness and accepted same-route controls. | A reviewed per-source route and an exact qualifying BOOT gate. |
 | Shared REL bindings ([13](#blocker-13)) | Use the configured assembler for the control object. Check complete and low-half address constraints and verify the callee and import identities. | Twenty loader placements pass the normal complete-module gate. |
-| Anonymous boot body ownership ([18](#blocker-18)) | Review the four exact ATRAC bodies with trailing words. Establish each extent and whether its following word is alignment, code or unresolved. | An ownership proposal with direct and address-taken entry checks, then an exact complete boot gate for any admitted replacements. |
-| FP padding ([09](#blocker-09)) | Qualify the two linked BOOT SQRT-only witnesses. Investigate the one-word REL spacing as a separate case with cross-placement controls. | Measured per-source routes and complete-program checks for affected placements. |
+| FP padding ([09](#blocker-09)) | Compile the two linked BOOT SQRT-only witnesses and the open mixed-padding REL bodies with a plain compiler and `-g`, one statement per line. | Measured per-source routes and complete-program checks for affected placements. |
 | Host-sensitive assembler hashes ([15](#blocker-15)) | Re-run a known Ps2EeAs failure with identical input and binary in the qualified host environment. Compare the complete objects. | A reproducible invocation and the affected section. Any proposed alternate hash needs source and route binding and unchanged loadable bytes. |
 | Register ties set before allocation ([01](#blocker-01)) | Take a retained body whose argument moves or stack stores are ordered by the first scheduling pass. Find a source shape that changes which values die at that point. | An exact body without scheduling flags, and the shape recorded as a recipe. |
 | 128-bit value generation ([16](#blocker-16)) | Recover the last matrix register (`a0` against `v1`) on the no-fold route. Capture the incoming upper half of the tag register at representative callers in an emulator. | A byte-exact matrix witness with independent controls, and a measured input contract for the tag store. |
@@ -81,15 +80,26 @@ lists how to find them.
     a branch delay slot is the filler's duplicate, not a second source block.
   - Change allocation priority with a small `static` inline helper or a
     separate constant local.
-  - Recover the loop shape from the control flow.
+  - Recover the loop shape from the control flow. When two loop cursors are
+    set in the wrong order, count from 1 and use the previous element
+    ([boot heap nodes](matching-blockers-findings.md#usa-boot-bodies-accepted-from-the-retained-sources-21-december-2026)).
 - **Ties set before allocation.** The order of argument moves before a call,
   and of two stack stores, can come from the first scheduling pass, which
   prefers moves whose source register dies there. A diagnostic build with
   that pass disabled gives retail's registers, so the next test is a source
-  shape that changes which values die at that point.
+  shape that changes which values die at that point. Two such bodies were
+  settled on 22 December 2026 by a callee that returns `int` and by writing a
+  shared exit in both arms instead of using a `goto`.
 - **Coupled store order and registers.** For two global stores, every
-  measured reordering that fixes the store order also swaps their base
-  registers. Reopen with a different live range for one of the two values.
+  measured reordering that fixes the store order also swapped their base
+  registers. The three measured bodies were settled on 22 December 2026: one
+  by the return type of a callee, two by small inline predicates that change
+  the number of instructions, and with it the order in the GCSE hash table.
+  Because that order also depends on local symbol names, twelve copies of
+  [`LEVEL_01_0181A8`](../../src/levels/01_pokitaru/LEVEL_01_0181A8.c)
+  and two of [`LEVEL_01_0D0EC0`](../../src/levels/01_pokitaru/LEVEL_01_0D0EC0.c)
+  stay open. See the
+  [measurements](matching-blockers-findings.md#usa-register-only-near-misses-10-december-2026).
 - **Stopping signal.** Changing compiler profile does not resolve a
   floating-point allocation difference. A tie that survives three
   formulations is a stopping signal, not a prompt for a fourth identical
@@ -98,10 +108,12 @@ lists how to find them.
 See the [near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026)
 and [measurements](matching-blockers-findings.md#blocker-01).
 
-**Unsigned selection.** The retained USA BOOT `init_mix_info` links
-exactly in a complete replay with experimental comparison lowering and
-local allocation. The comparison change alone swaps the temporaries.
-See the [selection controls](matching-blockers-findings.md#usa-boot-unsigned-selection-01-12-december-2026).
+**Unsigned selection.** Resolved for the USA BOOT `init_mix_info` on
+21 December 2026. An inline predicate that returns 1 or 0 for the channel
+count keeps the retail comparison with the pinned compiler, and the body is
+[accepted boot C](matching-blockers-findings.md#usa-boot-bodies-accepted-from-the-retained-sources-21-december-2026).
+The [compiler experiments](matching-blockers-findings.md#usa-boot-unsigned-selection-01-12-december-2026)
+are not needed for it.
 
 ### Blocker 02
 
@@ -114,8 +126,9 @@ example is now accepted after correcting the getter call and adopting a
 returning-branch guard. See the [getter review](matching-blockers-findings.md#context-assisted-structural-search-27-november-2026)
 and [call scheduling measurements](matching-blockers-findings.md#blocker-02).
 
-**Repeated nonzero arguments.** A post-reload tie breaker reproduces
-`BLOOM_Downsample` in a full USA BOOT replay and preserves 23 accepted
+**Repeated nonzero arguments.** No source form tried so far changes the
+order in `BLOOM_Downsample`. A post-reload tie breaker reproduces
+it in a full USA BOOT replay and preserves 23 accepted
 objects. Investigate the three regressions and seek another exact case
 before qualification. See the [repeated argument controls](matching-blockers-findings.md#usa-boot-repeated-arguments-13-december-2026).
 
@@ -158,14 +171,17 @@ field offsets, types and destination aliases are established.
 ### Blocker 05
 
 **Recipe — preserve measured reloads and distinct globals.** Recover the
-holder and global boundaries from their actual accesses. The boot camera
+holder and global boundaries from their actual accesses. A display list
+addressed through byte offsets, as in accepted sources, keeps a load behind a
+global store where structure members do not
+([fade rendering](matching-blockers-findings.md#usa-boot-bodies-accepted-from-the-retained-sources-21-december-2026)). The boot camera
 examples show when repeated access through a one-member holder preserves
 retail reloads. Declaring a global `const`, or as an array read at `[0]`,
 restores the retail order of global loads around structure accesses; see the
 [near-miss shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026).
 The [sound-test checks](matching-blockers-findings.md#usa-sound-test-and-bounded-scan-source-checks-14-december-2026)
 also show how a read-only row table and a read-only view of a scalar sound
-slot affect scheduling. Both have exact isolated links pending review.
+slot affect scheduling. Both bodies are accepted since 22 December 2026.
 [Measurements](matching-blockers-findings.md#blocker-05)
 
 ### Blocker 06
@@ -196,9 +212,18 @@ argument and return contract. The approach has placement evidence in
 
 - **Per-source routing.** [PR #317](https://github.com/OpenRAC/rac5-sm-decomp/pull/317)
   merged selectors for ten boot witnesses, including `CAMERA_Reset`,
-  `func_1E92B40` and the two WAD/sound block-move cases. The reported complete
-  gate used rebuilt tools. These bodies are linked provisional witnesses, with
-  qualification and semantic review required for promotion.
+  `func_1E92B40` and the two WAD/sound block-move cases. All ten are now
+  accepted boot C, `CAMERA_Reset` since 21 December 2026.
+- **Debug line labels.** Since 22 December 2026, `-g` is an accepted
+  per-source option. `cc1` then emits a label per source line, and the pinned
+  assembler counts from the last label when it pads `div.s` and `sqrt.s`. The
+  plain compilers give 0, 1 or 2 nops this way, which settled
+  several measured mixed level cases. The result depends on how the source is split into lines
+  ([measurements](matching-blockers-findings.md#debug-line-labels-and-floating-point-padding-22-december-2026)).
+- **Two tools together.** `MCPTRANS_UpdateCamera` and `SpiralSphere_Start`
+  need the division padding of `gnu-ee-trial-divpad` and Ps2EeAs, which adds no
+  hazard padding before a label. Try this pair when a body differs only in padding
+  ([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-from-the-retained-sources-21-december-2026)).
 - **Mixed padding.** `CAMERA_SetFovX` and `VEC_AngleBetweenVectors` have
   private local exacts on a sqrt-only variant. Boot division sites still show
   variable spacing. Test any public proposal per source against accepted
@@ -216,8 +241,10 @@ statement in the `if` body, such as clearing the tested value, linked
 `LEVEL_02_1B4A28`, `LEVEL_02_1B6E58` and `LEVEL_02_1B7200` exactly, but
 [#481](https://github.com/OpenRAC/rac5-sm-decomp/pull/481) was closed
 without merge on 11 December 2026: working rule 6 excludes a statement
-added only to steer the jump passes. The three bodies stay retained near
-misses until a source form keeps the branch without a dead statement.
+added only to steer the jump passes. Since 22 December 2026 the three bodies
+are accepted without one: an inline helper that passes or returns the chosen
+value as `unsigned char` keeps the branch
+([source shapes](matching-blockers-findings.md#usa-level-near-miss-source-shapes-910-december-2026)).
 [Measurements](matching-blockers-findings.md#blocker-10)
 
 ### Blocker 11
@@ -306,9 +333,17 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
 ### Blocker 17
 
 **Recipe — select and qualify compiler profiles.** Use measured source-specific
-routes and check the affected accepted controls. See the
+routes and check the affected accepted controls. A boot body that needs
+`-fexceptions` for its block layout also needs `-fsjlj-exceptions`, which keeps
+the frame table out of the object
+([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-from-the-retained-sources-21-december-2026)). See the
 [compiler status](../compiler/compiler-status.md) for available profiles and
 [build instructions](../build/building.md) for qualification.
+On an open level body, try the unmodified ProDG compiler early: `prodg2953`
+with `-fopt-stack`, with and without `-g`. It is measured to be
+[close to the retail compiler](../compiler/compiler-status.md#the-prodg-compiler-on-level-sources-22-december-2026),
+and its global common subexpression pass treats every store and call as
+killing every load.
 [Measurements](matching-blockers-findings.md#blocker-17)
 
 ### Blocker 18
@@ -318,11 +353,15 @@ routes and check the affected accepted controls. See the
 - **Reviewed named bodies.** A shorter body can be admitted at its measured
   extent. Any following bytes need separate ownership and any verified
   alignment is excluded from compiled-body credit.
-- **Anonymous boot bodies.** A local replay places `func_1E92AB0`,
-  `func_1E92D78`, `func_1E92E60` and `func_1E92F40` with one zero alignment
-  word following each body and reproduces the complete USA boot ELF.
-  The entry evidence includes two reviewed callback registrations.
-  Pinned qualification and catalogue refresh remain pending.
+- **Anonymous boot bodies.** Resolved on 21 December 2026. `func_1E92AB0`,
+  `func_1E92D78`, `func_1E92E60` and `func_1E92F40` are accepted boot C, each
+  with one zero alignment word after the body. The entry evidence includes
+  two reviewed callback registrations. The same review admitted
+  [the other unnamed boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-from-the-retained-sources-21-december-2026)
+  of that date.
+- **Compare only the body.** A search interval can hold other code after the
+  body. Compare the compiled length first; several retained boot bodies were
+  recorded as near misses because of the code behind them.
 - **Internal joins.** The `LEVEL_16:0x16BB98` measurements show a
   difference inside the body and conflicting caller contracts. Reopen on a
   measured join or ABI correction. [Measurements](matching-blockers-findings.md#blocker-18)

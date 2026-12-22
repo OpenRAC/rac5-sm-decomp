@@ -1,3 +1,23 @@
+/* RAC5 role
+ * Symbol: func_187320
+ * Name: UpdateSurfaceMovementByFrameTime
+ * Kind: descriptive
+ * Subsystem: Surface movement
+ * Confidence: medium
+ * Behavior: Runs one frame of movement. Changes the states 3, 6 and 5 to 2,
+ *   0 and 1, eases the speed toward its configured value with a limited
+ *   spring, and builds the displacement from the heading, the speed and the
+ *   frame scale, with a vertical part that falls over time in states 2 and 4.
+ *   Then sweeps the object, steers it along an obstacle and applies the move.
+ *   Returns 1 when the last call returns 0, otherwise 0 or 2.
+ * Evidence: This is the multiplayer form of the single-player movement
+ *   update and also multiplies by the frame scale. func_188848 selects the
+ *   movement routine from the state word at +0x40. The exact meaning of the
+ *   results 0 and 2 is not established.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x187320; 4 complete USA placements
+ *   share this behavior
+ */
+
 /* LEVEL_18:0x187320 -- placement copy of LEVEL_16_186CE8.c: per-frame update of a spring-driven object: remaps its mode word, steps the damped spring (at most two steps) towards the target, scales the direction vector, runs the movement helpers and returns 0, 1 or 2. */
 
 typedef struct {
@@ -48,7 +68,7 @@ extern void func_102B70(Out *a0, Mat *a1, Vec *a2);
 extern int func_187660(Obj *o, Out *v, char *b1, char *b2, void *p2, Cfg *cfg, int z);
 extern int func_1877E8(Obj *o, void *p2, void *p3, Cfg *cfg, int r, char *b1, char *b2);
 extern int func_188048(Obj *o, void *p2, Out *v, Cfg *cfg);
-extern int func_188848(Obj *o);
+extern int func_188848(Obj *o, void *p2, Out *v, Cfg *cfg, int p5);
 
 static __inline__ int *MinA(int *a, int *b)
 {
@@ -121,5 +141,5 @@ int func_187320(Obj *o, void *p2, void *p3, Cfg *cfg, int p5)
             r = 2;
         }
     }
-    return ((int (*)(Obj *o, void *p2, Out *v, Cfg *cfg, int p5))func_188848)(o, p2, &v, cfg, p5) != 0 ? r : 1;
+    return func_188848(o, p2, &v, cfg, p5) != 0 ? r : 1;
 }

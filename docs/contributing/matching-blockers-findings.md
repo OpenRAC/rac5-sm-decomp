@@ -38,6 +38,116 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA BOOT bodies accepted from the retained sources (21 December 2026)
+
+A comparison of every retained boot source over the pinned boot compilers and
+assembler choices, limited to the length of each compiled body, found bodies
+that earlier comparisons had reported as inexact. Those had also compared the
+code that follows the body in its search interval. After boundary, caller,
+prototype and source review, 98 bodies (28,688 bytes) are accepted. Their
+sources are in `src/boot/`, except the palette lookup `0x01E81690`, which uses
+the accepted shared level source. Fourteen of the 98 were already linked as
+provisional witnesses. The complete
+boot gate with the pinned tools links them all and reproduces the
+856,120-byte ELF.
+
+Compiler and assembler choices used by these 98 bodies:
+
+| Compiler | Assembler | Options besides `-O2 -G0` | Bodies |
+| --- | --- | --- | ---: |
+| pinned GNU EE | GNU | none | 43 |
+| `sdk991111` | GNU | none | 22 |
+| `gnu-ee-trial` | GNU | none | 6 |
+| `gnu-ee-trial-divpad` | GNU | none | 4 |
+| pinned GNU EE | GNU | `-mno-check-zero-division` | 4 |
+| pinned GNU EE | Ps2EeAs | none | 3 |
+| `prodg2953` | GNU | none | 3 |
+| `gnu-ee-trial-divpad` | Ps2EeAs | none | 2 |
+| `sdk991111` | GNU | `-fexceptions -fsjlj-exceptions` | 2 |
+| `sdk991111sq` | GNU | `-fno-gcse` | 2 |
+| `gnu-ee-trial` | Ps2EeAs | `-mno-check-zero-division` | 1 |
+| pinned GNU EE | GNU | `-fexceptions -fsjlj-exceptions` | 1 |
+| pinned GNU EE | GNU | `-fno-builtin` | 1 |
+| `prodg2953` | `span5` | none | 1 |
+| `sdk991111` | `ee-sdk` | none | 1 |
+| `sdk991111sq` | GNU | none | 1 |
+| `sdk991111sq` | GNU | `-fexceptions -fsjlj-exceptions` | 1 |
+
+**Source shapes that settled a difference.**
+
+- [`init_mix_info`](../../src/boot/init_mix_info.c): the choice between one and
+  two samples goes through a small inline predicate that returns 1 or 0. This
+  gives the comparison and the registers of the retail code with the pinned
+  compiler. The comparison and allocation experiments of 12 December are not
+  needed for this body.
+- [`func_1E8FD40`](../../src/boot/func_1E8FD40.c): the loop that chains the heap
+  nodes counts from 1 and fills the link of the previous node. The same loop
+  counted from 0 sets its two cursors in the opposite order. The body writes the
+  last link one node past its 0x400-byte allocation, as retail does.
+- [`func_01EBEC30`](../../src/boot/func_01EBEC30.c): a plain `while` loop reads
+  the character from the path each time. A local copy of the character changes
+  two registers and the kind of the closing branch.
+- [`func_01E62780`](../../src/boot/func_01E62780.c): the parameter itself is
+  limited, after the state pointer has been read.
+- [`func_01E66D50`](../../src/boot/func_01E66D50.c): the display list is
+  addressed through byte offsets, as in the accepted
+  [`SYSTEM_SetBloomWrite`](../../src/boot/SYSTEM_SetBloomWrite__Fb.c). Structure
+  members let the compiler move a list load above the store to the fade level.
+  With this form the fade level is the scalar `int` that the accepted
+  [`func_01E66B28`](../../src/boot/func_01E66B28.c) stores, which removes the
+  reason given on 12 December for holding the body.
+- [`sceKernelGetSystemTimeWide`](../../src/boot/sceKernelGetSystemTimeWide__Fv.c):
+  plain `double` arithmetic is exact with Ps2EeAs, so the constants no longer
+  need to be written as bit patterns.
+- [`snd_StreamSafeCdSync`](../../src/boot/snd_StreamSafeCdSync.c) does not need
+  the `volatile` of its retained form.
+- [`RAD_IOPQueueAsyncReadAtTop`](../../src/boot/RAD_IOPQueueAsyncReadAtTop.c)
+  does need it: without `volatile` on the request fields 19 words differ. The
+  reply handler, which runs at interrupt time, writes these fields.
+
+**Exception option without a frame table.** `-fexceptions` keeps the block
+layout of `__cp_pop_exception`, `func_1E97760`, `func_01EB9E70` and
+`asyncCmdSync`, but the compiler then also writes a frame table into `.data`.
+The boot link takes all data from the retail file, so such an object cannot
+join it. `-fsjlj-exceptions` selects the setjmp model of the same compiler. The
+four bodies keep the same code and the objects hold no data.
+
+**Division padding with Ps2EeAs.** `MCPTRANS_UpdateCamera` and
+`SpiralSphere_Start` need `gnu-ee-trial-divpad` for the padding before a
+division, and Ps2EeAs because it leaves out the hazard padding that the GNU
+assembler adds before a label. Both tools were already pinned for the boot.
+Neither reproduces these bodies alone.
+
+**Declarations corrected in accepted sources.** The objects stay unchanged.
+
+- `DRAW_EndUpdate__Fv` declares the current material `unsigned int`, like
+  `DRAW_BeginUpdate__Fv`, which resets it to all ones.
+- `sceDread` has two parameters. Its body never read the third, and its caller
+  `func_01EC1188` does not pass one.
+- `sceSifExitCmd` returns nothing. An `int` result changes the registers of
+  `sceSifExitRpc`.
+
+**Bodies that stay retained.**
+
+| Body | Result | Reason or next test |
+| --- | --- | --- |
+| [`HIT_fread`](../../nonmatching/boot/HIT_fread__FPvUiUiPi.c) | exact, linked | The question about a zero unit size stays open. |
+| [`__sjpopnthrow`](../../nonmatching/boot/__sjpopnthrow.c) | exact, linked | Ends in a call to `__sjthrow`, which has no verified path to the exit service. |
+| [`__sjthrow`](../../nonmatching/boot/__sjthrow.c) | exact | Leaves through a register jump. |
+| [`sceScfGetLocalTimefromRTC`](../../nonmatching/boot/sceScfGetLocalTimefromRTC.c) | exact | Ends in a jump to `0x01EC5FD0`, which has no reviewed entry. |
+| [`sceSifInitCmd`](../../nonmatching/boot/sceSifInitCmd.c) | exact | Leaves through jumps to two different functions. |
+| [`_hdddrvPowerOffThread`](../../nonmatching/boot/_hdddrvPowerOffThread.c) | exact on `sdk991111sq` with `span5b` | Endless loop without a return. |
+| [`func_01EA38A8`](../../nonmatching/boot/func_01EA38A8.c) | 3 of 61 words on `sdk991111` | A handler registration without a result settles two words. About 700 orders, views and helper forms leave the store of word 4 too late. |
+| [`BLOOM_Downsample`](../../nonmatching/boot/BLOOM_Downsample__FP12RenderTargetT0.c) | 3 of 161 words | 88 more forms of the constant arguments change nothing. |
+| [`MCPTRANS_UpdateStarStreaks`](../../nonmatching/boot/MCPTRANS_UpdateStarStreaks__Fv.c) | 4 of 67 words | 560 combinations of copy helpers, copies and conditions change nothing. |
+| [`RAD_IOPQueueAsyncOpenFile`](../../nonmatching/boot/RAD_IOPQueueAsyncOpenFile.c) | 5 of 35 words | About 1,500 orders and qualifiers. Four words are possible, but only with another store order than retail. |
+| [`func_01EC5D28`](../../nonmatching/boot/func_01EC5D28.c) | 28 of 32 bytes | 220 forms never move the product through the low register. |
+| [`func_01ED2220`](../../nonmatching/boot/func_01ED2220.c) | 3 of 14 words | Retail puts the transmit store in the return delay slot. A `volatile` store stays out of it and a plain store loses the address register. |
+
+The leading empty instruction of `snNotifyDebugger`, `snAllBreaksOut` and
+`snAllBreaksIn` has no C form. They look like assembly hooks for the
+debugger; review them for the [assembly table](../../config/handwritten_asm.tsv).
+
 ## USA shared 184-byte candidates (13 December 2026)
 
 The [shape catalogue](../../config/levels/shape_units.tsv) counts 20 modules
@@ -83,7 +193,7 @@ reproduced the 809,872-byte load image and the complete 856,120-byte ELF.
 The ordinary rebuild reproduced all 23 accepted BOOT object hashes tested
 on this route. The experiment changed three of them, the Clank and
 Skyboard exhaust emitters and `SND_PlayATRAC`. Separate SN links also
-moved [`CAMERA_Update`](../../nonmatching/boot/CAMERA_Update__Fv.c) from zero
+moved [`CAMERA_Update`](../../src/boot/CAMERA_Update__Fv.c) (accepted 21 December 2026) from zero
 to 62 differing words and [`HIT_fread`](../../nonmatching/boot/HIT_fread__FPvUiUiPi.c)
 from zero to 33 with its additional `-mno-check-zero-division` flag.
 Keep the ordinary profile. Seek independent evidence for when the compiler
@@ -144,7 +254,7 @@ The diagnostic remains outside default builds and gate profiles
 
 ## USA BOOT unsigned selection ([01](#blocker-01), 12 December 2026)
 
-The retained [`init_mix_info`](../../nonmatching/boot/init_mix_info.c) at
+The retained [`init_mix_info`](../../src/boot/init_mix_info.c) (accepted 21 December 2026) at
 `0x01EBACE0` selects the sample size from the channel count. On the rebuilt
 `gnu-ee-trial` compiler with `-O2 -G0 -mno-check-zero-division`, GNU
 `as` and an isolated SN link, two of 66 words differ from +0x18.
@@ -204,7 +314,7 @@ the 284 top-level C files in `nonmatching/boot` at
 used `-O2 -G0` throughout and repeated 69 sources with a previously
 measured option set. Of 353 comparisons, 344 produced identical assembly
 and nine changed, across six sources including `BLOOM_Upsample`.
-The 336-byte [palette update](../../nonmatching/boot/TEXMGR_SetColorIndexWithColorTo__FP13SceGimPictureUiUiP29tTEXMGR_ALPHA_COLOR_TOLERANCE.c)
+The 336-byte [palette update](../../src/boot/TEXMGR_SetColorIndexWithColorTo__FP13SceGimPictureUiUiP29tTEXMGR_ALPHA_COLOR_TOLERANCE.c) (accepted 21 December 2026)
 at `0x01E7C6D0` links exactly on the ordinary trial compiler. The argument
 reuse change alone or together with the counter change introduces two
 differing words starting at +0x24 in an isolated SN link.
@@ -440,16 +550,30 @@ the unchanged level gate on unpinned local tools.
   statement changes nothing at run time and only steers GCC's jump passes,
   which working rule 6 excludes. The three bodies stay retained near misses
   without credit under blocker 10. Reopen with a source form that keeps the
-  real branch without a dead statement. A
+  real branch without a dead statement. Settled on 22 December 2026: a small
+  inline helper chooses the state and passes or returns it as
+  `unsigned char`. That keeps the branch where an `int` local becomes a
+  conditional move, and no dead statement is needed. The three bodies are
+  accepted in [`LEVEL_02_1B4A28`](../../src/levels/02_ryllus/LEVEL_02_1B4A28.c),
+  [`LEVEL_02_1B6E58`](../../src/levels/02_ryllus/LEVEL_02_1B6E58.c) and
+  [`LEVEL_02_1B7200`](../../src/levels/02_ryllus/LEVEL_02_1B7200.c). A
   one-pass `for` loop also keeps the branch but adds an eight-byte loop
   alignment. Two separate calls are merged by cross-jumping but leave the
   argument moves in the wrong order. In `LEVEL_02_1CE3C0` the dead statement
   restores the branch, but a register and the block layout still differ.
 - **Counter-cases.** `LEVEL_01_0548B8` and `LEVEL_01_13F898` need exactly one
-  word between `add.s` and `sqrt.s` ([09](#blocker-09)). A `do { } while (0)`
+  word between `add.s` and `sqrt.s` ([09](#blocker-09)). On 22 December 2026
+  [`LEVEL_01_13F898`](../../src/levels/shared/LEVEL_01_13F898.c)
+  is accepted with `gnu-ee-trial` and `-g`
+  ([debug line labels](#debug-line-labels-and-floating-point-padding-22-december-2026));
+  `LEVEL_01_0548B8` stays open. A `do { } while (0)`
   barrier restored a store/load order in `LEVEL_15_10D358` and
   `LEVEL_15_110B20` but adds a loop-alignment word and shifts FP allocation,
-  so it is not a remedy on its own.
+  so it is not a remedy on its own. Both are accepted since 22 December 2026
+  ([`LEVEL_15_10D358`](../../src/levels/15_giant_clank_metalis/LEVEL_15_10D358.c),
+  [`LEVEL_15_110B20`](../../src/levels/15_giant_clank_metalis/LEVEL_15_110B20.c)):
+  an inline normalization that receives pointers to the source and the
+  destination keeps the stack load after the stores.
 - **Relocation mapping for reused sources ([13](#blocker-13)).** A private mapping tool that reads another placement's local names from the
   retail relocation sites must assemble the control with its configured
   assembler and subtract the implicit REL addends stored in the control object
@@ -466,7 +590,11 @@ the unchanged level gate on unpinned local tools.
   an exact copy. The LEVEL_21 copy of `MATERIAL_RegisterForUpdate` stays
   open: its double-precision helper calls (`dpcmp`, `dpsub`, `fptodp`) are
   generated by the compiler and resolve to module-local helper copies there,
-  so the source cannot name them.
+  so the source cannot name them. Checked again on 22 December 2026: the
+  three helpers are accepted C at LEVEL_21, but the generated
+  [function-name catalogue](../../config/levels/function_names.tsv) has no
+  names for them in that module, and the gate requires those names before it
+  binds a helper. Naming them in the catalogue is the remaining step.
 - **Placement constants ([14](#blocker-14)).** The LEVEL_01 to LEVEL_10
   copies of `LEVEL_16_12B570` differ only by two float literals, each exactly
   twice the LEVEL_16 value. Placement-specific sources with those literals
@@ -493,7 +621,12 @@ twelve compiles per body.
   call come out in retail's order only when two arguments stay live after the
   call. In `LEVEL_15_0F7BD0`, a diagnostic build without the first scheduling
   pass gives retail's registers for two stack stores. Neither diagnostic is a
-  usable source.
+  usable source. Both were settled in the source on 22 December 2026.
+  [`LEVEL_08_1992C8`](../../src/levels/08_dayni_moon/LEVEL_08_1992C8.c)
+  writes the early exit in both arms instead of reaching it with a `goto`;
+  the compiler merges the two copies.
+  [`LEVEL_15_0F7BD0`](../../src/levels/15_giant_clank_metalis/LEVEL_15_0F7BD0.c)
+  calls `func_02B288` as returning `int`.
 - **Coupled store order and registers.** In `LEVEL_01_0BE570`,
   `LEVEL_01_0181A8` and `LEVEL_01_0D0EC0`, every reordering of two global
   stores that fixes their order also swaps their base registers. Array and
@@ -508,18 +641,46 @@ twelve compiles per body.
   filename (`swap.i`). The GCSE dump already has separate high parts,
   and global allocation reports equal reference counts and live lengths
   for pseudos 114 and 115. Compare their creation order before changing
-  the allocator.
+  the allocator. The three bodies were settled on 22 December 2026 without a
+  compiler change.
+  [`LEVEL_01_0BE570`](../../src/levels/01_pokitaru/LEVEL_01_0BE570.c)
+  is exact at twenty USA placements once `func_0AE708` returns `int`, as in
+  its accepted definition. In the two others the order of the high halves
+  follows the bucket order of the GCSE hash table. The bucket count depends
+  on the number of instructions in the function, and the bucket on the
+  symbol name. Small inline predicates that return `unsigned char` add
+  instructions and give retail's order in
+  [`LEVEL_01_0181A8`](../../src/levels/01_pokitaru/LEVEL_01_0181A8.c)
+  and [`LEVEL_01_0D0EC0`](../../src/levels/01_pokitaru/LEVEL_01_0D0EC0.c).
+  Because the local names differ per module, the first form is exact at eight
+  of its twenty USA placements and the second at eighteen (not at
+  `LEVEL_03.REL:0x0D0CA8` and `LEVEL_04.REL:0x0D6758`). The remaining copies
+  stay open. Reopen them with a source form that gives the bucket count those
+  modules need.
 - **Count initialization.** For `LEVEL_01_0982A0`, pinned `-O2 -G0
   -mno-check-zero-division` and SN linking leave four differing words in
   220 bytes (`+0x4C`, `+0x50`, `+0x54`, `+0x5C`). Retail prepares the
   constant one after the address increment. Moving the count assignment
   earlier or disabling either scheduling pass did not improve the match.
+  Settled on 22 December 2026 at twenty USA placements:
+  [`LEVEL_01_0982A0`](../../src/levels/01_pokitaru/LEVEL_01_0982A0.c)
+  uses the page-pool code of the accepted
+  [`LEVEL_01_098108`](../../src/levels/01_pokitaru/LEVEL_01_098108.c),
+  with two pages per block. Its loop over the middle pages then runs zero
+  times and leaves no code, but it gives the retail order.
 - **Other ties.** The prologue copies of two arguments in `LEVEL_02_0364B8`
   were in the opposite order with the same registers. The cause was a missing
   callee argument: passing the vector to `func_160D58` as its second argument
   reproduces three USA placements (21 December 2026). `LEVEL_01_04E6D8` swaps the index and pointer
   registers of a clear loop over ten loop shapes. `LEVEL_02_1D20B8` gives a
-  switch hash `v1` where retail gives it `a1`.
+  switch hash `v1` where retail gives it `a1`. Both were call contracts,
+  settled on 22 December 2026.
+  [`LEVEL_01_04E6D8`](../../src/levels/01_pokitaru/LEVEL_01_04E6D8.c)
+  declares `func_04DA70` with the return type and parameter order of its
+  accepted definition and is exact at twenty USA placements.
+  [`LEVEL_02_1D20B8`](../../src/levels/02_ryllus/LEVEL_02_1D20B8.c)
+  passes the hash to `func_13C1C0` as a second argument, which keeps it in
+  `a1`, and is exact at four.
 - **Tooling.** The RTL dump options of the GNU EE `cc1` (`-dR`, `-dS` and
   others) crash with a buffer overflow, so pass dumps were not available.
 
@@ -549,7 +710,7 @@ a `void` callee lets the compiler reuse it.
 goes from 509 to 512 of 512 bytes when `HIT_fclose__FPi` is declared `int`; the accepted source
 defines it `void` around a call whose value stays in the result register, so the prototype needs
 reconciling before integration. (2) One variable per value: giving the "active system" pointer
-of [`CAMERA_Update`](../../nonmatching/boot/CAMERA_Update__Fv.c) its own variable, instead of
+of [`CAMERA_Update`](../../src/boot/CAMERA_Update__Fv.c) (accepted 21 December 2026) its own variable, instead of
 reusing the loop's, lets its address arithmetic share its register as retail does; and in
 [`SND_PlayPositionalSound`](../../src/boot/SND_PlayPositionalSound__FP14SND_PositionalUi.c)
 the order of two independent reads decides which saved register each gets (386 to 392 of 392
@@ -680,9 +841,9 @@ materialisation **before** the call, in a callee-saved register, as the retail d
 pointer at `0x01EDE330`: declared as the single member of a record, it is reloaded after every
 member store, float stores included, as retail does. With it
 [`CAMERA_PreUpdate`](../../src/boot/CAMERA_PreUpdate__Fv.c) (114 to 144 of 144 bytes) and
-[`CAMERA_Update`](../../nonmatching/boot/CAMERA_Update__Fv.c) (255 to 444 of 444) are exact local
+[`CAMERA_Update`](../../src/boot/CAMERA_Update__Fv.c) (accepted 21 December 2026) (255 to 444 of 444) are exact local
 witnesses under the rebuilt default route and `gnu-ee-trial`, and
-[`CAMERA_Reset`](../../nonmatching/boot/CAMERA_Reset__Fv.c) and
+[`CAMERA_Reset`](../../src/boot/CAMERA_Reset__Fv.c) (accepted 21 December 2026) and
 [`CAMERA_SetFovX`](../../nonmatching/boot/CAMERA_SetFovX__Ff.c) need no byte-offset casts. The
 camera count in the next word is a distinct symbol: a two-member record shares one address
 register between both and loses retail's second `lui`. Two adjacent stores through one pointer
@@ -745,7 +906,7 @@ code does not: in [`CAMERA_SetFovX`](../../nonmatching/boot/CAMERA_SetFovX__Ff.c
 after a subtraction has its two `nop`, while the division whose divisor the previous instruction
 has just loaded from memory has none. That source is instruction-for-instruction retail under
 this profile except for those two extra `nop` (241 of 280 bytes).
-[`CAMERA_Reset`](../../nonmatching/boot/CAMERA_Reset__Fv.c) is 452 of 452 under the same
+[`CAMERA_Reset`](../../src/boot/CAMERA_Reset__Fv.c) (accepted 21 December 2026) is 452 of 452 under the same
 profile, which has no boot route, and 442 of 452 under the default route (prologue order only).
 Reopen with a measured padding rule and regression controls on the accepted level sources.
 A private rule that skips the padding after a load of either operand makes `CAMERA_SetFovX`
@@ -811,6 +972,49 @@ under the default GNU route: `func_1E92AB0` (140 bytes), `func_1E92D78` (108) an
 `func_1E92E60` (52). Their four exact neighbours (`func_1E92DE8`, `func_1E92E48`,
 `func_1E92E98` and `func_1E932D8`) fill 8-byte aligned spans, and they joined the
 campaign on 28 November 2026 (PR stacked on #317).
+
+#### Debug line labels and floating-point padding (22 December 2026)
+
+With `-g`, `cc1` emits a label for each source line that has code. The pinned
+assembler counts instructions from the last label when it pads `div.s` and
+`sqrt.s`. The plain compilers (`pinned` and `gnu-ee-trial`, which carry no division patch)
+therefore give 0, 1 or 2 nops with `-g`, depending on the distance between the
+line label and the instruction.
+
+The test compared the plain compiler with `-g` against the accepted code of
+610 distinct accepted level sources whose C has a division or a square root.
+Sources accepted under `pinned` were compiled with `pinned`, all others with
+`gnu-ee-trial`. Each kept its own assembler and its other options.
+
+| Code of the body | Sources | Same code with `-g` |
+| --- | ---: | ---: |
+| `div.s`, no `sqrt.s` | 197 | 175 |
+| `sqrt.s` | 311 | 180 |
+| neither instruction | 102 | 102 |
+
+The rest depends on how the source is split into lines, because each line
+starts a new label. For an open body, start with one statement per line.
+
+One mechanism thus covers the three spacings that needed separate compiler
+variants. It settled the mixed cases
+[`LEVEL_01_07A5C8`](../../src/levels/01_pokitaru/LEVEL_01_07A5C8.c),
+[`LEVEL_01_108B78`](../../src/levels/01_pokitaru/LEVEL_01_108B78.c),
+[`LEVEL_01_13F898`](../../src/levels/shared/LEVEL_01_13F898.c),
+[`LEVEL_01_1A51B8`](../../src/levels/shared/LEVEL_01_1A51B8.c) and
+[`LEVEL_01_11F078`](../../src/levels/shared/LEVEL_01_11F078.c).
+On 22 December 2026, 213 level sources carry `-g` in
+[`config/cflags.txt`](../../config/cflags.txt): 139 on `gnu-ee-trial`, 32 on
+`pinned` and 42 on `prodg2953`. The accepted division-padding variants keep
+their sources. Use one of them when it also reproduces an open body, and
+`-g` when none does.
+
+`-g` also records the build directory in the object. `tools/level_c_gate.py`
+drops that directive before it assembles, so the object hashes do not depend
+on the host. The line labels stay.
+
+Still open: whether the original build used `-g`, and whether the two boot
+witnesses with square-root padding only (`CAMERA_SetFovX` and
+`VEC_AngleBetweenVectors`) are exact with it.
 
 ### Blocker 10
 
@@ -1969,6 +2173,12 @@ The same profile left 498 other retained C bodies nonmatching in a 500-body
 comparison, so these two results do not justify a global compiler switch.
 Regenerate `progress/status.json` after changing source profiles.
 
+**ProDG on level sources, 22 December 2026.** The unmodified `prodg2953`
+compiler with `-O2 -G0 -fopt-stack`, with or without `-g`, gives the accepted
+code for 1,117 of 1,200 random accepted level sources. Try it early on an open
+body. The [measurements and their limits](../compiler/compiler-status.md#the-prodg-compiler-on-level-sources-22-december-2026)
+are in the compiler status.
+
 **R5900 assembler recipe, 27 November 2026 ([PR #307](https://github.com/OpenRAC/rac5-sm-decomp/pull/307)).**
 The public `r5900-mfc1` rebuild retained a top-down expansion of some 64-bit
 immediates that differed from the pinned assembler. Patch `0009` restores GNU's
@@ -2021,7 +2231,7 @@ references and is not a universal indirect-entry proof.
 
 **Boot sound internal entries, 13 November 2026.** The 2,160-byte next-label
 interval of `SND_StopATRACInstance__FP13ATRACInstance` is not one function.
-The retained [12-byte setter](../../nonmatching/boot/SND_StopATRACInstance__FP13ATRACInstance.c)
+The retained [12-byte setter](../../src/boot/SND_StopATRACInstance__FP13ATRACInstance.c) (accepted 21 December 2026)
 and seven address-named C candidates at `0x01E92AB0`, `0x01E92D78`,
 `0x01E92DE8`, `0x01E92E48`, `0x01E92E60`, `0x01E92E98` and `0x01E932D8`
 reproduce 656 compared bytes in independent SN links using rebuilt GNU EE
@@ -2279,10 +2489,10 @@ not been claimed.
 | [`0x0CD700`](../../nonmatching/levels/LEVEL_01_0CD700.c), 1,880 bytes | `gnu-ee-trial`: 1,848 bytes; first difference at body byte 0 for the retained clean source. A structural probe moved the first difference to byte 72 but did not match the six-entry copy loop. | Verify loop register lifetimes, source ABI and the candidate boundary before testing another form. |
 | [`0x0FF2B8`](../../nonmatching/levels/LEVEL_01_0FF2B8.c), 2,004 bytes | `gnu-ee-trial-divpad`: 2,048 bytes; first difference at body byte 0. Eight `memset` calls appear, but the stack frame is 400 bytes instead of the reference's 416. | Recover local variable lifetimes and frame layout while preserving the eight calls and reviewed return/delay slot. |
 | [`0x110D70`](../../nonmatching/levels/LEVEL_01_110D70.c), 1,184 bytes | Pinned GNU EE: 1,092 bytes; first difference at body byte 0. The current geometry source differs substantially beyond the prologue. | Revisit prototypes, vertex-selection logic and temporaries before trying another compiler profile. |
-| [`0x11E790`](../../nonmatching/levels/LEVEL_01_11E790.c), 536 bytes | `gnu-ee-trial-divpad`: 532 bytes; first difference at body byte 0. Pinned and local-array variants also differed. | Check local record layout, stack frame and parameter ABI before changing arithmetic spelling. |
+| [`0x11E790`](../../src/levels/01_pokitaru/LEVEL_01_11E790.c) (accepted 22 December 2026), 536 bytes | `gnu-ee-trial-divpad`: 532 bytes; first difference at body byte 0. Pinned and local-array variants also differed. | Check local record layout, stack frame and parameter ABI before changing arithmetic spelling. Settled on 22 December 2026 with the same profile: the interpolated height comes first and the three weights are stored in index order. Exact at twenty USA placements. |
 | [`0x1158B8`](../../nonmatching/levels/LEVEL_01_1158B8.c), 1,856 bytes | `gnu-ee-trial-divpad`: 1,756 bytes; first difference at body byte 0. Both have twelve divisions and the direct call at byte 172, but the stack frame is 224 versus 256 bytes. | Recover the stack-based clamp temporaries and floating-point live ranges; review all other placements separately. |
 | [`0x1255B0`](../../src/levels/shared/LEVEL_01_1255B0.c) (accepted 22 November 2026), 544 bytes | Pinned GNU EE: 544 bytes; first difference at body byte 32. Equal length is not a match. | Review floating-point temporary lifetimes and save order against caller and callee evidence. |
-| [`0x19BFF0`](../../nonmatching/levels/LEVEL_01_19BFF0.c), 520 bytes | Pinned GNU EE: 476 bytes; first difference at body byte 4. A decompiler also flagged an unreachable block. | Confirm the full boundary and original control flow; resolve the random factor's semantics before relying on this source. |
+| [`0x19BFF0`](../../src/levels/01_pokitaru/LEVEL_01_19BFF0.c) (accepted 22 December 2026), 520 bytes | Pinned GNU EE: 476 bytes; first difference at body byte 4. A decompiler also flagged an unreachable block. | Confirm the full boundary and original control flow; resolve the random factor's semantics before relying on this source. Settled on 22 December 2026 with `gnu-ee-trial-divpad` and inline helpers for the vector steps. Exact at fourteen USA placements. |
 
 ### Further frontend C attempts (4 November 2026)
 
@@ -2334,7 +2544,7 @@ record layout has not been independently confirmed.
 | --- | --- | --- |
 | [`0x006300`](../../nonmatching/levels/LEVEL_01_006300.c), 1,172 bytes | `gnu-ee-trial-divpad` links 1,184 bytes, first difference at body byte 6; nine call targets remain in order. | Recover the global-address register choice and the missing source shape around the third square root. |
 | [`0x00C860`](../../nonmatching/levels/LEVEL_01_00C860.c), 1,084 bytes | Pinned GNU EE links 1,052 bytes, first difference at byte 0; five calls retain their targets. | Revisit contiguous vector layout and persistent loop values before changing profiles. |
-| [`0x040F28`](../../nonmatching/levels/LEVEL_01_040F28.c), 592 bytes | `gnu-ee-trial` links 592 bytes, first difference at byte 184 in scalar load/register scheduling; fourteen call targets stay in order. | Recover floating-point temporary lifetimes and the callback's source form. |
+| [`0x040F28`](../../src/levels/01_pokitaru/LEVEL_01_040F28.c) (accepted 22 December 2026), 592 bytes | `gnu-ee-trial` links 592 bytes, first difference at byte 184 in scalar load/register scheduling; fourteen call targets stay in order. | Recover floating-point temporary lifetimes and the callback's source form. Settled on 22 December 2026 with an inline scaled vector addition and a separate state local. Exact at twenty USA placements. |
 | [`0x0537E0`](../../nonmatching/levels/LEVEL_01_0537E0.c), 1,032 bytes | `gnu-ee-trial` links 1,028 bytes, first difference at byte 32. | Revisit floating-point save order and lifetime of the initial pointer. |
 | [`0x0694A0`](../../nonmatching/levels/LEVEL_01_0694A0.c), 992 bytes | `gnu-ee-trial-divpad` links 996 bytes, first difference at byte 28; six calls keep their order. | Find the source ordering that removes the four surplus code bytes while preserving the measured frame. |
 | [`0x069BA0`](../../nonmatching/levels/LEVEL_01_069BA0.c), 1,060 bytes | `gnu-ee-trial` links 968 bytes; first raw difference at byte 24 in a branch displacement, first other difference at byte 64 in FP register allocation. | Review the three-state interpolation record and local float lifetimes. |
@@ -2359,7 +2569,7 @@ of the hypothesis.
 | [`0x0B1D68`](../../nonmatching/levels/LEVEL_01_0B1D68.c), 1,148 bytes | `gnu-ee-trial-divpad`: 1,124 bytes | Body byte 24; first difference beyond branch shape at 136 | Recover menu register lifetimes, color packing and branch layout. | `func_0AE708` has a retail-inferred `int(int, void *, float)` ABI; each output buffer is 16 bytes. |
 | [`0x0B1818`](../../nonmatching/levels/LEVEL_01_0B1818.c), 1,120 bytes | `gnu-ee-trial-divpad`: 1,108 bytes | Body byte 48; first difference beyond branch shape at 200 | Recover menu register allocation and color-conversion order. | The retail-inferred `func_0AE708` ABI writes up to 16 output bytes. |
 | [`0x0D5668`](../../nonmatching/levels/LEVEL_01_0D5668.c), 1,084 bytes | `gnu-ee-trial`: 1,104 bytes | Body byte 8 | Recover list layout and floating-point division schedule. | The bound for dynamic text passed to `sprintf` into 256 bytes remains unproved. |
-| [`0x0BF180`](../../nonmatching/levels/LEVEL_01_0BF180.c), 1,188 bytes | `gnu-ee-trial`: 1,176 bytes | Body byte 4 | Recover menu register lifetimes and branch structure. | Its `UiSamples` output is 16 bytes under the retail-inferred `func_0AE708` ABI. |
+| [`0x0BF180`](../../src/levels/01_pokitaru/LEVEL_01_0BF180.c) (accepted 22 December 2026), 1,188 bytes | `gnu-ee-trial`: 1,176 bytes | Body byte 4 | Recover menu register lifetimes and branch structure. Settled on 22 December 2026: both row loops index the identifier table from the loop counter instead of advancing a pointer. Exact at twenty USA placements. | Its `UiSamples` output is 16 bytes under the retail-inferred `func_0AE708` ABI. |
 | [`0x0CC5D0`](../../src/levels/01_pokitaru/LEVEL_01_0CC5D0.c) (accepted 22 November 2026), 584 bytes | Pinned GNU EE: 584 bytes | Body byte 12 | Recover menu-state register allocation without changing the 16-byte rectangle. | The fixed threshold table fits its four-byte text slots in the measured USA module. |
 | [`0x0D2408`](../../nonmatching/levels/LEVEL_01_0D2408.c), 1,016 bytes | `gnu-ee-trial`: 1,016 bytes | Body byte 92 | Recover local pointer live ranges and recheck the full linked body. | Resource failure can leave later output bytes unwritten. |
 | [`0x083E38`](../../nonmatching/levels/LEVEL_01_083E38.c), 1,068 bytes | `gnu-ee-trial-divpad`: 1,056 bytes | Body byte 60 | Resolve the first branch displacement, later register choices and division padding. | The accepted `func_125E78` uses 12/64/12-byte buffers. The trailing payload layout and outer item-array length remain runtime hypotheses. |
@@ -2378,10 +2588,10 @@ provisional where the retail callee has not established them.
 | [`LEVEL_01:0x00A320`](../../nonmatching/levels/LEVEL_01_00A320.c), 928 bytes | `gnu-ee-trial-divpad`: 876 bytes; first difference at body byte 18 in the global-pointer register. | Recover the missing float operations and pointer live range before rechecking the pilot and related placements. | The 36-byte matrix and 16-byte quaternion match the accepted local relay; the surrounding state layout remains a hypothesis. |
 | [`LEVEL_01:0x00AE08`](../../src/levels/01_pokitaru/LEVEL_01_00AE08.c) (accepted 22 November 2026), 948 bytes | Pinned GNU EE: 952 bytes; first difference at byte 0 in the stack frame. Five local calls remain in order. | Recover the flag bitfield form and constant live ranges, then relink the pilot. | The motion record passed to the accepted five-argument callee has the measured field offsets; bitfields and caller aliasing remain provisional. |
 | [`LEVEL_01:0x018848`](../../src/levels/01_pokitaru/LEVEL_01_018848.c) (accepted 22 November 2026), 868 bytes | `gnu-ee-trial`: 844 bytes; first difference at byte 14 in initial register allocation. The two `memcpy` imports remain. | Recover the missing copy and bound-test instructions without losing the measured unaligned moves. | Only the 64-byte block is packed; record layout and source strides remain hypotheses. |
-| [`LEVEL_01:0x01D1E0`](../../nonmatching/levels/LEVEL_01_01D1E0.c), 712 bytes | `gnu-ee-trial-divpad`: 692 bytes; first difference at byte 22 in pointer-register allocation. | Recover pointer and floating-point live ranges, confirm the two local helper prototypes, then relink the pilot. | One `sqrtf` import and two local calls are measured; their record-field roles are provisional. |
+| [`LEVEL_01:0x01D1E0`](../../src/levels/01_pokitaru/LEVEL_01_01D1E0.c) (accepted 22 December 2026), 712 bytes | `gnu-ee-trial-divpad`: 692 bytes; first difference at byte 22 in pointer-register allocation. | Recover pointer and floating-point live ranges, confirm the two local helper prototypes, then relink the pilot. Settled on 22 December 2026: `func_01CE48` takes its two floats before the last two pointers, which gives the argument order. Exact at twenty USA placements. | One `sqrtf` import and two local calls are measured; their record-field roles are provisional. |
 | [`LEVEL_01:0x02ED98`](../../nonmatching/levels/LEVEL_01_02ED98.c), 880 bytes | `gnu-ee-trial-divpad`: 884 bytes; first difference at byte 0 in the stack frame. All four calls keep their order; 20 structural poses were linked and none matched. | Explain the extra 16 bytes of retail local frame and initial float lifetimes before retesting. | Vector fields and the local collision callee's role remain hypotheses. |
 | [`LEVEL_01:0x03EEE0`](../../src/levels/shared/LEVEL_01_03EEE0.c), 244 bytes | The early `gnu-ee-trial-divpad` attempt was 232 bytes, with its first difference at byte 22. | The typed vector layout and division-only profile now match all twenty placements. | All placements preserve the named `sqrtf` fallback. |
-| [`LEVEL_01:0x048F68`](../../nonmatching/levels/LEVEL_01_048F68.c), 696 bytes | `gnu-ee-trial-divpad`: 656 bytes; first difference at byte 4 in floating-point zero materialization. | Recover vector aliasing and float live ranges, then relink the pilot before other placements. | Both named `sqrtf` calls are retained; the structural relatives remain unproved. |
+| [`LEVEL_01:0x048F68`](../../src/levels/01_pokitaru/LEVEL_01_048F68.c) (accepted 22 December 2026), 696 bytes | `gnu-ee-trial-divpad`: 656 bytes; first difference at byte 4 in floating-point zero materialization. | Recover vector aliasing and float live ranges, then relink the pilot before other placements. Settled on 22 December 2026 with `prodg2953` and `-fopt-stack -g` ([ProDG on level sources](../compiler/compiler-status.md#the-prodg-compiler-on-level-sources-22-december-2026)). Exact at twenty USA placements. | Both named `sqrtf` calls are retained; the structural relatives remain unproved. |
 | [`LEVEL_01:0x064DF0`](../../src/levels/01_pokitaru/LEVEL_01_064DF0.c) (accepted 22 November 2026), 152 bytes | Pinned GNU EE: 148 bytes; first difference at byte 8 is a branch displacement; first different non-branch code is at byte 32. | Recover the shared float condition and pointer selection for the clamp. | No calls or imports; actor fields and the global fade value remain inferred. |
 | [`LEVEL_01:0x068DB8`](../../src/levels/01_pokitaru/LEVEL_01_068DB8.c) (accepted 22 November 2026), 912 bytes | Pinned GNU EE: 872 bytes; first difference at byte 282 in local float/register scheduling. Eight local calls retain their order. | Recover the two angle temporaries and record-tail pointer lifetime, then the later field stores. | The accepted angle helper's pointer roles are aligned; other record fields and helper prototypes remain provisional. |
 | [`LEVEL_01:0x08C960`](../../nonmatching/levels/LEVEL_01_08C960.c), 924 bytes | Pinned GNU EE: 912 bytes; first difference at byte 0; the C frame is `0x120` against retail `0xE0`. Three named calls retain their order. | Recover display-list payload layout and register lifetimes before further placements. | Two payloads and the display-list packet structure remain layout hypotheses; named data imports are distinct from calls. |
@@ -2392,7 +2602,7 @@ provisional where the retail callee has not established them.
 | [`LEVEL_01:0x1CAAE8`](../../nonmatching/levels/LEVEL_01_1CAAE8.c), 296 bytes | Pinned GNU EE: 276 bytes; first difference at byte 1 in the object-pointer register (`t4` retail, `t2` compiled). | Recover the pointer and float-temporary lifetimes or copy shape, then relink the pilot. | No calls or imports; both lazy record initializations are retained but field roles are provisional. |
 | [`FRONTEND:0x0073B8`](../../src/levels/frontend/SYSTEM_SetAlphaTestMode__FbUcUi_FRONTEND.c) (accepted 27 November 2026), 284 bytes | `gnu-ee-trial`: 284 bytes; first difference at byte 172 in UI-field load scheduling. | Recover the four UI-field register live ranges or qualify a new compiler profile. | Three named display-list calls and the two named data imports are retained; the local UI state is 20 bytes. |
 
-| [`LEVEL_01:0x001740`](../../nonmatching/levels/LEVEL_01_001740.c), 260 bytes | Pinned GNU EE: 260 bytes; first difference at body byte 9 in float-register allocation. All 20 structural placements retain two named local calls but none matches. | Recover the float-register lifetime and field-store order while preserving the 64-byte copy and call identities. | Record field roles and the registration helper's return type remain provisional. |
+| [`LEVEL_01:0x001740`](../../src/levels/01_pokitaru/LEVEL_01_001740.c) (accepted 22 December 2026), 260 bytes | Pinned GNU EE: 260 bytes; first difference at body byte 9 in float-register allocation. All 20 structural placements retain two named local calls but none matches. | Recover the float-register lifetime and field-store order while preserving the 64-byte copy and call identities. Settled on 22 December 2026: `func_001088` returns nothing, as in its accepted definition, and `func_123068` receives the matrix as its second argument. Exact at twenty USA placements. | Record field roles and the registration helper's return type remain provisional. |
 
 ### Named import calls in accepted level bodies (4 November 2026)
 
@@ -3834,7 +4044,7 @@ These reports stood under blocker 17 until 26 November 2026; their order and wor
 unchanged, so "above" and "below" refer to paragraphs of this section.
 
 **Boot draw dispatch and vector-angle timing, 17 November 2026.**
-The retained [DRAW_Render](../../nonmatching/boot/DRAW_Render__F10DRAW_LayerT0Ui.c)
+The retained [DRAW_Render](../../src/boot/DRAW_Render__F10DRAW_LayerT0Ui.c) (accepted 21 December 2026)
 reproduces all 316 linked body bytes under rebuilt default GNU, `-O2 -G0`,
 GNU assembly and independent SN links. Trial emits 320 bytes, 270 equal
 positions in the compared 316-byte prefix, first difference +0x2C. The
@@ -3909,7 +4119,7 @@ local measurements, not qualification or accepted C credit.
 | [Ascii2Sjis](https://github.com/OpenRAC/rac5-sm-decomp/blob/1f14de16065f0ccd9b43be4033e0a86a303c0ba8/nonmatching/boot/Ascii2Sjis__FUc.c) | 232/232 body bytes exact; trial agrees | Review the table access views and original caller domain before promotion. |
 | [PAR_PostInit](../../src/boot/PAR_PostInit__Fv.c) | 248/248 body bytes exact | Storage/capacity, allocation failure and indirect-caller invariants remain. |
 | [SIG_CalcCaseInsensitiveSignature](../../nonmatching/boot/SIG_CalcCaseInsensitiveSignature__FPCc.c) | 216 bytes, 121/216 equal positions, first difference +0x6 | Recover cached-control, raw-byte and cursor lifetimes and generated read scheduling. |
-| [DRAW_BeginUpdate](../../nonmatching/boot/DRAW_BeginUpdate__Fv.c) | 412 bytes, 247/412 equal positions against 420 retail bytes, first difference +0x62 | Reconcile the material-cache word type with its accepted zero writer. |
+| [DRAW_BeginUpdate](../../src/boot/DRAW_BeginUpdate__Fv.c) (accepted 21 December 2026) | 412 bytes, 247/412 equal positions against 420 retail bytes, first difference +0x62 | Reconcile the material-cache word type with its accepted zero writer. |
 
 For ASCII conversion, an effective punctuation-table index base and a used
 16-bit result joining the two lookup paths reproduce the body without register
@@ -4002,7 +4212,7 @@ until its source shape changed:
   whole body (`if (table != 0) { ...; return found; } return -1;`), not an early return.
 - [`SND_Fixup`](../../src/boot/SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER.c): the result is cleared before the call that
   precedes its real assignment, and two adjacent stores are written in the opposite order.
-- [`SND_PauseAtrac`](../../nonmatching/boot/SND_PauseAtrac__Fbi.c) is still 160 compiled bytes
+- [`SND_PauseAtrac`](../../src/boot/SND_PauseAtrac__Fbi.c) (accepted 21 December 2026) is still 160 compiled bytes
   against 168: retail keeps its refusal path in line and one store out of a delay slot. Fifteen
   forms of the refusal test did not change that. Its first parameter is a C++ `bool`.
 
@@ -4581,9 +4791,9 @@ complete-program gate or a qualification. The sources are in `nonmatching/boot/`
 
 The USA BOOT replay paired `gnu-ee-trial-divpad` (`-O2 -G0`)
 with the pinned Ps2EeAs assembler. The retained
-[`SpiralSphere_Start` C](../../nonmatching/boot/SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i.c)
+[`SpiralSphere_Start` C](../../src/boot/SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i.c) (accepted 21 December 2026)
 supplied all 364 bytes at `0x01E76268`. The retained
-[`MCPTRANS_UpdateCamera` C](../../nonmatching/boot/MCPTRANS_UpdateCamera__Ff.c)
+[`MCPTRANS_UpdateCamera` C](../../src/boot/MCPTRANS_UpdateCamera__Ff.c) (accepted 21 December 2026)
 reproduced its 612-byte body at `0x01E69F78` on the same route.
 [`DISPLAY_CalcFovX`](../../nonmatching/boot/DISPLAY_CalcFovX__Ff.c) reproduced
 its 140-byte body at `0x01E89518` with `gnu-ee-trial-divpad-mulfeed`,
@@ -4591,14 +4801,14 @@ its 140-byte body at `0x01E89518` with `gnu-ee-trial-divpad-mulfeed`,
 after a multiply produces the dividend. Each body ends at its return delay
 slot and has a separate zero alignment word.
 
-A follow-up rebuilt [`sceKernelGetSystemTimeWide`](../../nonmatching/boot/sceKernelGetSystemTimeWide__Fv.c)
-(136 bytes at `0x01E86320`) and [`PS2HEAP_Init`](../../nonmatching/boot/PS2HEAP_Init__Fv.c)
+A follow-up rebuilt [`sceKernelGetSystemTimeWide`](../../src/boot/sceKernelGetSystemTimeWide__Fv.c) (accepted 21 December 2026)
+(136 bytes at `0x01E86320`) and [`PS2HEAP_Init`](../../src/boot/PS2HEAP_Init__Fv.c) (accepted 21 December 2026)
 (184 bytes at `0x01E8F970`) with the rebuilt default GNU EE compiler,
 `-O2 -G0` and GNU `as`. Both spans end at the return delay slot. The
 separate routine after `sceKernelGetSystemTimeWide` stays in the assembly
 baseline. The ProDG 2.95.3 compiler with `-O2 -G0` and GNU `as` also
-reproduced [`ps2fioOpenPartition`](../../nonmatching/boot/ps2fioOpenPartition.c)
-(208 bytes at `0x01EBC618`) and [`ps2fioVerifyDir`](../../nonmatching/boot/ps2fioVerifyDir.c)
+reproduced [`ps2fioOpenPartition`](../../src/boot/ps2fioOpenPartition.c) (accepted 21 December 2026)
+(208 bytes at `0x01EBC618`) and [`ps2fioVerifyDir`](../../src/boot/ps2fioVerifyDir.c) (accepted 21 December 2026)
 (212 bytes at `0x01EBCD18`).
 
 Compiling and linking all seven functions together reproduced the
@@ -5083,7 +5293,11 @@ Boundary and source-method cases remain separate:
   called function at `0x096C60`. The intervening four zero alignment bytes are
   excluded. The unchanged retained C reproduces all 124 bytes; the old
   116-byte prefix was not a complete function. Static scans do not establish
-  the absence of every possible computed indirect entry.
+  the absence of every possible computed indirect entry. The body is accepted
+  in [`LEVEL_01_096BE0`](../../src/levels/01_pokitaru/ENGINE/par/LEVEL_01_096BE0.c).
+  Since 22 December 2026 its thirteen other USA copies are accepted too, at
+  124 bytes and with the same boundary evidence, for example
+  [`LEVEL_02_09D2B0`](../../src/levels/02_ryllus/ENGINE/par/LEVEL_02_09D2B0.c).
 - `LEVEL_16:0x1167A0` produces 280 bytes for a 276-byte body. The extra alignment
   word is not accepted by widening the body. The qualified per-source
   `-malign-functions=2` option resolves the separate 252-byte
@@ -5290,18 +5504,19 @@ readers preserve their object pins. Pinned GNU EE and SN ld reproduce the
 ### USA sound-test and bounded-scan source checks (14 December 2026)
 
 Isolated SN links against SCUS_976.15, based on master `0ceb048f0`. The
-following bodies remain in `nonmatching/` pending review. These checks
+following bodies remain in `nonmatching/` pending review (the first two are
+accepted since 22 December 2026). These checks
 cover individual linked bodies, including the names at imported call
 sites. They do not promote sources or change the published totals.
 
-- [Sound-test matrix update](../../nonmatching/levels/LEVEL_01_02CEF8.c).
+- [Sound-test matrix update](../../src/levels/01_pokitaru/LEVEL_01_02CEF8.c) (accepted 22 December 2026).
   Declaring the two-variant row table read-only lets pinned GNU EE keep
   the second coordinate load after both stores. The linked body improves
   from 11 different words to an exact 564 bytes in each of twenty levels.
   The sibling menu-open source also reproduced its accepted object hash
   with the read-only declaration at LEVEL_01. Review the table type across
   the other readers before promotion.
-- [Sound-test frame update](../../nonmatching/levels/LEVEL_01_02C330.c).
+- [Sound-test frame update](../../src/levels/01_pokitaru/LEVEL_01_02C330.c) (accepted 22 December 2026).
   Reload the unsigned frame from the menu, compare the converted frame
   first, use a post-tested loop over the 32 active slots, and keep the
   adjusted owner local to the pre-transition path. Read the preview
@@ -5312,7 +5527,11 @@ sites. They do not promote sources or change the published totals.
   All 80 named import calls agree. The two sound-test bodies still need
   reviewed bindings in the shared-placement tables. The isolated probes
   used corresponding controls and relative offsets, including inferred
-  callees that require independent review.
+  callees that require independent review. Settled on 22 December 2026: each
+  of the twenty modules has its own source for both bodies, with its own
+  local names and call declarations, so no shared-placement binding is
+  needed. The frame update does not need the read-only row table; the matrix
+  update keeps it.
 - [Seven-entry scan](../../nonmatching/levels/LEVEL_02_1D9570.c). Pinned
   GNU EE with GNU as emits 96 bytes instead of 80 when the bounded loop
   advances the byte cursor before breaking on a non-null result. The
@@ -6417,7 +6636,10 @@ The software double pack body contains no relocations and matches at its
 callers now declare the pack's typed pointer and double result consistently.
 The other newly accepted bodies in these changes use the frontend placement;
 relocation-masked siblings keep their existing status until their local
-bindings and complete linked bodies are verified.
+bindings and complete linked bodies are verified. The twenty level copies of
+the memory card menu setup are accepted since 22 December 2026, each in its
+own source ([`LEVEL_01_0C8EF8`](../../src/levels/01_pokitaru/LEVEL_01_0C8EF8.c)
+is the Pokitaru one).
 
 A sweep of every profile and assembler over a retained attempt costs about a minute and should come before any source change.
 
@@ -6439,7 +6661,7 @@ Five more FRONTEND functions link exactly. Each started from a retained attempt 
 - The [entry-stack update](../../src/levels/shared/FRONTEND_022C68.c) at 0x022C68 dispatches on `switch ((unsigned int)action)`. The unsigned operand removes the range check, and the compiler emits the linear compare chain 1, 0, 2, 3 that retail has, reusing a register that already holds 1. A small inline helper (`return st->depth != 8;`) gives the `xori` form of the depth test, and each method call reads its entry into a block-local variable, which settles the argument registers.
 - The [progress meters](../../src/levels/frontend/FRONTEND_01BFE8.c) at 0x01BFE8 draw both sprites through a small inline wrapper. Retail copies the first and third float arguments into the second and fourth argument registers; only the inlined wrapper's separate parameters reproduce those copies. It needs the `gnu-ee-trial-divpad` profile and the `r5900-mfc1` assembler, and is listed among that assembler's accepted sources.
 - The [module header check](../../src/levels/shared/FRONTEND_00FC88.c) at 0x00FC88 relocates a loaded module. Its second loop is written with an index over a pointer advanced past the count word, which gives retail's separate pointer increment and copy. It links exactly with the `ps2eeas` assembler, at 732 body bytes. The following verified zero alignment word earns no credit, and is listed among that assembler's accepted sources. A C declaration with the retail assembler name `memset` preserves the real call and its unsigned size.
-- The [class dynamic cast](../../src/levels/shared/FRONTEND_0269E8.c) at 0x0269E8 is the C++ runtime's `__class_type_info::dcast` adapted from public GCC 2.95.3 `gcc/cp/tinfo.cc`. The plain loop over the base table matches under `sdk991111`: the compiler derives the stride-8 offset itself and keeps the object and the index on the stack because it runs out of saved registers. An earlier attempt emulated those stack slots with `volatile` and a hand-stepped offset; neither is needed.
+- The [class dynamic cast](../../src/levels/shared/FRONTEND_0269E8.c) at 0x0269E8 is the C++ runtime's `__class_type_info::dcast` adapted from public GCC 2.95.3 `gcc/cp/tinfo.cc`. The plain loop over the base table matches under `sdk991111`: the compiler derives the stride-8 offset itself and keeps the object and the index on the stack because it runs out of saved registers. An earlier attempt emulated those stack slots with `volatile` and a hand-stepped offset; neither is needed. The LEVEL_21 copy, the last of its 21 USA placements, is accepted since 22 December 2026 in [`LEVEL_21_142B30`](../../src/levels/15_giant_clank_metalis/LEVEL_21_142B30.c).
 
 ### Texture transform stack saves and display-list bindings
 
@@ -6679,7 +6901,7 @@ recovered interface, with the same object hash for both calls.
 
 ### Front-end menu branches with exceptions enabled
 
-The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [save prompt](../../src/levels/frontend/FRONTEND_018CA0.c) reproduce with the pinned GNU EE compiler and per-source `-fexceptions`. With the default flags, the compiler merges the single-predecessor default block into the compare chain. The exception setting keeps that block late in the function, as in retail. Try it when an otherwise matching switch reaches a late default block by a separate branch.
+The USA [memory card menu](../../src/levels/frontend/FRONTEND_0187E8.c) and [save prompt](../../src/levels/frontend/FRONTEND_018CA0.c) reproduce with the pinned GNU EE compiler and per-source `-fexceptions`. With the default flags, the compiler merges the single-predecessor default block into the compare chain. The exception setting keeps that block late in the function, as in retail. Try it when an otherwise matching switch reaches a late default block by a separate branch. The twenty level copies of both bodies are accepted with the same option since 22 December 2026 ([`LEVEL_01_0C87B0`](../../src/levels/01_pokitaru/LEVEL_01_0C87B0.c) and [`LEVEL_01_0C8C28`](../../src/levels/01_pokitaru/LEVEL_01_0C8C28.c) at Pokitaru).
 
 ### TargetManager activation and split type checks
 
@@ -6779,9 +7001,9 @@ promotion.
 
 These measurements compile one source in isolation and compare it with the retail boot words, masking only the fields that carry a relocation. None of them is gated in a complete-program link yet.
 
-- [`SND_PauseAtrac`](../../nonmatching/boot/SND_PauseAtrac__Fbi.c) (0x01E92910, 168 bytes) is exact with the pinned route and no extra flag. The lock test has to be written as "take the lock if it is free, else refuse unless it is ours" (`if (lock < 0) lock = id; else if (lock != id) return 0;`). One combined refusal condition makes the compiler invert the branch and drop the jump to the epilogue, eight bytes short.
+- [`SND_PauseAtrac`](../../src/boot/SND_PauseAtrac__Fbi.c) (accepted 21 December 2026) (0x01E92910, 168 bytes) is exact with the pinned route and no extra flag. The lock test has to be written as "take the lock if it is free, else refuse unless it is ours" (`if (lock < 0) lock = id; else if (lock != id) return 0;`). One combined refusal condition makes the compiler invert the branch and drop the jump to the epilogue, eight bytes short.
 - `__sjthrow` (0x01E97258, 376 bytes, [new retained source](../../nonmatching/boot/__sjthrow.c)) and the retained [`__sjpopnthrow`](../../nonmatching/boot/__sjpopnthrow.c) (0x01E973D0, 280 bytes, unchanged) are exact with `sdk991111` and `-fexceptions`, the route of their 21 accepted REL placements. Declaring `__terminate` `noreturn` in `__sjthrow` costs 16 bytes, so it stays an ordinary declaration there.
-- [`YUV_init`](../../nonmatching/boot/YUV_init.c) (0x01EACB10, 1,544 bytes) is exact with the pinned route and no extra flag. Three shapes mattered: the table pointers are read through one-member structures aliased to their symbols, so the loops reload them after each store as retail does; the shared shift value and the clamp-table luma index go through one function-wide variable, which gives retail's register choice; and the format 8/9 shifts are written through a local pointer to the first channel slot, with the red left zero store between the red right and green right stores, so that green right is the store left for the branch delay slot.
+- [`YUV_init`](../../src/boot/YUV_init.c) (accepted 21 December 2026) (0x01EACB10, 1,544 bytes) is exact with the pinned route and no extra flag. Three shapes mattered: the table pointers are read through one-member structures aliased to their symbols, so the loops reload them after each store as retail does; the shared shift value and the clamp-table luma index go through one function-wide variable, which gives retail's register choice; and the format 8/9 shifts are written through a local pointer to the first channel slot, with the red left zero store between the red right and green right stores, so that green right is the store left for the branch delay slot.
 - [`SIG_CalcCaseInsensitiveSignature`](../../nonmatching/boot/alternatives/SIG_CalcCaseInsensitiveSignature__FPCc_cursor_copy.c) (0x01E8D2E8, 216 bytes): with a separator cursor copied from the text pointer at the top of each iteration, every scheduled instruction, register and branch matches retail. The pinned compiler then adds two short-loop padding nops before the outer branch-likely of the separator scan (224 bytes). Its `mips_r5900_pad_loops` pass counts that loop from the label after the scan load and does not count the three nops it has just inserted for the inner loop, so it sees four words where retail's code has seven. Deleting the two nops gives 216 bytes and 54 of 54 equal words; a pass that counts its own inserted nops should match this function.
 - `BLOOM_Upsample` (0x01E7D960, 448 bytes) stays at 73 of 112 words (`gnu-ee-trial`, `ps2eeas`, `-mno-check-zero-division`). The loop counter's decrement follows the second call in the RTL through combine; the first scheduling pass (or, with `-fno-schedule-insns`, the second) moves it above both calls. Moving that one instruction back in the generated assembly makes all 111 body words equal, so the remaining difference is scheduler behaviour across calls rather than source shape.
 - `MCPTRANS_UpdateStarStreaks` (0x01E6A1E0, 272 bytes) reaches the size with `ps2eeas` and 64 of 68 words; the 0.698 constant and the x component take each other's float registers. In the allocator both live three instructions with two references, and the constant wins the tie because it is created first.
@@ -6790,7 +7012,7 @@ These measurements compile one source in isolation and compare it with the retai
 
 ### USA BOOT `ddct` checked in a complete replay (11 December 2026)
 
-The retained [`ddct`](../../nonmatching/boot/ddct.c) source (0x01EB5A78,
+The retained [`ddct`](../../src/boot/ddct.c) (accepted 21 December 2026) source (0x01EB5A78,
 588 bytes including the return delay slot) compiles to the exact body with
 the rebuilt default GNU EE, `-O2 -G0` and the GNU assembler, with no
 per-source flag. The four-byte word that follows is zero alignment before
@@ -6815,21 +7037,29 @@ unpinned tools, one placement per masked body:
   retained attempt stored both volumes in a two-element array (57 of 61
   words). Two separate floats, addressed through two pointer locals, keep the
   first pointer in `$a0` and the retail schedule.
-- [`LEVEL_01.REL:0x038E78`](../../nonmatching/levels/LEVEL_01_038E78.c),
+- [`LEVEL_01.REL:0x038E78`](../../src/levels/01_pokitaru/LEVEL_01_038E78.c) (accepted 22 December 2026),
   480 bytes: under `sdk991111` every word after the prologue matches. The
   loop keeps the stride, the compared index and one high half in saved
   registers. That profile spaces the saves 16 bytes apart where retail uses
   doubleword slots, and the pinned profile, with the retail frame, hoists the
   other two high halves instead (18 of 118 words). This is a compiler-route
-  question, not a source shape.
-- [`LEVEL_01.REL:0x07A5C8`](../../nonmatching/levels/LEVEL_01_07A5C8.c),
+  question, not a source shape. Settled on 22 December 2026, and by the
+  source after all: with `gnu-ee-trial`, a slot pointer that advances with the
+  counter replaces the indexed access. Exact at eighteen USA placements.
+- [`LEVEL_01.REL:0x07A5C8`](../../src/levels/01_pokitaru/LEVEL_01_07A5C8.c) (accepted 22 December 2026),
   492 bytes, is a [blocker 09](matching-blockers.md#blocker-09) mixed-padding
   case: two nops before the inline square root and the first reciprocal, none
   before the second reciprocal. `gnu-ee-trial-divpad` with `r5900-mfc1`
-  reaches 96 of 125 words; the pinned route reaches 90 of 123.
-- [`LEVEL_01.REL:0x12BF28`](../../nonmatching/levels/LEVEL_01_12BF28.c),
+  reaches 96 of 125 words; the pinned route reaches 90 of 123. Settled on
+  22 December 2026 with `gnu-ee-trial`, `r5900-mfc1`,
+  `-mno-check-zero-division` and `-g`
+  ([debug line labels](#debug-line-labels-and-floating-point-padding-22-december-2026)).
+  Exact at twenty USA placements.
+- [`LEVEL_01.REL:0x12BF28`](../../src/levels/01_pokitaru/LEVEL_01_12BF28.c) (accepted 22 December 2026),
   464 bytes: 101 of 116 words; only the register assignment of the six-list
-  relocation loop differs.
+  relocation loop differs. Settled on 22 December 2026: the innermost loop
+  loads the list base into a typed item pointer, then adds the index. Exact
+  at twenty USA placements.
 - `LEVEL_01.REL:0x0782C8` is listed as a 100-byte function but is the tail of
   the jump-table body that starts at `0x0781D8`: it uses that body's copies
   of `$a0` and `$a3` without a frame. Treat the two inventory rows as one
@@ -6840,7 +7070,16 @@ unpinned tools, one placement per masked body:
   retried with new forms and did not improve. At `0x07C8C0`, assigning the
   0x100 base before the level test gives the retail instruction order but
   merges the base, the constant 13 and the result into one register
-  (67 of 74 words against 72).
+  (67 of 74 words against 72). Two of the three were settled on
+  22 December 2026.
+  [`LEVEL_01_1842C8`](../../src/levels/01_pokitaru/LEVEL_01_1842C8.c)
+  reads the owner pointer before the three clears and passes the table entry
+  to `func_183EC8`; it is exact at twelve USA placements.
+  [`LEVEL_01_07C8C0`](../../src/levels/01_pokitaru/LEVEL_01_07C8C0.c)
+  uses one variable for the converted product and then for the result of
+  `func_07C820`, and computes the scale factor in a `do { ... } while (0)`
+  macro; it is exact at fifteen.
+  `0x1394D0` stays open.
 
 ### USA FRONTEND switch bodies and their level copies (11 December 2026)
 
@@ -6877,21 +7116,29 @@ only bodies with no earlier recorded attempt; local unpinned tools:
   there (`LEVEL_18_168EA8`) is written with other data names than its
   LEVEL_17 control, and LEVEL_18 has no other accepted caller to serve as a
   call control. Reconciling the two callee sources would make it placeable.
+  Settled on 22 December 2026: the callee is now written in the same form as
+  its LEVEL_17 control, and the body is accepted in
+  [`LEVEL_18_167E90`](../../src/levels/18_multiplayer_03/LEVEL_18_167E90.c).
 - [`LEVEL_06.REL:0x17E108`](../../src/levels/06_challax/LEVEL_06_17E108.c),
   216 bytes, a single placement without calls, is exact under the pinned
   compiler once a dead entry is cleared and fails the call before a live
   one is stored.
-- [`LEVEL_17.REL:0x11C7D8`](../../nonmatching/levels/LEVEL_17_11C7D8.c),
+- [`LEVEL_17.REL:0x11C7D8`](../../src/levels/17_multiplayer_02/LEVEL_17_11C7D8.c) (accepted 22 December 2026),
   276 bytes: with `r5900-mfc1` (no nop after `mfc1`) and an unsigned loop
   index, 47 of 69 words; only the fade floor differs. Retail compares the
   decremented value with a zero kept in a register from before the loop.
   A conditional expression produces that register but then a conditional
-  move; plain and boolean forms test the sign directly.
-- [`LEVEL_17.REL:0x153070`](../../nonmatching/levels/LEVEL_17_153070.c),
+  move; plain and boolean forms test the sign directly. Settled on
+  22 December 2026 with `-fno-gcse`: an inline comparison receives pointers to
+  the value and to a local zero. Exact at five USA placements.
+- [`LEVEL_17.REL:0x153070`](../../src/levels/17_multiplayer_02/LEVEL_17_153070.c) (accepted 22 December 2026),
   400 bytes, reuses the key-search helper of the accepted `LEVEL_17_150C60`
   four times (14 of 100 words). Retail enters the publishing code straight
   from the first three loops and copies through a return register only in
-  the fourth; no helper form tried reproduces that mixture.
+  the fourth; no helper form tried reproduces that mixture. Settled on
+  22 December 2026: the inline search sets an entry pointer in each
+  iteration, each search has its own result local, and the eight result
+  globals are declared as one-element arrays.
 - Three short frontier rows are tails of the preceding function, not
   functions: `LEVEL_01.REL:0x0A79BC` (16 bytes), `LEVEL_01.REL:0x1847A8`
   (36 bytes) and `LEVEL_04.REL:0x1C621C` (36 bytes). Each continues its
@@ -6911,13 +7158,17 @@ only bodies with no earlier recorded attempt; local unpinned tools:
   376 bytes: control flow and calls match, but retail keeps three induction
   pointers to the same matrix block where ee-gcc combines them, so the frame
   and every saved register differ.
-- [`LEVEL_01.REL:0x108B78`](../../nonmatching/levels/LEVEL_01_108B78.c),
+- [`LEVEL_01.REL:0x108B78`](../../src/levels/01_pokitaru/LEVEL_01_108B78.c) (accepted 22 December 2026),
   440 bytes, is another [blocker 09](matching-blockers.md#blocker-09)
   mixed-padding case: two nops before the inline square root and the first
   reciprocal, none before the step division (84 of 110 words on
-  `gnu-ee-trial-divpad` with `r5900-mfc1`).
-- [`LEVEL_01.REL:0x1D7958`](../../nonmatching/levels/LEVEL_01_1D7958.c),
+  `gnu-ee-trial-divpad` with `r5900-mfc1`). Settled on 22 December 2026 with
+  `gnu-ee-trial`, `r5900-mfc1` and `-g`. Exact at sixteen USA placements.
+- [`LEVEL_01.REL:0x1D7958`](../../src/levels/01_pokitaru/LEVEL_01_1D7958.c) (accepted 22 December 2026),
   472 bytes, 16 of 118 words: the loop constants and store schedule differ.
+  Settled on 22 December 2026 with the pinned compiler and `r5900-mfc1`: the
+  limits are locals passed to an inline wrap helper that reads the stored
+  value back. Exact at thirteen USA placements.
 - `FRONTEND.REL:0x006748` is original assembly already classified in
   `config/handwritten_asm.tsv` (the level copy of `customGsSyncPath`, VU0
   macro instructions); `tools/level_call_frontier.py` marks such rows `asm`
@@ -6962,20 +7213,25 @@ measured the same day:
   The class callback table names the two bodies as the update and the level
   setup of `ShieldBubble`. Both, and their LEVEL_04 and LEVEL_08 copies,
   link exactly with the global declared as an array of `int`.
-- [`LEVEL_04.REL:0x07A640`](../../nonmatching/levels/LEVEL_04_07A640.c),
+- [`LEVEL_04.REL:0x07A640`](../../src/levels/04_metalis/LEVEL_04_07A640.c) (accepted 22 December 2026),
   348 bytes, is a [blocker 09](matching-blockers.md#blocker-09) case: one
   nop before the first division and two before the second; 57 of 87 words
   pinned, 59 on `gnu-ee-trial-divpad`. The same source is exact on the
   unaccepted load-feed and load-writeback padding trials, a regression
-  witness for qualifying such a rule.
+  witness for qualifying such a rule. Settled on 22 December 2026: the body is
+  accepted at thirteen USA placements on the `gnu-ee-trial-divpad-loadfeed`
+  route, which other accepted sources already select.
 - [`LEVEL_17.REL:0x151390`](../../src/levels/17_multiplayer_02/LEVEL_17_151390.c),
   412 bytes, was 81 of 103 words with the `ps2eeas` assembler: GCC moves the
   not-found return block next to the epilogue. Resolved on 12 December 2026,
   see below.
-- [`LEVEL_06.REL:0x02ED90`](../../nonmatching/levels/LEVEL_06_02ED90.c),
+- [`LEVEL_06.REL:0x02ED90`](../../src/levels/06_challax/LEVEL_06_02ED90.c) (accepted 22 December 2026),
   420 bytes, 41 of 105 words: retail keeps loads through the actor pointer
   after stores to stack vectors. Only `ps2eeas` expands the 32-bit mask as
-  retail does.
+  retail does. Settled on 22 December 2026 with `gnu-ee-trial-divpad`,
+  `ps2eeas` and `-malign-functions=2`: the position copy, the flat difference
+  and the normalization are inline helpers that take float pointers. Exact at
+  four USA placements.
 - [`LEVEL_15.REL:0x12FE08`](../../nonmatching/levels/LEVEL_15_12FE08.c),
   404 bytes, 25 of 101 words: the exit region of the forward walk sits at
   the 20-instruction copy limit of jump threading and is duplicated.
@@ -6993,24 +7249,37 @@ same day:
   `do { ... } while (0)` statement macro. Their LEVEL_17 to LEVEL_20 copies
   wait for data controls, and the LEVEL_20 callee source differs from its
   LEVEL_16 control.
-- [`LEVEL_01_12FE40`](../../nonmatching/levels/LEVEL_01_12FE40.c) retains
+- [`LEVEL_01_12FE40`](../../src/levels/01_pokitaru/LEVEL_01_12FE40.c) (accepted 22 December 2026) retains
   the scalar type established by `LEVEL_01_12F278`. A trial array declaration
-  matched the bytes but conflicts with that evidence.
+  matched the bytes but conflicts with that evidence. Settled on
+  22 December 2026: `D_00206F34` is declared as an array of one pointer. That
+  is the same four-byte object as the scalar in `LEVEL_01_12F278`, and it
+  keeps the load after the velocity stores. Exact at seventeen USA placements.
 - `LEVEL_16_0956D8`: a helper returning zero on both branches reproduced
   the bytes. This artificial control flow was removed from the contribution.
   Reopen when the original cell-type lookup is identified.
-- [`LEVEL_01_02CEF8`](../../nonmatching/levels/LEVEL_01_02CEF8.c), 130 of
+- [`LEVEL_01_02CEF8`](../../src/levels/01_pokitaru/LEVEL_01_02CEF8.c) (accepted 22 December 2026), 130 of
   141 words with the 16-float copy helper of `LEVEL_01_01A398`: one row load
-  is scheduled above two stores.
-- [`LEVEL_01_11D330`](../../nonmatching/levels/LEVEL_01_11D330.c) (40 of
-  128) and [`LEVEL_01_1CEC70`](../../nonmatching/levels/LEVEL_01_1CEC70.c)
+  is scheduled above two stores. The read-only row table settles it
+  ([sound test](#usa-sound-test-and-bounded-scan-source-checks-14-december-2026)).
+- [`LEVEL_01_11D330`](../../src/levels/shared/LEVEL_01_11D330.c) (accepted 22 December 2026) (40 of
+  128) and [`LEVEL_01_1CEC70`](../../src/levels/01_pokitaru/LEVEL_01_1CEC70.c) (accepted 22 December 2026)
   (31 of 120) differ in register allocation;
-  [`LEVEL_01_0A7058`](../../nonmatching/levels/LEVEL_01_0A7058.c) (18 of
-  126) is in the loop-invariant family of `LEVEL_01_0A76A0`.
-- [`LEVEL_01_1A51B8`](../../nonmatching/levels/LEVEL_01_1A51B8.c),
-  [`LEVEL_01_11F078`](../../nonmatching/levels/LEVEL_01_11F078.c) and
-  [`LEVEL_01_123560`](../../nonmatching/levels/LEVEL_01_123560.c) are
-  [blocker 09](matching-blockers.md#blocker-09) mixed-padding cases.
+  [`LEVEL_01_0A7058`](../../src/levels/01_pokitaru/LEVEL_01_0A7058.c) (accepted 22 December 2026) (18 of
+  126) is in the loop-invariant family of `LEVEL_01_0A76A0`. All three were
+  settled on 22 December 2026. The first, at twenty USA placements, computes
+  the last absolute value of its clamp into a local before the sum, and the
+  returned distance before the output point. The second, at sixteen, writes
+  the landing step as an inline helper returned from both arms. The third, at
+  fifteen, moves the cell read, the bit write and the wait test into inline
+  helpers. `LEVEL_01_0A76A0` itself stays open.
+- [`LEVEL_01_1A51B8`](../../src/levels/shared/LEVEL_01_1A51B8.c) (accepted 22 December 2026),
+  [`LEVEL_01_11F078`](../../src/levels/shared/LEVEL_01_11F078.c) (accepted 22 December 2026) and
+  [`LEVEL_01_123560`](../../src/levels/shared/LEVEL_01_123560.c) (accepted 22 December 2026) are
+  [blocker 09](matching-blockers.md#blocker-09) mixed-padding cases. Settled
+  on 22 December 2026: the first two with `gnu-ee-trial` and `-g`, at twelve
+  and twenty USA placements, and the third with the accepted
+  `gnu-ee-trial-divpad-division-only` route, at twenty.
 
 Placement follow-up on the same day: the 13 other USA copies of
 `LEVEL_01_15F9B0` are placed. The body addresses `D_00393C08` both at its
@@ -7038,23 +7307,27 @@ Two of these bodies were retried on 12 December 2026:
   pointer (130), the rows as a two-dimensional array (130), the menu through
   a local pointer (130), the angle update between the `m[12]` and `m[13]`
   stores (117) or after `m[14]` (15), the matrix copy after the first call
-  (40), a local set pointer (31), and `m[14]` stored first (55).
+  (40), a local set pointer (31), and `m[14]` stored first (55). The read-only
+  row table of 14 December 2026 settles it; the body is accepted since
+  22 December 2026.
 - `-fexceptions` alone does not resolve `LEVEL_01_02CEF8` (130 of 141),
   `LEVEL_01_1CEC70`, `LEVEL_01_0A7058`, `LEVEL_15_12FE08`,
-  `LEVEL_06_02ED90`, `LEVEL_17_153070` or `LEVEL_17_11C7D8`.
+  `LEVEL_06_02ED90`, `LEVEL_17_153070` or `LEVEL_17_11C7D8`. All of them
+  except `LEVEL_15_12FE08` are accepted since 22 December 2026 with the source
+  forms described above.
 
 Fifteen retained USA boot bodies became exact, or were found exact, on the same day. They stay in
 `nonmatching/boot/` as local witnesses until the pinned boot gate and the
 [promotion review](../gates/boot-promotion.md):
 
-- [`MCPTRANS_SHRINK_Render`](../../nonmatching/boot/MCPTRANS_SHRINK_Render__Fv.c)
+- [`MCPTRANS_SHRINK_Render`](../../src/boot/MCPTRANS_SHRINK_Render__Fv.c) (accepted 21 December 2026)
   (1336 bytes) and
-  [`MCPTRANS_DREAM_Render`](../../nonmatching/boot/MCPTRANS_DREAM_Render__Fv.c)
+  [`MCPTRANS_DREAM_Render`](../../src/boot/MCPTRANS_DREAM_Render__Fv.c) (accepted 21 December 2026)
   (1332 bytes), `gnu-ee-trial`: four stores were rotated. Writing the whole
   direction matrix, one light at a time, before the whole colour matrix
   gives the retail order. 15,000 one- and two-line moves of the interleaved
   form stop two words short.
-- [`radcos_no_clamp`](../../nonmatching/boot/radcos_no_clamp.c) (1012
+- [`radcos_no_clamp`](../../src/boot/radcos_no_clamp.c) (accepted 21 December 2026) (1012
   bytes), default route: the former attempt passed the wrong argument to the
   sine between pi/2 and 3pi/4. It is `angle - pi/2`; the value it used is
   only computed in an annulled branch delay slot. One variable per sine
@@ -7063,13 +7336,13 @@ Fifteen retained USA boot bodies became exact, or were found exact, on the same 
   type for the alpha-test parameters or with inline wrappers, nor for
   `MCPTRANS_UpdateStarStreaks` (63 of 67) with 432 orders and spellings of
   the position copy and its two comparisons.
-- [`MCP_LoadLevelModule`](../../nonmatching/boot/MCP_LoadLevelModule__Fi.c)
+- [`MCP_LoadLevelModule`](../../src/boot/MCP_LoadLevelModule__Fi.c) (accepted 21 December 2026)
   (156 bytes), default route: one combined failure test instead of an early
   return and a returned comparison.
-- [`rac5_setup_projection_1E89630`](../../nonmatching/boot/rac5_setup_projection_1E89630.c)
+- [`rac5_setup_projection_1E89630`](../../src/boot/rac5_setup_projection_1E89630.c) (accepted 21 December 2026)
   (168 bytes), `gnu-ee-trial-divpad`: the attempt swapped the last two call
   arguments.
-- [`init_mix_info`](../../nonmatching/boot/init_mix_info.c) goes from 55 to
+- [`init_mix_info`](../../src/boot/init_mix_info.c) (accepted 21 December 2026) goes from 55 to
   64 of 66 words with `-mno-check-zero-division`, once the even fraction is
   computed before the flags and the sample size is shifted.
 - Unchanged: `BinkAudioDecompress` (69 of 80) over 2,160 declaration,
@@ -7078,25 +7351,25 @@ Fifteen retained USA boot bodies became exact, or were found exact, on the same 
   180 before pi; the pad setup at 01EA38A8 (56 of 61) over 144 orders.
 - A replay of every retained boot source with each accepted compiler and
   per-file option found six more exact bodies. Only an option was missing
-  for [`DRAW_PostInit`](../../nonmatching/boot/DRAW_PostInit__Fv.c) (480
+  for [`DRAW_PostInit`](../../src/boot/DRAW_PostInit__Fv.c) (accepted 21 December 2026) (480
   bytes, `-fno-builtin`) and
-  [`func_01EB9E70`](../../nonmatching/boot/func_01EB9E70.c) (232 bytes,
+  [`func_01EB9E70`](../../src/boot/func_01EB9E70.c) (accepted 21 December 2026) (232 bytes,
   `-fexceptions`). Four had no recorded result:
-  [`__frame_state_for`](../../nonmatching/boot/__frame_state_for.c) (472),
-  [`sceMcSync`](../../nonmatching/boot/sceMcSync.c) (196) and
-  [`scePadGetState`](../../nonmatching/boot/scePadGetState.c) (120) with
+  [`__frame_state_for`](../../src/boot/__frame_state_for.c) (accepted 21 December 2026) (472),
+  [`sceMcSync`](../../src/boot/sceMcSync.c) (accepted 21 December 2026) (196) and
+  [`scePadGetState`](../../src/boot/scePadGetState.c) (accepted 21 December 2026) (120) with
   `sdk991111`, and
-  [`higIoOpenInternal`](../../nonmatching/boot/higIoOpenInternal__FPCciUib.c)
+  [`higIoOpenInternal`](../../src/boot/higIoOpenInternal__FPCciUib.c) (accepted 21 December 2026)
   (180) on the default route.
-- [`func_01E66D50`](../../nonmatching/boot/func_01E66D50.c) (548 bytes) is
+- [`func_01E66D50`](../../src/boot/func_01E66D50.c) (accepted 21 December 2026) (548 bytes) is
   byte-exact on the default route only when `g_FadeLevel` is read as an
   array element; as a scalar it is 128 of 137 words. Accepted
   `func_01E66B28` declares that address as a scalar `int`, so the form is
   retained and not proposed for promotion.
-- [`func_1E8FD40`](../../nonmatching/boot/func_1E8FD40.c) goes from 22 to 28
+- [`func_1E8FD40`](../../src/boot/func_1E8FD40.c) (accepted 21 December 2026) goes from 22 to 28
   of 30 words with the list links in their retail order. No gain for
   `func_01EBEC30` (12 of 13) or `func_01ED2220` (12 of 14).
-- [`JigglePube`](../../nonmatching/boot/JigglePube__FP4PUBE.c) (636 bytes)
+- [`JigglePube`](../../src/boot/JigglePube__FP4PUBE.c) (accepted 21 December 2026) (636 bytes)
   is exact on `gnu-ee-trial` with `-mno-check-zero-division` and `ps2eeas`
   or `r5900-mfc1`. Each loop declares its own counter and jitter values;
   shared across the two loops they swap registers. Try this scoping first
@@ -7111,13 +7384,13 @@ Fifteen retained USA boot bodies became exact, or were found exact, on the same 
   program never sets the two request flags and no USA module names the
   structure, so the other writer that would justify the qualifier is not
   identified. The retained source keeps the unqualified access without that qualifier.
-- [`SpiralSphere_Start`](../../nonmatching/boot/SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i.c)
+- [`SpiralSphere_Start`](../../src/boot/SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i.c) (accepted 21 December 2026)
   (364 bytes) is exact on `gnu-ee-trial-divpad` with `ps2eeas`. Neither
   change is enough alone: the compiler supplies the division padding and the
   assembler omits the hazard padding before a label. Try this pair whenever
   a floating-point body differs only in padding.
-- [`func_01ECAC90`](../../nonmatching/boot/func_01ECAC90.c) and its twin
-  [`func_01ECC060`](../../nonmatching/boot/func_01ECC060.c) (264 bytes each)
+- [`func_01ECAC90`](../../src/boot/func_01ECAC90.c) (accepted 21 December 2026) and its twin
+  [`func_01ECC060`](../../src/boot/func_01ECC060.c) (accepted 21 December 2026) (264 bytes each)
   are exact on `sdk991111sq` with `-fno-gcse`.
 - `ps2eeas` was then tried on every retained boot attempt with five compiler
   profiles and five options. It found no other new exact body.

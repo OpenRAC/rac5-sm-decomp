@@ -164,9 +164,11 @@ The boot's other GCC runtime functions are C written from the retail code: `dpad
 `cp/tinfo2.cc`. Compared on 14 November 2026 with the GCC text above and with the
 `frame.c` and `cp/` sources of the public `gnu-ee-binutils-gcc-1.1` archive, they
 reuse none of it beyond single assignment statements, so they carry no upstream
-notice.
+notice. The boot runtime sources that do adapt upstream text are listed with their
+notices in the table of ported sources below.
 
-The USA frontend `FRONTEND_0269E8.c` adapts the dynamic-cast walk from
+The USA frontend `FRONTEND_0269E8.c` and its LEVEL_21 copy
+`LEVEL_21_142B30.c` adapt the dynamic-cast walk from
 [`gcc/cp/tinfo.cc` in public GCC 2.95.3](https://github.com/gcc-mirror/gcc/blob/7f236610e99c7a11fb18f056b6446b3c7c40979c/gcc/cp/tinfo.cc).
 It expresses the class and virtual-call layout of this version in C and retains
 the original copyright, GPLv2-or-later notice, and linking exception.
@@ -192,7 +194,12 @@ the source:
 | RAC5 source | Ported from | Upstream text and notice |
 | --- | --- | --- |
 | `src/levels/frontend/__throw_FRONTEND.c`, `src/levels/frontend/__rethrow.c`, `src/levels/frontend/FRONTEND_024A70.c`, `src/levels/shared/FRONTEND_0248D0.c` | OpenRAC/rac2-decomp `src/core/00120F00-unwind.c`, `001210E0-unwind.c`, `00120390.c`, `00120A30.c` | GCC `libgcc2.c` (`L_eh`), GNU GPL version 2 or later with the libgcc linking exception |
-| `nonmatching/boot/func_1E97760.c`, `func_1E977E8.c`, `func_1E97868.c`, `func_1E97900.c` | This project's accepted GNU exception-runtime level reconstructions, derived from the public GCC `libgcc2.c` (`L_eh`) identified above | GNU GPL version 2 or later with the libgcc linking exception. Boot call targets replace the level bindings; the retained next-frame candidate uses an ordinary 64-bit read, without the rejected volatile qualifier. |
+| `src/boot/func_1E97760.c`, `src/boot/func_1E977E8.c`, `src/boot/func_1E97868.c`, `src/boot/func_1E97900.c` | This project's accepted GNU exception-runtime level reconstructions, derived from the public GCC `libgcc2.c` (`L_eh`) identified above | GNU GPL version 2 or later with the libgcc linking exception. Boot call targets replace the level bindings; the next-frame routine uses an ordinary 64-bit read, without the rejected volatile qualifier. |
+| `src/boot/func_1E97540.c`, `src/boot/func_1E97618.c` | OpenRAC/rac2-decomp `src/core/00120810.c`, `001208E8.c`, checked against the public GCC 2.95.3 `gcc/libgcc2.c` | GCC `libgcc2.c` (`L_eh`), GNU GPL version 2 or later with the libgcc linking exception |
+| `src/boot/func_01E987E8.c`, `src/boot/func_01E988E8.c`, `src/boot/func_01E98B50.c`, `src/boot/func_01E98C20.c`, `src/boot/func_01E99560.c`, `src/boot/__frame_state_for.c` | The public GCC 2.95.3 [`gcc/frame.c`](https://github.com/gcc-mirror/gcc/blob/7f236610e99c7a11fb18f056b6446b3c7c40979c/gcc/frame.c); `func_01E988E8.c` follows the frontend copy listed below | GCC `frame.c`, GNU GPL version 2 or later with the libgcc linking exception. Each file keeps the notice and names the routine it adapts. |
+| `src/boot/func_01E98D60.c` | this project's `src/levels/frontend/FRONTEND_025ED0.c`, itself ported from OpenRAC/rac2-decomp `src/core/001232F0.c` | GCC `frame.c` (`find_fde`), GNU GPL version 2 or later with the libgcc linking exception |
+| `src/boot/func_01E98E48.c` | this project's `src/levels/frontend/FRONTEND_025FB8.c`, itself ported from OpenRAC/rac2-decomp `src/core/00123C28-rc2.c` | MIT License, Copyright (c) 2026 RC2 decomp contributions |
+| `src/boot/func_01E961C0.c` | this project's `src/levels/frontend/FRONTEND_0235C8.c`; it follows `_fpadd_parts` of the public GCC 2.95.3 `gcc/config/fp-bit.c` | GCC `fp-bit.c`, GNU GPL version 2 or later with the file's linking permissions and exception |
 | `src/levels/frontend/FRONTEND_025958.c`, `src/levels/shared/FRONTEND_025A58.c`, `src/levels/frontend/FRONTEND_025ED0.c`, `src/levels/shared/FRONTEND_0266D0.c` | OpenRAC/rac2-decomp `src/core/001235C8.c`, `001236C8.c` (as carried by OpenRAC/rac3-decomp), `001232F0.c`, `001242A0.c` | GCC `frame.c`, GNU GPL version 2 or later with the libgcc linking exception |
 | `src/levels/shared/LEVEL_01_1ECBD0.c` | this project's `src/levels/frontend/FRONTEND_025958.c`, itself ported from OpenRAC/rac2-decomp `src/core/001235C8.c` | GCC `frame.c` `fde_merge`; GNU GPL version 2 or later with the libgcc linking exception. The corresponding public GCC 2.95.3 notice and immutable source link are retained in the placement source. |
 | `src/levels/shared/FRONTEND_023528.c`, `src/levels/frontend/__muldi3_FRONTEND.c`, `src/levels/shared/__muldi3_shared.c` | this project's `src/boot/__unpack_d.c` and `src/boot/__muldi3.c` | GCC `fp-bit.c` and `libgcc2.c`, as in the sections above |

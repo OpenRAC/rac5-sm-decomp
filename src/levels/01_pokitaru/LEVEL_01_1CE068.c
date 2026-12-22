@@ -1,3 +1,24 @@
+/* RAC5 role
+ * Symbol: func_1CE068
+ * Name: UpdateSurfaceMovement
+ * Kind: descriptive
+ * Subsystem: Surface movement
+ * Confidence: medium
+ * Behavior: Runs one frame of movement. Changes the states 3, 6 and 5 to 2,
+ *   0 and 1, eases the speed toward its configured value with a limited
+ *   spring, and builds the displacement from the heading and the speed, with a
+ *   vertical part that falls over time in states 2 and 4. Then sweeps the
+ *   object, steers it along an obstacle and applies the move. Returns 1 when
+ *   the last call returns 0, otherwise 0 or 2.
+ * Evidence: func_1CE388 sweeps a sphere against the level, func_1CE5F0
+ *   steers the heading and func_1CF650 moves the object by state; func_125BA0
+ *   turns the stored heading into a vector. The frame time D_001EF29C is
+ *   scaled by 59.9988, so the spring runs at most two steps at a frame rate of
+ *   60. The exact meaning of the results 0 and 2 is not established.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x1CE068; 12 complete USA placements
+ *   share this behavior
+ */
+
 /* LEVEL_01:0x1CE068 -- steps a spring-damped bobbing object and resolves its movement. */
 typedef struct { float f0, f1, f2; float pad[3]; float f18; } Cfg;
 typedef struct {
@@ -14,7 +35,7 @@ extern void func_125BA0(float *, Obj *, void *);
 extern int func_1CE388(Obj *, float *, float *, float *, int, Cfg *, int);
 extern int func_1CE5F0(Obj *, int, int, Cfg *, int, float *, float *);
 extern int func_1CEE50(Obj *, int, float *, Cfg *);
-extern int func_1CF650(Obj *);
+extern int func_1CF650(Obj *, int, float *, Cfg *, int);
 
 static inline void spring(float *pos, float *vel, float target, float k, float damp, float limit, int steps)
 {
@@ -77,6 +98,6 @@ int func_1CE068(Obj *o, int p1, int p2, Cfg *cfg, int p4)
             }
         }
     }
-    r = ((int (*)(Obj *, int, float *, Cfg *, int))func_1CF650)(o, p1, dir, cfg, p4);
+    r = func_1CF650(o, p1, dir, cfg, p4);
     return r ? res : 1;
 }

@@ -88,10 +88,17 @@ caller bytes. Sources without a qualified row keep strict symbol resolution.
   `--extra-cc1 gnu-ee-trial-divpad=PATH`),
   `gnu-ee-trial-divpad-blockmove` (an opt-in, SHA-pinned copy of that profile
   with the 32-byte block-move loop count corrected, passed as
-  `--extra-cc1 gnu-ee-trial-divpad-blockmove=PATH`), or one of the two Sony EE-GCC
-  builds the boot campaign already pins, `sdk991111` and `sdk991111sync`
+  `--extra-cc1 gnu-ee-trial-divpad-blockmove=PATH`), `prodg2953` (the unmodified
+  ProDG 3.01 `cc1.exe`, passed as `--extra-cc1 prodg2953=PATH`), or one of the two
+  Sony EE-GCC builds the boot profile already pins, `sdk991111` and `sdk991111sync`
   (`--extra-cc1 sdk991111=PATH`, `--extra-cc1 sdk991111sync=PATH`). `as` is
   the pinned GNU `gnu-ee-trial-20261015` assembler for every row.
+- The compiler options of a source are in `cflags.txt`, not in these tables.
+  Besides code generation options such as `-fno-gcse`, `-fexceptions` and
+  `-mno-check-zero-division`, the file uses `-g` (debug line labels, which set the
+  padding before `div.s` and `sqrt.s`), `-fopt-stack` (the stack frame of the
+  `prodg2953` level sources) and, for the boot, `-fsjlj-exceptions` (no frame table
+  in the object).
 - An external name must be a module import, a module export, or a name that
   carries its address (`func_<addr>` / `D_<addr>`). The gate deliberately does
   not resolve a name from the retail bytes it is proving; a source that needs

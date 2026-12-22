@@ -1,12 +1,29 @@
+/* RAC5 role
+ * Symbol: f
+ * Name: AccumulateHomingStepAsPoint
+ * Kind: descriptive
+ * Subsystem: Moby / Movement
+ * Confidence: high
+ * Behavior: Passes its four arguments to func_083C10, which adds a movement
+ *   step to the output vector, then sets the fourth float of that vector to 1.
+ * Evidence: The first two arguments are the object and the output vector of
+ *   func_083C10 and the last two are its follow and drift switches. The stored
+ *   value at +0x0C completes a position with w equal to 1. No direct caller is
+ *   matched yet.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x083BE0; 17 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_04.REL:0x083BE0 */
 typedef struct {
     char pad[0xC];
     float v;
 } Obj;
 
-extern void func_083C10(void);
+extern void func_083C10(Obj *, Obj *, int follow, int drift);
 
-void f(Obj *a0, Obj *a1)
+void f(Obj *a0, Obj *a1, int follow, int drift)
 {
-    func_083C10();
+    func_083C10(a0, a1, follow, drift);
     a1->v = 1.0f;
 }

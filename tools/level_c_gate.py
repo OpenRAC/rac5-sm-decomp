@@ -144,6 +144,15 @@ def compile_sources(profile: dict, sources: list[dict], cpp: Path, cc1: Path,
         shutil.copyfile(obj, OUTPUT / obj.name)
 
 
+def without_build_directory(assembly: bytes) -> bytes:
+    """Drop the build directory that ``cc1 -g`` records, so an object has one hash on every host.
+
+    The debug line labels stay: the assembler counts from them when it pads
+    ``div.s`` and ``sqrt.s``. The removed directive emits no code.
+    """
+    return re.sub(rb'(?m)^\t?\.stabs "/[^"\n]*/",100,0,0,\$Ltext0\n', b"", assembly, count=1)
+
+
 def linked_body(row: dict, linker: Path) -> bytes:
     stem = Path(row["source"]).stem
     symbols = row.get("linker_symbols", {})
@@ -622,6 +631,9 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         run([str(cc1.resolve()), *flags, *entry.flags,
              f"{stem}.i", "-o", f"{stem}.s"],
             work, work / f"{stem}.cc1.log")
+        if "-g" in entry.flags:
+            assembly = work / f"{stem}.s"
+            assembly.write_bytes(without_build_directory(assembly.read_bytes()))
         run([str(assembler.resolve()), *as_flags,
              "-o", f"{stem}.o", f"{stem}.s"],
             work, work / f"{stem}.as.log")

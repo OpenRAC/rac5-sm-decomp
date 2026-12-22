@@ -324,9 +324,6 @@ src/boot/_sceCd_ncmd_prechk.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/_sceCd_scmd_prechk.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/scePadSetActAlign.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/MCPTRANS_Fade_Init__Fv.c    gnu-ee-trial -O2 -G0
-nonmatching/boot/__frame_state_for.c    sdk991111 -O2 -G0
-nonmatching/boot/scePadGetState.c    sdk991111 -O2 -G0
-nonmatching/boot/sceMcSync.c    sdk991111 -O2 -G0
 src/boot/powf.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/scalbn.c    sdk991111 as=ee-sdk -O2 -G0
 src/boot/scePadEnd.c    sdk991111 -O2 -G0
@@ -1707,8 +1704,6 @@ src/boot/SND_FadeAllATRAC__Fff.c    gnu-ee-trial -O2 -G0
 src/boot/SND_PlayATRAC__FPCcPifb.c    gnu-ee-trial -O2 -G0
 src/boot/SND_PlayPositionalSound__FP14SND_PositionalUi.c    gnu-ee-trial -O2 -G0
 src/boot/SND_Play__FP9GDE_SoundffPP14SND_PositionalUi.c    gnu-ee-trial -O2 -G0
-nonmatching/boot/RIBBON_ClearInactiveJoints__FP20PAR_ParticleIteratorPC9PAR_Groupii.c  -mno-check-zero-division
-nonmatching/boot/CAMERA_Reset__Fv.c  gnu-ee-trial-divpad -O2 -G0
 src/boot/FOG_Update__FUi.c  gnu-ee-trial-divpad -O2 -G0
 src/boot/Ortho__Q34scee3Psp3Gumffffff.c  gnu-ee-trial-divpad -O2 -G0
 src/boot/Perspective__Q34scee3Psp3Gumffff.c  gnu-ee-trial-divpad -O2 -G0
@@ -1719,7 +1714,6 @@ src/boot/func_1E92B40.c  gnu-ee-trial-divpad -O2 -G0
 src/boot/GLOBALWAD_CopyAndFix__FP15WAD_FILE_HEADERRP15WAD_FILE_HEADERPvUiRUi.c  gnu-ee-trial-divpad-blockmove -O2 -G0
 src/boot/SND_Init__Fv.c  gnu-ee-trial-divpad-blockmove -O2 -G0
 nonmatching/boot/HIT_fread__FPvUiUiPi.c  -mno-check-zero-division
-nonmatching/boot/Spiral_EmitJoint__FP12Spiral_GroupPC12Spiral_Pointb.c  gnu-ee-trial -O2 -G0
 src/boot/MCPTRANS_FALL_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
 src/boot/MCPTRANS_DREAM_SpeckEmitterUpdate__Fv.c  gnu-ee-trial -O2 -G0
 src/levels/shared/MATERIAL_RegisterForUpdate__FP12Material_PS2.c  as=ps2eeas
@@ -1905,6 +1899,67 @@ src/boot/SND_MCPShutdown__Fv.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
 src/boot/SND_LevelShutdown__Fv.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
 src/boot/SND_MCPUpdate__FPC7MATRIX4T0.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
 src/boot/SND_LevelUpdate__FPC7MATRIX4T0.c    gnu-ee-trial-debug-break as=ps2eeas -O2 -G0
+src/boot/func_01E678A0.c    as=ps2eeas
+src/boot/func_01E67D40.c    as=ps2eeas
+src/boot/CAMERA_Reset__Fv.c    gnu-ee-trial-divpad -O2 -G0
+src/boot/MCPTRANS_SHRINK_Render__Fv.c    gnu-ee-trial -O2 -G0
+src/boot/MCPTRANS_DREAM_Render__Fv.c    gnu-ee-trial -O2 -G0
+src/boot/func_01E6E2E0.c    gnu-ee-trial -O2 -G0
+src/boot/func_01E70280.c    gnu-ee-trial -O2 -G0
+src/boot/func_01E720D0.c    gnu-ee-trial -O2 -G0
+src/boot/RIBBON_ClearInactiveJoints__FP20PAR_ParticleIteratorPC9PAR_Groupii.c    -mno-check-zero-division
+src/boot/Spiral_EmitJoint__FP12Spiral_GroupPC12Spiral_Pointb.c    gnu-ee-trial -O2 -G0
+src/boot/DRAW_PostInit__Fv.c    -fno-builtin
+src/boot/func_01E7B8A8.c    -mno-check-zero-division
+src/boot/JigglePube__FP4PUBE.c    gnu-ee-trial as=ps2eeas -O2 -G0 -mno-check-zero-division
+src/boot/sceKernelGetSystemTimeWide__Fv.c    as=ps2eeas
+src/boot/func_01E895A8.c    gnu-ee-trial-divpad -O2 -G0
+src/boot/rac5_setup_projection_1E89630.c    gnu-ee-trial-divpad -O2 -G0
+src/boot/func_1E92F40.c    gnu-ee-trial-divpad -O2 -G0
+src/boot/func_01E961C0.c    sdk991111 as=ee-sdk -O2 -G0
+src/boot/func_1E97618.c    sdk991111 -O2 -G0
+src/boot/func_1E977E8.c    sdk991111 -O2 -G0
+src/boot/func_1E97868.c    sdk991111 -O2 -G0
+src/boot/func_1E97900.c    sdk991111 -O2 -G0
+src/boot/func_01E987E8.c    sdk991111 -O2 -G0
+src/boot/func_01E988E8.c    sdk991111 -O2 -G0
+src/boot/func_01E98B50.c    sdk991111 -O2 -G0
+src/boot/func_01E98C20.c    sdk991111 -O2 -G0
+src/boot/func_01E98D60.c    sdk991111 -O2 -G0
+src/boot/func_01E98E48.c    sdk991111 -O2 -G0
+src/boot/__frame_state_for.c    sdk991111 -O2 -G0
+src/boot/func_01E99560.c    sdk991111 -O2 -G0
+src/boot/WaitDma.c    sdk991111 -O2 -G0
+src/boot/scePadGetState.c    sdk991111 -O2 -G0
+src/boot/func_01EA43A0.c    sdk991111 -O2 -G0
+src/boot/init_mix_info.c    -mno-check-zero-division
+src/boot/ps2fioOpenPartition.c    prodg2953 -O2 -G0
+src/boot/ps2fioVerifyDir.c    prodg2953 -O2 -G0
+src/boot/func_01EBED98.c    sdk991111sq -O2 -G0
+src/boot/func_01EC1188.c    prodg2953 as=span5 -O2 -G0
+src/boot/func_01EC1488.c    prodg2953 -O2 -G0
+src/boot/func_01EC2800.c    sdk991111 -O2 -G0
+src/boot/sceCdTrayReq.c    sdk991111 -O2 -G0
+src/boot/sceMcSync.c    sdk991111 -O2 -G0
+src/boot/func_01ECAC90.c    sdk991111sq -O2 -G0 -fno-gcse
+src/boot/func_01ECC060.c    sdk991111sq -O2 -G0 -fno-gcse
+src/boot/sceFsInit.c    sdk991111 -O2 -G0
+src/boot/H_check.c    sdk991111 -O2 -G0
+src/boot/sceDclose.c    sdk991111 -O2 -G0
+src/boot/InitTLBFunctions.c    sdk991111 -O2 -G0
+# -fexceptions keeps the block layout of these four bodies, as in the level
+# sources that use it. In the boot it would also emit a frame table in .data,
+# while the boot link takes all data from the retail file; -fsjlj-exceptions
+# selects the other handler model, which leaves the table out and gives the
+# same code.
+src/boot/func_1E97760.c    sdk991111 -O2 -G0 -fexceptions -fsjlj-exceptions
+src/boot/__cp_pop_exception.c    sdk991111 -O2 -G0 -fexceptions -fsjlj-exceptions
+src/boot/func_01EB9E70.c    -fexceptions -fsjlj-exceptions
+src/boot/asyncCmdSync.c    sdk991111sq -O2 -G0 -fexceptions -fsjlj-exceptions
+# These two bodies need the division padding of this compiler and Ps2EeAs,
+# which adds no hazard padding before a label; neither tool is enough alone.
+src/boot/MCPTRANS_UpdateCamera__Ff.c    gnu-ee-trial-divpad as=ps2eeas -O2 -G0
+src/boot/SpiralSphere_Start__FP12Spiral_GroupPC4VEC3T1UifT1i.c    gnu-ee-trial-divpad as=ps2eeas -O2 -G0
 src/levels/10_quodrona/LEVEL_10_1A6C30.c    -fstrict-aliasing
 src/levels/02_ryllus/LEVEL_02_1654C0.c    -fno-expensive-optimizations
 src/levels/07_dreamtime/LEVEL_07_15A788.c    -fno-expensive-optimizations
@@ -2395,3 +2450,640 @@ src/levels/23_skyboard_challax/LEVEL_23_15C890.c  -fno-schedule-insns
 src/levels/24_treehouse/LEVEL_24_091060.c  -mno-check-zero-division
 src/levels/24_treehouse/LEVEL_24_0CB178.c  -fexceptions
 src/levels/24_treehouse/LEVEL_24_154D08.c  -fno-schedule-insns
+src/levels/frontend/FRONTEND_013C10.c  -fexceptions
+src/levels/01_pokitaru/LEVEL_01_008330.c  -g
+src/levels/shared/LEVEL_01_00B440.c  -fno-gcse -g
+src/levels/01_pokitaru/LEVEL_01_0127B0.c  -g
+src/levels/01_pokitaru/LEVEL_01_024798.c  -fno-gcse
+src/levels/01_pokitaru/LEVEL_01_024920.c  -g
+src/levels/01_pokitaru/LEVEL_01_030B38.c  -malign-functions=2
+src/levels/01_pokitaru/LEVEL_01_031028.c  -g
+src/levels/01_pokitaru/LEVEL_01_031320.c  -fopt-stack -g
+src/levels/01_pokitaru/LEVEL_01_0315C0.c  -g
+src/levels/01_pokitaru/LEVEL_01_048F68.c  -fopt-stack -g
+src/levels/01_pokitaru/LEVEL_01_04B390.c  -fno-gcse
+src/levels/01_pokitaru/LEVEL_01_057100.c  -fopt-stack
+src/levels/01_pokitaru/LEVEL_01_06CEE8.c  -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_07A5C8.c  -g -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_07C8C0.c  -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_07ED68.c  -freduce-all-givs
+src/levels/01_pokitaru/LEVEL_01_08BEF0.c  -fopt-stack
+src/levels/01_pokitaru/ENGINE/par/LEVEL_01_096988.c  -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_0982A0.c  -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_099810.c  -fopt-stack
+src/levels/01_pokitaru/LEVEL_01_09FC18.c  -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_0B3750.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_0B39F8.c  -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_0C87B0.c  -fexceptions
+src/levels/01_pokitaru/LEVEL_01_0C8C28.c  -fexceptions
+src/levels/01_pokitaru/LEVEL_01_108B78.c  -g
+src/levels/shared/LEVEL_01_11D150.c  -fno-gcse
+src/levels/shared/LEVEL_01_11F078.c  -g
+src/levels/shared/LEVEL_01_121A28.c  -g
+src/levels/shared/LEVEL_01_12B9A0.c  -fexceptions
+src/levels/shared/LEVEL_01_13F898.c  -g
+src/levels/01_pokitaru/LEVEL_01_1481A0.c  -fno-gcse
+src/levels/01_pokitaru/LEVEL_01_151EC8.c  -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_1571F0.c  -fopt-stack -g
+src/levels/01_pokitaru/LEVEL_01_158338.c  -mno-check-zero-division
+src/levels/shared/LEVEL_01_176488.c  -fno-force-mem
+src/levels/01_pokitaru/LEVEL_01_1772D0.c  -g
+src/levels/01_pokitaru/LEVEL_01_19FBC8.c  -fopt-stack -g
+src/levels/shared/LEVEL_01_1A51B8.c  -g
+src/levels/01_pokitaru/LEVEL_01_1B03E0.c  -fno-gcse
+src/levels/01_pokitaru/LEVEL_01_1C2358.c  -fno-schedule-insns -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_1CF728.c  -fopt-stack -g
+src/levels/01_pokitaru/LEVEL_01_1CFC20.c  -g
+src/levels/01_pokitaru/LEVEL_01_1D10D0.c  -mno-check-zero-division
+src/levels/shared/LEVEL_01_1E5170.c  -g
+src/levels/02_ryllus/LEVEL_02_008330.c  -g
+src/levels/02_ryllus/LEVEL_02_012798.c  -g
+src/levels/02_ryllus/LEVEL_02_0250F8.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_025280.c  -g
+src/levels/02_ryllus/LEVEL_02_031758.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_0319E0.c  -g
+src/levels/02_ryllus/LEVEL_02_031CC0.c  -fopt-stack -g
+src/levels/02_ryllus/LEVEL_02_031F60.c  -g
+src/levels/02_ryllus/LEVEL_02_036FA0.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_04DEF0.c  -fopt-stack -g
+src/levels/02_ryllus/LEVEL_02_050318.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_05C028.c  -fopt-stack
+src/levels/02_ryllus/LEVEL_02_072368.c  -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_080EB0.c  -g -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_0831A8.c  -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_085638.c  -freduce-all-givs
+src/levels/02_ryllus/LEVEL_02_092798.c  -fopt-stack
+src/levels/02_ryllus/ENGINE/par/LEVEL_02_09D058.c  -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_09E970.c  -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_09FEE0.c  -fopt-stack
+src/levels/02_ryllus/LEVEL_02_0A6508.c  -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_0BA060.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_0BA308.c  -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_0CF0C0.c  -fexceptions
+src/levels/02_ryllus/LEVEL_02_0CF538.c  -fexceptions
+src/levels/02_ryllus/LEVEL_02_10ED28.c  -g
+src/levels/02_ryllus/LEVEL_02_14EA18.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_158740.c  -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_15F298.c  -fno-force-mem
+src/levels/02_ryllus/LEVEL_02_166CE0.c  -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_16B2F0.c  -g
+src/levels/02_ryllus/LEVEL_02_16B5D0.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_18DB60.c  -g
+src/levels/02_ryllus/LEVEL_02_1B6E58.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_1B7200.c  -fno-gcse
+src/levels/02_ryllus/LEVEL_02_1BA590.c  -fopt-stack -g
+src/levels/02_ryllus/LEVEL_02_1D2298.c  -fopt-stack
+src/levels/02_ryllus/LEVEL_02_1E48B8.c  -g
+src/levels/02_ryllus/LEVEL_02_1E5D68.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_008368.c  -g
+src/levels/03_kalidon/LEVEL_03_0127D0.c  -g
+src/levels/03_kalidon/LEVEL_03_024668.c  -fno-gcse
+src/levels/03_kalidon/LEVEL_03_0247F0.c  -g
+src/levels/03_kalidon/LEVEL_03_0307A0.c  -malign-functions=2
+src/levels/03_kalidon/LEVEL_03_030C90.c  -g
+src/levels/03_kalidon/LEVEL_03_030F88.c  -fopt-stack -g
+src/levels/03_kalidon/LEVEL_03_031228.c  -g
+src/levels/03_kalidon/LEVEL_03_047228.c  -fopt-stack -g
+src/levels/03_kalidon/LEVEL_03_049650.c  -fno-gcse
+src/levels/03_kalidon/LEVEL_03_055570.c  -fopt-stack
+src/levels/03_kalidon/LEVEL_03_06B870.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_07A3C0.c  -g -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_07C6B8.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_07EB48.c  -freduce-all-givs
+src/levels/03_kalidon/LEVEL_03_08BCF8.c  -fopt-stack
+src/levels/03_kalidon/ENGINE/par/LEVEL_03_0965B8.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_098028.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_099598.c  -fopt-stack
+src/levels/03_kalidon/LEVEL_03_09F9A0.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_0B3538.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_0B37E0.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_0C8598.c  -fexceptions
+src/levels/03_kalidon/LEVEL_03_0C8A10.c  -fexceptions
+src/levels/03_kalidon/LEVEL_03_107410.c  -g
+src/levels/03_kalidon/LEVEL_03_147630.c  -fno-gcse
+src/levels/03_kalidon/LEVEL_03_151358.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_16D938.c  -fno-gcse
+src/levels/03_kalidon/LEVEL_03_1738D0.c  -g
+src/levels/03_kalidon/LEVEL_03_1790B0.c  -fno-gcse
+src/levels/03_kalidon/LEVEL_03_17A3E8.c  -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_189858.c  -fno-gcse -g -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_1B2CD0.c  -fopt-stack -g
+src/levels/03_kalidon/LEVEL_03_1E03B8.c  -g
+src/levels/03_kalidon/LEVEL_03_1E1868.c  -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_008160.c  -g
+src/levels/04_metalis/LEVEL_04_0125C8.c  -g
+src/levels/04_metalis/LEVEL_04_024418.c  -fno-gcse
+src/levels/04_metalis/LEVEL_04_0245A0.c  -g
+src/levels/04_metalis/LEVEL_04_0305B8.c  -malign-functions=2
+src/levels/04_metalis/LEVEL_04_030AA8.c  -g
+src/levels/04_metalis/LEVEL_04_030DA0.c  -fopt-stack -g
+src/levels/04_metalis/LEVEL_04_031040.c  -g
+src/levels/04_metalis/LEVEL_04_034278.c  -fno-gcse
+src/levels/04_metalis/LEVEL_04_04A988.c  -fopt-stack -g
+src/levels/04_metalis/LEVEL_04_04CDB0.c  -fno-gcse
+src/levels/04_metalis/LEVEL_04_058AC0.c  -fopt-stack
+src/levels/04_metalis/LEVEL_04_06EAC8.c  -mno-check-zero-division
+src/levels/shared/LEVEL_04_0741E0.c  -g
+src/levels/04_metalis/LEVEL_04_07D2D0.c  -g -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_07FD38.c  -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_0821C8.c  -freduce-all-givs
+src/levels/04_metalis/LEVEL_04_08F1C0.c  -fopt-stack
+src/levels/04_metalis/ENGINE/par/LEVEL_04_099A80.c  -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_09B3A8.c  -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_09C918.c  -fopt-stack
+src/levels/04_metalis/LEVEL_04_0A4E30.c  -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_0B8E40.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_0B90E8.c  -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_0CDFC8.c  -fexceptions
+src/levels/04_metalis/LEVEL_04_0CE440.c  -fexceptions
+src/levels/04_metalis/LEVEL_04_114CB0.c  -g
+src/levels/04_metalis/LEVEL_04_1548F0.c  -fno-gcse
+src/levels/04_metalis/LEVEL_04_15E618.c  -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_1847C8.c  -g
+src/levels/shared/LEVEL_04_19C740.c  -g
+src/levels/04_metalis/LEVEL_04_1A3720.c  -fno-gcse
+src/levels/04_metalis/LEVEL_04_1AB778.c  -fopt-stack -g
+src/levels/shared/LEVEL_04_1C7238.c  -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_1D5D60.c  -fno-gcse
+src/levels/04_metalis/LEVEL_04_1DCDF0.c  -g
+src/levels/04_metalis/LEVEL_04_1DD140.c  -fno-gcse
+src/levels/04_metalis/LEVEL_04_1E6140.c  -g
+src/levels/04_metalis/LEVEL_04_1E80B8.c  -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_008330.c  -g
+src/levels/05_medical_outpost/LEVEL_05_0127B0.c  -g
+src/levels/05_medical_outpost/LEVEL_05_023730.c  -fno-gcse
+src/levels/05_medical_outpost/LEVEL_05_0238B8.c  -g
+src/levels/05_medical_outpost/LEVEL_05_046B68.c  -fopt-stack -g
+src/levels/05_medical_outpost/LEVEL_05_048F90.c  -fno-gcse
+src/levels/05_medical_outpost/LEVEL_05_054CD8.c  -fopt-stack
+src/levels/05_medical_outpost/LEVEL_05_06AB50.c  -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_077CC0.c  -g -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_079F48.c  -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_07C408.c  -freduce-all-givs
+src/levels/05_medical_outpost/LEVEL_05_0897C0.c  -fopt-stack
+src/levels/05_medical_outpost/ENGINE/par/LEVEL_05_094080.c  -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_095900.c  -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_096E70.c  -fopt-stack
+src/levels/05_medical_outpost/LEVEL_05_09E1D0.c  -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_0B1D10.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_0B1FB8.c  -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_0C6D58.c  -fexceptions
+src/levels/05_medical_outpost/LEVEL_05_0C71D0.c  -fexceptions
+src/levels/05_medical_outpost/LEVEL_05_106258.c  -g
+src/levels/05_medical_outpost/LEVEL_05_143B90.c  -fno-gcse
+src/levels/05_medical_outpost/LEVEL_05_14D8B8.c  -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_180658.c  -g
+src/levels/05_medical_outpost/LEVEL_05_19AFC8.c  -g
+src/levels/05_medical_outpost/LEVEL_05_19B580.c  -fno-gcse
+src/levels/05_medical_outpost/LEVEL_05_1AF990.c  -g
+src/levels/05_medical_outpost/LEVEL_05_1BE8B0.c  -g
+src/levels/05_medical_outpost/LEVEL_05_1BFD60.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_008330.c  -g
+src/levels/06_challax/LEVEL_06_012798.c  -g
+src/levels/06_challax/LEVEL_06_022EA0.c  -fno-gcse
+src/levels/06_challax/LEVEL_06_023028.c  -g
+src/levels/06_challax/LEVEL_06_02ED90.c  -malign-functions=2
+src/levels/06_challax/LEVEL_06_02F408.c  -g
+src/levels/06_challax/LEVEL_06_02F798.c  -fopt-stack -g
+src/levels/06_challax/LEVEL_06_02FA38.c  -g
+src/levels/06_challax/LEVEL_06_045690.c  -fopt-stack -g
+src/levels/06_challax/LEVEL_06_047AB8.c  -fno-gcse
+src/levels/06_challax/LEVEL_06_0539B0.c  -fopt-stack
+src/levels/06_challax/LEVEL_06_069CA8.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_073A50.c  -g -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_0764B8.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_078948.c  -freduce-all-givs
+src/levels/06_challax/LEVEL_06_084D18.c  -fopt-stack
+src/levels/06_challax/ENGINE/par/LEVEL_06_08F5D8.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_090FB0.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_092520.c  -fopt-stack
+src/levels/06_challax/LEVEL_06_09A3F0.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_0ADF90.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_0AE238.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_0C30B0.c  -fexceptions
+src/levels/06_challax/LEVEL_06_0C3528.c  -fexceptions
+src/levels/06_challax/LEVEL_06_101C38.c  -g
+src/levels/06_challax/LEVEL_06_13E898.c  -fno-gcse
+src/levels/06_challax/LEVEL_06_1485C0.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_14CBE0.c  -fno-gcse
+src/levels/06_challax/LEVEL_06_169038.c  -fno-gcse
+src/levels/06_challax/LEVEL_06_16A370.c  -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_17C370.c  -fno-gcse -g -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_183E20.c  -g
+src/levels/06_challax/LEVEL_06_1A43E8.c  -fno-gcse
+src/levels/06_challax/LEVEL_06_1B0D30.c  -fopt-stack -g
+src/levels/06_challax/LEVEL_06_1BBC00.c  -g
+src/levels/06_challax/LEVEL_06_1BD0B0.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_008330.c  -g
+src/levels/07_dreamtime/LEVEL_07_0127B0.c  -g
+src/levels/07_dreamtime/LEVEL_07_024D60.c  -fno-gcse
+src/levels/07_dreamtime/LEVEL_07_024EE8.c  -g
+src/levels/07_dreamtime/LEVEL_07_030AD8.c  -g
+src/levels/07_dreamtime/LEVEL_07_049538.c  -fopt-stack -g
+src/levels/07_dreamtime/LEVEL_07_04B960.c  -fno-gcse
+src/levels/07_dreamtime/LEVEL_07_0578E0.c  -fopt-stack
+src/levels/07_dreamtime/LEVEL_07_06DD68.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_07C7B8.c  -g -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_07EA40.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_080ED0.c  -freduce-all-givs
+src/levels/07_dreamtime/LEVEL_07_08DF50.c  -fopt-stack
+src/levels/07_dreamtime/ENGINE/par/LEVEL_07_098810.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_09A280.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_09B7F0.c  -fopt-stack
+src/levels/07_dreamtime/LEVEL_07_0A1BF8.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_0B57B0.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_0B5A58.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_0CA810.c  -fexceptions
+src/levels/07_dreamtime/LEVEL_07_0CAC88.c  -fexceptions
+src/levels/07_dreamtime/LEVEL_07_10C0B0.c  -g
+src/levels/07_dreamtime/LEVEL_07_14B4C8.c  -fno-gcse
+src/levels/07_dreamtime/LEVEL_07_1551F0.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_1860A0.c  -fno-gcse
+src/levels/07_dreamtime/LEVEL_07_1873D8.c  -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_1B1D70.c  -fopt-stack -g
+src/levels/07_dreamtime/LEVEL_07_1C97C8.c  -fopt-stack
+src/levels/07_dreamtime/LEVEL_07_1DC9B8.c  -fno-gcse
+src/levels/07_dreamtime/LEVEL_07_1DCB70.c  -g
+src/levels/07_dreamtime/LEVEL_07_1DE020.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_008398.c  -g
+src/levels/08_dayni_moon/LEVEL_08_012818.c  -g
+src/levels/08_dayni_moon/LEVEL_08_025018.c  -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_0251A0.c  -g
+src/levels/08_dayni_moon/LEVEL_08_0314D0.c  -fopt-stack -g
+src/levels/08_dayni_moon/LEVEL_08_031770.c  -g
+src/levels/08_dayni_moon/LEVEL_08_0374F0.c  -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_04E070.c  -fopt-stack -g
+src/levels/08_dayni_moon/LEVEL_08_050498.c  -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_05C418.c  -fopt-stack
+src/levels/08_dayni_moon/LEVEL_08_072730.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_081E50.c  -g -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_084848.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_086CD8.c  -freduce-all-givs
+src/levels/08_dayni_moon/LEVEL_08_093FE8.c  -fopt-stack
+src/levels/08_dayni_moon/ENGINE/par/LEVEL_08_09E8A8.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_0A0340.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_0A18B0.c  -fopt-stack
+src/levels/08_dayni_moon/LEVEL_08_0AA518.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_0BE528.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_0BE7D0.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_0D36D8.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_0D3B50.c  -fexceptions
+src/levels/08_dayni_moon/LEVEL_08_119800.c  -g
+src/levels/08_dayni_moon/LEVEL_08_15A620.c  -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_164348.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_18A400.c  -g
+src/levels/08_dayni_moon/LEVEL_08_196688.c  -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_1979C0.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_1C3208.c  -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_1C36B8.c  -g
+src/levels/08_dayni_moon/LEVEL_08_1C85E0.c  -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_1D2280.c  -fopt-stack -g
+src/levels/08_dayni_moon/LEVEL_08_1E8100.c  -fopt-stack
+src/levels/08_dayni_moon/LEVEL_08_1F6C78.c  -fopt-stack -g
+src/levels/08_dayni_moon/LEVEL_08_1FACE0.c  -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_203D68.c  -g
+src/levels/08_dayni_moon/LEVEL_08_2040B8.c  -fno-gcse
+src/levels/08_dayni_moon/LEVEL_08_20BDE8.c  -fopt-stack -g
+src/levels/08_dayni_moon/LEVEL_08_20DD10.c  -g
+src/levels/08_dayni_moon/LEVEL_08_210BC0.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_008330.c  -g
+src/levels/09_inside_clank/LEVEL_09_0127B0.c  -g
+src/levels/09_inside_clank/LEVEL_09_023A90.c  -fno-gcse
+src/levels/09_inside_clank/LEVEL_09_023C18.c  -g
+src/levels/09_inside_clank/LEVEL_09_02F768.c  -g
+src/levels/09_inside_clank/LEVEL_09_02F9B0.c  -g
+src/levels/09_inside_clank/LEVEL_09_045448.c  -fopt-stack -g
+src/levels/09_inside_clank/LEVEL_09_047870.c  -fno-gcse
+src/levels/09_inside_clank/LEVEL_09_0537F0.c  -fopt-stack
+src/levels/09_inside_clank/LEVEL_09_069AE8.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_0770D0.c  -g -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_079358.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_07B7E8.c  -freduce-all-givs
+src/levels/09_inside_clank/LEVEL_09_088820.c  -fopt-stack
+src/levels/09_inside_clank/ENGINE/par/LEVEL_09_0930E0.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_094B50.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_0960C0.c  -fopt-stack
+src/levels/09_inside_clank/LEVEL_09_09CED0.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_0B0A00.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_0B0CA8.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_0C5A60.c  -fexceptions
+src/levels/09_inside_clank/LEVEL_09_0C5ED8.c  -fexceptions
+src/levels/09_inside_clank/LEVEL_09_104A58.c  -g
+src/levels/09_inside_clank/LEVEL_09_141180.c  -fno-gcse
+src/levels/09_inside_clank/LEVEL_09_14AEA8.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_16CC70.c  -fno-gcse
+src/levels/09_inside_clank/LEVEL_09_16DFA8.c  -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_1A2F78.c  -fno-gcse
+src/levels/09_inside_clank/LEVEL_09_1B6968.c  -fno-gcse
+src/levels/09_inside_clank/LEVEL_09_1B6B20.c  -g
+src/levels/09_inside_clank/LEVEL_09_1B7FD0.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_0080F0.c  -g
+src/levels/10_quodrona/LEVEL_10_012558.c  -g
+src/levels/10_quodrona/LEVEL_10_024100.c  -fno-gcse
+src/levels/10_quodrona/LEVEL_10_024288.c  -g
+src/levels/10_quodrona/LEVEL_10_0312C8.c  -g
+src/levels/10_quodrona/LEVEL_10_0315A8.c  -fopt-stack -g
+src/levels/10_quodrona/LEVEL_10_031848.c  -g
+src/levels/10_quodrona/LEVEL_10_047670.c  -fopt-stack -g
+src/levels/10_quodrona/LEVEL_10_049A98.c  -fno-gcse
+src/levels/10_quodrona/LEVEL_10_0559B8.c  -fopt-stack
+src/levels/10_quodrona/LEVEL_10_06C100.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_07AC68.c  -g -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_07CEF0.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_07F398.c  -freduce-all-givs
+src/levels/10_quodrona/LEVEL_10_08C2C8.c  -fopt-stack
+src/levels/10_quodrona/ENGINE/par/LEVEL_10_096CF8.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_098768.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_099CD8.c  -fopt-stack
+src/levels/10_quodrona/LEVEL_10_0A0CF8.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_0B4928.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_0B4BD0.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_0C9BF0.c  -fexceptions
+src/levels/10_quodrona/LEVEL_10_0CA068.c  -fexceptions
+src/levels/10_quodrona/LEVEL_10_108D50.c  -g
+src/levels/10_quodrona/LEVEL_10_1099B8.c  -g
+src/levels/10_quodrona/LEVEL_10_1455A0.c  -fno-gcse
+src/levels/10_quodrona/LEVEL_10_1509D0.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_155030.c  -fno-gcse
+src/levels/10_quodrona/LEVEL_10_17B668.c  -fno-gcse
+src/levels/10_quodrona/LEVEL_10_17C9A0.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_17F450.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_1A5B98.c  -freduce-all-givs
+src/levels/10_quodrona/LEVEL_10_1CA0A0.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_1D3AD0.c  -fopt-stack -g
+src/levels/10_quodrona/LEVEL_10_1D3FC8.c  -g
+src/levels/10_quodrona/LEVEL_10_1D5478.c  -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_1E0170.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_15_007E88.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_15_011E40.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_15_01EB00.c  -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_15_01EC88.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_15_03AF50.c  -fopt-stack -g
+src/levels/15_giant_clank_metalis/LEVEL_15_03D378.c  -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_15_048390.c  -fopt-stack
+src/levels/15_giant_clank_metalis/LEVEL_15_05F410.c  -g -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_061690.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_063A10.c  -freduce-all-givs
+src/levels/15_giant_clank_metalis/LEVEL_15_070518.c  -fopt-stack
+src/levels/15_giant_clank_metalis/ENGINE/par/LEVEL_15_07A848.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_07C238.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_07D748.c  -fopt-stack
+src/levels/15_giant_clank_metalis/LEVEL_15_080558.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_094038.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_0A8DF8.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_15_0A9270.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_15_0FD428.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_15_104608.c  -fno-gcse -fno-rerun-cse-after-loop
+src/levels/15_giant_clank_metalis/LEVEL_15_10EFC0.c  -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_15_12B4D0.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_137B30.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_137EA8.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_15_138FA8.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_15_139720.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_007F18.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_012198.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_0211E8.c  -fno-gcse
+src/levels/16_multiplayer_01/LEVEL_16_0222E8.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_02EA00.c  -malign-functions=2
+src/levels/16_multiplayer_01/LEVEL_16_02EF00.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_02F170.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_044A30.c  -fopt-stack -g
+src/levels/16_multiplayer_01/LEVEL_16_0452F0.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_046EC0.c  -fno-gcse
+src/levels/16_multiplayer_01/LEVEL_16_04FBB8.c  -fopt-stack
+src/levels/16_multiplayer_01/LEVEL_16_06B3E8.c  -g -mno-check-zero-division
+src/levels/16_multiplayer_01/LEVEL_16_07D480.c  -fopt-stack
+src/levels/16_multiplayer_01/ENGINE/par/LEVEL_16_087570.c  -mno-check-zero-division
+src/levels/16_multiplayer_01/LEVEL_16_088E10.c  -mno-check-zero-division
+src/levels/16_multiplayer_01/LEVEL_16_08A390.c  -fopt-stack
+src/levels/16_multiplayer_01/LEVEL_16_08EED0.c  -mno-check-zero-division
+src/levels/16_multiplayer_01/LEVEL_16_0A2180.c  -mno-check-zero-division
+src/levels/16_multiplayer_01/LEVEL_16_0B7420.c  -fexceptions
+src/levels/16_multiplayer_01/LEVEL_16_0B7898.c  -fexceptions
+src/levels/16_multiplayer_01/LEVEL_16_0EC7A8.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_11CE60.c  -fno-gcse
+src/levels/16_multiplayer_01/LEVEL_16_12CFF8.c  -fno-gcse
+src/levels/shared/LEVEL_16_14B280.c  -fopt-stack
+src/levels/16_multiplayer_01/LEVEL_16_161DE8.c  -g
+src/levels/16_multiplayer_01/CORE/behaviors/CrateShared/LEVEL_16_184740.c  -fno-expensive-optimizations
+src/levels/16_multiplayer_01/LEVEL_16_1882E8.c  -g
+src/levels/16_multiplayer_01/LEVEL_16_189038.c  -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_007F18.c  -g
+src/levels/17_multiplayer_02/LEVEL_17_012198.c  -g
+src/levels/17_multiplayer_02/LEVEL_17_020B68.c  -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_021C68.c  -g
+src/levels/17_multiplayer_02/LEVEL_17_02E758.c  -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_02E9E0.c  -g
+src/levels/17_multiplayer_02/LEVEL_17_02EBC0.c  -g
+src/levels/17_multiplayer_02/LEVEL_17_044290.c  -fopt-stack -g
+src/levels/17_multiplayer_02/LEVEL_17_044B50.c  -g
+src/levels/17_multiplayer_02/LEVEL_17_046720.c  -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_04F5E8.c  -fopt-stack
+src/levels/17_multiplayer_02/LEVEL_17_06BA90.c  -g -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_07DEC0.c  -fopt-stack
+src/levels/17_multiplayer_02/ENGINE/par/LEVEL_17_087FB0.c  -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_089850.c  -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_08ADD0.c  -fopt-stack
+src/levels/17_multiplayer_02/LEVEL_17_08E3C8.c  -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_0A1660.c  -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_0B6960.c  -fexceptions
+src/levels/17_multiplayer_02/LEVEL_17_0B6DD8.c  -fexceptions
+src/levels/17_multiplayer_02/LEVEL_17_0EB6D0.c  -g
+src/levels/17_multiplayer_02/LEVEL_17_11C7D8.c  -fno-gcse
+src/levels/17_multiplayer_02/LEVEL_17_12CA48.c  -fno-gcse
+src/levels/17_multiplayer_02/CORE/behaviors/CrateShared/LEVEL_17_177D88.c  -fno-expensive-optimizations
+src/levels/17_multiplayer_02/LEVEL_17_17B930.c  -g
+src/levels/17_multiplayer_02/LEVEL_17_17C680.c  -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_007F88.c  -g
+src/levels/18_multiplayer_03/LEVEL_18_012208.c  -g
+src/levels/18_multiplayer_03/LEVEL_18_020830.c  -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_021930.c  -g
+src/levels/18_multiplayer_03/LEVEL_18_02DC00.c  -g
+src/levels/18_multiplayer_03/LEVEL_18_043270.c  -fopt-stack -g
+src/levels/18_multiplayer_03/LEVEL_18_043B30.c  -g
+src/levels/18_multiplayer_03/LEVEL_18_045700.c  -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_04E6C0.c  -fopt-stack
+src/levels/18_multiplayer_03/LEVEL_18_06AB20.c  -g -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_07CDC8.c  -fopt-stack
+src/levels/18_multiplayer_03/ENGINE/par/LEVEL_18_086EB8.c  -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_088758.c  -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_089CD8.c  -fopt-stack
+src/levels/18_multiplayer_03/LEVEL_18_08DEE8.c  -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_0A1178.c  -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_0B63F8.c  -fexceptions
+src/levels/18_multiplayer_03/LEVEL_18_0B6870.c  -fexceptions
+src/levels/18_multiplayer_03/LEVEL_18_0EA568.c  -g
+src/levels/18_multiplayer_03/LEVEL_18_11BF00.c  -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_12C0A0.c  -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_160A38.c  -g
+src/levels/18_multiplayer_03/CORE/behaviors/CrateShared/LEVEL_18_184D78.c  -fno-expensive-optimizations
+src/levels/18_multiplayer_03/LEVEL_18_1895D0.c  -fno-gcse
+src/levels/18_multiplayer_03/LEVEL_18_189788.c  -g
+src/levels/18_multiplayer_03/LEVEL_18_18A4D8.c  -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_007F18.c  -g
+src/levels/19_multiplayer_04/LEVEL_19_012198.c  -g
+src/levels/19_multiplayer_04/LEVEL_19_020E28.c  -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_021F28.c  -g
+src/levels/19_multiplayer_04/LEVEL_19_02E6C0.c  -g
+src/levels/19_multiplayer_04/LEVEL_19_043CC0.c  -fopt-stack -g
+src/levels/19_multiplayer_04/LEVEL_19_044580.c  -g
+src/levels/19_multiplayer_04/LEVEL_19_046150.c  -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_04F018.c  -fopt-stack
+src/levels/19_multiplayer_04/LEVEL_19_06B4C0.c  -g -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_07D930.c  -fopt-stack
+src/levels/19_multiplayer_04/ENGINE/par/LEVEL_19_087A20.c  -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_0892C0.c  -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_08A840.c  -fopt-stack
+src/levels/19_multiplayer_04/LEVEL_19_08E768.c  -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_0A19F8.c  -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_0B6CF8.c  -fexceptions
+src/levels/19_multiplayer_04/LEVEL_19_0B7170.c  -fexceptions
+src/levels/19_multiplayer_04/LEVEL_19_0EC378.c  -g
+src/levels/19_multiplayer_04/LEVEL_19_11D7D0.c  -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_12DC20.c  -fno-gcse
+src/levels/19_multiplayer_04/LEVEL_19_17A1C0.c  -fopt-stack -g
+src/levels/19_multiplayer_04/CORE/behaviors/CrateShared/LEVEL_19_1813D8.c  -fno-expensive-optimizations
+src/levels/19_multiplayer_04/LEVEL_19_185080.c  -g
+src/levels/19_multiplayer_04/LEVEL_19_185DD0.c  -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_007ED8.c  -g
+src/levels/20_multiplayer_lobby/LEVEL_20_01E008.c  -fno-gcse
+src/levels/20_multiplayer_lobby/LEVEL_20_01EFE8.c  -g
+src/levels/20_multiplayer_lobby/LEVEL_20_03EB50.c  -fopt-stack -g
+src/levels/20_multiplayer_lobby/LEVEL_20_03F410.c  -g
+src/levels/20_multiplayer_lobby/LEVEL_20_040FE0.c  -fno-gcse
+src/levels/20_multiplayer_lobby/LEVEL_20_0491E0.c  -fopt-stack
+src/levels/20_multiplayer_lobby/LEVEL_20_05A5F8.c  -g -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_06B0B8.c  -fopt-stack
+src/levels/20_multiplayer_lobby/ENGINE/par/LEVEL_20_074DA8.c  -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_0765B0.c  -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_077AD0.c  -fopt-stack
+src/levels/20_multiplayer_lobby/LEVEL_20_0797D8.c  -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_08C860.c  -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_0A1950.c  -fexceptions
+src/levels/20_multiplayer_lobby/LEVEL_20_0A1DC8.c  -fexceptions
+src/levels/20_multiplayer_lobby/LEVEL_20_0EF208.c  -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_21_007E88.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_21_011E40.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_21_01EB00.c  -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_21_01EC88.c  -g
+src/levels/15_giant_clank_metalis/LEVEL_21_03AF50.c  -fopt-stack -g
+src/levels/15_giant_clank_metalis/LEVEL_21_03D378.c  -fno-gcse
+src/levels/15_giant_clank_metalis/LEVEL_21_048390.c  -fopt-stack
+src/levels/15_giant_clank_metalis/LEVEL_21_05F410.c  -g -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_21_061690.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_21_063A10.c  -freduce-all-givs
+src/levels/15_giant_clank_metalis/LEVEL_21_070518.c  -fopt-stack
+src/levels/15_giant_clank_metalis/ENGINE/par/LEVEL_21_07A848.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_21_07C238.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_21_07D748.c  -fopt-stack
+src/levels/15_giant_clank_metalis/LEVEL_21_080558.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_21_094038.c  -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_21_0A8DF8.c  -fexceptions
+src/levels/15_giant_clank_metalis/LEVEL_21_0A9270.c  -fexceptions
+src/levels/22_skyboard_kalidon/LEVEL_22_0080B0.c  -g
+src/levels/22_skyboard_kalidon/LEVEL_22_01F5D0.c  -fno-gcse
+src/levels/22_skyboard_kalidon/LEVEL_22_01F758.c  -g
+src/levels/22_skyboard_kalidon/LEVEL_22_024E80.c  -fexceptions
+src/levels/22_skyboard_kalidon/LEVEL_22_03EA10.c  -fopt-stack -g
+src/levels/22_skyboard_kalidon/LEVEL_22_040E38.c  -fno-gcse
+src/levels/22_skyboard_kalidon/LEVEL_22_048CC0.c  -fexceptions -fno-builtin
+src/levels/22_skyboard_kalidon/LEVEL_22_04C8F8.c  -fopt-stack
+src/levels/22_skyboard_kalidon/LEVEL_22_062200.c  -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_06CF88.c  -g -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_06F3C0.c  -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_071740.c  -freduce-all-givs
+src/levels/22_skyboard_kalidon/LEVEL_22_07A5B8.c  -fexceptions
+src/levels/22_skyboard_kalidon/LEVEL_22_07D280.c  -fopt-stack
+src/levels/22_skyboard_kalidon/ENGINE/par/LEVEL_22_087758.c  -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_088F60.c  -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_08A4D0.c  -fopt-stack
+src/levels/22_skyboard_kalidon/LEVEL_22_08E298.c  -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_09E280.c  -fno-gcse -fno-builtin
+src/levels/22_skyboard_kalidon/LEVEL_22_0A0A20.c  -fno-schedule-insns -fno-gcse
+src/levels/22_skyboard_kalidon/LEVEL_22_0A1DD0.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_0A2078.c  -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_0B6C60.c  -fexceptions
+src/levels/22_skyboard_kalidon/LEVEL_22_0B70D8.c  -fexceptions
+src/levels/22_skyboard_kalidon/LEVEL_22_0CA530.c  -fexceptions
+src/levels/22_skyboard_kalidon/LEVEL_22_10B2A8.c  -fexceptions -fno-builtin
+src/levels/22_skyboard_kalidon/LEVEL_22_115958.c  -fno-gcse
+src/levels/shared/LEVEL_22_117E28.c  -g
+src/levels/22_skyboard_kalidon/LEVEL_22_11DAF0.c  -fno-gcse
+src/levels/22_skyboard_kalidon/LEVEL_22_127A20.c  -g
+src/levels/22_skyboard_kalidon/LEVEL_22_13C6C0.c  -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_008340.c  -g
+src/levels/23_skyboard_challax/LEVEL_23_0127A8.c  -g
+src/levels/23_skyboard_challax/LEVEL_23_01B328.c  -fno-builtin
+src/levels/23_skyboard_challax/LEVEL_23_022838.c  -fno-gcse
+src/levels/23_skyboard_challax/LEVEL_23_0229C0.c  -g
+src/levels/23_skyboard_challax/LEVEL_23_028458.c  -fexceptions
+src/levels/23_skyboard_challax/LEVEL_23_042348.c  -fopt-stack -g
+src/levels/23_skyboard_challax/LEVEL_23_044770.c  -fno-gcse
+src/levels/23_skyboard_challax/LEVEL_23_04C7F0.c  -fexceptions -fno-builtin
+src/levels/23_skyboard_challax/LEVEL_23_050428.c  -fopt-stack
+src/levels/23_skyboard_challax/LEVEL_23_066690.c  -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_0718A0.c  -g -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_073CD8.c  -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_076168.c  -freduce-all-givs
+src/levels/23_skyboard_challax/LEVEL_23_07F060.c  -fexceptions
+src/levels/23_skyboard_challax/LEVEL_23_081D28.c  -fopt-stack
+src/levels/23_skyboard_challax/LEVEL_23_082158.c  -fexceptions
+src/levels/23_skyboard_challax/ENGINE/par/LEVEL_23_08C3A8.c  -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_08DC28.c  -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_08F198.c  -fopt-stack
+src/levels/23_skyboard_challax/LEVEL_23_096960.c  -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_0A69E0.c  -fno-gcse -fno-builtin
+src/levels/23_skyboard_challax/LEVEL_23_0A9180.c  -fno-schedule-insns -fno-gcse
+src/levels/23_skyboard_challax/LEVEL_23_0AA530.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_0AA7D8.c  -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_0BF550.c  -fexceptions
+src/levels/23_skyboard_challax/LEVEL_23_0BF9C8.c  -fexceptions
+src/levels/23_skyboard_challax/LEVEL_23_0D2E20.c  -fexceptions
+src/levels/23_skyboard_challax/LEVEL_23_0FBA60.c  -g
+src/levels/23_skyboard_challax/LEVEL_23_125550.c  -fexceptions -fno-builtin
+src/levels/23_skyboard_challax/LEVEL_23_13CD10.c  -fno-gcse
+src/levels/23_skyboard_challax/LEVEL_23_1496C8.c  -fno-builtin
+src/levels/23_skyboard_challax/LEVEL_23_14B050.c  -fno-gcse
+src/levels/23_skyboard_challax/LEVEL_23_164BC8.c  -g
+src/levels/23_skyboard_challax/LEVEL_23_180FB8.c  -fopt-stack -g
+src/levels/23_skyboard_challax/LEVEL_23_1A15B8.c  -g
+src/levels/23_skyboard_challax/LEVEL_23_1A2A68.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_008138.c  -g
+src/levels/24_treehouse/LEVEL_24_012418.c  -g
+src/levels/24_treehouse/LEVEL_24_01AE08.c  -fno-builtin
+src/levels/24_treehouse/LEVEL_24_022570.c  -fno-gcse
+src/levels/24_treehouse/LEVEL_24_0226F8.c  -g
+src/levels/24_treehouse/LEVEL_24_027E28.c  -fexceptions
+src/levels/24_treehouse/LEVEL_24_041F50.c  -fopt-stack -g
+src/levels/24_treehouse/LEVEL_24_044378.c  -fno-gcse
+src/levels/24_treehouse/LEVEL_24_04C608.c  -fexceptions -fno-builtin
+src/levels/24_treehouse/LEVEL_24_050240.c  -fopt-stack
+src/levels/24_treehouse/LEVEL_24_066528.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_074D30.c  -g -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_076FB8.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_079448.c  -freduce-all-givs
+src/levels/24_treehouse/LEVEL_24_082440.c  -fexceptions
+src/levels/24_treehouse/LEVEL_24_085108.c  -fopt-stack
+src/levels/24_treehouse/LEVEL_24_085538.c  -fexceptions
+src/levels/24_treehouse/ENGINE/par/LEVEL_24_08F788.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_0911F8.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_092768.c  -fopt-stack
+src/levels/24_treehouse/LEVEL_24_099498.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_0A94E8.c  -fno-gcse -fno-builtin
+src/levels/24_treehouse/LEVEL_24_0ABC18.c  -fno-schedule-insns -fno-gcse
+src/levels/24_treehouse/LEVEL_24_0ACFC8.c  -fno-expensive-optimizations -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_0AD270.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_0C2078.c  -fexceptions
+src/levels/24_treehouse/LEVEL_24_0C24F0.c  -fexceptions
+src/levels/24_treehouse/LEVEL_24_0D5958.c  -fexceptions
+src/levels/24_treehouse/LEVEL_24_100788.c  -g
+src/levels/24_treehouse/LEVEL_24_1298D8.c  -fexceptions -fno-builtin
+src/levels/24_treehouse/LEVEL_24_13C638.c  -fno-builtin
+src/levels/24_treehouse/LEVEL_24_13CCE0.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_13E6F0.c  -fno-gcse
+src/levels/24_treehouse/LEVEL_24_148418.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_15F170.c  -fno-gcse
+src/levels/24_treehouse/LEVEL_24_160498.c  -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_17E268.c  -fopt-stack -g
+src/levels/24_treehouse/LEVEL_24_1A0120.c  -g
+src/levels/24_treehouse/LEVEL_24_1A15D0.c  -mno-check-zero-division

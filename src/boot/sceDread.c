@@ -1,18 +1,21 @@
-/* sceDread 0x01ED6CE0..0x01ED6E34 (340 bytes)
- *
- * libfileio direct read: same RPC block as sceRead but always synchronous and
- * with no buffer write-back, since the direct path bypasses the queue.
- *
- *   0x01ED6D00  get_iob(fd), _sceFsWaitS(0xB)
- *   0x01ED6D14  fs_ready == 0 / iob == 0 / iob->mode == 0 -> -9
- *   0x01ED6D68  CreateSema(&sema) with option "SceStdioDreadSema"
- *   0x01ED6DB8  fs_call_rpc(client, 0xB, 0, call, 0x20, result, 4, 0, 0, 0)
- *   0x01ED6DC8  failure: WaitSema(sema); ReadQueueStatus(); -11
- *   0x01ED6E04  success: WaitSema(sema); DeleteSema(sema); return *result
- *
- * Unlike sceRead the failure path still waits on the completion semaphore
- * before reporting the error. */
+/* RAC5 role
+ * Symbol: sceDread
+ * Name: sceDread
+ * Kind: recovered
+ * Subsystem: File I/O / Directories
+ * Confidence: high
+ * Behavior: Reads the next directory entry through the file server and waits for
+ *   the reply. Returns the server result, -9 for a bad descriptor or an
+ *   unready server and -11 when the call fails.
+ * Evidence: The boot symbol table names this address. fs_call_rpc sends function
+ *   11 with the descriptor and the buffer. func_01EC1188 passes these two
+ *   arguments only.
+ * Scope: SCUS_976.15, BOOT 0x01ED6CE0, one placement
+ */
 
+/* USA boot 0x01ED6CE0, 340 bytes. When the call fails, this body still waits
+ * for the completion semaphore before it reports the error.
+ */
 struct FsIob {
     int fd;
     int mode;
@@ -57,7 +60,7 @@ extern int fs_call_rpc(void *client, int command, int mode, void *request,
                        int request_size, void *reply, int reply_size,
                        void (*completion)(void *), void *argument, int no_retry);
 
-int sceDread(int fd, void *buf, int size) {
+int sceDread(int fd, void *buf) {
     struct FsCall *call = &fs_call;
     struct FsIob *iob;
     struct SemaParam sp;

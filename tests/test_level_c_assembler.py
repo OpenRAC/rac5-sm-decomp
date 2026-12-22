@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import level_c_gate  # noqa: E402
 from level_c_gate import (BODY_ASSEMBLER, check_extra_as, extra_as_paths,
                           select_body_assembler)  # noqa: E402
 
@@ -49,6 +50,17 @@ class LevelBodyAssemblerTests(unittest.TestCase):
             extra_as_paths(["trial=one", "trial=two"])
         with self.assertRaisesRegex(ValueError, "expects NAME=PATH"):
             extra_as_paths(["trial"])
+
+    def test_debug_objects_do_not_record_the_build_directory(self) -> None:
+        body = (b'\t.file\t1 "x.c"\n$Ltext0:\n'
+                b'.stabs "%s",100,0,0,$Ltext0\n'
+                b'.stabs "x.c",100,0,0,$Ltext0\n$LM1:\n\tdiv.s\t$f0,$f1,$f2\n')
+        first = level_c_gate.without_build_directory(body % b"/tmp/a/")
+        second = level_c_gate.without_build_directory(body % b"/root/elsewhere/deep/")
+        self.assertEqual(first, second)
+        self.assertNotIn(b"/tmp", first)
+        self.assertIn(b'.stabs "x.c"', first)
+        self.assertIn(b"$LM1:", first)
 
 
 if __name__ == "__main__":

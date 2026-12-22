@@ -110,7 +110,8 @@ class CompileBootTrialTests(unittest.TestCase):
                   "MATERIAL_RegisterForUpdate__FP12Material_PS2",
                   "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
                   "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
-                  "VRAM_RenderTo__FP12RenderTargetUi"}
+                  "VRAM_RenderTo__FP12RenderTargetUi",
+                  "sceGimPictureGetPalettePixels__FP13SceGimPictureii"}
         shared_files = {name: f"src/levels/shared/{name}.c" for name in shared}
         shared_files.update({
             "func_002840": "src/levels/shared/FRONTEND_002840.c",

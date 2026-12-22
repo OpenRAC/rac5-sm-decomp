@@ -1,3 +1,21 @@
+/* RAC5 role
+ * Symbol: func_1387E0
+ * Name: UpdateAttachedObject
+ * Kind: inferred
+ * Subsystem: Moby / Attached object
+ * Confidence: medium
+ * Behavior: Runs one frame of an attached object. When one of its two state
+ *   queries returns an active value, runs the movement test func_02EA00, calls
+ *   func_1394D0 with mode 12 when that returns nonzero, and registers a new
+ *   bounding box around the target object after removing the previous entry.
+ *   Otherwise passes the second state value to func_1394D0.
+ * Evidence: func_02EA00 returns 1 when the step moved the object at most 0.3
+ *   units. func_086440 receives a pool of D_001DE3F8 with the stored index,
+ *   and func_085E58 a pool with the new bounds. The class of the object and
+ *   the names of the states are not established.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x1387E0; one complete USA placement
+ */
+
 /* LEVEL_16:0x1387E0 -- per-frame update of an attached object: when its state allows, tests the attachment, then refreshes the pooled bounding box around its target (unregistering the previous pool entry first); otherwise forwards the state code. */
 typedef struct Obj Obj;
 
@@ -68,7 +86,7 @@ extern Pool D_001DE3F8[];
 
 extern int func_06FDC0(char *a0);
 extern int func_139988(Obj *a);
-extern int func_02EA00(char *cfg, Obj *o, char *data, int w, Col col, int z);
+extern int func_02EA00(char *cfg, Obj *o, char *data, int w, Col col, unsigned long z);
 extern void func_1394D0(Obj *o, int arg, int mode);
 extern void func_086440(Pool *pool, unsigned int index);
 extern void func_085E58(Pool *pool, Slot *slot, float *lo, float *hi, unsigned int flags);
