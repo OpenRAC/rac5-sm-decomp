@@ -105,7 +105,7 @@ job_build() {
         fi
         say "$version: $image"
         quiet "dump-$version" python3 tools/versions.py dump --version "$version" --image "$image"
-        python3 tools/versions.py check --version "$version"
+        python3 tools/versions.py check --version "$version" --image "$image"
         if [ "$version" = us ]; then
             boot=baserom/us/SCUS_976.15
             [ -f "$boot" ] || boot=baserom/SCUS_976.15
