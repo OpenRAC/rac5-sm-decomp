@@ -9,7 +9,9 @@ symbol sources that do not depend on the bytes being proved:
 3. the name itself: ``func_<address>`` / ``D_<address>`` carries the measured
    module-relative address;
 4. an opt-in, versioned table supplies qualified module-local compiler
-   helpers after object, helper and relocation identity checks.
+   helpers after object, helper and relocation identity checks;
+5. a second reviewed table names absolute linker symbols (``D_<address>_size``),
+   numbers that retail builds without a relocation (``level_absolute_symbols.py``).
 
 The retail module is the comparison target; it is never a symbol source. A
 source whose placeholder names need the retail relocation sites fails here
@@ -30,6 +32,8 @@ SHF_ALLOC = 2
 SHN_UNDEF, SHN_COMMON = 0, 0xFFF1
 STB_GLOBAL, STT_FUNC = 1, 2
 ADDRESS_IN_NAME = re.compile(r"^(?:func|D|DAT|d|jtbl|lbl|sub|off)_([0-9A-Fa-f]{6,8})$")
+# The size of the object at that address: an absolute linker symbol, never an address itself.
+ABSOLUTE_SIZE_NAME = re.compile(r"D_([0-9A-F]{8})_size")
 SOFT_DOUBLE_HELPERS = {"fptodp": 64, "dpcmp": 76, "dpsub": 100}
 # Names of the C++ runtime that its own bodies refer to, most of them written by the
 # compiler and not by the source (config/levels/cxx_runtime.tsv, tools/level_cxx_runtime.py).
@@ -175,7 +179,8 @@ def resolve_symbols(obj: dict, imports: dict[str, int],
                     ) -> tuple[dict[str, int], dict[str, str]]:
     """Resolve imports, exports, address names and reviewed local compiler calls."""
     qualified_local = qualified_local or {}
-    if set(qualified_local) - {*SOFT_DOUBLE_HELPERS, *CXX_RUNTIME_SYMBOLS, "__muldi3", "__register_frame_info_table",
+    helpers = {name for name in qualified_local if not ABSOLUTE_SIZE_NAME.fullmatch(name)}
+    if helpers - {*SOFT_DOUBLE_HELPERS, *CXX_RUNTIME_SYMBOLS, "__muldi3", "__register_frame_info_table",
                                "__deregister_frame_info", "module_frame_table",
                                "module_frame_object", "__terminate_handler",
                                "__unexpected_handler", "terminate__Fv"}:

@@ -1,8 +1,21 @@
-/* w12/b21 — SYSTEM_InitializeMcp__Fi
- * Reconstructed from the retail disassembly: load the IOP modules and the
- * sound driver, reset the GS/DMA path and wire the matrix stack, displist
- * database, VRAM, texture manager and the VSync interrupt.
+/* RAC5 role
+ * Symbol: SYSTEM_InitializeMcp__Fi
+ * Name: SYSTEM_InitializeMcp
+ * Kind: recovered
+ * Subsystem: System / Startup
+ * Confidence: high
+ * Behavior: Starts the parts of the machine that the game needs. It loads
+ *   six modules and the sound driver into the I/O processor and leaves the
+ *   program when one of them fails. Then it sets up memory, the DMA channels,
+ *   the graphics path, the matrix stack, the display lists, video memory and
+ *   textures, and installs the handler of the vertical blank interrupt.
+ * Evidence: The boot symbol table names this address and most of the called
+ *   functions. Interrupt 2 is the start of the vertical blank, and
+ *   VsyncIntHand__Fi counts it.
+ * Scope: SCUS_976.15, BOOT 0x01E83E70, one placement
  */
+
+/* USA boot 0x01E83E70, 388 bytes. */
 typedef struct MATRIX4 { float m[16]; } MATRIX4;
 typedef struct DLIB_DISPLIST_DB DLIB_DISPLIST_DB;
 
@@ -23,7 +36,7 @@ void exit(int code);
 int sceSdRemoteInit(void);
 int sceSifLoadModule(const char *name, int argc, const char *argv);
 void MEM_InitializeMemory(void);
-void sceDmaReset(int mode);
+int sceDmaReset(int mode);
 void sceGsResetPath(void);
 void sceGsSyncPath(int mode, int timeout);
 void SetMatrixStack(MATRIX4 *stack, unsigned int a, unsigned int b,
@@ -34,8 +47,8 @@ void LoadMatrix(MATRIX4 *matrix);
 void dlib_displist_db_init(DLIB_DISPLIST_DB *db, int mode);
 void VRAM_Initialize(void);
 void TEXMGR_Initialize(void);
-void VsyncIntHand__Fi(void);
-int AddIntcHandler(int cause, void (*handler)(void), int arg);
+int VsyncIntHand__Fi(int cause);
+int AddIntcHandler(int cause, int (*handler)(int cause), int arg);
 int EnableIntc(int cause);
 
 void SYSTEM_InitializeMcp__Fi(int mode) {

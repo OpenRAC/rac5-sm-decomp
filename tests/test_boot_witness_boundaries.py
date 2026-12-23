@@ -145,6 +145,15 @@ class WitnessBoundariesTests(unittest.TestCase):
         self.assertFalse(recorded_entries(program(*formed, before=(0x24020001, 0)), [(table, entry)], interval))
         self.assertFalse(recorded_entries(program(formed[0], formed[1] + 4), [(table, entry + 4)], interval))
         self.assertFalse(recorded_entries(program(), [(table, table)], interval))
+        # The recorded words of a removed function stand in front of the entry: the code before them decides.
+        words = program(*formed, before=(0x27BD0020, 0))
+        words[4:6] = 0x03E00008, 0x00001021
+        leftover = {entry: TEXT_START + 0x18}
+        self.assertFalse(recorded_entries(words, [], interval))
+        self.assertEqual(recorded_entries(words, [], interval, leftover), {entry: [site]})
+        self.assertFalse(recorded_entries(program(before=(0x27BD0020, 0)), [], interval, leftover))   # no address formed
+        words[4] = 0x24020001                                                    # no return before them
+        self.assertFalse(recorded_entries(words, [], interval, leftover))
         self.assertTrue(ends_before(program(before=(0x08000000, 0)), entry))
         self.assertFalse(ends_before(program(before=(0x10400002, 0)), entry))
 

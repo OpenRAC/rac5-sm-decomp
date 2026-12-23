@@ -93,7 +93,9 @@ such a body the gate also accepts an address that the program itself keeps. Eith
 an aligned word of `.data` holds it (a function table, a pointer or a frame record),
 or code completes it with `addiu` over a register that has the same `lui` result on
 every path of its label interval. The entry must be aligned, and the code before it
-must end in a return or a direct jump. The other conditions stay the same: closed
+must end in a return or a direct jump. The recorded words of removed functions
+([`config/boot/linker_residue.tsv`](../../config/boot/linker_residue.tsv)) may stand
+between that end and the entry, because nothing enters them either. The other conditions stay the same: closed
 return flow, no branch into the body, one zero word that nothing enters, and either
 an entry behind that word or `reviewed_return_bytes`.
 

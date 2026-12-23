@@ -17025,3 +17025,81 @@ src/levels/24_treehouse/LEVEL_24_092908.cc  -fbyte-bool -fno-exceptions -fopt-st
 # The C++ command line of the game. This body calls qpack() of
 # src/levels/shared/ee_helpers.h.
 src/boot/func_01E79510.cc    prodg2953cxx as=r5900-loop6 -O2 -G0 -fopt-stack -fbyte-bool -fno-exceptions -g -mno-check-zero-division
+src/levels/frontend/FRONTEND_007ED8.c  -fopt-stack -g -mno-check-zero-division
+src/levels/frontend/HUD/hud/FRONTEND_011768.c  -fopt-stack -g -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_099540.c  -fopt-stack -g -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_09FDA8.c  -fopt-stack -g -mno-check-zero-division
+src/levels/01_pokitaru/LEVEL_01_0A2F20.c  -fopt-stack -g -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_09FC10.c  -fopt-stack -g -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_0A6698.c  -fopt-stack -g -mno-check-zero-division
+src/levels/02_ryllus/LEVEL_02_0A9830.c  -fopt-stack -g -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_0992C8.c  -fopt-stack -g -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_09FB30.c  -fopt-stack -g -mno-check-zero-division
+src/levels/03_kalidon/LEVEL_03_0A2CA0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_09C648.c  -fopt-stack -g -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_0A4FC0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/04_metalis/LEVEL_04_0A8130.c  -fopt-stack -g -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_096BA0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_09E360.c  -fopt-stack -g -mno-check-zero-division
+src/levels/05_medical_outpost/LEVEL_05_0A14E0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_092250.c  -fopt-stack -g -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_09A580.c  -fopt-stack -g -mno-check-zero-division
+src/levels/06_challax/LEVEL_06_09D6F0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_09B520.c  -fopt-stack -g -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_0A1D88.c  -fopt-stack -g -mno-check-zero-division
+src/levels/07_dreamtime/LEVEL_07_0A4F20.c  -fopt-stack -g -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_0A15E0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_0AA6A8.c  -fopt-stack -g -mno-check-zero-division
+src/levels/08_dayni_moon/LEVEL_08_0AD818.c  -fopt-stack -g -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_095DF0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_09D060.c  -fopt-stack -g -mno-check-zero-division
+src/levels/09_inside_clank/LEVEL_09_0A01D0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_099A08.c  -fopt-stack -g -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_0A0E88.c  -fopt-stack -g -mno-check-zero-division
+src/levels/10_quodrona/LEVEL_10_0A4038.c  -fopt-stack -g -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_07D478.c  -fopt-stack -g -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_0806E8.c  -fopt-stack -g -mno-check-zero-division
+src/levels/15_giant_clank_metalis/LEVEL_15_083818.c  -fopt-stack -g -mno-check-zero-division
+src/levels/16_multiplayer_01/LEVEL_16_08A0C0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/16_multiplayer_01/LEVEL_16_08F060.c  -fopt-stack -g -mno-check-zero-division
+src/levels/16_multiplayer_01/LEVEL_16_092180.c  -fopt-stack -g -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_08AB00.c  -fopt-stack -g -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_08E558.c  -fopt-stack -g -mno-check-zero-division
+src/levels/17_multiplayer_02/LEVEL_17_091678.c  -fopt-stack -g -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_089A08.c  -fopt-stack -g -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_08E078.c  -fopt-stack -g -mno-check-zero-division
+src/levels/18_multiplayer_03/LEVEL_18_091190.c  -fopt-stack -g -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_08A570.c  -fopt-stack -g -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_08E8F8.c  -fopt-stack -g -mno-check-zero-division
+src/levels/19_multiplayer_04/LEVEL_19_091A10.c  -fopt-stack -g -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_077800.c  -fopt-stack -g -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_079968.c  -fopt-stack -g -mno-check-zero-division
+src/levels/20_multiplayer_lobby/LEVEL_20_07C878.c  -fopt-stack -g -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_08A200.c  -fopt-stack -g -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_08E428.c  -fopt-stack -g -mno-check-zero-division
+src/levels/22_skyboard_kalidon/LEVEL_22_091530.c  -fopt-stack -g -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_08EEC8.c  -fopt-stack -g -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_096AF0.c  -fopt-stack -g -mno-check-zero-division
+src/levels/23_skyboard_challax/LEVEL_23_099C60.c  -fopt-stack -g -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_092498.c  -fopt-stack -g -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_099628.c  -fopt-stack -g -mno-check-zero-division
+src/levels/24_treehouse/LEVEL_24_09C798.c  -fopt-stack -g -mno-check-zero-division
+# Library functions like their neighbours. These bodies call helpers of
+# src/boot/ee_boot_helpers.h for $gp and interrupts.
+src/boot/func_01EA3860.c    sdk991111 -O2 -G0
+src/boot/scePadSetDmaCallback.c    sdk991111 -O2 -G0
+src/boot/func_01EC27A8.c    sdk991111 -O2 -G0
+src/boot/sceSdRemote.c    sdk991111 -O2 -G0
+src/boot/func_01ED1CB0.c    sdk991111 -O2 -G0
+src/boot/sceSifAddCmdHandler.c    sdk991111 -O2 -G0
+src/boot/func_01ED4088.c    sdk991111 -O2 -G0
+src/boot/sceSifCallRpc.c    sdk991111 -O2 -G0
+src/boot/scePowerOffHandler.c    sdk991111 -O2 -G0
+src/boot/func_01ED5430.c    sdk991111 -O2 -G0
+src/boot/iSetTimerHandler.c    sdk991111 -O2 -G0
+src/boot/sceSifExecNotifyHandler.c    sdk991111 -O2 -G0
+# The command line of the game. These bodies call helpers of
+# src/boot/ee_boot_helpers.h.
+src/boot/VsyncIntHand__Fi.c    prodg2953 as=r5900-loop6 -O2 -G0 -fopt-stack -g -mno-check-zero-division
+src/boot/mult64anddiv.c    prodg2953 as=r5900-loop6 -O2 -G0 -fopt-stack -g -mno-check-zero-division
+src/boot/func_01EBDAE8.c    prodg2953 as=r5900-loop6 -O2 -G0 -fopt-stack -g -mno-check-zero-division

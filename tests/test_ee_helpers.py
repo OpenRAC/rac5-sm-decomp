@@ -1,4 +1,4 @@
-"""One reviewed header may hold inline assembly, and sources may only call its helpers."""
+"""Two reviewed headers may hold inline assembly, and sources may only call their helpers."""
 import hashlib
 from pathlib import Path
 import re
@@ -17,35 +17,62 @@ from level_source_layout import pinned_headers
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = (ROOT / policy.HELPER_HEADER).read_text(encoding="utf-8")
-INCLUDE = f'#include "ee_helpers.h" /* sha256: {policy.HELPER_HEADER_SHA256} */\n'
+BOOT_HEADER = (ROOT / policy.BOOT_HELPER_HEADER).read_text(encoding="utf-8")
+INCLUDE = f'#include "ee_helpers.h" /* sha256: {policy.HELPER_HEADERS[policy.HELPER_HEADER]} */\n'
+BOOT_INCLUDE = (f'#include "ee_boot_helpers.h" /* sha256: '
+                f'{policy.HELPER_HEADERS[policy.BOOT_HELPER_HEADER]} */\n')
 BODY = ("void func_000100(u128 *out, unsigned int size)\n"
         "{\n    *out = qpack(0, 0, 0, size);\n    CpuSync();\n}\n")
+BOOT_BODY = ("void func_01000100(void **slot, void *(*function)(void))\n"
+             "{\n    void *old = CpuLoadGp(slot);\n    *slot = function();\n    CpuSetGp(old);\n"
+             "    CpuSync();\n    CpuEnableInt();\n}\n")
 ASSEMBLY = "assembly or fixed-register"
-# The closed list. A new helper needs its evidence in the header and a review of this rule.
+# The closed lists. A new helper needs its evidence in the header and a review of this rule.
 HELPERS = ("CpuSync", "qpack")
+BOOT_HELPERS = ("CpuSyncP", "CpuEnableInt", "CpuGetGp", "CpuGp", "CpuSwapGp", "CpuStoreGp",
+                "CpuLoadGp", "CpuSetGp", "plzcw_asm")
 
 
-def pinned(text: str) -> str:
-    return f'#include "ee_helpers.h" /* sha256: {hashlib.sha256(text.encode()).hexdigest()} */\n'
+def pinned(text: str, name: str = "ee_helpers.h") -> str:
+    return f'#include "{name}" /* sha256: {hashlib.sha256(text.encode()).hexdigest()} */\n'
 
 
-def expand(header: str, source: str) -> str:
+def expand(header: str, source: str, name: str = "ee_helpers.h") -> str:
     """What a preprocessor makes of SOURCE: line markers, no comments, no directives."""
     def plain(text: str) -> str:
         text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
         return re.sub(r"(?m)^#[^\n]*\n", "", text)
-    return (f'# 1 "unit.c"\n# 1 "ee_helpers.h" 1\n{plain(header)}\n# 2 "unit.c" 2\n{plain(source)}')
+    return (f'# 1 "unit.c"\n# 1 "{name}" 1\n{plain(header)}\n# 2 "unit.c" 2\n{plain(source)}')
+
+
+def expand_both(header: str, boot_header: str, source: str) -> str:
+    """A boot source that includes both headers."""
+    return expand(header, "") + expand(boot_header, source, "ee_boot_helpers.h")
 
 
 class HelperPolicyTests(unittest.TestCase):
-    def test_header_is_pinned_and_holds_the_closed_list_only(self):
-        self.assertEqual(policy.helper_header_errors(HEADER), [])
-        self.assertEqual(policy.helper_header_errors(HEADER.replace("\n", "\r\n")), [])
-        code = re.sub(r"/\*.*?\*/", " ", HEADER, flags=re.S)
-        self.assertEqual(tuple(re.findall(r"(\w+)\([^)]*\)\s*\{", code)), HELPERS)
-        self.assertEqual(len(re.findall(r"\b(?:asm|__asm|__asm__)\b", code)), len(HELPERS))
-        self.assertNotRegex(code, r'\bregister\b|__asm__[^;]*\(\s*""')
-        self.assertEqual(code.count("static __inline__"), len(HELPERS))
+    def test_headers_are_pinned_and_hold_the_closed_lists_only(self):
+        self.assertEqual(list(policy.HELPER_HEADERS),
+                         [policy.HELPER_HEADER, policy.BOOT_HELPER_HEADER])
+        for name, text, helpers in ((policy.HELPER_HEADER, HEADER, HELPERS),
+                                    (policy.BOOT_HELPER_HEADER, BOOT_HEADER, BOOT_HELPERS)):
+            with self.subTest(name=name):
+                self.assertEqual(policy.helper_header_errors(text, name), [])
+                self.assertEqual(policy.helper_header_errors(text.replace("\n", "\r\n"), name), [])
+                code = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+                self.assertEqual(tuple(re.findall(r"(\w+)\([^)]*\)\s*\{", code)), helpers)
+                self.assertEqual(len(re.findall(r"\b(?:asm|__asm|__asm__)\b", code)), len(helpers))
+                self.assertNotRegex(code, r'__asm__[^;]*\(\s*""\s*[:)]')
+                self.assertEqual(code.count("static __inline__"), len(helpers))
+                # One register variable: CpuGp() names $gp, which is fixed for the compiler anyway.
+                self.assertEqual(re.findall(r"\bregister\b[^;]*;", code),
+                                 ['register void *gp __asm__("$28");'] if "CpuGp" in helpers else [])
+
+    def test_no_helper_exists_twice(self):
+        self.assertEqual(set(HELPERS) & set(BOOT_HELPERS), set())
+        with self.assertRaises(KeyError):
+            policy.helper_header_errors(HEADER, "src/boot/other.h")
+        self.assertTrue(policy.helper_header_errors(BOOT_HEADER))
 
     def test_a_source_may_include_the_header_and_call_a_helper(self):
         source = INCLUDE + BODY
@@ -54,6 +81,18 @@ class HelperPolicyTests(unittest.TestCase):
         for folder in ("src/levels/shared", "src/levels/frontend", "src/boot"):
             staged = pinned_headers(ROOT / folder / "unit.c", source.encode())
             self.assertEqual(list(staged), ["ee_helpers.h"])
+
+    def test_a_boot_source_may_include_both_headers(self):
+        source = INCLUDE + BOOT_INCLUDE + BOOT_BODY
+        self.assertEqual(policy.policy_errors(source), [])
+        expanded = expand_both(HEADER, BOOT_HEADER, source)
+        self.assertEqual(policy.policy_errors(expanded, preprocessed=True), [])
+        self.assertTrue(policy.policy_errors(expanded))
+        staged = pinned_headers(ROOT / "src/boot/unit.c", source.encode())
+        self.assertEqual(list(staged), ["ee_helpers.h", "ee_boot_helpers.h"])
+        # The second header stands beside the boot sources: a level source cannot include it.
+        with self.assertRaises(FileNotFoundError):
+            pinned_headers(ROOT / "src/levels/shared/unit.c", source.encode())
 
     def test_a_cxx_source_may_call_a_helper(self):
         source = INCLUDE + 'extern "C" ' + BODY
@@ -97,12 +136,25 @@ class HelperPolicyTests(unittest.TestCase):
                 self.assertNotEqual(changed, HEADER)
                 self.assertTrue(policy.helper_header_errors(changed))
                 self.assertTrue(policy.policy_errors(expand(changed, source), preprocessed=True))
+        for changed in (
+            BOOT_HEADER.replace('"$28"', '"$16"'),
+            BOOT_HEADER.replace(' : "memory"', "", 1),
+            BOOT_HEADER.replace('"ei"', '"di"'),
+            BOOT_HEADER.replace("#endif", 'static __inline__ void CpuDisableInt(void) '
+                                '{ __asm__ __volatile__("di"); }\n#endif'),
+        ):
+            with self.subTest(changed=changed[-60:]):
+                self.assertNotEqual(changed, BOOT_HEADER)
+                self.assertTrue(policy.helper_header_errors(changed, policy.BOOT_HELPER_HEADER))
+                self.assertTrue(policy.policy_errors(expand_both(HEADER, changed, BOOT_BODY),
+                                                     preprocessed=True))
         # A second copy behind the included one is a local copy.
-        twice = expand(HEADER, source) + expand(HEADER, "")
-        self.assertTrue(policy.policy_errors(twice, preprocessed=True))
+        for twice in (expand(HEADER, source) + expand(HEADER, ""),
+                      expand_both(HEADER, BOOT_HEADER, BOOT_BODY) + expand(BOOT_HEADER, "")):
+            self.assertTrue(policy.policy_errors(twice, preprocessed=True))
 
     def test_a_changed_header_or_pin_stops_the_check(self):
-        with patch.object(policy, "HELPER_HEADER_SHA256", "0" * 64):
+        with patch.dict(policy.HELPER_HEADERS, {policy.HELPER_HEADER: "0" * 64}):
             policy._helper_tokens.cache_clear()
             try:
                 with self.assertRaisesRegex(ValueError, "differs from its reviewed text"):
@@ -110,7 +162,7 @@ class HelperPolicyTests(unittest.TestCase):
             finally:
                 policy._helper_tokens.cache_clear()
 
-    def test_repository_check_accepts_one_file_only(self):
+    def test_repository_check_accepts_the_two_files_only(self):
         def check(name: str, text: str) -> list[str]:
             with tempfile.TemporaryDirectory() as directory:
                 path = Path(directory) / name
@@ -120,7 +172,11 @@ class HelperPolicyTests(unittest.TestCase):
                         "subprocess.run", return_value=SimpleNamespace(stdout=name.encode() + b"\0")):
                     return check_repository.check()
         self.assertEqual(check(policy.HELPER_HEADER, HEADER), [])
+        self.assertEqual(check(policy.BOOT_HELPER_HEADER, BOOT_HEADER), [])
         self.assertIn("reviewed text", check(policy.HELPER_HEADER, HEADER + "\n")[0])
+        self.assertIn("reviewed text", check(policy.HELPER_HEADER, BOOT_HEADER)[0])
+        self.assertIn("reviewed text", check(policy.BOOT_HELPER_HEADER, BOOT_HEADER + "\n")[0])
+        self.assertEqual(len(check("src/levels/shared/ee_boot_helpers.h", BOOT_HEADER)), len(BOOT_HELPERS))
         for name in ("src/boot/ee_helpers.h", "src/levels/frontend/ee_helpers.h", "nonmatching/boot/pack.h"):
             self.assertEqual(len(check(name, HEADER)), len(HELPERS), name)
 
@@ -134,14 +190,19 @@ class HelperGateTests(unittest.TestCase):
             if stdout is None:
                 raise RuntimeError("compiler reached")
             source = next(cwd.glob("unit.c"))
-            stdout.write_text(expand((cwd / "ee_helpers.h").read_text(encoding="utf-8"),
-                                     source.read_text(encoding="utf-8")), encoding="utf-8")
+            text = source.read_text(encoding="utf-8")
+            if (cwd / "ee_boot_helpers.h").exists():
+                text = expand((cwd / "ee_boot_helpers.h").read_text(encoding="utf-8"), text)
+            stdout.write_text(expand((cwd / "ee_helpers.h").read_text(encoding="utf-8"), text),
+                              encoding="utf-8")
         return run
 
-    def boot(self, root: Path, header: str, include: str) -> list[str]:
+    def boot(self, root: Path, header: str, include: str, boot_header: str = "") -> list[str]:
         source = root / "unit.c"
-        source.write_text(include + BODY, encoding="utf-8")
+        source.write_text(include + (BOOT_BODY if boot_header else BODY), encoding="utf-8")
         (root / "ee_helpers.h").write_text(header, encoding="utf-8")
+        if boot_header:
+            (root / "ee_boot_helpers.h").write_text(boot_header, encoding="utf-8")
         item = SimpleNamespace(name="unit", source_sha256=boot.normalized_digest(source))
         profile = {"id": "synthetic", "flags": {"cpp": [], "cc1": [], "as": []}}
         commands: list[str] = []
@@ -184,6 +245,17 @@ class HelperGateTests(unittest.TestCase):
                 # and a new pin does not make another content acceptable.
                 with self.assertRaisesRegex(ValueError, "preprocessed input: .*" + ASSEMBLY):
                     gate(root, changed, pinned(changed))
+
+    def test_boot_gate_accepts_both_headers_and_refuses_a_changed_one(self):
+        changed = BOOT_HEADER.replace('"ei"', '"di"')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with self.assertRaisesRegex(RuntimeError, "compiler reached"):
+                self.boot(root, HEADER, INCLUDE + BOOT_INCLUDE, BOOT_HEADER)
+            with self.assertRaisesRegex(ValueError, "pinned header differs"):
+                self.boot(root, HEADER, INCLUDE + BOOT_INCLUDE, changed)
+            with self.assertRaisesRegex(ValueError, "preprocessed input: .*" + ASSEMBLY):
+                self.boot(root, HEADER, INCLUDE + pinned(changed, "ee_boot_helpers.h"), changed)
 
 
 if __name__ == "__main__":

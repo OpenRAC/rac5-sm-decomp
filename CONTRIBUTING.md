@@ -8,9 +8,9 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    rebuilt from public sources by `bash tools/compiler/build_gnu_ee.sh`
    ([getting the tools](docs/contributing/toolchain.md),
    [docs/build/building.md](docs/build/building.md)). The pinned USA input and the SNR2 and
-   boot metadata are verified: **1,657** narrowly accepted boot placements
-   (457,308 bytes), one 476-byte frontend function, two shared level
-   functions and, counted separately, 107,734 accepted level-body placements.
+   boot metadata are verified: **1,672** narrowly accepted boot placements
+   (460,576 bytes), one 476-byte frontend function, two shared level
+   functions and, counted separately, 107,796 accepted level-body placements.
    The level compiler profiles, the complete function catalogue and
    the game-wide progress build remain open.
 2. **Choose a scope.** Check the open issues and pull requests, and keep one
@@ -62,9 +62,9 @@ progress from symbol names.
   instruction words and no patched compiler output to force a match. Hybrid
   experiments stay private, and their original instructions remain in the
   assembly baseline with no C credit. The one exception comes from
-  OpenRAC/rac1-decomp and OpenRAC/rac2-decomp: a function may call a reviewed
-  helper of [`ee_helpers.h`](src/levels/shared/ee_helpers.h), `CpuSync()` (also
-  in RAC1 and RAC2) or `qpack()` (added here), as
+  OpenRAC/rac1-decomp, OpenRAC/rac2-decomp and OpenRAC/rac3-decomp: a function may
+  call a reviewed helper of [`ee_helpers.h`](src/levels/shared/ee_helpers.h), a boot
+  function also one of [`ee_boot_helpers.h`](src/boot/ee_boot_helpers.h), as
   [working rule 6](AGENTS.md#seven-working-rules) describes. Include the header with
   its pin, `#include "ee_helpers.h" /* sha256: ... */`, and leave the assembly in it. A
   declaration may use an assembler-name

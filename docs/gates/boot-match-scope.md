@@ -11,7 +11,7 @@ The further boot bodies were promoted the same way under the
 retail boundary, symbol mangling, callers, callees and behaviour, then moved
 from `nonmatching/boot/` to `src/boot/`, added to the enumerated accepted set,
 and requalified by the complete private gate at the final commit. The accepted
-scope is therefore **1,657 boot placements covering 457,308 boot `.text` bytes**,
+scope is therefore **1,672 boot placements covering 460,576 boot `.text` bytes**,
 listed in `tools/boot_c_campaign.py` and pinned by
 `config/boot/compiler_trial.json`. Each accepted source supplies its whole owned
 range: one catalogued body per owner and a normal return. A reviewed body may
@@ -50,8 +50,8 @@ candidate and reached the frontend's `SNR2` header. The original compiler
 executable and all level compiler profiles remain unidentified.
 
 The gate writes a private `build/boot-trial-gate/report.json` only after every
-check succeeds, with `counted_matches: 1657`, `counted_bytes: 457308`, and
-`accepted_functions` listing the 1,657 accepted retail symbols. It initializes the
+check succeeds, with `counted_matches: 1672`, `counted_bytes: 460576`, and
+`accepted_functions` listing the 1,672 accepted retail symbols. It initializes the
 report as `incomplete` with zero matches before checking anything. This report is
 evidence for the accepted boot placements; the ByteMatch report remains an
 optimistic candidate-code estimate, not a qualified game-wide percentage. If a source, compiler, linker, boundary or boot
@@ -70,22 +70,38 @@ starting point, but do not automatically accept other C bodies. Inline assembly
 and fixed-register experiments are not C evidence and remain outside the public
 C campaign.
 
-The two reviewed EE helpers are the only exception. The project owner took the
-rule from OpenRAC/rac1-decomp and OpenRAC/rac2-decomp on 23 December 2026. Both
-projects keep small inline-assembly helpers in `include/common.h`; their
-functions call them and hold no assembly themselves. Here the helpers are in
-[`src/levels/shared/ee_helpers.h`](../../src/levels/shared/ee_helpers.h):
+The reviewed EE helpers are the only exception. The project owner took the
+rule from OpenRAC/rac1-decomp and OpenRAC/rac2-decomp on 23 December 2026, and
+later that day also from OpenRAC/rac3-decomp. These projects keep small
+inline-assembly helpers in shared headers (`include/common.h` in RAC1 and RAC2,
+`include/cpu.h` and `include/vu0.h` in RAC3); their functions call them and hold
+no assembly themselves. Here the helpers are in two headers. A new boot helper
+therefore changes no pin of the level sources.
 
-| Helper | Operation | In RAC1 and RAC2 |
+| Helper | Operation | Origin |
 | --- | --- | --- |
-| `CpuSync()` | one `sync` | yes, under the same name |
-| `qpack()` | a 128-bit DMA tag packed from words, six instructions | no; an addition of the same kind |
+| [`ee_helpers.h`](../../src/levels/shared/ee_helpers.h), all sources | | |
+| `CpuSync()` | one `sync` | RAC1, RAC2 and RAC3, under the same name |
+| `qpack()` | a 128-bit DMA tag packed from words, six instructions | none; an addition of the same kind |
+| [`ee_boot_helpers.h`](../../src/boot/ee_boot_helpers.h), boot sources | | |
+| `CpuSyncP()` | one `sync.p` | RAC1 and RAC3 |
+| `CpuEnableInt()` | one `ei` | RAC1, RAC2 and RAC3 |
+| `CpuGetGp()` | a copy of `$gp` | RAC3 |
+| `CpuGp()` | `$gp` itself, for a plain store | RAC3 |
+| `CpuSwapGp()` | sets `$gp` and returns the value before, two moves | RAC3 |
+| `CpuStoreGp()` | a store of `$gp` that may write any memory | RAC3 |
+| `CpuLoadGp()` | sets `$gp` from memory and returns the value before | RAC3 |
+| `CpuSetGp()` | sets `$gp` | RAC3 |
+| `plzcw_asm()` | `plzcw` on a 32-bit register | RAC3 |
+
+The headers name the commit of the origin and the retail functions that show
+each operation.
 
 A body that calls a helper is accepted under the same conditions as any other:
 its own object supplies the complete range and every byte equals retail. The
-helper earns nothing by itself. Three checks keep the exception to this one
-file. `tools/check_repository.py` compares the header with its reviewed text and
+helper earns nothing by itself. Three checks keep the exception to these two
+files. `tools/check_repository.py` compares each header with its reviewed text and
 refuses inline assembly in every other tracked source and header, exact copies
 included. Each source includes the header with its SHA-256, so the digest of
-the source covers the helpers. After preprocessing, the gates accept the
+the source covers the helpers. After preprocessing, the gates accept each
 complete, unchanged header once and refuse any other assembly.

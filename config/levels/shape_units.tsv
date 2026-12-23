@@ -39,7 +39,7 @@ frontend	FRONTEND_00BC88	function	92	1	1	1	1	1	src/levels/frontend/FRONTEND_00BC
 frontend	FRONTEND_011510	function	68	1	1	1	1	1	src/levels/frontend/FRONTEND_011510.c		
 frontend	FRONTEND_011558	function	236	1	1	1	1	1	src/levels/frontend/FRONTEND_011558.c		
 frontend	FRONTEND_011680	function	72	1	1	1	1	1	src/levels/frontend/FRONTEND_011680.c		
-frontend	FRONTEND_011768	function	876	1	0	1	0	1			HUD/hud.cpp
+frontend	FRONTEND_011768	function	876	1	1	1	1	1	src/levels/frontend/HUD/hud/FRONTEND_011768.c		HUD/hud.cpp
 frontend	FRONTEND_013C10	function	684	1	1	1	1	1	src/levels/frontend/FRONTEND_013C10.c		
 frontend	FRONTEND_014180	function	984	1	1	1	1	1	src/levels/frontend/FRONTEND_014180.c		
 frontend	FRONTEND_015530	function	576	1	1	1	1	1	src/levels/frontend/FRONTEND_015530.c		
@@ -3414,7 +3414,7 @@ shared	FRONTEND_007A58	function	136	1	1	1	1	20	src/levels/frontend/FRONTEND_007A
 shared	FRONTEND_007B38	function	188	1	1	1	1	20	src/levels/frontend/FRONTEND_007B38.c		
 shared	FRONTEND_007BF8	function	20	1	1	1	1	20	src/levels/shared/FRONTEND_007BF8.c		
 shared	FRONTEND_007C10	function	712	1	1	1	1	20	src/levels/frontend/FRONTEND_007C10.c	TEXMGR_SetActiveTextureFromRenderTarget__FP12RenderTargetb	
-shared	FRONTEND_007ED8	function	896	1	0	1	0	20		TEXMGR_SetCurrent__FUi	
+shared	FRONTEND_007ED8	function	896	1	1	1	1	20	src/levels/frontend/FRONTEND_007ED8.c	TEXMGR_SetCurrent__FUi	
 shared	FRONTEND_008260	function	336	1	1	1	1	20	src/levels/frontend/TEXMGR_SetColorIndexWithColorTo__FP13SceGimPictureUiUiP29tTEXMGR_ALPHA_COLOR_TOLERANCE_FRONTEND.c	TEXMGR_SetColorIndexWithColorTo__FP13SceGimPictureUiUiP29tTEXMGR_ALPHA_COLOR_TOLERANCE	
 shared	FRONTEND_0083B8	function	64	1	1	1	1	20	src/levels/frontend/FRONTEND_0083B8.c		
 shared	FRONTEND_0083F8	function	52	1	1	1	1	20	src/levels/frontend/FRONTEND_0083F8.c		
@@ -5228,7 +5228,7 @@ shared	LEVEL_01_099350	function	164	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_0993F8	fragment	120	1	1	0	0	19	src/levels/01_pokitaru/LEVEL_01_0993F8.c		
 shared	LEVEL_01_099470	fragment	100	1	1	0	0	19	src/levels/01_pokitaru/LEVEL_01_099470.c		
 shared	LEVEL_01_0994D8	function	100	1	1	1	1	17	src/levels/01_pokitaru/LEVEL_01_0994D8.c		
-shared	LEVEL_01_099540	function	228	1	0	1	0	19			
+shared	LEVEL_01_099540	function	228	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_099540.c		
 shared	LEVEL_01_099628	function	484	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_099628.c		
 shared	LEVEL_01_099810	function	292	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_099810.c		
 shared	LEVEL_01_099938	function	120	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_099938.c		
@@ -5265,7 +5265,7 @@ shared	LEVEL_01_09FB18	function	36	1	1	1	1	19	src/levels/shared/LEVEL_01_09FB18.
 shared	LEVEL_01_09FB40	function	48	1	1	1	1	12	src/levels/01_pokitaru/LEVEL_01_09FB40.c		
 shared	LEVEL_01_09FB70	function	164	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_09FB70.c		
 shared	LEVEL_01_09FC18	function	400	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_09FC18.c		
-shared	LEVEL_01_09FDA8	function	228	1	0	1	0	19			
+shared	LEVEL_01_09FDA8	function	228	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_09FDA8.c		
 shared	LEVEL_01_09FE90	function	372	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_09FE90.c		
 shared	LEVEL_01_0A0008	function	280	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A0008.c		
 shared	LEVEL_01_0A0120	function	140	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A0120.c		

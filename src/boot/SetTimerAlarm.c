@@ -26,8 +26,8 @@ typedef struct Type1 {
 } Type1;
 extern Type1 *D_01FE99C0;
 extern int AllocTimerCounter(void);
-extern int SetTimerHandler(int id, int arg0, void *cb, void *arg);
-extern void StartTimerCounter(int id);
+extern int SetTimerHandler(int id, unsigned long time, void *cb, void *arg);
+extern int StartTimerCounter(int id);
 extern unsigned long func_01ED9F10(int timer, unsigned long time, unsigned long now, Type1 *alarm);
 extern int DIntr(void);
 extern int EIntr(void);

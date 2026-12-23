@@ -117,6 +117,33 @@ names, with one file per placement where the address differs, and the original
 batch source is named in a header comment. The byte comparison proves each
 renamed source exactly like the others.
 
+### Absolute linker symbols
+
+A program can take the size of an embedded file from a symbol that its assembler or
+linker defines (`name_size = name_end - name`). Such a symbol has a value and no section.
+C uses it as an address that is never read: `extern char D_00032880_size[];` and
+`(int)D_00032880_size`. The compiler writes `lui`/`addiu` with a HI16/LO16 relocation pair.
+The linker resolves the pair completely, so the module has no relocation there. A plain
+constant looks different: all pinned compilers build it with `lui`/`ori`.
+
+The [absolute symbol table](../../config/levels/absolute_symbols.tsv) lists the reviewed
+names. A row gives module, source, symbol, value, measured object, body-relative
+relocation offsets and evidence. `tools/level_absolute_symbols.py` requires that
+
+- the value equals the length that the embedded file states in its own blocks,
+- the body refers to that file with a relocated address,
+- the object builds the number with plain `lui`/`addiu` pairs at the listed offsets, and
+- retail has the same pairs, and neither a packed nor a named relocation touches them.
+
+Any other name of this form stays unresolved, and the link fails. The gate also requires a
+retail relocation of the same kind at every other place where a body refers to an outside
+name. The bytes do not show that: `D_00044100` gives the same words as the number. In the 21 modules only
+one function has such pairs, two of them, in `FRONTEND.REL` at `0x011978` and `0x0119A0`.
+The boot is independent evidence for the mechanism. Its symbol table holds five symbols of
+this kind: `_heap_size` and `_stack_size` (`0x8000`), `_jmsheap_start` (`0x100000`),
+`_code_size`, and `_end` rounded to a page. `_start` and `func_01E8FDB8` build
+the first three with `lui`/`addiu` too.
+
 ### Placement-local C symbols
 
 The [local call table](../../config/levels/local_c_calls.tsv) binds an

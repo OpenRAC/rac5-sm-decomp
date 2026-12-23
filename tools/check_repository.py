@@ -4,9 +4,10 @@
 from __future__ import annotations
 
 import subprocess
+from functools import partial
 from pathlib import Path
 
-from c_source_policy import HELPER_HEADER, helper_header_errors, policy_errors
+from c_source_policy import HELPER_HEADERS, helper_header_errors, policy_errors
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIVATE_DIRS = ("baserom/", "asm/", "build/", "toolchain/", "work/", "assets/")
@@ -77,7 +78,8 @@ def check() -> list[str]:
                 # Same universal-newline text that Path.read_text() returns.
                 text = (head.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
                         if head else path.read_text(encoding="utf-8"))
-                errors = helper_header_errors if name == HELPER_HEADER else policy_errors
+                errors = (partial(helper_header_errors, name=name) if name in HELPER_HEADERS
+                          else policy_errors)
                 problems.extend(f"{name}: {reason}" for reason in errors(text))
     return problems
 

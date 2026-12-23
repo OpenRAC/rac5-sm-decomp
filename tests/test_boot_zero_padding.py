@@ -35,6 +35,23 @@ class BootZeroPaddingTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "invalid"):
                     boot_zero_padding.read()
 
+    def test_interior_alignment_follows_accepted_bodies(self) -> None:
+        padding = boot_zero_padding.read()
+        interior = boot_zero_padding.interior_alignment(padding)
+        self.assertTrue(interior)
+        self.assertTrue(all(size > 0 and size % 4 == 0 for size in interior.values()))
+        lines = boot_zero_padding.INTERIOR.read_text(encoding="utf-8").splitlines()
+        for changed, message in ((lines[:2] + lines[3:], "missing"),
+                                 (lines + ["0x01E62504\t4"], "follows no accepted body"),
+                                 ([lines[0], lines[1], lines[2] + "00", *lines[3:]], "invalid"),
+                                 (["# other", *lines[1:]], "stale")):
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "interior.tsv"
+                path.write_text("\n".join(changed) + "\n", encoding="utf-8", newline="\n")
+                with patch.object(boot_zero_padding, "INTERIOR", path):
+                    with self.assertRaisesRegex(ValueError, message):
+                        boot_zero_padding.interior_alignment(padding)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -14,24 +14,24 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c`, `*.cc` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 1,657 compiler-produced C objects. Its verified
-catalogue records 1,657 bodies (457,308 compiled bytes plus 3,152 zero alignment
-bytes). Of these, 1,657 reviewed placements supply 457,308 accepted C bytes.
+The current campaign contains 1,672 compiler-produced C objects. Its verified
+catalogue records 1,672 bodies (460,576 compiled bytes plus 3,180 zero alignment
+bytes). Of these, 1,672 reviewed placements supply 460,576 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
 [`config/cflags.txt`](../../config/cflags.txt) and applied by the gate; the profile
-keeps its global flags. Another pinned compiler handles 837 objects: 405 use SN
+keeps its global flags. Another pinned compiler handles 852 objects: 408 use SN
 ProDG 3.01 `ee-gcc2953`
 ([route P](../compiler/compiler-status.md#a-second-pinned-compiler-route-p)),
-six its C++ compiler, 331 use Sony SDK `2.9-ee-991111`
+six its C++ compiler, 343 use Sony SDK `2.9-ee-991111`
 ([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)), six
 its C++ compiler, 12 use its division-padding profile, ten its quadword
 profile, four its synchronization profile and one its loop-constants profile.
 Of the GNU trial profiles, 33 objects use the pre-patch profile, 18
 `gnu-ee-trial-divpad`, five `gnu-ee-trial-debug-break`, three
 `gnu-ee-trial-stack-slots`, two `gnu-ee-trial-divpad-blockmove` and one
-`gnu-ee-trial-leaf-multiply-shift`. Another pinned assembler handles 498
+`gnu-ee-trial-leaf-multiply-shift`. Another pinned assembler handles 501
 objects.
 
 A boot source can be C++: list its owner in `CXX_SOURCES`
@@ -123,7 +123,7 @@ Windows driver: it is staged in the Windows-visible ignored
 front end cannot stat a DrvFs path, so it is staged under `--output-dir`,
 which must therefore be on the Linux filesystem for either route; a pin may
 also name its own staging directory, or `--extra-stage SELECTOR=DIRECTORY`
-overrides it. The pinned GNU assembler handles 1,159 objects; the remaining 498
+overrides it. The pinned GNU assembler handles 1,171 objects; the remaining 501
 use their declared, hash-pinned per-source assembler. The compiler step
 exports only the objects to
 ignored `build/boot-compiled-objects/`, then checks the committed boot symbol
@@ -142,7 +142,7 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 1657` and `counted_bytes: 457308`.
+`whole_elf_exact: true`, `counted_matches: 1672` and `counted_bytes: 460576`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,

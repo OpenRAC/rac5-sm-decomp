@@ -85,24 +85,32 @@ compiler settings or level-format assumptions.
    PC platform adaptations belong in explicitly separate work and earn no PS2
    matching credit. This does not relax the strict no-instruction-assembly rule.
    That rule has one reviewed exception, which the project owner took from
-   OpenRAC/rac1-decomp and OpenRAC/rac2-decomp on 23 December 2026: a function
-   may call a shared helper of
-   [`ee_helpers.h`](src/levels/shared/ee_helpers.h) where retail has the
-   operation and no C form gives it. The list is closed:
-   - `CpuSync()` is the `sync` instruction. RAC1 and RAC2 have it under the same
-     name in `include/common.h`.
+   OpenRAC/rac1-decomp, OpenRAC/rac2-decomp and OpenRAC/rac3-decomp on
+   23 December 2026: a function may call a shared helper where retail has the
+   operation and no C form gives it. The helpers are in two headers,
+   [`ee_helpers.h`](src/levels/shared/ee_helpers.h) for all sources and
+   [`ee_boot_helpers.h`](src/boot/ee_boot_helpers.h) for the boot. The list is
+   closed:
+   - `CpuSync()` is the `sync` instruction. RAC1, RAC2 and RAC3 have it under the
+     same name.
    - `qpack()` packs a 128-bit DMA tag. RAC1 and RAC2 do **not** have it. It is an
      addition of the same kind as their quadword helpers, made because retail
      holds this block at 253 places and no C form gives it. The project owner
      accepted this addition on 23 December 2026, knowing that difference.
+   - Boot only, each under its name in RAC1 (`include/common.h`) or RAC3
+     (`include/cpu.h`, `include/vu0.h`): `CpuSyncP()` and `CpuEnableInt()` are
+     `sync.p` and `ei`; `CpuGetGp()`, `CpuGp()`, `CpuSwapGp()`, `CpuStoreGp()`,
+     `CpuLoadGp()` and `CpuSetGp()` read, store and switch `$gp`; `plzcw_asm()` is
+     `plzcw` on a 32-bit register.
 
-   Their other helpers (`qcopy`, `qcopy_nc`, `qzero`, `CpuEnableInt` and the
-   like) are not included, because no body here needs one so far. A new or
-   changed helper needs a maintainer's decision, retail evidence in the header,
-   operands that leave to the compiler every register that varies in retail, a new pin
-   in `tools/c_source_policy.py`, and a new measurement of every body that calls
-   it. Never write assembly in a function, copy a helper into another file, pin
-   a register or add an empty barrier. A helper is not a match: the
+   Their other helpers (`qcopy`, `qcopy_nc`, `qzero`, `CpuDisableInt`,
+   `CpuGetCount` and the like) are not included, because no body here is exact
+   with one so far. A new or changed helper needs a maintainer's decision, retail
+   evidence in the header, operands that leave to the compiler every register that
+   varies in retail, a new pin in `tools/c_source_policy.py`, and a new measurement
+   of every body that calls it. Never write assembly in a function, copy a helper
+   into another file, pin a register (`CpuGp()` names `$gp`, which is fixed for the
+   compiler anyway) or add an empty barrier. A helper is not a match: the
    compiled bytes are checked at every linked place.
 7. **Public hygiene.** Keep scratch directories, probes, generated lists and raw
    reports private. Preserve the best useful, publishable C/C++ attempt for

@@ -38,6 +38,106 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA level functions settled by a helper, an array index and an absolute symbol (23 December 2026)
+
+Four functions of the level modules are accepted at 62 places (28,812 bytes by
+placement). All use the command line of the game: `prodg2953`, `-fopt-stack -g
+-mno-check-zero-division`, assembler `r5900-loop6`.
+
+| Function | Bytes | Placements |
+| --- | ---: | ---: |
+| [`FRONTEND:0x007ED8`](../../src/levels/frontend/FRONTEND_007ED8.c) | 896 | 21 |
+| [`LEVEL_01:0x099540`](../../src/levels/01_pokitaru/LEVEL_01_099540.c) | 228 | 20 |
+| [`LEVEL_01:0x09FDA8`](../../src/levels/01_pokitaru/LEVEL_01_09FDA8.c) | 228 | 20 |
+| [`FRONTEND:0x011768`](../../src/levels/frontend/HUD/hud/FRONTEND_011768.c) | 876 | 1 |
+
+- [`FRONTEND:0x007ED8`](../../src/levels/frontend/FRONTEND_007ED8.c) is the
+  level copy of the boot function
+  [`TEXMGR_SetCurrent`](../../src/boot/TEXMGR_SetCurrent__FUi.c). The inline
+  helper that fills the five texture registers for a given number of mipmap
+  levels settles it here too: the calls pass 0, so the loop over the smaller
+  levels disappears.
+- [`LEVEL_01:0x099540`](../../src/levels/01_pokitaru/LEVEL_01_099540.c) runs
+  the queued calls of one draw context. Retail tests the layer of each call
+  (`sltiu`, `bnel`, then a zero from `$zero`), although every call gets the
+  first view. The source makes a view index from the layer and limits it to the
+  last view of the queue. The boot copy is
+  [`func_01E790B0`](../../src/boot/func_01E790B0.c).
+- [`LEVEL_01:0x09FDA8`](../../src/levels/01_pokitaru/LEVEL_01_09FDA8.c) indexes
+  the array of the pad records in every statement. The earlier source set a
+  pointer to the array once more inside the loop, which [blocker
+  19](matching-blockers.md#blocker-19) refuses.
+- [`FRONTEND:0x011768`](../../src/levels/frontend/HUD/hud/FRONTEND_011768.c)
+  passes the sizes of two embedded images. Retail builds both numbers with
+  `lui` and `addiu` and has no relocation there, as for a symbol with a value
+  and no section. The names `D_00032880_size` and `D_00076980_size` are entries
+  of the [absolute symbol table](../../config/levels/absolute_symbols.tsv); the
+  [level gate](../gates/level-c-witness.md#absolute-linker-symbols) takes their
+  values from the images.
+
+## USA boot functions that call the helpers of RAC1, RAC2 and RAC3 (23 December 2026)
+
+15 boot functions (3,268 bytes) are accepted with the helpers of
+[`ee_boot_helpers.h`](../../src/boot/ee_boot_helpers.h), which come from
+OpenRAC/rac1-decomp, OpenRAC/rac2-decomp and OpenRAC/rac3-decomp under the names they
+have there. The [scope](../gates/boot-match-scope.md) states the rule. The library
+functions use `sdk991111` with `-O2 -G0`, like their neighbours. `func_01EBDAE8`,
+`VsyncIntHand__Fi` and `mult64anddiv` use the command line of the game (`prodg2953`,
+`-fopt-stack -g -mno-check-zero-division`, assembler `r5900-loop6`).
+
+| Function | Bytes | Helpers |
+| --- | ---: | --- |
+| [`func_01ED1CB0`](../../src/boot/func_01ED1CB0.c), the alarm function of `DelayThread` | 40 | `CpuSync()`, `CpuEnableInt()` |
+| [`func_01EBDAE8`](../../src/boot/func_01EBDAE8.c), the power-off function of the hard disk | 36 | `CpuSync()`, `CpuEnableInt()` |
+| [`VsyncIntHand__Fi`](../../src/boot/VsyncIntHand__Fi.c) | 40 | `CpuSync()`, `CpuSyncP()`, `CpuEnableInt()` |
+| [`func_01EA3860`](../../src/boot/func_01EA3860.c) | 72 | `CpuLoadGp()`, `CpuSetGp()`, `CpuSync()`, `CpuEnableInt()` |
+| [`func_01ED5430`](../../src/boot/func_01ED5430.c) | 68 | `CpuLoadGp()`, `CpuSetGp()`, `CpuSync()`, `CpuEnableInt()` |
+| [`func_01EC27A8`](../../src/boot/func_01EC27A8.c) | 84 | `CpuLoadGp()`, `CpuSetGp()` |
+| [`func_01ED4088`](../../src/boot/func_01ED4088.c) | 204 | `CpuSwapGp()` |
+| [`scePowerOffHandler`](../../src/boot/scePowerOffHandler.c) | 160 | `CpuGp()` |
+| [`scePadSetDmaCallback`](../../src/boot/scePadSetDmaCallback.c) | 292 | `CpuGp()` |
+| [`iSetTimerHandler`](../../src/boot/iSetTimerHandler.c) | 268 | `CpuStoreGp()` |
+| [`sceSifAddCmdHandler`](../../src/boot/sceSifAddCmdHandler.c) | 120 | `CpuGetGp()` |
+| [`sceSifExecNotifyHandler`](../../src/boot/sceSifExecNotifyHandler.c) | 168 | `CpuGetGp()`, `CpuSwapGp()` |
+| [`sceSifCallRpc`](../../src/boot/sceSifCallRpc.c) | 512 | `CpuGetGp()` |
+| [`sceSdRemote`](../../src/boot/sceSdRemote.c) | 904 | `CpuGetGp()`, `CpuSwapGp()` |
+| [`mult64anddiv`](../../src/boot/mult64anddiv.c) | 300 | `plzcw_asm()` |
+
+**Which form of `$gp`.** The library keeps the global pointer of a program that
+registers a function and runs that function with it. Three details show which helper
+retail has. In `scePowerOffHandler` the store of `$gp` fills the delay slot of a
+branch, which the compiler never does with a statement of assembly, so the plain
+register of `CpuGp()` is right. `iSetTimerHandler` loads the flags of the timer again
+behind the store, although it has just written them, so the store may write any
+memory (`CpuStoreGp()`). A callback whose `$gp` lies in memory gets it with one `lw`
+(`CpuLoadGp()`); one whose `$gp` was loaded first gets two moves (`CpuSwapGp()`).
+
+**Counting in one register.** `mult64anddiv` puts the shifted divisor into the
+variable of the shift and counts there, once for a divisor that is a power of two and
+once for the division on two 16-bit digits. With a variable for each count four words
+differ.
+
+**Left the table of original assembly.** `VsyncIntHand__Fi`, `func_01EA3860`,
+`scePadSetDmaCallback` and `iSetTimerHandler` stood in
+[`config/handwritten_asm.tsv`](../../config/handwritten_asm.tsv) because of `ei` or a
+store of `$gp`. A reviewed helper covers both now, and their C is exact. OpenRAC/rac3-decomp
+has the counterparts of three of them in C as well (`func_0012EDD0`, `func_0012FD50`,
+`func_00125A70`).
+
+**Still listed there.**
+
+- `func_01ED3B90` (328 bytes): the helpers cover every instruction, and the C has the
+  retail instructions in the retail order. 21 words differ in register numbers only.
+  RAC3 keeps the counterpart `func_00121DF0` as `ASM_FUNC`.
+- `func_01ED9728` (692 bytes) loads `$gp` from the timer record and never saves the
+  value before. No helper of the three projects does that; RAC3 keeps `func_00125578`
+  as `ASM_FUNC`.
+- `RADTimerRead` (124 bytes) reads the cycle counter. With `CpuGetCount()` of RAC3 the
+  C has two differences, one address half that retail computes earlier and the delay
+  slot that follows from it. The helper is therefore not included.
+- `DIntr`, `EIntr`, `sbrk`, `DelayThread` and the interrupt and DMA controls read the
+  status register with `mfc0`, for which none of the three projects has a helper.
+
 ## USA functions that call the reviewed EE helpers (23 December 2026)
 
 Twelve level functions at 182 places (183,576 bytes by placement) and twelve
@@ -194,7 +294,7 @@ one source holds both functions, like the one of `LEVEL_16:0x000E20`.
 
 ## USA level functions without an accepted source (23 December 2026)
 
-24 functions of the level modules still have a retained attempt instead of an
+20 functions of the level modules still have a retained attempt instead of an
 accepted source, beside the ones that are listed as assembly. The best source
 of each one is in `nonmatching/levels`, measured again on 23 December 2026 with
 the compiler line that its header names. The words are counted by position and,
@@ -219,7 +319,6 @@ without it, and its header names the statement.
 
 | Function | Bytes | Placements | Words | Remaining difference | Reopening condition |
 | --- | ---: | ---: | ---: | --- | --- |
-| [`FRONTEND:0x007ED8`](../../nonmatching/levels/FRONTEND_007ED8.c) | 896 | 21 | 2 (4) | One exchanged pair: the sign extension of the pixel mode and the compare of the height. Retail has the pixel mode set in an earlier block than the register addresses; a branch on a constant level count there makes the body exact, but retail has no instruction of it (blocker 19). | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
 | [`FRONTEND:0x011AD8`](../../nonmatching/levels/FRONTEND_011AD8.c) | 744 | 21 | 16 (1) | One alignment nop before the second restore of the saved registers. The compiler writes that alignment for a loop note behind the second draw call; an empty do/while(0) there makes every placement exact, but it is refused as an empty loop. Groups of real statements, one-pass loops, early returns and a switch move registers instead. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
 | [`LEVEL_01:0x088350`](../../nonmatching/levels/LEVEL_01_088350.c) | 1,596 | 20 | 6 (6) | Three registers in the last flush, behind the command loop. Retail gives the address half of g_cntTag, the constant 0x13000000 and the count 1 the registers $a1, $a2 and $a3, this source $a3, $a1 and $a2 (6 words). Every other word agrees. When every exit of the loop reaches that flush, the compiler computes the address in front of the loop, has no register for it there and loads it again at the flush in $a3. Retail computes it as a value of the last block, so its source had a path from the loop around the flush. With a second test of the end flag in front of the flush, if (done), the body is exact at all 20 places, but the loop ends only when the flag is set and retail holds no instruction of the test, so it is left out here (blocker 19). Of 40 measured forms of the loop, every one without such a test leaves 6 words or more. | Reopen with a form of the loop that has a path around the last flush and only the branches of the retail code, or with evidence of the second test, for example another build of the game. |
 | [`LEVEL_01:0x0B8020`](../../nonmatching/levels/LEVEL_01_0B8020.c) | 1,396 | 15 | 27 (23) | Registers and order around the second bar. A test of the second ratio against 0.0 and 1.0 whose result nobody reads makes the body exact; retail loads both constants anyway for the next calls, so it shows no instruction of the test (blocker 19). LEVEL_16:0x0A7060 is the same function in the multiplayer modules. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
@@ -253,10 +352,7 @@ review.
 
 | Function | Bytes | Placements | Words | Remaining difference | Reopening condition |
 | --- | ---: | ---: | ---: | --- | --- |
-| [`FRONTEND:0x011768`](../../nonmatching/levels/FRONTEND_011768.c) | 876 | 1 | 0 (0) | None in the bytes, the names are not settled. Retail holds the texture size 0x44100 as a plain lui and addiu pair, the size symbol of an embedded file; the source gives it an assembler label, so the object has two relocations that the retail table does not have. | Reopen when the size symbols of embedded files have an accepted name. |
-| [`LEVEL_01:0x05D5C0`](../../nonmatching/levels/LEVEL_01_05D5C0.c) | 960 | 15 | 0 (0) | None in the bytes, the source is not accepted: the loop index is increased in the branch that leaves the loop and never read again, and retail holds no instruction of it (blocker 19). With a plain index nine words differ. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_01:0x099540`](../../nonmatching/levels/LEVEL_01_099540.c) | 228 | 20 | 0 (0) | None in the bytes, the source is not accepted: retail tests the layer (sltiu, bnel) although both results lead to context 0, and only a helper that returns zero on both paths keeps the test. What the original chose there is not known. | Reopen with evidence of the two contexts, for example another build of the game. |
-| [`LEVEL_01:0x09FDA8`](../../nonmatching/levels/LEVEL_01_09FDA8.c) | 228 | 20 | 0 (0) | None in the bytes, the source is not accepted: the record pointer is set to the array once more inside the loop, and retail holds no instruction of it (blocker 19). | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
+| [`LEVEL_01:0x05D5C0`](../../nonmatching/levels/LEVEL_01_05D5C0.c) | 960 | 15 | 0 (0) | None in the bytes, the source is not accepted: the loop index is increased in the branch that leaves the loop and never read again, and retail holds no instruction of it (blocker 19). Any second write of the index in that branch gives the bytes, so they do not show which one the original has. With a plain index nine words differ: the compiler steps a pointer through the routes, and retail computes the address in every turn. About 1,900 forms without such a write leave nine words or more. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
 | [`LEVEL_01:0x0C2398`](../../nonmatching/levels/LEVEL_01_0C2398.c) | 1,904 | 20 | 0 (0) | None in the bytes, the source is not accepted: the order of two saved addresses depends on the names of the two variables, and the assembler label of D_001FEF8C, which repeats its own name, only changes that order. LEVEL_05, LEVEL_15 and LEVEL_21 are accepted without the label; without it LEVEL_01 differs in the two registers. | Reopen with a source in which the order of the two addresses follows from the statements. |
 
 ## USA BOOT functions settled by types, unions and traces (23 December 2026)
@@ -2767,7 +2863,8 @@ each level module and nowhere in the boot. With a private stand-in for that
 block 20 words differ, all of them the 16-byte save of `$s1` and the larger
 frame for it. RAC1 and RAC2 copy one quadword through `$v0`. Their versions of
 the SIF library do not store `$gp` where the functions of this game do, so they
-have no helper for it; OpenRAC/rac3-decomp has some in `include/cpu.h`.
+have no helper for it. OpenRAC/rac3-decomp has some in `include/cpu.h`, which 15 boot
+functions [use here](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026) since the same day.
 
 ### Blocker 17
 
@@ -5549,11 +5646,14 @@ Still open, because the table's rule does not cover them:
 - `sceSifAddCmdHandler`, `sceSifExecNotifyHandler`, `sceSdRemote` and
   `sceSifCallRpc` copy `$gp` to another register, and two of them also set it.
   No C chain here emits such a move, but the class `gp-store` asks for a store
-  of `$gp` itself. A class for these moves is a maintainer decision.
+  of `$gp` itself. No class was needed: later the same day all four became C with
+  [reviewed helpers](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026).
 - `scePowerOffHandler` is two routines in one unit: the first stores `$gp`, the
   second ends with `ei`. `StartThread` and the code behind `InitTLB` have the
   evidence in only one of their routines. Behind `asyncPs2fioLseek`, 136 of 176
-  bytes are frame releases that nothing reaches.
+  bytes are frame releases that nothing reaches. The two routines of
+  `scePowerOffHandler` and the handlers behind `StartThread` and `asyncPs2fioLseek` are
+  [C since the same day](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026).
 - Eight more system call stubs share six units with an alignment word or a word
   of other code; the class `syscall` takes nothing but stubs.
 - `iWakeupThread` has a system call inside other code, although rac3 keeps an
@@ -5562,7 +5662,7 @@ Still open, because the table's rule does not cover them:
   first two were listed, with the reasons given in the next section.
 - `func_01EB2F30` is ordinary code around twelve MMI operations for which the
   SN compiler has builtin functions. `mult64anddiv` and `func_01EA9860` use
-  `plzcw`, for which it has one too. `radmemset`, `radmemset16` and `radmemcpy`
+  `plzcw`, for which it has one too; the first is [C since the same day](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026). `radmemset`, `radmemset16` and `radmemcpy`
   only move 128-bit values.
 - `memcpy`, `memmove` and the three debugger hooks (`snNotifyDebugger`,
   `snAllBreaksOut`, `snAllBreaksIn`) hold no instruction that a C chain never
@@ -5612,8 +5712,11 @@ their listed functions with a saved register frame holds a multimedia
 instruction: measured on the 285 boot and all level functions of RAC1 and on the
 408 boot and 41 level functions of RAC2's USA release.
 
-**New rows:** 14 units with 1,676 bytes. The table now has 112 boot units (17,000
-bytes) and 2 level shapes (596 bytes).
+**New rows:** 14 units with 1,676 bytes. The table then had 112 boot units (17,000
+bytes) and 2 level shapes (596 bytes). Since the change of the
+[alignment words](#alignment-words-behind-accepted-boot-bodies-23-december-2026)
+the same day, six of the units are 64 bytes shorter. Four units left the table
+because [their C is exact](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026); 108 units with 16,260 bytes remain.
 
 | Unit | Bytes | Evidence |
 | --- | ---: | --- |
@@ -5635,14 +5738,14 @@ that accepted sources hold, the 1,644 accepted boot bodies (449,956 bytes) and t
   around one inline block of ordinary instructions. RAC3 has both as C functions
   with the block in assembly (`func_0011FD40`, `func_0012DCB0`). RAC1 and RAC2 do not
   accept that form as C, and they do not list such a function as assembly.
-- `func_01ED1CB0` behind `StartThread` (40 bytes) and `func_01EBDAE8` behind
-  `asyncPs2fioLseek` (36 bytes) are compiled handlers with `sync` and `ei`, and each
-  shares its unit with other code. RAC2 (`src/game/00350190.c`) and RAC3
+- Settled the same day: `func_01ED1CB0` behind `StartThread` (40 bytes) and `func_01EBDAE8`
+  behind `asyncPs2fioLseek` (36 bytes) are compiled handlers with `sync` and `ei`, and both
+  are [C now](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026). RAC2 (`src/game/00350190.c`) and RAC3
   (`func_0011FEB8`) write such handlers in C with the two helpers. The other
-  136 bytes behind `asyncPs2fioLseek` are the last words of 17 removed functions; the proof of
-  `tools/linker_residue.py` does not reach them.
-- `radmemset`, `radmemset16`, `radmemcpy`, `mult64anddiv`, `func_01EA9860` and
-  `func_01EB2F30` (10,924 bytes together) are compiled code around inline
+  136 bytes behind `asyncPs2fioLseek` are the last words of 17 removed functions. They left the
+  counted code later the same day ([measurements](../research/level-function-inventory.md#words-left-of-removed-functions)).
+- `radmemset`, `radmemset16`, `radmemcpy`, `func_01EA9860` and `func_01EB2F30`
+  (10,624 bytes together) are compiled code around inline
   multimedia instructions (`pcpyld`, `pref`, `plzcw`, `pextlw` and others). No
   accepted C holds these, but RAC1 and RAC2 list no compiled function for that
   reason. `func_01EB2F30` is exact when its twelve operations are inline
@@ -5653,6 +5756,23 @@ that accepted sources hold, the 1,644 accepted boot bodies (449,956 bytes) and t
 - Nothing is open behind `VEC_MakeScaleMat`, `VEC_LookAtUpLeft`, `SetMatrix` and
   `snd_PreAllocReverbWorkArea`: only words of removed functions stood there, and
   they left the counted code before.
+
+### Alignment words behind accepted boot bodies (23 December 2026)
+
+The assembler starts every function at a multiple of 8 bytes, so a body of 8n +
+4 bytes has a zero word behind it. The report left that word out only when the
+label interval ended there or when the body had no symbol. Inside an interval
+the zero words behind the other accepted bodies counted as open code.
+`tools/boot_zero_padding.py` now measures every run of zero words behind an
+accepted body, up to the next code: 298 runs with 1,252 bytes in
+[`config/boot/interior_alignment.tsv`](../../config/boot/interior_alignment.tsv).
+The body ends with its return and delay slot, so nothing runs into these words.
+
+With the 18 words of removed functions that are proved [since the same
+day](../research/level-function-inventory.md#words-left-of-removed-functions),
+504 bytes leave the counted code: 360 bytes of alignment words and 144 bytes at
+two places of removed functions. No function is matched by this change. 68 open
+report units held nothing else and are gone.
 
 ### USA level sources and call contracts (26-27 November 2026)
 

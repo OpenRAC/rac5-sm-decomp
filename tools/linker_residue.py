@@ -16,14 +16,17 @@ A range is recorded only when the retail file proves all of this:
    branch or jump that no earlier branch passes, or at the start of the code.
 2. It ends where another function starts, or at the end of the code. A function starts
    at the target of a call, at a symbol, an unwind record or accepted C, or at an
-   address that code forms from two relocated halves. A label is not enough.
+   address that code forms from two relocated halves. The boot has no relocations:
+   there, `lui` and `addiu` count when only straight-line code stands between them.
+   A label is not enough.
 3. It holds only zero words and pairs at a multiple of 8 bytes: one instruction
    that is no branch, jump, trap or exception return, then a zero word. So it
    holds no return, and nothing in it could run on its own.
 4. Nothing refers to any of its words: no branch, jump or call, no code pointer
    or jump table entry, no symbol, no unwind record, and no address that an
    instruction can form from an upper and a lower half (register flow through
-   every path, the stack included).
+   every path, the stack included). In the boot every data word counts as a pointer,
+   except the instruction words of the VU1 microcode.
 5. In a level module no word of it carries a relocation. The linker applies the
    relocations of the functions it keeps; an instruction such as `addiu v0,v0,0`
    that lost its lower half belongs to none.
@@ -63,6 +66,7 @@ CODE = ROOT / "config/levels/code_intervals.tsv"
 EXPORTS = ROOT / "config/levels/exports.tsv"
 MODULES = ROOT / "config/levels/modules.tsv"
 INTERVALS = ROOT / "config/boot/code_intervals.tsv"
+SYMBOLS = ROOT / "config/boot/symbols.tsv"
 TARGET = ROOT / "config/target.json"
 HEADER = ["start", "end", "words"]
 STACK = 32                      # the state slot for values saved on the stack
@@ -331,7 +335,35 @@ def boot_code(text: tuple[int, ...], text_start: int,
             lower.append(site)
     pointers = {value for value in data if text_start <= value < text_end}
     return Code(text_start, text, references=pointers | jumps, entries=calls | starts,
-                upper=upper, lower=lower, unwind=unwind)
+                addresses=straight_addresses(text, text_start), upper=upper, lower=lower,
+                unwind=unwind)
+
+
+def straight_addresses(text: Sequence[int], text_start: int) -> set[int]:
+    """Function addresses that `lui` and `addiu` form with only straight-line code between them."""
+    found = set()
+    for index, word in enumerate(text):
+        if word >> 26 != 0x0F:
+            continue
+        register = word >> 16 & 31
+        for site in range(index + 1, min(index + 17, len(text))):
+            low = text[site]
+            if low >> 26 == 0x09 and low >> 21 & 31 == register:
+                address = ((word & 0xFFFF) << 16) + (low & 0x7FFF) - (low & 0x8000)
+                if address % 8 == 0 and text_start <= address < text_start + 4 * len(text):
+                    found.add(address)
+            kind = transfer(text_start + 4 * site, low)[0]
+            if (kind not in ("ordinary", "direct_call", "indirect_call", "branch_call")
+                    or written(low)[0] == register or low >> 26 == 0x09 and low >> 21 & 31 == register):
+                break
+    return found
+
+
+def microcode() -> list[tuple[int, int]]:
+    """VU1 programs in the boot data, from their pairs of start and end symbols."""
+    address = {row["symbol"]: int(row["address"], 16) for row in rows(SYMBOLS)}
+    return sorted((start, address[f"{name}_end"]) for name, start in address.items()
+                  if "_vu_" in name and f"{name}_end" in address)
 
 
 def digest(path: Path) -> str:
@@ -386,8 +418,10 @@ def measure_boot(image: bytes) -> list[Residue]:
         return image[offset + start - address:offset + start - address + size]
 
     text = struct.unpack(f"<{TEXT_SIZE // 4}I", read(TEXT_START, TEXT_SIZE))
+    programs = microcode()
     data = [value for _name, start, size in DATA_SECTIONS
-            for value in struct.unpack(f"<{size // 4}I", read(start, size // 4 * 4))]
+            for site, value in enumerate(struct.unpack(f"<{size // 4}I", read(start, size // 4 * 4)))
+            if not any(low <= start + 4 * site < high for low, high in programs)]
     symbols = dict(line.rstrip(";").split(" = ") for line in LINKER_SYMBOLS)
     extents = registered_extents(read, int(symbols["module_frame_table"], 16))
     starts = {*(int(row["start"], 16) for row in rows(INTERVALS)),
@@ -484,6 +518,14 @@ def boot_residue() -> list[Residue]:
         if index < len(labels) and labels[index] < item.end:
             raise ValueError(f"{BOOT_TABLE.name}: a symbol lies in 0x{item.start:08X}")
     return items
+
+
+def boot_leftovers() -> dict[int, int]:
+    """Start of the words of removed functions in front of an address, by that address.
+
+    The table alone, without the accepted bodies: the boundary review of a new body asks for it.
+    """
+    return {int(end, 16): int(start, 16) for start, end, _words in parse(BOOT_TABLE, boot_note(), HEADER)}
 
 
 def overlap(items: Sequence[Residue], start: int, end: int) -> int:

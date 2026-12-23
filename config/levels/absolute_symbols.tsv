@@ -1,0 +1,7 @@
+# format: rac5-absolute-symbol-v1
+# Names of absolute linker symbols that an accepted body uses as a number (tools/level_absolute_symbols.py).
+# Retail builds each of them with a lui/addiu pair that has no relocation: a plain constant would be lui/ori,
+# an address would have a fixup. The name says which object the number measures: D_<address>_size.
+module	source	symbol	value	object	reloc_offsets	evidence
+FRONTEND.REL	src/levels/frontend/HUD/hud/FRONTEND_011768.c	D_00032880_size	0x044100	0x032880	0x210,0x218	size of the embedded GIM image at 0x032880 (blocks 0x44070 and 0x80 after a 16-byte header); the next image starts at its end, 0x076980
+FRONTEND.REL	src/levels/frontend/HUD/hud/FRONTEND_011768.c	D_00076980_size	0x044100	0x076980	0x238,0x244	size of the embedded GIM image at 0x076980; the next object starts at its end, 0x0BAA80. A symbol of its own: with one name for both numbers 19 words of the body differ

@@ -10,7 +10,7 @@
  *   side has answered.
  * Evidence: The boot symbol table names this address. func_01ED4300 handles
  *   bind requests, func_01ED4520 calls and func_01ED4198 data requests; each
- *   receives the shared state D_01FE58C0. H_request_end handles the replies.
+ *   receives the shared state D_01FE58C0. func_01ED4088 handles the replies.
  *   The software register 0 shows the answer.
  * Scope: SCUS_976.15, BOOT 0x01ED3D88, one placement
  */
@@ -47,7 +47,7 @@ extern void sceSifAddCmdHandler(u32 cid, void *handler, void *data);
 extern u32 sceSifSendCmd(u32 cid, void *packet, s32 size, void *src, void *dst, s32 dsize);
 extern u32 sceSifGetSreg(u32 reg);
 
-extern void H_request_end(void);
+extern void func_01ED4088(void *request);
 extern void func_01ED4300(void *request, SifRpcData *rpc);
 extern void func_01ED4198(void *request, SifRpcData *rpc);
 extern void func_01ED4520(void *packet, SifRpcData *rpc);
@@ -74,7 +74,7 @@ void sceSifInitRpc(u32 mode) {
     D_01FE58C0.client_table_len = 32;
     D_01FE58C0.rdata_table_idx = 0;
     D_01FE58C0.pid = 1;
-    sceSifAddCmdHandler(0x80000008, (void *)H_request_end, &D_01FE58C0);
+    sceSifAddCmdHandler(0x80000008, (void *)func_01ED4088, &D_01FE58C0);
     sceSifAddCmdHandler(0x80000009, (void *)func_01ED4300, &D_01FE58C0);
     sceSifAddCmdHandler(0x8000000A, (void *)func_01ED4520, &D_01FE58C0);
     sceSifAddCmdHandler(0x8000000C, (void *)func_01ED4198, &D_01FE58C0);

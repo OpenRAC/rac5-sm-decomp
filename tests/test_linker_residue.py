@@ -103,6 +103,23 @@ class ResidueRuleTests(unittest.TestCase):
 
 
 class CommittedTableTests(unittest.TestCase):
+    def test_a_boot_function_can_start_where_straight_code_forms_its_address(self) -> None:
+        lui, low = 0x3C030000, 0x24640120                      # lui v1, 0; addiu a0, v1, 0x120
+        for between, found in (([], {0x120}), ([FREE], {0x120}), ([JAL], {0x120}),
+                               ([0x24030001], set()), ([0x10400001, 0], set())):
+            words = [lui, *between, low]
+            text = (*words, *[0] * (16 - len(words)))
+            self.assertEqual(linker_residue.straight_addresses(text, BASE), found, between)
+        self.assertEqual(linker_residue.straight_addresses((lui, low + 4), BASE), set())
+        self.assertEqual(linker_residue.straight_addresses((lui, low + 0x1000), BASE), set())
+        text = tuple([lui, low, JR_RA, 0, *WORDS])
+        self.assertEqual(measure(boot_code(text, BASE - 16, (), {0xF0, 0x100}, [])), FOUND)
+
+    def test_microcode_words_are_no_pointers(self) -> None:
+        programs = linker_residue.microcode()
+        self.assertTrue(all(start < end for start, end in programs))
+        self.assertTrue(any(start <= 0x01F07C74 < end for start, end in programs))
+
     def test_committed_tables_agree_with_the_catalogues(self) -> None:
         levels, boot = linker_residue.level_residue(), linker_residue.boot_residue()
         self.assertEqual(len(levels), 21)
@@ -110,7 +127,7 @@ class CommittedTableTests(unittest.TestCase):
         self.assertGreaterEqual(sum(item.words for items in levels.values() for item in items), 15521)
         self.assertEqual(levels["LEVEL_15.REL"], levels["LEVEL_21.REL"])
         self.assertGreaterEqual(sum(item.words for item in boot), 513)
-        self.assertGreaterEqual(linker_residue.boot_residue_bytes(), 3952)
+        self.assertGreaterEqual(linker_residue.boot_residue_bytes(), 3752)
 
     def test_accepted_c_and_symbols_are_not_residue(self) -> None:
         items = [Residue(0x10C, 0x120, 2)]

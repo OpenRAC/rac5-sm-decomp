@@ -29,6 +29,8 @@ from compile_boot_trial import (digest, normalized_digest, require_private_outpu
 from cxx_unwind import RUNTIME_COMPILER
 from disc import IsoDisc, verify_disc
 from elf import inspect_elf, read_global_functions
+from level_absolute_symbols import (AbsoluteSymbols, qualify_absolute_symbols, read_absolute_symbols,
+                                    require_retail_relocations)
 from level_called_boundaries import closed_return_body
 from level_function_inventory import CODE_CATALOGUE, control_flow, records, relocations
 from level_exception_handlers import HandlerPlacements, qualify_handler_placement, read_handler_placements
@@ -57,6 +59,7 @@ BODIES = ROOT / "config/levels/bodies.tsv"
 BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
 LOCAL_LIBCALLS = ROOT / "config/levels/local_link_symbols.tsv"
 FRAME_REGISTRATIONS = ROOT / "config/levels/frame_registrations.tsv"
+ABSOLUTE_SYMBOLS = ROOT / "config/levels/absolute_symbols.tsv"
 EXCEPTION_HANDLERS = ROOT / "config/levels/exception_handlers.tsv"
 CXX_RUNTIME = ROOT / "config/levels/cxx_runtime.tsv"
 LOCAL_CALLS = ROOT / "config/levels/local_c_calls.tsv"
@@ -478,6 +481,8 @@ def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
     local = None
     if isinstance(entry, FrameRegistration):
         local = qualify_frame_registration(entry, row, obj, module, code_end)
+    elif isinstance(entry, AbsoluteSymbols):
+        local = qualify_absolute_symbols(entry, row, obj, module, code_end, imports, exports)
     elif isinstance(entry, HandlerPlacements):
         local = qualify_handler_placement(entry, row, obj, module, code_end)
     elif isinstance(entry, RuntimeNames):
@@ -497,6 +502,15 @@ def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
     if source_data and key in source_data:
         apply_local_data(source_data[key], row, obj, module, code_end, mapping, origin)
     return mapping, origin
+
+
+def check_body_relocations(obj: dict, row: dict, module: bytes, calls: dict[int, str],
+                           mapping: dict[str, int], qualified: dict) -> int:
+    """Require the retail relocation of every reference, and the name of every import call."""
+    entry = qualified.get((row["module"], row["source"]))
+    absolute = frozenset(name.name for name in entry.entries) if isinstance(entry, AbsoluteSymbols) else frozenset()
+    require_retail_relocations(row, obj, module, absolute)
+    return check_import_call_identity(obj, calls, row, mapping)
 
 
 def extra_cc1_paths(items: list[str]) -> dict[str, Path]:
@@ -1182,6 +1196,10 @@ def main() -> None:
     if local_libcalls.keys() & frame_registrations.keys():
         raise ValueError("conflicting qualified level symbols")
     local_libcalls.update(frame_registrations)
+    absolute_symbols = read_absolute_symbols(ABSOLUTE_SYMBOLS, body_rows)
+    if local_libcalls.keys() & absolute_symbols.keys():
+        raise ValueError("conflicting qualified absolute symbols")
+    local_libcalls.update(absolute_symbols)
     handler_placements = read_handler_placements(EXCEPTION_HANDLERS, body_rows)
     if local_libcalls.keys() & handler_placements.keys():
         raise ValueError("conflicting qualified handler symbols")
@@ -1249,8 +1267,8 @@ def main() -> None:
             mapping, _origin = resolved_body_mapping(
                 row, obj, object_sha, retail, ends[name], imports, exports, local_libcalls,
                 source_calls=source_calls, source_data=source_data)
-            body_import_sites += check_import_call_identity(
-                obj, retail_calls.within(start, size), row, mapping)
+            body_import_sites += check_body_relocations(
+                obj, row, retail, retail_calls.within(start, size), mapping, local_libcalls)
             body, pool = link_level_sections(row, obj_path, mapping, args.linker,
                                             [(".text", start, size), (table.section, table.start, table.size)])
             table_end = table.start + table.size
@@ -1330,9 +1348,9 @@ def main() -> None:
                 batch_linker_invocations += invocations
                 for row, placed, mapping in linked:
                     obj = body_objects[row["source"]][1]
-                    body_import_sites += check_import_call_identity(
-                        obj, retail_calls.within(row["offset"], row["size"]),
-                        row, mapping)
+                    body_import_sites += check_body_relocations(
+                        obj, row, source, retail_calls.within(row["offset"], row["size"]),
+                        mapping, local_libcalls)
                     if placed != source[row["offset"]:row["offset"] + row["size"]]:
                         raise ValueError(
                             f"{name} level body differs at 0x{row['offset']:06X}")
@@ -1348,8 +1366,9 @@ def main() -> None:
                             source_calls=source_calls, source_data=source_data)
                     except (BodyLinkError, ValueError) as error:
                         raise ValueError(f"{name} 0x{row['offset']:06X}: {error}") from error
-                    checked = check_import_call_identity(
-                        obj, retail_calls.within(row["offset"], row["size"]), row, mapping)
+                    checked = check_body_relocations(
+                        obj, row, source, retail_calls.within(row["offset"], row["size"]),
+                        mapping, local_libcalls)
                     padding = level_body_padding(row, obj, source, ends[name])
                     return row, link_level_body(row, obj_path, mapping, args.linker, padding), checked
 
@@ -1410,9 +1429,9 @@ def main() -> None:
             batch_linker_invocations += invocations
             for row, placed, mapping in linked:
                 obj = body_objects[row["source"]][1]
-                body_import_sites += check_import_call_identity(
-                    obj, frontend_calls.within(row["offset"], row["size"]),
-                    row, mapping)
+                body_import_sites += check_body_relocations(
+                    obj, row, frontend, frontend_calls.within(row["offset"], row["size"]),
+                    mapping, local_libcalls)
                 if placed != frontend[row["offset"]:row["offset"] + row["size"]]:
                     raise ValueError(
                         f"FRONTEND.REL level body differs at 0x{row['offset']:06X}")
@@ -1429,8 +1448,9 @@ def main() -> None:
                 except (BodyLinkError, ValueError) as error:
                     raise ValueError(
                         f"FRONTEND.REL 0x{row['offset']:06X}: {error}") from error
-                body_import_sites += check_import_call_identity(
-                    obj, frontend_calls.within(row["offset"], row["size"]), row, mapping)
+                body_import_sites += check_body_relocations(
+                    obj, row, frontend, frontend_calls.within(row["offset"], row["size"]),
+                    mapping, local_libcalls)
                 padding = level_body_padding(row, obj, frontend, ends["FRONTEND.REL"])
                 placed = link_level_body(row, obj_path, mapping, args.linker, padding)
                 if placed != frontend[row["offset"]:row["offset"] + row["size"]]:

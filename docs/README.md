@@ -79,7 +79,7 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | `tools/level_function_names.py` | Boot twin names and original source files of level code (`config/levels/function_names.tsv`, `source_files.tsv`) |
 | `tools/level_class_callbacks.py` | Class names and callback roles from the level class registries (`config/levels/class_callbacks.tsv`) |
 | `tools/lookup_address.py` | Names, extents and compiled ownership for a USA boot address or module offset |
-| `tools/boot_zero_padding.py` | The zero alignment padding of the boot `.text`, left out of the counted code |
+| `tools/boot_zero_padding.py` | The zero alignment padding of the boot `.text`, left out of the counted code (`config/boot/zero_padding.tsv` at the end of the label intervals, `config/boot/interior_alignment.tsv` behind accepted bodies inside them) |
 | `tools/linker_residue.py` | The last words of functions that the linker removed, left out of the counted code (`config/levels/linker_residue.tsv`, `config/boot/linker_residue.tsv`) |
 | `tools/level_function_bounds.py` | Whole level functions that the inventory cuts at switch labels and exception handlers, `config/levels/function_bounds.tsv` |
 | `tools/level_accepted_shapes.py` | Accepted level C by masked shape, and the per-shape map `config/levels/shape_units.tsv` |

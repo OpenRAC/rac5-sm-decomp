@@ -7,11 +7,12 @@ umul_ppmm) is accepted only in its exact upstream form: its template and
 constraints are fixed and its operands are plain C expressions.
 The compiler gate also checks preprocessed input so macros cannot hide assembly.
 
-The reviewed EE helpers are the other exception, as in OpenRAC/rac1-decomp and
-OpenRAC/rac2-decomp: a source may call an inline function of ``ee_helpers.h``. The
-assembly stays in that one file, whose text is pinned here. No source and no other
-header may hold a copy of it; preprocessed input may hold the complete, unchanged
-header once, which is what including it gives.
+The reviewed EE helpers are the other exception, as in OpenRAC/rac1-decomp,
+OpenRAC/rac2-decomp and OpenRAC/rac3-decomp: a source may call an inline function of
+``ee_helpers.h`` and a boot source also one of ``ee_boot_helpers.h``. The assembly stays
+in these two files, whose texts are pinned here. No source and no other header may hold
+a copy of them; preprocessed input may hold each complete, unchanged header once, which
+is what including it gives.
 
 A C++ source (``.cc``) also defines exactly one external function, in ``extern "C"``:
 the retail linker symbol is then the name in the source, as in the C sources, and
@@ -33,11 +34,16 @@ TOKEN = re.compile(
     r'(?P<word>[A-Za-z_$][A-Za-z0-9_$]*)|(?P<other>\S)', re.S)
 ASM_NAMES = {"asm", "__asm", "__asm__"}
 SYMBOL = re.compile(r'"[A-Za-z_][A-Za-z0-9_.$]*"\Z')
-# The one header with reviewed inline assembly. Its helpers are a closed list
-# (tests/test_ee_helpers.py): a change of the file needs a new pin here and in every
-# source that includes it.
+# The two headers with reviewed inline assembly: one for all sources, one for the boot
+# alone, so that a new boot helper leaves the pins of the level sources as they are.
+# Their helpers are a closed list (tests/test_ee_helpers.py): a change of a file needs a
+# new pin here and in every source that includes it.
 HELPER_HEADER = "src/levels/shared/ee_helpers.h"
-HELPER_HEADER_SHA256 = "10233a136b16ce7121ad53f6839d0715e759085c8b166cb19bbd432f66530032"
+BOOT_HELPER_HEADER = "src/boot/ee_boot_helpers.h"
+HELPER_HEADERS = {
+    HELPER_HEADER: "10233a136b16ce7121ad53f6839d0715e759085c8b166cb19bbd432f66530032",
+    BOOT_HELPER_HEADER: "72629ebad8d04a1297e7c2af7cbab6970a7ea6dc8f9ade063fcb9d63e73dc4d1",
+}
 # Public runtime-library target primitives retained unchanged from their upstream
 # source, as AGENTS.md allows: (template, output constraints, input constraints).
 # GCC longlong.h's __mips__ umul_ppmm is one multu that writes LO and HI.
@@ -103,39 +109,41 @@ SYNTHETIC_PROBES = {"RAC5_WITNESS_PADDING", "RAC5_padding_sentinel"}
 _TRIGGERS = ("asm", "RAC5_")
 
 
-def helper_header_errors(source: str) -> list[str]:
-    """Diagnostics for the text of the reviewed helper header itself."""
+def helper_header_errors(source: str, name: str = HELPER_HEADER) -> list[str]:
+    """Diagnostics for the text of the reviewed helper header NAME itself."""
     text = source.replace("\r\n", "\n")
-    if hashlib.sha256(text.encode("utf-8")).hexdigest() != HELPER_HEADER_SHA256:
+    if hashlib.sha256(text.encode("utf-8")).hexdigest() != HELPER_HEADERS[name]:
         return ["the EE helper header differs from its reviewed text"]
     return []
 
 
 @functools.lru_cache(maxsize=None)
-def _helper_tokens() -> tuple[str, ...]:
-    """Tokens that the reviewed helper header leaves after preprocessing."""
-    path = Path(__file__).resolve().parent.parent / HELPER_HEADER
+def _helper_tokens(name: str) -> tuple[str, ...]:
+    """Tokens that the reviewed helper header NAME leaves after preprocessing."""
+    path = Path(__file__).resolve().parent.parent / name
     text = path.read_text(encoding="utf-8")
-    problems = helper_header_errors(text)
+    problems = helper_header_errors(text, name)
     if problems:
-        raise ValueError(f"{HELPER_HEADER}: {problems[0]}")
+        raise ValueError(f"{name}: {problems[0]}")
     text = re.sub(r'(?m)^[ \t]*#[^\n]*', '', text)
     return tuple(match[0] for match in TOKEN.finditer(text) if match.lastgroup != "comment")
 
 
-def _without_helper_header(tokens: list) -> list:
-    """TOKENS of preprocessed input without the first complete, unchanged helper header."""
-    header = _helper_tokens()
-    for at in range(len(tokens) - len(header) + 1):
-        if all(tokens[at + index][0] == value for index, value in enumerate(header)):
-            return tokens[:at] + tokens[at + len(header):]
+def _without_helper_headers(tokens: list) -> list:
+    """TOKENS of preprocessed input without one complete, unchanged copy of each helper header."""
+    for name in HELPER_HEADERS:
+        header = _helper_tokens(name)
+        for at in range(len(tokens) - len(header) + 1):
+            if all(tokens[at + index][0] == value for index, value in enumerate(header)):
+                tokens = tokens[:at] + tokens[at + len(header):]
+                break
     return tokens
 
 
 def policy_errors(source: str, *, preprocessed: bool = False) -> list[str]:
     """Return source-line diagnostics, ignoring comments and literal contents.
 
-    PREPROCESSED input may contain the reviewed helper header; a source may only include it.
+    PREPROCESSED input may contain the reviewed helper headers; a source may only include them.
     """
     # C joins escaped newlines before tokenization, including inside identifiers.
     text = re.sub(r'\\\r?\n', '', source)
@@ -147,7 +155,7 @@ def policy_errors(source: str, *, preprocessed: bool = False) -> list[str]:
     text = re.sub(r'(?m)^[ \t]*#[ \t]*(?:(?:line[ \t]+)?\d+|include\b)[^\n]*', '', text)
     tokens = [m for m in TOKEN.finditer(text) if m.lastgroup != "comment"]
     if preprocessed:
-        tokens = _without_helper_header(tokens)
+        tokens = _without_helper_headers(tokens)
     depth = 0
     start = 0
     problems = []

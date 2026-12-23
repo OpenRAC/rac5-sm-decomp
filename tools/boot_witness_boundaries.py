@@ -24,6 +24,7 @@ from cxx_unwind import retail_unwind
 from elf import inspect_elf, read_global_functions
 from exception_handlers import HANDLERS, dispatch_slot, setter_slot
 from level_called_boundaries import closed_return_body
+from linker_residue import boot_leftovers
 
 OUTPUT = ROOT / "config/boot/witness_boundaries.tsv"
 RETURN = 0x03E00008
@@ -180,9 +181,13 @@ def atrac_callback_entries(words, bounds, edges):
 CALL_PRESERVED = frozenset((*range(16, 24), 28, 29, 30))
 
 
-def ends_before(words, entry: int) -> bool:
-    """Nothing falls into ENTRY: the code before it ends in a return or a direct jump."""
-    index = (entry - TEXT_START) // 4
+def ends_before(words, entry: int, leftovers: dict[int, int] | None = None) -> bool:
+    """Nothing falls into ENTRY: the code before it ends in a return or a direct jump.
+
+    LEFTOVERS gives the start of recorded words of removed functions by their end. Nothing
+    enters them either (tools/linker_residue.py), so the code in front of them decides.
+    """
+    index = ((leftovers or {}).get(entry, entry) - TEXT_START) // 4
     while index and words[index - 1] == 0:
         index -= 1                              # alignment, or the empty delay slot of the transfer
     return any(words[at] == 0x03E00008 or words[at] >> 26 == 2 for at in (index - 1, index - 2) if at >= 0)
@@ -256,8 +261,8 @@ def upper_halves(words, first: int, last: int) -> dict[int, dict[int, int]]:
     return states
 
 
-def recorded_entries(words, data: list[tuple[int, int]],
-                     intervals: list[tuple[int, int]]) -> dict[int, list[int]]:
+def recorded_entries(words, data: list[tuple[int, int]], intervals: list[tuple[int, int]],
+                     leftovers: dict[int, int] | None = None) -> dict[int, list[int]]:
     """Function addresses that the program keeps: in initialized data, or formed by code.
 
     An aligned word of .data inside .text belongs to a function table, a function pointer
@@ -269,7 +274,7 @@ def recorded_entries(words, data: list[tuple[int, int]],
 
     def record(value: int, site: int) -> None:
         if (value % 8 == 0 and TEXT_START <= value < TEXT_START + 4 * len(words)
-                and ends_before(words, value)):
+                and ends_before(words, value, leftovers)):
             entries[value].append(site)
 
     for site, value in data:
@@ -600,7 +605,8 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     registered = qsort_callback_entries(words, bounds.get("qsort", (None,))[0], edges)
     registered.update(atrac_callback_entries(words, bounds, edges))
     kept = recorded_entries(words, data_words(reference_image, next(
-        section for section in reference["sections"] if section["name"] == ".data")), sorted(set(bounds.values())))
+        section for section in reference["sections"] if section["name"] == ".data")), sorted(set(bounds.values())),
+        boot_leftovers())
     for entry, sites in kept.items():
         registered[entry] = [*registered.get(entry, ()), *sites]
     code = struct.pack(f"<{len(words)}I", *words)

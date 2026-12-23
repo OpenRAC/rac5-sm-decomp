@@ -486,7 +486,7 @@ Measured on the 20 distinct modules at the 23 December 2026 snapshot:
   unconditional return or jump or, once, at the start of the code. No branch,
   call, relocated pointer, jump table, symbol or unwind record refers to them,
   none carries a relocation, and none of the 251,672 LO16 fixups can form one of
-  their addresses. The boot `.text` holds 530 more.
+  their addresses. The boot `.text` holds 531 more.
 - **The other modules keep some of these functions.** Between two functions that
   a pair of modules shares, the last words of the 8n + 4 byte functions and the
   leftover words form the same sequence in both modules. That holds for 14,233 of
@@ -507,15 +507,23 @@ Measured on the 20 distinct modules at the 23 December 2026 snapshot:
   in it.
 
 [`linker_residue.py`](../../tools/linker_residue.py) records the ranges for which
-the retail file proves this, all 14,653 words of the 20 modules and 513 words in
-175 ranges of the boot, and the progress map leaves them out of the code. Without
+the retail file proves this, all 14,653 words of the 20 modules and 531 words in
+177 ranges of the boot, and the progress map leaves them out of the code. Without
 being told where accepted C lies, the rule selects no byte of the 34,215,660
 placement bytes it covers in these modules or of the 449,956 in the boot. The
-other 17 words, 136 bytes at `0x01EBDA60`, stay counted: the routine behind them,
-at `0x01EBDAE8`, is not accepted, and no call or symbol of the retail file names
-its start. Only `func_01EBDB10` forms its address in registers, and the boot has no
-relocations that mark such a pair. One more pair in the boot, at `0x01E939B8`,
-stays counted because a data word happens to equal its address.
+boot has no relocations, so two of its ranges need a rule of their own:
+
+- **An address in straight-line code.** No call or symbol names the routine at
+  `0x01EBDAE8`, but `func_01EBDB10` forms its address with `lui` and `addiu`, and no
+  branch or return stands between the two. Such a pair marks the start of a
+  function in the boot, as a relocated pair does in a module. That proves the 17
+  words (136 bytes) at `0x01EBDA60` in front of the routine. No other range changes.
+  The routine itself is [accepted C](../../src/boot/func_01EBDAE8.c) since the same day.
+- **Microcode is not a pointer.** Every data word of the boot counts as a possible
+  pointer. An instruction word of the VU1 microcode happens to equal the address of
+  the pair at `0x01E939B8`. The programs lie between their start and end symbols, so
+  their words no longer count.
+
 Five routines in
 [`config/handwritten_asm.tsv`](../../config/handwritten_asm.tsv) had such words
 behind them; their rows are 56 bytes shorter.

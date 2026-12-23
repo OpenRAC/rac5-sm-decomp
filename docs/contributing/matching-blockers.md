@@ -340,7 +340,7 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
   [accepted](matching-blockers-findings.md#usa-functions-that-call-the-reviewed-ee-helpers-23-december-2026),
   and two are held for a statement that retail does not show.
 - **`sync` in game code.** Resolved on 23 December 2026 by the helper
-  `CpuSync()`, which RAC1 and RAC2 have under the same name. It settles the
+  `CpuSync()`, which RAC1, RAC2 and RAC3 have under the same name. It settles the
   bodies that need the SN compiler, whose code has no form for `sync`. Accepted
   library bodies on `sdk991111sync` keep `__builtin_rac5_sync`.
 - **Still open.** `LEVEL_01:0x088350` and its boot copy `SKIN_DrawMesh` differ
@@ -350,8 +350,12 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
   that has a path around the last flush and only the branches of the retail
   code. `LEVEL_01:0x08A0A0` copies 48 bytes with one block on fixed registers.
   That is not the quadword copy of RAC1 and RAC2, and no helper here covers it.
-  Bodies that read or switch `$gp` have no helper either, because RAC1 and RAC2
-  have none. [Measurements](matching-blockers-findings.md#blocker-16)
+  [Measurements](matching-blockers-findings.md#blocker-16)
+- **`$gp`, `ei`, `sync.p` and a direct `plzcw`.** Resolved on 23 December 2026 by
+  the boot helpers of
+  [`ee_boot_helpers.h`](../../src/boot/ee_boot_helpers.h), which OpenRAC/rac1-decomp,
+  OpenRAC/rac2-decomp and OpenRAC/rac3-decomp have under the same names. They settle
+  [15 boot functions](matching-blockers-findings.md#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026).
 
 ### Blocker 17
 
