@@ -5,35 +5,22 @@
  * Subsystem: Particles / Render callback
  * Confidence: high
  * Behavior: Moves every particle of a list of batches by one frame: it
- *   lowers the life by one, adds 0.005 to the size, replaces a dead
- *   particle by the last one of its batch and lets the color fade out
- *   during the last 15 frames. For each living particle it writes six
- *   vertices of a flat square around its position, perpendicular to its
- *   direction and rotated by its stored cosine and sine, as long as there
- *   is room. It returns the number of vertices written.
+ *   lowers the life by one, adds 0.005 to the size, replaces a dead particle
+ *   by the last one of its batch and lets the color fade out during the last
+ *   15 frames. For each living particle it writes six vertices of a flat
+ *   square around its position, perpendicular to its direction and rotated by
+ *   its stored cosine and sine, as long as there is room. It returns the
+ *   number of vertices written.
  * Evidence: The accepted function at LEVEL_06:0x183080 registers this
- *   address as the callback for 44-byte particles. The square axes are
- *   cross products of D_00206D08, the up vector, and the direction at
- *   offset 0x10. The vertex layout and the batch list are those of the
- *   exact callbacks LEVEL_01:0x1E2A98 and LEVEL_04:0x1FD8E8. Which effect
- *   uses it is not established.
- * Scope: SCUS_976.15, LEVEL_06.REL + 0x1827D0; 1 USA placements
+ *   address as the callback for 44-byte particles. The square axes are cross
+ *   products of D_00206D08, the up vector, and the direction at offset 0x10.
+ *   The vertex layout and the batch list are those of the exact callbacks
+ *   LEVEL_01:0x1E2A98 and LEVEL_04:0x1FD8E8. Which effect uses it is not
+ *   established.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x1827D0; one complete USA placement
  */
 
-/* USA LEVEL_06.REL:0x1827D0, 2224 bytes, 1 placement; measured 23 December 2026.
- * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
- * -mno-check-zero-division.
- * Compiled 2224 bytes; 4 differing words by position, 4 after alignment; first difference
- * +0x2CC. No matching credit.
- * Remaining difference: two exchanged pairs: retail subtracts for x0 before y0 in the first
- * corner. The order x, y, z of the source gives every instruction in place but exchanges
- * $f4 and $f5, because one slot at the head of the block is filled by the load of the
- * cosine while the product with D_00206D08.x waits for its load. About 400 orders of the
- * cross product, the direction and the view reads confirm the order x, y, z.
- * Reopen with a form that loads D_00206D08.x earlier or has one more instruction before the
- * product of z and dx.
- */
-/* LEVEL_06:0x1827D0 -- moves growing ring particles by one frame, removes the dead ones, fades the old ones and writes a flat square turned to the direction of each particle as a six-vertex strip. */
+/* LEVEL_06.REL:0x1827D0 */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -144,9 +131,12 @@ int func_1827D0(Vertex *vertices, int capacity, Batch *list)
                     float dx = direction->x;
                     float dy = direction->y;
                     float dz = direction->z;
-                    float right_x = D_00206D08.y * dz - D_00206D08.z * dy;
-                    float right_y = D_00206D08.z * dx - D_00206D08.x * dz;
-                    float right_z = D_00206D08.x * dy - D_00206D08.y * dx;
+                    float axis_y = D_00206D08.y;
+                    float axis_x = D_00206D08.x;
+                    float axis_z = D_00206D08.z;
+                    float right_x = axis_y * dz - axis_z * dy;
+                    float right_y = axis_z * dx - axis_x * dz;
+                    float right_z = axis_x * dy - axis_y * dx;
                     float up_x = dy * right_z - dz * right_y;
                     float up_y = dz * right_x - dx * right_z;
                     float up_z = dx * right_y - dy * right_x;
@@ -162,8 +152,8 @@ int func_1827D0(Vertex *vertices, int capacity, Batch *list)
                     float inner_up_x = inner * up_x;
                     float inner_up_y = inner * up_y;
                     float inner_up_z = inner * up_z;
-                    float y0 = y - outer_right_y - inner_up_y;
                     float x0 = x - outer_right_x - inner_up_x;
+                    float y0 = y - outer_right_y - inner_up_y;
                     float z0 = z - outer_right_z - inner_up_z;
                     float x1 = x + inner_right_x - outer_up_x;
                     float y1 = y + inner_right_y - outer_up_y;

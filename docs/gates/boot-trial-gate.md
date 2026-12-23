@@ -14,14 +14,14 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c`, `*.cc` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 1,643 compiler-produced C objects. Its verified
-catalogue records 1,643 bodies (448,488 compiled bytes plus 3,116 zero alignment
-bytes). Of these, 1,643 reviewed placements supply 448,488 accepted C bytes.
+The current campaign contains 1,644 compiler-produced C objects. Its verified
+catalogue records 1,644 bodies (449,956 compiled bytes plus 3,120 zero alignment
+bytes). Of these, 1,644 reviewed placements supply 449,956 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
 [`config/cflags.txt`](../../config/cflags.txt) and applied by the gate; the profile
-keeps its global flags. Another pinned compiler handles 823 objects: 392 use SN
+keeps its global flags. Another pinned compiler handles 824 objects: 393 use SN
 ProDG 3.01 `ee-gcc2953`
 ([route P](../compiler/compiler-status.md#a-second-pinned-compiler-route-p)),
 five its C++ compiler, 331 use Sony SDK `2.9-ee-991111`
@@ -31,7 +31,7 @@ profile, four its synchronization profile and one its loop-constants profile.
 Of the GNU trial profiles, 33 objects use the pre-patch profile, 18
 `gnu-ee-trial-divpad`, five `gnu-ee-trial-debug-break`, three
 `gnu-ee-trial-stack-slots`, two `gnu-ee-trial-divpad-blockmove` and one
-`gnu-ee-trial-leaf-multiply-shift`. Another pinned assembler handles 484
+`gnu-ee-trial-leaf-multiply-shift`. Another pinned assembler handles 485
 objects.
 
 A boot source can be C++: list its owner in `CXX_SOURCES`
@@ -42,7 +42,7 @@ of the level sources. The C++ runtime bodies with exception regions select `sdk9
 and carry `unwind=True` in the campaign table: their exception tables and frame records are
 compared with retail before the link. `as=r5900-loop6` selects the GNU assembler with the loop rule
 described there. On 23 December 2026, 11 boot sources are
-C++ and 248 use `as=r5900-loop6`.
+C++ and 249 use `as=r5900-loop6`.
 
 Both original and preprocessed C inputs must pass `tools/c_source_policy.py`:
 no instruction assembly, fixed registers or raw instruction words. The standalone
@@ -122,7 +122,7 @@ Windows driver: it is staged in the Windows-visible ignored
 front end cannot stat a DrvFs path, so it is staged under `--output-dir`,
 which must therefore be on the Linux filesystem for either route; a pin may
 also name its own staging directory, or `--extra-stage SELECTOR=DIRECTORY`
-overrides it. The pinned GNU assembler handles 1,159 objects; the remaining 484
+overrides it. The pinned GNU assembler handles 1,159 objects; the remaining 485
 use their declared, hash-pinned per-source assembler. The compiler step
 exports only the objects to
 ignored `build/boot-compiled-objects/`, then checks the committed boot symbol
@@ -141,7 +141,7 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 1643` and `counted_bytes: 448488`.
+`whole_elf_exact: true`, `counted_matches: 1644` and `counted_bytes: 449956`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,

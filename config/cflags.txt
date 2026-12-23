@@ -16866,3 +16866,6 @@ src/boot/BLOOM_BlurHV__FP12RenderTargetUi.c    prodg2953 as=r5900-loop6 -O2 -G0 
 src/boot/RAD_IOPRegisterSoundCallback.c    prodg2953 as=ee-sdk -O2 -G0 -fopt-stack -g -mno-check-zero-division -fstrict-aliasing
 # Route P with the Sony SDK assembler, as _vfiprintf_r.
 src/boot/_vfprintf_r.c    prodg2953 as=ee-sdk -O2 -G0
+src/levels/06_challax/LEVEL_06_1827D0.c  -fopt-stack -g -mno-check-zero-division
+# The number formatting of printf, with the line labels of -g.
+src/boot/fftoa.c    prodg2953 as=r5900-loop6 -O2 -G0 -g -mno-check-zero-division

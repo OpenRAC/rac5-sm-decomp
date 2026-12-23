@@ -23,8 +23,14 @@
 # bytes    the unit's code bytes, as progress/report.json counts them
 # class    cop0      coprocessor-0 access (mfc0/mtc0/ei/di/eret)
 #          gp-store  stores the $gp register itself
-#          mmi       128-bit MMI operations ee-gcc has no pattern for (the moves
-#                    por/pcpyld/pcpyud alone do not count)
+#          mmi       128-bit MMI operations the GNU ee-gcc chains have no
+#                    pattern for (the moves por/pcpyld/pcpyud alone do not
+#                    count). The SN compiler (GCC 2.95.3 SN BUILD 1.36) has
+#                    builtin functions for them, but each 32- or 64-bit operand
+#                    costs at least one more `por`, which copies the register or
+#                    clears the quadword in front of a constant. Each of these
+#                    routines gives such a register to an MMI instruction
+#                    without that `por`
 #          vu0       VU0 macro instructions (COP2, lqc2/sqc2)
 #          syscall   nothing but syscall trampolines (addiu $v1 / syscall / jr $ra / nop)
 # evidence what the retail bytes hold, and the sister project that keeps an

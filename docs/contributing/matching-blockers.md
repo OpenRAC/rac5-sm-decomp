@@ -331,6 +331,11 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
   `dlib_displist_send_dma` has a C form for its `sync`; the incoming tag half
   and channel-control bits still need evidence.
   [Measurements](matching-blockers-findings.md#blocker-16)
+- **Packed tags.** Measured on 23 December 2026: the boot and the 21 level
+  modules pack a 128-bit tag at 253 places with the same six instructions
+  (`dsll32` and `or`, three times), and the six stand next to each other in all
+  253. 110 C and C++ forms on 18 compiler routes do not give this block.
+  [Measurements](matching-blockers-findings.md#blocker-16)
 
 ### Blocker 17
 

@@ -38,6 +38,38 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA functions settled by reads and statement macros (23 December 2026)
+
+**Order of three reads.**
+[`LEVEL_06:0x1827D0`](../../src/levels/06_challax/LEVEL_06_1827D0.c), 2,224
+bytes, writes a flat square for each particle. Four words differed before: two
+exchanged pairs, in the cross product with the up vector D_00206D08. The
+accepted source reads y, x and z of that vector into variables in front of the
+product. As statements of their own the reads can be placed one by one: x is
+loaded one instruction earlier, the y and z values of the product then live
+equally long, and the y value gets its register first.
+
+**Statement macros.** [`fftoa`](../../src/boot/fftoa.c), 1,468 bytes, writes
+each digit of the whole part through two macros of the form `do { ... } while
+(0)`, one inside the other and both around real statements. The test for 163
+digits leaves them with a `goto`. The end of each group limits what the
+scheduler may move, which gives the digit store the order of the game. Both
+groups begin in front of the label that the loop jumps back to, so no other
+label is aligned. The body ends in front of `0x01ECAC8C`; one zero word
+follows, and [`func_01ECAC90`](../../src/boot/func_01ECAC90.c), which
+`_vfprintf_r` calls, begins at `0x01ECAC90`.
+
+**One word left.** [`func_01EC1AA0`](../../nonmatching/boot/func_01EC1AA0.c),
+800 bytes, enters the contents of a disc directory in the table of
+`cdvdfsBuildFS`. It differs from the game in one word, at `+0xD0`: the constant
+-1 of the two link fields is loaded with `ori` here and with `addiu` in the
+game, because the two fields are `unsigned short` in this source. With signed
+fields the loop pass joins this constant with the -1 that the division of the
+offset by 2048 tests, and 148 words differ.
+
+Reopen `func_01EC1AA0` with a form in which the stored -1 is signed and stays
+apart from the -1 of that division.
+
 ## USA level functions that nothing calls directly (23 December 2026)
 
 59 functions of the level modules, 502 placements, stood between accepted
@@ -74,7 +106,7 @@ one source holds both functions, like the one of `LEVEL_16:0x000E20`.
 
 ## USA level functions without an accepted source (23 December 2026)
 
-37 functions of the level modules still have a retained attempt instead of an
+36 functions of the level modules still have a retained attempt instead of an
 accepted source, beside the ones that are listed as assembly. The best source
 of each one is in `nonmatching/levels`, measured again on 23 December 2026 with
 the compiler line that its header names. The words are counted by position and,
@@ -134,8 +166,7 @@ the decision and what would change it.
 | --- | ---: | ---: | ---: | --- | --- |
 | [`LEVEL_01:0x08ECC0`](../../nonmatching/levels/LEVEL_01_08ECC0.c) | 668 | 20 | 4 (4) | Two registers: the high half of the address of D_001F62C8 is in $v1 in retail and in $v0 here, and the copied third word the other way round. That address is the only value of its block, so another value in $v0 has to end right before it. A constructor that writes straight into D_001F62C8 would give that, but the compiler builds the value on the stack first, because the source is read through a pointer. | Reopen with a statement that leaves a value in $v0 before the vector copy. |
 | [`LEVEL_03:0x1A76D0`](../../nonmatching/levels/LEVEL_03_1A76D0.c) | 2,940 | 5 | 11 (14) | Three places after the call: the size is loaded third in retail and first here (3 words), the transformed x is in $f6 in retail and in $f0 here (2), and the converted depth is in $f7 in retail and in $f4 here (6). They have one cause: this source uses x again for the screen position, so it is allocated over several blocks. With a screen position of its own the depth is right, but x then gets $f0. Size, control flow, stack slots, the matrix registers and the six vertices agree. The registers of the 16 matrix values follow from the number of instructions in the loops. | Reopen with a form that keeps x in one block with three more instructions in its life. |
-| [`LEVEL_05:0x17EF38`](../../nonmatching/levels/LEVEL_05_17EF38.c) | 1,260 | 1 | 81 (81) | Float registers: retail gives the three values of the translation row $f12 to $f14, after all values of the block, so they live beyond one block there; here they get $f1 to $f3. In retail the address of D_002884F8 also comes first in that block. About 900 forms of the matrix part, with the row in scalars or shared with the arguments of the sparks, do not change this. | Reopen with a form in which the translation row is read or written in a second block. |
-| [`LEVEL_06:0x1827D0`](../../nonmatching/levels/LEVEL_06_1827D0.c) | 2,224 | 1 | 4 (4) | Two exchanged pairs: retail subtracts for x0 before y0 in the first corner. The order x, y, z of the source gives every instruction in place but exchanges $f4 and $f5, because one slot at the head of the block is filled by the load of the cosine while the product with D_00206D08.x waits for its load. About 400 orders of the cross product, the direction and the view reads confirm the order x, y, z. | Reopen with a form that loads D_00206D08.x earlier or has one more instruction before the product of z and dx. |
+| [`LEVEL_05:0x17EF38`](../../nonmatching/levels/LEVEL_05_17EF38.c) | 1,260 | 1 | 29 (30) | Float registers in the matrix block, and the order of two loads and four stores there. The translation row is computed and stored after the two scaled rows, which settles the saved registers. Retail gives the three values of that row $f12 to $f14, after all other values of the block; here they get $f1, $f2 and $f5. With another order of the statements every instruction stands where retail has it, and 34 words differ in float registers only. | Reopen with a form in which the three values of the translation row live longer than one block. |
 | [`LEVEL_08:0x018A98`](../../nonmatching/levels/LEVEL_08_018A98.c) | 244 | 20 | 6 (6) | The high halves of the addresses of D_00237F44 and D_00237F48 are exchanged between $s5 and $s6. The names of the variables, which are made from the addresses of the module, decide it: the same source is exact at eleven other levels, and the pass that shares common expressions orders its table by a hash of the names. Which step turns the pair round here is not found. About 1,300 divisions into helpers were measured, 1,000 of them also with the older compiler. | Reopen when an original name of one of the two variables is known. |
 | [`LEVEL_15:0x131740`](../../nonmatching/levels/LEVEL_15_131740.c) | 1,280 | 2 | 89 (16) | The end of the inner loop: retail holds the remains of the constructor loop of a local array with one element, a zero move and a split loop increment. A loop over one element in C keeps its counter and branch and is 28 bytes longer. | Reopen with a compiler that removes this loop after the registers are assigned. |
 
@@ -454,7 +485,8 @@ processor writes the status block `gStats` of the sound driver.
 | `_vfprintf_r` | Exact only with an unused seven-byte array in its frame. |
 | `fftoa` | Exact instructions except one alignment word, and only with `do { ... } while (0)` groups that stand for barriers. |
 
-Later on 23 December all of these were accepted except `fftoa`: `sceMcConvertError`
+Later on 23 December all of these were accepted: `fftoa` [with two statement
+macros](#usa-functions-settled-by-reads-and-statement-macros-23-december-2026), `sceMcConvertError`
 and `_vfprintf_r` [with a comment that names their traces](#usa-boot-functions-settled-by-types-unions-and-traces-23-december-2026),
 the others with the [functions without a symbol](#usa-boot-functions-without-a-symbol-23-december-2026).
 
@@ -2584,6 +2616,23 @@ gave a different `cc1` hash, so the binary depends on that path. With
 Ps2EeAs supplying the alignment word, the five sources link exactly in the
 complete boot gate and are accepted boot C
 ([#479](https://github.com/OpenRAC/rac5-sm-decomp/pull/479)).
+
+On 23 December 2026 the packed 128-bit tag was measured in the USA boot and its
+21 level modules. The boot holds 12 of these blocks, FRONTEND one and each of
+the 20 level modules 12, together 253. A block is six instructions, `dsll32`
+and `or` three times, that pack four 32-bit values into one quadword register.
+The six stand next to each other in all 253. The `sq` of the register follows
+at once in 232 of them and two or three instructions later in 21.
+
+110 small C and C++ functions were compiled on 18 routes, 12 with a C compiler
+and 6 with a C++ compiler, some with `-frelax-128`: shifts, `or`, sums and
+products of 128-bit values, unions, bit-fields, structures returned by value,
+constructors, quadword locals written through their address, complex numbers
+and builtin functions. 1,135 combinations compile; the others are refused or
+call a function for the operation. None gives the block. Where a form keeps the
+shift of a zero, `por` copies the value between its 64-bit and its 128-bit
+view, and no form stores with `sq` a register that a 64-bit instruction of the
+same function wrote.
 
 ### Blocker 17
 
@@ -5380,6 +5429,20 @@ Still open, because the table's rule does not cover them:
 - `memcpy`, `memmove` and the three debugger hooks (`snNotifyDebugger`,
   `snAllBreaksOut`, `snAllBreaksIn`) hold no instruction that a C chain never
   emits.
+
+**Builtin functions for MMI operations.** The GNU chains have no pattern for
+the operations that the class `mmi` counts. The SN compiler (GCC 2.95.3 SN
+BUILD 1.36, `prodg2953`) has a builtin function for each of the 20 that the
+rows name; one small function for each operation confirms it. Quadwords that
+are loaded from memory cost nothing there. A 32- or 64-bit operand costs at
+least one more `por`: it copies the register or, for a constant or zero, clears
+the quadword first. A 64-bit use of the result costs another copy. Each of the
+14 routines in the table gives at least one 32- or 64-bit register to an MMI
+instruction without that `por`, for example `memset` at `0x01EC6320` (`pcpyh`)
+and `memcmp` at `0x01EC60E8` (`pcpyud`). The eleven string and memory routines
+hold no `por` at all, and each one in the three video routines joins two
+registers. The header of the table says so since 23 December 2026; no row
+changed.
 
 ### USA level sources and call contracts (26-27 November 2026)
 

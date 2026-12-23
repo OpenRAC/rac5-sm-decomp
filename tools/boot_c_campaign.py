@@ -1680,6 +1680,7 @@ ACCEPTED_SOURCES = frozenset({
     "RAD_IOPRegisterSoundCallback",
     "sceMcConvertError",
     "_vfprintf_r",
+    "fftoa",
 })
 
 
@@ -6165,6 +6166,9 @@ REPLACEMENTS = (
     Replacement("itoa", 0x01ECA630, 0x01ECA6D0,
                 "2f77a7f1fc0a231310d44f6bc148961915690d8be38abd7cec3b23c34d291203",
                 "39baa81a07130150f621670851ac7d696292f4c29c027f38e9f58f6de575bb5d"),
+    Replacement("fftoa", 0x01ECA6D0, 0x01ECAC90,
+                "06300fd9d9c06cc357d96f9f1ad67c77c4804959c78c3b16a0c2f4d438cca59d",
+                "736cffdf986ad9c7211012a78e7d5cb1e5d23ae3219adb1d4e06191781083c8b", pool=0x01F26CC0),
     Replacement("func_01ECAC90", 0x01ECAC90, 0x01ECAD98,
                 "5df84e5e0a88ed83cf81cbb6792360527b6dc94f5423c64ede5d9efedf66b820",
                 "d443eeb19ced8b58c59760504124f9b7b6cb220529752b4a28499709fcee09f7"),
@@ -8436,7 +8440,6 @@ LINKER_SYMBOLS = (
     "D_01FE3D40 = 0x01FE3D40;",
     "DrawReferencedStripData__FUiP13WAVY_VERT_PS2 = 0x01E7F500;",
     "func_01EA3860 = 0x01EA3860;",
-    "fftoa = 0x01ECA6D0;",
     "D_01EF037C = 0x01EF037C;",
     "D_01EF037E = 0x01EF037E;",
     "D_01EF04D8 = 0x01EF04D8;",
@@ -8464,6 +8467,7 @@ LINKER_SYMBOLS = (
     "D_01F66F50 = 0x01F66F50;",
     "D_01F70B08 = 0x01F70B08;",
     "D_01FD3740 = 0x01FD3740;",
+    "D_01FE2FA0 = 0x01FE2FA0;",
 )
 
 

@@ -17,14 +17,16 @@
 /* USA LEVEL_05.REL:0x17EF38, 1260 bytes, 1 placement; measured 23 December 2026.
  * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
  * -mno-check-zero-division.
- * Compiled 1260 bytes; 81 differing words by position, 81 after alignment; first difference
- * +0x60. No matching credit.
- * Remaining difference: float registers: retail gives the three values of the translation
- * row $f12 to $f14, after all values of the block, so they live beyond one block there;
- * here they get $f1 to $f3. In retail the address of D_002884F8 also comes first in that
- * block. About 900 forms of the matrix part, with the row in scalars or shared with the
- * arguments of the sparks, do not change this.
- * Reopen with a form in which the translation row is read or written in a second block.
+ * Compiled 1260 bytes; 29 differing words by position, 30 after alignment; first difference
+ * +0x328. No matching credit.
+ * Remaining difference: float registers in the matrix block, and the order of two loads and
+ * four stores there. The translation row is computed and stored after the two scaled rows,
+ * which settles the saved registers. Retail gives the three values of that row $f12 to
+ * $f14, after all other values of the block; here they get $f1, $f2 and $f5. With another
+ * order of the statements every instruction stands where retail has it, and 34 words differ
+ * in float registers only.
+ * Reopen with a form in which the three values of the translation row live longer than one
+ * block.
  */
 /* LEVEL_05:0x17EF38 -- per-frame effect of a beam emitter: turns the spin angle, scrolls the beam texture, throws sparks and fades the beam when the player faces it, and queues the beam model in every active channel. */
 typedef unsigned int u32;
@@ -107,20 +109,6 @@ static inline void AddScaled(Vec3 *out, const Vec4 *a, const Vec4 *b, float s)
     out->z = a->z + b->z * s;
 }
 
-static inline void Advance(Vec3 *v, const Vec4 *b, float s)
-{
-    v->x += b->x * s;
-    v->y += b->y * s;
-    v->z += b->z * s;
-}
-
-static inline void Scale(Vec3 *v, float s)
-{
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
-}
-
 static inline const Vec4 *PlayerForward(void)
 {
     if (func_0011D8())
@@ -146,13 +134,6 @@ static inline void ThrowSpark(Vec3 *point, Vec4 *direction, float amount, float 
     float yaw = RandomRange(-3.1415927410125732f, 3.1415927410125732f);
 
     func_099F88(point, direction, D_001F76FC, 0xFF2222FF, amount * size, amount * speed, pitch, yaw);
-}
-
-static inline void Copy(Vec3 *v, const Vec4 *a)
-{
-    v->x = a->x;
-    v->y = a->y;
-    v->z = a->z;
 }
 
 static inline void Draw(int *model, int count, int texture, DrawParams *params)
@@ -207,10 +188,38 @@ void func_17EF38(Emitter *emitter)
         }
     }
     func_11F8B8(matrix, &emitter->right);
-    Copy(&matrix[3], &emitter->position);
-    Advance(&matrix[3], &emitter->forward, 1.5f);
-    Scale(&matrix[1], 3.3f);
-    Scale(&matrix[2], 5.0f);
-    Advance(&matrix[3], &emitter->forward, 5.0f);
+    {
+        const Vec4 *forward = &emitter->forward;
+        const Vec4 *position = &emitter->position;
+        float m1z, n1y, n1x, py, fx, cx, n2x, fy, m2y, n1z, ax, m2z, fz, n2z, bx, dx, ay, bz;
+
+        m1z = matrix[1].z;
+        n1y = (matrix[1].y) * 3.3f;
+        n1x = (matrix[1].x) * 3.3f;
+        py = position->y;
+        fx = forward->x;
+        cx = fx * 5.0f;
+        n2x = (matrix[2].x) * 5.0f;
+        fy = forward->y;
+        m2y = matrix[2].y;
+        matrix[1].x = n1x;
+        matrix[2].y = (m2y * 5.0f);
+        n1z = m1z * 3.3f;
+        ax = fx * 1.5f;
+        m2z = matrix[2].z;
+        fz = forward->z;
+        n2z = m2z * 5.0f;
+        bx = (position->x) + ax;
+        matrix[2].z = n2z;
+        matrix[1].z = n1z;
+        dx = bx + cx;
+        matrix[3].x = dx;
+        matrix[1].y = n1y;
+        ay = fy * 1.5f;
+        matrix[2].x = n2x;
+        bz = (position->z) + (fz * 1.5f);
+        matrix[3].y = ((py + ay) + (fy * 5.0f));
+        matrix[3].z = (bz + (fz * 5.0f));
+    }
     DrawBeam(D_00382FA0, 34, D_001F76F8, matrix, &beam->scroll, &D_002109E8, color);
 }

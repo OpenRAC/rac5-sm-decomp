@@ -1136,7 +1136,7 @@ frontend	alignment_padding	padding	2128	1	0	0	0	1
 06_challax	LEVEL_06_182698	function	196	1	1	1	1	1	src/levels/06_challax/LEVEL_06_182698.c		
 06_challax	LEVEL_06_182760	function	60	1	1	1	1	1	src/levels/06_challax/LEVEL_06_182760.c		
 06_challax	LEVEL_06_1827A0	function	44	1	1	1	1	1	src/levels/06_challax/LEVEL_06_1827A0.c		
-06_challax	LEVEL_06_1827D0	function	2224	1	0	1	0	1			
+06_challax	LEVEL_06_1827D0	function	2224	1	1	1	1	1	src/levels/06_challax/LEVEL_06_1827D0.c		
 06_challax	LEVEL_06_183080	function	84	1	1	1	1	1	src/levels/06_challax/LEVEL_06_183080.c		
 06_challax	LEVEL_06_1830D8	function	384	1	1	1	1	1	src/levels/06_challax/LEVEL_06_1830D8.c		
 06_challax	LEVEL_06_183258	function	116	1	1	1	1	1	src/levels/06_challax/LEVEL_06_183258.c		

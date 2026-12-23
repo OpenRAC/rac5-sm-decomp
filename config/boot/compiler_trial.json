@@ -854,6 +854,7 @@
     "src/boot/fabs.c",
     "src/boot/fabsf.c",
     "src/boot/fflush.c",
+    "src/boot/fftoa.c",
     "src/boot/finitef.c",
     "src/boot/fiprintf.c",
     "src/boot/float_to_k__Ff.c",
@@ -3427,7 +3428,7 @@
       "7b6efb1685db00be64f626a1c986c2ef45056221750b9d081deb783e487ac9e7"
     ]
   },
-  "expected_objects": 1643,
+  "expected_objects": 1644,
   "windows_runner": {
     "id": "wibo-1.0.0-beta.1",
     "provenance": "wibo, a loader for Windows command-line programs on Linux. Optional: --windows-runner starts the listed tools through it instead of WSL interop. Their outputs are byte-identical to native Windows runs (22 December 2026), and every object and link is checked against its pinned hash as before. Ps2EeAs 1.8.19.316 stays native: it writes uninitialized memory into .mdebug.",
