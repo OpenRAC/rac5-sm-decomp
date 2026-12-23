@@ -37,7 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from boot_zero_padding import read as boot_zero_padding  # noqa: E402
-from level_accepted_shapes import read_units  # noqa: E402
+from level_accepted_shapes import UNCOUNTED, read_units  # noqa: E402
+from linker_residue import boot_residue, overlap  # noqa: E402
 
 TABLE = ROOT / "config/handwritten_asm.tsv"
 REPORT = ROOT / "progress/report.json"
@@ -73,15 +74,17 @@ def report_units() -> dict[str, dict[str, object]]:
 
 def level_unit_name(shape: dict[str, object], table: list[dict[str, object]]) -> str:
     from gen_progress_report import level_unit_names
-    rows = [row for row in table if row["kind"] != "padding"]
+    rows = [row for row in table if row["kind"] not in UNCOUNTED]
     return level_unit_names(rows)[rows.index(shape)]
 
 
-def boot_unit_bytes(start: int, interval: int, padding: int, accepted: set[int]) -> int:
+def boot_unit_bytes(start: int, interval: int, padding: int, accepted: set[int],
+                    residue=()) -> int:
     """Bytes of the report unit at a boot label: up to the first accepted C body behind it, or
-    up to the zero words before the next label."""
+    up to the zero words before the next label, without the linker residue in it."""
     inside = [address for address in accepted if start < address < start + interval]
-    return min(inside) - start if inside else interval - padding
+    end = min(inside) if inside else start + interval - padding
+    return end - start - overlap(residue, start, end)
 
 
 def leftover_units() -> dict[str, tuple[int, int]]:
@@ -104,7 +107,7 @@ def summary(rows: list[dict[str, str]] | None = None) -> dict[str, object]:
     for row in csv.DictReader((line for line in BOOT_INTERVALS.read_text(encoding="utf-8")
                                .splitlines() if not line.startswith("#")), delimiter="	"):
         intervals[int(row["start"], 16)] = row
-    padding = boot_zero_padding()
+    padding, residue = boot_zero_padding(), boot_residue()
     accepted = {owner.start for owner in accepted_replacements()}
     modules = {Path(row["path"]).name for row in csv.DictReader(
         (line for line in MODULES.read_text(encoding="utf-8").splitlines()
@@ -131,7 +134,7 @@ def summary(rows: list[dict[str, str]] | None = None) -> dict[str, object]:
             if (interval is None
                     or interval["symbols"].split("|")[-1].strip() != name
                     or boot_unit_bytes(start, int(interval["max_bytes"]), padding.get(start, 0),
-                                       accepted) != size):
+                                       accepted, residue) != size):
                 raise ValueError(f"{name}: not the boot interval at 0x{start:08X} of {size} bytes")
             if start in accepted:
                 raise ValueError(f"{name}: accepted C already owns this interval")

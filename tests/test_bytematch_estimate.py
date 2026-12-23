@@ -26,9 +26,10 @@ class ByteMatchEstimateTests(unittest.TestCase):
         levels = int(self.status["levels"]["accepted_level_map_bytes"])
         self.assertEqual(result["measures"]["matched_code"], str(accepted + levels))
         # The level denominator already holds FRONTEND.REL: no separate frontend term.
-        # Zero alignment padding is not code: it leaves both totals.
+        # Zero alignment padding and linker residue are not code: they leave both totals.
         self.assertEqual(result["measures"]["total_code"],
                          str(498900 - self.status["boot"]["zero_padding_bytes"]
+                             - self.status["boot"]["linker_residue_bytes"]
                              + self.status["levels"]["level_map_bytes"]))
         self.assertEqual(result["measures"]["total_units"], 2)
         self.assertEqual([u["measures"]["matched_code"] for u in result["units"]],

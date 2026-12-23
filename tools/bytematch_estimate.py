@@ -52,8 +52,10 @@ def report(status: dict, shape: dict) -> dict:
             or status["levels"]["accepted_c_bytes_by_placement"] != 1600
             or len(status["levels"]["placements"]) != 21):
         raise ValueError("progress and shape audit disagree")
-    # Zero alignment padding is not code (config/boot/zero_padding.tsv).
-    boot_total = status["boot"]["code_bytes"] - status["boot"]["zero_padding_bytes"]
+    # Zero alignment padding and the residue of removed functions are not code
+    # (config/boot/zero_padding.tsv, config/boot/linker_residue.tsv).
+    boot_total = (status["boot"]["code_bytes"] - status["boot"]["zero_padding_bytes"]
+                  - status["boot"]["linker_residue_bytes"])
     boot_matched = status["boot"]["accepted_c_bytes"]
     if (status["levels"]["accepted_frontend_c_bytes"] != 476
             or status["levels"]["accepted_frontend_functions"] != ["func_00002F80"]):

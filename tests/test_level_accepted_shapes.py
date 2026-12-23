@@ -9,8 +9,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from level_accepted_shapes import (OUTPUT, PADDING, UNBOUNDED, accepted_counts,  # noqa: E402
-                                   check_summary, covering_source, map_totals, outside_units,
+from level_accepted_shapes import (OUTPUT, PADDING, RESIDUE, UNBOUNDED,  # noqa: E402
+                                   accepted_counts, check_summary, covering_source, map_totals,
+                                   outside_units,
                                    residual_pieces, shape_unit_rows, whole_units)
 
 
@@ -89,6 +90,12 @@ class LevelAcceptedShapesTests(unittest.TestCase):
         self.assertEqual((padding, unbounded), (16, 0))
         self.assertEqual(sum(b - a for a, b in units) + sum(p[1] for p in pieces)
                          + padding + unbounded, len(data))
+        # Linker residue is taken out like a unit; the code around it stays.
+        pieces, padding, unbounded = residual_pieces(
+            bytes(data), static, sorted([*units, (0x20, 0x28), (0x50, 0x60)]),
+            [(0x60, 0x70, "src/x.c")], [(0x80, 0x98)], set())
+        self.assertEqual(pieces, [(0x28, 0x10, False, ""), (0x60, 0x10, True, "src/x.c"),
+                                  (0x70, 0x10, False, ""), (0x98, 0x08, False, "")])
 
     def test_a_whole_function_replaces_the_units_cut_at_its_labels(self) -> None:
         # The last label's unit runs on into the code after the function.
@@ -141,6 +148,13 @@ class LevelAcceptedShapesTests(unittest.TestCase):
         self.assertEqual((totals["map_bytes"], totals["map_matched_bytes"]), (36, 24))
         self.assertEqual(totals["map_padding_bytes"], 8)
         self.assertEqual((totals["map_functions"], totals["map_matched_functions"]), (3, 2))
+        # The residue of removed functions keeps its row and leaves the code.
+        left = shape_unit_rows(placements, {"FRONTEND.REL": (0, 0, 0), "LEVEL_01.REL": (8, 4, 16)},
+                               ["FRONTEND.REL", "LEVEL_01.REL"], labels)
+        self.assertEqual([row for row in left if row not in rows], [
+            {**common, "home": "01_pokitaru", "name": RESIDUE, "kind": "residue", "size": 16,
+             "copies": 1, "matched_copies": 0, "functions": 0, "source": ""}])
+        self.assertEqual(map_totals(left), {**totals, "map_rows": 6, "map_residue_bytes": 16})
         spans = {"LEVEL_01.REL": [(0x304, 0x310, "src/levels/01_pokitaru/LEVEL_01_000304.c")]}
         with self.assertRaisesRegex(ValueError, "part of a candidate unit"):
             covering_source(spans, {"LEVEL_01.REL": [0x304]}, "LEVEL_01.REL", 0x300, 12)

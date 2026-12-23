@@ -7,6 +7,7 @@
   "boot": {
     "code_bytes": 498900,
     "zero_padding_bytes": 3308,
+    "linker_residue_bytes": 3952,
     "accepted_c_bytes": 449956,
     "accepted_functions": [
       "_exit",
@@ -1827,9 +1828,10 @@
     "accepted_level_body_unique_source_bytes": 31171968,
     "accepted_level_body_masked_shape_bytes": 4612280,
     "accepted_level_body_masked_shape_units": 11550,
-    "level_map_bytes": 4663236,
-    "level_map_zero_padding_bytes": 196804,
-    "level_map_functions": 11525,
+    "level_map_bytes": 4647872,
+    "level_map_zero_padding_bytes": 164692,
+    "level_map_linker_residue_bytes": 134732,
+    "level_map_functions": 11524,
     "accepted_level_map_bytes": 4608812,
     "accepted_level_map_functions": 11488,
     "accepted_level_body_profiles": {
@@ -1930,7 +1932,7 @@
   "original_assembly": {
     "table": "config/handwritten_asm.tsv",
     "boot_units": 98,
-    "boot_bytes": 15380,
+    "boot_bytes": 15324,
     "level_units": 2,
     "level_bytes": 596,
     "level_placements": 40,
@@ -4180,11 +4182,12 @@
     "level_full_module_flow": "0a153c6a1fec77a20deed23d52846ccb8ce4f65f8349bceaac56ee969d608352",
     "level_split_dedupe": "b3b2a6e5526b06be3b7fbf1405910f3fa42ba48b444301e1ecc1cf847a08bb85",
     "level_shape_scenario": "0b84a17077582c211603f07ef2a0cf8299774270499681112890d513cdc2fe47",
-    "level_accepted_shapes": "44087e9d57d83aeabfc505b53aa21511851131630b5e9404807888d5b5fc0f95",
+    "level_accepted_shapes": "dc741cd52b006620ed4858c1a11769931590b8ec52030e85ab86eaa8ce9adcb6",
     "boot_zero_padding": "c2f438947f1b011b53339d08d8aadb8c73383e357bdd6f2bba4b0dc9c9aa2e16",
+    "boot_linker_residue": "da0c733a955baa535a1c85d12afe7e8c3cf88cd1cdab4aad59f305cbaa2e5039",
     "level_switch_body": "e5332627ffa1817ffa79178b85cd03a885c13eeb9721fbe1728d99330c32b0d3",
     "level_context_translation": "b22efea1dc6ee0d0e5661dab312042028fe6c8a213c6f7f260bd4ce00b4eac89",
     "level_role_graph": "19657c4ff0d6df249d34694fae3367babfd368561e91593722076dd8b8fb4f32",
-    "original_assembly": "b804674885296a7500a6637ec09c117dfd522f1a2683c7791db7f34a1e68a13e"
+    "original_assembly": "c8f32000d069cfc5e3ccebc65667a687c66d5262a855fd9a00e3df517af6451e"
   }
 }

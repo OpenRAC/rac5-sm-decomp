@@ -11,6 +11,7 @@ CHECKS = (
     ("tools/progress_status.py", "--check"),
     ("tools/boot_promotion_audit.py", "--check"),
     ("tools/boot_zero_padding.py", "--check"),
+    ("tools/linker_residue.py", "--check"),
     ("tools/handwritten_asm.py",),
     ("tools/bytematch_estimate.py", "--write"),
     ("tools/bytematch_estimate.py", "--check"),

@@ -466,6 +466,60 @@ The inventory itself keeps its candidates, and the shape scenario below keeps
 its units: both are pinned inputs of later audits. The progress map uses the
 whole functions.
 
+### Words left of removed functions
+
+Between many functions lie short runs such as `addiu sp,sp,32; nop; swc1
+f0,252(v1); nop`: one instruction and a zero word per doubleword, no return and
+no reference. They are what remains of functions that the linker removed because
+nothing uses them.
+
+The SN linker of the ProDG 3.01 tools (`ps2ld` 2.3.7.513) reproduces them with
+`-strip-unused`. It removes a multiple of the alignment of the code section,
+8 bytes. An unused function of 8n + 4 bytes keeps its last word, the delay slot
+of its final return, and the next function is aligned with a zero word. An unused
+function of 8n bytes disappears. The kept word loses its relocation, which
+explains instructions such as `addiu v0,v0,0`.
+
+Measured on the 20 distinct modules at the 23 December 2026 snapshot:
+
+- **14,653 words in 7,984 runs.** All lie at multiples of 8, behind an
+  unconditional return or jump or, once, at the start of the code. No branch,
+  call, relocated pointer, jump table, symbol or unwind record refers to them,
+  none carries a relocation, and none of the 251,672 LO16 fixups can form one of
+  their addresses. The boot `.text` holds 530 more.
+- **The other modules keep some of these functions.** Between two functions that
+  a pair of modules shares, the last words of the 8n + 4 byte functions and the
+  leftover words form the same sequence in both modules. That holds for 14,233 of
+  the words. For **5,026** of them, another module still holds the function that
+  ends in this word. As a control, 26,024 stretches of code where one module lacks
+  a function of the other were compared: this rule gives equal sequences in 20,147,
+  a word for every removed function in 10,787, and no word at all in 6,467.
+- **Accepted C gives the same words.** For 983 accepted functions that one module
+  keeps and another lost, `ps2ld -strip-unused` leaves the retail words in 968
+  cases: 644 leftover words, and nothing for 324 functions of 8n bytes. In seven
+  other cases the instruction agrees and the source names the field of a
+  structure by its own address, so the offset is missing. Six objects of the older
+  assembler align their code to 4 bytes and leave nothing. Two functions whose own
+  data refers to them stay whole.
+- Two other explanations fail. The assembler writes zero, not old buffer contents,
+  behind a function: all 42,581 alignment words behind accepted C of 8n + 4 bytes
+  are zero. The words are not copies of the function before them: 84% do not occur
+  in it.
+
+[`linker_residue.py`](../../tools/linker_residue.py) records the ranges for which
+the retail file proves this, all 14,653 words of the 20 modules and 513 words in
+175 ranges of the boot, and the progress map leaves them out of the code. Without
+being told where accepted C lies, the rule selects no byte of the 34,215,660
+placement bytes it covers in these modules or of the 449,956 in the boot. The
+other 17 words, 136 bytes at `0x01EBDA60`, stay counted: the routine behind them,
+at `0x01EBDAE8`, is not accepted, and no call or symbol of the retail file names
+its start. Only `func_01EBDB10` forms its address in registers, and the boot has no
+relocations that mark such a pair. One more pair in the boot, at `0x01E939B8`,
+stays counted because a data word happens to equal its address.
+Five routines in
+[`config/handwritten_asm.tsv`](../../config/handwritten_asm.tsv) had such words
+behind them; their rows are 56 bytes shorter.
+
 ## Optimistic relocation-masked shape scenario
 
 The separate [`level_shape_scenario.py`](../../tools/level_shape_scenario.py)

@@ -19,7 +19,7 @@ bytes are still inputs, and assembly equality is not C progress.
 
 The snapshot's `original_assembly` block restates
 [`config/handwritten_asm.tsv`](../config/handwritten_asm.tsv): **98 boot units
-(15,380 bytes) and 2 level shapes (596 bytes, 40 placements)** of retail code whose
+(15,324 bytes) and 2 level shapes (596 bytes, 40 placements)** of retail code whose
 body holds an instruction no pinned C chain emits, or only syscall trampolines.
 It is finished work, counted in a column of its own and never as accepted C.
 
@@ -89,6 +89,7 @@ python tools/level_switch_bodies.py --check
 python tools/level_shape_scenario.py --write baserom/SCUS_976.15.iso
 python tools/level_shape_scenario.py --check
 python tools/level_function_bounds.py --write baserom/SCUS_976.15.iso
+python tools/linker_residue.py --write baserom/SCUS_976.15.iso
 python tools/level_accepted_shapes.py --write baserom/SCUS_976.15.iso
 python tools/level_accepted_shapes.py --check
 python tools/level_context_translation.py --write baserom/SCUS_976.15.iso --full-ghidra-dir build/level-functions/full-ghidra
@@ -130,10 +131,21 @@ fragments for the code after a function's last return or between the selected
 segments of a split interval, 195,520 bytes of zero alignment padding and
 1,060 unbounded bytes left in reviewed switch ranges. Zero alignment padding is
 not code and stays out of both totals; a zero word that is the delay slot of a
-final branch or jump is code. Every relocation-masked shape counts once at its
-largest multiplicity in one module; unbounded bytes stay per module. (The audit
-itself keeps the 1,420,532 bytes outside its units unique in every module, for
-5,756,360 bytes.)
+final branch or jump is code. The words that the linker left of removed
+functions stay out as well: it dropped the functions that nothing uses, but kept
+the last instruction of those whose size is not a multiple of 8, so no function
+is left there to decompile.
+[`tools/linker_residue.py`](../tools/linker_residue.py) records these ranges in
+[`config/levels/linker_residue.tsv`](../config/levels/linker_residue.tsv) and
+[`config/boot/linker_residue.tsv`](../config/boot/linker_residue.tsv), and
+`--verify` checks them again on the pinned disc: nothing refers to them and they
+hold no return. A range without this proof stays counted. At the 23 December
+2026 snapshot they had made up 15,364 bytes of the level map and 3,952 bytes of
+the boot
+([measurements](../docs/research/level-function-inventory.md#words-left-of-removed-functions)).
+Every relocation-masked shape counts once at its largest multiplicity in one
+module; unbounded bytes stay per module. (The audit itself keeps the 1,420,532
+bytes outside its units unique in every module, for 5,756,360 bytes.)
 The numerator is **1,344,136 accepted C bytes**: 119,008 in boot and
 1,225,128 in the level modules. A piece counts as matched when accepted C
 reproduces all of its bytes at its own placement, at the shape's largest covered
@@ -150,8 +162,8 @@ as code.
 ByteMatch's map draws one tile per report unit, grouped in folders by the unit
 names, sized by code bytes and coloured matched, in progress or not started.
 The units follow the source tree. `boot/<symbol>` tiles are the 1,315
-candidate boot code intervals without their zero padding; an accepted body
-counts its body bytes, and the unlabeled code after it, up to the next label,
+candidate boot code intervals without their zero padding and linker residue; an
+accepted body counts its body bytes, and the unlabeled code after it, up to the next label,
 is a `boot/<symbol>.unlabeled_tail` tile. `levels/<module directory>/<MODULE_OFFSET>`
 and `levels/shared/<MODULE_OFFSET>` tiles are the relocation-masked shapes of the
 level map (10,926 with candidate functions, 644 fragments), placed like their

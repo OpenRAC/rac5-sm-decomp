@@ -34,6 +34,8 @@ from level_shape_scenario import check_summary as check_shape_summary
 from level_accepted_shapes import OUTPUT as ACCEPTED_SHAPES
 from level_accepted_shapes import check_summary as check_accepted_shapes
 from level_switch_bodies import check_summary as check_switch_summary
+from linker_residue import BOOT_TABLE as BOOT_LINKER_RESIDUE
+from linker_residue import boot_residue_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "progress/status.json"
@@ -365,6 +367,7 @@ def snapshot(evidence: dict[str, object]) -> dict[str, object]:
         "bytematch_objdiff_ready": False,
         "boot": {"code_bytes": TEXT_SIZE,
                  "zero_padding_bytes": boot_padding_bytes,
+                 "linker_residue_bytes": boot_residue_bytes(),
                  "accepted_c_bytes": boot["counted_bytes"],
                  "accepted_functions": boot["accepted_functions"],
                  "scoped_code_percent":
@@ -391,6 +394,7 @@ def snapshot(evidence: dict[str, object]) -> dict[str, object]:
                        accepted_shapes["accepted_masked_max_per_module_units"],
                    "level_map_bytes": accepted_shapes["map_bytes"],
                    "level_map_zero_padding_bytes": accepted_shapes["map_padding_bytes"],
+                   "level_map_linker_residue_bytes": accepted_shapes["map_residue_bytes"],
                    "level_map_functions": accepted_shapes["map_functions"],
                    "accepted_level_map_bytes": accepted_shapes["map_matched_bytes"],
                    "accepted_level_map_functions":
@@ -544,6 +548,7 @@ def snapshot(evidence: dict[str, object]) -> dict[str, object]:
             "level_shape_scenario": digest(SHAPE_SCENARIO),
             "level_accepted_shapes": digest(ACCEPTED_SHAPES),
             "boot_zero_padding": digest(BOOT_ZERO_PADDING),
+            "boot_linker_residue": digest(BOOT_LINKER_RESIDUE),
             "level_switch_body": digest(SWITCH_BODY),
             "level_context_translation": digest(CONTEXT_TRANSLATION),
             "level_role_graph": digest(ROLE_GRAPH),
@@ -604,15 +609,18 @@ def summary_table(status: dict[str, object]) -> str:
         f"accepted C bytes by a provisional "
         f"**{int(estimate['total_code']):,}**-byte denominator: "
         f"**{estimate['matched_code_percent']:.2f}%**. That denominator combines "
-        f"the {boot['code_bytes'] - boot['zero_padding_bytes']:,} boot `.text` code "
-        f"bytes (the {boot['code_bytes']:,} measured bytes less "
-        f"{boot['zero_padding_bytes']:,} bytes of zero alignment padding) and the "
+        f"the {boot['code_bytes'] - boot['zero_padding_bytes'] - boot['linker_residue_bytes']:,} "
+        f"boot `.text` code bytes (the {boot['code_bytes']:,} measured bytes less "
+        f"{boot['zero_padding_bytes']:,} bytes of zero alignment padding and "
+        f"{boot['linker_residue_bytes']:,} bytes that the linker left of removed "
+        "functions) and the "
         f"{levels['level_map_bytes']:,} candidate code bytes of the 20 retained "
         "level modules, `FRONTEND.REL` included: every candidate interval byte "
         "split into candidate functions, fragments and a few unbounded bytes, each "
         "relocation-masked shape counted once at its largest per-module "
         f"multiplicity, less {levels['level_map_zero_padding_bytes']:,} bytes of "
-        "zero alignment padding. A piece counts as matched when accepted C "
+        f"zero alignment padding and {levels['level_map_linker_residue_bytes']:,} bytes "
+        "of removed functions. A piece counts as matched when accepted C "
         "reproduces all of its bytes at its own placement, so the address-variant "
         "copies of one function in several levels count once. "
         "It is an estimate over candidate code intervals, not a qualified "

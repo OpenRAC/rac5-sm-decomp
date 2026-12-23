@@ -15,6 +15,7 @@ import gen_progress_report  # noqa: E402
 import versions  # noqa: E402
 from level_source_layout import MODULE_DIRS  # noqa: E402
 from boot_zero_padding import interior_alignment, read as boot_zero_padding  # noqa: E402
+from linker_residue import Residue, boot_residue_bytes  # noqa: E402
 
 
 def code(item: dict) -> tuple[int, int]:
@@ -50,6 +51,22 @@ class BootIntervalTests(unittest.TestCase):
         ])
         self.assertEqual([code(row) for row in units], [(8, 0), (12, 12), (16, 0)])
 
+    def test_linker_residue_leaves_the_code_map(self) -> None:
+        body = (0x108, "body", {"symbol": "body", "body_bytes": 12, "source_path": "src/boot/body.c"})
+        # Behind the body only residue: no tile. Behind the residue code: that code.
+        for residue, tail in (((Residue(0x114, 0x130, 2),), []),
+                              ((Residue(0x114, 0x120, 1),), [(8, 0)]), ((), [(20, 0)])):
+            units = gen_progress_report.boot_interval_units("labeled", 0x100, 0x128, [body], residue)
+            self.assertEqual([code(row) for row in units], [(8, 0), (12, 12), *tail])
+        units = gen_progress_report.boot_interval_units(
+            "labeled", 0x100, 0x128, [], (Residue(0x118, 0x130, 2),))
+        self.assertEqual([code(row) for row in units], [(24, 0)])
+        # A gap that begins with residue starts at the code behind it.
+        spans = gen_progress_report.boot_interval_spans(
+            "labeled", 0x100, 0x128, [body], (Residue(0x114, 0x120, 1),))
+        self.assertEqual([span[:3] for span in spans], [
+            ("boot/labeled", 0x100, 8), ("boot/body", 0x108, 12), ("boot/body.unlabeled_tail", 0x120, 8)])
+
 
 class GenProgressReportTests(unittest.TestCase):
     @classmethod
@@ -62,10 +79,10 @@ class GenProgressReportTests(unittest.TestCase):
         report = self.us
         self.assertEqual(report["version"], 2)
         m = report["measures"]
-        self.assertEqual(m["total_code"], "5158828")
+        self.assertEqual(m["total_code"], "5139512")
         self.assertEqual(m["matched_code"], "5058768")
-        self.assertAlmostEqual(m["matched_code_percent"], 98.0604, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (13132, 13289))
+        self.assertAlmostEqual(m["matched_code_percent"], 98.4290, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (13132, 13288))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
@@ -76,7 +93,8 @@ class GenProgressReportTests(unittest.TestCase):
         trailing = boot_zero_padding()
         padding = sum(trailing.values()) + sum(interior_alignment(trailing).values())
         self.assertEqual(padding, 3308)
-        self.assertEqual(int(m["total_code"]), 498900 - padding + self.summary["map_bytes"])
+        self.assertEqual(int(m["total_code"]), 498900 - padding - boot_residue_bytes()
+                         + self.summary["map_bytes"])
         self.assertEqual(self.summary["map_raw_bytes"],
                          self.shape["retained_candidate_interval_bytes"])
         self.assertLessEqual(self.summary["map_bytes"],

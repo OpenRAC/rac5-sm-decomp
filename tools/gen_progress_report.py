@@ -9,7 +9,8 @@ bytes and coloured by how much of the unit is matched.
 
 The units follow the source tree, one per candidate function:
   - boot/<symbol>: the candidate boot code intervals without their zero
-    alignment padding (config/boot/zero_padding.tsv). An accepted C function
+    alignment padding (config/boot/zero_padding.tsv) and linker residue
+    (config/boot/linker_residue.tsv). An accepted C function
     counts its body bytes. Accepted functions inside a labeled interval get
     their own tiles. Remaining bytes after each accepted body use
     boot/<symbol>.unlabeled_tail.
@@ -19,10 +20,11 @@ The units follow the source tree, one per candidate function:
     fragments of the function before them) at its largest multiplicity in one
     module, in the directory where src/levels keeps such a source: shared/ for a
     shape found in several modules. Each module's few unbounded bytes are one
-    more unit; zero alignment padding is not code and is left out.
+    more unit; zero alignment padding and linker residue (the last words of
+    functions that the linker removed) are not code and are left out.
 The headline measures are the sums of the units, so the map, the categories and
-the totals agree: the boot .text without its zero alignment padding plus the
-code of the 20 retained level modules
+the totals agree: the boot .text without its zero alignment padding and linker
+residue plus the code of the 20 retained level modules
 (FRONTEND.REL included; LEVEL_21.REL repeats LEVEL_15.REL), every masked shape
 counted once at its largest per-module multiplicity. A piece counts as matched
 when accepted C reproduces all of its bytes at its own placement. These are
@@ -54,11 +56,12 @@ import versions  # noqa: E402
 from boot_c_campaign import accepted_replacements, source_path  # noqa: E402
 from boot_zero_padding import interior_alignment  # noqa: E402
 from boot_zero_padding import read as boot_zero_padding  # noqa: E402
-from level_accepted_shapes import read_callback_labels, read_units  # noqa: E402
+from level_accepted_shapes import UNCOUNTED, read_callback_labels, read_units  # noqa: E402
 from level_function_names import folder  # noqa: E402
 from level_names import LEVEL_NAMES  # noqa: E402
 from level_source_layout import (COPIES, MODULE_DIRS, SHARED,  # noqa: E402
                                  defined_function, definition_start)
+from linker_residue import Residue, boot_residue, boot_residue_bytes, overlap  # noqa: E402
 
 STATUS = ROOT / "progress/status.json"
 SHAPE = ROOT / "config/levels/shape_scenario_summary.json"
@@ -150,30 +153,37 @@ def unit(name: str, total: int, matched: int, functions: int, matched_functions:
     return item
 
 
-def boot_interval_spans(label: str, start: int, end: int,
-                        bodies: list[tuple[int, str, dict]]) -> list[tuple[str, int, int, int, dict | None]]:
+def boot_interval_spans(label: str, start: int, end: int, bodies: list[tuple[int, str, dict]],
+                        residue: tuple[Residue, ...] = ()
+                        ) -> list[tuple[str, int, int, int, dict | None]]:
     """Partition one labeled interval around independently accepted bodies.
 
     Each span is (unit name, address, code bytes, candidate functions, accepted match or None).
+    The linker residue in the gaps is not code: it earns no span, and a gap that begins with it
+    starts at the code behind it.
     """
-    if not bodies:
-        return [(f"boot/{label}", start, end - start, 1, None)]
-
     spans: list[tuple[str, int, int, int, dict | None]] = []
+
+    def gap(name: str, left: int, right: int, functions: int) -> None:
+        size = right - left - overlap(residue, left, right)
+        for item in residue:
+            if item.start <= left < item.end:
+                left = item.end
+        if size:
+            spans.append((name, left, size, functions, None))
+
     gap_name, gap_functions = f"boot/{label}", 1
     for address, owner, match in bodies:
         size = int(match["body_bytes"])
         next_address = address + size + int(match.get("interior_alignment", 0))
         if not start <= address < address + size <= next_address <= end:
             raise ValueError(f"accepted boot C overlaps or exceeds its code interval: {owner}")
-        if address > start:
-            spans.append((gap_name, start, address - start, gap_functions, None))
+        gap(gap_name, start, address, gap_functions)
         symbol = match["symbol"]
         spans.append((f"boot/{symbol}", address, size, 1, match))
         start = next_address
         gap_name, gap_functions = f"boot/{symbol}{BOOT_TAIL}", 0
-    if start < end:
-        spans.append((gap_name, start, end - start, gap_functions, None))
+    gap(gap_name, start, end, gap_functions)
     return spans
 
 
@@ -185,9 +195,10 @@ def boot_span_unit(span: tuple[str, int, int, int, dict | None]) -> dict[str, ob
                 {"name": match["symbol"], "size": str(size), "fuzzy_match_percent": 100.0})
 
 
-def boot_interval_units(label: str, start: int, end: int,
-                        bodies: list[tuple[int, str, dict]]) -> list[dict[str, object]]:
-    return [boot_span_unit(span) for span in boot_interval_spans(label, start, end, bodies)]
+def boot_interval_units(label: str, start: int, end: int, bodies: list[tuple[int, str, dict]],
+                        residue: tuple[Residue, ...] = ()) -> list[dict[str, object]]:
+    return [boot_span_unit(span)
+            for span in boot_interval_spans(label, start, end, bodies, residue)]
 
 
 def boot_spans() -> list[tuple[str, int, int, int, dict | None]]:
@@ -200,6 +211,7 @@ def boot_spans() -> list[tuple[str, int, int, int, dict | None]]:
     starts = sorted(owners)
     padding = boot_zero_padding()
     interior = interior_alignment(padding)
+    residue = tuple(boot_residue())
     spans, first = [], 0
     for row in read_tsv(BOOT_INTERVALS):
         start = int(row["start"], 16)
@@ -208,7 +220,8 @@ def boot_spans() -> list[tuple[str, int, int, int, dict | None]]:
         bodies = [(address, owners[address].name, {**matches[owners[address].name],
                                                    "interior_alignment": interior.get(address, 0)})
                   for address in starts[first:stop]]
-        spans.extend(boot_interval_spans(row["symbols"].split("|")[-1].strip(), start, end, bodies))
+        spans.extend(boot_interval_spans(row["symbols"].split("|")[-1].strip(), start, end, bodies,
+                                         residue))
         first = stop
     if first != len(owners) or first != len(matches):
         raise ValueError("accepted boot C does not fill the catalogued boot intervals")
@@ -222,9 +235,11 @@ def boot_units(v: versions.Version) -> list[dict[str, object]]:
         # catalogue has no matching gate yet, so it cannot inherit them.
         return [unit("boot/executable", total, 0, 0, 0, ["boot"])]
     # Zero alignment words are not code: they leave the boot total and each
-    # interval (config/boot/zero_padding.tsv).
+    # interval (config/boot/zero_padding.tsv). So does the residue of the functions
+    # that the linker removed (config/boot/linker_residue.tsv).
     padding = boot_zero_padding()
-    total -= sum(padding.values()) + sum(interior_alignment(padding).values())
+    total -= (sum(padding.values()) + sum(interior_alignment(padding).values())
+              + boot_residue_bytes())
     spans = boot_spans()
     used = sum(size for _name, _address, size, _functions, _match in spans)
     if used > total:
@@ -248,7 +263,7 @@ def module_categories() -> dict[str, tuple[str, str]]:
 
 def level_unit_names(table: list[dict[str, object]],
                      callback_labels: dict[str, str] | None = None) -> list[str]:
-    """Report name of each map row other than padding.
+    """Report name of each map row that counts as code.
 
     levels/<home>/<original file without extension>/<label>: the folder appears
     when the row's placements cite one original source file, and the label is
@@ -258,7 +273,7 @@ def level_unit_names(table: list[dict[str, object]],
     """
     paths = []
     for row in table:
-        if row["kind"] == "padding":
+        if row["kind"] in UNCOUNTED:
             continue
         group = folder(row["file"]) if row["file"] else ""
         base = f"levels/{row['home']}/" + (f"{group}/" if group else "")
@@ -290,7 +305,7 @@ def level_units(v: versions.Version) -> list[dict[str, object]]:
         # keeps the same denominator per directory and no accepted C.
         sizes: dict[str, int] = defaultdict(int)
         for row in table:
-            if row["kind"] != "padding":
+            if row["kind"] not in UNCOUNTED:
                 sizes[row["home"]] += row["size"] * row["copies"]
         return [unit(f"levels/{home}", total, 0, 0, 0, ["levels"])
                 for home, total in sizes.items()]
@@ -298,7 +313,7 @@ def level_units(v: versions.Version) -> list[dict[str, object]]:
     names: dict[str, str] = {}
     unit_names = iter(level_unit_names(table, read_callback_labels(table)))
     for row in table:
-        if row["kind"] == "padding":
+        if row["kind"] in UNCOUNTED:
             continue
         home = row["home"]
         category = SHARED if home == SHARED else categories[home][0]
