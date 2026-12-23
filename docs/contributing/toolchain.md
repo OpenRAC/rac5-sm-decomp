@@ -142,15 +142,18 @@ Counts are accepted sources on 21 November 2026.
 | `sdk991111` | 172 boot sources, 1,105 level sources | Sony EE-GCC 2.9-ee-991111-01: the GPL sources of the SDK's GNU toolchain in the public snapshot [SSXModding/ps2-ee-toolchain](https://github.com/SSXModding/ps2-ee-toolchain) at `b595ded`, with [`sdk/bison-grammar.patch`](../../tools/compiler/patches/sdk/bison-grammar.patch), built like OpenRAC/rac2-decomp's `tools/compiler/sdk/build.py` | `build_gnu_ee.sh sdk991111` |
 | `sdk991111sumstore` | 1 level source | `sdk991111` with [`0015`](../../tools/compiler/patches/0015-rac5-sdk-sumstore-padding.patch) | `build_gnu_ee.sh sdk991111sumstore` |
 | `sdk991111sync`, `sdk991111sq`, `sdk-divpad` | 3 boot and 40 level, 2 boot, 10 boot sources | `sdk991111` with [`rac5-sync`](../../tools/compiler/rac5-sync), [`rac5-sq`](../../tools/compiler/rac5-sq) or `0002` | `build_gnu_ee.sh` with that selector |
+| `sdk991111cxx` | the C++ runtime bodies that its pin lists | `cc1plus` of the same snapshot and recipe as `sdk991111`, configured with `--enable-languages=c,c++`; unmodified | `build_gnu_ee.sh sdk991111cxx` |
 | `r5900-mfc1` assembler | 271 level sources | the pinned chain's assembler with [`0008-rac5-gas-r5900-mfc1.patch`](../../tools/compiler/patches/0008-rac5-gas-r5900-mfc1.patch), the assembler of OpenRAC/rac2-decomp's recipe at `e07c4844`, and [`0009-rac5-gas-r5900-generic-dli.patch`](../../tools/compiler/patches/0009-rac5-gas-r5900-generic-dli.patch) | `build_gnu_ee.sh r5900-mfc1` |
 | `ee-sdk` assembler | 59 boot sources | GNU assembler 2.9-ee-991111; the pinned binary is distributed in decomp.me's public `ee-gcc2.9-991111-01` archive. The public source rebuild and `span5` have measured differences and are not interchangeable with it. | extract the exact binary as described below |
 | `ee-frozen` assembler | 3 level sources | a privately recovered EE assembler, whose sources are not public; the public archive's own assembler, unpatched, assembles these three sources to the same objects (12 November 2026) | `build_gnu_ee.sh ee-frozen` builds that equivalent |
+| `ee-delay-swap` assembler | `sceCdRead`, `func_01ED2220` and `func_01ED2340` | the public archive's own assembler with [`0063-rac5-gas-delay-slot-swap.patch`](../../tools/compiler/patches/0063-rac5-gas-delay-slot-swap.patch). It moves an instruction into the delay slot of the next branch, as the retail disc and kernel libraries do and retail libm does not, so it replaces no other assembler. | `build_gnu_ee.sh ee-delay-swap` (the same bytes for every `WORK`) |
 | `prodg2953` | 79 boot sources; on 22 December 2026, 118 boot and 146 level sources | SN Systems ProDG for PlayStation 2 3.01 | your own copy |
 | `ps2eeas` (Ps2EeAs 1.8.19.316) | 50 boot and 216 level sources, the assembly baselines | SN Systems ProDG 2.0 | your own copy |
+| `ps2eeas301` (Ps2EeAs 1.9.25.758) | `BinkOpen`, `RAD_IOPStartUp` and `func_01EAE198`, no other source | SN Systems ProDG 3.01 (`usr/local/sce/ee/gcc/ee/bin`) | your own copy |
 | SN linker (`ee-ld.exe`) | the gates and the assembly baselines | SN Systems | your own copy |
 | `prodg2953cxx` | C++ (`.cc`) sources | `cc1plus.exe` of the same ProDG 3.01 package | your own copy |
-| `r5900-loop6` assembler | sources of the [common command line](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026) | the pinned chain's assembler with [`0008-rac5-gas-r5900-mfc1.patch`](../../tools/compiler/patches/0008-rac5-gas-r5900-mfc1.patch) and [`0059-rac5-gas-r5900-loop6.patch`](../../tools/compiler/patches/0059-rac5-gas-r5900-loop6.patch) | `build_gnu_ee.sh r5900-loop6` |
-| `gnu-ee-trial-stack-slots` | sources with a stack parameter and saved registers | `gnu-ee-trial` with [`0001`](../../tools/compiler/patches/0001-rac5-short-loop-six.patch) and [`0060-rac5-stack-parameter-slots.patch`](../../tools/compiler/patches/0060-rac5-stack-parameter-slots.patch) | `build_gnu_ee.sh gnu-ee-trial-stack-slots` |
+| `r5900-loop6` assembler | sources of the [common command line](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026) | the pinned chain's assembler with [`0008-rac5-gas-r5900-mfc1.patch`](../../tools/compiler/patches/0008-rac5-gas-r5900-mfc1.patch) and [`0059-rac5-gas-r5900-loop6.patch`](../../tools/compiler/patches/0059-rac5-gas-r5900-loop6.patch) and [`0062-rac5-gas-r5900-sqrt-operand.patch`](../../tools/compiler/patches/0062-rac5-gas-r5900-sqrt-operand.patch) | `build_gnu_ee.sh r5900-loop6` |
+| `gnu-ee-trial-stack-slots` | sources with a stack parameter and saved registers | the pinned chain's compiler sources without `0001`, with [`0061-rac5-sn-code-generation.patch`](../../tools/compiler/patches/0061-rac5-sn-code-generation.patch), mostly from OpenRAC/rac-sac-decomp at `9cb63047` | `build_gnu_ee.sh gnu-ee-trial-stack-slots` |
 
 The division-only selector maps its compiler build path to a fixed prefix. Its GCC pin can be reproduced in different build directories with the same host toolchain.
 
@@ -284,9 +287,14 @@ surrounding lines moved, so the script applies it with fuzz 3 and checks the res
 `0005` and `0006` are this project's R5900 assembler rules: short-loop
 padding to a five-word target-to-branch span, the load-to-base `nop` at a branch
 target, the `dli` form of `Ps2EeAs` and a `jal` that does not suppress the padding.
-`0059` and `0060` are this project's too: the loop, label and constant rules of the
-SN assembler, and the save slots of functions with stack parameters
+`0059` is this project's too: the loop, label and constant rules of the SN assembler
 ([evidence](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)).
+`0062` corrects the opcode table of that assembler: `sqrt.s` and `rsqrt.s` read `$ft`.
+`0061` gives the GNU compiler the code generation of the SN compiler and the save slots
+of functions with stack parameters. Most of it is the work of llesieur99 in
+OpenRAC/rac-sac-decomp (`docs/toolchains/linelabels.patch` and `linelabels-init.patch`
+at commit `9cb630478e34947a475239822a23909736d398c2`); the header of the patch lists
+what comes from there and what was added here.
 `sdk/bison-grammar.patch` is the one of RAC2's SDK compiler recipe: it adds the type
 tag of four mid-rule actions in `gcc/c-parse.in`, which newer bisons require, and
 changes no generated code.

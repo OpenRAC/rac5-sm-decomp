@@ -101,14 +101,14 @@ extern unsigned int func_01AA58(Obj **out, int max, Vec4 *pos, int mask, int fil
 extern int func_015458(Owner *owner, int slot, Obj *t, int result);
 extern void func_06F940(Obj *o, int now);
 extern void func_073518(Obj *o, Sound *sound, void *handle, int loop, int c4, int b1, unsigned char priority, int b0, float f0, float f1, float f2, float f3);
-extern int func_073740(Obj *o, void (*callback)(void), int count);
+extern int func_073740(Obj *o, void (*callback)(void *object), int count);
 extern void func_07DF20(float size, Vec4 *pos, unsigned int color);
 extern int func_145370(Obj *o, Vec4 *pos, unsigned int index);
 extern void func_147890(int link, Vec4 *pos);
 extern void func_175378(Obj *o);
 extern int func_175870(Obj *o, Obj *t, signed char from);
 extern int func_175B60(float radius, Obj *o, Contact *contact, Vec3 *velocity, Obj *skip);
-extern void func_175CA0(void);
+extern void func_175CA0(void *object);
 
 static inline void SetDirection(Vec4 *out, const Vec3 *v)
 {

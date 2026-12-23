@@ -1,4 +1,21 @@
-/* LEVEL_23:0x18F7F0 -- placement copy of LEVEL_22_132BC8.c: initialises the object: runs two setup helpers, registers the handler in its owner and clears the first three bytes of its record; returns 1. */
+/* RAC5 role
+ * Symbol: func_18F7F0
+ * Name: Skyboard::activate
+ * Kind: recovered
+ * Subsystem: Skyboard / Board
+ * Confidence: high
+ * Behavior: Activates the skyboard. It makes the object the current board,
+ *   sets its state to 1, installs the handler that emits the nozzle particles
+ *   and clears the first three bytes of its record. Returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of Skyboard. func_056DA0 stores the object in a global,
+ *   func_18FBB8 stores the new state, and func_190280 emits particles at the
+ *   two nozzles in turn.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x18F7F0; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x18F7F0 */
 typedef struct {
     char pad0[0xDC];
     void *handler;
@@ -21,7 +38,7 @@ typedef struct {
 
 extern void func_056DA0(Obj *o);
 extern void func_18FBB8(Obj *o, int state, int mode);
-extern void func_190280(void);
+extern void func_190280(Obj *o);
 
 int func_18F7F0(Obj *o)
 {

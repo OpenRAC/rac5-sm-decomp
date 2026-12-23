@@ -8,8 +8,7 @@
  *   original indices in sorted order. Clears the flag that asks for a new
  *   sort.
  * Evidence: PAR_PostInit__Fv and PAR_UpdateAndTesselate__F10DRAW_LayerT0Uib
- *   call this body. qsort orders pairs of key and index with
- *   par_compare_group_keys_01E7A3A0.
+ *   call this body. qsort orders pairs of key and index with func_01E7A3A0.
  * Scope: SCUS_976.15, BOOT 0x01E7A3E0, one placement
  */
 
@@ -33,7 +32,7 @@ struct g7_state {
 extern struct g7_state D_01F695A8;
 extern void qsort(void *base, unsigned int n, unsigned int size,
                   int (*cmp)(const void *, const void *));
-extern int par_compare_group_keys_01E7A3A0(const void *a, const void *b);
+extern int func_01E7A3A0(const void *a, const void *b);
 
 void func_1E7A3E0(void)
 {
@@ -48,7 +47,7 @@ void func_1E7A3E0(void)
         buf[i * 2] = D_01F695A8.entries[i].key;
         buf[i * 2 + 1] = (int)i;
     }
-    qsort(buf, D_01F695A8.count, 8, par_compare_group_keys_01E7A3A0);
+    qsort(buf, D_01F695A8.count, 8, func_01E7A3A0);
     n2 = D_01F695A8.count;
     for (j = 0; j != n2; j++)
         D_01F695A8.idx[j] = (unsigned short)buf[j * 2 + 1];

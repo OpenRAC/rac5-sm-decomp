@@ -1,84 +1,150 @@
-/* USA LEVEL_01:0x0986D8. Build the draw-state upload lists for each flag combination. */
-typedef unsigned int PacketQuadword __attribute__((mode(TI)));
-typedef struct { float x, y, z, w; } UploadVector;
-typedef struct { float xyz[12]; } UploadMatrix;
+/* RAC5 role
+ * Symbol: func_0986D8
+ * Name: BuildMaterialPackets
+ * Kind: descriptive
+ * Subsystem: Graphics / Materials
+ * Confidence: medium
+ * Behavior: Builds a table of fifteen material packets once, one packet for
+ *   every combination of the texture, clamp and color options, each closed
+ *   with an end tag.
+ * Evidence: The loops walk over the option values and write one register
+ *   list per combination. The exact meaning of each option is read from the
+ *   register addresses only.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x0986D8; 15 USA placements
+ */
+
+/* USA LEVEL_01.REL:0x0986D8, 660 bytes, 15 placements; measured 23 December 2026.
+ * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
+ * -mno-check-zero-division.
+ * Compiled 616 bytes; 143 differing words by position, 86 after alignment; first difference
+ * +0x0. No matching credit.
+ * Remaining difference: the 128-bit end tag (blocker 16).
+ * Reopen when a primitive for the 128-bit packing of matching-blockers.md, blocker 16, is
+ * accepted.
+ */
+/* LEVEL_01:0x0986D8 -- builds the table of fifteen material packets, one for every combination of the texture, clamp and colour options. */
+typedef int u128 __attribute__((mode(TI)));
 
 typedef struct {
-    unsigned int flags;
-    const UploadMatrix *matrix;
-    float vectors[4];
-    unsigned char colour[4];
-} DrawDefaults;
+    float f[4];
+} Vec4;
 
 typedef struct {
-    PacketQuadword **lists;
-    char pad04[0x1708];
-} DrawState;
+    unsigned int flags_00;
+    int texture_04;
+    float clamp_08;
+    float clamp_0C;
+    float clamp_10;
+    float clamp_14;
+    unsigned char color_18[4];
+} Material;
 
-extern DrawState D_0029C600[1];
-extern const DrawDefaults D_00210A90;
-extern const char D_002109C8[];
-extern const UploadVector D_002109D8;
-extern const UploadVector D_002109E8;
-extern void *func_10F7A0(unsigned int bytes, int kind, const char *file, unsigned int line);
-extern PacketQuadword *func_0A1A20(PacketQuadword *dst, int slot,
-                                   const UploadMatrix *matrix, int close);
-extern PacketQuadword *func_0A1968(PacketQuadword *dst, unsigned int slot,
-                                   UploadVector *data, unsigned int count);
+typedef struct {
+    char **packets_0000;
+    char pad_0004[0x170C - 4];
+} Channel;
+
+extern Material D_00210A90;
+extern char D_002109C8[];
+extern Vec4 D_002109D8;
+extern Vec4 D_002109E8;
+extern Channel D_0029C600[];
+
+extern void *func_10F7A0(int size, int align, char *file, int line);
+extern char *func_0A1A20(char *packet, int a1, int texture, int a3);
+extern char *func_0A1968(char *packet, int address, Vec4 *value, int count);
+
+static __inline__ char *AddClamp(char *p, Material *src, unsigned int flags)
+{
+    Vec4 q = D_002109D8;
+
+    if (flags & 2) {
+        q.f[2] = src->clamp_08;
+        q.f[3] = src->clamp_0C;
+        q.f[0] = src->clamp_10;
+        q.f[1] = src->clamp_14;
+    }
+    return func_0A1968(p, 0x14, &q, 1);
+}
+
+static __inline__ char *AddColor(char *p, Material *src)
+{
+    Vec4 q = D_002109E8;
+
+    q.f[0] = src->color_18[0] * 0.00390625f;
+    q.f[1] = src->color_18[1] * 0.00390625f;
+    q.f[2] = src->color_18[2] * 0.00390625f;
+    q.f[3] = src->color_18[3] * 0.00390625f;
+    return func_0A1968(p, 0x15, &q, 1);
+}
+
+static __inline__ char *AddEnd(char *p)
+{
+    u128 tag = 0x60000000;
+
+    *(u128 *)p = tag;
+    return p + 0x10;
+}
+
+static __inline__ int PacketSize(unsigned int flags)
+{
+    int size = 4;
+
+    if (flags & 1) {
+        size = 0x74;
+    }
+    if (flags & 6) {
+        size += 0x40;
+    }
+    if (flags & 8) {
+        size += 0x40;
+    }
+    return size;
+}
+
+static __inline__ char *BuildPacket(char *p, Material *src, unsigned int flags)
+{
+    int has_texture;
+    int has_clamp;
+    int has_color;
+
+    has_texture = flags & 1;
+    has_clamp = flags & 6;
+    has_color = flags & 8;
+    if (has_texture) {
+        p = func_0A1A20(p, 2, src->texture_04, 0);
+    }
+    if (has_clamp) {
+        p = AddClamp(p, src, flags);
+    }
+    if (has_color) {
+        p = AddColor(p, src);
+    }
+    return AddEnd(p);
+}
 
 void func_0986D8(void)
 {
-    unsigned int size = 0x3C;
-    unsigned int flags;
-    unsigned int state;
+    char **packets;
+    char *packet;
+    char *start;
+    int size;
+    int flags;
+    int i;
+    unsigned int k;
 
+    size = 0x3C;
     for (flags = 1; flags < 16; flags++) {
-        unsigned int entry_size = (flags & 1) ? 0x74 : 4;
-        if (flags & 6)
-            entry_size += 0x40;
-        if (flags & 8)
-            entry_size += 0x40;
-        size += entry_size;
+        size += PacketSize(flags);
     }
-
-    for (state = 0; state < 1; state++) {
-        PacketQuadword **lists = func_10F7A0(size, 0, D_002109C8, 0x516);
-        PacketQuadword *dst = (PacketQuadword *)(lists + 16);
-
-        for (flags = 1; flags < 16; flags++) {
-            PacketQuadword *start = dst;
-            UploadVector vector;
-
-            if (flags & 1)
-                dst = func_0A1A20(dst, 2, D_00210A90.matrix, 0);
-            if (flags & 6) {
-                vector = D_002109D8;
-                if (flags & 2) {
-                    vector.z = D_00210A90.vectors[0];
-                    vector.w = D_00210A90.vectors[1];
-                    vector.x = D_00210A90.vectors[2];
-                    vector.y = D_00210A90.vectors[3];
-                }
-                dst = func_0A1968(dst, 20, &vector, 1);
-            }
-            if (flags & 8) {
-                vector = D_002109E8;
-                vector.x = D_00210A90.colour[0] * (1.0f / 256.0f);
-                vector.y = D_00210A90.colour[1] * (1.0f / 256.0f);
-                vector.z = D_00210A90.colour[2] * (1.0f / 256.0f);
-                vector.w = D_00210A90.colour[3] * (1.0f / 256.0f);
-                dst = func_0A1968(dst, 21, &vector, 1);
-            }
-            *dst++ = (PacketQuadword)0x60000000U;
-            lists[flags - 1] = start;
+    for (k = 0; k < 1; k++) {
+        packets = func_10F7A0(size, 0, D_002109C8, 0x516);
+        packet = (char *)packets + 0x40;
+        for (i = 1; i < 16; i++) {
+            start = packet;
+            packet = BuildPacket(packet, &D_00210A90, i);
+            packets[i - 1] = start;
         }
-        D_0029C600[state].lists = lists;
+        D_0029C600[k].packets_0000 = packets;
     }
 }
-
-/*
- * USA LEVEL_01, pinned GCC -O2 -G0 and GNU EE assembler.
- * Isolated link emitted 628 of 660 retail bytes.
- * First differing word at +0x0 (stack frame size).
- * Resolve the command-table data names and compare live packet pointers through allocation and matrix/vector append.
- */

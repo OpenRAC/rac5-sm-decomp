@@ -1,7 +1,22 @@
-/* LEVEL_04:0x132A18 -- normalises the first row of the caller's matrix by
-   the inverse of its length, then transposes the whole matrix into the
-   caller's output array. */
-void func_132A18(float *a0, float *a1)
+/* RAC5 role
+ * Symbol: func_132A18
+ * Name: InvertScaledRotation
+ * Kind: descriptive
+ * Subsystem: Math / Matrix
+ * Confidence: high
+ * Behavior: Writes the inverse of the 3 by 3 part of a matrix that holds a
+ *   rotation with one uniform scale. It transposes the nine values and
+ *   multiplies them by 1 divided by the squared length of the first row. The
+ *   last argument, 0 in the known calls, is not read.
+ * Evidence: All nine values are read before the first one is written. It is
+ *   the same computation as LEVEL_01:0x126628. LEVEL_04:0x1F46A8 uses the
+ *   result to turn a direction into the space of an object.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x132A18, LEVEL_08.REL + 0x137AC8; 2
+ *   complete USA placements share this behavior
+ */
+
+/* LEVEL_04.REL:0x132A18 */
+void func_132A18(float *a0, float *a1, int unused)
 {
     float m00 = a1[0];
     float m01 = a1[1];

@@ -1,7 +1,26 @@
-/* LEVEL_24:0x12FD78 -- placement copy of LEVEL_01_13A298.c: clears a flag bit in a record, then either runs one helper or stores a value into a sub-record and runs two more helpers. */
+/* RAC5 role
+ * Symbol: func_12FD78
+ * Name: ReleaseSwarmActor
+ * Kind: descriptive
+ * Subsystem: Weapons / Agents of Doom
+ * Confidence: medium
+ * Behavior: Lets an agent go on after the state that held it. It clears a
+ *   flag of the object. An agent whose record byte at 0xED is set is forced
+ *   into mode 14. Otherwise the given matrix, if any, is stored in its record
+ *   as the frame of its owner, and the agent is forced into the mode that fits
+ *   its situation.
+ * Evidence: func_12FD68 reads the record byte, func_119B00 copies a matrix,
+ *   func_12FE20 chooses a mode and func_130090 sets it, the last argument 1
+ *   also when it is the current one. LEVEL_01:0x13F9A8, the end of the swarm
+ *   effect, calls it for each object. The meaning of the record byte is not
+ *   established.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x12FD78; 12 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_24.REL:0x12FD78 */
 extern int func_12FD68(char *);
-extern void func_130090();
+extern void func_130090(char *, int, int);
 extern void func_119B00(void *, void *);
 extern int func_12FE20(char *);
 

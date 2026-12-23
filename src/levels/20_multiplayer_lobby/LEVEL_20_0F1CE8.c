@@ -1,4 +1,23 @@
-/* LEVEL_20:0x0F1CE8 -- placement copy of LEVEL_17_11F610.c: draws one object with a private render state: sets the state words, pushes projection and model matrices, scales, then restores. */
+/* RAC5 role
+ * Symbol: func_0F1CE8
+ * Name: DrawPreviewModel
+ * Kind: descriptive
+ * Subsystem: Interface / Model preview
+ * Confidence: medium
+ * Behavior: Draws the model of a menu entry with its own render state and
+ *   camera. It sets the draw state, loads the transform of the entry and a
+ *   fixed view, applies the lights and the uniform size of the entry,
+ *   optionally sets a clip rectangle, draws the mesh and restores the
+ *   matrices. Nothing is drawn for one model while a save bit is not set.
+ * Evidence: The Gum calls set the model and the view matrix, func_06BCD8
+ *   sets the lights, func_081F10 the clip rectangle and func_064C78 draws a
+ *   mesh. LEVEL_17:0x11F838 calls it for the entries of the badge menu.
+ *   func_07A578 is empty here and receives the number 6.
+ * Scope: SCUS_976.15, LEVEL_20.REL + 0x0F1CE8; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_20.REL:0x0F1CE8 */
 typedef struct { float x, y, z; } Vec3;
 
 extern void Gum_MatrixMode(int mode) __asm__("MatrixMode__Q34scee3Psp3GumQ44scee3Psp2Gu11EMatrixType");
@@ -25,7 +44,7 @@ extern void func_07A2C8(int bit);
 extern void func_07A568(int arg0, int arg1, int arg2);
 extern void func_07A588(int arg0, int arg1, int arg2, int arg3, int arg4);
 extern void func_07A358(short arg0);
-extern void func_07A578(void);
+extern void func_07A578(int);
 extern void func_07A2E8(unsigned int bit);
 extern void func_06BCD8(int a, int b, int c, int d);
 extern void func_081F10(unsigned short *values);
@@ -53,7 +72,7 @@ void func_0F1CE8(char *obj, unsigned short *values)
         func_07A588(0, 2, 3, 0, 0);
         func_07A358(0);
         func_07A2C8(1);
-        ((void (*)(int))func_07A578)(6);
+        func_07A578(6);
         func_07A2E8(5);
         Gum_MatrixMode(2);
         Gum_PushMatrix();

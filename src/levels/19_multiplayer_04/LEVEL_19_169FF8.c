@@ -23,7 +23,7 @@ typedef struct Ext {
     void *f18; void *f1c; unsigned char f20;
 } Ext;
 typedef struct Fx {
-    void (*fn)(void); int pad4; unsigned int f8; float a[3]; float f18;
+    void (*fn)(void *effect); int pad4; unsigned int f8; float a[3]; float f18;
     unsigned int f1c; float b[3]; float f2c;
     Ext ext;
 } Fx;
@@ -59,7 +59,7 @@ static inline void Mad3(float *o, float *a, float k)
 
 extern unsigned short D_0024E47C;
 extern Fx *func_0852D0(int a, int b, unsigned short c, int d, int e);
-extern void func_16A340(void);
+extern void func_16A340(void *effect);
 
 void func_169FF8(Ob *o, float *p, void *a2, float *s, float *r, int k)
 {

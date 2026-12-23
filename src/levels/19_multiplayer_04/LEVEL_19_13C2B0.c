@@ -1,4 +1,27 @@
-/* LEVEL_19:0x13C2B0 -- placement copy of LEVEL_16_13F618.c: finds or builds a chain of linked entries for an object and registers it. */
+/* RAC5 role
+ * Symbol: func_13C2B0
+ * Name: OpenWeaponCrate
+ * Kind: inferred
+ * Subsystem: Multiplayer / Crates
+ * Confidence: medium
+ * Behavior: Breaks a weapon crate and leaves a weapon. Unless the call is
+ *   silent it throws the pieces of preset 3 and starts the break sound and
+ *   particles. It takes the nearest player, or a default record when there is
+ *   none. The weapon number of the crate is used when it is allowed in this
+ *   match; otherwise up to six random allowed weapons are tried, without
+ *   repeating one. The created object gets the number, the crate is hidden and
+ *   linked to it. Returns 1, or 0 when nothing could be created.
+ * Evidence: func_1385E0 throws the effects of a preset, func_1801E8 plays a
+ *   sound with particles, func_112F38 finds the nearest player, func_113378
+ *   tests the weapon list of the match, func_13C118 picks a random allowed
+ *   number that is not used yet, func_021D50 gives the weapon record of a
+ *   player and func_18CE70 creates an object by its class key. The function
+ *   lies between the callbacks of the class CrateWeapon.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x13C2B0; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x13C2B0 */
 typedef struct {
     int w[8];
 } Arr8;
@@ -24,7 +47,7 @@ typedef struct {
 } Ent;
 
 extern char D_001E4210[];
-extern int func_1385E0(Obj *o, int a, int b);
+extern void func_1385E0(Obj *o, int a, int b);
 extern void func_1801E8(Obj *o);
 extern char *func_112F38(float *p, int a);
 extern int func_113378(int id);

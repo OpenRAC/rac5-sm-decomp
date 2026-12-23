@@ -1,132 +1,180 @@
-/*
- * USA LEVEL_01:0x098970, DRAW_AllocNextMesh.
- * Pinned GCC and GNU assembler emit 776 of 796 bytes. The first linked
- * difference is the frame setup at +0x00. Retry with a supported packet
- * type that accounts for the terminal quadword's lifetime, then check
- * the local builder and data bindings in every module.
+/* RAC5 role
+ * Symbol: func_098970
+ * Name: AppendDrawRecord
+ * Kind: descriptive
+ * Subsystem: Drawing / Packet channels
+ * Confidence: high
+ * Behavior: Appends one draw record to a channel. When the channel pool is
+ *   full it returns 0. Otherwise the record cursor advances and the record
+ *   receives its texture word, a shifted parameter, a kind byte, a count
+ *   and a data word plus its index in the pool. If a state block is given,
+ *   its flags are copied and an optional packet is built in the channel
+ *   buffer (texture setup, clamp values, colour) closed by an end tag,
+ *   provided the remaining size suffices; the record stores its address or
+ *   0. It returns 1.
+ * Evidence: Its caller uses it when the last record of the channel cannot
+ *   take more elements. func_0A1A20 and func_0A1968 write packet parts and
+ *   return the advanced pointer; D_0029C608, D_0029C610, D_0029C618 and
+ *   D_0029C620 hold the buffer cursor, the bytes left, the record cursor
+ *   and its limit. The exact meaning of the state words is inferred from
+ *   their use.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x098970; 20 USA placements
  */
-typedef unsigned int Quadword __attribute__((mode(TI)));
 
-union QWdata;
-struct Matrix43;
+/* USA LEVEL_01.REL:0x098970, 796 bytes, 20 placements; measured 23 December 2026.
+ * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
+ * -mno-check-zero-division.
+ * Compiled 776 bytes; 159 differing words by position, 54 after alignment; first difference
+ * +0x0. No matching credit.
+ * Remaining difference: the 128-bit end tag (blocker 16): the compiler folds the constant
+ * that retail packs with dsll32 and or. Every other statement gives the retail code.
+ * Reopen when a primitive for the 128-bit packing of matching-blockers.md, blocker 16, is
+ * accepted.
+ */
+/* LEVEL_01:0x098970 -- appends a draw record to a channel pool and builds its optional packet data in the channel buffer. */
+typedef int u128 __attribute__((mode(TI)));
 
-typedef struct VEC4 {
-    float x;
-    float y;
-    float z;
-    float w;
-} VifVector;
+typedef struct {
+    float f[4];
+} Q;
+
+typedef struct {
+    int w0;
+    short s4;
+    unsigned char b6;
+    unsigned char b7;
+    short s8;
+    short sA;
+    int wC;
+    char *packet;
+} Rec;
 
 typedef struct {
     unsigned int flags;
-    const struct Matrix43 *matrix;
-    float bias[2];
-    float scale[2];
+    int w4;
+    float f8;
+    float fC;
+    float f10;
+    float f14;
     unsigned char color[4];
-} DrawState;
+} Src;
 
 typedef struct {
-    unsigned int key;
-    unsigned short depth;
-    unsigned char kind;
-    unsigned char state_flags;
-    unsigned short index;
-    unsigned short count;
-    void *data;
-    unsigned char *state_packet;
-} DrawEntry;
+    char pad0[0x28];
+    Rec *base;
+    char pad2C[0x16E0];
+} Pool;
 
-typedef struct {
-    unsigned char unknown_00[0x28];
-    DrawEntry *entries;
-    unsigned char unknown_2c[0x170C - 0x2C];
-} DrawContext;
-
-extern DrawContext D_0029AEF8[];
-extern unsigned char *D_0029C608[];
+extern char *D_0029C608[];
 extern int D_0029C610[];
-extern DrawEntry *D_0029C618[];
-extern DrawEntry *D_0029C620[];
-extern const VifVector D_002109D8;
-extern const VifVector D_002109E8;
+extern Rec *D_0029C618[];
+extern Rec *D_0029C620[];
+extern Pool D_0029AEF8[];
+extern Q D_002109D8;
+extern Q D_002109E8;
+extern char *func_0A1A20(char *p, int a, int b, int c);
+extern char *func_0A1968(char *p, int a, Q *q, int c);
 
-extern union QWdata *func_0A1A20(union QWdata *packet, int slot,
-                                 const struct Matrix43 *matrix, int end);
-extern union QWdata *func_0A1968(union QWdata *packet, unsigned int address,
-                                 VifVector *vectors, unsigned int count);
-
-int func_098970(void *data, int count, unsigned int key, int kind,
-                int depth, const DrawState *state, unsigned int context)
+static __inline__ char *AddClamp(char *p, Src *src, unsigned int flags)
 {
-    DrawEntry *entry = D_0029C618[context];
-    unsigned int flags;
-    int required;
-    unsigned char *packet = 0;
-    unsigned char *out;
-    VifVector vector __attribute__((aligned(16)));
+    Q q = D_002109D8;
 
-    if (entry >= D_0029C620[context])
+    if (flags & 2) {
+        q.f[2] = src->f8;
+        q.f[3] = src->fC;
+        q.f[0] = src->f10;
+        q.f[1] = src->f14;
+    }
+    return func_0A1968(p, 0x14, &q, 1);
+}
+
+static __inline__ char *AddColor(char *p, Src *src)
+{
+    Q q = D_002109E8;
+
+    q.f[0] = src->color[0] * 0.00390625f;
+    q.f[1] = src->color[1] * 0.00390625f;
+    q.f[2] = src->color[2] * 0.00390625f;
+    q.f[3] = src->color[3] * 0.00390625f;
+    return func_0A1968(p, 0x15, &q, 1);
+}
+
+static __inline__ char *AddEnd(char *p)
+{
+    u128 tag = 0x60000000;
+
+    *(u128 *)p = tag;
+    return p + 0x10;
+}
+
+static __inline__ int PacketSize(unsigned int flags)
+{
+    int size = 4;
+
+    if (flags & 1)
+        size = 0x74;
+    if (flags & 6)
+        size += 0x40;
+    if (flags & 8)
+        size += 0x40;
+    return size;
+}
+
+static __inline__ void Commit(int ch, char *p)
+{
+    char *old = D_0029C608[ch];
+
+    D_0029C608[ch] = p;
+    D_0029C610[ch] -= p - old;
+}
+
+static __inline__ char *BuildPacket(Src *src, int ch)
+{
+    unsigned int flags = src->flags;
+    int size;
+    char *start;
+    char *p;
+    char *end;
+
+    if (flags == 0)
         return 0;
+    size = PacketSize(flags);
+    if (D_0029C610[ch] < size)
+        return 0;
+    start = (char *)(((int)D_0029C608[ch] + 3) & ~3);
+    p = start;
+    if (flags & 1)
+        p = func_0A1A20(start, 2, src->w4, 0);
+    if (flags & 6)
+        p = AddClamp(p, src, flags);
+    if (flags & 8)
+        p = AddColor(p, src);
+    end = AddEnd(p);
+    Commit(ch, end);
+    return start;
+}
 
-    D_0029C618[context] = entry + 1;
-    entry->key = key;
-    entry->depth = depth >> 8;
-    entry->kind = kind;
-    entry->count = count;
-    entry->data = data;
-    entry->index = (entry + 1) - D_0029AEF8[context].entries;
+int func_098970(int w, int h, int p, int b, int t0, Src *src, int ch)
+{
+    Rec *e;
+    int index;
 
-    if (state == 0) {
-        entry->state_packet = 0;
-        entry->state_flags = 0;
-        return 1;
+    if (D_0029C618[ch] >= D_0029C620[ch])
+        return 0;
+    e = ++D_0029C618[ch];
+    index = e - D_0029AEF8[ch].base;
+    e->w0 = p;
+    e->s4 = t0 >> 8;
+    e->b6 = b;
+    e->sA = h;
+    e->wC = w;
+    e->s8 = index;
+    if (src) {
+        e->b7 = src->flags;
+        e->packet = BuildPacket(src, ch);
+    } else {
+        e->b7 = 0;
+        e->packet = 0;
     }
-
-    entry->state_flags = state->flags;
-    flags = state->flags;
-    if (flags != 0) {
-        required = flags & 1 ? 0x74 : 4;
-        if (flags & 6)
-            required += 0x40;
-        if (flags & 8)
-            required += 0x40;
-
-        if (D_0029C610[context] >= required) {
-            packet = (unsigned char *)(((unsigned int)D_0029C608[context] + 3) & ~3U);
-            out = packet;
-            if (flags & 1)
-                out = (unsigned char *)func_0A1A20((union QWdata *)out, 2, state->matrix, 0);
-
-            if (flags & 6) {
-                vector = D_002109D8;
-                if (flags & 2) {
-                    vector.z = state->bias[0];
-                    vector.w = state->bias[1];
-                    vector.x = state->scale[0];
-                    vector.y = state->scale[1];
-                }
-                out = (unsigned char *)func_0A1968((union QWdata *)out, 0x14, &vector, 1);
-            }
-
-            if (flags & 8) {
-                vector = D_002109E8;
-                vector.w = (float)state->color[3] * (1.0f / 256.0f);
-                vector.x = (float)state->color[0] * (1.0f / 256.0f);
-                vector.y = (float)state->color[1] * (1.0f / 256.0f);
-                vector.z = (float)state->color[2] * (1.0f / 256.0f);
-                out = (unsigned char *)func_0A1968((union QWdata *)out, 0x15, &vector, 1);
-            }
-
-            *(Quadword *)out = 0x60000000;
-            out += 16;
-            {
-                int consumed = out - D_0029C608[context];
-                D_0029C608[context] = out;
-                D_0029C610[context] -= consumed;
-            }
-        }
-    }
-
-    entry->state_packet = packet;
     return 1;
 }

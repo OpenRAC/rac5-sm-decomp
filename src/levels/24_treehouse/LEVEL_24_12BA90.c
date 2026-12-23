@@ -10,7 +10,7 @@
  *   velocity (direction times speed), a random unit axis, a random spin rate
  *   between 0.5 and 0.6, the frame number and the start position in the data
  *   of the shot. It returns the shot, or 0 when the class is missing or no
- *   object is free. The second argument is not read.
+ *   object is free. The second and the last argument are not read.
  * Evidence: func_023058 gives the level for the player number of the owner,
  *   D_001D7A10 is the class table that is searched for the key, and
  *   func_076C50 creates the object from class, key and matrix. The weapon and
@@ -164,7 +164,7 @@ static __inline__ Shot *Create(unsigned int classKey, unsigned int key, Matrix *
     return func_076C50(cls, key, matrix, 0xFF);
 }
 
-Shot *func_12BA90(Owner *owner, void *source, const Vec4 *origin, const Vec4 *direction, float speed)
+Shot *func_12BA90(Owner *owner, void *source, const Vec4 *origin, const Vec4 *direction, float speed, float scale)
 {
     unsigned int key = 0xE70C9C6C;
     unsigned int level = func_023058(4, owner->player);

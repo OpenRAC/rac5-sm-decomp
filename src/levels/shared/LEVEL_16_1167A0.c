@@ -1,3 +1,24 @@
+/* RAC5 role
+ * Symbol: func_1167A0
+ * Name: UpdateFixedCameras
+ * Kind: inferred
+ * Subsystem: Multiplayer / Camera
+ * Confidence: medium
+ * Behavior: Per-frame step of the fixed cameras of both players. For each
+ *   player it selects the camera and the view record. When the view has been
+ *   shown once, its counter is zero and the player is in action 4 or 5, it
+ *   installs the fixed view if it is not active, sets two pairs of camera
+ *   values and stores a vertical angle of 31.5 degrees in the record.
+ * Evidence: func_000BF0 and func_001498 select the records by number,
+ *   func_05D640 returns 0 for the actions 4 and 5, func_112CE8 gives the
+ *   player, func_000D28 returns the callback in a slot and func_116B50
+ *   installs func_116A60. func_003480 and func_003740 store the pairs in the
+ *   camera record. What the two actions are is not established.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x1167A0, LEVEL_17.REL + 0x115F00,
+ *   LEVEL_18.REL + 0x115548 and 2 more placements of this source; 5 complete
+ *   USA placements share this behavior
+ */
+
 /* Update the two registered slots. The sound wrapper passes its handles
  * in the integer registers and its coefficients in the float registers. */
 typedef struct {
@@ -15,7 +36,7 @@ extern void func_001498(int i);
 extern int func_112CE8(int i);
 extern int func_05D640(int x);
 extern void *func_000D28(int x);
-extern void func_116A60(void);
+extern void *func_116A60(float *horizontal, float *vertical, int slot, void *record);
 extern void func_116B50(int i);
 extern void update_sound_ee(void *first, float x, float y, void *second)
     __asm__("func_003480");

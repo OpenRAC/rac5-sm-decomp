@@ -1,21 +1,23 @@
-/* USA SCUS_976.15 boot: SND_PlayPositionalSound__FP14SND_PositionalUi,
- * 0x01E91A30. Observed body: 392 bytes; it fills its interval.
- * Measured 14 November 2026: all 392 body bytes are exact after independent
- * SN linking at the retail address under gnu-ee-trial with -O2 -G0 and the
- * default GNU assembler. The rebuilt default route gives 380 of 392, first
- * differing byte +0x08 (prologue save order), as for the accepted-profile
- * question recorded for SND_Play__FP9GDE_SoundffPP14SND_PositionalUi.
- * The tools are rebuilt, not hash-qualified. This is an unaccepted witness:
- * complete-program integration, boundaries, types and a gnu-ee-trial
- * selector require separate review. No promotion or matching credit.
- * Reconstructed from the retail boot. Refuses a null record or sound, and a
- * replay sooner than the sound's minimum interval (default 0.1 s), in which
- * case it detaches and releases the record. Otherwise it computes volume,
- * pan and pitch and starts the sound with the record as callback context.
- * The sound identifier is read before the volume; the opposite order swaps
- * their two saved registers (386 of 392). Field names are placeholders and
- * the 0x60-byte record size is provisional.
+/* RAC5 role
+ * Symbol: SND_PlayPositionalSound__FP14SND_PositionalUi
+ * Name: SND_PlayPositionalSound
+ * Kind: recovered
+ * Subsystem: Sound / Positional sounds
+ * Confidence: high
+ * Behavior: Starts the sound of a positional sound record. Refuses a null
+ *   record or a record without a sound. A sound that would start again before
+ *   its shortest interval is over, 0.1 seconds when none is set, is not played
+ *   and its record is given back. Otherwise computes volume, pan and pitch,
+ *   starts the sound and notes the time. Returns the sound handle, or 0.
+ * Evidence: The boot symbol table names this address. func_01E92FC0 gives
+ *   volume and pan, func_1E92F40 the pitch and func_1E92AB0 releases a record.
+ *   snd_PlaySoundVolPanPMPB_CB starts the sound; its callback func_1E92D78
+ *   receives the record and stores the handle. The time argument counts 30
+ *   steps for each second.
+ * Scope: SCUS_976.15, BOOT 0x01E91A30, one placement
  */
+
+/* USA boot 0x01E91A30, 392 bytes. */
 typedef struct {
     char _pad00[0x0C];
     int field_0C;
@@ -38,14 +40,14 @@ typedef struct SND_Positional {
 } SND_Positional;
 
 extern void func_1E92AB0(SND_Positional *p);
-extern void func_1E92FC0(SND_Positional *p, int *out0, int *out1);
+extern void func_01E92FC0(SND_Positional *p, int *out0, int *out1);
 extern int func_1E92F40(float pitch);
-extern void func_1E92D78(void);
+extern void func_1E92D78(int result, long data);
 extern void snd_PlaySoundVolPanPMPB_CB(int sound, int volume, int pan, int pitch,
-                                       int pitchMod, int pitchBend, int pmpb,
-                                       int callback);
+                                       int pitchMod, int pitchBend, int callback,
+                                       int argument);
 
-int SND_PlayPositionalSound__FP14SND_PositionalUi(SND_Positional *p, unsigned int flags) {
+int SND_PlayPositionalSound__FP14SND_PositionalUi(SND_Positional *p, unsigned int time) {
     GDE_Sound *sound;
     float t;
     float tol;
@@ -62,7 +64,7 @@ int SND_PlayPositionalSound__FP14SND_PositionalUi(SND_Positional *p, unsigned in
     if (sound == 0) {
         return 0;
     }
-    t = (float)flags * (1.0f / 30.0f);
+    t = (float)time * (1.0f / 30.0f);
     tol = sound->field_28;
     if (tol == 0.0f) {
         tol = 0.1f;
@@ -79,7 +81,7 @@ int SND_PlayPositionalSound__FP14SND_PositionalUi(SND_Positional *p, unsigned in
     vol = p->sound->field_2C;
     a = 0;
     b = 0;
-    func_1E92FC0(p, &a, &b);
+    func_01E92FC0(p, &a, &b);
     pitch = func_1E92F40(sound->field_20);
     p->soundID = 0xFFFFFFFFu;
     snd_PlaySoundVolPanPMPB_CB(id, vol, a, b, pitch, 0,

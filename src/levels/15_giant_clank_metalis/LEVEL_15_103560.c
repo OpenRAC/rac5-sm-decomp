@@ -102,7 +102,7 @@ extern void func_0E5BB8(Vec3 *current, float *rate, Vec3 *target, float step, fl
 extern void func_0EB9C8(Vec3 *right, Vec3 *up, Vec3 *forward, Vec3 *reference, Vec3 *alternate);
 extern char *func_0FCE88(struct Queue *queue, int handler, float delay);
 extern void func_0FD100(char *handle, char *preset);
-extern void func_0FD140(void);
+extern void func_0FD140(void *out, void *entry, float weight);
 extern void func_0EB788(void *out, void *matrix, Vec3 *offset, int unused);
 
 static __inline__ void CopyVector(Vec3 *out, Vec3 *in)

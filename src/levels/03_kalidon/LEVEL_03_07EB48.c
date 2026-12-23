@@ -64,10 +64,10 @@ extern int func_0A06D8(int);
 extern void func_0A06B0(int);
 extern void func_0853D8(struct Projection *, struct DrawAsset *, int, float);
 extern void func_0A0790(int);
-extern void func_0A0938(void);
+extern void func_0A0938(int);
 extern void func_0A0940(int);
 extern void func_0A55D8(int);
-extern void func_0A0818(void);
+extern void func_0A0818(int, int, int, int);
 extern float sqrtf(float);
 extern void dlib_displist_set_tex_clamp__FP13DLIB_DISPLISTbT1(
     struct DisplayList *, unsigned long, unsigned long);
@@ -121,13 +121,13 @@ void func_07EB48(void)
     func_0A06B0(4);
     func_0A0690(9);
     func_0A06B0(10);
-    ((void (*)(int))func_0A0938)(6);
+    func_0A0938(6);
     func_0A0940(0);
     func_0A55D8(255);
-    ((void (*)(int, int, int, int))func_0A0818)(0, 0, 1, 0);
+    func_0A0818(0, 0, 1, 0);
     MatrixMode__Q34scee3Psp3GumQ44scee3Psp2Gu11EMatrixType(3);
     LoadIdentity__Q34scee3Psp3Gumv();
-    ((void (*)(int))func_0A0938)(6);
+    func_0A0938(6);
     D_0020E7E8 = 0;
     D_0020EA54 = 0xffffffffu;
 }

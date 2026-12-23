@@ -82,9 +82,9 @@ extern void func_0E5AD8(float *ramp, float *time, float *ease, float distance, f
 extern void func_0EB9C8(Vec3 *side, Vec3 *up, Vec3 *forward, Vec3 *reference, Vec3 *alternate);
 extern void func_0ED2D0(Vec3 *out, Vec3 *v, Vec3 *axis, float s, float c);
 extern void func_0E96C8(Basis *out, Basis *in);
-extern char *func_0FCE60(char *anim, void (*callback)(void));
+extern char *func_0FCE60(char *anim, void (*callback)(void *out, void *entry, float scale));
 extern void func_0FD520(char *entry, char *preset);
-extern void func_0FD598(void);
+extern void func_0FD598(void *out, void *entry, float scale);
 
 static __inline__ void AddScaled(Vec3 *d, Vec3 *a, Vec3 *b, float k)
 {

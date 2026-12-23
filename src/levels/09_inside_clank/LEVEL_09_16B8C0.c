@@ -1,4 +1,23 @@
-/* LEVEL_09:0x16B8C0 -- placement copy of LEVEL_03_177D00.c: when the object can produce its effect record, sends it (and optionally a second message), starts the shared effect, then unlinks the slot's attached item and releases its pooled handle. */
+/* RAC5 role
+ * Symbol: func_16B8C0
+ * Name: ReleaseObjectWithEffect
+ * Kind: inferred
+ * Subsystem: Objects / Removal
+ * Confidence: medium
+ * Behavior: Ends an object with an effect. When the object has bounds, it
+ *   starts effect 28 at the middle of the box, with a second message when
+ *   asked, and plays the removal sound. It then cuts the link with its partner
+ *   in both directions and returns its slot in the pool of its kind.
+ * Evidence: func_07EF68 writes the middle of the bounds and returns whether
+ *   there are any, func_0EB810 starts a numbered effect at a point,
+ *   func_16A650 creates an object at the point, func_07D450 plays a sound at
+ *   an object and func_091FB0 gives a slot back to a pool. Which objects use
+ *   this function is not established.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x16B8C0; 7 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_09.REL:0x16B8C0 */
 typedef struct {
     char pad00[0x14];
     float f14;
@@ -31,7 +50,7 @@ typedef struct {
 
 extern Pool D_00216E78[];
 extern Fx *D_0037D574;
-extern void func_07EF68(float *buf, int arg);
+extern int func_07EF68(float *buf, int arg);
 extern void func_0EB810(unsigned int index, float *pos);
 extern void func_16A650(float *buf);
 extern void func_07D450(Obj *o, Fx *fx, float a, float b, float c, float d, int e, int f, int g, int h, int i, int j);
@@ -51,7 +70,7 @@ void func_16B8C0(Obj *o, int flag)
     Slot *s = o->slot;
     Fx *fx;
 
-    if (((int (*)(float *buf, int arg))func_07EF68)(buf, (int)o)) {
+    if (func_07EF68(buf, (int)o)) {
         func_0EB810(0x1C, buf);
         if (flag) {
             func_16A650(buf);

@@ -9,7 +9,7 @@
  *   hides the actor part, moves the player record D_002843D0 to the exit point
  *   of the start matrix, drops it on the ground in step 1, releases the
  *   attached sound, turns the player away from the part and resets four camera
- *   channels.
+ *   channels. The frame time that it receives is not read.
  * Evidence: The exit point is written to the player position through
  *   func_137108, the ground distance comes from func_021150, and func_0039A0,
  *   func_0039C8, func_0039F8 and func_003A20 get the same arguments. The
@@ -174,7 +174,7 @@ static inline void StopSound(Sound *s)
         func_084758(s);
 }
 
-void func_1D4E00(Sequence *q)
+void func_1D4E00(Sequence *q, float step)
 {
     Actor *actor = q->actor;
     State *state = q->state;

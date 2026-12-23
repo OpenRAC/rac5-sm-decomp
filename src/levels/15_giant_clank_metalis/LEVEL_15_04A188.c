@@ -97,11 +97,11 @@ extern float ceilf(float x);
 extern void func_049A08(Found *found, Vec3 *center, float radius);
 extern void *func_0F4D88(void);
 extern int func_0DAD88(float *distanceSquared, float *hitTravel, Vec4 *contact, Vec3 *start, Vec3 *direction, void *mesh, float length, Object *o, void *vertices, float radius);
-extern void func_0F4D60(void);
+extern void func_0F4D60(void *body, int kind);
 extern Health func_02ED98(Actor *a);
 extern void func_0499C8(Actor *a, float amount);
 extern int func_094278(char *line, int index, unsigned int flags);
-extern void func_0F4D90(void);
+extern void func_0F4D90(Object *o, Vec3 *point);
 extern void func_0F4DA0(void);
 extern void func_049C50(Actor *a, void *track);
 extern void func_0F4D40(void);
@@ -209,8 +209,8 @@ void func_04A188(Actor *a, Vec3 *movement, void *track)
 
             if (!func_0DAD88(&distanceSquared, &hitTravel, &sphere, &start, &direction, mesh, length, o, vertices, 0.4f))
                 continue;
-            ((void (*)(void *body, int kind))func_0F4D60)(a->body, 3);
-            ((void (*)(void *body, int kind))func_0F4D60)(a->body, 5);
+            func_0F4D60(a->body, 3);
+            func_0F4D60(a->body, 5);
             tuning = a->info->tuning;
             func_0499C8(a, (float)(int)ceilf(tuning->hazard * Most(a)));
             POST_MESSAGE(D_00163028, -0x74);
@@ -221,7 +221,7 @@ void func_04A188(Actor *a, Vec3 *movement, void *track)
                 point.x = a->pos.x;
                 point.y = a->pos.y + 0.75f;
                 point.z = a->pos.z;
-                ((void (*)(Object *o, Vec3 *point))func_0F4D90)(o, &point);
+                func_0F4D90(o, &point);
                 ((void (*)(Vec3 *point))func_0F4DA0)(&point);
             }
             a->hazardDelay = 60.0f;

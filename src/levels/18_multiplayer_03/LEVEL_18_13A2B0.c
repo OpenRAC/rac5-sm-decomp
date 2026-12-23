@@ -1,6 +1,25 @@
-/* LEVEL_18:0x13A2B0 -- placement copy of LEVEL_16_13E9C0.c: copies a 4-float block into a fresh record, nudges one float, then calls a follow-up helper. */
+/* RAC5 role
+ * Symbol: func_13A2B0
+ * Name: OpenModCrate
+ * Kind: inferred
+ * Subsystem: Multiplayer / Crates
+ * Confidence: low
+ * Behavior: Breaks a crate and leaves its content. Unless the call is silent
+ *   it throws the pieces of preset 5 and starts the break sound and particles.
+ *   It then creates the content object at the place of the crate, 0.2 higher,
+ *   hides the crate and links the two. Returns 1, or 0 when no object could be
+ *   created.
+ * Evidence: func_1378F0 throws the effects of a preset, func_183B88 plays a
+ *   sound with particles, func_18F2A8 creates an object by its class key
+ *   0x16CFACDC and func_13A378 sets the hidden flags and stores the link. The
+ *   function lies between the callbacks of the class CrateMod; which content
+ *   the key stands for is not established.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x13A2B0; 4 complete USA placements
+ *   share this behavior
+ */
 
-extern int func_1378F0(void *s, int a, int b);
+/* LEVEL_18.REL:0x13A2B0 */
+extern void func_1378F0(void *s, int a, int b);
 extern void func_183B88(void *s);
 extern void *func_18F2A8(unsigned int a, unsigned int b, void *c);
 extern void func_13A378(void *s, void *p, void *r);

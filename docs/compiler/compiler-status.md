@@ -12,22 +12,22 @@ The boot also retains 1,803 names in its embedded SNR2 table
 ([`boot-symbols.md`](../build/boot-symbols.md)); names and address ranges are useful
 for selecting witnesses but do not prove a compiler profile.
 
-The current catalogue records **202,728 boot `.text` bytes in 1,262 C bodies**
+The current catalogue records **435,032 boot `.text` bytes in 1,633 C bodies**
 across several code areas, built by the locally reconstructed GNU EE chain and,
-for 445 of them, by another pinned per-source compiler profile
+for 813 of them, by another pinned per-source compiler profile
 ([witness evidence](compiler-witnesses.md)).
 All of them link together into the complete boot text while preserving the
 retail raw `PT_LOAD` bytes and program header
 ([combined witness](../gates/boot-c-witness.md#combined-provisional-c-witness)); the
 generated `config/boot/witness_boundaries.tsv` catalogue lists each linked body
 with its compiled extent, its following zero alignment and the kind of control
-transfer it ends in. 1,260 reviewed placements (202,236 bytes,
+transfer it ends in. 1,633 reviewed placements (435,032 bytes,
 starting with
 `MEMCARD_Busy__Fv`) are in `src/boot/`; the other bodies remain in
 `nonmatching/` pending their own acceptance reviews.
 The [boot gate](../gates/boot-trial-gate.md) pins the isolated compiler identities,
-rebuilds all 1,262 objects from authored C and checks that full link in one run;
-its machine-readable report accepts 1,260 boot-only placements (202,236 bytes) after
+rebuilds all 1,633 objects from authored C and checks that full link in one run;
+its machine-readable report accepts 1,633 boot-only placements (435,032 bytes) after
 passing, each from its own owned compiled range.
 The original trial compiler missed the `FOG_PreUpdate__Fv` loop by one extra
 `nop`. An [isolated RAC5 short-loop threshold trial](compiler-loop-trial.md)
@@ -41,7 +41,7 @@ families still need controls before qualifying a general compiler profile.
 In particular, RAC2's reconstructed GNU EE-GCC game profile and its Sony SDK
 profile have **not** been qualified for Size Matters. The repository now has
 a [boot-only compiler profile](../../config/boot/compiler_trial.json) accepted
-for its 1,260 reviewed placements and one
+for its 1,633 reviewed placements and one
 [RAC5-only patch](../../tools/compiler/patches/0001-rac5-short-loop-six.patch).
 Its per-source compiler and options live in
 [`config/cflags.txt`](../../config/cflags.txt); it is not a game-wide C/C++
@@ -368,9 +368,13 @@ compiler. `tools/compiler/patches/0002-rac5-div-pad.patch` carries four
 anchored edits to the Sony source (the `dslot` attribute makes DIV/SQRT/RSQRT
 ineligible, and a `mips.c` hook inserts the two nops before `shorten_branches`),
 and the profile pins that build as `sdk-divpad`: the same driver and
-preprocessor as `sdk991111`, a different `cc1` (SHA-256 `11b995bd…`) and the
+preprocessor as `sdk991111`, a different `cc1` (SHA-256 `b4694f02…`) and the
 patch's own digest beside it, so a pin whose patch moved no longer describes the
-binary it names. With that profile `__ieee754_expf` is **692 of its 696 bytes
+binary it names. That `cc1` is the output of `build_gnu_ee.sh sdk-divpad`. The
+first pin (`11b995bd…`) came from the same sources, configured without the
+assembler probes: it wrote `.align` where every other SDK build writes `.p2align`,
+and the assembler then put two more empty instructions into `__ieee754_powf`. The
+eleven other sources of the profile keep their objects (23 December 2026). With that profile `__ieee754_expf` is **692 of its 696 bytes
 exact** and `__ieee754_fmodf` **592/592**; without it the same sources score
 560/676 and 175/576. Non-regression: the 406 units of that build compile
 byte-identically with and without the patch (no unit contains a division), and
@@ -743,6 +747,23 @@ The gate then requires that the object holds that function at offset 0, no other
 function, and no initialized or zeroed data, static constructor, exception table or
 out-of-line copy of an inline function.
 
+**The C++ runtime.** `operator new`, `operator new[]`, `operator delete`, the check of
+exception specifications and the two functions that throw `bad_cast` and `bad_typeid`
+have exception regions, so no C form of them exists. They belong to Sony's library and
+not to the game code. The profile `sdk991111cxx` is the `cc1plus` of the SDK sources
+that `sdk991111` is already built from, unmodified. With `-O2 -G0 -fexceptions`, one source
+of each function is exact at every USA level placement (124 in the 21 modules).
+
+Such an object also holds an exception table and a frame record. The gates accept them
+only from this compiler and only when they equal the ones that the retail program
+registers for the function: the protected ranges with their landing pads, their order,
+the extent of the function and the register save rules. This tells compilers apart that
+give the same code. The `cc1plus.exe` 2.9-ee-991111 of an SN package compiles all six
+sources to the same instructions, but ends a protected range at another instruction in
+four of them, and is refused. The compiler also writes the names of runtime functions and
+virtual tables itself. [`cxx_runtime.tsv`](../../config/levels/cxx_runtime.tsv) gives
+their module addresses, and `tools/level_cxx_runtime.py` lists how each is checked.
+
 **Short loops.** The assembler adds nops to a loop that is too short for the
 R5900. Counted from the branch target through the delay slot, Ps2EeAs 1.8.19.316
 adds nothing, and 1.9.6.516 and 1.9.25.758 pad to seven instructions. In the 21
@@ -762,6 +783,16 @@ expansion, and `la` adds a 16-bit offset with one instruction. An independent pr
 comparison with the SN assembler, its loops padded to six, gave the same instructions
 and relocation sites on 20,000 random accepted level sources and 1,240 boot sources.
 
+**The operand of `sqrt.s`.** On 23 December 2026 the assembler got a second patch
+([`0062-rac5-gas-r5900-sqrt-operand.patch`](../../tools/compiler/patches/0062-rac5-gas-r5900-sqrt-operand.patch)).
+The opcode table of the archive marks the wrong source register for `sqrt.s` and
+`rsqrt.s`, so the assembler left out the nop between the `mtc1` of a constant and the
+`sqrt.s` that reads it. Three releases of Ps2EeAs keep that nop. Among the 20,188 `sqrt.s` of
+the 21 USA level modules, one follows such an `mtc1` (`LEVEL_02:0x1C052C`), and retail has
+the nop there; none reads the register of an `mtc1` directly before it. All 3,474 level and
+75 boot sources of the route compile to the same complete objects with both assemblers. Of
+these, 1,443 contain `sqrt.s` or `div.s`.
+
 **Save slots of functions with stack parameters.** Under `-fopt-stack` the ProDG
 compiler saves the `$s` registers in eight-byte slots with `sd`. In the 104,846
 candidate bodies of the 21 USA level modules, all 632 that read a stack parameter and
@@ -772,11 +803,43 @@ parameter, but its accepted caller passes nine arguments. No option and no form 
 source brings this frame out of the pinned ProDG compiler (GCC 2.95.3 SN BUILD 1.36),
 so the difference is one between compiler builds.
 
-The profile `gnu-ee-trial-stack-slots` adds the rule to `compute_frame_size` of the rebuilt
-GNU compiler
-([`0060-rac5-stack-parameter-slots.patch`](../../tools/compiler/patches/0060-rac5-stack-parameter-slots.patch)):
-`gnu-ee-trial` with six-instruction loops (`0001`) and wide slots for every function
-that receives a parameter on the stack, whether it reads it or not. A source selects
-it explicitly. On 22 December 2026, the C or C++ of 26 bodies with this frame is known.
-Twenty link exactly with the profile. Of the other six, one is C++ and five differ in
-other instructions of the GNU compiler.
+The profile `gnu-ee-trial-stack-slots` is the rebuilt GNU compiler with this rule and
+with the code generation of the SN compiler
+([`0061-rac5-sn-code-generation.patch`](../../tools/compiler/patches/0061-rac5-sn-code-generation.patch)):
+wide slots for every function that receives a parameter on the stack, whether it reads
+it or not. A source selects it explicitly. Its first version, of 22 December 2026, had
+the frame rule only. It missed bodies whose other instructions depend on passes that
+the GNU compiler has and the SN compiler has not.
+
+Most of the patch is the work of llesieur99 in OpenRAC/rac-sac-decomp: the `linelabels`
+toolchain (commit `9cb630478e34947a475239822a23909736d398c2`), which accepts such
+functions in Secret Agent Clank. The rest comes from the dumps that both compilers write
+after each pass (`-da`). They show the first pass in which two compilations of one source
+differ. Measured on 23 December 2026 with `r5900-loop6`:
+
+| Sources, exact in the retail module | first version | `linelabels` | this patch |
+| --- | ---: | ---: | ---: |
+| all 352 sources of the profile | 352 | 329 | **352** |
+| the 1,062 distinct sources of the common command line | 722 | 897 | **1,051** |
+| random sample of 1,500 sources of that line, copies included | not run | not run | **1,489** |
+
+In the first row every source has its own flags, except that `linelabels` ran without
+flags and with `-g`; the profile gives the same 352 with
+`-g -mno-check-zero-division`. In the other rows the flags are
+`-g -mno-check-zero-division`, and `-fno-sqrt-line -mno-check-zero-division` for
+`linelabels`, which writes line labels by default. The pinned ProDG compiler stays the
+route of these sources: the rebuilt compiler is a second, independent build that agrees
+with it. Of the eleven differences, one is a C extension that the GNU front end lacks. The
+other ten bodies differ in registers, in the order of instructions or in the form of a loop.
+
+The five open bodies with this frame that were exact only under a private model of the
+rule are now exact with the profile: `LEVEL_01:0x0ACA68`, `0x120818` and `0x1E86C8`,
+`FRONTEND:0x009340`, and `LIGHT_SetupLightsNearPoint` in the boot (6,212 bytes).
+`FRONTEND:0x009340` needs the option `-fclear-constructors` of the patch: the C++ front
+end clears every structure before its initializer fills it, and the C front end does not
+when every member has a value. `LEVEL_01:0x021B10` stays open: its frame holds an unused
+slot that no accepted form explains.
+
+The compiler has a limit that it shares with the other GNU builds. When a function without
+a stack parameter keeps a 128-bit value in a saved register, the SN compiler sorts the
+slots by width and this one does not. Such sources stay with `prodg2953`.

@@ -1,8 +1,24 @@
-/* LEVEL_20:0x089CF8 -- placement copy of LEVEL_16_09F600.c: forwards seven packed arguments to the shared worker, halving the 16-bit fields. */
+/* RAC5 role
+ * Symbol: func_089CF8
+ * Name: HUD_DrawTriangle
+ * Kind: descriptive
+ * Subsystem: Interface / Primitive drawing
+ * Confidence: high
+ * Behavior: Draws a triangle in one color. It shortens the six corner
+ *   coordinates to 16 bits and passes each corner with the color to
+ *   func_089CE8. The three depth values are not read.
+ * Evidence: The pause menu drawing at FRONTEND:0x012A18 calls it for the two
+ *   scroll arrows with three corners, a color and the depth 0 for each corner.
+ *   The same function in OpenRAC/rac-sac-decomp is named HUD_DrawTriangle,
+ *   with six short, one unsigned and three float parameters.
+ * Scope: SCUS_976.15, LEVEL_20.REL + 0x089CF8; 21 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_20.REL:0x089CF8 */
 void func_089CE8();
 
-void func_089CF8(int a0, int a1, int a2, int a3, int t0, int t1, int t2)
+void func_089CF8(int a0, int a1, int a2, int a3, int t0, int t1, int t2, float depth0, float depth1, float depth2)
 {
     func_089CE8((short)a0, (short)a1, t2, (short)a2, (short)a3, t2, (short)t0, (short)t1, t2);
 }

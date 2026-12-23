@@ -9,7 +9,8 @@
  *   found; state 1 waits until the layer time reaches 0.2, then creates a shot
  *   at the muzzle aimed at the target and shows an effect; state 2 waits for
  *   the end of the layer clip and starts a 1.5 second pause; state 3 counts
- *   the pause down and returns to state 0. Returns nothing.
+ *   the pause down and returns to state 0. Returns nothing. The second
+ *   argument, the position of the player in the known call, is not read.
  * Evidence: func_16E2A8 reports the target position, func_084CD8,
  *   func_081870 and func_084C18 set up the layer, func_084C58 removes it, and
  *   func_076150 is called with the record found for key 0x769C0619 and the
@@ -178,7 +179,7 @@ static inline Obj *Create(unsigned int class_key, unsigned int key, Matrix *m)
     return func_076150(entry, key, m, 0xFF);
 }
 
-void func_16D538(Obj *o)
+void func_16D538(Obj *o, void *point)
 {
     State *state = o->state;
 

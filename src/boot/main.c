@@ -1,21 +1,22 @@
-/* USA SCUS_976.15 boot: main at 0x01E65C80.
- * Reconstructed from the retail boot; observed body is 452 bytes (through the
- * return and its delay slot), followed by one zero alignment word at
- * 0x01E65E44. The 664-byte next-label interval also covers two unlabeled
- * functions, at 0x01E65E48 (subsystem initialisation, returns nonzero on
- * success; called here with argc and argv) and 0x01E65EF0 (deinitialisation,
- * ends with stopAndUnloadModules__Fv); they are not part of this body.
- * Measured 28 November 2026: gnu-ee-trial, -O2 -G0, default GNU assembler,
- * reproduces all 452 bytes in an isolated object compare with relocations
- * resolved against retail symbols (FULL_EXACT). The default pinned route
- * differs in prologue save order and the epilogue return-value placement.
- * The program initialises the application and IOP I/O, raises the main
- * thread priority, draws the CD-loading texture for two frames, sets up the
- * buffer cache and memory card, then runs the MCP and memory card update loop
- * while g_MainThreadOn is set. Either early failure shuts I/O down and
- * returns 0. The callee names at 0x01E65E48 and 0x01E65EF0, and the memory
- * card command object at 0x01F5F700, are address placeholders, not recovered
- * symbols. No complete-program gate, acceptance or matching credit claimed.
+/* RAC5 role
+ * Symbol: main
+ * Name: main
+ * Kind: recovered
+ * Subsystem: Boot / Main program
+ * Confidence: high
+ * Behavior: Starts the application, the I/O processor and the module system,
+ *   shows the loading picture for two frames, reserves the buffer cache and
+ *   prepares the memory card. Then runs the module program and the memory card
+ *   once per loop until g_MainThreadOn is cleared. Returns 0 on every path.
+ * Evidence: The boot symbol table names this address. It calls APP_Init__Fv,
+ *   MEMCARD_Init__FP12tMEMCARD_CMD, MCP_Update__Fv and MEMCARD_Update__Fv, all
+ *   named by the same table. func_1E65E48 receives the program arguments and
+ *   must succeed before the loop; func_1E65EF0 runs after it.
+ * Scope: SCUS_976.15, BOOT 0x01E65C80, one placement
+ */
+
+/* USA boot 0x01E65C80, 452 bytes. The label interval also holds func_1E65E48
+ * and func_1E65EF0.
  */
 typedef struct tMEMCARD_CMD tMEMCARD_CMD;
 
@@ -39,7 +40,7 @@ extern void UTIL_DrawTexturedRect__FssssffffUiUi(short x, short y, short w, shor
                                                  unsigned int c0, unsigned int c1);
 extern void SYSTEM_EndFrame__FbUi(unsigned char mode, unsigned int color);
 extern int AllocateBufferCache__FUi(unsigned int size);
-extern void MEMCARD_Init__FP12tMEMCARD_CMD(tMEMCARD_CMD *cmd);
+extern int MEMCARD_Init__FP12tMEMCARD_CMD(tMEMCARD_CMD *cmd);
 extern int func_1E65E48(int argc, char **argv);
 extern void func_1E65EF0(void);
 extern void MCP_Update__Fv(void);

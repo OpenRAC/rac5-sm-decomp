@@ -102,7 +102,7 @@ extern void func_097670(int);
 extern void func_0977C0(int, int);
 extern void func_0977C8(int, int);
 extern void func_0977D0(int, int);
-extern void func_0977D8(void);
+extern void func_0977D8(int, int, int, int);
 extern void func_097650(int);
 extern void func_0978E8(int, int, int);
 extern void func_097908(int, int, int, int, int);
@@ -150,7 +150,7 @@ void func_0C7E30(void)
     func_0977C0(1, 1);
     func_0977C8(0, 1);
     func_0977D0(0, 0);
-    ((void (*)(int, int, int, int))func_0977D8)(0, 0, 1, 0);
+    func_0977D8(0, 0, 1, 0);
     func_097650(9);
     func_097650(4);
     func_097650(0);

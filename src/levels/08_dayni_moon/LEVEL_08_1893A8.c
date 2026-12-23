@@ -71,8 +71,8 @@ extern int D_003E6B98;
 extern Blade *D_0028496C[];
 extern float D_0026C140[];
 
-extern void func_189890(void);
-extern void func_0A1578(void (*fn)(void), int rec, unsigned int flags, unsigned int slot);
+extern void func_189890(void *context);
+extern void func_0A1578(void (*fn)(void *context), int rec, unsigned int flags, unsigned int slot);
 extern void func_0845F8(Blade *o, int a);
 extern void func_084758(Blade *o);
 extern void func_13A300(int a, Blade *o, float x, float y, float z);

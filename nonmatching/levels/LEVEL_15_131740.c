@@ -1,220 +1,269 @@
-/* USA LEVEL_15.REL and LEVEL_21.REL at 0x131740.
- * Linked with pinned, 1200 of 1280 bytes.
- * 300 differing words by offset, first difference at +0x0.
- * Recover the stack aggregate fields and their lifetimes across the four
- * sqrtf sites, then reconcile the comparator signature before qualification.
+/* RAC5 role
+ * Symbol: func_131740
+ * Name: BuildTieInstances
+ * Kind: descriptive
+ * Subsystem: Graphics / World
+ * Confidence: medium
+ * Behavior: Builds the instance records of the tie classes of the world.
+ *   For every source of a class it writes the matrix, bounds, color, center
+ *   and radius, sorts the records of the class, and writes one group with
+ *   its draw packet. It stores the numbers of instances and groups at the
+ *   end.
+ * Evidence: The two arrays are allocated from the instance and class counts
+ *   of the world header D_0015B710, qsort orders each class with
+ *   func_130FE0 and func_0294D8 writes the packet of the group. The meaning
+ *   of flag 0x40 is only read from the bounds test.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x131740; 2 USA placements
  */
+
+/* USA LEVEL_15.REL:0x131740, 1280 bytes, 2 placements; measured 23 December 2026.
+ * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
+ * -mno-check-zero-division.
+ * Compiled 1308 bytes; 89 differing words by position, 16 after alignment; first difference
+ * +0xBC. No matching credit.
+ * Remaining difference: the end of the inner loop: retail holds the remains of the
+ * constructor loop of a local array with one element, a zero move and a split loop
+ * increment. A loop over one element in C keeps its counter and branch and is 28 bytes
+ * longer.
+ * Reopen with a compiler that removes this loop after the registers are assigned.
+ */
+/* LEVEL_15:0x131740 -- builds the sorted instance records of the tie classes of the world. */
+typedef unsigned char u8;
+typedef unsigned short u16;
 typedef struct {
     float x, y, z;
 } Vec3;
-
-typedef struct {
-    Vec3 axis[3];
-    Vec3 position;
-} Transform;
-
 typedef struct {
     int id;
-    char pad04[0x30];
-    Vec3 minimum;
-    Vec3 maximum;
-} CollisionBounds;
-
+    u8 pad04[0x34 - 4];
+    Vec3 min;
+    Vec3 max;
+} Bounds;
 typedef struct {
-    char pad00[8];
-    CollisionBounds *bounds;
-} InstanceClass;
-
+    u8 pad00[8];
+    Bounds *bounds;
+} Definition;
 typedef struct {
-    char pad00[0x40];
-    InstanceClass *definition;
-    char pad44[0x18];
+    u8 pad00[0x40];
+    Definition *definition;
+    u8 pad44[0x5C - 0x44];
     unsigned int color;
-    unsigned char pad60;
-    unsigned char flags;
-    unsigned char extra_count;
-    unsigned char pad63;
-} SourceInstance;
-
+    u8 pad60;
+    u8 flags;
+    u8 lightCount;
+    u8 pad63;
+    u8 lights[1][8];
+} Source;
 typedef struct {
-    char pad00[4];
-    int object_id;
-    char pad08[8];
-    SourceInstance *instances;
+    Vec3 x;
+    Vec3 y;
+    Vec3 z;
+    Vec3 pos;
+} Matrix43;
+typedef struct {
+    Matrix43 matrix;
+    u16 flags;
+    u16 depth[1];
+    Vec3 center;
+    float radius;
+    unsigned int color;
+    u8 pad48[0x58 - 0x48];
+    Bounds *bounds;
+    void *mover;
+    Vec3 start;
+    Source *source;
+} Instance;
+typedef struct {
+    int unk00;
+    unsigned int id;
+    u8 pad08[8];
+    Source *sources;
     int count;
-} SourceGroup;
-
+} TieClass;
 typedef struct {
-    char pad00[0x24];
-    SourceGroup *groups;
-    int group_count;
-    char pad2C[4];
-    int instance_count;
-} LevelData;
-
+    u8 pad00[0x24];
+    TieClass *classes;
+    int classCount;
+    u8 pad2C[4];
+    int instanceCount;
+} World;
 typedef struct {
-    char pad00[0xE0];
+    TieClass *tieClass;
+    Instance *instances;
+    int count;
+    u8 packet[0xBC - 0xC];
+} Group;
+typedef struct {
+    u8 pad00[0xE4];
+    Instance *instances;
+    int instanceCount;
+    Group *groups;
+    int groupCount;
+    u8 padF4[4];
+    int lastId;
+    u8 padFC[0x1228 - 0xFC];
+    int unk1228;
+} Work;
+typedef struct {
+    u8 pad00[0xE0];
     Vec3 center;
     float radius;
 } Model;
-
 typedef struct {
-    char pad00[0x1C];
+    u8 pad00[0x1C];
     Model *model;
-} Asset;
+} ModelInfo;
 
-typedef struct {
-    Transform transform;
-    unsigned short flags;
-    unsigned short key;
-    Vec3 center;
-    float radius;
-    unsigned int color;
-    char pad48[0x10];
-    CollisionBounds *bounds;
-    void *effect;
-    Vec3 original_position;
-    SourceInstance *source;
-} Instance;
-
-typedef struct {
-    SourceGroup *source;
-    Instance *first;
-    int count;
-    char model[0xB0];
-} Group;
-
-typedef struct {
-    char pad00[0xE4];
-    Instance *instances;
-    int instance_count;
-    Group *groups;
-    int group_count;
-    char padF4[4];
-    int max_bounds_id;
-    char padFC[0x112C];
-    int state_1228;
-} World;
-
-typedef struct {
-    char pad00[0x32];
-    unsigned short key;
-} SortKey;
-
-extern LevelData *D_0015B710;
-extern World D_002F3D20;
+extern World *D_0015B710;
+extern Work D_002F3D20;
 extern char D_00171590[];
 extern char D_001715C0[];
-
-extern void *func_0D4FE0(int, int, const char *, int);
-extern Asset *func_069970(int);
-extern void func_0E9728(Transform *, const SourceInstance *);
-extern float sqrtf(float);
-extern void func_0EA938(Vec3 *, Transform *, Vec3 *);
-extern int func_130FE0(SortKey *, SortKey *);
-extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
-extern void func_0294D8(char *, Asset *, int);
+extern float sqrtf(float x);
+extern void *func_0D4FE0(int size, int a, char *file, int line);
+extern ModelInfo *func_069970(int id);
+extern void func_0E9728(Matrix43 *dst, Source *src);
+extern void func_0EA938(Vec3 *dst, Matrix43 *m, Vec3 *v);
+extern void func_0294D8(void *dst, ModelInfo *info, int mask);
 extern void func_130EA8(void);
+extern void qsort(void *base, int n, int size, int (*cmp)(const void *, const void *));
+extern int func_130FE0(const void *a, const void *b);
 
-static __inline__ float Length(const Vec3 *v)
+static inline void Copy(Vec3 *d, const Vec3 *s)
 {
-    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+static inline void Middle(Vec3 *d, const Vec3 *a, const Vec3 *b)
+{
+    float x = (a->x + b->x) * 0.5f;
+    float y = (a->y + b->y) * 0.5f;
+    float z = (a->z + b->z) * 0.5f;
+
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline void Sub(Vec3 *d, const Vec3 *a, const Vec3 *b)
+{
+    d->x = a->x - b->x;
+    d->y = a->y - b->y;
+    d->z = a->z - b->z;
+}
+
+static inline void Scale(Vec3 *d, const Vec3 *a, float k)
+{
+    d->x = a->x * k;
+    d->y = a->y * k;
+    d->z = a->z * k;
+}
+
+static inline float Length(const float *v)
+{
+    return sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
+
+static inline const float *MaxRef(const float *a, const float *b)
+{
+    return *a > *b ? a : b;
+}
+
+static inline int Max(int a, int b)
+{
+    return a > b ? a : b;
+}
+
+static inline void SetSmall(Instance *p, u8 small)
+{
+    if (small)
+        p->flags |= 0x80;
 }
 
 void func_131740(void)
 {
-    SourceGroup *group, *end;
-    SourceInstance *source;
-    Group *out_group;
-    Instance *instance, *start;
-    Asset *asset;
-    Model *model;
-    CollisionBounds *bounds;
-    Vec3 center, delta;
-    float base_radius;
-    float length_x, length_y, length_z, max_length;
-    int count, remaining, bounds_id;
+    TieClass *cls;
+    TieClass *end;
+    Instance *inst;
+    Instance *first;
+    Group *group;
 
-    D_002F3D20.instances = func_0D4FE0(D_0015B710->instance_count * sizeof(*instance),
-                                       0, D_00171590, 0x16C);
-    out_group = func_0D4FE0(D_0015B710->group_count * sizeof(*out_group),
-                           0, D_00171590, 0x16F);
-    D_002F3D20.groups = out_group;
-    instance = D_002F3D20.instances;
+    D_002F3D20.instances = func_0D4FE0(D_0015B710->instanceCount * sizeof(Instance), 0, D_00171590, 0x16C);
+    D_002F3D20.groups = func_0D4FE0(D_0015B710->classCount * sizeof(Group), 0, D_00171590, 0x16F);
+    group = D_002F3D20.groups;
+    inst = D_002F3D20.instances;
+    cls = D_0015B710->classes;
+    end = cls + D_0015B710->classCount;
+    for (; cls != end; cls++) {
+        if (cls->id != 0xFFFFFFFF) {
+            ModelInfo *info;
+            Model *model;
+            Source *src;
+            int i;
+            int n;
 
-    group = D_0015B710->groups;
-    end = group + D_0015B710->group_count;
-    for (; group != end; ++group) {
-        if (group->object_id == -1)
-            continue;
-        start = instance;
-        asset = func_069970(group->object_id);
-        remaining = group->count;
-        model = asset->model;
-        source = group->instances;
-        while (remaining > 0) {
-            bounds = source->definition->bounds;
-            func_0E9728(&instance->transform, source);
-            instance->original_position = instance->transform.position;
-            instance->bounds = bounds;
-            instance->source = source;
-            instance->flags = source->flags & 0xFE;
-            instance->color = (source->color >> 1) & 0x7F7F7F7F;
-            if (bounds) {
-                instance->flags |= 0x40;
-                center.x = (bounds->minimum.x + bounds->maximum.x) * 0.5f;
-                center.y = (bounds->minimum.y + bounds->maximum.y) * 0.5f;
-                center.z = (bounds->minimum.z + bounds->maximum.z) * 0.5f;
-                delta.x = center.x - bounds->minimum.x;
-                delta.y = center.y - bounds->minimum.y;
-                delta.z = center.z - bounds->minimum.z;
-                base_radius = Length(&delta);
-                bounds_id = bounds->id;
-                if (bounds_id < D_002F3D20.max_bounds_id)
-                    bounds_id = D_002F3D20.max_bounds_id;
-                D_002F3D20.max_bounds_id = bounds_id;
-            } else {
-                center.x = model->center.x * 0.01f;
-                center.y = model->center.y * 0.01f;
-                center.z = model->center.z * 0.01f;
-                base_radius = model->radius * 0.01f;
+            first = inst;
+            info = func_069970(cls->id);
+            model = info->model;
+            src = cls->sources;
+            for (i = cls->count; i > 0; i--) {
+                float spare[16]; /* unused; the retail frame reserves these 64 bytes */
+                Vec3 center;
+                Vec3 half;
+                int view;
+                float radius;
+                float ly, lz, lx;
+                float scale;
+                Bounds *bounds;
+
+                bounds = src->definition->bounds;
+                func_0E9728(&inst->matrix, src);
+                Copy(&inst->start, &inst->matrix.pos);
+                inst->bounds = bounds;
+                inst->flags = src->flags & 0xFFFE;
+                inst->source = src;
+                inst->color = (src->color >> 1) & 0x7F7F7F7F;
+                if (bounds != 0) {
+                    inst->flags |= 0x40;
+                    Middle(&center, &bounds->min, &bounds->max);
+                    Sub(&half, &center, &bounds->min);
+                    radius = Length(&half.x);
+                    D_002F3D20.lastId = Max(D_002F3D20.lastId, bounds->id);
+                } else {
+                    Scale(&center, &model->center, 0.01f);
+                    radius = model->radius * 0.01f;
+                }
+                lx = Length(&inst->matrix.x.x);
+                ly = Length(&inst->matrix.y.x);
+                lz = Length(&inst->matrix.z.x);
+                scale = *MaxRef(&lx, MaxRef(&ly, &lz));
+                func_0EA938(&inst->center, &inst->matrix, &center);
+                inst->radius = scale * radius;
+                if (inst->flags & 0x40) {
+                    SetSmall(inst, inst->radius < 6.0f);
+                    inst->mover = D_001715C0;
+                } else {
+                    inst->mover = 0;
+                }
+                for (view = 0; view < 1; view++)
+                    inst->depth[view] = 0;
+                inst++;
+                src = (Source *)&src->lights[src->lightCount];
             }
-
-            length_x = Length(&instance->transform.axis[0]);
-            length_y = Length(&instance->transform.axis[1]);
-            length_z = Length(&instance->transform.axis[2]);
-            max_length = length_z < length_y ? length_y : length_z;
-            if (max_length < length_x)
-                max_length = length_x;
-            func_0EA938(&instance->center, &instance->transform, &center);
-            instance->radius = max_length * base_radius;
-            if (instance->flags & 0x40) {
-                if (instance->radius < 6.0f)
-                    instance->flags |= 0x80;
-                instance->effect = D_001715C0;
-            } else {
-                instance->effect = 0;
+            n = inst - first;
+            if (n != 0) {
+                qsort(first, n, sizeof(Instance), func_130FE0);
+                group->tieClass = cls;
+                group->instances = first;
+                group->count = n;
+                func_0294D8(group->packet, info, 0xFFFF);
+                group++;
             }
-            instance->key = 0;
-            ++instance;
-            --remaining;
-            source = (SourceInstance *)((char *)source + sizeof(*source)
-                                      + source->extra_count * 8);
-        }
-        count = instance - start;
-        if (count) {
-            qsort(start, count, sizeof(*start),
-                  (int (*)(const void *, const void *))func_130FE0);
-            out_group->source = group;
-            out_group->first = start;
-            out_group->count = count;
-            func_0294D8(out_group->model, asset, 0xFFFF);
-            ++out_group;
         }
     }
-
-    D_002F3D20.state_1228 = 0;
-    D_002F3D20.instance_count = instance - D_002F3D20.instances;
-    D_002F3D20.group_count = out_group - D_002F3D20.groups;
+    D_002F3D20.unk1228 = 0;
+    D_002F3D20.instanceCount = inst - D_002F3D20.instances;
+    D_002F3D20.groupCount = group - D_002F3D20.groups;
     func_130EA8();
 }

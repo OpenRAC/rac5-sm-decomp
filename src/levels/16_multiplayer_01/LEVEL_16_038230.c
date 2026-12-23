@@ -1,4 +1,20 @@
-/* LEVEL_16:0x038230 -- stores doubled vector components into the record, marks a halfword, then calls a helper. */
+/* RAC5 role
+ * Symbol: func_038230
+ * Name: PushPlayer
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Player
+ * Confidence: medium
+ * Behavior: Pushes a player: stores twice the given vector as his push
+ *   velocity and enters state 63.
+ * Evidence: func_03B1F8 applies the state requested at 0x102.
+ *   LEVEL_16:0x158D60 calls it with a direction built from the axes of an
+ *   object, and then plays a sound. That the vector at 0x1B4 is a velocity is
+ *   taken from the state function at LEVEL_16:0x03E150.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x038230; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_16.REL:0x038230 */
 struct Dst14 {
     char pad0[0x102];
     short h102;
@@ -14,7 +30,14 @@ struct Src14 {
     float z;
 };
 
-void func_03B1F8(struct Dst14 *a0, struct Src14 *a1);
+void func_03B1F8(struct Dst14 *a0);
+
+static __inline__ void vec3_double(float *d, struct Src14 *s)
+{
+    d[0] = s->x + s->x;
+    d[1] = s->y + s->y;
+    d[2] = s->z + s->z;
+}
 
 static __inline__ void vec3_copy(float *d, float *s)
 {
@@ -27,10 +50,8 @@ void func_038230(struct Dst14 *a0, struct Src14 *a1)
 {
     float t[3];
 
-    t[2] = a1->z + a1->z;
-    t[0] = a1->x + a1->x;
-    t[1] = a1->y + a1->y;
+    vec3_double(t, a1);
     vec3_copy(&a0->f1B4, t);
     a0->h102 = 63;
-    func_03B1F8(a0, a1);
+    func_03B1F8(a0);
 }

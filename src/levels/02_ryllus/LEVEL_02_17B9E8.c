@@ -1,4 +1,26 @@
-/* LEVEL_02:0x17B9E8 -- state update of a fade-in prop: waits for its sound slot and a matching scene entry (state 0), then ramps its height with a smooth-step (state 1) and hands over to the steady state. */
+/* RAC5 role
+ * Symbol: func_17B9E8
+ * Name: DartShooterController::update
+ * Kind: recovered
+ * Subsystem: Ryllus / Dart shooter
+ * Confidence: high
+ * Behavior: Per-frame update of the controller that raises the dart shooter.
+ *   In state 0 it waits until the player is inside the trigger volume; when
+ *   the scene was not seen yet it starts state 1 with its own camera,
+ *   otherwise it goes to state 2. In state 1 the clock runs, the object sinks
+ *   from 98 to 91 with a smooth step once the clock has passed 0.2, and at 1.2
+ *   the normal camera returns, the scene is marked as seen and state 2 starts.
+ *   The shooters are updated in states 1 and 2.
+ * Evidence: The class table of the module names this function as the update
+ *   callback of DartShooterController. func_08B060 tests the player position
+ *   against the volume, func_027BF0 and func_027C68 read and set the seen
+ *   flag, func_001088 installs a camera callback and func_17BC70 selects the
+ *   next shooter. The clock advances by 0.01 per frame. What func_08E718
+ *   selects is not established.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x17B9E8; one complete USA placement
+ */
+
+/* LEVEL_02.REL:0x17B9E8 */
 typedef struct Cfg {
     char pad_00[0x14];
     int w14;
@@ -20,9 +42,9 @@ extern int func_01ACB0(void);
 struct TriggerVolume;
 extern int func_08B060(const struct TriggerVolume *volume, const float *point);
 extern void func_08E718(int a);
-extern void func_001088(int a, void (*cb)(void), Obj *o);
-extern void func_001370(void);
-extern void func_003008(void);
+extern void func_001088(int a, void *cb, Obj *o);
+extern void *func_001370(float *horizontal, float *vertical, int slot, Obj *o);
+extern void *func_003008(float *horizontal, float *vertical, int slot, int player);
 extern void func_17BC70(Obj *o);
 
 static __inline__ void WaitState(Obj *o, Cfg *cfg)

@@ -1,4 +1,26 @@
-/* LEVEL_09:0x069D68 -- placement copy of LEVEL_22_062480.c: placement copy of LEVEL_01_06D168.c: sweeps a record point along a segment from a start point, moves the record to the hit and fires the next queued effect. */
+/* RAC5 role
+ * Symbol: func_069D68
+ * Name: ClipTrailSegment
+ * Kind: descriptive
+ * Subsystem: Effects / Trails
+ * Confidence: medium
+ * Behavior: Tests one segment of a trail against the world. The start is the
+ *   previous node, or the home point for the first segment. When the segment
+ *   hits something, it keeps the object that was hit and the node that was cut
+ *   and moves the node to the hit point. At every third hit it starts the next
+ *   of up to eight impact effects, with a speed of a tenth of the node speed
+ *   plus 0.08 but not above 0.2, and leaves a surface particle. Returns 1 for
+ *   a hit, else 0.
+ * Evidence: func_020648 casts the segment and returns the point and the
+ *   normal, func_1A5770 starts an effect object along a direction and
+ *   func_0E3FE0 emits a surface particle. LEVEL_01:0x6CEE8 walks over the
+ *   nodes of the trail and calls this function. The names of the fields are
+ *   inferred.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x069D68; 10 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_09.REL:0x069D68 */
 typedef struct {
     float x;
     float y;
@@ -43,7 +65,7 @@ typedef struct Obj {
 
 extern float sqrtf(float x);
 extern int func_020648(Seg *s, float *t, Hit *h);
-extern void func_1A5770(void);
+extern void func_1A5770(int, Rec *, Hit *, int, float, float, float, float);
 extern void func_0E3FE0(Rec *r, Hit *h, void *p);
 extern char D_001F8C90[];
 
@@ -112,7 +134,7 @@ int func_069D68(Obj *o, unsigned char a, unsigned char b, unsigned char flag)
                 lo = len * 0.10000000149011612f + 0.08000000566244125f;
                 hi = 0.20000001788139343f;
                 pick = Min(&lo, &hi);
-                ((void (*)(int, Rec *, Hit *, int, float, float, float, float))func_1A5770)(*(int *)(fx + (o->b_209 << 2)), r, &h, 0, r->s_20, *pick, 0.3490658700466156f, 0.4363323152065277f);
+                func_1A5770(*(int *)(fx + (o->b_209 << 2)), r, &h, 0, r->s_20, *pick, 0.3490658700466156f, 0.4363323152065277f);
                 o->b_209 = o->b_209 + 1;
             }
             o->b_208 = 3;

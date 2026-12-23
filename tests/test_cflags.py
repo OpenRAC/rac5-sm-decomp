@@ -25,6 +25,7 @@ ROUTE_R_DLI = "src/boot/__pack_d.c"
 ROUTE_R_FLOAT = "src/boot/sceKernelGetSystemTimeLow__Fv.c"
 SECOND = "prodg2953"
 CXX = "prodg2953cxx"
+RUNTIME_CXX = "sdk991111cxx"
 SONY = "sdk991111"
 DIVPAD = "sdk-divpad"
 SYNC = "sdk991111sync"
@@ -32,6 +33,8 @@ SQ = "sdk991111sq"
 LEVEL_DIVPAD = "gnu-ee-trial-divpad"
 SDK_AS = "ee-sdk"
 PS2_AS = "ps2eeas"
+PS2_AS_301 = "ps2eeas301"
+SWAP_AS = "ee-delay-swap"
 LOOP_AS = "r5900-loop6"
 SPAN5_AS = "span5"
 SPAN5B_AS = "span5b"
@@ -65,7 +68,7 @@ class CFlagsTests(unittest.TestCase):
                          (cflags.DEFAULT_COMPILER, "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-affine-preheader", "gnu-ee-trial-arg-clear", "gnu-ee-trial-branch-immediates", "gnu-ee-trial-byte-branch-frame", "gnu-ee-trial-call-field-base", "gnu-ee-trial-call-range-order", "gnu-ee-trial-callback-load", "gnu-ee-trial-callback-result", "gnu-ee-trial-callback-state-order", "gnu-ee-trial-counter-order", "gnu-ee-trial-debug-break",
                           LEVEL_DIVPAD, "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
                           "gnu-ee-trial-entry-address", "gnu-ee-trial-epilogue-store", "gnu-ee-trial-fallthrough-latch", "gnu-ee-trial-fp-join-store", "gnu-ee-trial-fp-mul-order", "gnu-ee-trial-fp-store-base", "gnu-ee-trial-indexed-bound", "gnu-ee-trial-indexed-call-result", "gnu-ee-trial-indirect-target-first", "gnu-ee-trial-latch-increment", "gnu-ee-trial-leaf-multiply-shift", "gnu-ee-trial-leaf-return-split", "gnu-ee-trial-loop-cursor-first", "gnu-ee-trial-mixed-arg-clear", "gnu-ee-trial-mode-mask-update", "gnu-ee-trial-move-order", "gnu-ee-trial-p2align", "gnu-ee-trial-predicate-return", "gnu-ee-trial-returned-slot-address", "gnu-ee-trial-saved-register-order", "gnu-ee-trial-scaled-load-address", "gnu-ee-trial-scaled-table-base", "gnu-ee-trial-shared-mask-call-join", "gnu-ee-trial-stack-slots", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-static-arg-save-order", "gnu-ee-trial-static-call-status", "gnu-ee-trial-static-float-store", "gnu-ee-trial-stride-cse", "gnu-ee-trial-stride-split", "gnu-ee-trial-unsigned-cap-prologue", "gnu-ee-trial-vector-field-order",
-                          SECOND, CXX, DIVPAD, SONY, "sdk991111loopconstants", SQ, "sdk991111sumstore", SYNC))
+                          SECOND, CXX, DIVPAD, SONY, RUNTIME_CXX, "sdk991111loopconstants", SQ, "sdk991111sumstore", SYNC))
         self.assertTrue(cflags.Entry(SECOND, ("-O2",)).compiler != cflags.DEFAULT_COMPILER)
         self.assertTrue(cflags.DEFAULT_ENTRY.pinned)
 
@@ -165,7 +168,7 @@ class CFlagsTests(unittest.TestCase):
                         cflags.load(file)
 
     def test_language_of_the_source_and_the_compiler_agree(self) -> None:
-        self.assertEqual(cflags.cxx_compilers(), {CXX})
+        self.assertEqual(cflags.cxx_compilers(), {CXX, RUNTIME_CXX})
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "nonmatching/boot").mkdir(parents=True)
@@ -390,7 +393,7 @@ class CFlagsTests(unittest.TestCase):
                 int(pinned["tools"]["assembler_sha256"], 16)
                 self.assertGreater(len(pinned["provenance"]), 80)
         self.assertEqual(cflags.pinned_assemblers(),
-                         (cflags.DEFAULT_ASSEMBLER, SDK_AS, PS2_AS, LOOP_AS, SPAN5_AS, SPAN5B_AS))
+                         (cflags.DEFAULT_ASSEMBLER, SWAP_AS, SDK_AS, PS2_AS, PS2_AS_301, LOOP_AS, SPAN5_AS, SPAN5B_AS))
         # Ps2EeAs is one binary with one identity: the pin an entry selects must
         # be the same file the boot assembly base and the campaign linker pin.
         self.assertEqual(profile["extra_assemblers"][PS2_AS]["tools"]["assembler_sha256"],
@@ -398,7 +401,9 @@ class CFlagsTests(unittest.TestCase):
         # The SDK `as` pools a `li.s` float in a GP-relative lit4 section unless
         # it is run with -G0, and that section does not link in this campaign.
         self.assertEqual(profile["extra_assemblers"][SDK_AS]["flags"]["as"], ["-G0"])
+        self.assertEqual(profile["extra_assemblers"][SWAP_AS]["flags"]["as"], ["-G0"])
         self.assertEqual(profile["extra_assemblers"][PS2_AS]["flags"]["as"], [])
+        self.assertEqual(profile["extra_assemblers"][PS2_AS_301]["flags"]["as"], [])
         # The span-5 assembler is the GNU EE as rebuilt with the retail R5900
         # short-loop padding pass; like the SDK as it needs -G0 so a float
         # immediate is inlined instead of pooled in a lit4 section.
@@ -407,11 +412,32 @@ class CFlagsTests(unittest.TestCase):
         self.assertTrue(cflags.DEFAULT_ENTRY.assembler_pinned)
         self.assertFalse(cflags.Entry(cflags.DEFAULT_COMPILER, (), SDK_AS).assembler_pinned)
 
+    def test_a_limited_assembler_serves_only_its_listed_sources(self) -> None:
+        limited = cflags.limited_assemblers()
+        self.assertEqual(limited, {PS2_AS_301: (
+            "src/boot/BinkOpen.c", "src/boot/RAD_IOPStartUp.c", "src/boot/func_01EAE198.c")})
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "src/boot").mkdir(parents=True)
+            names = ("src/boot/BinkOpen.c", "src/boot/other.c")
+            for name in names:
+                (root / name).write_text("int f;\n")
+            file = root / "cflags.txt"
+            with patch.object(cflags, "ROOT", root), \
+                 patch.object(cflags, "campaign_sources", return_value=frozenset(names)):
+                file.write_text(f"{names[0]}  {SECOND} as={PS2_AS_301} -O2 -G0\n")
+                self.assertEqual(cflags.load(file)[names[0]].assembler, PS2_AS_301)
+                file.write_text(f"{names[1]}  {SECOND} as={PS2_AS} -O2 -G0\n")
+                self.assertEqual(cflags.load(file)[names[1]].assembler, PS2_AS)
+                file.write_text(f"{names[1]}  {SECOND} as={PS2_AS_301} -O2 -G0\n")
+                with self.assertRaisesRegex(ValueError, "pinned only for src/boot/BinkOpen.c"):
+                    cflags.load(file)
+
     def test_an_unpinned_or_unprovided_assembler_is_rejected(self) -> None:
         profile = json.loads(cflags.PROFILE.read_text(encoding="utf-8"))
         with self.assertRaisesRegex(ValueError, "pins no assembler"):
             compile_boot_trial.check_extra_assembler(profile, "not-pinned", Path("/nope"))
-        for selector in (SDK_AS, PS2_AS):
+        for selector in (SDK_AS, PS2_AS, PS2_AS_301):
             with self.subTest(selector=selector), \
                  self.assertRaisesRegex(ValueError, f"--as-bin {selector}="):
                 compile_boot_trial.check_extra_assembler(profile, selector, None)

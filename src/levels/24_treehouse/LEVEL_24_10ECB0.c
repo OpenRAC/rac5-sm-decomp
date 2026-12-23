@@ -1,9 +1,24 @@
-/* LEVEL_24:0x10ECB0 -- clamps the sample into the [low, high] window once the
-   lookup accepts the request. */
+/* RAC5 role
+ * Symbol: func_10ECB0
+ * Name: ParseConfigFloat
+ * Kind: descriptive
+ * Subsystem: Config / Parser
+ * Confidence: high
+ * Behavior: Reads a decimal number from a text, stores it and limits it to
+ *   the given range. Returns 1, or 0 when the text does not hold a number. The
+ *   context argument is not read.
+ * Evidence: The format D_001E84A0 is "%f". FRONTEND:0x01D5A0, which fills
+ *   one configuration entry, calls it for entries of type 2 and for each
+ *   element of type 8 and gives every converter its context as an argument.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x10ECB0; 21 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_24.REL:0x10ECB0 */
 extern char D_001E84A0[];
 extern int sscanf(const char *, const char *, ...);
 
-int func_10ECB0(void *a0, float *a1, float f12, float f13)
+int func_10ECB0(void *a0, float *a1, int context, float f12, float f13)
 {
     if (sscanf(a0, D_001E84A0, a1) != 1) {
         return 0;

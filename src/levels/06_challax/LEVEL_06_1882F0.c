@@ -1,4 +1,22 @@
-/* LEVEL_06:0x1882F0 -- snaps an effect object onto its parent's position, plays the one-shot burst on first use and registers its follow-up. */
+/* RAC5 role
+ * Symbol: func_1882F0
+ * Name: MedicBotShield::update
+ * Kind: recovered
+ * Subsystem: Challax / Medic bot shield
+ * Confidence: high
+ * Behavior: Per-frame update of the shield of a medic robot. It sets flag
+ *   0x20 of the shield, puts it at the place of its robot with the stored
+ *   height, plays the start sound once, advances the texture offsets and the
+ *   turn of its layers and queues it for drawing.
+ * Evidence: The class table of the module names this function as the update
+ *   callback of MedicBotShield. func_07A5B0 starts a positional sound,
+ *   func_074978 adds the steps in D_00383A28 to three texture offsets and
+ *   turns a direction, and func_0921E8 appends func_188460, which draws the
+ *   layers of the shield, to the draw list.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x1882F0; one complete USA placement
+ */
+
+/* LEVEL_06.REL:0x1882F0 */
 struct Probe_1882F0 {
     char pad0[0x14];
     float f14;
@@ -37,7 +55,7 @@ static inline void Copy3(float *dst, float *src)
 
 extern struct Probe_1882F0 *D_001F777C;
 extern char D_00383A28[];
-extern void func_188460(void);
+extern void func_188460(void *context, void *object);
 extern void func_07A5B0(void *a0, struct Probe_1882F0 *a1, float *a2, int a3, int t0, int t1, int t2, int t3,
                         float f12, float f13, float f14, float f15);
 extern void func_074978(float *a0, char *a1);

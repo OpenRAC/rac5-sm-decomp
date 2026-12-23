@@ -18,13 +18,15 @@ from collections import defaultdict
 from pathlib import Path
 
 from boot_assembly import ROOT, TEXT_SIZE, TEXT_START, text_words
-from boot_c_campaign import LINKER_SYMBOLS, REPLACEMENTS, terminal_address
+from boot_c_campaign import LINKER_SYMBOLS, REPLACEMENTS, never_returns_kind, terminal_address
 from compare_boot_slice import compare
+from cxx_unwind import retail_unwind
 from elf import inspect_elf, read_global_functions
 from exception_handlers import HANDLERS, dispatch_slot, setter_slot
 from level_called_boundaries import closed_return_body
 
 OUTPUT = ROOT / "config/boot/witness_boundaries.tsv"
+RETURN = 0x03E00008
 
 
 def linked_bodies(linked: Path) -> list[tuple[str, int, int, int]]:
@@ -79,8 +81,10 @@ def render(rows: list[tuple[str, int, int, int, str]]) -> str:
 
 def terminal_kind(word: int) -> str:
     """Describe the observed transfer; a call alone never proves a noreturn callee."""
-    if word == 0x03E00008:
+    if word == RETURN:
         return "jr_ra"
+    if word >> 16 == 0x1000 and word & 0x8000:
+        return "loop"
     opcode = word >> 26
     if opcode == 2:
         return "jump"
@@ -173,8 +177,122 @@ def atrac_callback_entries(words, bounds, edges):
     return registered
 
 
+CALL_PRESERVED = frozenset((*range(16, 24), 28, 29, 30))
+
+
+def ends_before(words, entry: int) -> bool:
+    """Nothing falls into ENTRY: the code before it ends in a return or a direct jump."""
+    index = (entry - TEXT_START) // 4
+    while index and words[index - 1] == 0:
+        index -= 1                              # alignment, or the empty delay slot of the transfer
+    return any(words[at] == 0x03E00008 or words[at] >> 26 == 2 for at in (index - 1, index - 2) if at >= 0)
+
+
+def register_written(word: int) -> int | None:
+    """General register that an instruction writes; None for stores, transfers and floating-point results."""
+    opcode, function = word >> 26, word & 63
+    if opcode == 0x1C or opcode == 0 and function not in (8, 0x0C, 0x0D, 0x0F):
+        return (word >> 11) & 31
+    if opcode in (8, 9, *range(0x0A, 0x10), 0x18, 0x19, 0x1A, 0x1B, 0x1E, *range(0x20, 0x28), 0x37):
+        return (word >> 16) & 31
+    if opcode in (0x10, 0x11, 0x12) and (word >> 21) & 31 in (0, 1, 2):
+        return (word >> 16) & 31                 # moves from a coprocessor
+    return None
+
+
+def upper_halves(words, first: int, last: int) -> dict[int, dict[int, int]]:
+    """Registers that hold the result of one lui, on every path, before each word of FIRST to LAST.
+
+    A call keeps only the registers that the EE ABI preserves. Code that no path from the
+    start of the range reaches begins without known registers.
+    """
+    def execute(state: dict[int, int], word: int) -> dict[int, int]:
+        register = register_written(word)
+        if register is None:
+            return state
+        state = {known: value for known, value in state.items() if known != register}
+        if word >> 26 == 0x0F:
+            state[register] = (word & 0xFFFF) << 16
+        return state
+
+    states: dict[int, dict[int, int]] = {}
+    for seed in range(first, last):
+        pending = [(seed, {})] if seed not in states else []
+        while pending:
+            at, state = pending.pop()
+            if not first <= at < last:
+                continue
+            old = states.get(at)
+            if old is not None:
+                state = {register: value for register, value in old.items() if state.get(register) == value}
+                if state == old:
+                    continue
+            states[at] = state
+            word, opcode = words[at], words[at] >> 26
+            branch = (opcode in (4, 5, 6, 7, 0x14, 0x15, 0x16, 0x17)
+                      or opcode == 1 and (word >> 16) & 31 in (0, 1, 2, 3, 0x10, 0x11, 0x12, 0x13)
+                      or opcode in (0x10, 0x11, 0x12) and (word >> 21) & 31 == 8)
+            call = (opcode == 3 or opcode == 0 and word & 63 == 9
+                    or opcode == 1 and (word >> 16) & 31 in (0x10, 0x11, 0x12, 0x13))
+            if not branch and not call and opcode != 2 and (opcode or word & 63 != 8):
+                pending.append((at + 1, execute(state, word)))
+                continue
+            if at + 1 >= last:
+                continue
+            states[at + 1] = state if at + 1 not in states else {
+                register: value for register, value in states[at + 1].items() if state.get(register) == value}
+            after = execute(execute(state, word), words[at + 1])
+            if call:
+                after = {register: value for register, value in after.items() if register in CALL_PRESERVED}
+            if branch:
+                pending.append((at + 1 + (word & 0x7FFF) - (word & 0x8000), after))
+                if word >> 16 != 0x1000:
+                    likely = 0x14 <= opcode <= 0x17 or opcode in (1, 0x10, 0x11, 0x12) and (word >> 17) & 1
+                    pending.append((at + 2, state if likely and not call else after))
+            elif call:
+                pending.append((at + 2, after))
+            elif opcode == 2:
+                pending.append(((word & 0x03FFFFFF) - ((TEXT_START & 0x0FFFFFFF) >> 2), after))
+    return states
+
+
+def recorded_entries(words, data: list[tuple[int, int]],
+                     intervals: list[tuple[int, int]]) -> dict[int, list[int]]:
+    """Function addresses that the program keeps: in initialized data, or formed by code.
+
+    An aligned word of .data inside .text belongs to a function table, a function pointer
+    or a frame record. In code, addiu completes the address over a register that holds the
+    same lui result on every path. Every entry has to lie behind the end of other code.
+    The sites are the addresses of the data words and of the addiu instructions.
+    """
+    entries: dict[int, list[int]] = defaultdict(list)
+
+    def record(value: int, site: int) -> None:
+        if (value % 8 == 0 and TEXT_START <= value < TEXT_START + 4 * len(words)
+                and ends_before(words, value)):
+            entries[value].append(site)
+
+    for site, value in data:
+        record(value, site)
+    for start, end in intervals:
+        first, last = (start - TEXT_START) // 4, (end - TEXT_START) // 4
+        for at, state in upper_halves(words, first, last).items():
+            word = words[at]
+            if word >> 26 == 9 and (word >> 21) & 31 in state:
+                record(state[(word >> 21) & 31] + (word & 0x7FFF) - (word & 0x8000), TEXT_START + 4 * at)
+    return entries
+
+
+def data_words(image: bytes, section: dict) -> list[tuple[int, int]]:
+    """Aligned words of one initialized data section, with their addresses."""
+    start, count = int(section["virtual_address"], 16), section["size"] // 4
+    return [(start + 4 * at, value) for at, value in enumerate(
+        struct.unpack_from(f"<{count}I", image, section["file_offset"]))]
+
+
 def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels, code, decoder,
-                      *, reviewed_terminal_jump=False, registered=None, replacement=None):
+                      *, reviewed_terminal_jump=False, registered=None, replacement=None,
+                      early_targets=(), switches=None):
     """Corroborate a single zero following an independently referenced unnamed body."""
     entries = (*calls.get(address, ()), *(registered or {}).get(address, ()))
     bound_source = replacement is not None and (
@@ -187,24 +305,250 @@ def unnamed_alignment(name, address, body_end, next_entry, edges, calls, labels,
     if ((name != f"func_{address:08X}" and not bound_source) or address % 8 or next_entry % 8
             or next_entry - body_end != 4
             or not any(not address <= site < next_entry for site in entries)
-            or (reviewed_bytes is None and next_entry not in labels and next_entry not in calls)):
+            or (reviewed_bytes is None and next_entry not in labels and next_entry not in calls
+                and next_entry not in (registered or {}))):
         return False
     if any(not address <= site < body_end for target in range(address + 4, body_end, 4)
            for site in edges.get(target, ())):
         return False
     terminal = struct.unpack_from("<I", code, body_end - 8 - TEXT_START)[0]
     return reviewed_terminal_jump or (terminal == 0x03E00008 and closed_return_body(
-        code, TEXT_START, address, body_end, decoder)["closed"])
+        code, TEXT_START, address, body_end, decoder, early_targets=early_targets, switches=switches)["closed"])
+
+
+def registered_extents(read, table: int) -> dict[int, int]:
+    """Function sizes from the frame records that the program registers for its C++ runtime.
+
+    TABLE is the zero-terminated list that sn_reg_frame passes to the runtime. Each entry
+    points to one CIE and its FDEs; an FDE states the start and the size of one function.
+    READ(address, size) returns retail bytes.
+    """
+    def word(address: int) -> int:
+        return struct.unpack("<I", read(address, 4))[0]
+
+    extents: dict[int, int] = {}
+    while cie := word(table):
+        table += 4
+        length = word(cie)
+        if length not in (16, 24) or word(cie + 4) != 0 or read(cie + 8, 1) != b"\x01":
+            raise ValueError("unsupported frame record layout")
+        record = cie + 4 + length
+        while length := word(record):
+            start, size = word(record + 8), word(record + 12)
+            if (length < 12 or length % 4 or record + 4 - word(record + 4) != cie
+                    or start % 8 or size % 4 or size < 8 or start in extents
+                    or not TEXT_START <= start < start + size <= TEXT_START + TEXT_SIZE):
+                raise ValueError("invalid registered function extent")
+            extents[start] = size
+            record += 4 + length
+    ordered = sorted(extents.items())
+    if not ordered or any(at + size > following for (at, size), (following, _size)
+                          in zip(ordered, ordered[1:])):
+        raise ValueError("missing or overlapping registered function extents")
+    return extents
+
+
+def saved_receivers(code: tuple[int, ...], start: int) -> tuple[int, ...]:
+    """Interior labels that GCC's __builtin_setjmp stores as word 1 of a jump buffer.
+
+    The body forms the address with one lui/addiu pair, stores it at offset 4 of the
+    buffer and $sp at offset 8 of the same buffer.
+    """
+    end = start + 4 * len(code)
+    found = []
+    for at, low in enumerate(code):
+        register = (low >> 16) & 31
+        if low >> 26 != 9 or (low >> 21) & 31 != register or register in (0, 29):
+            continue
+        highs = [word for word in code[max(0, at - 8):at] if word >> 16 == 0x3C00 | register]
+        if len(highs) != 1:
+            continue
+        address = ((highs[0] & 0xFFFF) << 16) + (low & 0x7FFF) - (low & 0x8000)
+        if not start < address < end or address % 4:
+            continue
+        after = code[at + 1:at + 13]
+        if any(word & 0xFC1FFFFF == 0xAC000004 | register << 16
+               and 0xAC1D0008 | word & 0x03E00000 in after for word in after):
+            found.append(address)
+    return tuple(found)
+
+
+def closes_frame(code: tuple[int, ...], at: int) -> bool:
+    """The jump at word AT leaves with $ra reloaded and the stack as the body received it."""
+    opened = [word for word in code if word >> 16 == 0x27BD and word & 0x8000]
+    if len(opened) != 1 or at + 1 >= len(code):
+        return False
+    size = 0x10000 - (opened[0] & 0xFFFF)
+    before = code[max(0, at - 24):at]
+    return (code[at + 1] == 0x27BD0000 | size
+            and any(word >> 16 in (0xDFBF, 0x8FBF) for word in before))
+
+
+def sibling_entry(words, site: int, body: tuple[int, ...], start: int, target: int) -> bool:
+    """Prove a function entry without a name through the tail call that reaches it.
+
+    The jump closes the frame of its body, so it leaves the function. The target opens a
+    frame of its own, and the code before it ends in an unconditional transfer: nothing
+    falls into the target.
+    """
+    index = (target - TEXT_START) // 4
+    if (target % 8 or not 3 <= index < len(words) or not closes_frame(body, (site - start) // 4)
+            or words[index] >> 16 != 0x27BD or not words[index] & 0x8000):
+        return False
+    before = index - 1 if words[index - 1] == 0 else index
+    return any(words[at - 2] == 0x03E00008 or words[at - 2] >> 26 == 2 for at in {before, index})
+
+
+def sibling_entries(words, bodies: list[tuple[str, int, int, int]]) -> dict[int, list[int]]:
+    """Entries that the linked C bodies reach through a tail call (sibling_entry)."""
+    entries = defaultdict(list)
+    for _name, start, size, _bound in bodies:
+        first = (start - TEXT_START) // 4
+        body = tuple(words[first:first + size // 4])
+        for at, word in enumerate(body[:-1]):
+            target = start & 0xF0000000 | (word & 0x03FFFFFF) << 2
+            if (word >> 26 == 2 and not start <= target < start + size
+                    and sibling_entry(words, start + 4 * at, body, start, target)):
+                entries[target].append(start + 4 * at)
+    return entries
+
+
+def keeps_frame(code: tuple[int, ...]) -> bool:
+    """The body opens no frame and calls nothing: $sp and $ra stay as its caller left them."""
+    return not any(register_written(word) in (29, 31) or word >> 26 == 3 or word >> 26 == 0 and word & 63 == 9
+                   or word >> 26 == 1 and (word >> 16) & 31 in (0x10, 0x11, 0x12, 0x13) for word in code)
+
+
+def leaf_entries(words, bodies: list[tuple[str, int, int, int]]) -> dict[int, list[int]]:
+    """Entries that linked C bodies without a frame reach through a jump, which can only leave them."""
+    entries = defaultdict(list)
+    for _name, start, size, _bound in bodies:
+        first = (start - TEXT_START) // 4
+        body = tuple(words[first:first + size // 4])
+        for at, word in enumerate(body[:-1]):
+            target = start & 0xF0000000 | (word & 0x03FFFFFF) << 2
+            if (word >> 26 == 2 and not start <= target < start + size and target % 8 == 0
+                    and keeps_frame(body) and ends_before(words, target)):
+                entries[target].append(start + 4 * at)
+    return entries
+
+
+def written_register(word: int) -> int | None:
+    """General register that an instruction without control transfer writes."""
+    opcode = word >> 26
+    if opcode in (0x1F, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x31, 0x39, 0x3E, 0x3F):
+        return None                              # stores, and loads of a floating-point register
+    return (word >> 11) & 31 if opcode in (0, 0x1C) else (word >> 16) & 31
+
+
+def values_at_call(words, index: int, edges) -> tuple[dict[int, int], dict[int, int | None], int | None]:
+    """Constants in registers and stack words at the call at INDEX, and the stack record in $a0.
+
+    Follows only the straight line before the call, which nothing else enters, and the
+    delay slot. A value is known when one lui, or lui and addiu, forms it there.
+    """
+    def transfers(word: int) -> bool:
+        return (word >> 26 in (1, 2, 3, 4, 5, 6, 7, 20, 21, 22, 23)
+                or word >> 26 == 0 and word & 63 in (8, 9))
+
+    first = index
+    while (first and index - first < 40 and not edges.get(TEXT_START + 4 * first)
+           and not transfers(words[first - 1])):
+        first -= 1
+    first += bool(first and transfers(words[first - 1]))     # its delay slot
+    values: dict[int, int] = {}
+    slots: dict[int, int | None] = {}
+    record = None
+    if edges.get(TEXT_START + 4 * index + 4):
+        return values, slots, record
+    for item in (*words[first:index], words[index + 1]):
+        source, target, low = (item >> 21) & 31, (item >> 16) & 31, (item & 0x7FFF) - (item & 0x8000)
+        if item >> 26 == 0x2B and source == 29:
+            slots[low] = values.get(target)
+        register = written_register(item)
+        if register == 29:                       # another frame: earlier stack words do not count
+            slots, record = {}, None
+            continue
+        value = ((item & 0xFFFF) << 16 if item >> 26 == 0x0F else
+                 values[source] + low if item >> 26 == 9 and source in values else None)
+        if register is not None:
+            values.pop(register, None)
+            if value is not None:
+                values[register] = value & 0xFFFFFFFF
+        if register == 4:
+            record = 0 if item == 0x03A0202D else low if item >> 16 == 0x27A4 else None
+    return values, slots, record
+
+
+def registered_callbacks(words, bounds: dict[str, tuple[int, int]], edges) -> dict[int, list[int]]:
+    """Functions that a call hands to CreateThread or sceSifCallRpc.
+
+    The EE kernel starts a thread at word 1 of the parameter record in $a0. The remote
+    call library runs the function in its eighth argument, $t3, when the call has ended.
+    """
+    entries = defaultdict(list)
+    calls = {3 << 26 | (bounds[name][0] >> 2) & 0x03FFFFFF: name
+             for name in ("CreateThread", "sceSifCallRpc") if name in bounds}
+    for index, word in enumerate(words[:-1]):
+        if word not in calls:
+            continue
+        values, slots, record = values_at_call(words, index, edges)
+        entry = (values.get(11) if calls[word] == "sceSifCallRpc" else
+                 slots.get(record + 4) if record is not None else None)
+        if entry is not None and entry % 8 == 0 and TEXT_START <= entry < TEXT_START + 4 * len(words):
+            entries[entry].append(TEXT_START + 4 * index)
+    return entries
+
+
+def switch_targets(code: tuple[int, ...], start: int, read, pool: int | None) -> dict[int, tuple[int, ...]]:
+    """Case targets of each dispatch whose table lies in the constant pool of the body.
+
+    The pool of the object equals retail (prelink_pool_body). The dispatch compares the
+    index with the number of cases, scales it, adds the table and jumps to the loaded word.
+    """
+    found = {}
+    for at, jump in enumerate(code):
+        if pool is None or jump & 0xFC1FFFFF != 8 or jump == 0x03E00008 or at < 7:
+            continue
+        before = code[max(0, at - 12):at]
+        load = before[-1]
+        address = (load >> 21) & 31
+        if load >> 26 != 0x23 or (load >> 16) & 31 != (jump >> 21) & 31:
+            continue
+        added = [word for word in before if word & 0xFC00FFFF == address << 11 | 0x21][-1:]     # the last sum is the address
+        compared = [word for word in before if word >> 26 == 0x0B]
+        if len(added) != 1 or len(compared) != 1:
+            continue
+        parts = {(added[0] >> 21) & 31, (added[0] >> 16) & 31}
+        index, count = (compared[0] >> 21) & 31, compared[0] & 0xFFFF
+        flag = (compared[0] >> 16) & 31
+        scaled = [(word >> 11) & 31 for word in before
+                  if word & 0xFFE007FF == 0x80 and (word >> 16) & 31 == index]
+        bounded = any(word >> 16 in (0x1000 | flag << 5, 0x5000 | flag << 5) for word in before)
+        highs = [word for word in before if word >> 21 == 0x1E0 and (word >> 16) & 31 in parts]
+        lows = [word for word in before if word >> 26 == 9 and (word >> 16) & 31 in parts
+                and (word >> 21) & 31 == (word >> 16) & 31]
+        if len(scaled) != 1 or scaled[0] not in parts or not bounded or len(highs) != 1 or len(lows) > 1:
+            continue
+        table = ((highs[0] & 0xFFFF) << 16) + sum((word & 0x7FFF) - (word & 0x8000) for word in (*lows, load))
+        targets = struct.unpack(f"<{count}I", read(table, 4 * count)) if table >= pool and count else ()
+        if targets and all(start <= target < start + 4 * len(code) and target % 4 == 0 for target in targets):
+            found[start + 4 * at] = targets
+    return found
 
 
 def verify_terminal_calls(code: bytes, bounds: dict[str, tuple[int, int]],
-                          forwards: dict[int, int], targets: set[int]) -> None:
-    """Establish nonreturn through direct links to the EE kernel Exit service."""
+                          forwards: dict[int, int], targets: set[int],
+                          never_returning: frozenset[int] = frozenset()) -> None:
+    """Establish nonreturn through direct links to the EE kernel Exit service.
+
+    NEVER_RETURNING holds bodies whose complete flow has no return.
+    """
     start, end = bounds.get("_Exit", (0, 0))
     if (not TEXT_START <= start <= end - 8 <= TEXT_START + len(code) - 8
             or struct.unpack_from("<2I", code, start - TEXT_START) != (0x24030004, 0x0000000C)):
         raise ValueError("boot Exit syscall entry differs from the documented EE ABI")
-    nonreturn = {start}
+    nonreturn = {start, *never_returning}
     while True:
         next_set = nonreturn | {site for site, target in forwards.items() if target in nonreturn}
         if next_set == nonreturn:
@@ -255,33 +599,104 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     label_starts = {start for start, _end in bounds.values()}
     registered = qsort_callback_entries(words, bounds.get("qsort", (None,))[0], edges)
     registered.update(atrac_callback_entries(words, bounds, edges))
+    kept = recorded_entries(words, data_words(reference_image, next(
+        section for section in reference["sections"] if section["name"] == ".data")), sorted(set(bounds.values())))
+    for entry, sites in kept.items():
+        registered[entry] = [*registered.get(entry, ()), *sites]
     code = struct.pack(f"<{len(words)}I", *words)
     replacements = {item.name: item for item in REPLACEMENTS}
     reviewed = {name: item for name, item in replacements.items()
-                if item.terminal_jump or item.terminal_call or item.terminal_handler}
+                if item.terminal_jump or item.terminal_call or item.terminal_handler
+                or item.never_returns or item.early_jumps or item.unwind}
+    bodies = linked_bodies(linked)
+    siblings = sibling_entries(words, bodies)
+    for entry, sites in leaf_entries(words, bodies).items():
+        siblings[entry] = [*siblings.get(entry, ()), *sites]
+    for found in (siblings, registered_callbacks(words, bounds, edges)):
+        for entry, sites in found.items():
+            registered[entry] = [*registered.get(entry, ()), *sites]
     data = next(section for section in reference["sections"] if section["name"] == ".data")
     data_start = int(data["virtual_address"], 16)
     assignments = dict(line.rstrip(";").split(" = ") for line in LINKER_SYMBOLS)
     functions = read_global_functions(linked) if reviewed else {}
     no_return_targets: set[int] = set()
+    never_returning: set[int] = set()
     forwards: dict[int, int] = {}
+
+    sections = [section for section in reference["sections"]
+                if section["name"] in (".data", ".rodata", ".gcc_except_table")]
+
+    def retail(address, size):
+        for section in sections:
+            at = address - int(section["virtual_address"], 16)
+            if 0 <= at <= section["size"] - size:
+                return reference_image[section["file_offset"] + at:section["file_offset"] + at + size]
+        raise ValueError(f"no retail data at 0x{address:08X}")
+    frame_table = int(assignments["module_frame_table"], 16)
+    extents = registered_extents(retail, frame_table)
     def decoder(word, pc):
         return rabbitizer.Instruction(word, pc, rabbitizer.InstrCategory.R5900)
 
     rows: list[tuple[str, int, int, int, str]] = []
-    for name, address, size, next_label in linked_bodies(linked):
+    for name, address, size, next_label in bodies:
         body_end = address + size
         if size < 8 or size % 4 or not address < body_end <= next_label:
             raise ValueError(f"invalid witness body extent: {name}")
+        if extents.get(address, size) != size:
+            raise ValueError(f"body extent differs from its registered frame record: {name}")
         owner = reviewed.get(name)
         if owner is not None:
             if (address != owner.start or next_label != owner.end
-                    or (name not in bounds and not any(
+                    or (name not in bounds and address not in registered and not any(
                         not address <= site < next_label for site in calls.get(address, ())))
                     or any(not address <= site < body_end
                            for at in range(address + 4, body_end, 4) for site in edges.get(at, ()))):
                 raise ValueError(f"unsupported reviewed terminal transfer boundary: {name}")
-            if owner.terminal_handler is not None:
+            # Without a single last transfer that is a return or a named jump, something
+            # else has to prove the end: the frame record of the body, or the next
+            # function, named or called from outside this body.
+            if ((owner.never_returns or owner.early_jumps and owner.terminal_jump) and address not in extents
+                    and next_label not in label_starts and not any(
+                        not address <= site < next_label for site in calls.get(next_label, ()))):
+                raise ValueError(f"no independent evidence for the end of {name}")
+            body = struct.unpack_from(f"<{size // 4}I", code, address - TEXT_START)
+            receivers = saved_receivers(body, address)
+            if owner.unwind:
+                # The runtime enters the landing pads that the retail exception table lists.
+                receivers += tuple(sorted({address + pad for _start, _end, pad in
+                                           retail_unwind(retail, frame_table, address).pads}))
+            switches = switch_targets(body, address, retail, owner.pool)
+            if owner.never_returns is not None:
+                flow = closed_return_body(
+                    code, TEXT_START, address, body_end, decoder, entries=receivers, switches=switches,
+                    terminal={"loop": "loop", "longjmp": "register"}[owner.never_returns])
+                if (never_returns_kind(body) != owner.never_returns or not flow["closed"]
+                        or flow["reachable_words"] + flow["alignment_words"] != size // 4):
+                    raise ValueError(f"unsupported flow of a body that never returns: {name}")
+                never_returning.add(address)
+            elif owner.unwind and owner.terminal_call is None:
+                flow = closed_return_body(code, TEXT_START, address, body_end, decoder, entries=receivers,
+                                          switches=switches)
+                if not flow["closed"] or flow["reachable_words"] + flow["alignment_words"] != size // 4:
+                    raise ValueError(f"unsupported flow of a C++ body: {name}")
+            elif owner.early_jumps and owner.terminal_jump is None:
+                jumps = [at for at, word in enumerate(body) if word >> 26 == 2]
+                goals = tuple(terminal_address(owner, item) for item in owner.early_jumps)
+                if len(jumps) != len(goals):
+                    raise ValueError(f"unreviewed jump in {name}")
+                for at, leaves_to, goal in zip(jumps, owner.early_jumps, goals):
+                    if (goal != bounds.get(leaves_to, (None,))[0]
+                            and goal != functions.get(leaves_to, (None,))[0]
+                            and address + 4 * at not in siblings.get(goal, ())):
+                        raise ValueError(f"early jump target has no independent entry: {name}")
+                    if (not (closes_frame(body, at) or keeps_frame(body))
+                            or (body[at] & 0x03FFFFFF) << 2 != goal & 0x0FFFFFFF):
+                        raise ValueError(f"early jump does not leave the function: {name}")
+                flow = closed_return_body(code, TEXT_START, address, body_end, decoder,
+                                          early_targets=goals, entries=receivers, switches=switches)
+                if not flow["closed"] or flow["reachable_words"] + flow["alignment_words"] != size // 4:
+                    raise ValueError(f"unsupported flow with reviewed early jumps: {name}")
+            elif owner.terminal_handler is not None:
                 contract = HANDLERS[name]
                 slot = int(assignments[contract.slot], 16)
                 setter, setter_end = bounds[contract.setter]
@@ -299,14 +714,26 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
             else:
                 target_name = owner.terminal_call or owner.terminal_jump
                 target = terminal_address(owner, target_name)
-                if (target != bounds.get(target_name, (None,))[0]
-                        and target != functions.get(target_name, (None,))[0]):
-                    raise ValueError(f"terminal transfer target has no independent entry: {name}")
+                jumps = {index: word for index, word in enumerate(body) if word >> 26 == 2}
+                if owner.terminal_jump is not None and len(jumps) != len(owner.early_jumps) + 1:
+                    raise ValueError(f"unreviewed jump in {name}")
+                for at, leaves_to in [*zip(sorted(jumps), owner.early_jumps), (size // 4 - 2, target_name)]:
+                    goal = terminal_address(owner, leaves_to)
+                    if (goal != bounds.get(leaves_to, (None,))[0]
+                            and goal != functions.get(leaves_to, (None,))[0]
+                            and address + 4 * at not in siblings.get(goal, ())):
+                        raise ValueError(f"terminal transfer target has no independent entry: {name}")
+                    if at < size // 4 - 2 and (not closes_frame(body, at)
+                                               or (jumps[at] & 0x03FFFFFF) << 2 != goal & 0x0FFFFFFF):
+                        raise ValueError(f"early jump does not leave the function: {name}")
                 flow = closed_return_body(code, TEXT_START, address, body_end, decoder,
-                                          terminal_target=target, terminal_call=owner.terminal_call is not None)
-                if not flow["closed"] or flow["reachable_words"] != size // 4:
+                                          terminal_target=target, terminal_call=owner.terminal_call is not None,
+                                          early_targets=tuple(terminal_address(owner, item)
+                                                              for item in owner.early_jumps),
+                                          entries=receivers, switches=switches)
+                if not flow["closed"] or flow["reachable_words"] + flow["alignment_words"] != size // 4:
                     raise ValueError(f"unsupported reviewed terminal transfer flow: {name}")
-                if not flow.get("return"):
+                if not flow.get("return") and not owner.early_jumps:
                     forwards[address] = target
                 if owner.terminal_call is not None:
                     no_return_targets.add(target)
@@ -321,7 +748,11 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
                 or (replacement is not None and replacement.reviewed_return_bytes is not None)) and not unnamed_alignment(
                 name, address, body_end, next_label, edges, calls, label_starts, code, decoder,
                 reviewed_terminal_jump=owner is not None and owner.terminal_jump is not None,
-                registered=registered, replacement=replacement):
+                registered=registered, replacement=replacement,
+                early_targets=tuple(terminal_address(replacement, item) for item in replacement.early_jumps)
+                if replacement is not None else (),
+                switches=switch_targets(struct.unpack_from(f"<{size // 4}I", code, address - TEXT_START), address,
+                                        retail, replacement.pool) if replacement is not None else None):
             raise ValueError(f"unnamed body lacks a supported complete span: {name}")
         terminal = words[(body_end - 8 - TEXT_START) // 4]
         # These are compiled extents, not independently proven retail function
@@ -336,7 +767,7 @@ def verify(boot: Path, linked: Path) -> list[tuple[str, int, int, int, str]]:
     if set(reviewed) - {name for name, *_rest in rows}:
         raise ValueError("reviewed terminal owner missing from linked function catalogue")
     if no_return_targets:
-        verify_terminal_calls(code, bounds, forwards, no_return_targets)
+        verify_terminal_calls(code, bounds, forwards, no_return_targets, frozenset(never_returning))
     return rows
 
 

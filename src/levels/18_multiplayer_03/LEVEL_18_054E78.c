@@ -1,5 +1,21 @@
-extern void func_0563D8(void);
+/* RAC5 role
+ * Symbol: func_054E78
+ * Name: LeaveMovementMode
+ * Kind: descriptive
+ * Subsystem: Player / Movement mode
+ * Confidence: medium
+ * Behavior: Leaves one movement mode of the player: it only stops the
+ *   looping sound of that mode.
+ * Evidence: func_0563D8 stops the sound whose handle is in the request
+ *   record of the mode. LEVEL_01:0x03BE58 calls the function with the player
+ *   when state 0x21 is switched off.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x054E78; 20 complete USA placements
+ *   share this behavior
+ */
 
-void func_054E78(void) {
-    func_0563D8();
+/* LEVEL_18.REL:0x054E78 */
+extern void func_0563D8(void *player);
+
+void func_054E78(void *player) {
+    func_0563D8(player);
 }

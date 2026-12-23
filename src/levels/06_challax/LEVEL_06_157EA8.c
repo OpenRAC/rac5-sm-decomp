@@ -1,0 +1,332 @@
+/* RAC5 role
+ * Symbol: func_157EA8
+ * Name: CreateElectricExplosion
+ * Kind: descriptive
+ * Subsystem: Effects / Electric explosion
+ * Confidence: high
+ * Behavior: Creates the object of an electric explosion at a point, stores
+ *   the given index in its state and builds its rays. It then emits a flash
+ *   with a glow, two puffs of smoke with a glow each and one large soft sprite
+ *   between the explosion and the camera, all with a random rotation, and a
+ *   cone of 20 streaks towards the camera. It returns the object, or 0 when
+ *   the class record is missing or no object could be created.
+ * Evidence: The class record with key 0x1A4357EB is looked up in D_001F5990
+ *   and passed to func_076150; func_157840 builds the rays, func_090338
+ *   allocates the sprites and func_0F6228 the streaks. The same function in
+ *   OpenRAC/rac-sac-decomp is named electricXplo_Create. The first parameter
+ *   is passed by the caller but not read.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x157EA8; 16 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_06.REL:0x157EA8 */
+typedef struct {
+    float x;
+    float y;
+    float z;
+} VEC3;
+
+typedef struct {
+    float x;
+    float y;
+    float z;
+    float w;
+} VEC4;
+
+typedef struct {
+    VEC4 row[4];
+} MATRIX4;
+
+typedef struct {
+    char pad_00[0x24];
+    unsigned int key;           /* 0x24 */
+    char pad_28[0x44 - 0x28];
+} ClassRecord;                  /* 0x44 */
+
+typedef struct {
+    char pad_00[0x34];
+    ClassRecord *records;       /* 0x34 */
+    unsigned int count;         /* 0x38 */
+} ClassTable;
+
+typedef struct {
+    char pad_00[0x140];
+    int index;                  /* 0x140 */
+} ExplosionVars;
+
+typedef struct {
+    char pad_00[0x30];
+    VEC4 pos;                   /* 0x30 */
+    char pad_40[0x18];
+    ExplosionVars *params;      /* 0x58 */
+} Moby;
+
+typedef struct {
+    VEC3 pos;                   /* 0x00 */
+    VEC3 vel;                   /* 0x0C */
+    float size;                 /* 0x18 */
+    float unk_1C;               /* 0x1C */
+    float life;                 /* 0x20 */
+    float fadeTime;             /* 0x24 */
+    float fadeRate;             /* 0x28 */
+    float cosA;                 /* 0x2C */
+    float sinA;                 /* 0x30 */
+    float sinStep;              /* 0x34 */
+    float cosStep;              /* 0x38 */
+    float growth;               /* 0x3C */
+    unsigned int color;         /* 0x40 */
+    float unk_44;               /* 0x44 */
+    float unk_48;               /* 0x48 */
+    int unk_4C;                 /* 0x4C */
+} SpriteParticle;
+
+typedef struct STREAK_Config STREAK_Config;
+
+typedef struct {
+    VEC3 center;                    /* 0x00 */
+    float radius0;                  /* 0x0C */
+    float radius1;                  /* 0x10 */
+    VEC3 axis;                      /* 0x14 */
+    float minCosine;                /* 0x20 */
+    const STREAK_Config *config;    /* 0x24 */
+} STREAK_ConeEmitter;
+
+extern ClassTable *D_001F5990;
+extern MATRIX4 D_00206C40;
+extern VEC3 D_00206CF8;
+extern int D_001F6224;
+extern int D_001F6228;
+extern int D_001F622C;
+extern int D_001F6230;
+extern int D_001F6234;
+extern int D_001F6238;
+extern const STREAK_Config D_0020E4D8;
+
+extern int rand(void);
+extern float cosf(float x);
+extern float sqrtf(float x);
+extern MATRIX4 *func_0011D8(void);
+extern void func_001000(int index);
+extern Moby *func_076150(ClassRecord *record, unsigned int key, MATRIX4 *matrix, int flags);
+extern void *func_090338(int *count, int system, int wanted);
+extern void func_157840(Moby *moby);
+extern void func_0F6228(int system, STREAK_ConeEmitter *emitter, int wanted, float age, float step);
+
+static __inline__ ClassRecord *FindClass(ClassTable *table, unsigned int key)
+{
+    unsigned int i;
+
+    for (i = 0; i < table->count; i++) {
+        if (table->records[i].key == key)
+            return &table->records[i];
+    }
+    return 0;
+}
+
+static __inline__ Moby *Spawn(unsigned int key, MATRIX4 *matrix)
+{
+    ClassRecord *record = FindClass(D_001F5990, key);
+
+    if (record == 0)
+        return 0;
+    return func_076150(record, 0, matrix, 0xFF);
+}
+
+static __inline__ MATRIX4 *CamBasis(void)
+{
+    if (func_0011D8() != 0)
+        return func_0011D8();
+    return &D_00206C40;
+}
+
+static __inline__ void Copy3(VEC3 *out, const VEC3 *a)
+{
+    out->x = a->x;
+    out->y = a->y;
+    out->z = a->z;
+}
+
+static __inline__ void Add3(VEC4 *out, const VEC4 *a, const VEC4 *b)
+{
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static __inline__ void Sub3(VEC4 *out, const VEC4 *a, const VEC4 *b)
+{
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static __inline__ void Scale3(VEC4 *out, const VEC4 *a, float k)
+{
+    out->x = a->x * k;
+    out->y = a->y * k;
+    out->z = a->z * k;
+}
+
+static __inline__ int Normalize3(VEC4 *out, const VEC4 *v)
+{
+    float len2 = v->x * v->x + v->y * v->y + v->z * v->z;
+    float inv;
+
+    if (len2 < 2.384185791015625e-07f) {
+        return 0;
+    }
+    inv = 1.0f / sqrtf(len2);
+    out->x = v->x * inv;
+    out->y = v->y * inv;
+    out->z = v->z * inv;
+    return 1;
+}
+
+static __inline__ float Sqrt(float x)
+{
+    return sqrtf(x);
+}
+
+/* The cosine and the sine of an angle between -pi and pi. */
+static __inline__ void CosSin(float *cosine, float *sine, float angle)
+{
+    float c = cosf(angle);
+    float s = Sqrt(1.0f - c * c);
+
+    if (angle < 0.0f) {
+        s = -s;
+    }
+    *sine = s;
+    *cosine = c;
+}
+
+/* A sprite at rest. */
+static __inline__ void InitSprite(SpriteParticle *p, const VEC4 *pos, float size,
+    float life, float fadeTime, float growth, unsigned int color)
+{
+    Copy3(&p->pos, (const VEC3 *)pos);
+    Copy3(&p->vel, &D_00206CF8);
+    p->size = size;
+    p->unk_1C = 0.0f;
+    p->life = life;
+    p->fadeTime = fadeTime;
+    p->growth = growth;
+    p->color = color;
+    p->unk_44 = 0.0f;
+    p->unk_48 = 0.0f;
+    p->unk_4C = 0;
+    p->fadeRate = 255.0f / fadeTime;
+}
+
+/* A random value between low and high. */
+static __inline__ float RandRange(float low, float high)
+{
+    float range = high - low;
+
+    return (float)rand() * 4.6566128730773926e-10f * range + low;
+}
+
+/* One puff of smoke, with a glow a step nearer to the camera. */
+#define EMIT_SMOKE() \
+    { \
+        p = func_090338(&count, D_001F622C, 1); \
+        if (p != 0) { \
+            InitSprite(p, &nearPos, 0.4f, 20.000398635864258f, 15.000298500061035f, 0.075f, 0xFFFF4040); \
+            CosSin(&p->cosA, &p->sinA, RandRange(-3.1415927410125732f, 3.1415927410125732f)); \
+            CosSin(&p->cosStep, &p->sinStep, 0.10000000894069672f); \
+            if (D_001F6228 >= 0) { \
+                int glowCount; \
+                Add3(&nearPos, &nearPos, &dir); \
+                p = func_090338(&glowCount, D_001F6230, 1); \
+                if (p != 0) { \
+                    InitSprite(p, &farPos, 0.2f, 20.000398635864258f, 15.000298500061035f, 0.075f, 0xFFFFFFFF); \
+                    CosSin(&p->cosA, &p->sinA, RandRange(-3.1415927410125732f, 3.1415927410125732f)); \
+                    CosSin(&p->cosStep, &p->sinStep, -0.10000000894069672f); \
+                } \
+            } \
+        } \
+    }
+
+Moby *func_157EA8(Moby *owner, const VEC3 *pos, int index)
+{
+    MATRIX4 matrix;
+    Moby *moby;
+    const MATRIX4 *cam;
+    SpriteParticle *p;
+    VEC4 dir;
+    VEC4 nearPos;
+    VEC4 farPos;
+
+    matrix.row[2].x = D_00206C40.row[2].x;
+    matrix.row[2].y = D_00206C40.row[2].y;
+    matrix.row[2].z = D_00206C40.row[2].z;
+    matrix.row[2].w = D_00206C40.row[2].w;
+    matrix.row[0].x = D_00206C40.row[0].x;
+    matrix.row[0].y = D_00206C40.row[0].y;
+    matrix.row[0].z = D_00206C40.row[0].z;
+    matrix.row[0].w = D_00206C40.row[0].w;
+    matrix.row[1].x = D_00206C40.row[1].x;
+    matrix.row[1].y = D_00206C40.row[1].y;
+    matrix.row[1].z = D_00206C40.row[1].z;
+    matrix.row[1].w = D_00206C40.row[1].w;
+    matrix.row[3].w = D_00206C40.row[3].w;
+    matrix.row[3].x = pos->x;
+    matrix.row[3].y = pos->y;
+    matrix.row[3].z = pos->z;
+    moby = Spawn(0x1A4357EB, &matrix);
+    if (moby == 0)
+        return 0;
+    moby->params->index = index;
+    func_001000(index);
+    func_157840(moby);
+
+    cam = CamBasis();
+    if (D_001F6224 >= 0) {
+        int count;
+
+        p = func_090338(&count, D_001F6224, 1);
+        if (p != 0) {
+            Sub3(&dir, &cam->row[3], &moby->pos);
+            Scale3(&dir, &dir, 0.1f);
+            Add3(&nearPos, &moby->pos, &dir);
+            Add3(&farPos, &nearPos, &dir);
+            InitSprite(p, &nearPos, 0.4f, 6.000119209289551f, 5.0000996589660645f, 0.4f, 0xFFFF4040);
+            CosSin(&p->cosA, &p->sinA, RandRange(-3.1415927410125732f, 3.1415927410125732f));
+            CosSin(&p->cosStep, &p->sinStep, 0.10000000894069672f);
+            if (D_001F6228 >= 0) {
+                int glowCount;
+
+                p = func_090338(&glowCount, D_001F6228, 1);
+                if (p != 0) {
+                    InitSprite(p, &farPos, 0.2f, 6.000119209289551f, 5.0000996589660645f, 0.4f, 0xFFFFFFFF);
+                    CosSin(&p->cosA, &p->sinA, RandRange(-3.1415927410125732f, 3.1415927410125732f));
+                    CosSin(&p->cosStep, &p->sinStep, 0.2f);
+                }
+            }
+            EMIT_SMOKE();
+            EMIT_SMOKE();
+            p = func_090338(&count, D_001F6234, 1);
+            if (p != 0) {
+                InitSprite(p, &farPos, 0.1f, 20.000398635864258f, 15.000298500061035f, 0.05f, 0xFFFFFFFF);
+                CosSin(&p->cosA, &p->sinA, RandRange(-3.1415927410125732f, 3.1415927410125732f));
+                CosSin(&p->cosStep, &p->sinStep, 0.10000000894069672f);
+            }
+        }
+    }
+    if (D_001F6238 >= 0) {
+        STREAK_ConeEmitter emitter;
+
+        Sub3(&dir, &cam->row[3], &moby->pos);
+        Normalize3(&dir, &dir);
+        Scale3(&nearPos, &dir, 0.2f);
+        Add3(&nearPos, &moby->pos, &nearPos);
+        Copy3(&emitter.center, (const VEC3 *)&nearPos);
+        emitter.radius0 = 0.5f;
+        emitter.radius1 = 0.55f;
+        Copy3(&emitter.axis, (const VEC3 *)&dir);
+        emitter.minCosine = 0.1f;
+        emitter.config = &D_0020E4D8;
+        func_0F6228(D_001F6238, &emitter, 20, 0.0f, 0.0f);
+    }
+    return moby;
+}

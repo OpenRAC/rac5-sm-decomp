@@ -1,4 +1,28 @@
-/* LEVEL_06:0x16C198 -- event handler of a timed enemy: reacts to hit/stun codes, drains its stun timer and decides the follow-up state (returns 1 ignored, 2 handled, 3 finished). */
+/* RAC5 role
+ * Symbol: func_16C198
+ * Name: HandlePathEnemyEvent
+ * Kind: inferred
+ * Subsystem: Challax / Path enemy
+ * Confidence: medium
+ * Behavior: Event handler of an enemy that follows a path. Returns 1 when
+ *   the enemy is already dead, or when it is in state 14 or 15 and the event
+ *   is not number 7. Event 10 removes it and returns 3. Events 6 and 7 set or
+ *   clear a flag of its part number and remove or install its look handler. It
+ *   then sets a flag of its parent and lowers a value of its record by the
+ *   given amount; below zero it enters state 15, or is removed for event 11,
+ *   and returns 3. In all other cases it returns 2. Unless the attacker is of
+ *   one class, the enemy enters state 14 when its second counter has reached
+ *   3.5, the reaction argument is set and it is not in state 6; the counter is
+ *   then cleared.
+ * Evidence: func_015A18 sets or clears the flag of a numbered part,
+ *   func_16E008 turns the enemy toward the player, func_16D220 changes its
+ *   state and func_076268 removes an object. That the lowered value is its
+ *   health is not certain, and the names of the events are not established.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x16C198; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_06.REL:0x16C198 */
 typedef struct Obj Obj;
 
 typedef struct {
@@ -8,7 +32,7 @@ typedef struct {
 
 typedef struct {
     char pad_00[0xE0];
-    void (*upd_E0)(void);
+    void (*upd_E0)(void *actor);
 } Hdl;
 
 typedef struct {
@@ -49,7 +73,7 @@ struct Obj {
 };
 
 extern void func_015A18(Obj *o, int a, int b, int c);
-extern void func_16E008(void);
+extern void func_16E008(void *actor);
 extern void func_16D220(Obj *o, int a);
 extern void func_076268(Obj *o, int a);
 

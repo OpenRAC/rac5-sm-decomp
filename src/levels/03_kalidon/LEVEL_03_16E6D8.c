@@ -1,15 +1,30 @@
-/* LEVEL_03:0x16E6D8 -- placement copy of LEVEL_01_1C6480.c: asks func_0822C8 about the source vector and, when it accepts, copies the vector to the destination; returns the answer. */
+/* RAC5 role
+ * Symbol: func_16E6D8
+ * Name: GetCenterPoints
+ * Kind: inferred
+ * Subsystem: Objects / Bounds
+ * Confidence: medium
+ * Behavior: Computes the middle of the bounding box of an object and copies
+ *   it to a second point. Returns 1 when the object has bounds, otherwise 0.
+ * Evidence: func_0822C8 writes the middle of the box and returns whether the
+ *   object has bounds. No direct caller is known, so the function is reached
+ *   through a table; the purpose of the two points is not established.
+ * Scope: SCUS_976.15, LEVEL_03.REL + 0x16E6D8; 32 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_03.REL:0x16E6D8 */
 typedef struct {
     float x;
     float y;
     float z;
 } V3;
 
-extern void func_0822C8(V3 *a0, int a1);
+extern int func_0822C8(V3 *a0, int a1);
 
 int func_16E6D8(V3 *src, V3 *dst, int arg)
 {
-    int r = ((int (*)(V3 *a0, int a1))func_0822C8)(src, arg);
+    int r = func_0822C8(src, arg);
 
     if (r != 0) {
         dst->x = src->x;

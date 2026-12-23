@@ -9,7 +9,8 @@ chain, so its pinned object stays valid without requalification.
 Two selectors may precede the flags, each at most once and each a bare token in
 the first flag position. A plain token names one of the compilers the boot
 profile pins besides its own chain; ``as=NAME`` names one of the assemblers it
-pins besides the pinned GNU ``as``. An entry without a compiler selector extends
+pins besides the pinned GNU ``as``. A pin with ``accepted_sources`` serves only those
+files. An entry without a compiler selector extends
 the pinned chain's global flags; an entry with one carries the complete flag set
 for the selected compiler, so a reader never has to combine two places to know
 how that file was built. An entry must name an existing C source of a repository
@@ -18,7 +19,8 @@ mistyped path, an unknown selector, a duplicate or a flag on a file no gate
 compiles fails instead of being ignored silently.
 
 A pinned compiler states its language when it is not C. A ``.cc`` source needs a
-C++ compiler and a ``.c`` source a C compiler, so the two cannot be crossed.
+C++ compiler and a ``.c`` source a C compiler, so the two cannot be crossed. A
+pin may also list the only sources that may select it (``accepted_sources``).
 """
 
 from __future__ import annotations
@@ -109,10 +111,25 @@ def require_language(source: str | Path, compiler: str, cxx: frozenset[str]) -> 
                          f"{'C++' if is_cxx(source) else 'C'} sources")
 
 
+def require_accepted_source(source: str | Path, compiler: str, profile: dict) -> None:
+    """Refuse a source that a restricted compiler pin does not list."""
+    accepted = profile.get("extra_compilers", {}).get(compiler, {}).get("accepted_sources")
+    if accepted is not None and ROOT / source not in {ROOT / name for name in accepted}:
+        raise ValueError(f"{source}: not an accepted source of compiler {compiler}")
+
+
 def pinned_assemblers() -> tuple[str, ...]:
     """Every assembler selector a line may name: the pinned ``as`` and its extras."""
     profile = json.loads(PROFILE.read_text(encoding="utf-8"))
     return (DEFAULT_ASSEMBLER, *sorted(profile.get("extra_assemblers", {})))
+
+
+def limited_assemblers() -> dict[str, tuple[str, ...]]:
+    """Assembler selectors whose pin lists the only sources that may use them."""
+    profile = json.loads(PROFILE.read_text(encoding="utf-8"))
+    return {name: tuple(pin["accepted_sources"])
+            for name, pin in profile.get("extra_assemblers", {}).items()
+            if "accepted_sources" in pin}
 
 
 def load(path: Path = CFLAGS) -> dict[str, Entry]:
@@ -120,6 +137,7 @@ def load(path: Path = CFLAGS) -> dict[str, Entry]:
     known = campaign_sources()
     selectors = pinned_compilers()
     assemblers = pinned_assemblers()
+    limited = limited_assemblers()
     cxx = cxx_compilers()
     entries: dict[str, Entry] = {}
     problems: list[str] = []
@@ -169,6 +187,8 @@ def load(path: Path = CFLAGS) -> dict[str, Entry]:
                 compiler = token
             if problem:
                 break
+        if not problem and name not in limited.get(assembler, (name,)):
+            problem = f"assembler {assembler} is pinned only for {', '.join(limited[assembler])}"
         # A level entry names no compiler: config/levels/body_sources.tsv does.
         if not problem and compiler != DEFAULT_COMPILER and is_cxx(name) != (compiler in cxx):
             problem = (f"compiler {compiler} does not compile "

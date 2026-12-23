@@ -44,7 +44,7 @@ typedef struct Cfg {
 
 typedef struct Handler {
     char pad0[0xDC];
-    void (*upd)(void);
+    void (*upd)(Obj *o);
 } Handler;
 
 typedef struct Dock {
@@ -130,16 +130,16 @@ extern int D_0021F414;
 extern int D_002336F0;
 extern Table D_00232D00;
 extern Pool D_0024A578[];
-extern void func_1D3800(void);
+extern void func_1D3800(Obj *o);
 extern void func_1D4D00(Obj *o);
-extern void func_1D47E0(void);
+extern void func_1D47E0(Obj *o);
 extern void func_013408(Node *n, Obj *o, int mode, int val);
 extern void func_094EA0(Pool *pool, Node *n, Vec3 *a, Vec3 *b, unsigned int flags);
 extern void func_07C938(Obj *o, float t, unsigned int idx);
 extern int func_02F7B8(Setup *setup, Obj *o);
 extern int func_168260(int leader, Obj *o, Setup *setup, float low, float high);
 extern int func_014078(Vec3 *pos, int a, int b, float range);
-extern int func_157D30(int path, Obj *o, void (*callback)(void));
+extern int func_157D30(int path, Obj *o, void (*callback)(Obj *));
 extern void func_16AE70(Carrier *carrier, Obj *o, void (*callback)(Obj *));
 extern int func_028170(void);
 

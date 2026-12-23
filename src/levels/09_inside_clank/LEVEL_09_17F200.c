@@ -1,4 +1,24 @@
-/* LEVEL_09:0x17F200 -- resolves the owner's table reference; on failure only sets flags, otherwise initialises the node, registers two callbacks, builds the option word and spawns the node with a near or far entry. */
+/* RAC5 role
+ * Symbol: func_17F200
+ * Name: Lvl09HeartPiece::activate
+ * Kind: recovered
+ * Subsystem: Inside Clank / Heart piece
+ * Confidence: high
+ * Behavior: Activates a piece of the heart. It resolves the stored offset of
+ *   its target; without one it only sets the flags 0x430. Otherwise it stores
+ *   its start values, registers its event handlers once for its model,
+ *   prepares its collision node, builds the search mask from the flags of its
+ *   model entry and files the node in the grid for small or for large boxes.
+ *   Returns 1 in both cases.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of Lvl09HeartPiece. func_18DA50 enters the two handlers
+ *   in a table of two models, func_17FBC8 handles the events of the carried
+ *   piece, func_07E810 gives the bounds of the object and func_091CC8 files a
+ *   node in a grid. D_001F0894 is the base of the stored offsets.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x17F200; one complete USA placement
+ */
+
+/* LEVEL_09.REL:0x17F200 */
 typedef struct {
     float x;
     float y;
@@ -76,7 +96,7 @@ typedef struct {
 extern int D_001F0894;
 extern float D_001F24C4;
 extern Entry D_00216E78[];
-extern void func_17FBC8(void);
+extern int func_17FBC8(void *object, void *other, int event);
 extern void func_17FE60(void);
 extern void func_18DA50(void *a, void *b, void *key, void *d);
 extern int func_07E810(Vec4 *a, Vec4 *b, Obj *o);

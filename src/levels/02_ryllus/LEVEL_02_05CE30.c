@@ -58,10 +58,10 @@ struct Hero {
 
 extern unsigned char D_00250440;
 extern float sqrtf(float x);
-extern void func_13C268(void);
+extern void func_13C268(void **trail, struct Moby *body, int flag);
 extern void func_13C250(void);
 extern int func_05D140(struct Hero *hero);
-extern void func_13C260(void);
+extern void func_13C260(struct Moby *body, int kind);
 extern int func_052998(struct Hero *hero, unsigned int animation, float blend, int c, int d, float start);
 extern void func_137818(struct Moby *weapon);
 extern void func_0835F8(struct Moby *moby, unsigned int animation, float blend, int c, int d, float start);
@@ -88,7 +88,7 @@ void func_05CE30(struct Hero *hero)
     switch (hero->swimState) {
     case 1:
         if (hero->trail == 0 && D_00250440 == 0) {
-            ((void (*)(void **trail, struct Moby *body, int flag))func_13C268)(&hero->trail, hero->body, 0);
+            func_13C268(&hero->trail, hero->body, 0);
         }
         ((void (*)(void **bubbles))func_13C250)(&hero->bubbles);
         break;
@@ -100,7 +100,7 @@ void func_05CE30(struct Hero *hero)
             hero->swimState = 3;
         }
     case 3:
-        ((void (*)(struct Moby *body, int kind))func_13C260)(hero->body, 1);
+        func_13C260(hero->body, 1);
         if (func_052998(hero, 69, 0.25f, 0, 1, 0.0f) != 0) {
             hero->body->animation->speed = 0.8f;
         }
@@ -132,7 +132,7 @@ void func_05CE30(struct Hero *hero)
         hero->stroke = 0;
         break;
     case 7:
-        ((void (*)(struct Moby *body, int kind))func_13C260)(hero->body, 4);
+        func_13C260(hero->body, 4);
         if (func_052998(hero, 19, 0.25f, 0, 1, 0.0f) != 0) {
             hero->body->animation->speed = 1.0f;
         }

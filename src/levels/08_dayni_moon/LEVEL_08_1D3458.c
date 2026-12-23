@@ -1,4 +1,24 @@
-/* LEVEL_08:0x1D3458 -- placement copy of LEVEL_01_1A0DA0.c: updates an object's phase byte from its state, then resets a controller and calls the follow-up. */
+/* RAC5 role
+ * Symbol: func_1D3458
+ * Name: UpdateShipIntro
+ * Kind: descriptive
+ * Subsystem: Player / Ship sequence
+ * Confidence: medium
+ * Behavior: Runs the movement at the start of the ship sequence. It hides
+ *   the player and keeps its transform on that of the ship. When the animation
+ *   of the ship has ended, or a skip was requested, kind 1 goes on to phase 6;
+ *   kind 2 restarts the time, places the camera path and goes on to phase 3,
+ *   or 4 after a skip. The frame time is not read.
+ * Evidence: func_0411D0 switches the player object off, func_051010 copies a
+ *   transform into the player, func_084A40 tells whether an animation has
+ *   ended and func_084AC8 starts one. LEVEL_01:0x1A0298, the update of the
+ *   ship animation, calls it for one of its phases. The names of the phases
+ *   are not known.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1D3458; 8 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x1D3458 */
 typedef struct {
     char pad0[0x10];
     int w10;
@@ -24,7 +44,7 @@ extern void func_084AC8(int a, int b, float c);
 extern void func_1D5448(Obj *o);
 extern void func_1D3538(int a);
 
-void func_1D3458(Obj *o)
+void func_1D3458(Obj *o, float step)
 {
     Own *own = *(Own **)((char *)o + 0x54);
     Aux *aux = *(Aux **)((char *)o + 0x58);

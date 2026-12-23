@@ -9,7 +9,8 @@
  *   between depth 0 and the given depth. Otherwise it tests the one face of
  *   each axis pair that faces the origin, keeps the nearest hit, and returns 1
  *   with the distance, the hit point rotated by the matrix and the normal left
- *   by func_00BE00; it returns 0 when no face is hit.
+ *   by func_00BE00; it returns 0 when no face is hit. The integer argument, 1
+ *   or 0 in the known calls, is not read.
  * Evidence: func_1266E0 and func_124E58 build the box axes in the local
  *   space, func_125F30 transforms the eight corners, and func_00BE00 keeps the
  *   nearest hit of a plane test together with its normal. That the moving
@@ -103,7 +104,7 @@ static inline void MakeCorners(Vec3 *corners, const Box *box)
     corners[7].z = z;
 }
 
-int func_00BF30(float *distance, Vec3 *point, Vec3 *normal, Box *box, float *matrix, float depth, float f13, float radius, float f15, float f16)
+int func_00BF30(float *distance, Vec3 *point, Vec3 *normal, Box *box, float *matrix, int both_sides, float depth, float f13, float radius, float f15, float f16)
 {
     Vec3 corners[8];
     Matrix local;

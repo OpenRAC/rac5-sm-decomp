@@ -6,6 +6,7 @@ import sys
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -21,6 +22,16 @@ class BootPromotionAuditTests(unittest.TestCase):
             {**row, "zero_padding_bytes": 8}, 0x1014))
         self.assertFalse(promotion.verified_linker_alignment(
             {**row, "next_label": 0x1014}, 0x1010))
+
+    def test_exit_of_the_catalogue_follows_the_reviewed_way_out(self) -> None:
+        plain = {"terminal_call": None, "terminal_handler": None, "terminal_jump": None, "never_returns": None}
+        for kind, exit_kind in (("loop", "loop"), ("longjmp", "jr_reg")):
+            owner = SimpleNamespace(name="body", **{**plain, "never_returns": kind})
+            for observed in ("loop", "jr_reg", "jr_ra", "jump", "call"):
+                with self.subTest(kind=kind, observed=observed):
+                    self.assertEqual(promotion.reviewed_exit({"symbol": "body", "exit": observed}, owner),
+                                     observed == exit_kind)
+        self.assertFalse(promotion.reviewed_exit({"symbol": "body", "exit": "loop"}, SimpleNamespace(name="body", **plain)))
 
     def synthetic_current_gate(self) -> dict:
         rows = promotion.catalogue_rows()

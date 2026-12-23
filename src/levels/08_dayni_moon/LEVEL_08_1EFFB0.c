@@ -1,4 +1,21 @@
-/* LEVEL_08:0x1EFFB0 -- placement copy of LEVEL_04_1C6E30.c: emits one particle behind the object, sized by the clamped extension value, swapping its two scales when a global bit is set. */
+/* RAC5 role
+ * Symbol: func_1EFFB0
+ * Name: DrawSurvivalBotGlow
+ * Kind: inferred
+ * Subsystem: Enemies / Survival bot
+ * Confidence: medium
+ * Behavior: Draws one green sprite behind the object. The value at the start
+ *   of its extra record, limited to 0 to 9, picks a strip of the texture that
+ *   is one tenth wide; the strip is mirrored when a save bit is set.
+ * Evidence: func_0A5910 queues a sprite that faces the camera with a size, a
+ *   color and two texture corners. func_02A968 tests a bit of the global
+ *   flags. The sprite lies 0.75 units behind the object along its forward
+ *   axis. What the digit strip shows is not established.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1EFFB0; 3 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x1EFFB0 */
 typedef struct B12 {
     float x;
     float y;
@@ -22,7 +39,7 @@ typedef struct Obj {
 extern unsigned int D_00252674;
 
 extern int func_02A968(unsigned int bit);
-extern void func_0A5910(B12 *pos, unsigned int flags, int a, int b, float p0, float p1, float s0, float s1, float s2, float s3);
+extern void func_0A5910(B12 *, float, float, unsigned int, int, int, float, float, float, float);
 
 static __inline__ float *Clamp(float *v, float *lo, float *hi)
 {
@@ -61,5 +78,5 @@ void func_1EFFB0(Obj *o)
         b = t;
     }
     Mad3(&p.x, o->pos, o->dir, -0.75f);
-    ((void (*)(B12 *, float, float, unsigned int, int, int, float, float, float, float))func_0A5910)(&p, 0.5f, 0.5f, D_00252674, 0xFF40FF00, 0, a, b, 0.0f, 1.0f);
+    func_0A5910(&p, 0.5f, 0.5f, D_00252674, 0xFF40FF00, 0, a, b, 0.0f, 1.0f);
 }

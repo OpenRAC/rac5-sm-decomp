@@ -100,6 +100,10 @@ class LevelFunctionBoundsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "jump table differs"):
                 check_placements({"A.REL": [SWITCH]}, [], [{**row, **change}])
 
+    def test_a_float_literal_is_not_a_jump_table(self) -> None:
+        row = {"module": "A.REL", "offset": "0x00", "table_start": "0x70", "table_size": "4"}
+        self.assertEqual(check_placements({"A.REL": [SWITCH]}, [], [row]), 0)
+
     def test_committed_table_agrees_with_the_accepted_placements(self) -> None:
         bounds, covered = check()
         self.assertGreater(covered, 0)

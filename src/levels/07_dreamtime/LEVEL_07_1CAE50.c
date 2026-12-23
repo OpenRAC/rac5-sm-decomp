@@ -1,4 +1,27 @@
-/* LEVEL_07:0x1CAE50 -- placement copy of LEVEL_01_1B3608.c: initialises the object: clears the child's state, looks up the player's slot (failing when none), registers the embedded record with the player's id, installs the hook, sets the flag bit and starts the tracked sample pair with its scale. */
+/* RAC5 role
+ * Symbol: func_1CAE50
+ * Name: SuckCannon::activate
+ * Kind: recovered
+ * Subsystem: Weapons / Suck Cannon
+ * Confidence: high
+ * Behavior: Activates the Suck Cannon. It clears the state and looks up the
+ *   helper object of the player; without one it returns 0. It stores whether
+ *   the weapon has an extra upgrade, clears its lists and counters, installs
+ *   its update handler and sets flag 0x40000 of the object. It then refreshes
+ *   the availability flags of the item part, prepares the animation request,
+ *   computes the hold point and sends the view settings of the weapon to the
+ *   player. Returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of SuckCannon. func_1CC6D8 finds or creates the object
+ *   that belongs to a player, func_024BF0 gives the record of a gadget, here
+ *   number 12, func_1CB6F8 is the per-frame update, func_128E80 transforms a
+ *   point and func_06BAC0 copies the settings. That the tested word is an
+ *   upgrade is inferred.
+ * Scope: SCUS_976.15, LEVEL_07.REL + 0x1CAE50; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_07.REL:0x1CAE50 */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -54,7 +77,7 @@ extern void func_023C98(char *record, int kind, int id, int flag);
 extern void func_07A3C8(char *a, int b, int c, int d, char *e);
 extern void func_128E80(Vec3 *dst, Obj *mat, char *v);
 extern void func_06BAC0(Player *blk, char *first, char *second, int mode, float fx, float fy, float fz);
-extern void func_1CB6F8(void);
+extern void func_1CB6F8(Obj *o);
 
 int func_1CAE50(Obj *o)
 {

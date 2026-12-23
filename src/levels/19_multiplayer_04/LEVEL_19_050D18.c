@@ -101,7 +101,7 @@ extern void func_151450(void *body, int kind);
 extern Health func_036798(Actor *a);
 extern void func_050558(Actor *a, float amount);
 extern int func_0A1C30(char *line, int index, unsigned int flags);
-extern void func_126288(void);
+extern void func_126288(Object *o, Vec3 *point);
 extern void func_126298(void);
 extern void func_0507E0(Actor *a, void *track);
 extern void func_126260(void);
@@ -221,7 +221,7 @@ void func_050D18(Actor *a, Vec3 *movement, void *track)
                 point.x = a->pos.x;
                 point.y = a->pos.y + 0.75f;
                 point.z = a->pos.z;
-                ((void (*)(Object *o, Vec3 *point))func_126288)(o, &point);
+                func_126288(o, &point);
                 ((void (*)(Vec3 *point))func_126298)(&point);
             }
             a->hazardDelay = 60.0f;

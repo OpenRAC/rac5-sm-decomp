@@ -108,7 +108,7 @@ extern void func_03A0D8(Hero *hero);
 extern void func_039AA0(Hero *hero, int value);
 extern void func_022B28(Hero *hero, int gadget);
 extern int func_04B6A0(Hero *hero, int index, int first, int second, float blend, float rate);
-extern void func_131888(void);
+extern void func_131888(void *held);
 extern int func_0270A8(void);
 extern int func_039890(float damage, int element, int hit_class, const float *point, const float *direction, void *source);
 extern void func_109C68(int effects, Vec4 *position, Vec3 *direction, char *setup);
@@ -234,7 +234,7 @@ int func_048900(Hero *hero)
                     RaiseTo(&hero->fall_speed, -0.2849999964237213f);
                     func_04B6A0(hero, 5, 0, 1, 0.20000000298023224f, 0.0f);
                     if (hero->held != 0) {
-                        ((void (*)(void *held))func_131888)(hero->held);
+                        func_131888(hero->held);
                     }
                 }
                 hero->state = 0x36;

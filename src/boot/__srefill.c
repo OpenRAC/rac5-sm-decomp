@@ -1,12 +1,24 @@
-/* __srefill -- RAC5 boot body, w11/s1.
- *
- * Provenance: newlib libc/stdio/refill.c (Copyright (c) 1990 The Regents of the
- * University of California), EE newlib snapshot
- * D:/RAC2/master/build/sdk-compiler-build/source/ee/newlib/libc/stdio/refill.c.
- * Body (and the file-static lflush) verbatim; FILE/_reent prefixes, CHECK_INIT,
- * HASUB/FREEUB restated from sys/reent.h and stdio/local.h of the same
- * snapshot. Retail: 0x01EC71C0, interval 360 bytes. Toolchain: SN ProDG 3.01
- * ee-gcc2953 (GCC 2.95.3) -O2 -G0, Ps2EeAs.exe, SN ld.exe.
+/* RAC5 role
+ * Symbol: __srefill
+ * Name: __srefill
+ * Kind: recovered
+ * Subsystem: C library / Input and output
+ * Confidence: high
+ * Behavior: Fills the buffer of an input stream. Prepares the stream on its
+ *   first use and switches a stream for reading and writing to reading.
+ *   Returns to the main buffer when characters were pushed back. Flushes
+ *   waiting output before a read without full buffering, then reads. Returns
+ *   0, or -1 at the end or after an error, with the mark set in the flags.
+ * Evidence: The boot symbol table names this address. func_01EC71A0 is the
+ *   flush function that _fwalk runs for every stream. The remark about FREEUB
+ *   in the source describes a difference to the public text.
+ * Scope: SCUS_976.15, BOOT 0x01EC71C0, one placement
+ */
+
+/* USA boot 0x01EC71C0, 360 bytes. Follows newlib/libc/stdio/refill.c of
+ * Newlib; the prefixes and macros of sys/reent.h and stdio/local.h are
+ * written out. The notice of the University of California is at the end of
+ * this file.
  */
 typedef unsigned int size_t;
 
@@ -70,10 +82,6 @@ extern int fflush (FILE *);
     } \
   while (0)
 #define HASUB(fp) ((fp)->_ub._base != NULL)
-#define FREEUB(fp) { \
-	if ((fp)->_ub._base != (fp)->_ubuf) \
-		_free_r (fp->_data, (char *) (fp)->_ub._base); \
-	(fp)->_ub._base = NULL; }
 
 #define __SLBF 0x0001
 #define __SNBF 0x0002
@@ -85,7 +93,7 @@ extern int fflush (FILE *);
 #define __SMOD 0x2000
 #define EOF (-1)
 
-extern int lflush (FILE *);
+extern int func_01EC71A0 (FILE *);
 
 /*
  * Refill a stdio buffer.
@@ -151,7 +159,7 @@ __srefill (register FILE *fp)
    */
 
   if (fp->_flags & (__SLBF | __SNBF))
-    (void) _fwalk (fp->_data, lflush);
+    (void) _fwalk (fp->_data, func_01EC71A0);
   fp->_p = fp->_bf._base;
   fp->_r = (*fp->_read) (fp->_cookie, (char *) fp->_p, fp->_bf._size);
   fp->_flags &= ~__SMOD;	/* buffer contents are again pristine */
@@ -168,3 +176,21 @@ __srefill (register FILE *fp)
     }
   return 0;
 }
+
+/* Upstream permission notice (also indexed in THIRD_PARTY_NOTICES.md): */
+/*
+ * Copyright (c) 1990 The Regents of the University of California.
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms are permitted
+ * provided that the above copyright notice and this paragraph are
+ * duplicated in all such forms and that any documentation,
+ * advertising materials, and other materials related to such
+ * distribution and use acknowledge that the software was developed
+ * by the University of California, Berkeley.  The name of the
+ * University may not be used to endorse or promote products derived
+ * from this software without specific prior written permission.
+ * THIS SOFTWARE IS PROVIDED ``AS IS'' AND WITHOUT ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
+ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+ */

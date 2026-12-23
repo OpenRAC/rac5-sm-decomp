@@ -1,4 +1,25 @@
-/* LEVEL_02:0x1BB180 -- placement copy of LEVEL_01_1A07B8.c: three-state update: approach check, shadow handler setup and sound restart. */
+/* RAC5 role
+ * Symbol: func_1BB180
+ * Name: UpdateShipApproach
+ * Kind: descriptive
+ * Subsystem: Player / Ship sequence
+ * Confidence: medium
+ * Behavior: Runs the first phase of the ship sequence. While the player is
+ *   within 8 units of the ship it shows a text, and a press of the button
+ *   starts the sequence. It then installs the callback that draws the shadow
+ *   of the ship or activates the object that takes over the view, starts the
+ *   sound thread and changes the state of the player. Returns 1 as long as the
+ *   sequence has not started, otherwise 0. The frame time is not read.
+ * Evidence: func_017530 tilts the ship toward the player, func_138860 looks
+ *   up the text 0x24B, func_08E8B8 reads the pad and func_1BA3E8 updates the
+ *   rows of the shadow transform. LEVEL_01:0x1A0298, the update of the ship
+ *   animation, calls it for its first phase. The exact purpose of the states
+ *   is inferred.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x1BB180; 8 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_02.REL:0x1BB180 */
 typedef struct Inner {
     char pad0[0x48];
     struct Hook *p48;
@@ -6,7 +27,7 @@ typedef struct Inner {
 
 typedef struct Hook {
     char pad[0xDC];
-    void (*cb)(void);
+    void (*cb)(void *object);
 } Hook;
 
 typedef struct Ent {
@@ -73,7 +94,7 @@ extern long long func_0ADC40(void);
 extern void func_08E718(int a);
 extern void func_1BB980(Obj *o);
 extern void func_1BB3B0(Obj *o);
-extern void func_1BA3E8(void);
+extern void func_1BA3E8(void *object);
 extern void func_06FAD8(Glob *g, int a);
 extern void func_024528(Glob *g, int a);
 extern void func_02A870(void);
@@ -90,7 +111,7 @@ static inline float vlen2(float *v)
     return v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
 }
 
-int func_1BB180(Obj *o)
+int func_1BB180(Obj *o, float step)
 {
     Ent *e = o->ent;
     St *s = o->st;

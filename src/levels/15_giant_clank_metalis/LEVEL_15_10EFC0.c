@@ -72,11 +72,11 @@ extern float sqrtf(float x);
 extern void func_0E5AD8(float *ramp, float *pa, float *pb, float dist, float lim, float acc);
 extern void func_0EB9C8(Vec3 *o1, Vec3 *o2, Vec3 *fwd, Vec3 *up, Vec3 *alt);
 extern void func_0E96C8(Mat3 *dst, Mat3 *src);
-extern int *func_0FCE60(char *ring, void (*callback)(void));
+extern int *func_0FCE60(char *ring, void (*callback)(void *out, void *entry, float scale));
 extern void func_0FD520(int *entry, char *preset);
 extern void func_0FE8D8(char *object, int *state, int enabled);
 extern void func_0FE850(char *a, int *b, float p0, float p1);
-extern void func_0FD598(void);
+extern void func_0FD598(void *out, void *entry, float scale);
 
 static __inline__ void Sub3(Vec3 *d, const Vec3 *a, const Vec3 *b)
 {

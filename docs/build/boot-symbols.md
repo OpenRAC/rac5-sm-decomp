@@ -69,10 +69,10 @@ recorded linker labels and `.sndata` names when identifying the binary.
 | `0x01ED4018` | `sif_rpc_next_response_packet` | Selects a 64-byte packet in the response ring and advances the cursor. |
 | `0x01ED4048` | `sif_rpc_select_response_packet` | Returns the indexed client packet for a valid index. Otherwise it calls `0x01ED4018`. |
 | `0x01ED4088` | `sif_rpc_handle_completion` | `sceSifInitRpc` registers `H_request_end` for command `0x80000008`. It handles replies, releases the outstanding request packet, and clears the client's packet pointer. |
-| `0x01ED4198` | `sif_rpc_handle_receive_data` | `sceSifInitRpc` registers `H_request_rdata` for command `0x8000000C`. It selects a response packet and tags the completion with the original command ID. |
+| `0x01ED4198` | `sif_rpc_handle_receive_data` | `sceSifInitRpc` registers `func_01ED4198` for command `0x8000000C`. It selects a response packet and tags the completion with the original command ID. |
 | `0x01ED4270` | `sif_rpc_find_server_by_id` | Walks the registered server lists across queues and compares the service ID. The bind handler at `0x01ED4300` uses the result to fill its reply. |
-| `0x01ED4300` | `sif_rpc_handle_bind` | `sceSifInitRpc` registers `H_request_bind` for command `0x80000009`. It returns the server pointer and its buffer in the bind reply. |
-| `0x01ED4520` | `sif_rpc_handle_call` | `sceSifInitRpc` registers `H_request_000A` for command `0x8000000A`. It copies call data into the server record, appends the server to the pending queue, and wakes the worker when applicable. |
+| `0x01ED4300` | `sif_rpc_handle_bind` | `sceSifInitRpc` registers `func_01ED4300` for command `0x80000009`. It returns the server pointer and its buffer in the bind reply. |
+| `0x01ED4520` | `sif_rpc_handle_call` | `sceSifInitRpc` registers `func_01ED4520` for command `0x8000000A`. It copies call data into the server record, appends the server to the pending queue, and wakes the worker when applicable. |
 
 The call handler uses `SifQueue + 0x00` as a signed worker thread ID. It calls
 the `.sndata` symbol `iWakeupThread` at `0x01ED19D0` when the ID is

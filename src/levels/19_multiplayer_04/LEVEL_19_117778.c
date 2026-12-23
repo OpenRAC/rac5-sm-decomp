@@ -1,4 +1,26 @@
-/* LEVEL_19:0x117778 -- placement copy of LEVEL_16_117018.c: scoring hook for a hit between two players: updates the per-pair and per-player counters and, for a hit on an other player, plays the message of the matching weapon entry. */
+/* RAC5 role
+ * Symbol: func_117778
+ * Name: CountPlayerKill
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Score
+ * Confidence: medium
+ * Behavior: Counts a kill in the score tables. It raises the counter of the
+ *   pair of players. For a kill of another player it raises the kills of the
+ *   first player, in the mode with teams also those of the team, shows the
+ *   message of the weapon with the names of both players, counts the weapon
+ *   when it has levels, and shows the new number of kills. For a kill of
+ *   oneself in the team mode the kills are lowered but not below zero, and the
+ *   team loses one too. The last argument is not read.
+ * Evidence: func_1135A8 gives the match mode, func_115B38 raises and
+ *   func_115B60 lowers the counter of a team, func_116D40 gives the name of a
+ *   player, func_096C90 formats a message and func_125BE8 shows the counter.
+ *   D_001B9518 is the list of 24 weapon keys. LEVEL_16:0x066138 passes 0 as
+ *   the last argument. That mode 1 is a team mode is inferred.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x117778; 8 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x117778 */
 typedef struct {
     char pad_00[0xF8];
     int idx;
@@ -31,7 +53,7 @@ static __inline__ int *MaxInt(int *a, int *b)
     return a;
 }
 
-void func_117778(Player *a, Player *b, int key)
+void func_117778(Player *a, Player *b, int key, int extra)
 {
     int zero[4];
     int *p;

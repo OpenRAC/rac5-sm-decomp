@@ -1,4 +1,28 @@
-/* LEVEL_15:0x0544A0 -- placement copy of LEVEL_01_063210.c: resets an object's three transform blocks and the shared state, then fires the intro effects. */
+/* RAC5 role
+ * Symbol: func_0544A0
+ * Name: BeginHeldObjectState
+ * Kind: inferred
+ * Subsystem: Player / Held object
+ * Confidence: low
+ * Behavior: Starts a state in which the player holds an object. It resets
+ *   the shared state record, removes the draw handler of the old object and
+ *   makes the new object the held one. Three transform blocks get scale 1
+ *   without rotation and offset. It installs the draw handler with the player
+ *   as its data, starts animation 0 of the held object, copies the position of
+ *   the player and, when a second object is linked, puts that one into state 4
+ *   with animation 6. It then restarts the action of the player when one is
+ *   running, clears three settings of the player and the flag 0x20 of the held
+ *   object, sets three pairs of camera values and returns 1.
+ * Evidence: func_0541B0 places the held object at a bone and draws a colored
+ *   point there, func_0619E8 starts an animation, func_0F4DC0 sets state 4,
+ *   func_05BCB8 tests the action number of the player and func_05BB78 restarts
+ *   the action. func_003240, func_003270 and func_0033E0 store the pairs in
+ *   the camera record. Which object is held is not established.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x0544A0; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_15.REL:0x0544A0 */
 typedef struct {
     float p[4];
     char pad10[0x10];
@@ -12,7 +36,7 @@ extern G D_00181288;
 extern float D_00149610[];
 extern void func_0AB000(int a);
 extern void func_13A9A8(int a);
-extern void func_0541B0(void);
+extern void func_0541B0(void *object);
 extern void func_0619E8(int a, int b, int c, int d, float e, float f);
 extern void func_0F4DC0(int a);
 extern int func_05BCB8(void *a);

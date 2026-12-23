@@ -1,0 +1,31 @@
+RAC5: sqrt.s and rsqrt.s of the R5900 read $ft.
+
+The archive's opcode table takes the operand of these two instructions from the ft
+field but marks fs as the register they read.  The hazard check therefore looks at
+$f0 for sqrt.s: it leaves out the nop between the mtc1 of a constant and the sqrt.s
+that reads it, and it adds one after a write of $f0 that sqrt.s does not read.
+Ps2EeAs 1.8.19.316, 1.9.6.516 and 1.9.25.758 follow the operand.  All other
+single-precision entries of the table agree with their operands.
+
+Applies after 0059-rac5-gas-r5900-loop6.patch; only the r5900-loop6 assembler has it.
+
+--- a/opcodes/mips-opc.c
++++ b/opcodes/mips-opc.c
+@@ -937,7 +937,7 @@
+ {"round.w.s", "D,S",	0x4600000c, 0xffff003f, WR_D|RD_S|FP_S,	I2	},
+ {"rsqrt.d", "D,S",	0x46200016, 0xffff003f, WR_D|RD_S|FP_D,	I4	},
+ {"rsqrt.s", "D,S",	0x46000016, 0xffff003f, WR_D|RD_S|FP_S,	I4	},
+-{"rsqrt.s", "D,S,T",	0x46000016, 0xffe0003f, WR_D|RD_S|FP_S, T5      },
++{"rsqrt.s", "D,S,T",	0x46000016, 0xffe0003f, WR_D|RD_S|RD_T|FP_S, T5      },
+ {"sb",      "t,o(b)",	0xa0000000, 0xfc000000,	SM|RD_t|RD_b,	I1	},
+ {"sb",      "t,A(b)",	0,    (int) M_SB_AB,	INSN_MACRO,	I1	},
+ {"sc",	    "t,o(b)",	0xe0000000, 0xfc000000, SM|RD_t|WR_t|RD_b,	I2	},
+@@ -997,7 +997,7 @@
+ {"sne",     "d,v,I",	0,    (int) M_SNE_I,	INSN_MACRO,	I1	},
+ {"sq",	    "t,o(b)",	0x7c000000, 0xfc000000,	SM|RD_t|RD_b,	T5	},
+ {"sqrt.d",  "D,S",	0x46200004, 0xffff003f, WR_D|RD_S|FP_D,	I2	},
+-{"sqrt.s",  "D,T",	0x46000004, 0xffe0f83f, WR_D|RD_S|FP_S, T5      },
++{"sqrt.s",  "D,T",	0x46000004, 0xffe0f83f, WR_D|RD_T|FP_S, T5      },
+ {"sqrt.s",  "D,S",	0x46000004, 0xffff003f, WR_D|RD_S|FP_S,	I2	},
+ {"srav",    "d,t,s",	0x00000007, 0xfc0007ff,	WR_d|RD_t|RD_s,	I1	},
+ {"sra",     "d,w,s",	0x00000007, 0xfc0007ff,	WR_d|RD_t|RD_s,	I1	}, /* srav */

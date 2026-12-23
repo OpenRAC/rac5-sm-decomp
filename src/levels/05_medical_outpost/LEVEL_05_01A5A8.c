@@ -1,4 +1,25 @@
-/* LEVEL_05:0x01A5A8 -- placement copy of LEVEL_01_01B010.c: per-frame update that runs the level's subsystem passes in order. */
+/* RAC5 role
+ * Symbol: func_01A5A8
+ * Name: RenderView
+ * Kind: descriptive
+ * Subsystem: Graphics / Frame
+ * Confidence: high
+ * Behavior: Draws one view of the level. It selects the view, culls the
+ *   objects and sorts the draw layers. Then it draws in a fixed order the
+ *   static objects, the shrubs, the queued mesh parts in two passes, a shadow
+ *   pass over the shrubs near the player, and the screen effects, and between
+ *   them it runs the queued callbacks of ranges of layers. Several switches
+ *   leave single passes out.
+ * Evidence: The camera, fog and layer functions get the number of the view.
+ *   func_07B3D8 culls the objects, func_081798 draws the static objects,
+ *   func_080430 the shrubs, func_08DC60 the queued mesh parts and func_097C20
+ *   runs the callbacks of a range of layers. LEVEL_01:0x01B388 calls it for
+ *   every active view.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x01A5A8; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_05.REL:0x01A5A8 */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -8,6 +29,13 @@ typedef struct {
     unsigned char pad3C[0x59C - 0x3C];
     void *p59C;
 } Actor;
+
+typedef struct {
+    float x;
+    float y;
+    float z;
+    float w;
+} Sphere;
 
 extern Actor D_00220E40;
 extern int D_001DE798;
@@ -36,7 +64,7 @@ extern void func_0A06D0(int, int);
 extern void func_017600(void);
 extern char *func_0011C8(void);
 extern void func_081798(char *, int);
-extern void func_080430(char *, int, float *, int);
+extern void func_080430(char *, int, Sphere, int);
 extern void func_07C6B0(void);
 extern void func_08DC60(int, int);
 extern void func_081BC8(void);
@@ -58,7 +86,7 @@ extern void func_0AE690(void);
 void func_01A5A8(int frame)
 {
     Actor *player;
-    float v[4];
+    Sphere v;
     Vec3 tmp;
     char *p;
 
@@ -88,10 +116,10 @@ void func_01A5A8(int frame)
     func_097C20(4, 5, frame);
     player = &D_00220E40;
     if (player != 0) {
-        v[0] = player->x;
-        v[1] = player->y;
-        v[2] = player->z;
-        v[3] = 4.0f;
+        v.x = player->x;
+        v.y = player->y;
+        v.z = player->z;
+        v.w = 4.0f;
         p = func_0011C8();
         func_080430(p + 0x30, D_001DE7A4, v, 0);
     }

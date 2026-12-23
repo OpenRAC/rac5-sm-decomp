@@ -1,5 +1,21 @@
-/* LEVEL_10:0x1DCE70 -- placement copy of LEVEL_01_1D7260.c: copies a vector into a local record with two fixed floats and a selected pointer, then calls a helper. */
+/* RAC5 role
+ * Symbol: func_1DCE70
+ * Name: SludgeArmor_SpawnFlung
+ * Kind: descriptive
+ * Subsystem: Player armor / Sludge effect
+ * Confidence: medium
+ * Behavior: Starts one flung piece of the sludge effect at a point. It fills
+ *   a burst record with the point, a radius of 0.1, two factors of 0.2 and one
+ *   of two settings chosen by the flag, and emits one particle from it.
+ * Evidence: func_1E9740 emits particles around the point of a burst record,
+ *   and D_00212210 and D_0021220C are the two particle groups. The same
+ *   function in OpenRAC/rac-sac-decomp is named SludgeArmor_SpawnFlung, with a
+ *   point and a bool.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x1DCE70; 17 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_10.REL:0x1DCE70 */
 struct Rec1D7260 {
     float v[3];
     float f_0C;
@@ -13,7 +29,7 @@ extern int D_00212210;
 extern int D_0021220C;
 extern char D_00233E38[];
 extern char D_00233E10[];
-int func_1E9740(int a, int b, struct Rec1D7260 *c, int d, float e, float f);
+void func_1E9740(int a, int b, struct Rec1D7260 *c, int d, float e, float f);
 
 void func_1DCE70(float *src, int flag)
 {

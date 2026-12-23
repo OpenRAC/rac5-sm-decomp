@@ -1,3 +1,21 @@
+/* RAC5 role
+ * Symbol: func_16B6C0
+ * Name: LeaveLaserTracerScope
+ * Kind: descriptive
+ * Subsystem: Weapons / Laser Tracer
+ * Confidence: medium
+ * Behavior: Ends the use of the scope. It clears a flag of the weapon and
+ *   one value of the player, lets the zoom shrink by 1/6 per frame and starts
+ *   animation 0. The second argument is not read.
+ * Evidence: func_077408 blends an animation in. LEVEL_01:0x182F90, the
+ *   update of the scope, calls it and passes the settings entry of the upgrade
+ *   level. The meaning of the cleared flag and of the player value is not
+ *   established.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x16B6C0; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_24.REL:0x16B6C0 */
 typedef struct {
     char pad00[0xFEC];
     int fFEC;
@@ -18,7 +36,7 @@ typedef struct {
 
 void func_077408(void *a, int b, int c, int d, float e, float f);
 
-void func_16B6C0(Rec *a0)
+void func_16B6C0(Rec *a0, void *tuning)
 {
     Sub *p;
     Sub2 *q;

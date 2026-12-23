@@ -22,7 +22,7 @@
 /* LEVEL_19.REL:0x14E3A8 */
 typedef struct Handlers {
     char pad00[0xDC];
-    void (*cb)(void);
+    void (*cb)(void *object);
 } Handlers;
 
 typedef struct Shared {
@@ -55,7 +55,7 @@ extern Packed D_001BEC3C;
 extern unsigned int D_0024E3C0;
 extern char D_001D4D18[];
 extern char D_001D4D28[];
-extern void func_14F758(void);
+extern void func_14F758(void *object);
 extern void *memset(void *, int, unsigned int);
 extern int func_0224A8(int a, int b);
 extern void func_020E28(char *sub, int a, int b, int c);

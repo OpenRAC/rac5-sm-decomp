@@ -1,4 +1,22 @@
-/* LEVEL_06:0x170860 -- placement copy of LEVEL_01_17D638.c: stores four packed-id lookup results into a table. */
+/* RAC5 role
+ * Symbol: func_170860
+ * Name: InitWeaponParticleGroups
+ * Kind: descriptive
+ * Subsystem: Particles / Weapon effects
+ * Confidence: medium
+ * Behavior: Looks up the five particle groups that one weapon uses and
+ *   stores their numbers. The keys are built from texture numbers of the level
+ *   configuration and fixed render bits.
+ * Evidence: func_1CD688, func_0F7910, func_1D5CF8 and func_1D6A90 return the
+ *   number of a group with a given draw callback. func_1709D0 is the step of
+ *   the first group; it belongs to weapon 11 and starts the particles of the
+ *   other groups. LEVEL_01:0x17E078 calls this function during the set-up of
+ *   the weapon.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x170860; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_06.REL:0x170860 */
 struct Src {
     unsigned int f0;
     char pad4[0x58];
@@ -18,8 +36,8 @@ struct Dst {
 };
 extern struct Src D_00284B40;
 extern struct Dst D_003837F8;
-extern int func_1709D0(void);
-extern int func_1CD688(unsigned int id, int (*cb)(void));
+extern void func_1709D0(void *particle);
+extern int func_1CD688(unsigned int id, void (*cb)(void *particle));
 extern int func_0F7910(unsigned int id);
 extern int func_1D5CF8(unsigned int id);
 extern int func_1D6A90(unsigned int id);

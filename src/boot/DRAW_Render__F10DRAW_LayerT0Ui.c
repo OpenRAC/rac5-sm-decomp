@@ -7,10 +7,10 @@
  * Behavior: Draws a range of layers of one draw context when drawing is
  *   enabled. Submits the meshes that lie in the range between a begin and an
  *   end call, then runs the callbacks registered for each layer in order.
- * Evidence: The boot symbol table names this address. The per-layer mesh counts
- *   are running totals, so their difference gives the meshes of the range.
- *   func_1E79380, func_1E79510 and func_1E794A8 start, draw and end the batch.
- *   Layers 20 to 23 use the second mode.
+ * Evidence: The boot symbol table names this address. The per-layer mesh
+ *   counts are running totals, so their difference gives the meshes of the
+ *   range. func_01E79380, func_1E79510 and func_1E794A8 start, draw and end
+ *   the batch. Layers 20 to 23 use the second mode.
  * Scope: SCUS_976.15, BOOT 0x01E7A0C0, one placement
  */
 
@@ -40,7 +40,7 @@ typedef char DrawRenderNode_size[sizeof(DrawRenderNode)==12 ? 1 : -1];
 typedef char DrawRenderContext_size[sizeof(DrawRenderContext)==0x170C ? 1 : -1];
 extern unsigned char g_bDoDraw;
 extern DrawRenderContext D_01F67E50[];
-extern void func_1E79380(int mode, unsigned int context);
+extern void func_01E79380(int mode, unsigned int context);
 extern void func_1E79510(DrawRenderMesh *begin, DrawRenderMesh *end);
 extern void func_1E794A8(int mode);
 
@@ -59,7 +59,7 @@ void DRAW_Render__F10DRAW_LayerT0Ui(int first, int last, unsigned int context)
             DrawRenderMesh *base = D_01F67E50[context].meshAnchor;
             DrawRenderMesh *begin = base + beginCount;
             DrawRenderMesh *limit = base + endCount;
-            func_1E79380(mode, context);
+            func_01E79380(mode, context);
             func_1E79510(begin, limit);
             func_1E794A8(mode);
         }

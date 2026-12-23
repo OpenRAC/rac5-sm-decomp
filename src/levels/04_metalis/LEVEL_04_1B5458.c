@@ -128,7 +128,7 @@ extern void Gum_UpdateMatrix(void) __asm__("UpdateMatrix__Q34scee3Psp3Gumv");
 extern void Gum_DirtyAllMatricies(void) __asm__("DirtyAllMatricies__Q34scee3Psp3Gumv");
 extern int func_0972A8(Material *material, unsigned int slot, unsigned int frame, int colors);
 extern void func_0A5B20(int state);
-extern void func_0A5C28(void);
+extern void func_0A5C28(int mode);
 extern void func_0A5CA0(int a, int b);
 extern void func_0A5CB0(float a, float b);
 extern void func_0A5CD0(void);
@@ -316,7 +316,7 @@ void func_1B5458(Object *object, Request *request)
             for (k = 0; k < surface->vertex_count; k++)
                 VertexNormal(surface, vertices, k);
 
-            ((void (*)(int mode))func_0A5C28)(1);
+            func_0A5C28(1);
             func_0A5B20(4);
             func_0A5DD8(0, 2, 10, 0, 0xFFFFFFFF);
             func_0A5B20(9);

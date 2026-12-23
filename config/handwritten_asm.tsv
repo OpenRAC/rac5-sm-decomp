@@ -108,7 +108,7 @@ boot	QueryIntrContext	0x01ED1658	16	cop0	coprocessor-0 access: mfc0 Status; Open
 boot	DisableIntc	0x01ED1668	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)
 boot	EnableIntc	0x01ED16D0	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)
 boot	DisableDmac	0x01ED1738	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)
-boot	EnableDmac	0x01ED17A0	320	cop0	coprocessor-0 access: mfc0 Status
+boot	EnableDmac	0x01ED17A0	104	cop0	coprocessor-0 access: mfc0 Status
 boot	DelayThread	0x01ED1A70	200	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011FC78, src/boot_elf/core/11FBD8.c)
 boot	DIntr	0x01ED8AD0	80	cop0	coprocessor-0 access: mfc0 Status, di; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00124920, src/boot_elf/core/1245A0.c)
 boot	SetT2	0x01ED9240	112	cop0	coprocessor-0 access: mfc0 Status, di, mtc0 Status, mtc0 ErrorEPC, eret; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00125090, src/boot_elf/core/124FB8.c)

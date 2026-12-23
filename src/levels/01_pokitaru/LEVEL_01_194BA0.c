@@ -1,4 +1,24 @@
-/* LEVEL_01:0x194BA0 -- draws the two trail effects of an actor: first call builds both emitters, later calls refresh their transforms every fourth frame. */
+/* RAC5 role
+ * Symbol: func_194BA0
+ * Name: DrawMootatorTrails
+ * Kind: descriptive
+ * Subsystem: Weapons / Mootator
+ * Confidence: medium
+ * Behavior: Draws the two trails of the Mootator beam between the stored
+ *   start and end points. The first call starts both trails, a narrow and a
+ *   wide one, with the colors of the upgrade level. Later calls mark every
+ *   fourth frame the end of each trail with one short beam. The length of the
+ *   beam is passed but not read.
+ * Evidence: func_024EA0 tests the level of gadget 13 of the owner and
+ *   selects the colors in D_00224870 and D_00224878. func_1D5DC0 starts a beam
+ *   of steps between two points, func_1D5FF0 reads the position of a trail and
+ *   func_1D4320 adds a beam effect. LEVEL_01:0x1944A0 calls this function with
+ *   the length after it has set the two points.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x194BA0; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_01.REL:0x194BA0 */
 typedef struct Owner {
     char pad_00[0xF8];
     int kind;
@@ -37,7 +57,7 @@ extern void func_1D5DC0(void * p0, int c, void * p1, void * p2, void * p3, void 
 extern void func_1D5FF0(void *src, void *dst);
 extern void func_1D4320(int g, void * p0, void * p1, float a, float b, float c, float d, float e, float f, int h);
 
-void func_194BA0(Actor *actor)
+void func_194BA0(Actor *actor, float length)
 {
     Fx *fx;
     int idx;

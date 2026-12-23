@@ -78,7 +78,7 @@ struct Obj {
 
 extern StateSet D_0016FF50;
 extern char *func_0FCE88(struct Queue *queue, int handler, float delay);
-extern void func_0FD0E0(void);
+extern void func_0FD0E0(void *out, void *entry, float weight);
 
 static __inline__ void Add3(Vec3 *dst, Vec3 *a, Vec3 *b)
 {

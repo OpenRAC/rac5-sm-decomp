@@ -1,5 +1,23 @@
-/* LEVEL_01:0x126C40 -- projects a vector onto three basis axes scaled by inverse squared length. */
-void func_126C40(float *out, float *m, float *v)
+/* RAC5 role
+ * Symbol: func_126C40
+ * Name: VEC_MulInvertMat3Vec3
+ * Kind: descriptive
+ * Subsystem: Vector math / Matrix
+ * Confidence: high
+ * Behavior: Multiplies a vector by the inverse of a 3 by 3 matrix whose axes
+ *   are perpendicular: each result is the dot product with one axis divided by
+ *   the squared length of that axis. The last argument, 0 in the known call,
+ *   is not read.
+ * Evidence: The three quotients undo a rotation with a scale per axis. The
+ *   same function in OpenRAC/rac-sac-decomp is named VEC_MulInvertMat3Vec3;
+ *   its last parameter is a hint that the matrix is orthogonal.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x126C40, LEVEL_02.REL + 0x12CF78,
+ *   LEVEL_03.REL + 0x124E00 and 9 more placements of this source; 12 complete
+ *   USA placements share this behavior
+ */
+
+/* LEVEL_01.REL:0x126C40 */
+void func_126C40(float *out, float *m, float *v, int unused)
 {
     float *c0 = m;
     float *c1 = m + 3;

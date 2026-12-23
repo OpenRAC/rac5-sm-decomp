@@ -18,7 +18,7 @@
 /* LEVEL_04.REL:0x18F868 */
 struct Hook {
     char pad_00[0xE0];
-    void (*cb_E0)(void);
+    void (*cb_E0)(void *actor);
 };
 struct Mid {
     char pad_00[0x48];
@@ -61,7 +61,7 @@ extern void func_202130(char *record);
 extern void func_189B90(char *record);
 extern void func_188B50(char *item);
 extern char D_003B0820[];
-extern void func_03E230(void);
+extern void func_03E230(void *actor);
 
 void func_18F868(struct Obj *o)
 {

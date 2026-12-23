@@ -7,7 +7,8 @@
  * Behavior: Multiplies a vector by the inverse of a 3 by 3 matrix. It forms
  *   the nine cofactors, divides 1.0 by the determinant without a test for
  *   zero, and writes the three scaled sums to the output, which may be the
- *   same vector as the input.
+ *   same vector as the input. The last argument, 0 in the known call, is not
+ *   read.
  * Evidence: The nine differences of products are the cofactors of the matrix
  *   read from the second parameter, and the determinant is formed from its
  *   first column with three of them. The input is read completely before the
@@ -25,7 +26,7 @@ typedef struct Vec3 {
     float z;
 } Vec3;
 
-void func_126B10(Vec3 *out, const float m[3][3], const Vec3 *in)
+void func_126B10(Vec3 *out, const float m[3][3], const Vec3 *in, int unused)
 {
     float m00 = m[0][0];
     float m01 = m[0][1];

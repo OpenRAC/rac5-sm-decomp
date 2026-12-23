@@ -145,7 +145,7 @@ extern void func_036608(Player *player);
 extern float func_06F1F0(void *animator);
 extern int func_06F218(void *animator, int mode);
 extern void func_154D38(Hook *hook);
-extern void func_124A50(void);
+extern void func_124A50(Anchor *anchor);
 extern void func_154CC8(Hook *hook);
 extern void func_058380(void *context);
 extern Matrix *func_000E40(void);
@@ -361,7 +361,7 @@ void func_058EE0(Player *player)
         FaceAnchor(player);
         CheckRelease(player, pad);
         if (func_06F218(player->animator, 0) || player->reachB90 == 1.0f) {
-            ((void (*)(Anchor *anchor))func_124A50)(player->anchor);
+            func_124A50(player->anchor);
             if (player->released) {
                 player->next_action = 0;
                 player->airborne = 0;

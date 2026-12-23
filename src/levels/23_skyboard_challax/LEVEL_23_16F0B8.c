@@ -1,4 +1,24 @@
-/* LEVEL_23:0x16F0B8 -- placement copy of LEVEL_01_1841D0.c: resets an object's state, points its record at the global game block, starts the embedded part, installs a handler, programs the game block with two sample tables and three floats, runs the record's sub-initializers and returns 1. */
+/* RAC5 role
+ * Symbol: func_16F0B8
+ * Name: LaserTracer::activate
+ * Kind: recovered
+ * Subsystem: Weapons / Laser Tracer
+ * Confidence: high
+ * Behavior: Activates the Laser Tracer. It prepares the settings table,
+ *   links the record to the player, refreshes the availability flags of the
+ *   item part, installs the callback that draws the weapon and sends the view
+ *   settings of the weapon to the player. Then it sets up the beam, the trail
+ *   and the scope and returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of LaserTracer. func_16EE60 fills the settings table,
+ *   func_0219E0 rewrites the flag bits of an item record for a gadget, here
+ *   number 11, func_16F7D0 draws the beam and the trail, func_064570 copies
+ *   the view settings and func_16F010 resets the scope.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x16F0B8; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x16F0B8 */
 typedef struct {
     float f[2];
     int n;
@@ -44,7 +64,7 @@ extern void func_168478(char *item);
 extern void func_169448(char *a0);
 extern void func_16EE60(void);
 extern void func_16F010(char *a0);
-extern void func_16F7D0(void);
+extern void func_16F7D0(void *object);
 extern void func_1B6FC0(struct A1E8F08 *p, struct B1E8F08 *b, int c);
 extern void func_1B7070(char *a0, char *a1);
 extern void func_0219E0(char *part, int a1, int a2, int a3);

@@ -59,7 +59,7 @@ typedef struct BeamState {
 } BeamState;
 
 typedef struct Beam {
-    void *update;
+    void (*update)(struct Beam *beam);
     int pad04;
     unsigned int colour0;
     Vec3 start;
@@ -71,7 +71,7 @@ typedef struct Beam {
 } Beam;
 
 extern Texture D_002AF2C0[];
-extern void func_189A00(void);
+extern void func_189A00(Beam *beam);
 extern Beam *func_09A298(int a, int b, unsigned int c, int kind, int last);
 extern void func_12C460(void *dst, void *mat, void *vec);
 extern float sqrtf(float x);

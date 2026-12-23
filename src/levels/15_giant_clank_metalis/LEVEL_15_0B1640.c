@@ -102,7 +102,7 @@ extern void func_081290(int);
 extern void func_0813E0(int, int);
 extern void func_0813E8(int, int);
 extern void func_0813F0(int, int);
-extern void func_0813F8(void);
+extern void func_0813F8(int, int, int, int);
 extern void func_081270(int);
 extern void func_081508(int, int, int);
 extern void func_081528(int, int, int, int, int);
@@ -150,7 +150,7 @@ void func_0B1640(void)
     func_0813E0(1, 1);
     func_0813E8(0, 1);
     func_0813F0(0, 0);
-    ((void (*)(int, int, int, int))func_0813F8)(0, 0, 1, 0);
+    func_0813F8(0, 0, 1, 0);
     func_081270(9);
     func_081270(4);
     func_081270(0);

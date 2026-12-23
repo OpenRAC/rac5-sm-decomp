@@ -52,7 +52,7 @@ extern Vec4 D_001CDF48;
 
 extern float sqrtf(float x);
 extern void func_168188(Obj *o, Mat *frame);
-extern void func_1682A8(Obj *o, Vec4 *from, Vec4 *to, float dist);
+extern int func_1682A8(Obj *o, Vec4 from, Vec4 to, float dist);
 
 static __inline__ void Copy(Vec4 *d, Vec4 *s)
 {
@@ -126,6 +126,6 @@ void func_1677A8(Obj *o, float step)
         Copy(&u.path[0], &o->pos);
         AddScaled(&o->pos, &o->pos, &o->dir, dist);
         Copy(&u.path[1], &o->pos);
-        func_1682A8(o, &u.path[0], &u.path[1], dist);
+        func_1682A8(o, u.path[0], u.path[1], dist);
     }
 }

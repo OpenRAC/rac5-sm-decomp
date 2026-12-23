@@ -58,7 +58,8 @@ focused PR. Reserve bodies under test through the existing coordination process.
   [aggregate copies](#blocker-07), [float copies](#blocker-08),
   [symbol pages](#blocker-11), [multiple bodies](#blocker-12),
   [calls and ABI](#blocker-13), [absolute addresses](#blocker-14),
-  [ownership and alignment](#blocker-18).
+  [ownership and alignment](#blocker-18),
+  [frame space and unread values](#blocker-19).
 - **Build profiles.** [Assemblers](#blocker-15), [compiler routing](#blocker-17).
 
 ## Blockers
@@ -126,17 +127,14 @@ example is now accepted after correcting the getter call and adopting a
 returning-branch guard. See the [getter review](matching-blockers-findings.md#context-assisted-structural-search-27-november-2026)
 and [call scheduling measurements](matching-blockers-findings.md#blocker-02).
 
-**Repeated nonzero arguments.** No source form tried so far changes the
-order in `BLOOM_Downsample`. A post-reload tie breaker reproduces
-it in a full USA BOOT replay and preserves 23 accepted
-objects. Investigate the three regressions and seek another exact case
-before qualification. See the [repeated argument controls](matching-blockers-findings.md#usa-boot-repeated-arguments-13-december-2026).
-
-**Argument reuse and decrements.** Two experimental scheduling changes
-reproduce the retained USA BOOT `BLOOM_Upsample` in a complete ELF replay.
-The argument reuse change breaks an exact palette update. Keep the
-ordinary profile and look for independent evidence distinguishing the
-two call sites. See the [paired controls](matching-blockers-findings.md#usa-boot-scheduling-around-calls-02-12-december-2026).
+**Repeated arguments and decrements around calls.** Resolved for
+`BLOOM_Downsample` and `BLOOM_Upsample` on 23 December 2026. In both, one step
+written as a statement macro leaves a loop note that gives the order of the
+game. No compiler change is needed
+([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-with-the-original-compiler-line-23-december-2026)).
+The compiler experiments remain on record:
+[repeated arguments](matching-blockers-findings.md#usa-boot-repeated-arguments-13-december-2026)
+and [scheduling around calls](matching-blockers-findings.md#usa-boot-scheduling-around-calls-02-12-december-2026).
 
 **Nested loops.** Counting previously inserted padding in the post-delay-slot
 pass reproduces the 216-byte `SIG_CalcCaseInsensitiveSignature` witness.
@@ -144,6 +142,8 @@ All 764 accepted default-route BOOT sources emit identical assembly between
 the two measured builds, as do the 1,576 accepted default-route REL sources
 selected for multiple loops. See the
 [audit](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026).
+The body is accepted since 23 December 2026 with the SN compiler, which needs no
+change ([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-with-the-original-compiler-line-23-december-2026)).
 
 **Nested calls.** Move a final call out of an inner `if` when its delay slot
 is empty and the branch offset is off. Assign a pointer argument to its own
@@ -157,8 +157,9 @@ measured GPR/FPR save order. Entry-local materialization and 128-bit callee
 saves are separate questions. The experimental quadword-save route reproduces
 the 244-byte `MCPFONT_DrawTextureSimpleArea` body in the complete USA BOOT.
 All 23 accepted BOOT controls on the original GNU trial route emit different
-assembly when quadword saves are enabled. Route the font routine separately
-for qualification. See the [audit](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026)
+assembly when quadword saves are enabled. The font routine and
+`UTIL_Draw3DTexturedQuad` are accepted with `gnu-ee-trial-stack-slots`, one
+route per source ([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-with-the-original-compiler-line-23-december-2026)). See the [audit](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026)
 and [prologue measurements](matching-blockers-findings.md#blocker-03).
 
 ### Blocker 04
@@ -224,10 +225,10 @@ argument and return contract. The approach has placement evidence in
   need the division padding of `gnu-ee-trial-divpad` and Ps2EeAs, which adds no
   hazard padding before a label. Try this pair when a body differs only in padding
   ([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-from-the-retained-sources-21-december-2026)).
-- **Mixed padding.** `CAMERA_SetFovX` and `VEC_AngleBetweenVectors` have
-  private local exacts on a sqrt-only variant. Boot division sites still show
-  variable spacing. Test any public proposal per source against accepted
-  controls and the observed counterexamples in the
+- **Mixed padding.** Resolved for `CAMERA_SetFovX`, `VEC_AngleBetweenVectors` and
+  `DISPLAY_CalcFovX` on 23 December 2026. The debug line labels of the SN compiler
+  line decide the padding ([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-with-the-original-compiler-line-23-december-2026)).
+  Earlier counterexamples are in the
   [boot retries](matching-blockers-findings.md#retained-usa-boot-near-misses-revisited-28-november-2026).
   See also the [divpad measurements](matching-blockers-findings.md#blocker-09).
 
@@ -320,7 +321,8 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
   `SYSTEM_UploadMatrix`. With one display-list pointer per packet, the body
   differs from retail in two words, one register choice. The same change
   restores the zero materialization and extent of `FlushTexTransform`, whose
-  accepted route is ProDG. See the
+  accepted route is ProDG. Both bodies are accepted with the SN compiler, which
+  keeps the zero quadword ([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-with-the-original-compiler-line-23-december-2026)). See the
   [two-body comparison](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026).
 - **Computed quadwords.** The USA BOOT `dlib_displist_add_call` stores the
   incoming upper half of its tag register, independently of its two C
@@ -358,13 +360,44 @@ killing every load.
   with one zero alignment word after the body. The entry evidence includes
   two reviewed callback registrations. The same review admitted
   [the other unnamed boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-from-the-retained-sources-21-december-2026)
-  of that date.
+  of that date. On 23 December 2026 another 238 were accepted. For functions that
+  nothing calls directly, the entry evidence is an address that the program keeps
+  ([functions without a symbol](matching-blockers-findings.md#usa-boot-functions-without-a-symbol-23-december-2026)).
 - **Compare only the body.** A search interval can hold other code after the
   body. Compare the compiled length first; several retained boot bodies were
   recorded as near misses because of the code behind them.
 - **Internal joins.** The `LEVEL_16:0x16BB98` measurements show a
   difference inside the body and conflicting caller contracts. Reopen on a
   measured join or ABI correction. [Measurements](matching-blockers-findings.md#blocker-18)
+
+### Blocker 19
+
+**Rule — frame space and values that nobody reads.** Working rule 6 excludes C whose
+only purpose is to steer the compiler. Two kinds of statement look like that and are
+not, because the retail program itself holds their trace:
+
+- **Reserved frame space.** The retail frame keeps bytes that no instruction reads or
+  writes: an unused local of the original, or a scoped C++ object whose constructor and
+  destructor are empty in the release. An unused local, or such an object, may stand for
+  them when the size and the place of the gap are measured in the retail body, no
+  instruction touches it, and no form without it is exact. Its declaration says so, for
+  example `/* unused; the retail frame reserves these 16 bytes */`. RAC1 and RAC2 accept
+  the same: `float pad[4]; /* unused; keeps the frame layout */` in
+  `src/overlays/l14_oltanis/bolt_thief_and_path_cameras.c` of OpenRAC/rac1-decomp, and
+  the unused vectors of `src/game/0032EB28-turret-g8.c` and
+  `src/levels/09_dobbo/L09_002F8BA0-g8.c` of OpenRAC/rac2-decomp.
+- **Unread values with instructions.** A value, compare or call whose result nobody
+  reads is original behavior when the retail body still holds instructions of it that no
+  other statement explains: a constant, half of an address, a compare, a store that is
+  never loaded. The comment names those instructions.
+
+Everything else stays refused: an ignored compare or call without a retail instruction,
+an empty `if` or loop, a dead assignment, `volatile` without a second writer. Such a body
+stays in `nonmatching/` with its measured difference.
+
+This rule was written on 23 December 2026. Earlier entries of the measurements refuse
+unused locals that only restore a frame size; those bodies may be reviewed again under
+these conditions.
 
 ## Closed walls
 

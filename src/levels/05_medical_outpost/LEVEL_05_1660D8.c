@@ -20,7 +20,7 @@
 /* LEVEL_05.REL:0x1660D8 */
 typedef struct Hooks {
     char pad_00[0xDC];
-    void (*update)(void);
+    void (*update)(void *object);
 } Hooks;
 
 typedef struct State {
@@ -54,7 +54,7 @@ extern unsigned int D_001F694C[];
 extern unsigned int D_00283C80[];
 extern char D_0020F010[];
 extern char D_0020F020[];
-extern void func_167488(void);
+extern void func_167488(void *object);
 extern int func_023E38(int a, int b);
 extern void func_0227D0(void *p, int a, int b, int c);
 extern void func_068A20(void *blk, void *first, void *second, int mode, float fx, float fy, float fz);

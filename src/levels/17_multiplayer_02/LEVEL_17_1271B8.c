@@ -53,7 +53,7 @@ typedef struct {
 } View;
 
 typedef struct Streak {
-    int (*update)(struct Streak *streak);
+    void (*update)(struct Streak *streak);
     char pad04[0x58];
     Actor *owner;
 } Streak;
@@ -80,7 +80,7 @@ extern void func_0D3560(int group, const Vec4 *position, const Vec4 *velocity, u
                         int count, int first, int c, unsigned int views);
 extern void func_102B88(Matrix *out, float x, float y, float z, float angle);
 extern void func_103D88(Vec4 *out, const Matrix *matrix, const Vec4 *in);
-extern int func_126888(Streak *streak);
+extern void func_126888(Streak *streak);
 
 static __inline__ float RandomUnit(void)
 {

@@ -93,7 +93,7 @@ static __inline__ unsigned char IsUsable(Entity *entity)
     return !state->blocked;
 }
 
-int func_173420(Object *object)
+unsigned char func_173420(Object *object)
 {
     Config *config = object->config;
     State *state = object->state;

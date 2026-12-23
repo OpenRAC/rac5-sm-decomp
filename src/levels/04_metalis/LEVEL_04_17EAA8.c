@@ -1,5 +1,22 @@
-/* LEVEL_04:0x17EAA8 -- placement copy of LEVEL_01_1715B0.c: aims a mover at a target point, steps its position by its velocity scaled by the time step, and returns the distance to the target. */
+/* RAC5 role
+ * Symbol: func_17EAA8
+ * Name: FlyTowardPoint
+ * Kind: descriptive
+ * Subsystem: Weapons / Bee mine
+ * Confidence: high
+ * Behavior: Moves a bee one step toward a point. It takes the direction to
+ *   the point, turns the axes of the object toward it with a damped spring,
+ *   adds the velocity times the speed of the bee to the position and applies
+ *   the size of the bee to its axes. Returns the distance to the point before
+ *   the step. The third argument is not read.
+ * Evidence: func_0138D0 springs the forward axis and rebuilds the basis, and
+ *   func_17F168 multiplies the three axes by a factor. LEVEL_01:0x170248, the
+ *   state machine of the bee, passes 0.1 or 0.5 as the third argument.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x17EAA8; 16 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_04.REL:0x17EAA8 */
 struct Info1715B0 {
     char pad0[0x10];
     char sub[0x40];
@@ -38,7 +55,7 @@ static __inline__ void Madd1715B0(float *dst, float *v, float t)
     dst[2] = dst[2] + v[2] * t;
 }
 
-float func_17EAA8(struct Obj1715B0 *o, float *t)
+float func_17EAA8(struct Obj1715B0 *o, float *t, float step)
 {
     float d[3];
     float len;

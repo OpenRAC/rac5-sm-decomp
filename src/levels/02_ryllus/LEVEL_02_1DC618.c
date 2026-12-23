@@ -1,4 +1,23 @@
-/* LEVEL_02:0x1DC618 -- placement copy of LEVEL_01_1C71C8.c: initialises the object: clears its record, installs the owner's update handler, configures the global block with the two sample tables and sets up the sub-record. */
+/* RAC5 role
+ * Symbol: func_1DC618
+ * Name: Wrench::activate
+ * Kind: recovered
+ * Subsystem: Weapons / Wrench
+ * Confidence: high
+ * Behavior: Activates the wrench. It clears its record and its three armor
+ *   effect records, installs the per-frame callback, sends the view settings
+ *   of the weapon to the player, sets the late update flag and prepares one
+ *   particle block. Returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of Wrench. func_1DD380 runs the armor effects and tests
+ *   the swing for hits, func_135628 resets the effect records, func_06FE50
+ *   copies the view settings and func_09DB78 initializes a particle block for
+ *   the group in D_0021DF14.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x1DC618; 17 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_02.REL:0x1DC618 */
 typedef struct Sample {
     float f[2];
     int n;
@@ -11,7 +30,7 @@ typedef struct Block {
 
 typedef struct Owner {
     char pad0[0xDC];
-    void (*handler)(void);
+    void (*handler)(void *object);
 } Owner;
 
 typedef struct Rec {
@@ -42,7 +61,7 @@ extern Sample D_0022CDD8;
 extern int D_0021DF14;
 extern void *memset(void *, int, unsigned int);
 extern void func_135628(void *p);
-extern void func_1DD380(void);
+extern void func_1DD380(void *object);
 extern void func_06FE50(Block *blk, Sample *first, Sample *second, int mode, float fx, float fy, float fz);
 extern void func_09DB78(void *p, int a, int b);
 

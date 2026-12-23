@@ -1,11 +1,21 @@
-/*
- * USA boot 0x01E8CB30, 224 bytes. An isolated SN link reproduces the complete
- * body with the pinned GNU EE profile (-O2 -G0).
- * WAD_LoadInternal passes this refill callback to TJZIP_Decompress.
- * Before integration, reconcile the wait wrapper's signed return and the
- * parser's callback declaration with their retail callers.
+/* RAC5 role
+ * Symbol: WAD_DecompCallback__FPUc
+ * Name: WAD_DecompCallback
+ * Kind: recovered
+ * Subsystem: Files / WAD loading
+ * Confidence: high
+ * Behavior: Refill function of the WAD unpacker: waits for the read that is
+ *   under way, sends the number of open bytes as progress and starts the read
+ *   of the next 512 KB into the other half of the buffer. Returns the address
+ *   of the next piece, or null after an error.
+ * Evidence: The boot symbol table names this address. func_01E8CC10 passes
+ *   this address to TJZIP_Decompress__FPUcT0UiPUiT0PFPUc_PUc. D_01EF5CE4 is
+ *   the open file and D_01EF5CE8 the number of packed bytes that are not
+ *   requested yet; both are set by func_01E8CC10.
+ * Scope: SCUS_976.15, BOOT 0x01E8CB30, one placement
  */
 
+/* USA boot 0x01E8CB30, 224 bytes. */
 enum {
     WAD_READ_CHUNK_BYTES = 0x80000,
     WAD_SECTOR_BYTES = 0x800
@@ -16,7 +26,7 @@ extern unsigned int D_01EF5CE8;      /* Compressed bytes still to queue. */
 
 extern int higIoWaitAsync__FiPUi(int handle, unsigned int *result);
 extern int MCPI_GetTheirMsgBoxId__Fv(void);
-extern void MCPI_SendProgress__Fii(int box, int progress);
+extern int MCPI_SendProgress__Fii(int box, int progress);
 extern int HIT_freadAsync__FPvUiUiPi(void *buffer, unsigned int size,
                                    unsigned int count, int handle);
 

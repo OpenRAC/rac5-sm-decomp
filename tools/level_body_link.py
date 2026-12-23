@@ -25,11 +25,21 @@ from pathlib import Path
 ELF_HEADER = struct.Struct("<HHIIIIIHHHHHH")
 SECTION_HEADER = struct.Struct("<IIIIIIIIII")
 ELF_SYMBOL = struct.Struct("<IIIBBH")
-SHT_SYMTAB, SHT_REL, SHT_RELA = 2, 9, 4
+SHT_PROGBITS, SHT_SYMTAB, SHT_REL, SHT_RELA = 1, 2, 9, 4
+SHF_ALLOC = 2
 SHN_UNDEF, SHN_COMMON = 0, 0xFFF1
 STB_GLOBAL, STT_FUNC = 1, 2
 ADDRESS_IN_NAME = re.compile(r"^(?:func|D|DAT|d|jtbl|lbl|sub|off)_([0-9A-Fa-f]{6,8})$")
 SOFT_DOUBLE_HELPERS = {"fptodp": 64, "dpcmp": 76, "dpsub": 100}
+# Names of the C++ runtime that its own bodies refer to, most of them written by the
+# compiler and not by the source (config/levels/cxx_runtime.tsv, tools/level_cxx_runtime.py).
+CXX_RUNTIME_SYMBOLS = (
+    "__throw", "__eh_alloc", "__start_cp_handler", "__cp_push_exception", "__cp_pop_exception",
+    "__uncatch_exception", "__check_eh_spec", "terminate__Fv", "unexpected__Fv", "__get_eh_info",
+    "__throw_type_match_rtti", "__builtin_new", "__new_handler", "_vt$9exception",
+    "_vt$9bad_alloc", "__tf9bad_alloc", "_$_9bad_alloc",
+    "_vt$13bad_exception", "__tf13bad_exception", "_$_13bad_exception",
+    "_vt$8bad_cast", "_$_8bad_cast", "_vt$10bad_typeid", "_$_10bad_typeid")
 
 
 class BodyLinkError(Exception):
@@ -37,7 +47,11 @@ class BodyLinkError(Exception):
 
 
 def read_object(path: Path) -> dict:
-    """Read a little-endian MIPS32 ELF object's ``.text``, symbols and relocs."""
+    """Read a little-endian MIPS32 ELF object's ``.text``, symbols and relocs.
+
+    The other loaded sections carry their ``contents`` and their own ``relocs``
+    (offset to relocation type and symbol).
+    """
     data = path.read_bytes()
     if len(data) < 52 or data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 1:
         raise BodyLinkError(f"{path.name}: not a 32-bit little-endian ELF")
@@ -54,11 +68,13 @@ def read_object(path: Path) -> dict:
     for index, (name_at, typ, sflags, addr, offset, size, link, info,
                 _align, entsize) in enumerate(raw):
         end = names.find(b"\0", name_at)
-        sections.append({"index": index,
-                         "name": names[name_at:end].decode("ascii", "replace"),
+        name = names[name_at:end].decode("ascii", "replace")
+        sections.append({"index": index, "name": name,
                          "type": typ, "flags": sflags, "addr": addr,
                          "offset": offset, "size": size, "link": link,
                          "info": info, "entsize": entsize})
+        if typ == SHT_PROGBITS and sflags & SHF_ALLOC and name != ".text":
+            sections[-1].update(contents=data[offset:offset + size], relocs={})
 
     symtab = next((item for item in sections if item["type"] == SHT_SYMTAB), None)
     if symtab is None:
@@ -83,7 +99,8 @@ def read_object(path: Path) -> dict:
     for section in sections:
         if section["type"] not in (SHT_REL, SHT_RELA):
             continue
-        if section["info"] != text["index"]:
+        owner = sections[section["info"]]
+        if section["info"] != text["index"] and "relocs" not in owner:
             continue
         rela = section["type"] == SHT_RELA
         entry = 12 if rela else 8
@@ -94,6 +111,9 @@ def read_object(path: Path) -> dict:
             else:
                 offset, info = struct.unpack_from("<II", data, at)
                 addend = 0
+            if owner is not text:
+                owner["relocs"][offset] = info & 0xFF, info >> 8
+                continue
             relocs.append({"offset": offset, "type": info & 0xFF,
                            "sym": info >> 8, "addend": addend})
     relocs.sort(key=lambda item: item["offset"])
@@ -121,22 +141,25 @@ def defined_functions(obj: dict) -> dict[str, tuple[int, int]]:
 # Sections of a C++ object that may hold bytes: the entry, its constants or switch
 # tables, and metadata that is not loaded or that every object has.
 CXX_LOADED = (".text", ".rodata", ".reginfo")
-SHF_ALLOC = 2
+CXX_UNWIND = (".gcc_except_table", ".data")
 
 
-def require_cxx_object(obj: dict, entry: str) -> None:
+def require_cxx_object(obj: dict, entry: str, unwind: bool = False) -> None:
     """Require that a C++ object holds its entry function and nothing else that is loaded.
 
     This refuses static constructors, initialized or zeroed data, exception tables,
     virtual tables, and the out-of-line copy of an inline function or template.
+    UNWIND allows the exception table and the frame record of a function that handles
+    exceptions. The caller compares both with retail (cxx_unwind.py).
     """
+    loaded = CXX_LOADED + (CXX_UNWIND if unwind else ())
     functions = defined_functions(obj)
     if set(functions) != {entry} or functions[entry][0] != 0:
         names = ", ".join(sorted(functions)) or "no function"
         raise BodyLinkError(f"C++ object must define {entry} at offset 0 and no other function: {names}")
     extra = sorted(section["name"] for section in obj["sections"]
                    if section["flags"] & SHF_ALLOC and section["size"]
-                   and section["name"] not in CXX_LOADED)
+                   and section["name"] not in loaded)
     if extra:
         raise BodyLinkError("C++ object has loaded sections besides its function: "
                             + ", ".join(extra))
@@ -152,7 +175,7 @@ def resolve_symbols(obj: dict, imports: dict[str, int],
                     ) -> tuple[dict[str, int], dict[str, str]]:
     """Resolve imports, exports, address names and reviewed local compiler calls."""
     qualified_local = qualified_local or {}
-    if set(qualified_local) - {*SOFT_DOUBLE_HELPERS, "__muldi3", "__register_frame_info_table",
+    if set(qualified_local) - {*SOFT_DOUBLE_HELPERS, *CXX_RUNTIME_SYMBOLS, "__muldi3", "__register_frame_info_table",
                                "__deregister_frame_info", "module_frame_table",
                                "module_frame_object", "__terminate_handler",
                                "__unexpected_handler", "terminate__Fv"}:

@@ -15,6 +15,7 @@ from level_called_boundaries import closed_return_body
 from level_function_inventory import CODE_CATALOGUE, EXPORT_CATALOGUE, MODULE_CATALOGUE
 from level_function_inventory import WORD, control_flow, digest, module_rows, records, relocations
 from level_switch_bodies import OUTPUT as SWITCH_SUMMARY
+from level_switch_tables import FLOAT_LITERAL_SIZE
 
 FIELDS = ("module", "start", "end_exclusive", "status", "evidence", "owner")
 
@@ -150,7 +151,8 @@ def review(programs, ghidra_dir, switches, output):
     exports, callbacks, proofs = defaultdict(set), defaultdict(set), defaultdict(dict)
     accepted_switches = defaultdict(set)
     for row in records(config / "switch_tables.tsv"):
-        accepted_switches[row["module"]].add(int(row["offset"], 16))
+        if int(row["table_size"], 0) != FLOAT_LITERAL_SIZE:
+            accepted_switches[row["module"]].add(int(row["offset"], 16))
     for row in records(EXPORT_CATALOGUE):
         exports[Path(row["module"]).name].add(int(row["offset"], 16))
     for row in records(MODULE_CATALOGUE.parent / "class_callbacks.tsv"):

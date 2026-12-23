@@ -25,7 +25,7 @@ extern void func_096948(unsigned int *, unsigned int, unsigned int, int, int, in
 extern int func_096C60(void *);
 extern void *func_097738(int handle);
 extern void *func_097658(int *out, int handle, int one);
-extern void func_093128(void);
+extern int func_093128(void *vertices, int capacity, void *list, void *context);
 extern void func_091928(struct PAR_Group *);
 extern void *memset(void *, int, unsigned int);
 

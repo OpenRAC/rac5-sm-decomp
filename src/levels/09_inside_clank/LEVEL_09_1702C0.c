@@ -1,4 +1,21 @@
-/* LEVEL_09:0x1702C0 -- placement copy of LEVEL_01_17C830.c: fetches the object's bounding point; when found, copies it to both corners, stretches one corner's height by the table entry for the record's kind and grows the box by one unit on every side. */
+/* RAC5 role
+ * Symbol: func_1702C0
+ * Name: GetBoxByKind
+ * Kind: inferred
+ * Subsystem: Objects / Bounds
+ * Confidence: medium
+ * Behavior: Computes a box around an object. Both corners start at the
+ *   middle of its bounding box, the height of the kind of the object is added
+ *   above or below, and the box grows by 1 unit on every side. Returns 1, or 0
+ *   when the object has no bounds.
+ * Evidence: func_07EF68 writes the middle of the bounds and returns whether
+ *   there are any. D_001F17A8 is a table with one height for each kind. No
+ *   direct caller is known; the use of the box is not established.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x1702C0; 6 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_09.REL:0x1702C0 */
 struct Rec {
     char pad00[0x21];
     unsigned char b21;
@@ -16,7 +33,7 @@ struct Ent {
 };
 
 extern struct Ent D_001F17A8[];
-extern void func_07EF68(float *out, struct Obj *o);
+extern int func_07EF68(float *out, struct Obj *o);
 
 static __inline__ void Copy3(float *d, float *s)
 {
@@ -32,7 +49,7 @@ int func_1702C0(float *lo, float *hi, struct Obj *o)
     float t;
 
     rec = o->rec;
-    if (((int (*)(float *out, struct Obj *o))func_07EF68)(v, o) == 0) {
+    if (func_07EF68(v, o) == 0) {
         return 0;
     }
     Copy3(lo, v);

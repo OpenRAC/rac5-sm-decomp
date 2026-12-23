@@ -1,30 +1,28 @@
-/* isceSifSetDma 0x01ED3608..0x01ED3640 (56 bytes).
- *   lui   $v0, 0x1F0
- *   addiu $sp, $sp, -0x10
- *   lw    $v1, -0x10B0($v0)
- *   beqz  $v1, 0x01ED362C
- *   sd    $ra, 0x0($sp)              (delay slot)
- *   jal   func_1ED34B8
- *   addiu $a2, $zero, 0x1            (delay slot)
- *   b     0x01ED3638
- *   ld    $ra, 0x0($sp)              (delay slot)
- * 0x01ED362C:
- *   jal   _isceSifSetDma
- *   nop                              (delay slot)
- *   ld    $ra, 0x0($sp)
- * 0x01ED3638:
- *   jr    $ra
- *   addiu $sp, $sp, 0x10             (delay slot)
- * Interrupt-safe DMA submit: goes through the packet builder while DMA is
- * busy, otherwise straight to the raw submission. */
-extern int sif_dma_busy;
-extern int func_1ED34B8(int, int, int);
-extern int _isceSifSetDma(int, int);
+/* RAC5 role
+ * Symbol: isceSifSetDma
+ * Name: isceSifSetDma
+ * Kind: recovered
+ * Subsystem: SIF / Transfers
+ * Confidence: high
+ * Behavior: Starts a list of transfers to the I/O processor from an
+ *   interrupt handler. While transfers are announced by a packet it adds that
+ *   packet, otherwise it calls the system directly. Returns the transfer
+ *   number or 0.
+ * Evidence: The boot symbol table names this address. sif_dma_busy is the
+ *   word that sceSifSetDma reads under the name sceSifDmaSuspendFlag.
+ *   func_01ED34B8 adds the packet, _isceSifSetDma is the system call.
+ * Scope: SCUS_976.15, BOOT 0x01ED3608, one placement
+ */
 
-int isceSifSetDma(int addr, int size) {
+/* USA boot 0x01ED3608, 56 bytes. */
+extern int sif_dma_busy;
+extern int func_01ED34B8(void *transfers, int count, int in_interrupt);
+extern int _isceSifSetDma(void *transfers, int count);
+
+int isceSifSetDma(void *transfers, int count) {
     int r;
 
-    if (sif_dma_busy) r = func_1ED34B8(addr, size, 1);
-    else r = _isceSifSetDma(addr, size);
+    if (sif_dma_busy) r = func_01ED34B8(transfers, count, 1);
+    else r = _isceSifSetDma(transfers, count);
     return r;
 }

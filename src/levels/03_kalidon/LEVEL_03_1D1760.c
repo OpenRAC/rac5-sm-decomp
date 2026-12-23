@@ -70,7 +70,7 @@ typedef struct {
 
 typedef struct {
     char pad00[0xDC];
-    void (*update)(void);
+    void (*update)(void *object);
 } Handlers;
 
 typedef struct {
@@ -97,7 +97,7 @@ extern int rand(void);
 extern void func_095488(Pool *pool, unsigned int handle);
 extern void func_0741B8(void *key);
 extern void func_074E18(void *key);
-extern void func_1D3800(void);
+extern void func_1D3800(void *object);
 extern void func_016F78(Obj *o, int enabled, SlotSet *slots, unsigned char index);
 extern void func_07C468(Obj *o, int notify);
 extern void func_0145C0(Vec4 *out, Obj *o, float *to, float *neg, Obj *other);

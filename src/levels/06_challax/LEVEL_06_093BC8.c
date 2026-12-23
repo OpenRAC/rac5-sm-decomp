@@ -1,0 +1,119 @@
+/* RAC5 role
+ * Symbol: func_093BC8
+ * Name: DrawFlatLine
+ * Kind: descriptive
+ * Subsystem: Engine / Draw
+ * Confidence: medium
+ * Behavior: Draws a primitive of two points in one color for each enabled
+ *   view. It aligns the write position of the view, checks that two vertices
+ *   of the format selected by the state value fit, updates the write position
+ *   and the space left, resets three words and queues the vertices. Each
+ *   vertex then gets its integer position converted to float and the four
+ *   color bytes scaled by one half. When no space is left it returns at once.
+ * Evidence: D_00289388 and D_00289390 are the write position and the space
+ *   left, D_001FF820 and D_001FF7F8 give the alignment and the vertex size per
+ *   format, and func_091680 is the accepted queue function for primitives. The
+ *   data is followed by the source name ENGINE/draw.cpp. That the two points
+ *   form a line is assumed from their number.
+ * Scope: SCUS_976.15, LEVEL_06.REL + 0x093BC8; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_06.REL:0x093BC8 */
+typedef struct {
+    int s;
+    int t;
+    float q;
+    float pad_0C;
+    float color[4];
+    float x;
+    float y;
+    float z;
+    float w;
+} Vertex;
+
+extern unsigned int D_001E5374;
+extern int D_001FF7F8[];
+extern int D_001FF820[];
+extern int D_00289388[];
+extern int D_00289390[];
+extern int D_002893A8[];
+extern int D_002893B0[];
+extern int D_002893B8[];
+
+extern int func_091680(int vertices, int count, int state, int d, int e, void *mesh, unsigned int view);
+
+static __inline__ Vertex *Reserve(int count, int state, unsigned int view)
+{
+    int cursor = D_00289388[view];
+    int mask = D_001FF820[(state >> 2) & 0xF] - 1;
+    int start = (cursor + mask) & ~mask;
+    int left = D_00289390[view] - (start - cursor);
+    int size = D_001FF7F8[(state >> 2) & 0xF] * count;
+    int end;
+
+    if (left < size)
+        return 0;
+    end = start + size;
+    left -= size;
+    D_002893A8[view] = 0;
+    D_002893B0[view] = 0;
+    D_002893B8[view] = -1;
+    D_00289390[view] = left;
+    D_00289388[view] = end;
+    if (!func_091680(start, count, state, 0, 0, 0, view))
+        return 0;
+    return (Vertex *)start;
+}
+
+static __inline__ void SetPosition(Vertex *v, int x, int y, int z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    v->w = 1.0f;
+}
+
+static __inline__ void SetColor(Vertex *v, unsigned int color)
+{
+    v->color[0] = (float)(color & 0xFF) * 0.5f;
+    v->color[1] = (float)((color & 0xFF00) >> 8) * 0.5f;
+    v->color[2] = (float)((color & 0xFF0000) >> 16) * 0.5f;
+    v->color[3] = (float)((color & 0xFF000000) >> 24) * 0.5f;
+}
+
+/* Fills the vertex that ends the line. */
+#define SET_LAST_VERTEX(at, px, py, pz, rgba) \
+    do {                                      \
+        Vertex *last = (at);                  \
+                                              \
+        last->s = 0;                          \
+        last->t = 0;                          \
+        last->q = 1.0f;                       \
+        SetColor(last, rgba);                 \
+        SetPosition(last, px, py, pz);        \
+    } while (0)
+
+#define SET_LINE(v, ax, ay, bx, by, depth, rgba)       \
+    do {                                               \
+        (v)->s = 0;                                    \
+        (v)->t = 0;                                    \
+        SetPosition(v, ax, ay, depth);                 \
+        SetColor(v, rgba);                             \
+        SET_LAST_VERTEX((v) + 1, bx, by, depth, rgba); \
+    } while (0)
+
+void func_093BC8(int x0, int y0, int x1, int y1, int z, unsigned int color, int state)
+{
+    unsigned int view;
+
+    for (view = 0; view < 1; view++) {
+        if (D_001E5374 & (1 << view)) {
+            Vertex *v = Reserve(2, state, view);
+
+            if (v == 0)
+                return;
+            SET_LINE(v, x0, y0, x1, y1, z, color);
+        }
+    }
+}

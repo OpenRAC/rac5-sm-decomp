@@ -1,4 +1,23 @@
-/* LEVEL_08:0x18DEC8 -- attaches the object to the shared owner: runs the owner's registration, clears and fills the object's state record, installs the owner's handler and sets a mode in the render word; returns 1, or 0 when there is no owner. */
+/* RAC5 role
+ * Symbol: func_18DEC8
+ * Name: FarmerVehicle::activate
+ * Kind: recovered
+ * Subsystem: Dayni Moon / Farmer vehicle
+ * Confidence: high
+ * Behavior: Activates the vehicle of the farmer. It prepares the shared
+ *   effect pair 0 and returns 0 when no legs are linked. Otherwise it attaches
+ *   itself to the legs, clears its record and stores its start values, takes
+ *   the next part number of the legs and installs the draw handler. It starts
+ *   animation 5, writes 2 into a four-bit field of the flags and returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of FarmerVehicle. func_1F9D08 enters the object in the
+ *   part list of the legs with the handler table D_0026C6E0, func_18E418 steps
+ *   the wobble and draws the sprite, func_084B98 starts an animation, and
+ *   func_0FB190 fills two records of a numbered pair once.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x18DEC8; one complete USA placement
+ */
+
+/* LEVEL_08.REL:0x18DEC8 */
 typedef struct {
     int w00;
     int w04;
@@ -56,7 +75,7 @@ extern char D_0026C6E0[];
 extern void func_0FB190(int a);
 extern void func_1F9D08(Owner *o, Obj *obj, char *p, int a);
 extern float func_084B98(Obj *obj, int a);
-extern void func_18E418(void);
+extern void func_18E418(Obj *o);
 
 int func_18DEC8(Obj *o)
 {

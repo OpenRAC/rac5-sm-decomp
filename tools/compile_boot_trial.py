@@ -21,8 +21,8 @@ pinned chain's hazard fill on every object -- so the assembler is measured per
 source exactly as the compiler is. Without a selector an object is assembled
 by the pinned ``as``, which is what every pre-existing entry does.
 
-A ``.cc`` source selects a pinned C++ compiler (``prodg2953cxx``), whose driver
-runs ``cc1plus`` for that suffix.
+A ``.cc`` source selects a pinned C++ compiler (``prodg2953cxx``, or ``sdk991111cxx``
+for the listed C++ runtime bodies), whose driver runs ``cc1plus`` for that suffix.
 """
 
 from __future__ import annotations
@@ -44,6 +44,7 @@ from boot_c_campaign import (ACCEPTED_SOURCES, REPLACEMENTS, accepted_replacemen
                              validate_replacements)
 from r5900_assembly import ASSEMBLER_SHA256, LINKER_SHA256
 from c_source_policy import cxx_entry, is_cxx, require_source
+from cxx_unwind import RUNTIME_COMPILER
 from level_body_link import read_object, require_cxx_object
 from level_source_layout import pinned_headers
 
@@ -425,6 +426,7 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
         obj = output / f"{artifact_stem(item.name)}.o"
         entry = boot_entries[item.name]
         cflags.require_language(source, entry.compiler, cxx_compilers)
+        cflags.require_accepted_source(source, entry.compiler, profile)
         if entry.pinned:
             for name, contents in pinned_headers(source, source.read_bytes()).items():
                 (output / name).write_bytes(contents)
@@ -444,7 +446,8 @@ def compile_objects(cpp: Path, cc1: Path, assembler: Path,
         run([str(chosen.resolve()), *chosen_flags, "-o", obj.name, f"{stem}.s"],
             output, output / f"{stem}.as.log")
         if is_cxx(source):
-            require_cxx_object(read_object(obj), cxx_entry(source.read_text(encoding="utf-8")))
+            require_cxx_object(read_object(obj), cxx_entry(source.read_text(encoding="utf-8")),
+                               entry.compiler == RUNTIME_COMPILER)
         observed_digest = digest(obj)
         if not object_digest_matches(item, observed_digest, profile):
             raise ValueError(f"compiled object differs from measured trial: {item.name}")

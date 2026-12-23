@@ -66,6 +66,36 @@ the body and into any following alignment word. The review still covers the
 incoming arguments, restored state and the original return address at the
 transfer.
 
+Some bodies leave in another way. The owner names it, the object has to show the
+same exit, and the flow from every entry has to close with no other way out:
+
+- `early_jumps`: the targets of direct jumps before the terminal jump or the last
+  return, in address order. Each jump reloads `$ra` and gives the whole frame back, or
+  the body has no frame and calls nothing.
+- `never_returns="loop"`: the body ends in a branch back into itself and holds no
+  return.
+- `never_returns="longjmp"`: the body ends in the jump of `__builtin_longjmp`
+  through a saved buffer. The receiver that `__builtin_setjmp` stores counts as an
+  entry. A `terminal_call` may name a body that is proven never to return.
+
+These bodies also need independent evidence for their end: the frame record that the
+program registers for its C++ runtime (`sn_reg_frame`), a boot label, or an outside
+call at the next address. When a frame record exists, every body has to have exactly
+its size. A body without a label can take its entry from a tail call that closes the
+frame of another linked body or leaves a body without a frame, from the thread record of `CreateThread`, or from the
+completion callback of `sceSifCallRpc`. Case targets come from the retail jump table
+in the pool of the body. Anything else stays refused.
+
+Functions without a name are often reached through a pointer only: the operations
+of a device, the callbacks of a library, a comparison for `qsort`. For the entry of
+such a body the gate also accepts an address that the program itself keeps. Either
+an aligned word of `.data` holds it (a function table, a pointer or a frame record),
+or code completes it with `addiu` over a register that has the same `lui` result on
+every path of its label interval. The entry must be aligned, and the code before it
+must end in a return or a direct jump. The other conditions stay the same: closed
+return flow, no branch into the body, one zero word that nothing enters, and either
+an entry behind that word or `reviewed_return_bytes`.
+
 The audit never moves sources, changes accepted counts or publishes private
 bytes. Any span without a global-function extent needs a separate boundary
 investigation before it can become a review candidate.

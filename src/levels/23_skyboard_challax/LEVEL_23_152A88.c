@@ -1,0 +1,132 @@
+/* RAC5 role
+ * Symbol: func_152A88
+ * Name: DrawTurningGlow
+ * Kind: descriptive
+ * Subsystem: Effects / Glow sprites
+ * Confidence: high
+ * Behavior: Mesh callback that does nothing while the charge of the object
+ *   is 0. Otherwise it transforms the fixed point D_001DAAE8 by the object
+ *   matrix and draws two sprites there for each view enabled in D_001C9874,
+ *   which it sets to all ones before. The base size is a tenth of the charge
+ *   plus a random part up to 0.1; the first sprite is 0.4 larger. The first is
+ *   turned by the angle D_001DAB00 and the second by its negative. The angle
+ *   then grows by 0.4 to 0.6 and wraps from pi to minus pi.
+ * Evidence: The setup at LEVEL_01:0x14DF58 stores this address as a callback
+ *   and puts texture numbers in the material words D_001DAAF8 and D_001DAAFC.
+ *   func_08ECB0 is DRAW_GetRenderContext and func_090E30 receives a point, a
+ *   material, two sizes, a color and a cosine and sine pair. Which object owns
+ *   the effect is not established.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x152A88; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_23.REL:0x152A88 */
+typedef struct {
+    float x;
+    float y;
+    float z;
+} Vec3;
+
+typedef struct {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec4;
+
+typedef struct {
+    float m[4][4];
+} Matrix;
+
+typedef struct {
+    char pad_00[0x40];
+    float charge_40;
+} State;
+
+typedef struct {
+    Matrix matrix_00;
+    char pad_40[0x18];
+    State *state_58;
+} Object;
+
+extern Vec3 D_001DAAE8;
+extern unsigned int D_001DAAF8;
+extern unsigned int D_001DAAFC;
+extern float D_001DAB00;
+extern unsigned int D_001C9874;
+
+extern int rand(void);
+extern float cosf(float x);
+extern float sqrtf(float x);
+extern void func_116DB0(Vec4 *out, Matrix *m, Vec3 *v);
+extern int func_08ECB0(unsigned int view, int second);
+extern void func_090E30(int context, Vec4 *point, unsigned int material, float width, float height,
+                        unsigned int color, float cosine, float sine, int mode);
+
+static __inline__ float RandomFloat(void)
+{
+    return rand() * 4.656612873077393e-10f;
+}
+
+static __inline__ float RandomRange(float low, float high)
+{
+    float range = high - low;
+
+    return low + range * RandomFloat();
+}
+
+static __inline__ float Sqrt(float x)
+{
+    return sqrtf(x);
+}
+
+static __inline__ void SinCos(float angle, float *sine, float *cosine)
+{
+    float c = cosf(angle);
+    float s = Sqrt(1.0f - c * c);
+
+    if (angle < 0.0f)
+        s = -s;
+    *sine = s;
+    *cosine = c;
+}
+
+static __inline__ void DrawInViews(Vec4 *point, unsigned int material, unsigned int color, float size, float cosine,
+                                   float sine)
+{
+    unsigned int i;
+
+    for (i = 0; i < 1; i++) {
+        if (D_001C9874 & (1 << i))
+            func_090E30(func_08ECB0(i, 0), point, material, size, size, color, cosine, sine, 0);
+    }
+}
+
+static __inline__ void DrawTurned(Vec4 *point, unsigned int material, unsigned int color, float size, float angle)
+{
+    float s;
+    float c;
+
+    SinCos(angle, &s, &c);
+    DrawInViews(point, material, color, size, c, s);
+}
+
+void func_152A88(Object *o)
+{
+    State *state = o->state_58;
+    Vec4 point;
+    float least;
+    float size;
+
+    if (state->charge_40 == 0.0f)
+        return;
+    func_116DB0(&point, &o->matrix_00, &D_001DAAE8);
+    least = state->charge_40 * 0.1f;
+    size = RandomRange(least, least + 0.1f);
+    D_001C9874 = 0xFFFFFFFF;
+    DrawTurned(&point, D_001DAAF8, 0x800040FF, size + 0.4f, D_001DAB00);
+    DrawTurned(&point, D_001DAAFC, 0xFFFFFFFF, size, -D_001DAB00);
+    D_001DAB00 += RandomRange(-0.10000001f, 0.10000001f) + 0.5f;
+    if (D_001DAB00 > 3.1415927f)
+        D_001DAB00 = -3.1415927f;
+}

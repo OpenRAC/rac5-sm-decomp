@@ -29,7 +29,7 @@ typedef struct Vec3 {
 
 typedef struct Methods {
     char pad00[0xE0];
-    void (*idle)(void);
+    void (*idle)(void *object);
 } Methods;
 
 typedef struct Control {
@@ -103,8 +103,8 @@ extern void func_174010(Object *o, void *beam, Tuning *tuning);
 extern void func_175678(Tracer *tracer, Tuning *tuning);
 extern void func_171060(Object *o);
 extern float func_177B58(Object *o);
-extern void func_176040(void);
-extern void func_038CF0(void);
+extern void func_176040(void *object);
+extern void func_038CF0(void *object);
 
 static inline int ClampLevel(int level)
 {
@@ -136,7 +136,7 @@ static inline float Sin(float angle, float cosine)
     return sine;
 }
 
-static inline void SetIdleMethod(Player *player, void (*method)(void))
+static inline void SetIdleMethod(Player *player, void (*method)(void *object))
 {
     player->control->methods->idle = method;
 }

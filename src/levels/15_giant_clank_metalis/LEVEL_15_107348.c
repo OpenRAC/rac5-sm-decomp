@@ -110,7 +110,7 @@ extern char D_002ECBA8[];
 extern float D_0016FC58[3];
 extern float D_002ED9A8;
 
-extern void func_0FD140(void);
+extern void func_0FD140(void *out, void *entry, float weight);
 extern char *func_0FCE88(void *queue, int handler, float weight);
 extern void func_0FD100(char *handle, char *preset);
 extern void func_12B488(int *slot, int id);

@@ -1,30 +1,23 @@
-/* USA SCUS_976.15 boot: MEMCARD_ProcessClientRequests__Fv, 0x01E64848.
- * Observed body: 372 bytes, followed by 4 bytes of alignment (the interval is 376).
- * Measured 28 November 2026: all 372 body bytes are exact after an independent link
- * at the retail address under the rebuilt default GNU route and gnu-ee-trial, -O2 -G0,
- * and the 15 absolute jump-table addresses at 0x01F1C050 all target the body.
- * The rebuilt-tool result was an isolated trial.
- * Reconstructed from the retail boot. When the card layer is idle it dispatches on
- * the pending client request (a 15-entry jump table): states 1 and 2 call the
- * first handler pair and states 3 and 4 the second pair, choosing by the
- * multiplayer-save flag; without the flag the handler is called only when the request
- * detail (client word 55) is below 4, and it receives that detail. States 8 and 9 do the
- * same without the flag test, state 12 calls a fixed handler, states 13 and 14 set the
- * region substate to 15 or 16. Afterwards, if a request is pending, it clears one field,
- * marks the layer busy, moves the request into a second field, clears it and sets
- * the operation-flow-started flag. The updates reload the pointer where retail does.
- * The typed client-pointer holder preserves the loads after stores. The jump
- * table includes case 0. The four flag tests lead to the same two pairs of
- * handlers, with the same arguments in each pair. The flag is the accepted global
- * memcard_multiplayer_save (0x01F4A65F); it is ordinary memory here, not volatile.
- * The four flag-test blocks stay separate when all four use the same positive form
- * (flag set: multiplayer handler; otherwise the detail handler when detail < 4) in the
- * source order 1, 3, 2, 4. Mixing polarities between the pairs lets the compiler
- * cross-jump them into two blocks (324 bytes, 81 instructions); the uniform form in
- * natural order 1, 2, 3, 4 keeps four blocks in the wrong order (333 of 372).
- * The slot helpers read the unsigned detail. The other helpers take no input.
- * The pinned replay reproduces the complete body and its 60-byte jump table.
+/* RAC5 role
+ * Symbol: MEMCARD_ProcessClientRequests__Fv
+ * Name: MEMCARD_ProcessClientRequests
+ * Kind: recovered
+ * Subsystem: Memory card / State
+ * Confidence: high
+ * Behavior: Starts the request of the client when the memory card layer is
+ *   idle. Requests 1 and 2 save and requests 3 and 4 load, either the
+ *   multiplayer data or the slot of the client. Requests 8 and 9 always use
+ *   the slot, 12 has a function of its own, and 13 and 14 set the operation.
+ *   Then it marks the layer as busy, keeps the request as the last one and
+ *   clears it.
+ * Evidence: The boot symbol table names this address. func_01E644E8 and
+ *   func_01E645A8 prepare the two kinds of saves. The slot must be below 4.
+ *   memcard_client_ref is the boot global memcard_unk1EDC7B8, the pointer to
+ *   the client record.
+ * Scope: SCUS_976.15, BOOT 0x01E64848, one placement
  */
+
+/* USA boot 0x01E64848, 372 bytes. */
 typedef struct {
     unsigned char pad[0x14];
     int busy;
@@ -43,9 +36,9 @@ extern tMemcardClientRef memcard_client_ref __asm__("memcard_unk1EDC7B8");
 extern unsigned char memcard_opFlowStarted;
 #define CL memcard_client_ref.client
 extern int MEMCARD_Idle__Fv(void);
-extern void func_1E645A8(void);
+extern void func_01E645A8(void);
 extern void func_1E647F8(void);
-extern void func_1E644E8(unsigned int);
+extern void func_01E644E8(unsigned int);
 extern void func_1E647C0(unsigned int);
 extern void func_1E644B0(void);
 
@@ -55,23 +48,23 @@ void MEMCARD_ProcessClientRequests__Fv(void) {
         case 0:
             break;
         case 1:
-            if (memcard_multiplayer_save) func_1E645A8();
-            else if ((unsigned int)CL[55] < 4) func_1E644E8(CL[55]);
+            if (memcard_multiplayer_save) func_01E645A8();
+            else if ((unsigned int)CL[55] < 4) func_01E644E8(CL[55]);
             break;
         case 3:
             if (memcard_multiplayer_save) func_1E647F8();
             else if ((unsigned int)CL[55] < 4) func_1E647C0(CL[55]);
             break;
         case 2:
-            if (memcard_multiplayer_save) func_1E645A8();
-            else if ((unsigned int)CL[55] < 4) func_1E644E8(CL[55]);
+            if (memcard_multiplayer_save) func_01E645A8();
+            else if ((unsigned int)CL[55] < 4) func_01E644E8(CL[55]);
             break;
         case 4:
             if (memcard_multiplayer_save) func_1E647F8();
             else if ((unsigned int)CL[55] < 4) func_1E647C0(CL[55]);
             break;
         case 8:
-            if ((unsigned int)CL[55] < 4) func_1E644E8(CL[55]);
+            if ((unsigned int)CL[55] < 4) func_01E644E8(CL[55]);
             break;
         case 9:
             if ((unsigned int)CL[55] < 4) func_1E647C0(CL[55]);

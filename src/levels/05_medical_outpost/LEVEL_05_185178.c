@@ -57,7 +57,7 @@ extern unsigned char *D_001F5E14;
 extern void *memset(void *p, int v, unsigned int n);
 extern unsigned int func_0261F0(int index, unsigned int bit);
 extern unsigned char func_0263C0(unsigned int index);
-extern void func_1871A8(void);
+extern void func_1871A8(void *object);
 
 static __inline__ int Reloc(unsigned int *slot)
 {

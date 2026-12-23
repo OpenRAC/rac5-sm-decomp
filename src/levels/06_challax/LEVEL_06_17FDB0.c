@@ -87,8 +87,8 @@ typedef struct {
 extern char *D_001F5994;
 extern Entry D_0021C478[];
 extern char D_00211C20[];
-extern int func_1820C8(void);
-extern int func_182500(void);
+extern void func_1820C8(Obj *o);
+extern void func_182500(Obj *o);
 extern void *memset(void *p, int c, int n);
 extern int func_07B530(float *a, float *b, Obj *o);
 extern void func_08DEC0(Entry *e, Node *n, float *a, float *b, unsigned int fl);

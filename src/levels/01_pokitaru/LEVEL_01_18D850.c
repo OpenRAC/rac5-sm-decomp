@@ -1,4 +1,24 @@
-/* LEVEL_01:0x18D850 -- per-state update of a spark emitter: releases a flag once ready, counts its timer down while emitting a spark with a camera ping, or hands over to the next stage. */
+/* RAC5 role
+ * Symbol: func_18D850
+ * Name: LunaCamera::update
+ * Kind: recovered
+ * Subsystem: Luna / Camera
+ * Confidence: high
+ * Behavior: Per-frame update of the camera that Luna carries. State 1 clears
+ *   two flags of the object after 1.2 seconds of its animation. State 2 counts
+ *   a timer down; when it ends, a sound with one spark at the camera is
+ *   started and the timer gets a random length from 15 to 29 frames. State 4
+ *   returns to state 0 when the animation has ended. The frame time is not
+ *   read.
+ * Evidence: The class table of the module names this function as the update
+ *   callback of LunaCamera. func_07CA90 returns the time of the running
+ *   animation, func_07CAB8 tells whether it has ended, func_0809D0 starts a
+ *   positional sound, func_0DC120 a spark effect and func_18DA70 changes the
+ *   state.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x18D850; one complete USA placement
+ */
+
+/* LEVEL_01.REL:0x18D850 */
 typedef struct {
     float f[4];
 } Vec4;
@@ -52,7 +72,7 @@ static __inline__ float RandRange(float lo, float hi)
     return lo + range * ((float)rand() * (1.0f / 2147483648.0f));
 }
 
-void func_18D850(Obj *o)
+void func_18D850(Obj *o, float step)
 {
     Vec4 v;
     float a;

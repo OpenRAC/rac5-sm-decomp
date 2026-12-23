@@ -1,4 +1,21 @@
-/* LEVEL_01:0x124258 -- inverts a 4x4 float matrix by cofactor expansion; returns 0 when the determinant is near zero. */
+/* RAC5 role
+ * Symbol: VEC_InverseMat4__FP7MATRIX4PC7MATRIX4
+ * Name: VEC_InverseMat4
+ * Kind: recovered
+ * Subsystem: Math / Matrices
+ * Confidence: high
+ * Behavior: Inverts a 4 by 4 float matrix by cofactor expansion. Stores the
+ *   16 scaled cofactors in the destination and returns 1, or returns 0 without
+ *   writing when the absolute determinant is below 0.00001.
+ * Evidence: The boot symbol table names the boot address and its two MATRIX4
+ *   parameters, and the level copies have the same bytes. fabsf guards the
+ *   division by the determinant.
+ * Scope: SCUS_976.15, BOOT 0x01E76670 and LEVEL_01.REL + 0x124258, one
+ *   placement in the boot and one in each of the 13 level modules that hold it
+ */
+
+/* Boot routine at 0x01E76670 and 13 level copies, 2,008 bytes each.
+ */
 extern float fabsf(float x);
 
 int VEC_InverseMat4__FP7MATRIX4PC7MATRIX4(float *dst, float *m)

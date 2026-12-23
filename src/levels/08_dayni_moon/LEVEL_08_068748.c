@@ -1,0 +1,150 @@
+/* RAC5 role
+ * Symbol: func_068748
+ * Name: UpdatePlayerPartHook
+ * Kind: descriptive
+ * Subsystem: Player / Attachments
+ * Confidence: medium
+ * Behavior: Update hook of a player part. It places the linked object at a
+ *   bone of the body and, when the draw flag 0x10 is set, draws one textured
+ *   point at a second bone with a color blended from red to a color of the
+ *   table, then clears the flag.
+ * Evidence: func_093DF8 returns the matrix of bone D_0023D8B8, func_085008
+ *   the position of bone D_0023D8BC, and func_0A2860 draws the point with a
+ *   color from D_002588F8. The function at LEVEL_01:0x063210 installs the
+ *   hook. Which part carries the object is not established.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x068748; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x068748 */
+typedef struct {
+    float row[4][4];
+} Matrix;
+
+typedef struct {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec4;
+
+typedef struct {
+    char pad_00[0x10];
+    float scale_10;
+} Skeleton;
+
+typedef struct {
+    char pad_00[0x1C];
+    const Skeleton *skeleton_1C;
+} Model;
+
+typedef struct {
+    char pad_00[4];
+    const Model *model_04;
+    char pad_08[0x2C];
+} Variant;
+
+typedef struct {
+    char pad_00[4];
+    const Variant *variants_04;
+} Class;
+
+typedef struct {
+    Matrix matrix_00;
+    const Class *class_40;
+    unsigned char variant_44;
+} Object;
+
+typedef struct RenderContext RenderContext;
+
+typedef struct {
+    char pad_00[0x2C];
+    Matrix *linked_2C;
+    char pad_30[0xC];
+    float blend_3C;
+    char pad_40[4];
+    unsigned char flags_44;
+    unsigned char color_45;
+} PartState;
+
+extern PartState D_002883E8;
+extern int D_0023D8B8;
+extern int D_0023D8BC;
+extern unsigned int D_0023D8AC;
+extern unsigned int D_002E705C;
+extern unsigned int D_002588F8[];
+extern unsigned int D_0023F334;
+
+extern const Matrix *func_093DF8(unsigned int index, int remap);
+extern void func_1363B8(Matrix *out, const Matrix *left, const Matrix *right);
+extern void func_085008(Object *object, Vec4 *point, int bone);
+extern unsigned int func_233E00(float value);
+extern RenderContext *func_0A13C8(unsigned int slot, int alternate);
+extern void func_0A2860(RenderContext *context, const Vec4 *point, unsigned int texture, float width, float height,
+                        unsigned int color, int depth_offset);
+
+static inline float GetScale(const Object *object)
+{
+    return object->class_40->variants_04[object->variant_44].model_04->skeleton_1C->scale_10;
+}
+
+static inline unsigned int LerpChannel(int from, int to, float t)
+{
+    return func_233E00(t * (to - from) + from);
+}
+
+static inline unsigned int LerpColor(unsigned int from, unsigned int to, float t)
+{
+    unsigned int color = LerpChannel(from >> 24, to >> 24, t) << 24;
+
+    color |= LerpChannel((from >> 16) & 0xFF, (to >> 16) & 0xFF, t) << 16;
+    color |= LerpChannel((from >> 8) & 0xFF, (to >> 8) & 0xFF, t) << 8;
+    color |= LerpChannel(from & 0xFF, to & 0xFF, t);
+    return color;
+}
+
+static inline void DrawPoint(const Vec4 *point, unsigned int texture, unsigned int color)
+{
+    unsigned int slot;
+
+    for (slot = 0; slot < 1; slot++) {
+        if (D_0023F334 & (1 << slot))
+            func_0A2860(func_0A13C8(slot, 0), point, texture, 0.1f, 0.1f, color, 0);
+    }
+}
+
+static inline void DrawBonePoint(Object *object)
+{
+    Vec4 point;
+    unsigned int color;
+
+    func_085008(object, &point, D_0023D8BC);
+    D_0023D8AC = (D_0023D8AC & 0xF800FFFF) | (D_002E705C << 16);
+    color = LerpColor(0xAA0000FF, D_002588F8[D_002883E8.color_45], D_002883E8.blend_3C);
+    DrawPoint(&point, D_0023D8AC, color);
+}
+
+static inline void PlaceLinked(Object *object)
+{
+    const Matrix *bone = func_093DF8(D_0023D8B8, 1);
+
+    if (bone) {
+        Matrix matrix = *bone;
+        float scale = GetScale(object);
+
+        matrix.row[3][0] *= scale;
+        matrix.row[3][1] *= scale;
+        matrix.row[3][2] *= scale;
+        object->matrix_00.row[3][3] = 1.0f;
+        func_1363B8(D_002883E8.linked_2C, &matrix, &object->matrix_00);
+    }
+}
+
+void func_068748(Object *object)
+{
+    PlaceLinked(object);
+    if (D_002883E8.flags_44 & 0x10) {
+        DrawBonePoint(object);
+        D_002883E8.flags_44 &= ~0x10;
+    }
+}

@@ -1,4 +1,27 @@
-/* LEVEL_08:0x185888 -- placement copy of LEVEL_04_17A1C8.c: activates the object: clears its 352-byte data block, validates and relocates the linked record (fails when the entry is empty or its count is 3 or more), resets the block's helpers and flags, hooks the two callbacks into the linked owner's table and returns 1. */
+/* RAC5 role
+ * Symbol: func_185888
+ * Name: EnemyElectroTorso::activate
+ * Kind: recovered
+ * Subsystem: Enemies / Electro torso
+ * Confidence: high
+ * Behavior: Activates the electro torso of a robot. It clears the record and
+ *   resolves the stored offset of the legs; without legs, or for a kind of 3
+ *   and more, it returns 0. Otherwise it creates its beam handles, resets the
+ *   helper records, starts animation 0, attaches itself to the legs, takes the
+ *   next part number of the legs and installs the draw and the pose handler.
+ *   It sets a value to 20, writes 2 into a four-bit field of the flags and
+ *   returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of EnemyElectroTorso. func_1F9D08 enters the object in
+ *   the part list of the legs with the handler table D_003E5B60, func_186030
+ *   draws the health bar, the trail and the glow, func_185FE0 updates the
+ *   wobble and func_2089D0 creates the handles. The meaning of the value 20 is
+ *   not established.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x185888; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x185888 */
 typedef struct {
     char pad[0x44];
 } Obj07CC28;
@@ -22,7 +45,7 @@ typedef struct Link {
 
 typedef struct Owner {
     char pad_00[0xDC];
-    void (*cb_a)(void);
+    void (*cb_a)(void *object);
     void (*cb_b)(void *actor);
 } Owner;
 
@@ -53,7 +76,7 @@ extern char *D_0024FC54;
 extern char D_0026BAB8[];
 extern char D_003E5B60[];
 extern void *memset(void *, int, unsigned int);
-extern void func_186030(void);
+extern void func_186030(void *object);
 extern void func_185FE0(void *actor);
 extern void func_2089D0(char *d);
 extern void func_21AEA0(char *object);

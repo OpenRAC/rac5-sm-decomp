@@ -104,7 +104,7 @@ extern SoundSetup D_0015D5C8[];
 extern char D_002EFA20[];
 
 extern float sqrtf(float x);
-extern void func_0FD0E0(void *data);
+extern void func_0FD0E0(void *out, void *entry, float weight);
 extern char *func_0FCE88(BlendQueue *queue, int key, float step);
 extern void func_10B2B8(Matrix33 *out, Vec3 *dir);
 extern void func_10B220(Vec3 *out, Vec3 *d, Setup *setup);

@@ -1,4 +1,27 @@
-/* LEVEL_03:0x1AA250 -- placement copy of LEVEL_01_1971E0.c: gathers the objects around the owner and runs each one's class reaction handler, then records the result. */
+/* RAC5 role
+ * Symbol: func_1AA250
+ * Name: HitObjectsAroundMadCow
+ * Kind: descriptive
+ * Subsystem: Weapons / Mutant mad cow
+ * Confidence: medium
+ * Behavior: Hits the objects around an exploding mutant mad cow. It collects
+ *   up to 32 objects within the given radius and skips the ones that
+ *   func_199F80 does not list and most objects of one class. Each remaining
+ *   object gets the reaction callback of its class with the values of the
+ *   weapon settings; the strength is halved for mode 2. The result goes to
+ *   func_015D70 for weapon 13, and an object that reacted is also passed to
+ *   func_1EF330.
+ * Evidence: func_01C150 collects the objects near a point within the radius
+ *   that it gets as its float argument. LEVEL_01:0x197090 calls this function
+ *   with the radius 2.0, and its own caller is the update of the class
+ *   MutantMadCow. func_015E48 tests the class key of the player object of the
+ *   multiplayer modules. What func_1EF330 creates for the object is not
+ *   established.
+ * Scope: SCUS_976.15, LEVEL_03.REL + 0x1AA250; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_03.REL:0x1AA250 */
 typedef struct Item Item;
 typedef int (*Handler)(float scale, Item *item, int a, int b, int c, int d, void *skip);
 
@@ -39,7 +62,7 @@ typedef struct Gl {
 
 extern Gl D_00231C58;
 
-extern unsigned int func_01C150(Item **buf, int cap, float *pos, int p6, int p7, int p8, int one);
+extern unsigned int func_01C150(Item **buf, int cap, float *pos, int p6, int p7, int p8, int one, float radius);
 extern float func_199F80(Item *item);
 extern int func_015E48(Item *item);
 extern int func_03A610(int first, int skip);
@@ -59,8 +82,7 @@ void func_1AA250(Own *o, float f)
     float none;
     int result;
 
-    (void)f;
-    n = func_01C150(buf, 0x20, o->pos, 0x129, 0x101, 2, 1);
+    n = func_01C150(buf, 0x20, o->pos, 0x129, 0x101, 2, 1, f);
     for (i = 0; i < n; i++) {
         none = -1.0f;
         g = &D_00231C58;

@@ -134,9 +134,9 @@ extern void func_0462A0(Player *player);
 extern void func_046D40(Player *player);
 extern int func_046D68(Player *player);
 extern void func_0482C0(Player *player, float elapsed);
-extern void func_048810(void);
+extern void func_048810(Mesh *mesh);
 extern void func_053D38(Player *player);
-extern int func_073888(Mesh *mesh, void (*callback)(void), int argument);
+extern int func_073888(Mesh *mesh, void (*callback)(Mesh *mesh), int argument);
 extern int func_0749E8(void *low, void *high, void *object);
 extern void func_086608(Grid *grid, Link *link, Vec4 *low, Vec4 *high, unsigned int flags);
 

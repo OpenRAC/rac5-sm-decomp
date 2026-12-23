@@ -51,6 +51,11 @@ class HandwrittenAsmTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "accepted C already owns"):
             h.summary([accepted])
 
+    def test_unit_ends_at_the_first_accepted_body_behind_the_label(self) -> None:
+        self.assertEqual(h.boot_unit_bytes(0x1000, 0x140, 8, set()), 0x138)
+        self.assertEqual(h.boot_unit_bytes(0x1000, 0x140, 8, {0x1068, 0x1100}), 0x68)
+        self.assertEqual(h.boot_unit_bytes(0x1000, 0x140, 8, {0x0F00, 0x1140}), 0x138)
+
     def test_evidence_classes(self) -> None:
         self.assertTrue(h.evidence_holds("cop0", (0x40026000,)))            # mfc0 $v0, Status
         self.assertTrue(h.evidence_holds("cop0", (0x42000038,)))            # ei

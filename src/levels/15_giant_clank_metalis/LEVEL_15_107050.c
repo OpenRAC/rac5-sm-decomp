@@ -70,9 +70,9 @@ extern void func_0EB9C8(Vec3 *right, Vec3 *up, Vec3 *forward, Vec3 *reference, V
 extern void func_0E96C8(Mat3 *dst, Mat3 *src);
 extern void func_104608(float yaw, float yaw_limit, float pitch_limit, Launch *o, Vec3 *dir);
 extern void func_1048B0(Launch *o);
-extern int *func_0FCE60(char *ring, void (*callback)(void));
+extern int *func_0FCE60(char *ring, void (*callback)(void *out, void *entry, float scale));
 extern void func_0FD520(int *entry, char *preset);
-extern void func_0FD598(void);
+extern void func_0FD598(void *out, void *entry, float scale);
 extern void func_104B30(Launch *o, int mask, float start, float end);
 
 static __inline__ void Sub(Vec3 *d, Vec3 *a, Vec3 *b)

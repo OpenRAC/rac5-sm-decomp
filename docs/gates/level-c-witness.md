@@ -86,8 +86,14 @@ The level gate uses the pinned GNU preprocessor and assembler.
 `prodg2953cxx` is the C++ compiler `cc1plus.exe` of the same package. It serves
 `.cc` sources only, and a `.cc` source accepts no other profile
 ([rules](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)).
-`gnu-ee-trial-stack-slots` is `gnu-ee-trial` with 16-byte save slots in functions that
-receive a parameter on the stack, described in the same section.
+`gnu-ee-trial-stack-slots` is the rebuilt GNU compiler with the code generation of the SN
+compiler and 16-byte save slots in functions that receive a parameter on the stack,
+described in the same section.
+
+`sdk991111cxx` is the C++ compiler of the same SDK sources as `sdk991111`. Only the C++
+runtime sources that its pin lists may select it, and the gate compares their exception
+tables and frame records with retail
+([rules](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)).
 
 `sdk991111` and `sdk991111sync` are the Sony EE-GCC 2.9-ee-991111 builds the
 boot trial profile already pins (cc1 SHA-256 `1305725c…` and `eaf94d2a…`); a few
@@ -417,6 +423,7 @@ python3 tools/level_c_gate.py baserom/SCUS_976.15.iso \
   --extra-cc1 gnu-ee-trial-arg-clear=build/toolchain/gnu-ee-trial-arg-clear/cc1 \
   --extra-cc1 gnu-ee-trial-p2align=build/toolchain/gnu-ee-trial-p2align/cc1 \
   --extra-cc1 sdk991111=build/toolchain/sdk991111/cc1 \
+  --extra-cc1 sdk991111cxx=build/toolchain/sdk991111cxx/cc1plus \
   --extra-cc1 sdk991111sumstore=build/toolchain/sdk991111sumstore/cc1 \
   --extra-cc1 sdk991111sync=build/toolchain/sdk991111sync/cc1 \
   --extra-as r5900-mfc1=build/toolchain/r5900-mfc1/as \
@@ -476,6 +483,13 @@ both sections from the same pinned object, compares their bytes,
 substitutes both ranges into the module and checks the full image hash.
 The tables contribute to placement data bytes in the gate report. Only
 the compiled function body contributes to C code progress.
+
+A row of four bytes is a float literal, not a table. The compilers used here
+load most float constants with integer instructions, but `-0.0f` becomes a
+word in `.rodata`. The gate accepts that word only when the object's word
+equals the retail word at the recorded address, no relocation touches it,
+every reference of the function loads it with `lwc1`, and no other body
+refers to it. Every other read-only section must still be a switch table.
 
 The function inventory starts an entry at every case label, so its entries
 show such a function in pieces. Take the start, the end and the jump tables

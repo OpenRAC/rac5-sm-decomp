@@ -1,5 +1,23 @@
-/* LEVEL_01:0x126730 -- inverts a 3x3 matrix stored in the rows of a 4-float-stride matrix. */
-void func_126730(float *out, float *m)
+/* RAC5 role
+ * Symbol: func_126730
+ * Name: InvertRotationPart
+ * Kind: descriptive
+ * Subsystem: Math / Matrix
+ * Confidence: high
+ * Behavior: Writes the inverse of the 3 by 3 part of a matrix with four
+ *   floats per row. The nine cofactors are divided by the determinant. The
+ *   last argument, 0 in the known call, is not read.
+ * Evidence: All nine values are read before the first one is written.
+ *   LEVEL_01:0x1825B0 inverts the rotation of a bone with it and passes 0 as
+ *   the third argument, as the callers of the neighbouring function at
+ *   LEVEL_01:0x126628 do.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x126730, LEVEL_02.REL + 0x12CA68,
+ *   LEVEL_03.REL + 0x1248F0 and 9 more placements of this source; 12 complete
+ *   USA placements share this behavior
+ */
+
+/* LEVEL_01.REL:0x126730 */
+void func_126730(float *out, float *m, int unused)
 {
     float a, b, c, d, e, f, g, h, i;
     float c0, c1, c2, o3, o4, o5, o6, o7, o8, det, inv;

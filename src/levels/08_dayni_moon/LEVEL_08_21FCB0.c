@@ -74,7 +74,7 @@ typedef struct {
 extern Vec3 D_00261B18;
 extern int rand(void);
 extern float sqrtf(float x);
-extern void func_137AC8(Mat *m, Actor *a);
+extern void func_137AC8(Mat *m, Actor *a, int b);
 extern void func_136E30(Out *o, Mat *m, Vec *v);
 
 static __inline__ float RandRange(float lo, float hi)
@@ -109,7 +109,7 @@ void func_21FCB0(Spark *s, Actor *src, Actor *dst)
         d.f_00 = src->pos.x - dst->pos.x;
         d.f_04 = src->pos.z - dst->pos.z;
         Normalize2(&d, &D_00261B18);
-        ((void (*)(Mat *m, Actor *a, int b))func_137AC8)(&m, src, 0);
+        func_137AC8(&m, src, 0);
         func_136E30(&o, &m, &d);
         s->f00 = o.f_08;
         s->w04 = 0;

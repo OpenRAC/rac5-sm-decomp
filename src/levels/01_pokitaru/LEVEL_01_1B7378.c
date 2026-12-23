@@ -1,11 +1,28 @@
-/* LEVEL_01:0x1B7378 -- tests whether the in-game clock is inside a fixed time window. */
+/* RAC5 role
+ * Symbol: func_1B7378
+ * Name: IsTeleporterClockWindow
+ * Kind: descriptive
+ * Subsystem: Objects / Teleporter
+ * Confidence: high
+ * Behavior: Tells whether the game clock is between 2:42 and 2:48. The clock
+ *   starts at a stored hour, minute and second and runs with the frame
+ *   counter. The object argument is not read.
+ * Evidence: The frame difference is multiplied by 1/30 and split into
+ *   minutes and hours. LEVEL_01:0x1B7468, the update of the teleporter, calls
+ *   it with the object: inside the window a hidden teleporter becomes usable.
+ *   Why this time of day was chosen is not known.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x1B7378; 8 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_01.REL:0x1B7378 */
 extern unsigned int D_001F3FB8;
 extern unsigned int D_00208E5C;
 extern float D_00208E58;
 extern int D_00208E54;
 extern int D_00208E50;
 
-long long func_1B7378(void)
+long long func_1B7378(void *object)
 {
     unsigned int d;
     float t;

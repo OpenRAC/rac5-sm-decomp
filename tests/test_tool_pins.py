@@ -67,7 +67,9 @@ class ToolPinsTests(unittest.TestCase):
                       "0005-rac5-gas-span5.patch", "0006-rac5-gas-span5b.patch",
                       "0007-rac5-gnu-ee-trial.patch", "0008-rac5-gas-r5900-mfc1.patch",
                       "0009-rac5-gas-r5900-generic-dli.patch",
-                      "0059-rac5-gas-r5900-loop6.patch", "0060-rac5-stack-parameter-slots.patch",
+                      "0063-rac5-gas-delay-slot-swap.patch",
+                      "0059-rac5-gas-r5900-loop6.patch", "0061-rac5-sn-code-generation.patch",
+                      "0062-rac5-gas-r5900-sqrt-operand.patch",
                       "sdk/bison-grammar.patch",
                       "lombyte/0020-gas-absolute-unknown-symbol.patch",
                       "lombyte/0027-gas-inline-float-literals.patch"):
@@ -100,7 +102,7 @@ class ToolPinsTests(unittest.TestCase):
             (ROOT / "config/levels/compiler_trial.json").read_text(encoding="utf-8"))
         names = {"pinned", *boot["extra_compilers"], *boot["extra_assemblers"],
                  *level["extra_assemblers"]}
-        for selector in ("gnu-ee-trial", "gnu-ee-trial-stack-slots", "r5900-mfc1", "r5900-loop6", "sdk991111", "sdk-divpad", "ee-frozen"):
+        for selector in ("gnu-ee-trial", "gnu-ee-trial-stack-slots", "r5900-mfc1", "r5900-loop6", "ee-delay-swap", "sdk991111", "sdk-divpad", "ee-frozen"):
             self.assertIn(selector, selectors)
         for selector in selectors:
             self.assertIn(selector, names)

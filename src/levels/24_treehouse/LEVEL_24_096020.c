@@ -1,4 +1,22 @@
-/* LEVEL_24:0x096020 -- placement copy of LEVEL_04_0A0978.c: queues a packed particle record from a pool and registers its update callback. */
+/* RAC5 role
+ * Symbol: func_096020
+ * Name: QueueSprite
+ * Kind: descriptive
+ * Subsystem: Graphics / Draw queue
+ * Confidence: high
+ * Behavior: Queues a sprite that faces the camera in every enabled view. It
+ *   takes a 40-byte record from the memory of the view, stores the position,
+ *   the size, the color and the two texture corners in texels, and registers
+ *   it with the draw callback. It stops when a view has no memory left.
+ * Evidence: func_095900 is the draw callback and reads the same record.
+ *   func_0922A8 gives the size of a texture, func_1BBF50 converts a float to
+ *   an unsigned number and func_092430 appends a callback, its record and the
+ *   flags to the list of a view. D_001C70F4 is a mask with one bit per view.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x096020; 3 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_24.REL:0x096020 */
 typedef struct B12 { float x; float y; float z; } B12;
 typedef struct Rec {
     B12 pos;
@@ -18,7 +36,7 @@ extern Rec *D_00268508[];
 extern void func_0922A8(int *x, int *y, unsigned f);
 extern int func_1BBF50(float f);
 extern void func_092430(void *cb, Rec *r, unsigned flags, int idx);
-extern void func_095900(void);
+extern void func_095900(void *context, void *record);
 
 void func_096020(B12 *pos, unsigned flags, int a, int b, float p0, float p1, float s0, float s1, float s2, float s3)
 {

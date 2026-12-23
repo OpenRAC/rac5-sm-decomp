@@ -26,13 +26,15 @@ import windows_runner
 from boot_symbols import read_boot
 from compile_boot_trial import (digest, normalized_digest, require_private_output, run,
                                 without_build_directory)
+from cxx_unwind import RUNTIME_COMPILER
 from disc import IsoDisc, verify_disc
 from elf import inspect_elf, read_global_functions
 from level_called_boundaries import closed_return_body
-from level_function_inventory import control_flow, relocations
+from level_function_inventory import CODE_CATALOGUE, control_flow, records, relocations
 from level_exception_handlers import HandlerPlacements, qualify_handler_placement, read_handler_placements
 from level_body_link import (SOFT_DOUBLE_HELPERS, BodyLinkError, defined_functions, read_object,
                              require_cxx_object, resolve_symbols, undefined_symbols)
+from level_cxx_runtime import RuntimeNames, boot_twins, qualify_cxx_runtime, read_cxx_runtime
 from level_function_names import NAMES as FUNCTION_NAMES, inputs_note, read_table
 from level_local_call_graph import read_call_graphs
 from level_frame_registration import (FRAME_SOURCES, FrameRegistration,
@@ -56,6 +58,7 @@ BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
 LOCAL_LIBCALLS = ROOT / "config/levels/local_link_symbols.tsv"
 FRAME_REGISTRATIONS = ROOT / "config/levels/frame_registrations.tsv"
 EXCEPTION_HANDLERS = ROOT / "config/levels/exception_handlers.tsv"
+CXX_RUNTIME = ROOT / "config/levels/cxx_runtime.tsv"
 LOCAL_CALLS = ROOT / "config/levels/local_c_calls.tsv"
 LOCAL_CALL_GRAPHS = ROOT / "config/levels/local_c_call_graphs.json"
 LOCAL_DATA = ROOT / "config/levels/local_c_data.tsv"
@@ -68,7 +71,7 @@ SOURCE_HEADER = ["source", "source_sha256_lf", "object_sha256", "profile", "as"]
 BODY_PROFILES = ("pinned", "gnu-ee-trial", "gnu-ee-trial-addu-inplace", "gnu-ee-trial-byte-branch-frame", "gnu-ee-trial-call-field-base", "gnu-ee-trial-call-range-order", "gnu-ee-trial-callback-load", "gnu-ee-trial-divpad",
                  "gnu-ee-trial-divpad-blockmove", "gnu-ee-trial-divpad-division-only", "gnu-ee-trial-static-arg-order", "gnu-ee-trial-static-arg-save-order", "gnu-ee-trial-indirect-target-first", "gnu-ee-trial-unsigned-cap-prologue", "gnu-ee-trial-static-call-status", "gnu-ee-trial-shared-mask-call-join", "gnu-ee-trial-stack-slots", "gnu-ee-trial-static-float-store", "gnu-ee-trial-stride-cse", "gnu-ee-trial-stride-split", "gnu-ee-trial-vector-field-order", "gnu-ee-trial-callback-result", "gnu-ee-trial-callback-state-order", "gnu-ee-trial-fallthrough-latch", "gnu-ee-trial-counter-order", "gnu-ee-trial-divpad-loadfeed", "gnu-ee-trial-divpad-loadwriteback", "gnu-ee-trial-divpad-mulfeed",
                  "gnu-ee-trial-leaf-return-split", "gnu-ee-trial-mixed-arg-clear", "gnu-ee-trial-mode-mask-update", "gnu-ee-trial-move-order", "gnu-ee-trial-entry-address", "gnu-ee-trial-epilogue-store", "gnu-ee-trial-fp-join-store", "gnu-ee-trial-fp-mul-order", "gnu-ee-trial-fp-store-base", "gnu-ee-trial-indexed-bound", "gnu-ee-trial-indexed-call-result", "gnu-ee-trial-affine-preheader", "gnu-ee-trial-latch-increment", "gnu-ee-trial-loop-cursor-first", "gnu-ee-trial-arg-clear", "gnu-ee-trial-branch-immediates", "gnu-ee-trial-p2align", "gnu-ee-trial-predicate-return", "gnu-ee-trial-returned-slot-address", "gnu-ee-trial-saved-register-order", "gnu-ee-trial-scaled-load-address", "gnu-ee-trial-scaled-table-base",
-                 "prodg2953", "prodg2953cxx", "sdk991111", "sdk991111sumstore", "sdk991111sync")
+                 "prodg2953", "prodg2953cxx", "sdk991111", "sdk991111cxx", "sdk991111sumstore", "sdk991111sync")
 BODY_ASSEMBLER = "gnu-ee-trial"
 # What a C++ driver adds for the pinned preprocessor: C++ comments and operators, and
 # the macro that a header shared with C sources can test.
@@ -465,6 +468,8 @@ def resolved_body_mapping(row: dict, obj: dict, object_sha: str,
         local = qualify_frame_registration(entry, row, obj, module, code_end)
     elif isinstance(entry, HandlerPlacements):
         local = qualify_handler_placement(entry, row, obj, module, code_end)
+    elif isinstance(entry, RuntimeNames):
+        local = qualify_cxx_runtime(entry, row, obj, module)
     elif isinstance(entry, tuple):
         local = qualify_named_libcalls(entry, row, obj, object_sha, module, code_end, imports, exports)
     elif entry is not None:
@@ -605,6 +610,7 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         if cc1 is None:
             raise ValueError(f"profile {profile} needs --extra-cc1 {profile}=PATH")
         cflags.require_language(source_path, profile, cxx_compilers)
+        cflags.require_accepted_source(source_path, profile, base_profile)
         assembler, as_flags = select_body_assembler(
             row["as"], args.gnu_as, extra_as, level_profile)
         entry = cflags.for_source(per_source, source)
@@ -645,7 +651,7 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
             raise ValueError(f"level body has no global function at offset 0: {source_path}")
         if cxx:
             try:
-                require_cxx_object(compiled, cxx_entry(source_text))
+                require_cxx_object(compiled, cxx_entry(source_text), profile == RUNTIME_COMPILER)
             except BodyLinkError as error:
                 raise ValueError(f"{source_path}: {error}") from error
         object_digest = digest(obj)
@@ -1168,6 +1174,15 @@ def main() -> None:
     if local_libcalls.keys() & handler_placements.keys():
         raise ValueError("conflicting qualified handler symbols")
     local_libcalls.update(handler_placements)
+    if any(row["profile"] == RUNTIME_COMPILER for row in body_rows):
+        cxx_runtime = read_cxx_runtime(
+            CXX_RUNTIME, body_rows, ends,
+            {module: entry.table for (module, _source), entry in frame_registrations.items()},
+            boot_twins(read_table(FUNCTION_NAMES)[1],
+                       {item["module"]: item["sha256"] for item in records(CODE_CATALOGUE)}))
+        if local_libcalls.keys() & cxx_runtime.keys():
+            raise ValueError("conflicting qualified C++ runtime symbols")
+        local_libcalls.update(cxx_runtime)
     source_calls = read_local_calls(LOCAL_CALLS, body_rows, ROOT)
     source_data = read_local_data(LOCAL_DATA, body_rows, ROOT)
     switch_tables = read_switch_tables(SWITCH_TABLES, body_rows, ends)

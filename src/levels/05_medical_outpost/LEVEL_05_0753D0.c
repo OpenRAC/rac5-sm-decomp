@@ -1,7 +1,28 @@
+/* RAC5 role
+ * Symbol: func_0753D0
+ * Name: AddSparkleEffect
+ * Kind: descriptive
+ * Subsystem: Objects / Status effects
+ * Confidence: medium
+ * Behavior: Starts the sparkle effect on an object. It clears the table of
+ *   the effect at the first use, takes the first free of 16 entries and stores
+ *   the object, two arguments and the current update callback of the object,
+ *   and then installs the callback of the effect. Nothing happens when all
+ *   entries are taken.
+ * Evidence: func_075370 clears the table D_00225FA0, D_001E546C counts its
+ *   entries, and func_075580 is the callback that draws sparkles along the
+ *   bones of the object. LEVEL_01:0x078F00 returns the stored callback.
+ *   LEVEL_01:0x042078, the state function of the player, starts the effect.
+ *   The meaning of the two arguments is not established.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x0753D0; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_05.REL:0x0753D0 */
 extern unsigned char D_001E5474;
 extern int D_001E546C;
 extern void func_075370(void);
-extern void func_075580(void);
+extern void func_075580(void *object);
 
 typedef struct {
     int f0;

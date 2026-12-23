@@ -111,7 +111,10 @@ class CompileBootTrialTests(unittest.TestCase):
                   "RatchetShipExhaust_EmitParticles__FiUiP31RatchetShipExhaust_JointStorageT2f",
                   "TJZIP_ParseDictionaryCode__FPPUcT0PUi",
                   "VRAM_RenderTo__FP12RenderTargetUi",
-                  "sceGimPictureGetPalettePixels__FP13SceGimPictureii"}
+                  "sceGimPictureGetPalettePixels__FP13SceGimPictureii",
+                  "VEC_InverseMat4__FP7MATRIX4PC7MATRIX4",
+                  "VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3",
+                  "Quat_Slerp__FP4QUATPC4QUATT1f"}
         shared_files = {name: f"src/levels/shared/{name}.c" for name in shared}
         shared_files.update({
             "func_002840": "src/levels/shared/FRONTEND_002840.c",
@@ -122,6 +125,8 @@ class CompileBootTrialTests(unittest.TestCase):
             "func_0981F8": "src/levels/01_pokitaru/LEVEL_01_0981F8.c",
             "func_098380": "src/levels/01_pokitaru/LEVEL_01_098380.c",
         })
+        shared_files.update({name: f"src/levels/shared/{name}.cc"
+                             for name in boot_c_campaign.SHARED_CXX_SOURCES & boot_c_campaign.ACCEPTED_SOURCES})
         self.assertEqual(source_path("Exit"), ROOT / "src/boot/kernel_exit.c")
         self.assertEqual(source_path("exit"), ROOT / "src/boot/exit.c")
         self.assertNotEqual(boot_c_campaign.artifact_stem("Exit").casefold(),
@@ -129,8 +134,9 @@ class CompileBootTrialTests(unittest.TestCase):
         self.assertTrue(shared_files.keys() <= {item.name for item in accepted})
         for item in accepted:
             stem = boot_c_campaign.artifact_stem(item.name)
+            suffix = ".cc" if item.name in boot_c_campaign.CXX_SOURCES else ".c"
             expected = (ROOT / shared_files[item.name]
-                        if item.name in shared_files else ROOT / "src/boot" / f"{stem}.c")
+                        if item.name in shared_files else ROOT / "src/boot" / f"{stem}{suffix}")
             self.assertEqual(source_path(item.name), expected)
             self.assertFalse((ROOT / "nonmatching/boot" / f"{item.name}.c").exists())
         # Counted bytes are compiled bodies only, excluding any linker padding.

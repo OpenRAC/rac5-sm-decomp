@@ -1,3 +1,25 @@
+/* RAC5 role
+ * Symbol: func_107C20
+ * Name: BeginLaunchState
+ * Kind: descriptive
+ * Subsystem: Giant Clank / States
+ * Confidence: medium
+ * Behavior: Enters the launch state of a giant robot. It adds the sway
+ *   motion to the motion queue when it is not the newest entry, clears the
+ *   pending word and looks up the launch preset by its number: none for a
+ *   negative one, a built-in one below 6, else a loaded one when it exists.
+ *   The delay is that of the settings, or a very long one without a preset.
+ *   When there is no delay it starts the first sampler and switches the active
+ *   effects on, otherwise it switches the inactive effects on.
+ * Evidence: func_0FD140 is the motion that func_0FCE88 adds to a queue of
+ *   three and func_0FD100 gives its preset. func_1052F8 arms a sampler with
+ *   the preset, func_104B30 applies an effect to a set of parts, and
+ *   D_00170FE8 holds the six built-in presets. The class of the robot is not
+ *   established.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x107C20, LEVEL_21.REL + 0x107C20; 2
+ *   complete USA placements share this behavior
+ */
+
 /* LEVEL_15/21:0x107C20 configures the next launch state and its sampler. */
 typedef struct {
     int handler;
@@ -64,7 +86,7 @@ extern LaunchPreset D_00170FE8[];
 extern LaunchPreset D_002C2B90[];
 extern PresetRegistry D_002A8B58;
 
-extern void func_0FD140(void);
+extern void func_0FD140(void *out, void *entry, float weight);
 extern char *func_0FCE88(Queue *, int, float);
 extern void func_0FD100(char *, char *);
 extern void func_107BB8(LaunchState *);

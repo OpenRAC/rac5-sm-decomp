@@ -39,7 +39,7 @@ extern char D_0013B9C0[];
 
 extern int rand(void);
 extern void func_05F008(void *obj, float *vec, int id);
-extern void *func_0F7B20(void);
+extern void *func_0F7B20(float *vec, char *tbl, int flags, float a, float b, float c, float d);
 extern void func_0C9758(int a, float *vec, float *pos, char *tbl);
 extern void func_0C8840(int a, float *vec, char *tbl, float f0, float f1);
 
@@ -58,7 +58,7 @@ void func_037380(Obj *o, int id)
     func_05F008(o->obj_59C, v, id);
     v[1] = o->y_56C;
     for (i = 0; i < 4; i++) {
-        ((void * (*)(float *vec, char *tbl, int flags, float a, float b, float c, float d))func_0F7B20)(v, D_0012DDC8, 0, 0.15000000596046448f,
+        func_0F7B20(v, D_0012DDC8, 0, 0.15000000596046448f,
                     RandRange(0.06666667014360428f, 0.01666666567325592f),
                     0.3490658700466156f, 0.4363323152065277f);
     }

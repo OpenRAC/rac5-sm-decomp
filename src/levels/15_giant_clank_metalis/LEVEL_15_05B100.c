@@ -1,4 +1,24 @@
-/* LEVEL_15:0x05B100 -- placement copy of LEVEL_01_069FC8.c: per-frame update of a turning object: integrates a vector, fires callbacks, advances an angle. */
+/* RAC5 role
+ * Symbol: func_05B100
+ * Name: UpdateFirstPersonView
+ * Kind: inferred
+ * Subsystem: Player / First-person view
+ * Confidence: medium
+ * Behavior: Per-frame update of the first-person view of a player. It turns
+ *   the aim vector, places the eye point along a direction, and when the view
+ *   is active builds the view frame of the object and of its second part and
+ *   queues the drawing of the held items unless an option bit is set. It then
+ *   steps two timers and the cube of one of them, sets or advances an angle by
+ *   6 degrees with wrap at pi, and shows or hides the body mesh by a flag.
+ * Evidence: func_05A5D8 builds the follow camera of an object, func_05B5A8
+ *   draws the items in the hands of the player and func_07E638 enters it as a
+ *   draw callback in slot 26. func_05A558 enables a mesh by its argument. The
+ *   purpose of the timers and of the angle is not established.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x05B100; 15 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_15.REL:0x05B100 */
 typedef struct G {
     unsigned char pad0[0x60];
     unsigned char b60[4];
@@ -36,8 +56,8 @@ extern char D_0016C5D8[];
 extern char D_001635F0[];
 extern void func_059E28(G *g, float *v, float a, float b);
 extern void func_05A5D8(G *g, int b, char *tab);
-extern void func_05B5A8(void);
-extern void func_07E638(int a, void (*fn)(void), void *context, int b);
+extern void func_05B5A8(int pass, void *player);
+extern void func_07E638(int a, void (*fn)(int pass, void *player), void *context, int b);
 extern void func_05A558(G *g, int a);
 
 void func_05B100(G *g, int b)

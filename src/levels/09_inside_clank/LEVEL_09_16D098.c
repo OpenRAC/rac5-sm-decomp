@@ -44,7 +44,7 @@ typedef struct {
 extern float D_0037D5D8;
 extern char D_001F1768[];
 
-extern void func_16CEF0(void);
+extern void func_16CEF0(void *object);
 extern int func_07D678(unsigned int first, unsigned int second, unsigned int third);
 extern void func_1B9D28(char *a, char *b, char *c);
 

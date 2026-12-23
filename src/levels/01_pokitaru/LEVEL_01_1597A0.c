@@ -93,7 +93,7 @@ extern int func_02F930(Def *d, Obj *o);
 extern int func_014058(float f, float *p, int a, int b);
 extern void func_15C260(Obj *o, int a, int b);
 extern void func_16F930(Parent *parent, Obj *o, int start);
-extern void func_15CA30(void);
+extern void func_15CA30(void *object);
 extern void func_15A320(Obj *o);
 
 static __inline__ void Scale3(float *r, float s)

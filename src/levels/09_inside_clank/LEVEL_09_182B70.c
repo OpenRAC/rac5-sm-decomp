@@ -87,7 +87,7 @@ extern float sqrtf(float x);
 extern int func_01F960(float *height, Contact *contact, const Vec3 *position, int mask, int value, float range);
 extern void func_0930A0(unsigned int *record, unsigned int first, unsigned int second, int third, int fourth, int fifth, unsigned int sixth);
 extern int func_093278(const void *record);
-extern int func_183588(void);
+extern int func_183588(void *vertices, int capacity, void *list);
 
 static __inline__ float Dot(const Vec3 *a, const Vec3 *b)
 {

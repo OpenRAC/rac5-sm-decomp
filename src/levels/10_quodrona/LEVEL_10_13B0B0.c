@@ -1,4 +1,22 @@
-/* LEVEL_10:0x13B0B0 -- placement copy of LEVEL_01_13D228.c: initialises the effect table: looks up the sound id built from a global, finds the tagged entry in the global table, sets up four slot handles and resets the scale of every live slot to 1. */
+/* RAC5 role
+ * Symbol: func_13B0B0
+ * Name: AgentOfDoom::level_setup
+ * Kind: recovered
+ * Subsystem: Weapons / Agents of Doom
+ * Confidence: high
+ * Behavior: Prepares the Agents of Doom at the start of a level. It looks up
+ *   the particle group of the shots and the class entry of the agent, resolves
+ *   four sounds and sets the volume factor of each loaded sound to 1.
+ * Evidence: The class table of the module names this function as the
+ *   level_setup callback of AgentOfDoom. func_103FA8 returns the number of a
+ *   particle group, D_0020F9F0 is the class list that is searched for the key
+ *   0x91C12CE2, and func_127E68 turns four sound keys into addresses. That the
+ *   changed field is a volume factor is inferred.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x13B0B0; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_10.REL:0x13B0B0 */
 typedef struct Def {
     char pad[0x24];
     unsigned int key;
@@ -22,7 +40,7 @@ extern Def *D_0020FD70;
 extern Reg *D_0020F9F0;
 extern Slot *D_0039ABC0[4];
 extern char D_00224408[];
-extern void func_103FA8(unsigned int id);
+extern int func_103FA8(unsigned int id);
 extern void func_127E68(Slot **slots, char *tbl, int n);
 
 static __inline__ Def *FindDef(Reg *r, unsigned int key)
@@ -43,7 +61,7 @@ void func_13B0B0(void)
     Def **def;
 
     snd = &D_0020FD6C;
-    *snd = ((int (*)(unsigned int id))func_103FA8)((D_002A1250 << 16) | 0xA00070D9);
+    *snd = func_103FA8((D_002A1250 << 16) | 0xA00070D9);
     def = &D_0020FD70;
     *def = FindDef(D_0020F9F0, 0x91C12CE2);
     func_127E68(D_0039ABC0, D_00224408, 4);

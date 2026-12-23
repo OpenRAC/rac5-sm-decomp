@@ -1,120 +1,159 @@
-/* USA REL comparison using gnu-ee-trial-divpad / gnu-ee-trial.
- * LEVEL_22.REL:115E60 564/572 B, 127 different words, first +0x8.
- * LEVEL_23.REL:13D218 564/572 B, 127 different words, first +0x8.
- * Retry when the following can be checked against retail.
- * Check mode dispatch lowering, live voice state addresses and the named square-root fallback placement.
+/* RAC5 role
+ * Symbol: func_115E60
+ * Name: AirRaceRings_Update
+ * Kind: descriptive
+ * Subsystem: Air race / Rings
+ * Confidence: high
+ * Behavior: In mode 0 it converts the two spin settings from degrees per
+ *   second to radians per frame, builds the ring's rotation and a scaled
+ *   copy of its transform, stores the length of the forward axis and the
+ *   attached object, clears the progress values and enters mode 2 through
+ *   func_116588. Mode 1 only draws the ring. Mode 2 moves the ring, starts
+ *   its sound once when the passed flag is set and stops it otherwise, then
+ *   draws it.
+ * Evidence: Class callback AirRaceRings::update. func_0FCF78 builds a
+ *   rotation from an axis and an angle, func_0FFB18 scales a transform,
+ *   func_0733A8 starts and func_073510 stops a sound voice. The meaning of
+ *   the four cleared values is still unknown.
+ * Scope: SCUS_976.15, LEVEL_22.REL + 0x115E60; 2 USA placements
  */
 
+/* USA LEVEL_22.REL:0x115E60, 572 bytes, 2 placements; measured 23 December 2026.
+ * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
+ * -mno-check-zero-division.
+ * Compiled 572 bytes; 29 differing words by position, 27 after alignment; first difference
+ * +0x24. No matching credit.
+ * Remaining difference: order and registers of the two conversions from degrees. In retail
+ * a block ends right after the two stores of the settings, without an instruction for its
+ * end; here the first angle stays tied to $f12.
+ * Reopen with a statement that ends the block after the two stores.
+ */
+/* LEVEL_22:0x115E60 -- update callback of the AirRaceRings class: converts the ring settings to radians per frame and builds the ring transform on the first call, then runs the ring state each frame and starts or stops its sound. */
 typedef struct {
     float x, y, z;
 } Vec3;
 
 typedef struct {
-    float row[4][3];
-} Matrix3;
+    Vec3 axis[3];
+    Vec3 position;
+} Transform;
 
 typedef struct {
-    float row[4][4];
-} Matrix4;
-
-typedef struct {
-    float angleX, angleY;
+    float spinX;
+    float spinY;
 } Settings;
-
-typedef struct Voice Voice;
-typedef struct Object Object;
 
 typedef struct {
     char pad00[0x14];
-    float ratio0, ratio1, ratio2, ratio3;
+    float ratios[4];
 } Sound;
 
+typedef struct Object Object;
+
 typedef struct {
-    Matrix4 angleTransform;
-    Matrix3 shapeTransform;
+    float rotation[4][4];
+    Transform transform;
     Object *attached;
     char pad74[0x18];
-    float forwardLength;
-    float value90, value94, value98, value9C;
+    float length;
+    float value90;
+    float value94;
+    float value98;
+    float value9C;
     char padA0[5];
-    unsigned char startVoice;
+    unsigned char passed;
     char padA6[2];
-    Voice *voice;
+    char *voice;
 } State;
 
 struct Object {
-    Matrix4 transform;
+    float right[4];
+    float up[4];
+    float forward[4];
+    float position[4];
     char pad40[5];
     unsigned char mode;
-    char pad46[0x0E];
+    char pad46[0xE];
     Settings *settings;
     State *state;
 };
 
 extern Sound *D_002E799C;
-extern float sqrtf(float);
-extern void func_0FCF78(int, Vec3 *, float);
-extern void func_0FCD58(Matrix3 *, Matrix4 *);
-extern void func_0FFB18(Matrix3 *, Matrix3 *, float, float, float);
-extern Object *func_116B90(Object *);
-extern void func_116588(char *, int, unsigned char);
-extern void func_116D48(Object *);
-extern void func_1161A8(Object *);
-extern void func_116590(Object *);
-extern void func_1160A0(Object *);
-extern void func_0733A8(Object *, int, Voice **, int, int, int, unsigned char, int,
-                       float, float, float, float);
-extern void func_073510(char *);
+
+extern float sqrtf(float x);
+extern void func_0FCF78(void *rotation, Vec3 *axis, float angle);
+extern void func_0FCD58(Transform *out, Object *object);
+extern void func_0FFB18(Transform *out, Transform *in, int unused, float x, float y, float z);
+extern Object *func_116B90(Object *object);
+extern void func_116588(Object *object, int unused, unsigned char mode);
+extern void func_116D48(Object *object);
+extern void func_1161A8(Object *object);
+extern void func_116590(Object *object);
+extern void func_1160A0(Object *object);
+extern void func_0733A8(Object *object, Sound *sound, char **voice, int loop, int c4, int b1, unsigned char priority, int b0, float ratio0, float ratio1, float ratio2, float ratio3);
+extern void func_073510(char *voice);
+
+static __inline__ void Copy(Vec3 *out, Vec3 *v)
+{
+    out->x = v->x;
+    out->y = v->y;
+    out->z = v->z;
+}
+
+static __inline__ float Length(Vec3 *v)
+{
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
+static __inline__ void StartSound(Object *object, Sound *sound, char **voice)
+{
+    if (sound != 0) {
+        func_0733A8(object, sound, voice, 0, 0, 0, 0, 1, sound->ratios[0], sound->ratios[1], sound->ratios[2], sound->ratios[3]);
+    }
+}
+
+static __inline__ float Radians(float degrees)
+{
+    return degrees * 3.1415927f / 180.0f;
+}
 
 void func_115E60(Object *object)
 {
     Settings *settings = object->settings;
     State *state = object->state;
-    Matrix3 *shape;
-    Vec3 *axis;
-    float stepX, stepY;
-    Sound *sound;
 
     switch (object->mode) {
     case 0:
-        stepX = settings->angleX * 3.1415927f / 180.0f * 0.033333335f;
-        stepY = settings->angleY * 3.1415927f / 180.0f * 0.033333335f;
-        settings->angleX = stepX;
-        settings->angleY = stepY;
-        axis = (Vec3 *)object->transform.row[2];
-        shape = &state->shapeTransform;
-        func_0FCF78((int)&state->angleTransform, axis, stepX);
-        func_0FCD58(shape, &object->transform);
-        func_0FFB18(shape, shape, 10.0f, 10.0f, 10.0f);
-        shape->row[3][0] = object->transform.row[3][0];
-        shape->row[3][1] = object->transform.row[3][1];
-        shape->row[3][2] = object->transform.row[3][2];
-        state->forwardLength = sqrtf(axis->x * axis->x + axis->y * axis->y + axis->z * axis->z);
+        settings->spinY = Radians(settings->spinY) * 0.033333335f;
+        settings->spinX = Radians(settings->spinX) * 0.033333335f;
+        func_0FCF78(state->rotation, (Vec3 *)object->forward, settings->spinX);
+        func_0FCD58(&state->transform, object);
+        func_0FFB18(&state->transform, &state->transform, 0, 10.0f, 10.0f, 10.0f);
+        Copy(&state->transform.position, (Vec3 *)object->position);
+        state->length = Length((Vec3 *)object->forward);
         state->attached = func_116B90(object);
-        state->value9C = 0.0f;
         state->value90 = 0.0f;
         state->value94 = 0.0f;
-        state->startVoice = 0;
+        state->passed = 0;
         state->value98 = 0.0f;
-        func_116588((char *)object, object->mode, 2);
+        state->value9C = 0.0f;
+        func_116588(object, object->mode, 2);
+        break;
+    case 1:
+        func_116D48(object);
         break;
     case 2:
         func_1161A8(object);
-        if (state->startVoice) {
+        if (state->passed) {
             func_116590(object);
-            if (!state->voice) {
-                sound = D_002E799C;
-                if (sound)
-                    func_0733A8(object, (int)sound, &state->voice, 0, 0, 0, 0, 1,
-                                sound->ratio0, sound->ratio1, sound->ratio2, sound->ratio3);
+            if (state->voice == 0) {
+                StartSound(object, D_002E799C, &state->voice);
             }
-            state->startVoice = 0;
-        } else if (state->voice) {
-            func_073510((char *)state->voice);
+            state->passed = 0;
+        } else if (state->voice != 0) {
+            func_073510(state->voice);
         }
         func_1160A0(object);
-        /* Fall through to rendering. */
-    case 1:
         func_116D48(object);
         break;
     }

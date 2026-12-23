@@ -1,13 +1,21 @@
-/* RAC5 boot SCUS_976.15 - sceTtyInit @ 0x01ED2160.
- * Real extent 0x01ED2160..0x01ED221C (184 bytes + 4-byte nop; the next_label
- * interval runs to scePrintf but holds three unnamed helpers).
- * 2026-10-17 wave 11 lot b12.
- *
- * Provenance: Sony EE libkernl tty.o. Body structure taken from the R1PAL
- * decomp (/mnt/d/R1PAL/src/core/00119868.c, func_00119CC8) and re-expressed
- * against the RAC5 retail disassembly (call targets, store order, and the
- * uncached 0x20000000 aliases verified instruction by instruction).
+/* RAC5 role
+ * Symbol: sceTtyInit
+ * Name: sceTtyInit
+ * Kind: recovered
+ * Subsystem: Kernel library / Debug output
+ * Confidence: high
+ * Behavior: Opens the debug terminal connection: writes the caches back,
+ *   registers the event function for protocol 0x210, prepares the head of the
+ *   outgoing packet and allocates the receive ring of 256 bytes. Returns 1, or
+ *   0 when the connection cannot be opened.
+ * Evidence: The boot symbol table names this address. sceDeci2Open receives
+ *   func_01ED1D80 as the event function and the state D_01FE3A90.
+ *   func_01ED1CD8 allocates the ring. The busy and length fields are volatile
+ *   because the event function changes them at interrupt time.
+ * Scope: SCUS_976.15, BOOT 0x01ED2160, one placement
  */
+
+/* USA boot 0x01ED2160, 188 bytes. */
 typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -38,7 +46,7 @@ extern u8 D_01FE3AC0[];   /* 0x01FE3AC0: uncached packet header */
 extern u8 D_01FE3C00[];   /* 0x01FE3C00: second uncached block */
 extern s32 FlushCache(s32);
 extern s32 sceDeci2Open(s32, void *, void *);
-extern void sceTtyHandler(void);
+extern void func_01ED1D80(int event, int count, struct TtyInitState *state);
 extern struct TtyRing *func_01ED1CD8(s32 capacity);
 
 s32 sceTtyInit(void) {
@@ -47,7 +55,7 @@ s32 sceTtyInit(void) {
     struct TtyMmio *q;
 
     FlushCache(0);
-    *(volatile s32 *)&state->unk0 = sceDeci2Open(0x210, state, &sceTtyHandler);
+    *(volatile s32 *)&state->unk0 = sceDeci2Open(0x210, state, &func_01ED1D80);
     if (state->unk0 < 0) {
         return 0;
     }

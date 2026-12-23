@@ -9,6 +9,7 @@
  *   around the given direction, draws three components from a random sequence
  *   (side -1 to 1, a small vertical offset, forward 0.3 to 1), normalizes the
  *   combined direction and adds a record with the position and that direction.
+ *   The length of the beam that the callers pass is not read.
  * Evidence: func_0E7D88 indexes an effect table, func_11CC10 builds two axes
  *   from the direction and func_1A5A18 appends the record to the object at
  *   D_00360AF8. The kind of particle is not confirmed.
@@ -72,7 +73,7 @@ static __inline__ float Range(float *seed, float k, float lo)
     return *seed * k + lo;
 }
 
-void func_163AD0(Obj *obj, void *arg, V3 *dir, Src *src, int flag)
+void func_163AD0(Obj *obj, float length, void *arg, V3 *dir, Src *src, int flag)
 {
     Basis basis;
     V3 out;

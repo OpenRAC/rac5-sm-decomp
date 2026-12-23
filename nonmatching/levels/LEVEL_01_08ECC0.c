@@ -1,8 +1,35 @@
-/* USA LEVEL_01.REL:0x08ECC0, 668-byte candidate (22 November 2026).
- * Measured gnu-ee-trial: 15 differing words; first difference at 0x6C.
- * Recover the observed types, statement order and lifetimes before retrying
- * the same mismatch class. No matching credit.
+/* RAC5 role
+ * Symbol: func_08ECC0
+ * Name: SetupShadowCamera
+ * Kind: descriptive
+ * Subsystem: Rendering / Shadow camera
+ * Confidence: high
+ * Behavior: Sets up the projection and the view of an extra camera at a
+ *   given point. It stores the point, loads either a flat projection of the
+ *   given size or a perspective one, and keeps that matrix. The point to
+ *   look at is above the camera by the given lift, or in the direction that
+ *   func_08E828 returns, mixed with a default direction. It then stores the
+ *   view matrix, sets a ready flag and returns 1.
+ * Evidence: The matrix calls are the named Gum functions of the graphics
+ *   library: Ortho, Perspective, LookAt and StoreMatrix. D_001F62C8 and
+ *   D_001F62B8 receive the position and the target, D_002406C0 and
+ *   D_00240680 the two matrices. LEVEL_01:0949D0 calls the body before it
+ *   draws the player parts into gRT_ShadowBuffer. What the byte D_001F62D8
+ *   tells other code is not established.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x08ECC0; 20 USA placements
  */
+
+/* USA LEVEL_01.REL:0x08ECC0, 668 bytes, 20 placements; measured 23 December 2026.
+ * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
+ * -mno-check-zero-division.
+ * Compiled 668 bytes; 4 differing words by position, 4 after alignment; first difference
+ * +0x6C. No matching credit.
+ * Remaining difference: two registers: the high half of the address of D_001F62C8 is in $v1
+ * in retail and in $v0 here, and the copied third word the other way round. A value in $v0
+ * would have to end right before that address.
+ * Reopen with a statement that leaves a value in $v0 before the vector copy.
+ */
+/* LEVEL_01:0x08ECC0 -- sets up the projection and view matrices for the camera. */
 typedef struct {
     float x, y, z;
 } Vec3;
@@ -21,9 +48,9 @@ extern void StoreMatrix(void *) __asm__("StoreMatrix__Q34scee3Psp3GumP14ScePspFM
 extern void Perspective(float, float, float, float) __asm__("Perspective__Q34scee3Psp3Gumffff");
 extern void UpdateMatrix(void) __asm__("UpdateMatrix__Q34scee3Psp3Gumv");
 extern void LookAt(Vec3 *, const Vec3 *, Vec3 *) __asm__("LookAt__Q34scee3Psp3GumPC14ScePspFVector3N21");
-extern void func_08E828(Vec3 *);
+extern Vec3 *func_08E828(Vec3 *);
 
-int func_08ECC0(Vec3 *eye, int ortho, float size, float lift)
+void func_08ECC0(Vec3 *eye, int ortho, float size, float lift)
 {
     Vec3 up;
     Vec3 look;
@@ -74,5 +101,5 @@ int func_08ECC0(Vec3 *eye, int ortho, float size, float lift)
     LookAt(&D_001F62B8, eye, &up);
     StoreMatrix(D_00240680);
     UpdateMatrix();
-    return D_001F62D8 = 1;
+    D_001F62D8 = 1;
 }

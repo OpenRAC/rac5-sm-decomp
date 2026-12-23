@@ -1,31 +1,23 @@
-/*
- * USA boot (SCUS_976.15), address-based candidate func_1E92B40,
- * proposed body 0x01E92B40..0x01E92D70 (560 bytes).
- *
- * Local SN-linked comparison: 560/560 bytes with rebuilt GNU EE
- * gnu-ee-trial-divpad, -O2 -G0. That profile is documented for levels;
- * its use at this boot placement is experimental, not a qualified route.
- * This source is not accepted C. Promotion requires profile-scope review,
- * pinned-tool complete-program qualification and semantic boundary/ABI review.
- * Default rebuilt GNU control: 552 compiled bytes, 453 equal bytes in the
- * 552-byte compared prefix, first byte difference +0x10. Reopen integration
- * after a narrowly reviewed boot profile extension and full qualification;
- * do not replace the global compiler route to accommodate this body.
- * The following eight bytes remain unassigned in the assembly baseline.
- *
- * The two observed callers pass one pointer and ignore the return value,
- * iterating 64 records with stride 0x58. Fields name observed offsets only;
- * the handle is reconstructed as a 32-bit unsigned value with an all-ones
- * sentinel. The callback's long parameter is a target-specific 64-bit carrier,
- * not a recovered original declaration. Driver declarations follow the
- * accepted word-based API; original signedness and field semantics remain
- * provisional. Callback and record addresses are passed as target-sized words.
- *
- * Blocker 09's existing profile reproduces the observed division spacing. The
- * unsigned sentinel, separate volume lifetimes and output initialization
- * order reproduce this body without instruction injection. Keep these local
- * views separate from other provisional record layouts pending reconciliation.
+/* RAC5 role
+ * Symbol: func_1E92B40
+ * Name: UpdatePositionalSound
+ * Kind: descriptive
+ * Subsystem: Sound / Positional sounds
+ * Confidence: high
+ * Behavior: Updates one positional sound record. Carries out a pending stop
+ *   and a pending pause, asks the driver once whether a stopping or playing
+ *   sound still plays, and for a playing sound sends new volume, pan and pitch
+ *   values. The pitch also follows the change of the distance when the record
+ *   asks for it, limited to a range around 1.
+ * Evidence: SND_Update__FPC7MATRIX4T0 and SND_UpdateStandard__Fv call it for
+ *   each of the 64 records of gSounds. func_01E92FC0 supplies volume and pan,
+ *   func_1E92F40 converts the pitch ratio, and snd_SetSoundParams_A sends the
+ *   values. The field names are offsets because their original names are not
+ *   known.
+ * Scope: SCUS_976.15, BOOT 0x01E92B40, one placement
  */
+
+/* USA boot 0x01E92B40, 560 bytes. */
 typedef struct SND_Positional {
     int state;
     void *sound;
@@ -62,10 +54,10 @@ typedef char B40_userdata_is_64[sizeof(long) == 8 ? 1 : -1];
 extern void snd_StopSound(int);
 extern void snd_PauseSound(int);
 extern void func_1E92DE8(int, long);
-extern void snd_SoundIsStillPlaying_CB(int, int, int);
+extern void snd_SoundIsStillPlaying_CB(int, int, long);
 extern int func_1E92E98(float);
 extern int func_1E92F40(float);
-extern void func_1E92FC0(SND_Positional *, int *, int *);
+extern void func_01E92FC0(SND_Positional *, int *, int *);
 extern void snd_SetSoundParams_A(int, int, int, int, int, int);
 
 void func_1E92B40(SND_Positional *p)
@@ -103,7 +95,7 @@ void func_1E92B40(SND_Positional *p)
             int volume, pan;
             pan = 0;
             volume = 0;
-            func_1E92FC0(p, &volume, &pan);
+            func_01E92FC0(p, &volume, &pan);
             ratio = p->field18;
             if (p->field21) {
                 filtered = p->field38 - (p->field38 - (p->field30 - p->field34) * 30.0f) * 0.1f;

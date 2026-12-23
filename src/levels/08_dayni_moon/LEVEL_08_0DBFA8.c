@@ -102,7 +102,7 @@ extern void func_0AB228(int);
 extern void func_0AB378(int, int);
 extern void func_0AB380(int, int);
 extern void func_0AB388(int, int);
-extern void func_0AB390(void);
+extern void func_0AB390(int, int, int, int);
 extern void func_0AB208(int);
 extern void func_0AB4A0(int, int, int);
 extern void func_0AB4C0(int, int, int, int, int);
@@ -150,7 +150,7 @@ void func_0DBFA8(void)
     func_0AB378(1, 1);
     func_0AB380(0, 1);
     func_0AB388(0, 0);
-    ((void (*)(int, int, int, int))func_0AB390)(0, 0, 1, 0);
+    func_0AB390(0, 0, 1, 0);
     func_0AB208(9);
     func_0AB208(4);
     func_0AB208(0);

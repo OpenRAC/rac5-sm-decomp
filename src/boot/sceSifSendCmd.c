@@ -1,8 +1,21 @@
-/* sceSifSendCmd 0x01ED3B10..0x01ED3B50 (64 bytes, body 60 + 4 zero fill).
- * Sends a command packet with the dma/extra arguments shuffled into the
- * 7-argument worker; argument 2 of the worker is always 0. */
-extern int func_1ED39D8(int, int, int, int, int, int, int);
+/* RAC5 role
+ * Symbol: sceSifSendCmd
+ * Name: sceSifSendCmd
+ * Kind: recovered
+ * Subsystem: SIF / Commands
+ * Confidence: high
+ * Behavior: Sends a command packet to the I/O processor, with an optional
+ *   block of data. Returns the transfer number or 0.
+ * Evidence: The boot symbol table names this address. It passes its
+ *   arguments and the mode 0 to func_01ED39D8, which builds and starts the
+ *   transfer; mode bit 0 selects the system call for interrupt handlers.
+ * Scope: SCUS_976.15, BOOT 0x01ED3B10, one placement
+ */
 
-int sceSifSendCmd(int a0, int a1, int a2, int a3, int t0, int t1) {
-    return func_1ED39D8(a0, 0, a1, a2, a3, t0, t1);
+/* USA boot 0x01ED3B10, 60 bytes. */
+extern int func_01ED39D8(int command, int mode, void *packet, int packet_size,
+                         void *source, void *destination, int size);
+
+int sceSifSendCmd(int command, void *packet, int packet_size, void *source, void *destination, int size) {
+    return func_01ED39D8(command, 0, packet, packet_size, source, destination, size);
 }

@@ -75,6 +75,13 @@ def level_unit_name(shape: dict[str, object], table: list[dict[str, object]]) ->
     return level_unit_names(rows)[rows.index(shape)]
 
 
+def boot_unit_bytes(start: int, interval: int, padding: int, accepted: set[int]) -> int:
+    """Bytes of the report unit at a boot label: up to the first accepted C body behind it, or
+    up to the zero words before the next label."""
+    inside = [address for address in accepted if start < address < start + interval]
+    return min(inside) - start if inside else interval - padding
+
+
 def summary(rows: list[dict[str, str]] | None = None) -> dict[str, object]:
     """Validate the table against the committed catalogues; return the counts.
 
@@ -108,7 +115,8 @@ def summary(rows: list[dict[str, str]] | None = None) -> dict[str, object]:
             interval = intervals.get(start)
             if (interval is None
                     or interval["symbols"].split("|")[-1].strip() != name
-                    or int(interval["max_bytes"]) - padding.get(start, 0) != size):
+                    or boot_unit_bytes(start, int(interval["max_bytes"]), padding.get(start, 0),
+                                       accepted) != size):
                 raise ValueError(f"{name}: not the boot interval at 0x{start:08X} of {size} bytes")
             if start in accepted:
                 raise ValueError(f"{name}: accepted C already owns this interval")

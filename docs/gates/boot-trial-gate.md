@@ -14,28 +14,35 @@ by a line feed, so a CRLF checkout turns it into `stray '\' in program` on any
 body with a macro continuation. `.gitattributes` pins `*.c`, `*.cc` and `*.h` to LF for
 that reason; a Windows checkout without it cannot reproduce the gate.
 
-The current campaign contains 1,262 compiler-produced C objects. Its verified
-catalogue records 1,262 bodies (202,728 compiled bytes plus 2,412 zero alignment
-bytes). Of these, 1,260 reviewed placements supply 202,236 accepted C bytes.
+The current campaign contains 1,633 compiler-produced C objects. Its verified
+catalogue records 1,633 bodies (435,032 compiled bytes plus 3,092 zero alignment
+bytes). Of these, 1,633 reviewed placements supply 435,032 accepted C bytes.
 `tools/progress_status.py` regenerates the accepted totals; an object match
 alone does not grant C credit.
 Per-source compiler and options measured for one file are listed in
 [`config/cflags.txt`](../../config/cflags.txt) and applied by the gate; the profile
-keeps its global flags. Another pinned compiler handles 445 objects: 118 use
-SN ProDG 3.01 `ee-gcc2953` ([route P](../compiler/compiler-status.md#a-second-pinned-compiler-route-p)),
-249 use Sony SDK `2.9-ee-991111` ([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)),
-11 use its division-padding profile, ten its quadword profile, three its
-synchronization profile and one its loop-constants profile. Of the GNU trial
-profiles, 30 objects use the pre-patch profile, 15 `gnu-ee-trial-divpad`, two
-`gnu-ee-trial-divpad-blockmove`, five `gnu-ee-trial-debug-break` and one
-`gnu-ee-trial-leaf-multiply-shift`. Another pinned assembler handles 144 objects.
+keeps its global flags. Another pinned compiler handles 813 objects: 388 use SN
+ProDG 3.01 `ee-gcc2953`
+([route P](../compiler/compiler-status.md#a-second-pinned-compiler-route-p)),
+two its C++ compiler, 328 use Sony SDK `2.9-ee-991111`
+([route Q](../compiler/compiler-status.md#the-sony-sdk-compiler-route-q)), six
+its C++ compiler, 12 use its division-padding profile, ten its quadword
+profile, four its synchronization profile and one its loop-constants profile.
+Of the GNU trial profiles, 33 objects use the pre-patch profile, 18
+`gnu-ee-trial-divpad`, five `gnu-ee-trial-debug-break`, three
+`gnu-ee-trial-stack-slots`, two `gnu-ee-trial-divpad-blockmove` and one
+`gnu-ee-trial-leaf-multiply-shift`. Another pinned assembler handles 474
+objects.
 
 A boot source can be C++: list its owner in `CXX_SOURCES`
 (`tools/boot_c_campaign.py`), name the file `<owner>.cc` and select `prodg2953cxx` in
 `config/cflags.txt`. The ProDG driver then runs `cc1plus`, and the gate applies the
 [C++ rules](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)
-of the level sources. `as=r5900-loop6` selects the GNU assembler with the loop rule
-described there. No boot source uses either on 22 December 2026.
+of the level sources. The C++ runtime bodies with exception regions select `sdk991111cxx`
+and carry `unwind=True` in the campaign table: their exception tables and frame records are
+compared with retail before the link. `as=r5900-loop6` selects the GNU assembler with the loop rule
+described there. On 23 December 2026, eight boot sources are
+C++ and 243 use `as=r5900-loop6`.
 
 Both original and preprocessed C inputs must pass `tools/c_source_policy.py`:
 no instruction assembly, fixed registers or raw instruction words. The standalone
@@ -60,9 +67,14 @@ python3 tools/boot_trial_gate.py baserom/SCUS_976.15 \
   --extra-bin sdk-divpad=build/toolchain/sdk-divpad \
   --extra-bin sdk991111sync=build/toolchain/sdk991111sync \
   --extra-bin sdk991111sq=build/toolchain/sdk991111sq \
+  --extra-bin prodg2953cxx=/mnt/c/path/to/ProDG/usr/local/sce/ee/gcc/bin \
   --extra-bin gnu-ee-trial=/home/you/rac5-gnu-trial \
+  --extra-bin gnu-ee-trial-stack-slots=/home/you/rac5-gnu-trial-stack-slots \
   --as-bin ee-sdk=/path/to/ee-sdk-assembler \
   --as-bin ps2eeas=/mnt/c/path/to/ProDG/ee/bin \
+  --as-bin ps2eeas301=/mnt/c/path/to/ProDG-3.01/usr/local/sce/ee/gcc/ee/bin \
+  --as-bin r5900-loop6=/path/to/r5900-loop6-assembler \
+  --as-bin ee-delay-swap=build/toolchain/ee-delay-swap \
   --as-bin span5=build/toolchain/span5 \
   --as-bin span5b=build/toolchain/span5b \
   --output-dir /home/you/rac5-boot-trial
@@ -90,7 +102,11 @@ December 2 controls reproduced the 27 original pins by comparing the
 bits that vary across measured Windows, Wine and WIBO outputs.
 Every difference was inside non-loadable `.mdebug`. The assembler binary,
 assembly input, code and relocations were identical. The gate uses the
-unmodified objects and accepts only the listed whole-object hashes. `--extra-bin
+unmodified objects and accepts only the listed whole-object hashes. The assembler
+of ProDG 3.01 (`as=ps2eeas301`) serves only the sources that its pin lists: they
+have loops whose retail padding no other pinned assembler gives. It also writes
+uninitialized memory into `.mdebug`, one or two bytes in the listed objects, so
+run the gate from a minimal environment. `--extra-bin
 SELECTOR=DIRECTORY` gives the directory holding one pinned extra compiler,
 named by the selector that uses it and required exactly when the campaign's
 `config/cflags.txt` selects it for a boot object; level-only routes are
@@ -106,7 +122,7 @@ Windows driver: it is staged in the Windows-visible ignored
 front end cannot stat a DrvFs path, so it is staged under `--output-dir`,
 which must therefore be on the Linux filesystem for either route; a pin may
 also name its own staging directory, or `--extra-stage SELECTOR=DIRECTORY`
-overrides it. The pinned GNU assembler handles 1,118 objects; the remaining 144
+overrides it. The pinned GNU assembler handles 1,159 objects; the remaining 474
 use their declared, hash-pinned per-source assembler. The compiler step
 exports only the objects to
 ignored `build/boot-compiled-objects/`, then checks the committed boot symbol
@@ -125,13 +141,14 @@ are never committed.
 
 The result is in ignored `build/boot-trial-gate/report.json`. A passing report
 has `status: "passed_boot_only"`, `raw_load_and_header_exact: true`,
-`whole_elf_exact: true`, `counted_matches: 1260` and `counted_bytes: 202236`.
+`whole_elf_exact: true`, `counted_matches: 1633` and `counted_bytes: 435032`.
 The counted bytes are each accepted source's compiled `body_bytes`. A complete
 body may have one following zero word supplied by the linker's `ALIGN(8)`;
 the boundary catalogue verifies the retail zeros and direct-flow/label safety,
 and that word earns no C credit. An address-named body with this alignment
-requires an independent direct caller, a closed returning extent, and a known
-label or direct call target at the next aligned address. Every observed
+requires an independent direct caller or an address that the program keeps
+([entry evidence](boot-promotion.md)), a closed returning extent, and a known
+entry at the next aligned address. Every observed
 branch into the interior must originate in the body. The progress report
 excludes its verified alignment from the code map. A source that covers only
 a prefix of the function or lacks a reviewed normal return keeps no acceptance.

@@ -1,4 +1,25 @@
-/* LEVEL_19:0x066030 -- placement copy of LEVEL_01_074F08.c: adds to an existing entry's timer or registers a new tracked entry. */
+/* RAC5 role
+ * Symbol: func_066030
+ * Name: SetObjectBurning
+ * Kind: descriptive
+ * Subsystem: Objects / Status effects
+ * Confidence: medium
+ * Behavior: Sets an object on fire for the given time. An object that burns
+ *   already gets a quarter of the new time in addition, up to 1800. Otherwise
+ *   a new entry is added to a table of 16: the object, the time twice, two
+ *   parameters, the owner of the effect and the old update callback, and the
+ *   callback of burning objects is installed. Nothing happens when the object
+ *   cannot burn or the table is full.
+ * Evidence: func_065FE0 tells whether an object can take the effect,
+ *   func_0662D8 finds the entry of an object, and func_066328 shows the fire,
+ *   counts the time down and deals the damage. D_001A4C94 counts the entries
+ *   of D_001EC900. The meaning of the single parameters is inferred from their
+ *   use there.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x066030; 4 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_19.REL:0x066030 */
 struct E {
     void *obj;
     float a;
@@ -14,7 +35,7 @@ extern int D_001A4C94;
 extern struct E D_001EC900[];
 extern long long func_065FE0(struct Obj *o);
 extern float *func_0662D8(struct Obj *o);
-extern void func_066328(void);
+extern void func_066328(void *object);
 
 void func_066030(int a, struct Obj *obj, int c, int d, float h)
 {

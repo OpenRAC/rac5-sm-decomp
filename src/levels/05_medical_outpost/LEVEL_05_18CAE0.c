@@ -1,4 +1,23 @@
-/* LEVEL_05:0x18CAE0 -- converts the record's stored offsets into pointers (the last field and two list entries only when their target is valid), clears a flag in six targets, flags and notifies the two list targets through their type table, and registers the final target; returns 1, or 0 when a conversion fails. */
+/* RAC5 role
+ * Symbol: func_18CAE0
+ * Name: Lvl05WaveIsle::activate
+ * Kind: recovered
+ * Subsystem: Medical outpost / Wave isle
+ * Confidence: high
+ * Behavior: Activates an isle of the wave fight. It turns the stored offsets
+ *   of its record into addresses: the owner, six members and two listeners.
+ *   Each member loses the lowest bit of a flag byte; each listener gets the
+ *   flags 0x430 and its notify callback. The isle gets flag 0x10 and is
+ *   entered as a child of the owner. Returns 1, or 0 when an offset is missing
+ *   or its target has no model.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of Lvl05WaveIsle. D_001F5E14 is the base of the stored
+ *   offsets. func_1632D0 appends the object and func_18CD40 to the list of
+ *   children, and func_18CD40 lights the six members up again.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x18CAE0; one complete USA placement
+ */
+
+/* LEVEL_05.REL:0x18CAE0 */
 typedef struct Target Target;
 
 typedef struct {
@@ -34,7 +53,7 @@ typedef struct {
 } Obj;
 
 extern int D_001F5E14;
-extern void func_18CD40(void);
+extern void func_18CD40(void *object);
 extern void func_1632D0(char *object, char *member, int value);
 
 int func_18CAE0(Obj *o)

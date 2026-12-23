@@ -1,16 +1,29 @@
-/* USA LEVEL_01:09FDA8, 228-byte candidate; measured 26 November 2026.
- * Profile pinned, assembler gnu-ee-trial; options: default.
- * Compiled 228 bytes: 9 differing words; first difference +0x5C. No matching credit.
- * Remaining issue: loop-body register/giv order only: unsigned counters (stop the inner loop
- * reversal) plus a record pointer p = &D[i] for the x[1]/x[0] stores give retail length and both
- * 0x11C multiplier registers (52->9 words); left: retail computes the inner giv as (i*size + x
- * base) + 2 and stores x[1] before x[0], ours (i*size + 2) + x base with the mults in a1/v0;
- * inner pointer local, p->x forms, index spellings, store orders tried
- * Reopen only when new caller/type evidence or a source hypothesis resolves this measured
- * difference without changing accepted bytes.
+/* RAC5 role
+ * Symbol: func_09FDA8
+ * Name: InitPadActuators
+ * Kind: descriptive
+ * Subsystem: Input / Controller vibration
+ * Confidence: high
+ * Behavior: Clears the two pad state records, then for each port writes the
+ *   actuator alignment bytes 0, 1 and four times 0xFF into the record and
+ *   passes them to scePadSetActAlign for slot 0. It returns nothing.
+ * Evidence: scePadSetActAlign is the pad library call that assigns
+ *   actuators to packet bytes, and the bytes 0 and 1 name the small and the
+ *   large motor. The rest of the record is only cleared here.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x09FDA8; 20 USA placements
  */
 
-/* LEVEL_01:0x09FDA8 -- clears the two pad state records, marks each as enabled with all four actuator alignment bytes set to 0xFF, and registers the alignment with the pad library. */
+/* USA LEVEL_01.REL:0x09FDA8, 228 bytes, 20 placements; measured 23 December 2026.
+ * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
+ * -mno-check-zero-division.
+ * Compiled 228 bytes, all equal. No matching credit.
+ * Remaining difference: none in the bytes, the source is not accepted: the record pointer
+ * is set to the array once more inside the loop, and retail holds no instruction of it
+ * (blocker 19).
+ * Reopen with evidence of the original statement in the retail code, or when the rule of
+ * blocker 19 changes.
+ */
+/* LEVEL_01:0x09FDA8 -- clears the two pad state records, writes the actuator alignment bytes 0, 1 and four times 0xFF into each, and registers them with the pad library. */
 extern void *memset(void *, int, unsigned int);
 extern int scePadSetActAlign(int port, int slot, unsigned char *data);
 
@@ -26,16 +39,21 @@ void func_09FDA8(void)
 {
     unsigned int i;
     unsigned int j;
-    Pad *p;
+    unsigned char *align;
+    Pad *all;
+    Pad *pad;
 
-    memset(D_0029C688, 0, 0x238);
+    memset(D_0029C688, 0, sizeof(Pad) * 2);
+    pad = D_0029C688;
+    align = pad->x;
+    all = D_0029C688;
     for (i = 0; i < 2; i++) {
-        p = &D_0029C688[i];
-        p->x[1] = 1;
-        p->x[0] = 0;
+        pad = D_0029C688;
+        pad[i].x[0] = 0;
+        pad[i].x[1] = 1;
         for (j = 2; j < 6; j++) {
-            D_0029C688[i].x[j] = 0xFF;
+            all->x[i * sizeof(Pad) + j] = 0xFF;
         }
-        scePadSetActAlign(i, 0, D_0029C688[i].x);
+        scePadSetActAlign(i, 0, align + i * sizeof(Pad));
     }
 }

@@ -67,9 +67,9 @@ extern int rand(void);
 extern float fabsf(float x);
 extern void func_0E6C80(Vec3 *out, Vec3 *axis, float cosine, float angle);
 extern void func_0EB9C8(Vec3 *left, Vec3 *up, Vec3 *forward, Vec3 *hint, Vec3 *other);
-extern int *func_0FCE60(void *timers, void (*callback)(void));
+extern int *func_0FCE60(void *timers, void (*callback)(void *out, void *entry, float scale));
 extern void func_0FD520(int *entry, void *preset);
-extern void func_0FD598(void);
+extern void func_0FD598(void *out, void *entry, float scale);
 
 /* One step of the 16807 minimal random generator, on a float seed. */
 static inline float NextSeed(float seed)

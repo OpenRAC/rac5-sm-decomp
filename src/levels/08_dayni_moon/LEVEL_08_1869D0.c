@@ -1,4 +1,25 @@
-/* LEVEL_08:0x1869D0 -- placement copy of LEVEL_04_17B310.c: re-initialises the object's state record: clears it, resolves the link's offset into a pointer (rejecting records whose word +0x40 is zero) and, for a small link kind, runs the setup helpers, takes the next index from the link's owner, installs two callbacks in the object's handler table and switches the mode bits. */
+/* RAC5 role
+ * Symbol: func_1869D0
+ * Name: EnemyRamTorso::activate
+ * Kind: recovered
+ * Subsystem: Enemies / Ram torso
+ * Confidence: high
+ * Behavior: Activates the ram torso of a robot. It clears the record and
+ *   resolves the stored offset of the legs; without legs, or for a kind of 3
+ *   and more, it returns 0. Otherwise it resets the helper records, starts
+ *   animation 0, attaches itself to the legs, takes the next part number of
+ *   the legs and installs the draw and the pose handler. It sets a value to
+ *   20, writes 2 into a four-bit field of the flags and returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of EnemyRamTorso. func_1F9D08 enters the object in the
+ *   part list of the legs with the handler table D_003E5B98, func_1871E8 draws
+ *   the health bar and the flames, and func_187198 updates the wobble. The
+ *   meaning of the value 20 is not established.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x1869D0; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x1869D0 */
 typedef struct Sub {
     int a;
     int b;
@@ -22,7 +43,7 @@ typedef struct Slot {
 
 typedef struct Handlers {
     char pad00[0xDC];
-    void (*h1)(void);
+    void (*h1)(void *object);
     void (*h2)(void *actor);
 } Handlers;
 
@@ -43,7 +64,7 @@ extern void func_21AEA0(char *object);
 extern void func_20F168(char *record);
 extern float func_084B98(void *o, unsigned int idx);
 extern void func_1F9D08(void *a0, void *a1, void *a2, int a3);
-extern void func_1871E8(void);
+extern void func_1871E8(void *object);
 extern void func_187198(void *actor);
 
 static __inline__ int Resolve(Slot *slot)

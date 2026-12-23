@@ -83,7 +83,7 @@ extern int func_03FB58(float low, float high, Hero *hero, float *ground, float *
 extern void func_0326C0(Hero *hero);
 extern int func_031F98(float range, int a, int b, int c, int d, int e);
 extern void func_0C9758(char *effects, Vec4 *point, Vec4 *up, char *settings);
-extern Effect *func_0F7B20(void);
+extern Effect *func_0F7B20(float size, float life, float low, float high, Vec4 *point, char *texture, int flags);
 extern void func_0374D8(Hero *hero, int mode);
 
 static __inline__ int IsNear(float a, float b)
@@ -192,7 +192,7 @@ void func_037B90(Hero *hero, int notify)
                 point.w = 1.0f;
                 func_0C9758(D_00104804, &point, &hero->up, D_0013B9C0);
                 for (i = 0; i < 4; i++)
-                    ((Effect * (*)(float size, float life, float low, float high, Vec4 *point, char *texture, int flags))func_0F7B20)(0.15f, RandomRange(0.06666667f, 0.016666666f), 0.34906587f, 0.4363323152065277f, &point, D_0012DDC8, 0);
+                    func_0F7B20(0.15f, RandomRange(0.06666667f, 0.016666666f), 0.34906587f, 0.4363323152065277f, &point, D_0012DDC8, 0);
             }
             if (notify)
                 func_0374D8(hero, 0);

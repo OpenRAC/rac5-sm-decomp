@@ -36,7 +36,7 @@ struct Src {
 
 struct Owner {
     char pad_00[0xFEC];
-    void (*cb_FEC)(void);
+    int (*cb_FEC)(void *player, int unused, void *hit, int kind, void *point, void *direction);
 };
 
 struct Obj {
@@ -50,7 +50,7 @@ struct Obj {
 
 extern float floorf(float x);
 extern float fabsf(float x);
-extern void func_181940(void);
+extern int func_181940(void *player, int unused, void *hit, int kind, void *point, void *direction);
 
 static __inline__ float *ClampPtr(float *v, float *lo, float *hi)
 {

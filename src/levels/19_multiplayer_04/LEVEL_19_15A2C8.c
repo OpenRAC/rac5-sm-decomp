@@ -10,7 +10,8 @@
  *   starts action 1 or 3 with equal chance, or action 0 when a runtime field
  *   is set. State 4 moves the actor with func_02DAC0 and refreshes its
  *   collision node: the node is unlinked and, when the bounds are valid,
- *   inserted again in the pool chosen by their size.
+ *   inserted again in the pool chosen by their size. The frame time that it
+ *   receives is not read.
  * Evidence: func_15A578 and func_15A980 are called with the actor and a
  *   state or action number as in accepted callers, func_0749E8 fills two
  *   bounds corners and func_086608 inserts the node in the table D_001DE578.
@@ -144,7 +145,7 @@ static inline void RefreshNode(Node *n, Obj *o, unsigned int extra)
     }
 }
 
-void func_15A2C8(Obj *o)
+void func_15A2C8(Obj *o, float dt)
 {
     void *p = o->params;
     Runtime *r = o->r;

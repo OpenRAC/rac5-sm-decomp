@@ -1,7 +1,22 @@
-/* LEVEL_04:0x105D88 -- placement copy of LEVEL_02_104A00.c: runs one request through a temporary context with two local callbacks and returns the result of the final helper. */
-extern void func_1056A8(void);
+/* RAC5 role
+ * Symbol: func_105D88
+ * Name: GetEnvelopeSpriteGroup
+ * Kind: descriptive
+ * Subsystem: Particles / Envelope sprites
+ * Confidence: high
+ * Behavior: Returns the number of the particle group for sprites with an
+ *   envelope that has the given key. The group is created at the first use.
+ * Evidence: func_099A40 fills the description of a group with the key, the
+ *   draw callback func_1056A8, a record size of 20 bytes and the update
+ *   callback func_1055C8, and func_099C18 finds or creates the group.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x105D88; 13 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_04.REL:0x105D88 */
+extern int func_1056A8(void *vertices, int capacity, void *list, void *context);
 extern void func_1055C8(void);
-extern void func_099A40(void *context, void *arg, void (*callback)(void), int size,
+extern void func_099A40(void *context, void *arg, int (*callback)(void *vertices, int capacity, void *list, void *context), int size,
                         int flags, int limit, void (*finish)(void));
 extern int func_099C18(void *context);
 

@@ -1,9 +1,25 @@
-/* LEVEL_18:0x0941E0 -- placement copy of FRONTEND_00AA68.c: looks the n-th slot of the global table up. */
+/* RAC5 role
+ * Symbol: func_0941E0
+ * Name: IsSaveSlotEmpty
+ * Kind: inferred
+ * Subsystem: Multiplayer / Profiles
+ * Confidence: medium
+ * Behavior: Tells whether one entry of a table of 24-byte records is free:
+ *   returns 1 when its word at 8 is zero, otherwise 0.
+ * Evidence: func_0942C8 tests the word at 8 of a record; the table lies at
+ *   0x30C8 in D_00268260. LEVEL_16:0x1201D8, the profile menu, asks it for the
+ *   selected profile before it goes on. The purpose of the table is inferred
+ *   from this caller.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x0941E0; 8 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_18.REL:0x0941E0 */
 extern char D_00268260[];
 
 int func_0942C8(void *);
 
-void func_0941E0(int a)
+int func_0941E0(int a)
 {
-    func_0942C8(&D_00268260[0x30C8 + a * 0x18]);
+    return func_0942C8(&D_00268260[0x30C8 + a * 0x18]);
 }

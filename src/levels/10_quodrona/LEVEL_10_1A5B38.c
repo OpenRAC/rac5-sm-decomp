@@ -1,8 +1,25 @@
-/* LEVEL_10:0x1A5B38 -- creates the object for kind 0x1C from the shared handle with its two callbacks, keeps it in a global, then runs func_0EF088 for entry 5. */
+/* RAC5 role
+ * Symbol: func_1A5B38
+ * Name: PsychicBomb::level_setup
+ * Kind: recovered
+ * Subsystem: Quodrona / Psychic bomb
+ * Confidence: high
+ * Behavior: Prepares the psychic bomb at the start of the level: it looks up
+ *   the particle group of its ribbon, keeps the number and prepares entry 5 of
+ *   the effect table.
+ * Evidence: The class table of the module names this function as the
+ *   level_setup callback of PsychicBomb. func_108CE0 returns the number of a
+ *   group for a texture and render bits, func_109060 builds the vertex strip
+ *   of a ribbon, func_108CA8 moves its texture and func_0EF088 prepares an
+ *   entry of an effect table.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x1A5B38; one complete USA placement
+ */
+
+/* LEVEL_10.REL:0x1A5B38 */
 extern int D_0021192C;
 extern int D_002A11F4;
-extern void func_109060(void);
-extern void func_108CA8(void);
+extern int func_109060(void *vertices, int capacity, void *list, void *context);
+extern void func_108CA8(void *group);
 extern int func_108CE0(int a0, int a1, int a2, int a3, int t0, int t1, void *t2, void *t3);
 extern void func_0EF088(int index);
 

@@ -1,5 +1,21 @@
-/* LEVEL_21:0x02F710 -- placement copy of LEVEL_01_03BE58.c: placement copy of LEVEL_02_040D50.c: updates one bit of a word in a sub-record from the flag argument, then calls a helper when a short field matches and the flag is zero. */
+/* RAC5 role
+ * Symbol: func_02F710
+ * Name: SetPlayerVisible
+ * Kind: descriptive
+ * Subsystem: Player / Visibility
+ * Confidence: medium
+ * Behavior: Shows or hides the object of the player: it sets or clears the
+ *   hidden bit of its flags by the argument. When the player is hidden in
+ *   state 0x21, the movement mode of that state is left.
+ * Evidence: Bit 5 of the flag word is the hidden bit of an object.
+ *   func_054C20 leaves the movement mode by stopping its sound.
+ *   LEVEL_01:0x03C060 calls this function together with others of the same
+ *   kind for the parts of the player.
+ * Scope: SCUS_976.15, LEVEL_21.REL + 0x02F710; 20 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_21.REL:0x02F710 */
 struct Sub {
     unsigned char pad0[0x64];
     int w64;
@@ -12,7 +28,7 @@ struct Obj {
     struct Sub *p59C;
 };
 
-extern void func_054C20(void);
+extern void func_054C20(struct Obj *);
 
 void func_02F710(struct Obj *o, int flag)
 {
@@ -22,7 +38,7 @@ void func_02F710(struct Obj *o, int flag)
     s->w64 = (s->w64 & -33) | (((flag ^ 1) & 1) << 5);
     if (o->h100 == 0x21) {
         if (flag == 0) {
-            ((void (*)(struct Obj *))func_054C20)(o);
+            func_054C20(o);
         }
     }
 }

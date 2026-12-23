@@ -1,4 +1,26 @@
-/* LEVEL_10:0x14CA60 -- placement copy of LEVEL_01_14DF58.c: initialises the object's record (clears the fields, sub-block from the fixed table, speed constant), installs the block callback, starts the animation, packs two fields of the global source into the shared word pair and queues the effect with fixed parameters; returns 1. */
+/* RAC5 role
+ * Symbol: func_14CA60
+ * Name: BlitzGun::activate
+ * Kind: recovered
+ * Subsystem: Weapons / Blitz Gun
+ * Confidence: high
+ * Behavior: Activates the Blitz Gun. It clears its record and sets its frame
+ *   step to 1/6, prepares the animation request, installs the callback that
+ *   draws the glow, and refreshes the availability flags of the item part. It
+ *   then resets the glow record, puts two texture numbers into the key words
+ *   of the shot effect and sends the view settings of the weapon to the
+ *   player. Returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of BlitzGun. func_14E6E0 draws two glow sprites at the
+ *   weapon, func_023038 rewrites the flag bits of an item record for a gadget,
+ *   here number 3, func_14EA08 fills a record of color, size and a zero word,
+ *   and func_069BE8 copies the settings. D_0020FF48 and D_0020FF4C receive the
+ *   numbers in their middle bits.
+ * Scope: SCUS_976.15, LEVEL_10.REL + 0x14CA60; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_10.REL:0x14CA60 */
 typedef struct Rec {
     int w0;
     float f4;
@@ -16,7 +38,7 @@ typedef struct Rec {
 
 typedef struct Block {
     char pad_00[0xDC];
-    void (*callback)(void);
+    void (*callback)(void *object);
 } Block;
 
 typedef struct Obj {
@@ -46,7 +68,7 @@ extern char *D_001FD5E4[1];
 extern int func_078878(char *sub, int a, int b, int c, char *table);
 extern void func_023038(void *p, int a, int b, int c);
 extern void func_14EA08(char *p);
-extern void func_14E6E0(void);
+extern void func_14E6E0(void *object);
 extern void func_069BE8(void *blk, char *first, char *second, int mode, float fx, float fy, float fz);
 
 int func_14CA60(Obj *o)

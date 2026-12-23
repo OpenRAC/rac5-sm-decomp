@@ -25,7 +25,7 @@ extern int func_08C680(void *);
 extern void *func_08D0C0(int handle);
 extern void *func_08CFE0(int *out, int handle, int one);
 extern void *memset(void *p, int c, unsigned int n);
-extern void func_088048(void);
+extern int func_088048(void *vertices, int capacity, void *list, void *context);
 extern void func_087348(struct PAR_Group *);
 
 void *func_0895E8(int a, int b, unsigned int c, int kind, int unused)

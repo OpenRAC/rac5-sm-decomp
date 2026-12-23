@@ -124,7 +124,7 @@ extern void func_0A5CD0(void);
 extern void func_0A7320(int a, int b);
 extern void func_0A7678(int a);
 extern int func_0972A8(Texture *texture, int b, int c, int d);
-extern void func_0A5C28(void);
+extern void func_0A5C28(int a);
 extern void func_0A5B20(int a);
 extern void func_0A5DD8(int a, int b, int c, int d, unsigned int e);
 extern void func_0A5C98(int a, int b);
@@ -325,7 +325,7 @@ void func_1B1990(const Instance *instance, const Model *model)
     MorphVertices(mesh, vertices, offsets, morph);
     BuildFaceNormals(mesh, vertices);
     BuildVertexNormals(mesh, vertices);
-    ((void (*)(int a))func_0A5C28)(7);
+    func_0A5C28(7);
     func_0A5B20(4);
     func_0A5DD8(0, 2, 10, 0, 0xFFFFFFFF);
     func_0A5B20(9);

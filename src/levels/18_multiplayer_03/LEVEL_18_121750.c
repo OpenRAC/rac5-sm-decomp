@@ -72,7 +72,7 @@ extern void func_08EBE0(int a);
 extern void func_08EE80(int a, int b, int c);
 extern void func_08EEA0(int a, int b, int c, int d, int e);
 extern void func_08EC70(int a);
-extern void func_08EE90(void);
+extern void func_08EE90(int a);
 extern void func_08EC00(unsigned int a);
 extern void func_090260(int a, int b, int c);
 extern void func_090380(int a, int b);
@@ -101,7 +101,7 @@ void func_121750(int i, Menu *m, int *r)
         func_08EEA0(0, 2, 3, 0, 0);
         func_08EC70(0);
         func_08EBE0(1);
-        ((void (*)(int a))func_08EE90)(6);
+        func_08EE90(6);
         func_08EC00(5);
         func_090260(1, 0, 1);
         func_090380(1, 1);

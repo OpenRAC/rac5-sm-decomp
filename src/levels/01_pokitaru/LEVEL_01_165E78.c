@@ -45,7 +45,7 @@ typedef struct Obj Obj;
 
 typedef struct Mover {
     char pad_00[0xDC];
-    void (*update)(void);
+    void (*update)(Obj *o);
 } Mover;
 
 struct Obj {
@@ -63,7 +63,7 @@ struct Obj {
 extern int D_00206D94;
 
 extern float sqrtf(float x);
-extern void func_168080(void);
+extern void func_168080(Obj *o);
 
 static __inline__ int Relocate(int *p)
 {

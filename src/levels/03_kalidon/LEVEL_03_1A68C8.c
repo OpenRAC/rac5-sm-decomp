@@ -57,8 +57,8 @@ typedef struct {
     unsigned int colorB;
 } Motion;
 
-typedef struct {
-    int (*update)(void);
+typedef struct Beam {
+    void (*update)(struct Beam *beam);
     char pad04[0x2C];
     Motion motion;
 } Beam;
@@ -74,7 +74,7 @@ extern void func_0E4A30(int kind, Vec4 *position, Vec4 *velocity, float life, fl
 extern Beam *func_0E31E8(unsigned char group, Vec4 *from, Vec4 *to, Vec4 *drift, unsigned int colorA, unsigned int colorB,
                          unsigned char fadeA, unsigned char fadeB, float width, float life, int count, int kind,
                          unsigned char flag, unsigned char first);
-extern int func_1A6608(void);
+extern void func_1A6608(Beam *beam);
 
 static __inline__ float RandomFloat(float limit)
 {

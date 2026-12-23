@@ -1,4 +1,26 @@
-/* LEVEL_15:0x1324A0 -- resets the global camera-rig state from a position record and the caller's basis record: copies the position twice, converts it to floats, rebuilds the basis copies, registers the rig with the frame callback table and clears the key slots. */
+/* RAC5 role
+ * Symbol: func_1324A0
+ * Name: ResetRailCamera
+ * Kind: descriptive
+ * Subsystem: Giant Clank / Camera
+ * Confidence: medium
+ * Behavior: Resets the shared state of the rail camera. It stores the start
+ *   point twice in double precision and as floats, copies the basis record of
+ *   the caller twice and takes one vector from it, installs the camera
+ *   callback in slot 0 with the shared state, moves the scene points relative
+ *   to the new origin and clears three vectors and the two vectors and the
+ *   flag behind them.
+ * Evidence: LEVEL_15:0x0F64E8 calls it with the point and the axes at the
+ *   start of the stored rail. func_13FD48 converts a double to a float,
+ *   func_0E97A8 copies a basis record, func_000BE0 stores a camera callback
+ *   with its data in the slot table, func_000EB8 builds the matrix of the
+ *   camera, and func_131C40 subtracts the origin from a list of points. The
+ *   use of the cleared fields is not established.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x1324A0, LEVEL_21.REL + 0x1324A0; 2
+ *   complete USA placements share this behavior
+ */
+
+/* LEVEL_15.REL:0x1324A0 */
 typedef struct L3 {
     double x;
     double y;
@@ -47,7 +69,7 @@ extern Tail D_002F3DD4;
 extern float func_13FD48(double v);
 extern void func_0E97A8(Rec *a0, Rec *a1);
 extern void func_000BE0(int index, int first, int second);
-extern void func_000EB8(void);
+extern void *func_000EB8(float *horizontal, float *vertical, int view, void *camera);
 extern void func_131C40(V3 *a0);
 
 static __inline__ void CopyL3(L3 *d, L3 *s)

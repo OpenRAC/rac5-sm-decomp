@@ -93,7 +93,7 @@ static __inline__ int IsAvailable(Object *object)
     return actor->hidden == 0;
 }
 
-int func_15EF08(Owner *owner)
+unsigned char func_15EF08(Owner *owner)
 {
     Config *config = owner->config;
     State *state = owner->state;

@@ -1,8 +1,24 @@
-extern void func_08BDA0(long long, void *);
+/* RAC5 role
+ * Symbol: func_028DC0
+ * Name: AttachPlayerChannels
+ * Kind: descriptive
+ * Subsystem: Player / Animation
+ * Confidence: high
+ * Behavior: Adds three animation channels of a player record to an animator.
+ * Evidence: func_08BDA0 appends a channel to the list of an animator, which
+ *   holds up to nine. LEVEL_01:0x03A5A8, which connects a new character object
+ *   to the player, calls it for both channel records with the animator of the
+ *   object.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x028DC0; 18 complete USA placements
+ *   share this behavior
+ */
 
-void func_028DC0(char *record, long long value)
+/* LEVEL_01.REL:0x028DC0 */
+extern int func_08BDA0(void *, void *);
+
+void func_028DC0(char *record, void *animator)
 {
-    func_08BDA0(value, record + 0xf0);
-    func_08BDA0(value, record + 0x134);
-    func_08BDA0(value, record + 0x178);
+    func_08BDA0(animator, record + 0xf0);
+    func_08BDA0(animator, record + 0x134);
+    func_08BDA0(animator, record + 0x178);
 }

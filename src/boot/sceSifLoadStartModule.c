@@ -1,16 +1,21 @@
-/* sceSifLoadStartModule 0x01ED87D8..0x01ED8818 (64 bytes).
- *   addiu $sp, $sp, -0x10
- *   sd    $ra, 0x0($sp)
- *   jal   func_1ED8590
- *   daddu $t0, $zero, $zero        (delay slot)
- *   ld    $ra, 0x0($sp)
- *   jr    $ra
- *   addiu $sp, $sp, 0x10           (delay slot)
- * The 28 bytes above are the whole function; the interval then continues with
- * a nop plus 36 bytes of unlabelled epilogue fragments (addiu $sp,$sp,N / nop
- * pairs) that are not part of it. */
-extern int func_1ED8590(char *path, int arglen, char *args, int *modres, int t0);
+/* RAC5 role
+ * Symbol: sceSifLoadStartModule
+ * Name: sceSifLoadStartModule
+ * Kind: recovered
+ * Subsystem: SIF / Module loading
+ * Confidence: high
+ * Behavior: Loads a module of the I/O processor from a path with arguments
+ *   and stores the result of its start. Returns the module number or a
+ *   negative error.
+ * Evidence: The boot symbol table names this address. func_01ED8590 sends
+ *   the request with command 0 and stores the start result through its fourth
+ *   argument.
+ * Scope: SCUS_976.15, BOOT 0x01ED87D8, one placement
+ */
+
+/* USA boot 0x01ED87D8, 28 bytes. */
+extern int func_01ED8590(const char *path, int length, const char *arguments, int *reply, int command);
 
 int sceSifLoadStartModule(char *path, int arglen, char *args, int *modres) {
-    return func_1ED8590(path, arglen, args, modres, 0);
+    return func_01ED8590(path, arglen, args, modres, 0);
 }

@@ -1,13 +1,28 @@
-/* LEVEL_16:0x116B50 -- prepares the slot and registers its callback with the
-   slot's record. */
+/* RAC5 role
+ * Symbol: func_116B50
+ * Name: StartFixedCamera
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Camera
+ * Confidence: high
+ * Behavior: Switches the camera of one player to the fixed view: selects the
+ *   camera of the player and installs the callback with the record of that
+ *   player in slot 0.
+ * Evidence: func_000BF0 selects the camera record by its number, func_000CF0
+ *   stores a callback with its data in a slot, and func_116A60 copies the
+ *   matrix of the player camera into the record and returns the fixed view.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x116B50; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_16.REL:0x116B50 */
 typedef struct {
     char data[0x58];
 } Rec;
 
 extern Rec D_002DFB78[];
 extern void func_000BF0(int);
-extern void func_000CF0(int, void (*)(void), Rec *);
-extern void func_116A60(void);
+extern void func_000CF0(int, void *(*)(float *horizontal, float *vertical, int slot, Rec *record), Rec *);
+extern void *func_116A60(float *horizontal, float *vertical, int slot, Rec *record);
 
 void func_116B50(int slot)
 {

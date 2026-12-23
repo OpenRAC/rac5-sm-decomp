@@ -1,10 +1,23 @@
-/* RAC5 boot — sceMcClose, retail 0x01EC3FF8..0x01EC40B4 (188 bytes) + 4-byte
- * alignment fill.  Authored 2026-10-17, wave 11 lot c1.
- * Source: lombyte-upstream sdk/storage/memory_card/sce_mc_close.c, adapted to
- * RAC5 data: MC client 0x01FDDF00 (lui 0x1FE / addiu -0x2100), semaphore
- * 0x01EFE2CC, status 0x01EFE2C8, request 0x01FDDF80, receive 0x01FDF4C0.
- * Two RAC1 details do not hold in RAC5: the RPC end callback is RPC_END
- * 0x01EC3DC0 (not null) and the failure path returns -0x5B (not the RPC code). */
+/* RAC5 role
+ * Symbol: sceMcClose
+ * Name: sceMcClose
+ * Kind: recovered
+ * Subsystem: Memory card / Library
+ * Confidence: high
+ * Behavior: Starts the memory card request that closes a file. Returns -100
+ *   when the library is not set up and -200 when another request is running.
+ *   Otherwise it fills the request record and calls function 3 of the card
+ *   service without waiting. A failed call releases the semaphore and returns
+ *   -91; a started one stores 3 as the pending request and returns 0.
+ * Evidence: The boot symbol table names this address. The other card
+ *   functions use the same client MC_CLIENT, the semaphore MC_SEMA and the
+ *   pending request MC_STATUS with their own function numbers. func_01EC3DC0
+ *   is the function that the I/O processor link calls at the end; it signals
+ *   the semaphore.
+ * Scope: SCUS_976.15, BOOT 0x01EC3FF8, one placement
+ */
+
+/* USA boot 0x01EC3FF8, 188 bytes. */
 typedef struct {
     unsigned char reserved_00[0x24];
     int is_initialized;
@@ -18,7 +31,7 @@ extern int MC_OUTBUF[];
 extern int PollSema(int);
 extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
-extern void RPC_END(void);
+extern void func_01EC3DC0(void);
 
 int sceMcClose(int file_descriptor) {
     int rpc_result;
@@ -31,7 +44,7 @@ int sceMcClose(int file_descriptor) {
     }
     MC_REQ[0] = file_descriptor;
     rpc_result = sceSifCallRpc(&MC_CLIENT, 3, 1, MC_REQ, 0x30, MC_OUTBUF, 4,
-                               (void *)RPC_END, 0);
+                               (void *)func_01EC3DC0, 0);
     if (rpc_result != 0) {
         SignalSema(MC_SEMA[0]);
         return -0x5B;

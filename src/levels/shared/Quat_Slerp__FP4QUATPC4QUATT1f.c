@@ -1,26 +1,26 @@
-/* Quat_Slerp__FP4QUATPC4QUATT1f -- RAC5 levels, 416-byte body, 20 placements.
- *
- * Provenance: the structure was read from the retail disassembly at
- * LEVEL_01.REL:0x122D10, which is byte-identical to the boot routine
- * Quat_Slerp__FP4QUATPC4QUATT1f at SCUS_976.15 0x01E77C80, then compared with
- * the style of the RAC1 reference: in
- * lombyte-depot/src/math/rotations/rotate_vector_by_quaternion.c the
- * quaternion lives in a float[4] array in memory and the sign is unified by
- * negation; rac1-decomp's game/camera.c shows the caller
- * func_001FA5C8(out, from, to, t) with the same four-argument signature.
- *
- * Retail structure:
- *   - the scalar product a.b in float, then the sign is unified: the kept
- *     quaternion is copied to memory (four floats at 0($sp)..0xC($sp)) and
- *     negated when the product is negative;
- *   - the test 1e-4 < (1.0f - product) selects the slerp branch (acosf, then
- *     three sinf and two div.s) against the linear branch (coefficients 1-t
- *     and t);
- *   - the common tail: out = c0*q + c1*b, component by component;
- *   - the function returns no float (the retail leaves $f0 = c1*b.w).
- *
- * Proof: *** EXACT *** at the twenty placements of the lot (416 bytes,
- * profile gnu-ee-trial-divpad, see docs/COMPILER-STATUS.md).
+/* RAC5 role
+ * Symbol: Quat_Slerp__FP4QUATPC4QUATT1f
+ * Name: Quat_Slerp
+ * Kind: recovered
+ * Subsystem: Math / Quaternions
+ * Confidence: high
+ * Behavior: Interpolates between two quaternions at parameter t on the
+ *   shorter arc: the first quaternion is negated when the dot product is
+ *   negative. Uses spherical weights, or linear weights when the two rotations
+ *   are nearly equal, and writes the four components of the result.
+ * Evidence: The boot symbol table names the boot address, and the level
+ *   copies have the same bytes apart from addresses. acosf and sinf supply the
+ *   spherical weights, and the limit on 1 minus the dot product is 0.0001.
+ * Scope: SCUS_976.15, BOOT 0x01E77C80 and LEVEL_01.REL + 0x122D10, one
+ *   placement in the boot and one in each of the 20 level modules that hold it
+ */
+
+/* Boot routine at 0x01E77C80 and 20 level copies, 416 bytes each. The
+ * structure was read from the game program. The style of the quaternion code
+ * in RAC1 was compared: lombyte-
+ * depot/src/math/rotations/rotate_vector_by_quaternion.c and the caller
+ * func_001FA5C8(out, from, to, t) in game/camera.c of rac1-decomp have the
+ * same four arguments.
  */
 typedef struct { float x, y, z, w; } QUAT;
 

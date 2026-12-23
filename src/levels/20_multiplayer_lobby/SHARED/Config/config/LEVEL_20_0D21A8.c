@@ -1,4 +1,20 @@
-/* LEVEL_20:0x0D21A8 -- placement copy of FRONTEND_01CE10.c: parses four floats from strings into a vector and clamps each to a range. */
+/* RAC5 role
+ * Symbol: func_0D21A8
+ * Name: ParseConfigVector
+ * Kind: descriptive
+ * Subsystem: Config / Parser
+ * Confidence: high
+ * Behavior: Reads four decimal numbers from four texts into a vector, stores
+ *   it and limits each component to the given range. Returns 1, or 0 when one
+ *   of the texts does not hold a number. The context argument is not read.
+ * Evidence: The format D_0012D660 is "%f". FRONTEND:0x01D5A0, which fills
+ *   one configuration entry, calls it for entries of type 5 with their first
+ *   four lines and gives every converter its context as an argument.
+ * Scope: SCUS_976.15, LEVEL_20.REL + 0x0D21A8; 21 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_20.REL:0x0D21A8 */
 typedef struct Vec4 {
     float x;
     float y;
@@ -9,7 +25,7 @@ typedef struct Vec4 {
 extern char D_0012D660[];
 extern int sscanf(const char *s, const char *fmt, ...);
 
-int func_0D21A8(const char *a, const char *b, const char *c, const char *d, Vec4 *out, float lo, float hi)
+int func_0D21A8(const char *a, const char *b, const char *c, const char *d, Vec4 *out, int context, float lo, float hi)
 {
     Vec4 v;
     int n;

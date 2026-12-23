@@ -43,7 +43,7 @@ typedef struct Self {
 
 typedef struct VTab {
     char padDC_[0xDC];
-    void (*cbDC)(void);
+    void (*cbDC)(void *);
     void (*cbE0)(void *);
     void *dataE4;
 } VTab;
@@ -90,7 +90,7 @@ extern void func_040F50(void *value);
 extern int func_0529C8(void *record, float blend, unsigned int index);
 extern void func_068578(char *a0);
 extern void func_13C230();
-extern void func_03DBC8(void);
+extern void func_03DBC8(void *actor);
 extern void func_03E850(void *obj);
 extern void func_041798(void *obj);
 extern void func_090250(S *s, unsigned char b1, unsigned char b2);
@@ -105,7 +105,7 @@ extern void func_03E8A0(char *a0);
 extern void func_06FFF8(char *record, unsigned int mode);
 extern void func_070070(char *object, int first, int second, int third);
 
-static inline void SetHooks(Obj *o, G *g, void (*a)(void), void (*b)(void *))
+static inline void SetHooks(Obj *o, G *g, void (*a)(void *), void (*b)(void *))
 {
     *o->slot = g;
     o->vt->cbDC = a;

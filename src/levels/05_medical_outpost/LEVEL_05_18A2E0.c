@@ -64,8 +64,8 @@ extern Shape D_001F7860;
 extern void *D_001F7894;
 extern Shape D_001F7898;
 
-extern int func_1627D0(int owner, Obj *o, int state, Vec3 *pos, float *up, void (*callback)(void), int arg);
-extern void func_18AA48(void);
+extern int func_1627D0(int owner, Obj *o, int state, Vec3 *pos, float *up, void (*callback)(Obj *o, unsigned char state), int arg);
+extern void func_18AA48(Obj *o, unsigned char state);
 extern void func_106E98(void *rec, void *a1, void *partner, void *a3);
 extern unsigned char func_0263C0(unsigned int index);
 

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import csv
+import dataclasses
+import json
 import sys
 import tempfile
 import unittest
@@ -9,8 +12,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 import boot_c_campaign  # noqa: E402
+import boot_promotion_audit  # noqa: E402
 import cflags  # noqa: E402
 import level_c_gate as gate  # noqa: E402
 from level_body_link import BodyLinkError, require_cxx_object  # noqa: E402
@@ -48,6 +53,16 @@ class CxxObjectTests(unittest.TestCase):
             with self.subTest(symbols=symbols), \
                  self.assertRaisesRegex(BodyLinkError, "at offset 0 and no other function"):
                 require_cxx_object(compiled(*symbols), "func_000100")
+
+    def test_unwind_sections_need_the_compiler_of_the_runtime(self) -> None:
+        obj = compiled(symbol("func_000100"),
+                       sections=(section(".gcc_except_table", 20), section(".data", 72)))
+        with self.assertRaisesRegex(BodyLinkError, "loaded sections"):
+            require_cxx_object(obj, "func_000100")
+        require_cxx_object(obj, "func_000100", unwind=True)
+        obj["sections"].append(section(".ctors", 4))
+        with self.assertRaisesRegex(BodyLinkError, "function: .ctors"):
+            require_cxx_object(obj, "func_000100", unwind=True)
 
     def test_a_mangled_address_name_is_explained(self) -> None:
         with self.assertRaisesRegex(BodyLinkError, 'extern "C": func_000200__Fi'):
@@ -106,6 +121,26 @@ class CxxGateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'needs extern "C"'):
                 self.compile(root, "UNIT.cc", "prodg2953cxx", "int func_000100(void) { return 1; }\n")
 
+    def test_a_restricted_compiler_takes_its_listed_sources_only(self) -> None:
+        profile = {"extra_compilers": {"runtime": {"accepted_sources": ["src/levels/shared/A.cc"]}, "free": {}}}
+        cflags.require_accepted_source("src/levels/shared/A.cc", "runtime", profile)
+        for compiler in ("free", "pinned"):
+            cflags.require_accepted_source("src/levels/shared/B.cc", compiler, profile)
+        cflags.require_accepted_source(cflags.ROOT / "src/levels/shared/A.cc", "runtime", profile)
+        for source in ("src/levels/shared/B.cc", cflags.ROOT / "src/levels/shared/B.cc", Path("/tmp/A.cc")):
+            with self.assertRaisesRegex(ValueError, "not an accepted source of compiler runtime"):
+                cflags.require_accepted_source(source, "runtime", profile)
+
+    def test_sources_that_select_a_restricted_compiler_are_listed(self) -> None:
+        profile = json.loads(cflags.PROFILE.read_text(encoding="utf-8"))
+        listed = {name: set(pin["accepted_sources"]) for name, pin in profile["extra_compilers"].items()
+                  if "accepted_sources" in pin}
+        self.assertEqual(set(listed), {"sdk991111cxx"})
+        with (ROOT / "config/levels/body_sources.tsv").open(encoding="utf-8", newline="") as stream:
+            chosen = {(row["profile"], row["source"]) for row in csv.DictReader(stream, delimiter="\t")}
+        chosen |= {(entry.compiler, source) for source, entry in cflags.load().items()}
+        self.assertEqual([item for item in chosen if item[0] in listed and item[1] not in listed[item[0]]], [])
+
     def test_a_boot_owner_can_have_a_cxx_source(self) -> None:
         name = "ps2fioClose"
         self.assertEqual(boot_c_campaign.source_path(name).name, "ps2fioClose.c")
@@ -114,6 +149,31 @@ class CxxGateTests(unittest.TestCase):
             # The owner is accepted, so the renamed source has to exist.
             with self.assertRaisesRegex(ValueError, "accepted boot source is missing"):
                 boot_c_campaign.accepted_replacements()
+
+    def test_boot_unwind_data_are_compared_and_not_linked(self) -> None:
+        plain = boot_c_campaign.REPLACEMENTS[0]
+        unwinding = dataclasses.replace(boot_c_campaign.REPLACEMENTS[1], unwind=True)
+        with patch.object(boot_c_campaign, "REPLACEMENTS", (plain, unwinding)):
+            script = boot_c_campaign.linker_script([])
+        discard = next(line for line in script.splitlines() if "/DISCARD/" in line)
+        self.assertIn(f"{unwinding.name}.o(.gcc_except_table) {unwinding.name}.o(.data)", discard)
+        self.assertNotIn(f"{plain.name}.o(.data)", discard)
+        row = {"symbol": unwinding.name, "exit": "jr_ra"}
+        self.assertTrue(boot_promotion_audit.reviewed_exit(row, unwinding))
+        for observed in ("call", "loop", "landing_pad"):
+            self.assertFalse(boot_promotion_audit.reviewed_exit({**row, "exit": observed}, unwinding))
+        looping = dataclasses.replace(unwinding, never_returns="loop")
+        self.assertTrue(boot_promotion_audit.reviewed_exit({**row, "exit": "loop"}, looping))
+        self.assertFalse(boot_promotion_audit.reviewed_exit(row, looping))
+
+    def test_a_cxx_body_has_no_pool_and_no_terminal_jump(self) -> None:
+        body = dataclasses.replace(boot_c_campaign.REPLACEMENTS[1], unwind=True, pool=None)
+        with patch.object(boot_c_campaign, "REPLACEMENTS", (body,)):
+            boot_c_campaign.validate_replacements()
+        for change in ({"pool": boot_c_campaign.RODATA_ADDRESS}, {"terminal_jump": "EIntr"}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "way out of a C"), \
+                    patch.object(boot_c_campaign, "REPLACEMENTS", (dataclasses.replace(body, **change),)):
+                boot_c_campaign.validate_replacements()
 
 
 if __name__ == "__main__":

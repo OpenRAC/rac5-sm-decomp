@@ -1,4 +1,26 @@
-/* LEVEL_08:0x181A88 -- placement copy of LEVEL_04_176288.c: resolves the record's stored offset into a pointer (kept only when its target is valid), and on success, when a counter is below three, clears the object's work area, sets a flag bit, registers it through func_1F9D08, installs its hook, runs func_07FA60 and func_204068 and updates a field of the flag word; returns whether it ran. */
+/* RAC5 role
+ * Symbol: func_181A88
+ * Name: EnemyBotFlingerVehicle::activate
+ * Kind: recovered
+ * Subsystem: Enemies / Flinger vehicle
+ * Confidence: high
+ * Behavior: Activates the vehicle of a flinger robot. It resolves the stored
+ *   offset of the legs; without legs, or for a kind of 3 and more, it returns
+ *   0. Otherwise it clears its record, sets flag 0x1000, attaches itself to
+ *   the legs, installs its update handler, prepares the animation request,
+ *   writes 2 into a four-bit field of the flags and resets the wheels. Returns
+ *   1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of EnemyBotFlingerVehicle. func_1F9D08 enters the object
+ *   in the part list of the legs with the handler table D_003E5B00,
+ *   func_1820B8 updates the exhausts and the banking, and D_0024FC54 is the
+ *   base of the stored offsets. That func_204068 resets the wheels is inferred
+ *   from the class.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x181A88; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_08.REL:0x181A88 */
 typedef struct {
     int w0;
     int w4;
@@ -34,7 +56,7 @@ extern void *memset(void *p, int c, unsigned int n);
 extern void func_1F9D08(char *a0, Obj *a1, char *a2, int a3);
 extern void func_204068(Obj *o);
 extern void func_07FA60(char *, int, int, int, char *);
-extern void func_1820B8(void);
+extern void func_1820B8(Obj *o);
 
 int func_181A88(Obj *o)
 {

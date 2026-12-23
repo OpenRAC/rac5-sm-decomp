@@ -83,14 +83,33 @@ def transfer(site: int, word: int) -> tuple[str, tuple[int, ...], bool]:
 
 def closed_return_body(code: bytes, code_start: int, start: int, end: int,
                        decoder=None, *, terminal_target: int | None = None,
-                       terminal_call: bool = False) -> dict[str, int | bool]:
-    """Fail closed on escape, unknown control, or nonzero unreachable code."""
+                       terminal_call: bool = False, terminal: str | None = None,
+                       early_targets: tuple[int, ...] = (),
+                       entries: tuple[int, ...] = (),
+                       switches: dict[int, tuple[int, ...]] | None = None) -> dict[str, int | bool]:
+    """Fail closed on escape, unknown control, or nonzero unreachable code.
+
+    TERMINAL names the last transfer of a body that never returns: "loop" is an
+    unconditional branch back into the body, "register" a jump through a register
+    that the caller has reviewed. EARLY_TARGETS are the reviewed targets of direct
+    jumps before a terminal jump or the last return. ENTRIES are interior addresses that the program
+    itself records as entered from elsewhere, such as the receiver of a setjmp.
+    SWITCHES holds the case targets of each dispatch whose table the caller has read.
+    """
     if terminal_call and terminal_target is None:
         raise ValueError("a terminal call requires an independently verified target")
+    if terminal not in (None, "loop", "register") or terminal and terminal_target is not None:
+        raise ValueError("unknown or second terminal transfer")
+    if early_targets and (terminal_call or terminal):
+        raise ValueError("an early jump requires a reviewed terminal jump or a return")
+    if any(start <= target < end for target in early_targets):
+        raise ValueError("an early jump target lies inside the body")
+    if any(not start < entry < end or entry & 3 for entry in entries):
+        raise ValueError("a recorded entry lies outside the body")
     if (not code_start <= start < end <= code_start + len(code)
             or (start | end | code_start) & 3):
         raise ValueError("body falls outside aligned code")
-    queue = deque([start])
+    queue = deque([start, *entries])
     seen: set[int] = set()
     delays: set[int] = set()
     counts: Counter[str] = Counter()
@@ -111,13 +130,23 @@ def closed_return_body(code: bytes, code_start: int, start: int, end: int,
                     kind, following = "reviewed_terminal_call", ()
             elif not terminal_call and kind == "direct_jump" and following == (terminal_target,):
                 kind, following = "reviewed_terminal_jump", ()
+        elif (kind == "direct_jump" and site < end - 8 and len(following) == 1
+                and following[0] in early_targets):
+            kind, following = "reviewed_early_jump", ()
+        elif terminal == "loop" and site == end - 8 and kind == "branch" and len(following) == 1:
+            kind = "terminal_loop" if start <= following[0] < site else "escape"
+        elif terminal == "register" and site == end - 8 and kind == "indirect_jump":
+            kind = "terminal_register"
+        elif kind == "indirect_jump" and switches and switches.get(site):
+            kind, following = "switch", switches[site]
         if decoder is not None:
             insn = decoder(word, site)
             if not insn.isValid():
                 counts["invalid_instruction"] += 1
-            if ((insn.isBranch() and kind not in ("branch", "branch_call"))
+            if ((insn.isBranch() and kind not in ("branch", "branch_call", "terminal_loop"))
                     or (insn.isJumpWithAddress() and kind not in
-                        ("direct_jump", "direct_call", "reviewed_terminal_jump", "reviewed_terminal_call"))
+                        ("direct_jump", "direct_call", "reviewed_terminal_jump", "reviewed_terminal_call",
+                         "reviewed_early_jump"))
                     or (insn.isFunctionCall() and kind not in
                         ("direct_call", "indirect_call", "branch_call", "reviewed_terminal_call"))):
                 counts["unknown_control_form"] += 1
@@ -142,9 +171,15 @@ def closed_return_body(code: bytes, code_start: int, start: int, end: int,
         struct.unpack_from("<I", code, site - code_start)[0] != 0
         for site in range(start, end, 4) if site not in executed)
     counts["unseen_nonzero"] = unseen_nonzero
-    expected_exit = ("reviewed_terminal_call" if terminal_call else
+    # One empty instruction can align a branch target behind an unconditional transfer.
+    counts["alignment_words"] = sum(
+        site & 7 == 4 and site not in executed and site + 4 in executed
+        and struct.unpack_from("<I", code, site - code_start)[0] == 0
+        for site in range(start, end, 4))
+    expected_exit = (f"terminal_{terminal}" if terminal else
+                     "reviewed_terminal_call" if terminal_call else
                      "return" if terminal_target is None else "reviewed_terminal_jump")
-    closed = (counts[expected_exit] > 0 and not (terminal_call and counts["return"])
+    closed = (counts[expected_exit] > 0 and not ((terminal_call or terminal) and counts["return"])
               and not any(counts[key] for key in
               ("escape", "invalid_instruction", "unknown_control_form",
                "indirect_jump", "trap", "exception_return", "delay_outside",

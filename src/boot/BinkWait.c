@@ -1,14 +1,22 @@
-/*
- * USA SCUS_976.15 boot BinkWait at 0x01EA6C68.
- * 584-byte retail body, measured with pinned -O2 -G0 and the pinned GNU
- * assembler.
- * The isolated SN link has no differing bytes.
- * The timer sample serves both the stored timeline origin and elapsed-time
- * arithmetic. BinkOpen tests the idle callback's integer result.
- * Reconcile the accepted RADCB stubs' declarations with the two live caller
- * arguments before promotion.
+/* RAC5 role
+ * Symbol: BinkWait
+ * Name: BinkWait
+ * Kind: recovered
+ * Subsystem: Bink / Playback
+ * Confidence: high
+ * Behavior: Tells whether it is too early to show the next frame of a movie:
+ *   returns 1 while the program should wait and 0 when the frame is due, when
+ *   the movie is paused or when the handle is null. Moves the queued sound on,
+ *   keeps the time statistics, and shifts the time line when the player is
+ *   late. While it waits it gives the file reader time to read.
+ * Evidence: The boot symbol table names this address. func_01EA4530 moves
+ *   the sound. RADTimerRead gives the time, mult64anddiv and mult64andshift
+ *   the due time from the frame rate and the speed of the first track. The
+ *   names of the statistics follow their use here.
+ * Scope: SCUS_976.15, BOOT 0x01EA6C68, one placement
  */
 
+/* USA boot 0x01EA6C68, 584 bytes. */
 typedef struct {
     unsigned char reserved00[0x6c];
     unsigned int timing_scale;
@@ -63,7 +71,7 @@ typedef struct BinkWaitState {
 
 extern int D_01EFAF84;
 extern unsigned int RADTimerRead(void);
-extern void func_1EA4530(BinkWaitState *);
+extern void func_01EA4530(BinkWaitState *);
 extern int mult64anddiv(unsigned int, unsigned int, unsigned int);
 extern int mult64andshift(unsigned int, unsigned int, int);
 extern int RADCB_try_to_suspend_callback(int handler, void *state);
@@ -88,7 +96,7 @@ int BinkWait(BinkWaitState *bink)
         bink->timeline_frame = bink->timing_frame - 1;
     }
     if (bink->track_count)
-        func_1EA4530(bink);
+        func_01EA4530(bink);
 
     now = RADTimerRead();
     if (bink->wait_started) {

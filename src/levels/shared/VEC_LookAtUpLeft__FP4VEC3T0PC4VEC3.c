@@ -1,4 +1,25 @@
-/* LEVEL_01:0x127598 -- builds two unit vectors perpendicular to a normal. */
+/* RAC5 role
+ * Symbol: VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3
+ * Name: VEC_LookAtUpLeft
+ * Kind: recovered
+ * Subsystem: Math / Vectors
+ * Confidence: high
+ * Behavior: Builds two unit vectors perpendicular to a direction. The first
+ *   is the level side vector (z, 0, -x), normalized, and the second is the
+ *   cross product of the direction and it. When the direction is nearly
+ *   vertical it starts from (0, z, -y) as the second vector instead and
+ *   derives the first from it. Both results are written through the first two
+ *   arguments.
+ * Evidence: The boot symbol table names the boot address and its parameter
+ *   types; the arithmetic shows the two cross products and the length test
+ *   against 2.384185791015625e-07. Which of the two results the callers treat
+ *   as left is not checked here.
+ * Scope: SCUS_976.15, BOOT 0x01E778F0 and LEVEL_01.REL + 0x127598, one
+ *   placement in the boot and one in each of the 20 level modules that hold it
+ */
+
+/* Boot routine at 0x01E778F0 and 20 level copies, 560 bytes each.
+ */
 typedef struct {
     float x, y, z;
 } Vec;

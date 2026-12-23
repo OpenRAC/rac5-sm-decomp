@@ -82,8 +82,8 @@ extern void func_07E1D8(char *voice);
 extern void func_07E070(Object *object, Sound *sound, char **handle, int loop, int c4, int b1, unsigned char prio, int b0, float f0, float f1, float f2, float f3);
 extern void func_108500(void *emitter, Matrix *matrix, float size, float a, float b, char *definition, int blend);
 extern void func_109C68(void *emitter, Vec3 *position, Vec3 *direction, char *definition);
-extern void func_097D60(int slot, void (*function)(void), void *context, int layer);
-extern void func_17A4C0(void);
+extern void func_097D60(int slot, void (*function)(int layer, void *context), void *context, int layer);
+extern void func_17A4C0(int layer, void *context);
 
 static __inline__ float RandRange(float low, float high)
 {

@@ -1,6 +1,25 @@
-/* LEVEL_16:0x13EEB0 -- copies a 4-float block into a fresh record, nudges one float, then calls a follow-up helper. */
+/* RAC5 role
+ * Symbol: func_13EEB0
+ * Name: OpenUpgradeCrate
+ * Kind: inferred
+ * Subsystem: Multiplayer / Crates
+ * Confidence: low
+ * Behavior: Breaks a crate and leaves its content. Unless the call is silent
+ *   it throws the pieces of preset 6 and starts the break sound and particles.
+ *   It then creates the content object at the place of the crate, 0.2 higher,
+ *   hides the crate and links the two. Returns 1, or 0 when no object could be
+ *   created.
+ * Evidence: func_13C000 throws the effects of a preset, func_183550 plays a
+ *   sound with particles, func_18DE08 creates an object by its class key
+ *   0x46FC041E and func_13EF78 sets the hidden flags and stores the link. The
+ *   function lies between the callbacks of the class CrateUpgrade; which
+ *   content the key stands for is not established.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x13EEB0; 4 complete USA placements
+ *   share this behavior
+ */
 
-extern int func_13C000(void *s, int a, int b);
+/* LEVEL_16.REL:0x13EEB0 */
+extern void func_13C000(void *s, int a, int b);
 extern void func_183550(void *s);
 extern void *func_18DE08(unsigned int a, unsigned int b, void *c);
 extern void func_13EF78(void *s, void *p, void *r);

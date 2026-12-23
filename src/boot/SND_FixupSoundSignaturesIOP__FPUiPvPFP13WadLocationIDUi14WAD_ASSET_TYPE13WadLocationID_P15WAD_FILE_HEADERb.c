@@ -10,8 +10,8 @@
  *   as done. A block that is already done only receives the new load result.
  *   Returns the load result, or 0 without the mark.
  * Evidence: The boot symbol table names this address. snd_BankLoadFromIOP_CB
- *   starts the load and snd_LoadBankCallback receives the address of the
- *   result. The high bit of the entry count is the done mark.
+ *   starts the load and func_01E91EA8 receives the address of the result. The
+ *   high bit of the entry count is the done mark.
  * Scope: SCUS_976.15, BOOT 0x01E91EB8, one placement
  */
 
@@ -26,7 +26,7 @@ extern void snd_ResolveBankXREFS(void);
 extern unsigned int
 SND_Fixup__FUiPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADER(
     unsigned int id, void *callback);
-extern void snd_LoadBankCallback(void); /* 0x01E91EA8 */
+extern void func_01E91EA8(int bank, long data);
 
 unsigned int
 SND_FixupSoundSignaturesIOP__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID_P15WAD_FILE_HEADERb(
@@ -46,7 +46,7 @@ SND_FixupSoundSignaturesIOP__FPUiPvPFP13WadLocationIDUi14WAD_ASSET_TYPE13WadLoca
     result = 0;
     callback_data = (long long)(int)&result;
     if (load_banks) {
-        snd_BankLoadFromIOP_CB((int)wad, (int)snd_LoadBankCallback, callback_data);
+        snd_BankLoadFromIOP_CB((int)wad, (int)func_01E91EA8, callback_data);
         while (snd_FlushSoundCommands())
             DelayThread(5000);
         if (!result)

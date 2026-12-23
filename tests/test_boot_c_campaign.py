@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -31,6 +32,26 @@ class BootCCampaignTests(unittest.TestCase):
             )
             for rows in cases:
                 with self.subTest(rows=rows), patch.object(boot_c_campaign, "REPLACEMENTS", rows):
+                    with self.assertRaises(ValueError):
+                        boot_c_campaign.validate_replacements()
+
+    def test_a_body_has_one_reviewed_way_out(self) -> None:
+        owner = boot_c_campaign.Replacement("send", boot_c_campaign.TEXT_START + 0x100, boot_c_campaign.TEXT_START + 0x110, "", "")
+        target = boot_c_campaign.Replacement("target", owner.end, owner.end + 8, "", "")
+        accepted = ({"terminal_jump": "target", "early_jumps": ("target",)}, {"never_returns": "loop"},
+                    {"never_returns": "longjmp"}, {"terminal_jump": "target", "reviewed_return_bytes": 12},
+                    {"early_jumps": ("target",)}, {"early_jumps": ("target",), "reviewed_return_bytes": 12})
+        refused = ({"never_returns": "loop", "terminal_jump": "target"}, {"never_returns": "return"},
+                   {"never_returns": "loop", "early_jumps": ("target",)}, {"terminal_call": "target", "early_jumps": ("target",)},
+                   {"terminal_jump": "target", "early_jumps": ("unknown",)},
+                   {"terminal_jump": "target", "early_jumps": ("send",)},
+                   {"never_returns": "loop", "reviewed_return_bytes": 12})
+        for options in accepted + refused:
+            with self.subTest(options=options), patch.object(
+                    boot_c_campaign, "REPLACEMENTS", (replace(owner, **options), target)):
+                if options in accepted:
+                    boot_c_campaign.validate_replacements()
+                else:
                     with self.assertRaises(ValueError):
                         boot_c_campaign.validate_replacements()
 

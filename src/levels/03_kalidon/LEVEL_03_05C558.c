@@ -153,7 +153,7 @@ extern u32 func_0880E8(int);
 extern void func_122548(Vec3 *, Vec3 *, Vec3 *, float);
 extern void func_134298(void);
 extern void func_1342A0(void);
-extern int func_1342E8(void);
+extern int func_1342E8(Effect *, float);
 extern double func_202F70(double, double);
 extern double func_202FD8(double, double);
 extern int func_203500(double, double);
@@ -463,7 +463,7 @@ void func_05C558(Player *player)
         D_00253DF8.pitch = Lerp(from, y, Lerp(0.08f, 0.03f, func_2036E0(func_202FD8(distance, 0.5))));
         D_00253DF8.smoothers[1].target = D_00253DF8.pitch * handling->pitch;
     }
-    if (((int (*)(Effect *, float))func_1342E8)(D_00253DF8.setup->table->effect, 0.2f) == 0) {
+    if (func_1342E8(D_00253DF8.setup->table->effect, 0.2f) == 0) {
         float top = 0.0f;
 
         if (D_00253DF8.smoothers[1].target > top)

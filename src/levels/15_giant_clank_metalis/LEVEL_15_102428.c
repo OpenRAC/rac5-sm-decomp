@@ -106,7 +106,7 @@ extern void func_0EB9C8(Vec3 *right, Vec3 *up, Vec3 *forward, Vec3 *reference, V
 extern void func_0ED388(Vec3 *out, const Vec3 *from, const Vec3 *to, float t);
 extern char *func_0FCE88(Queue *queue, void (*handler)(void), float delay);
 extern void func_0FD100(char *handle, char *preset);
-extern void func_0FD140(void);
+extern void func_0FD140(void *out, void *entry, float weight);
 extern void func_1007F0(Vec3 *out, const Flyer *o, const Vec3 *point);
 
 static __inline__ float Sqrt(float x)

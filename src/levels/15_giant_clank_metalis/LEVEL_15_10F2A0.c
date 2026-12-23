@@ -82,7 +82,7 @@ extern Vec3 D_001700A8;
 extern float D_002EFE48;
 extern Vec3 D_002ECBA8;
 
-extern void func_0FD140(void);
+extern void func_0FD140(void *out, void *entry, float weight);
 extern char *func_0FCE88(char *ring, int tag, float weight);
 extern void func_0FD100(char *handle, char *preset);
 extern void func_10D440(Actor *actor, Vec3 *target);

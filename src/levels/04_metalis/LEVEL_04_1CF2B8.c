@@ -57,7 +57,7 @@ typedef struct {
 
 typedef struct {
     char pad_00[0xDC];
-    void (*handler)(void);
+    void (*handler)(Actor *actor);
 } Callbacks;
 
 typedef struct {
@@ -109,7 +109,7 @@ extern int D_00234170;
 extern Tuning D_00233780;
 
 extern void *memset(void *d, int value, unsigned int size);
-extern void func_1D1328(void);
+extern void func_1D1328(Actor *actor);
 extern int func_018C98(Matrix *hero, Matrix *previous, unsigned short *flags, unsigned char *state);
 extern int func_087C38(const void *volume, const float *point);
 extern int func_02F5D0(unsigned char *object, void *owner);

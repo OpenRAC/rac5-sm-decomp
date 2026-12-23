@@ -1,4 +1,22 @@
-/* LEVEL_05:0x1808F0 -- fade state machine: while idle, arms the object once both linked bodies are in state 10; while armed, advances a 0..1 phase and steps a 20-level counter up or down, calling func_096B38 with the object each frame. */
+/* RAC5 role
+ * Symbol: func_1808F0
+ * Name: Lvl05LightTrail::update
+ * Kind: recovered
+ * Subsystem: Medical outpost / Light trail
+ * Confidence: high
+ * Behavior: Per-frame update of a light trail between two objects. While it
+ *   is idle it waits until both linked objects are in state 10, then starts
+ *   the trail with one step. After that it moves a phase from 0 to 1, raises
+ *   the number of steps up to 20, lowers it again after the phase has ended
+ *   and starts anew at zero. The trail is queued for drawing in each active
+ *   frame.
+ * Evidence: The class table of the module names this function as the update
+ *   callback of Lvl05LightTrail. func_096B38 appends a callback with its
+ *   object to the draw list, and func_1809F0 draws the ghosts of the trail.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x1808F0; one complete USA placement
+ */
+
+/* LEVEL_05.REL:0x1808F0 */
 struct Body {
     char pad0[0x45];
     unsigned char b45;
@@ -20,7 +38,7 @@ struct Obj {
     float f70;
 };
 
-extern void func_1809F0(void);
+extern void func_1809F0(void *context, void *object);
 extern void func_096B38(void *fn, struct Obj *o, int a2, int a3);
 
 void func_1808F0(struct Obj *o)

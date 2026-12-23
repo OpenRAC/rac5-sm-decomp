@@ -1,35 +1,23 @@
-/* USA SCUS_976.15 boot: SND_UpdateATRAC__Fv, 0x01E92278.
- * Observed body: 512 bytes; it fills its interval.
- * Measured 16 November 2026, -O2 -G0, default GNU assembler, independent SN
- * link at the retail address:
- * - gnu-ee-trial-divpad and gnu-ee-trial-divpad-blockmove: all 512 body
- *   bytes are exact.
- * - rebuilt default GNU route and gnu-ee-trial: 504 bytes, not exact (they
- *   do not pad the single-precision division).
- * The two exact profiles are qualified for level bodies only; the boot gate
- * has no route for them. This is an unaccepted trial: no complete-program
- * gate, boundary or type review, promotion or C matching credit.
- * Per-frame update of the two ATRAC instances. For each playing instance
- * with a valid sound: registers the completion callback once, handles a
- * pending stop, follows the pause request, and advances an active volume
- * fade (interpolate, clamp to [0, 1], store, set volume and pan, advance
- * the clock by 1/30, finish and optionally request a stop).
- * Source shape, each point measured:
- * - The loop is indexed and names the array again for the instance, the
- *   sound handle, the callback test and the fade. Retail has the matching
- *   three values: an instance pointer, a running byte offset, and the array
- *   base from which the handle address and the loop bound are formed inside
- *   the loop. A stepped pointer with a separate end keeps an eighth saved
- *   register and a 0x60-byte frame (370 of 512 equal).
- * - The index and the sound handle are unsigned: retail compares the bound
- *   unsigned and builds the invalid handle 0xFFFFFFFF in two instructions.
- * - The callback field is incremented from zero, not assigned 1: retail
- *   loads that 1 next to its store and keeps a separate register for the
- *   two byte flags. Assigning 1 shares one register for all three (508
- *   bytes). Testing the field through the instance pointer gives 516 bytes.
- * The field at +0x5C is a float here; the accepted fade function stores
- * zero through an int. Field names are placeholders.
+/* RAC5 role
+ * Symbol: SND_UpdateATRAC__Fv
+ * Name: SND_UpdateATRAC
+ * Kind: recovered
+ * Subsystem: Sound / Streamed music
+ * Confidence: high
+ * Behavior: Updates the two instances of streamed music once per frame. For
+ *   each playing instance with a valid sound it asks the driver once whether
+ *   the sound still plays, carries out a pending stop or a pause request, and
+ *   advances an active volume fade by one thirtieth of a second. A finished
+ *   fade can request a stop.
+ * Evidence: The boot symbol table names this address.
+ *   SND_IsATRACPlaying__FP13ATRACInstance tests the instance, func_1E92E60 is
+ *   the callback that receives the answer and the instance, and
+ *   snd_SetSoundVolPan gets the new volume, limited to 0 to 1 and scaled by
+ *   1024. The field names are descriptive.
+ * Scope: SCUS_976.15, BOOT 0x01E92278, one placement
  */
+
+/* USA boot 0x01E92278, 512 bytes. */
 typedef struct {
     char _pad00[0x54];
     float fadeStart;
@@ -50,7 +38,7 @@ typedef struct {
 extern ATRACInstance g_AtracInstances[];
 extern int SND_IsATRACPlaying__FP13ATRACInstance(ATRACInstance *p);
 extern void func_1E92E60(int result, long data);
-extern void snd_SoundIsStillPlaying_CB(int sound, int arg2, int arg3);
+extern void snd_SoundIsStillPlaying_CB(int sound, int callback, long argument);
 extern void snd_StopSound(int sound);
 extern void snd_PauseSound(int sound);
 extern void snd_ContinueSound(int sound);

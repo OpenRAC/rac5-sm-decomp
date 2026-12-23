@@ -1,3 +1,24 @@
+/* RAC5 role
+ * Symbol: sceSifInitRpc
+ * Name: sceSifInitRpc
+ * Kind: recovered
+ * Subsystem: SIF / Remote calls
+ * Confidence: high
+ * Behavior: Prepares the remote call library once: starts the command layer,
+ *   sets up the packet tables, installs the four command handlers and
+ *   announces the main processor to the I/O processor. Waits until the other
+ *   side has answered.
+ * Evidence: The boot symbol table names this address. func_01ED4300 handles
+ *   bind requests, func_01ED4520 calls and func_01ED4198 data requests; each
+ *   receives the shared state D_01FE58C0. H_request_end handles the replies.
+ *   The software register 0 shows the answer.
+ * Scope: SCUS_976.15, BOOT 0x01ED3D88, one placement
+ */
+
+/* USA boot 0x01ED3D88, 412 bytes. Adapted from OpenRAC/rac2-decomp
+ * src/core/0011CF78.c, itself from OpenRAC/rac1-decomp src/core/00119D88.c
+ * (Lombyte, MIT).
+ */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -8,11 +29,6 @@ typedef signed long long s64;
 typedef unsigned long long u64;
 typedef void VOID;
 #define NULL ((void *)0)
-
-/* sceSifInitRpc - RAC5 boot 0x01ED3D88, adapted from RAC2 core
- * src/core/0011CF78.c:func_0011CF78 (itself from rac1-decomp
- * src/core/00119D88.c:func_0011AE20, Lombyte MIT).
- * Data and call addresses are RAC5's, read from the retail disassembly. */
 
 #include "sif_rpc_layout.h" /* sha256: 73c843a17cd4c6211ffa4ae5ace359a25368db2fffc309c6f61839ad8057422e */
 
@@ -32,9 +48,9 @@ extern u32 sceSifSendCmd(u32 cid, void *packet, s32 size, void *src, void *dst, 
 extern u32 sceSifGetSreg(u32 reg);
 
 extern void H_request_end(void);
-extern void H_request_bind(void);
-extern void H_request_rdata(void);
-extern void H_request_000A(void);
+extern void func_01ED4300(void *request, SifRpcData *rpc);
+extern void func_01ED4198(void *request, SifRpcData *rpc);
+extern void func_01ED4520(void *packet, SifRpcData *rpc);
 
 void sceSifInitRpc(u32 mode) {
     s32 *packet;
@@ -59,9 +75,9 @@ void sceSifInitRpc(u32 mode) {
     D_01FE58C0.rdata_table_idx = 0;
     D_01FE58C0.pid = 1;
     sceSifAddCmdHandler(0x80000008, (void *)H_request_end, &D_01FE58C0);
-    sceSifAddCmdHandler(0x80000009, (void *)H_request_bind, &D_01FE58C0);
-    sceSifAddCmdHandler(0x8000000A, (void *)H_request_000A, &D_01FE58C0);
-    sceSifAddCmdHandler(0x8000000C, (void *)H_request_rdata, &D_01FE58C0);
+    sceSifAddCmdHandler(0x80000009, (void *)func_01ED4300, &D_01FE58C0);
+    sceSifAddCmdHandler(0x8000000A, (void *)func_01ED4520, &D_01FE58C0);
+    sceSifAddCmdHandler(0x8000000C, (void *)func_01ED4198, &D_01FE58C0);
     EIntr();
     if (sceSifGetReg(0x80000002)) {
         return;

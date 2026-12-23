@@ -10,11 +10,15 @@
 #   span5         the boot assembler of the same name: the archive + Lombyte's 0020 and 0027 gas
 #                 patches (patches/lombyte/) + patches/0005-rac5-gas-span5.patch
 #   span5b        the archive + patches/0005-rac5-gas-span5.patch + patches/0006-rac5-gas-span5b.patch
+#   ee-delay-swap the archive + patches/0063-rac5-gas-delay-slot-swap.patch: its assembler may move an
+#                 instruction into the delay slot of the next branch
 #   gnu-ee-trial  its cc1: the archive + 0000 + patches/0007-rac5-gnu-ee-trial.patch, which gives
 #                 the sources of OpenRAC/rac2-decomp's compiler recipe at commit 7fccf735
 #   gnu-ee-trial-stack-slots
-#                 gnu-ee-trial with 0001 and patches/0060-rac5-stack-parameter-slots.patch: 16-byte save
-#                 slots in functions that receive a parameter on the stack
+#                 its cc1: the archive + 0000 + patches/0061-rac5-sn-code-generation.patch: the code of
+#                 the SN compiler, with the retail's 16-byte save slots in functions that receive a
+#                 parameter on the stack. Most of the patch is OpenRAC/rac-sac-decomp's work
+#                 (docs/toolchains/linelabels.patch at commit 9cb63047)
 #   gnu-ee-trial-divpad
 #                 its cc1: the archive + 0000 + 0001 + patches/0002-rac5-div-pad.patch
 #                 + patches/0003-rac5-upstream-saves-divpad.patch
@@ -123,12 +127,15 @@
 #                 top-down 64-bit immediate expansion (the pinned binary uses GNU's generic one)
 #   r5900-loop6   the assembler of the same name: the archive + 0000 + 0008
 #                 + patches/0059-rac5-gas-r5900-loop6.patch, which gives it the loop padding,
-#                 label, division and constant rules measured on the retail modules
+#                 label, division and constant rules measured on the retail modules,
+#                 + patches/0062-rac5-gas-r5900-sqrt-operand.patch, which corrects the register
+#                 that the opcode table says sqrt.s and rsqrt.s read
 #   sdk991111     cpp, cc1 and the xgcc driver of Sony EE-GCC 2.9-ee-991111-01: the GPL sources of
 #                 the SDK's GNU toolchain, from the public snapshot SSXModding/ps2-ee-toolchain at
 #                 commit b595ded (fetched with git; SDK_SOURCE may name a local clone), with
 #                 patches/sdk/bison-grammar.patch, built as OpenRAC/rac2-decomp's
 #                 tools/compiler/sdk/build.py builds them
+#   sdk991111cxx  cc1plus, cpp and the xgcc driver of the same sources and recipe, configured for C and C++
 #   sdk991111loopconstants, sdk991111sync, sdk991111sq, sdk-divpad
 #                 the same with the loop constant scheduling, synchronization,
 #                 quadword or division padding patch, respectively.
@@ -136,8 +143,8 @@
 #                 public: the archive's own assembler without any patch, which assembles the
 #                 route's three sources to the same objects (measured 12 November 2026)
 # Default: all of them. OUT defaults to build/toolchain/ (ignored by Git) and receives
-# OUT/pinned/{cpp,cc1,as}, OUT/span5/as-rac5span5, OUT/span5b/as-rac5span5b, OUT/<trial>/cc1,
-# OUT/r5900-mfc1/as, OUT/r5900-loop6/as, OUT/<sdk>/{xgcc,cpp,cc1} and OUT/ee-frozen/as, the names the gates look for.
+# OUT/pinned/{cpp,cc1,as}, OUT/span5/as-rac5span5, OUT/span5b/as-rac5span5b, OUT/ee-delay-swap/as, OUT/<trial>/cc1,
+# OUT/r5900-mfc1/as, OUT/r5900-loop6/as, OUT/<sdk>/{xgcc,cpp,cc1} (cc1plus for sdk991111cxx) and OUT/ee-frozen/as, the names the gates look for.
 #
 # Run it on x86-64 Linux or WSL with a 32-bit capable gcc (gcc -m32), make, patch, curl and git.
 # It downloads gnu-ee-binutils-gcc-1.1.tar.gz and bison-1.28.tar.gz to build/downloads/ and
@@ -153,8 +160,8 @@ HERE=$ROOT/tools/compiler
 P=$HERE/patches
 OUT=${1:-$ROOT/build/toolchain}
 [ $# -gt 0 ] && shift
-ALL="pinned gnu-ee-trial-stack-slots gnu-ee-trial-debug-break gnu-ee-trial-unsigned-cap-prologue gnu-ee-trial-indirect-target-first gnu-ee-trial-shared-mask-call-join gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1 r5900-loop6
-     sdk991111 sdk991111loopconstants sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
+ALL="pinned gnu-ee-trial-stack-slots gnu-ee-trial-debug-break gnu-ee-trial-unsigned-cap-prologue gnu-ee-trial-indirect-target-first gnu-ee-trial-shared-mask-call-join gnu-ee-trial-leaf-multiply-shift gnu-ee-trial-static-call-status gnu-ee-trial-static-arg-save-order gnu-ee-trial-fallthrough-latch gnu-ee-trial-callback-state-order gnu-ee-trial-vector-field-order gnu-ee-trial-returned-slot-address gnu-ee-trial-predicate-return gnu-ee-trial-static-float-store gnu-ee-trial-scaled-table-base gnu-ee-trial-affine-preheader gnu-ee-trial-indexed-call-result gnu-ee-trial-mode-mask-update gnu-ee-trial-saved-register-order gnu-ee-trial-byte-branch-frame gnu-ee-trial-entry-address gnu-ee-trial-stride-cse gnu-ee-trial-call-field-base gnu-ee-trial-fp-join-store gnu-ee-trial-indexed-bound gnu-ee-trial-callback-result gnu-ee-trial-scaled-load-address gnu-ee-trial-loop-cursor-first gnu-ee-trial-branch-immediates gnu-ee-trial-latch-increment gnu-ee-trial-mixed-arg-clear gnu-ee-trial-epilogue-store gnu-ee-trial-callback-load gnu-ee-trial-fp-store-base gnu-ee-trial-counter-order gnu-ee-trial-stride-split gnu-ee-trial-call-range-order gnu-ee-trial-leaf-return-split gnu-ee-trial-fp-mul-order gnu-ee-trial-static-arg-order gnu-ee-trial-addu-inplace span5 span5b gnu-ee-trial gnu-ee-trial-divpad gnu-ee-trial-divpad-blockmove gnu-ee-trial-divpad-mulfeed gnu-ee-trial-divpad-loadfeed gnu-ee-trial-divpad-loadwriteback gnu-ee-trial-divpad-division-only gnu-ee-trial-move-order gnu-ee-trial-arg-clear gnu-ee-trial-p2align r5900-mfc1 r5900-loop6 ee-delay-swap
+     sdk991111 sdk991111cxx sdk991111loopconstants sdk991111sync sdk991111sq sdk991111sumstore sdk-divpad ee-frozen"
 SELECTORS=${*:-$(echo $ALL)}
 DL=${DOWNLOADS:-$ROOT/build/downloads}
 W=${WORK:-/tmp/rac5-gnu-ee}
@@ -212,7 +219,8 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
   # The recorded compilers were configured without the assembler alignment probes, so their
   # cc1 writes `.align N`; a combined-tree configure finds the gas sources and selects
   # `.p2align N`, which assembles to other object bytes. The two auto-host.h macros are
-  # therefore turned off after configure for the existing profiles.
+  # therefore turned off after configure for the existing profiles. The SN compiler writes
+  # `.p2align N`, and so do the two profiles that keep the macros.
   local name=$1 b=$W/$1/build path_map= host_flags=$F; shift
   if [ "$name" = gnu-ee-trial-divpad-division-only ]; then
     path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/division-only"
@@ -243,7 +251,7 @@ build_gcc() {  # build_gcc NAME TARGET...: configure NAME's tree out of tree, ma
      && CC="gcc -m32" CFLAGS="$host_flags" bash "$W/$name/src/configure" --target=mips64r5900-sf-elf \
           --host=i686-linux-gnu --build=i686-linux-gnu --disable-nls --enable-languages=c \
           --without-headers \
-     && if [ "$name" = gnu-ee-trial-p2align ]; then
+     && if [ "$name" = gnu-ee-trial-p2align ] || [ "$name" = gnu-ee-trial-stack-slots ]; then
           grep -Fxq '#define HAVE_GAS_MAX_SKIP_P2ALIGN 1' gcc/auto-host.h &&
             grep -Fxq '#define HAVE_GAS_BALIGN_AND_P2ALIGN 1' gcc/auto-host.h
         else
@@ -282,25 +290,29 @@ sdk_tree() {  # sdk_tree NAME PATCH...: the snapshot's ee/ tree with the grammar
 
 SDK_FLAGS="-O2 -fcommon -std=gnu89 -D_GNU_SOURCE"
 build_sdk() {  # build_sdk NAME: cc1, cpp and xgcc of NAME's SDK tree, the way RAC2's recipe does
-  local name=$1 b=$W/$1/build
+  local name=$1 b=$W/$1/build languages=c compiler=cc1 host_flags=$SDK_FLAGS path_map= prefix=$W/$1/install
+  if [ "$name" = sdk991111cxx ]; then  # nothing in it depends on WORK
+    languages="c c++" compiler=cc1plus prefix=/rac5-gnu-ee/sdk991111cxx/install
+    path_map=" -ffile-prefix-map=$W/$name=/rac5-gnu-ee/sdk991111cxx" host_flags="$SDK_FLAGS$path_map"
+  fi
   ensure_bison
   rm -rf "$b" && mkdir "$b"
   (cd "$b" \
-     && printf '%s: override CFLAGS = -g\n' \
+     && printf "%s: override CFLAGS = -g$path_map\n" \
           'version.o real.o getpwd.o mbchar.o dyn-string.o splay-tree.o obstack.o gcc.o mkstemp.o' \
           > host-flags.mk \
-     && CC="gcc -m32" CXX="g++ -m32" CFLAGS="$SDK_FLAGS" bash "$W/$name/src/configure" \
+     && CC="gcc -m32" CXX="g++ -m32" CFLAGS="$host_flags" bash "$W/$name/src/configure" \
           --target=ee --host=i686-linux-gnu --build=i686-linux-gnu --disable-nls \
-          --enable-languages=c --without-headers --disable-sim --without-sim \
-          --prefix="$W/$name/install" \
+          --enable-languages="${languages// /,}" --without-headers --disable-sim --without-sim \
+          --prefix="$prefix" \
      && make -j"$J" all-libiberty \
-     && make -C gcc -f Makefile -f "$b/host-flags.mk" LANGUAGES=c \
-          "CC=gcc -m32" "CFLAGS=$SDK_FLAGS" BISON="$W/bison/bin/bison" \
+     && make -C gcc -f Makefile -f "$b/host-flags.mk" LANGUAGES="$languages" \
+          "CC=gcc -m32" "CFLAGS=$host_flags" BISON="$W/bison/bin/bison" \
           insn-flags.h insn-codes.h insn-config.h \
-     && make -C gcc -f Makefile -f "$b/host-flags.mk" -j"$J" LANGUAGES=c "CC=gcc -m32" \
-          "CFLAGS=$SDK_FLAGS" BISON="$W/bison/bin/bison" cc1 cpp xgcc) > "$W/$name.log" 2>&1 \
+     && make -C gcc -f Makefile -f "$b/host-flags.mk" -j"$J" LANGUAGES="$languages" "CC=gcc -m32" \
+          "CFLAGS=$host_flags" BISON="$W/bison/bin/bison" "$compiler" cpp xgcc) > "$W/$name.log" 2>&1 \
     || { tail -30 "$W/$name.log"; exit 1; }
-  mkdir -p "$OUT/$name" && cp "$b/gcc/xgcc" "$b/gcc/cpp" "$b/gcc/cc1" "$OUT/$name/"
+  mkdir -p "$OUT/$name" && cp "$b/gcc/xgcc" "$b/gcc/cpp" "$b/gcc/$compiler" "$OUT/$name/"
 }
 
 # The source hashes of the trial chains (gcc/ only: their assembler is not used).
@@ -353,6 +365,13 @@ SUMS
 SUMS
     build_gas span5b "$OUT/span5b/as-rac5span5b"
     ;;
+  ee-delay-swap)
+    tree "$selector" "$P/0063-rac5-gas-delay-slot-swap.patch"
+    sums "$selector" <<'SUMS'
+5fa40827e598cfeafd96185de14557248d179141bdbf1c6d8ade02e6a4c232cf  gas/config/tc-mips.c
+SUMS
+    build_gas "$selector" "$OUT/$selector/as"
+    ;;
   gnu-ee-trial-shared-mask-call-join)
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0007-rac5-gnu-ee-trial.patch" \
       "$P/0053-rac5-shared-mask-call-join.patch"
@@ -369,9 +388,27 @@ SUMS
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;
   gnu-ee-trial-stack-slots)
-    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0001-rac5-short-loop-six.patch" \
-      "$P/0007-rac5-gnu-ee-trial.patch" "$P/0060-rac5-stack-parameter-slots.patch"
-    sums "$selector" <<< "$(echo "$TRIAL_SUMS" | sed 's|^4a6a1ae14448e504eef4f58450973ebcd6c3ba45fdf204961642f0b97138fb8a  |e1472f784c4ca59bae9a63cfc75948024b1147faeb3e2195c8c4884ba2e2725e  |')"
+    tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0061-rac5-sn-code-generation.patch"
+    sums "$selector" <<'SUMS'
+b58caecbaf8df163f6bc307659bc6fc507d924013c9dbf0dc27214973c1b40a4  gcc/calls.c
+57fe95a73ff81e025227dcfb2926659dd2a35cb58af5c9e1961cf95f24be86c2  gcc/config/mips/mips.c
+665d11291be2228c54cce1d07e9bd7e96f2e7fcf7218c112d97c9f6f6c944860  gcc/config/mips/mips.h
+5e38de14f771669c28c06db244afa9b3affe600b84fef377239f86933fc692b1  gcc/config/mips/mips.md
+15965e89870fe920ddca72e331516515654becbece4891db6dca1fe94889a937  gcc/emit-rtl.c
+a643482142f5464678244fd90d5231165cfe90314608ff309a70a05dcf89b3e0  gcc/explow.c
+6ed0073932c3c58361ce882e19d7a8881ed451d221b3d30f6dd19d0fcd605dfc  gcc/expr.c
+f30e8cc035820ed3ece1604df8d75b571557f6214d9900101b669e53d8e951e9  gcc/flags.h
+4a02dd967ab95bad14beecac31b6d5450f08e019042dc3b37e2e895e4f414d4e  gcc/flow.c
+e80638f378d6c3eb9a7a827bdcabf29a88c22adc6a2283b74c1d6a44f9a05b7c  gcc/fold-const.c
+54f3004c63dca9e95cc02b7931b811c9cba71202f38806de862d3ab2ac4316df  gcc/function.c
+a17ec6e0ffd177bbe05bab83a1714035c0c70ad48b9d9f1d76a276145834fb28  gcc/gcse.c
+ea49b4c56ae614587d56cdb535f33b5c83f3d1997c808bf0f94ec0983a9c01aa  gcc/jump.c
+4a4833ca87ccfda9bc7c056e9a51ca7b89d197474572151f01bb4361261230be  gcc/loop.c
+50aa6df80a448e1de729d9cc67c095053f8d31c9906c9240fbc233eb21a35ad4  gcc/reload1.c
+1a53ddcf8857ecbb98262f136ff7a925c87d46937cf0484628bab07b44507549  gcc/rtl.def
+833ce160958dbef7f92d855e09d782d47d8d5cf9b2f0aa1f22e4ad07cb476d60  gcc/stmt.c
+104556b6ee67b851a33089bbc8a84fd22cafb0b3f6faa36822a740931dfd0da5  gcc/toplev.c
+SUMS
     build_gcc "$selector" cc1
     mkdir -p "$OUT/$selector" && cp "$W/$selector/build/gcc/cc1" "$OUT/$selector/"
     ;;
@@ -813,13 +850,14 @@ SUMS
   r5900-loop6)
     # Without 0009: its generic constants are not the ones of the SN assembler.
     tree "$selector" "$P/0000-rac5-pinned-base.patch" "$P/0008-rac5-gas-r5900-mfc1.patch" \
-      "$P/0059-rac5-gas-r5900-loop6.patch"
+      "$P/0059-rac5-gas-r5900-loop6.patch" "$P/0062-rac5-gas-r5900-sqrt-operand.patch"
     sums "$selector" <<'SUMS'
 f88f1d74f38e4425762055f965ed485c48de415304b3fa00674294008c1de835  gas/config/tc-mips.c
+891bbf0c43d59d71bfe86eeff18151a0601850c6e0cda4ae20a9407ce765a179  opcodes/mips-opc.c
 SUMS
     build_gas "$selector" "$OUT/$selector/as"
     ;;
-  sdk991111)
+  sdk991111|sdk991111cxx)
     sdk_tree "$selector"
     sums "$selector" <<'SUMS'
 b1d98424682b11f59b1cd1c539a639cb7874cd3ca78b9cf0806a81dc4d1fd1ac  gcc/c-parse.in
@@ -899,7 +937,7 @@ for selector in selectors:
     elif selector in ("gnu-ee-trial-divpad-sqrt-only", "gnu-ee-trial-repeated-argument"):
         digest = hashlib.sha256((out / selector / "cc1").read_bytes()).hexdigest()
         print(f"{selector}/cc1 {digest}  diagnostic only, unpinned")
-    elif selector in ("span5", "span5b"):
+    elif selector in ("span5", "span5b", "ee-delay-swap"):
         tools = boot["extra_assemblers"][selector]["tools"]
         rows.append((f"{selector}/{tools['assembler']}", tools["assembler_sha256"]))
     elif selector in ("r5900-mfc1", "r5900-loop6", "ee-frozen"):
@@ -907,7 +945,8 @@ for selector in selectors:
     elif selector.startswith("sdk") or selector == "gnu-ee-trial-p2align":
         tools = boot["extra_compilers"][selector]["tools"]
         rows += [(f"{selector}/xgcc", tools["driver_sha256"]),
-                 (f"{selector}/cpp", tools["cpp_sha256"]), (f"{selector}/cc1", tools["cc1_sha256"])]
+                 (f"{selector}/cpp", tools["cpp_sha256"]),
+                 (f"{selector}/{tools['cc1']}", tools["cc1_sha256"])]
     else:
         rows.append((f"{selector}/cc1", boot["extra_compilers"][selector]["tools"]["cc1_sha256"]))
 for name, pin in rows:

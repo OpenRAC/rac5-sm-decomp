@@ -137,7 +137,7 @@ extern void func_066E70(void *context);
 extern int func_067908(Player *player, float *height, Vec4 *normal);
 extern float func_07CA90(void *actor);
 extern int func_07CAB8(void *actor, int scaled);
-extern void func_135F18(void);
+extern void func_135F18(Object *target);
 extern void func_17CAD0(Object *grapple);
 extern void func_17CB40(Object *grapple);
 
@@ -344,7 +344,7 @@ void func_0679E0(Player *player)
         if (!((D_001F3FAC->control_mode_24 == 2 ? input->buttons_14 & 0x2200 : input->buttons_14 & 0x2000) && player->gadget_9A0 == 16))
             player->released_BC9 = 1;
         if (func_07CAB8(player->actor_59C, 0) || player->line_phase_B90 == 1.0f) {
-            ((void (*)(Object *target))func_135F18)(player->target_B8C);
+            func_135F18(player->target_B8C);
             if (player->released_BC9) {
                 player->motion_flags_102 = 0;
                 player->airborne_168 = 0;

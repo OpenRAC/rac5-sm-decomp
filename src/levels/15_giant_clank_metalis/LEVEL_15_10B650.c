@@ -77,7 +77,7 @@ extern void func_10B2B8(Basis *out, Vec3 *direction);
 extern void func_0E8A98(void *dst, void *src);
 extern int *func_0FCE60(void *a0, int a1);
 extern void func_0FD520(int *entry, char *preset);
-extern void func_0FD598(void);
+extern void func_0FD598(void *out, void *entry, float scale);
 
 static __inline__ void Sub(Vec3 *out, Vec3 *a, Vec3 *b)
 {

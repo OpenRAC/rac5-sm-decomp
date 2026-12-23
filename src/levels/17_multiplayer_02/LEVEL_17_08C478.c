@@ -1,5 +1,23 @@
-/* LEVEL_17:0x08C478 -- placement copy of LEVEL_16_08C650.c: for each enabled pool, takes a 32-byte record from it, fills in the position, retuned flags and parameters, and registers it with the callback. */
+/* RAC5 role
+ * Symbol: func_08C478
+ * Name: QueueBillboard
+ * Kind: descriptive
+ * Subsystem: Graphics / Draw queue
+ * Confidence: high
+ * Behavior: Queues a billboard for drawing in every enabled view. For each
+ *   view it takes a 32-byte record from the memory of that view, stores the
+ *   position, the two sizes, the color, the mode and the render flags with the
+ *   layer bits set to 1 and the type bits cleared, and registers the record.
+ *   It stops when a view has no memory left.
+ * Evidence: func_08C438 is the draw callback and reads the same record.
+ *   D_00197A44 is a mask with one bit per view, D_00245488 holds the free
+ *   bytes and D_00245490 the next free address. func_08AA98 appends the
+ *   callback, the record and the flags to the list of a view.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x08C478; 4 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_17.REL:0x08C478 */
 typedef struct {
     float x;
     float y;
@@ -19,8 +37,8 @@ extern unsigned int D_00197A44;
 extern unsigned int D_00245488[2];
 extern Rec *D_00245490[2];
 
-extern void func_08C438(void);
-extern void func_08AA98(void (*cb)(void), Rec *rec, unsigned int flags, unsigned int slot);
+extern void func_08C438(void *context, const Rec *record);
+extern void func_08AA98(void (*cb)(void *context, const Rec *record), Rec *rec, unsigned int flags, unsigned int slot);
 
 static __inline__ Rec *PoolTake(unsigned int i)
 {

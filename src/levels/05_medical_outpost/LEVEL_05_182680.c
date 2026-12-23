@@ -65,7 +65,7 @@ static __inline__ void CopyV3(V3 *d, const V3 *s)
     d->z = s->z;
 }
 
-Obj *func_182680(float *frame, void *target)
+Obj *func_182680(float *frame)
 {
     Obj *o;
     State *s;

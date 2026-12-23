@@ -1,4 +1,25 @@
-/* boot:0x01EDA0A0 -- interrupt-context variant of SetTimerAlarm: takes a free alarm node and counter and starts it. Ported from OpenRAC/rac4-decomp src/core/0012EAA8.c (func_0012EAA8). */
+/* RAC5 role
+ * Symbol: iSetTimerAlarm
+ * Name: iSetTimerAlarm
+ * Kind: recovered
+ * Subsystem: Kernel library / Timer
+ * Confidence: high
+ * Behavior: Starts an alarm that calls a function after a time, for use in
+ *   interrupt handlers. Takes a free alarm record and a timer, stores the
+ *   function and its argument and starts the timer. Returns the alarm number,
+ *   0x80000016 without a function, 0x80008005 without a free record or the
+ *   error of the timer.
+ * Evidence: The boot symbol table names this address. func_01ED9F10 is the
+ *   timer function that calls the alarm function. D_01FE99C0 is the list of
+ *   free records. It does the same as SetTimerAlarm without disabling
+ *   interrupts. The timer number is volatile because func_01ED9F10 clears it
+ *   at interrupt time.
+ * Scope: SCUS_976.15, BOOT 0x01EDA0A0, one placement
+ */
+
+/* USA boot 0x01EDA0A0, 240 bytes. Ported from OpenRAC/rac4-decomp
+ * src/core/0012EAA8.c (func_0012EAA8).
+ */
 typedef struct Type1 {
     struct Type1 *f0;
     volatile int id;
@@ -10,7 +31,7 @@ extern Type1 *D_01FE99C0;
 extern int iAllocTimerCounter(void);
 extern void iSetTimerHandler(int, int, void *, Type1 *);
 extern void iStartTimerCounter(int);
-extern void func_01ED9F10(void);
+extern unsigned long func_01ED9F10(int timer, unsigned long time, unsigned long now, Type1 *alarm);
 
 static inline Type1 *var1(void) {
     Type1 *n = D_01FE99C0;

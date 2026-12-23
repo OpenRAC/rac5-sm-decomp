@@ -1,4 +1,21 @@
-/* LEVEL_24:0x09A7A8 -- placement copy of LEVEL_01_0A0F30.c: sets up the matrix stack and display list, then calls two helpers. */
+/* RAC5 role
+ * Symbol: func_09A7A8
+ * Name: InitDrawSystem
+ * Kind: descriptive
+ * Subsystem: Graphics / Start-up
+ * Confidence: high
+ * Behavior: Starts the drawing system of a level: it sets up the matrix
+ *   stacks with 8 to 32 entries each, the display list, and the texture
+ *   manager. The size argument is not read.
+ * Evidence: The two named calls set the matrix stack of the Gum library and
+ *   initialize a display list database, and func_09C3F8 clears the tables of
+ *   the texture manager. LEVEL_01:0x0198C8, the start of a level, passes
+ *   0x20000.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x09A7A8; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_24.REL:0x09A7A8 */
 extern void func_1065A0(void);
 extern char gMatrixStack[];
 extern char db_dlist[];
@@ -9,7 +26,7 @@ extern void dlib_displist_db_init__FP16DLIB_DISPLIST_DBi(void *, int);
 extern void func_09F108(void);
 extern void func_09C3F8(void);
 
-void func_09A7A8(void)
+void func_09A7A8(int size)
 {
     func_1065A0();
     SetMatrixStack__Q34scee3Psp3GumP14ScePspFMatrix4UiUiUiUiUiUi(

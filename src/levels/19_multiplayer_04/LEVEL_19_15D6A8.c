@@ -1,4 +1,21 @@
-/* LEVEL_19:0x15D6A8 -- sets up the module's shared state: creates its resource with two callbacks, patches the packed settings word from the lookup table, clears and fills the settings record and hashes four names into the global slots. */
+/* RAC5 role
+ * Symbol: func_15D6A8
+ * Name: MP04UFO::level_setup
+ * Kind: recovered
+ * Subsystem: Multiplayer 4 / UFO
+ * Confidence: high
+ * Behavior: Prepares the UFO at the start of the level. It looks up the
+ *   particle groups of its beam and of its glow, fills a settings record with
+ *   a texture, a count and flags, and resolves four sounds.
+ * Evidence: The class table of the module names this function as the
+ *   level_setup callback of MP04UFO. func_0EC308 returns the number of a group
+ *   for a texture and render bits, func_0EBBD0 builds the vertex strip of a
+ *   beam, func_0EC2D0 moves its texture, func_0E8B20 returns a second group
+ *   and func_107538 finds a sound by its key.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x15D6A8; one complete USA placement
+ */
+
+/* LEVEL_19.REL:0x15D6A8 */
 typedef struct {
     char pad_00[0x68];
     unsigned int flags;
@@ -21,12 +38,12 @@ extern struct WAD_FILE_SOUND_BLOCK *D_001BF050;
 extern struct WAD_FILE_SOUND_BLOCK *D_001BF054;
 extern Settings D_002E57F0;
 
-extern int func_0EC308(int a, int b, int c, int d, int e, int f, void (*cb1)(void), void (*cb2)(void));
+extern int func_0EC308(int a, int b, int c, int d, int e, int f, int (*cb1)(void *vertices, int capacity, void *list, void *context), void (*cb2)(void *group));
 extern int func_0E8B20(unsigned int v);
 extern struct GDE_Sound *func_107538(unsigned int signature);
 extern void *memset(void *p, int v, unsigned int n);
-extern void func_0EBBD0(void);
-extern void func_0EC2D0(void);
+extern int func_0EBBD0(void *vertices, int capacity, void *list, void *context);
+extern void func_0EC2D0(void *group);
 
 void func_15D6A8(void)
 {

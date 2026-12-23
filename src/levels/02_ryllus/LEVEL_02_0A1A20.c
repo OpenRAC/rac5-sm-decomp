@@ -1,5 +1,23 @@
-/* LEVEL_02:0x0A1A20 -- placement copy of LEVEL_01_09B350.c: takes a 32-byte record from a per-slot pool for each enabled slot, fills it from the arguments and hands it to a helper. */
+/* RAC5 role
+ * Symbol: func_0A1A20
+ * Name: QueueBillboard
+ * Kind: descriptive
+ * Subsystem: Graphics / Draw queue
+ * Confidence: high
+ * Behavior: Queues a billboard for drawing in every enabled view. For each
+ *   view it takes a 32-byte record from the memory of that view, stores the
+ *   position, the two sizes, the color, the mode and the render flags with the
+ *   layer bits set to 1 and the type bits cleared, and registers the record.
+ *   It stops when a view has no memory left.
+ * Evidence: func_0A19E0 is the draw callback and reads the same record.
+ *   D_0020B434 is a mask with one bit per view, D_002B3B40 holds the free
+ *   bytes and D_002B3B48 the next free address. func_09FBA8 appends the
+ *   callback, the record and the flags to the list of a view.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x0A1A20; 12 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_02.REL:0x0A1A20 */
 typedef struct {
     float x;
     float y;
@@ -19,8 +37,8 @@ extern unsigned int D_0020B434;
 extern unsigned int D_002B3B40[];
 extern Rec *D_002B3B48[];
 
-extern void func_0A19E0(void);
-extern void func_09FBA8(void (*fn)(void), Rec *r, unsigned int flags, unsigned int i);
+extern void func_0A19E0(void *context, const Rec *record);
+extern void func_09FBA8(void (*fn)(void *context, const Rec *record), Rec *r, unsigned int flags, unsigned int i);
 
 static __inline__ Rec *allocRec(unsigned int i)
 {

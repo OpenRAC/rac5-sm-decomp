@@ -1,10 +1,26 @@
-/* LEVEL_02:0x148F78 -- placement copy of LEVEL_01_1429F0.c: when the first entry's 64-bit flag word has bit 0x80 set, registers the object with the handler. */
+/* RAC5 role
+ * Symbol: func_148F78
+ * Name: ArmorHelmet::update
+ * Kind: recovered
+ * Subsystem: Player / Armour helmet
+ * Confidence: high
+ * Behavior: Per-frame update of the helmet. When the flag 0x80 of the player
+ *   is set, the helmet enters itself in draw slot 9.
+ * Evidence: The class table of the module names this function as the update
+ *   callback of ArmorHelmet. func_0A0DD0 registers a draw callback with its
+ *   object, and func_148E80 draws the helmet with its own color. What the flag
+ *   of the player means is not established.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x148F78; 13 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_02.REL:0x148F78 */
 typedef struct Rec {
     char *first;
 } Rec;
 
-extern void func_148E80(void);
-extern void func_0A0DD0(int kind, void (*handler)(void), void *context, int arg);
+extern void func_148E80(int view, void *object);
+extern void func_0A0DD0(int kind, void (*handler)(int view, void *object), void *context, int arg);
 
 void func_148F78(char *object)
 {

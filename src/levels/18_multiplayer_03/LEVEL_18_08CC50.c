@@ -1,5 +1,23 @@
-/* LEVEL_18:0x08CC50 -- placement copy of LEVEL_16_08D308.c: for each enabled pool, takes a 40-byte record from it, fills in the position, retuned flags, the four floats and two words, and registers it with the callback. */
+/* RAC5 role
+ * Symbol: func_08CC50
+ * Name: QueueTexturedQuad
+ * Kind: descriptive
+ * Subsystem: Graphics / Draw queue
+ * Confidence: high
+ * Behavior: Queues a textured quad for drawing in every enabled view. For
+ *   each view it takes a 40-byte record from the memory of that view, stores
+ *   the position, four floats, two words and the render flags with their layer
+ *   and type bits set, and registers the record. It stops when a view has no
+ *   memory left.
+ * Evidence: func_08CC08 is the draw callback and passes the fields of the
+ *   record on. D_001A58C4 is a mask with one bit per view, D_00254508 holds
+ *   the free bytes and D_00254510 the next free address. func_0899A0 appends
+ *   the callback, the record and the flags to the list of a view.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x08CC50; 4 complete USA placements
+ *   share this behavior
+ */
 
+/* LEVEL_18.REL:0x08CC50 */
 typedef struct {
     float x;
     float y;
@@ -21,8 +39,8 @@ extern unsigned int D_001A58C4;
 extern unsigned int D_00254508[2];
 extern Rec *D_00254510[2];
 
-extern void func_08CC08(void);
-extern void func_0899A0(void (*cb)(void), Rec *rec, unsigned int flags, unsigned int slot);
+extern void func_08CC08(const void *view, const Rec *record);
+extern void func_0899A0(void (*cb)(const void *view, const Rec *record), Rec *rec, unsigned int flags, unsigned int slot);
 
 static __inline__ Rec *PoolTake(unsigned int i)
 {

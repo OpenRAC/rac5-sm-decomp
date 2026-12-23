@@ -1,0 +1,779 @@
+RAC5: makes the GNU EE compiler generate the code of the SN compiler
+(GCC 2.95.3 SN BUILD 1.36), with the 16-byte save slots of the retail.
+
+Applies after 0000-rac5-pinned-base.patch.  It is the whole difference of the
+profile gnu-ee-trial-stack-slots and replaces 0060-rac5-stack-parameter-slots.patch.
+
+Origin.  Most changes come from the "linelabels" and "linelabels-init"
+toolchains of OpenRAC/rac-sac-decomp (Secret Agent Clank), written by
+llesieur99: docs/toolchains/linelabels.patch and linelabels-init.patch at
+commit 9cb630478e34947a475239822a23909736d398c2.  From there, unchanged or
+adapted:
+
+  calls.c      no tail recursion for call statements
+  mips.c       lq and sq block moves, no allocation of the second hilo
+               register, wide save slots (also for variadic functions),
+               general registers saved before floating point registers
+  mips.md      div.s and sqrt.s never go in a delay slot
+  expr.c       clear_storage passes its operands through pseudos; a structure
+               is cleared before its constructor, as in C++ (there always,
+               here only with -fclear-constructors)
+  flow.c, toplev.c   no split of edges to a block without fallthrough, no
+               block merging, no deletion of null pointer checks
+  fold-const.c no reduction of the depth of expression trees
+  gcse.c       any store kills every load
+  jump.c       20 insns as the limit of a duplicated exit test
+  loop.c       no conversion of biv increments, no recombination of givs
+  reload1.c    no inheritance of a register that the insn sets
+  rtl.def      the machine description codes last: the codes enter the hash
+               values of gcse
+
+Added here, from a comparison of the RTL dumps that both compilers write after
+each pass (December 2026):
+
+  mips.h       63 registers that are not fixed (the source above has 71): the
+               threshold of the loop pass is then 64 with a call in the loop
+               and 128 without, as in the SN compiler; one register for a
+               TImode value in CLASS_MAX_NREGS; 16-byte pieces for copies by
+               pieces; no loop padding, which is the assembler's
+  emit-rtl.c   pseudo registers start 32 higher, as in the SN compiler
+  function.c   line notes in front of the prologue move behind it, so that the
+               line labels of -g stand where the SN compiler writes them
+  explow.c     force_reg does not copy a computed address once more
+  expr.c       *(p + 1) is not marked as a member of a structure
+  gcse.c, toplev.c   no jump optimization after cse, nor after gcse for a
+               split edge alone
+  stmt.c       an exit test that contains a loop stays at the top
+  mips.md      a zero quadword is stored from a register (as in 0007, from
+               OpenRAC/rac2-decomp's compiler recipe, without its fold pass)
+
+The build keeps the assembler's alignment macros (tools/compiler/build_gnu_ee.sh),
+because the SN compiler writes .p2align.
+
+Not taken over: -fline-labels and -fsqrt-line (with -g and an inline square
+root the labels are those of the SN compiler), the changes for -Os and for static initialisers that no
+source here needs, and everything in gas.
+
+--- a/gcc/calls.c
++++ b/gcc/calls.c
+@@ -1926,9 +1926,13 @@
+ 
+      ?!? Future work.  We could peel the last iteration off the loop to
+      provide another potential tail recursion site.  It would probably help
+-     GCC optimize itself.  */
++     GCC optimize itself.
++
++     RAC5: this belongs to the sibling call pass, which the SN compiler does
++     not have.  `return f (...)' in f is a jump without it (stmt.c).  */
+   currently_expanding_call++;
+   if (optimize
++      && mips_astra_sibcall
+       && ! flag_exceptions
+       && stmt_loop_nest_empty ()
+       && currently_expanding_call == 1
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -3307,8 +3307,9 @@
+   if (constp && bytes <= 0)
+     return;
+ 
+-  if (align > UNITS_PER_WORD)
+-    align = UNITS_PER_WORD;
++  /* The r5900 moves 16 aligned bytes with lq and sq.  */
++  if (align > (TARGET_MIPS5900 ? 16 : UNITS_PER_WORD))
++    align = TARGET_MIPS5900 ? 16 : UNITS_PER_WORD;
+ 
+   /* Move the address into scratch registers.  */
+   dest_reg = copy_addr_to_reg (XEXP (orig_dest, 0));
+@@ -3318,7 +3319,7 @@
+     block_move_call (dest_reg, src_reg, bytes_rtx);
+ 
+   else if (constp && bytes <= 2 * MAX_MOVE_BYTES
+-	   && align == UNITS_PER_WORD)
++	   && align >= UNITS_PER_WORD)
+     move_by_pieces (orig_dest, orig_src, bytes, align);
+ 	
+   else if (constp && bytes <= 2 * MAX_MOVE_BYTES)
+@@ -3541,7 +3542,19 @@
+     {
+       load_store[num].offset = offset;
+ 
+-      if (TARGET_64BIT && bytes >= 8 && align >= 8)
++      if (TARGET_MIPS5900 && bytes >= 16 && align >= 16)
++	{
++	  load_store[num].load = "lq\t%0,%1";
++	  load_store[num].load_nop = "lq\t%0,%1%#";
++	  load_store[num].store = "sq\t%0,%1";
++	  load_store[num].last_store = "sq\t%0,%1";
++	  load_store[num].final = 0;
++	  load_store[num].mode = TImode;
++	  offset += 16;
++	  bytes -= 16;
++	}
++
++      else if (TARGET_64BIT && bytes >= 8 && align >= 8)
+ 	{
+ 	  load_store[num].load = "ld\t%0,%1";
+ 	  load_store[num].load_nop = "ld\t%0,%1%#";
+@@ -4697,12 +4710,8 @@
+ 			|| (regno == MD_REG_FIRST
+ 			    && size == 2 * UNITS_PER_WORD)));
+ 
+-	  else if (MD1_REG_P (regno))
+-	    temp = (class == MODE_INT
+-		    && (size <= UNITS_PER_WORD
+-			|| (regno == MD1_REG_FIRST
+-			    && size == 2 * UNITS_PER_WORD)));
+-
++	  /* The second hilo register is never allocated: see
++	     CONDITIONAL_REGISTER_USAGE.  */
+ 	  else
+ 	    temp = 0;
+ 
+@@ -5929,6 +5938,23 @@
+ 
+   total_size = var_size + args_size + extra_size;
+ 
++  /* RAC5: a function whose incoming arguments use the stack (more than eight
++     integer or float arguments, or a variable argument list) saves its general
++     registers in their full 128-bit width, in 16-byte slots.  $ra has a slot
++     of the same size but only its low 64 bits are saved.  mips_reg_mode[0] is
++     the size of a slot, the others are the modes of the moves.  */
++  if (TARGET_MIPS5900 && TARGET_64BIT)
++    {
++      int wide = (current_function_args_size > 0
++		  || current_function_pretend_args_size > 0
++		  || current_function_varargs
++		  || current_function_stdarg);
++
++      if (wide != (mips_reg_mode[0] == TImode))
++	for (regno = GP_REG_FIRST; regno < GP_REG_FIRST + 31; regno++)
++	  mips_reg_mode[regno] = wide ? TImode : DImode;
++    }
++
+   /* Calculate space needed for gp registers.  */
+   for (regno = GP_REG_FIRST; regno <= GP_REG_LAST; regno++)
+     {
+@@ -6193,7 +6219,7 @@
+     base_offset = 0;
+     for (rac2_save_pass = 0; rac2_save_pass < 2; rac2_save_pass++)
+       {
+-        if ((store_p != 0) == (rac2_save_pass == 0))
++        if (rac2_save_pass == 1)  /* RAC5: general registers come first in both directions */
+           {
+             /* Save floating point registers if needed.  */
+             if (fmask)
+@@ -6346,6 +6372,8 @@
+             /* Save GP registers if needed.  */
+             if (mask)
+               {
++                int gp_inc = GET_MODE_SIZE (mips_reg_mode[0]);
++
+                 /* Pick which pointer to use as a base register.  For small frames, just
+           	 use the stack pointer.  Otherwise, use a temporary register.  Save 2
+           	 cycles if the save area is near the end of a large frame, by reusing
+@@ -6469,8 +6497,13 @@
+           	for (rr_rac2 = GP_REG_FIRST; rr_rac2 <= GP_REG_LAST; rr_rac2++)
+           	  if (BITSET_P (mask, rr_rac2 - GP_REG_FIRST))
+           	    n_rac2++;
+-          	if (n_rac2 > 1)
+-          	  gp_offset -= GET_MODE_SIZE (mips_reg_mode[0]) * (n_rac2 - 1);
++          	/* A variadic function has the area the other way round: $s0
++          	   has the highest slot and $ra the lowest one.  */
++          	if (TARGET_MIPS5900
++          	    && (current_function_stdarg || current_function_varargs))
++          	  gp_inc = - gp_inc;
++          	else if (n_rac2 > 1)
++          	  gp_offset -= gp_inc * (n_rac2 - 1);
+                 }
+                 for (regno = GP_REG_FIRST; regno <= GP_REG_LAST; regno++)
+           	if (BITSET_P (mask, regno - GP_REG_FIRST))
+@@ -6572,7 +6605,7 @@
+           		  }
+ 
+           	      }
+-          	    gp_offset += GET_MODE_SIZE (mips_reg_mode[0]);
++          	    gp_offset += gp_inc;
+           	  }
+               }
+             else
+--- a/gcc/config/mips/mips.h
++++ b/gcc/config/mips/mips.h
+@@ -743,10 +743,18 @@
+ 	fixed_regs[27] = call_used_regs[27] = 1;                        \
+ 	fixed_regs[30] = call_used_regs[30] = 1;                        \
+       }									\
+-    /* The r5900 has a second hilo register (mult1/div1).  The retail	\
+-       game code never uses it - 436 multiplies, none on pipeline 1 -	\
+-       so it stays fixed and the allocators keep every product in the	\
+-       first pair.  */							\
++    /* RAC5: the SN compiler counts 63 registers that are not fixed (its	\
++       loop pass weighs the invariants with that number): the second	\
++       hilo register (mult1/div1) of the r5900 is one of them.  The	\
++       retail never uses it - 436 multiplies, none on pipeline 1 -, so	\
++       no mode is OK for it (override_options) and the allocators keep	\
++       every product in the first pair.  */				\
++    if (TARGET_MIPS5900)						\
++      {									\
++	fixed_regs[HI1_REGNUM] = 0;					\
++	fixed_regs[LO1_REGNUM] = 0;					\
++	fixed_regs[HILO1_REGNUM] = 0;					\
++      }									\
+     SUBTARGET_CONDITIONAL_REGISTER_USAGE				\
+   }									\
+ while (0)
+@@ -2227,6 +2235,8 @@
+    ? (TARGET_FLOAT64							\
+       ? CLASS_UNITS (MODE, 8)						\
+       : 2 * CLASS_UNITS (MODE, 8))					\
++   /* On the R5900 a general register holds a TImode value.  */		\
++   : TARGET_MIPS5900 && (MODE) == TImode ? 1				\
+    : CLASS_UNITS (MODE, UNITS_PER_WORD))
+ 
+ /* If defined, this is a C expression whose value should be
+@@ -3442,6 +3452,8 @@
+ /* Max number of bytes we can move from memory to memory
+    in one reasonably fast instruction.  */
+ #define MOVE_MAX (TARGET_64BIT ? 8 : 4)
++/* RAC5: the R5900 copies aligned structures with lq and sq.  */
++#define MOVE_MAX_PIECES (TARGET_MIPS5900 ? 16 : MOVE_MAX)
+ #define MAX_MOVE_MAX 8
+ 
+ /* Define this macro as a C expression which is nonzero if
+@@ -4843,7 +4855,8 @@
+ /* ASTRA P25: opt-in annulment of dead fall-through delay slots.  */
+ #define MACHINE_DEPENDENT_REORG_AFTER_DBR_2(X) mips_r5900_annul_dead_slots (X)
+ extern void mips_r5900_annul_dead_slots ();
+-#define MACHINE_DEPENDENT_REORG_AFTER_DBR(X) mips_r5900_pad_loops (X)
++/* RAC5: MACHINE_DEPENDENT_REORG_AFTER_DBR is not defined: the SN compiler does
++   not pad short loops, its assembler does (r5900-loop6 here).  */
+ extern void mips_r5900_pad_loops ();
+ 
+ /* We need to use a special set of functions to handle hard floating
+--- a/gcc/config/mips/mips.md
++++ b/gcc/config/mips/mips.md
+@@ -90,7 +90,7 @@
+ ;;   The 3900, is (mostly) mips1, but does not have a manditory load delay
+ ;;   slot. 
+ (define_attr "dslot" "no,yes"
+-  (if_then_else (ior (eq_attr "type" "branch,jump,call,xfer,hilo,fcmp")
++  (if_then_else (ior (eq_attr "type" "branch,jump,call,xfer,hilo,fcmp,fdiv,fsqrt,frsqrt")
+ 		     (and (eq_attr "type" "load")
+ 			  (and (eq (symbol_ref "mips_isa") (const_int 1))
+ 			       (and (eq (symbol_ref "mips16") (const_int 0))
+@@ -5406,7 +5406,7 @@
+ 
+ (define_insn "movti_internal"
+   [(set (match_operand:TI 0 "nonimmediate_operand" "=d,d,d,R,m,d,d,d,d,d")
+-	(match_operand:TI 1 "movti_operand"         "d,R,m,dJ,dJ,J,K,L,M,i"))]
++	(match_operand:TI 1 "movti_operand"         "d,R,m,d,d,J,K,L,M,i"))]
+   "TARGET_MIPS5900
+    && (register_operand (operands[0], TImode)
+        || se_register_operand (operands[1], TImode)
+@@ -5416,8 +5416,8 @@
+   por %0,$0,%1
+   lq %0,%1
+   lq %0,%1
+-  sq %z1,%0
+-  sq %z1,%0
++  sq %1,%0
++  sq %1,%0
+   por %0,%.,%.
+   por\\t%0,%.,%.\;li\\t%0,%1 \\t\\t\\t# ori
+   por\\t%0,%.,%.\;li\\t%0,%1 \\t\\t\\t# lui
+--- a/gcc/emit-rtl.c
++++ b/gcc/emit-rtl.c
+@@ -3418,7 +3418,10 @@
+   last_insn = NULL;
+   sequence_rtl_expr = NULL;
+   cur_insn_uid = 1;
+-  reg_rtx_no = LAST_VIRTUAL_REGISTER + 1;
++  /* RAC5: the SN compiler has 32 more hard registers than this one.  The
++     numbers of the pseudo registers enter the hash values of cse and gcse, so
++     they start at the same value here.  */
++  reg_rtx_no = LAST_VIRTUAL_REGISTER + 1 + 32;
+   last_linenum = 0;
+   last_filename = 0;
+   first_label_num = label_num;
+@@ -3449,6 +3452,8 @@
+ 
+   /* Put copies of all the virtual register rtx into regno_reg_rtx.  */
+   init_virtual_regs ();
++  for (i = LAST_VIRTUAL_REGISTER + 1; i < reg_rtx_no; i++)
++    regno_reg_rtx[i] = gen_rtx_raw_REG (word_mode, i);
+ 
+   /* Indicate that the virtual registers and stack locations are
+      all pointers.  */
+--- a/gcc/explow.c
++++ b/gcc/explow.c
+@@ -708,12 +708,26 @@
+ 
+   if (GET_CODE (x) == REG)
+     return x;
+-  temp = gen_reg_rtx (mode);
+-  
+-  if (! general_operand (x, mode))
+-    x = force_operand (x, NULL_RTX);
++  if (general_operand (x, mode))
++    {
++      temp = gen_reg_rtx (mode);
++      insn = emit_move_insn (temp, x);
++    }
++  else
++    {
++      /* RAC5: use the register that force_operand computes X in; the SN
++	 compiler does not copy it to another one.  */
++      temp = force_operand (x, NULL_RTX);
++      if (GET_CODE (temp) == REG)
++	insn = get_last_insn ();
++      else
++	{
++	  rtx value = temp;
+ 
+-  insn = emit_move_insn (temp, x);
++	  temp = gen_reg_rtx (mode);
++	  insn = emit_move_insn (temp, value);
++	}
++    }
+ 
+   /* Let optimizers know that TEMP's value never changes
+      and that X can be substituted for it.  Don't get confused
+--- a/gcc/expr.c
++++ b/gcc/expr.c
+@@ -1512,8 +1512,8 @@
+     }
+ 
+   if (! SLOW_UNALIGNED_ACCESS
+-      || align > MOVE_MAX || align >= BIGGEST_ALIGNMENT / BITS_PER_UNIT)
+-    align = MOVE_MAX;
++      || align > MOVE_MAX_PIECES || align >= BIGGEST_ALIGNMENT / BITS_PER_UNIT)
++    align = MOVE_MAX_PIECES;
+ 
+   /* First move what we can in the largest integer mode, then go to
+      successively smaller modes.  */
+@@ -1551,11 +1551,11 @@
+      int align;
+ {
+   register int n_insns = 0;
+-  int max_size = MOVE_MAX + 1;
++  int max_size = MOVE_MAX_PIECES + 1;
+ 
+   if (! SLOW_UNALIGNED_ACCESS
+-      || align > MOVE_MAX || align >= BIGGEST_ALIGNMENT / BITS_PER_UNIT)
+-    align = MOVE_MAX;
++      || align > MOVE_MAX_PIECES || align >= BIGGEST_ALIGNMENT / BITS_PER_UNIT)
++    align = MOVE_MAX_PIECES;
+ 
+   while (max_size > 1)
+     {
+@@ -2315,8 +2315,8 @@
+     }
+ 
+   if (! SLOW_UNALIGNED_ACCESS
+-      || align > MOVE_MAX || align >= BIGGEST_ALIGNMENT / BITS_PER_UNIT)
+-    align = MOVE_MAX;
++      || align > MOVE_MAX_PIECES || align >= BIGGEST_ALIGNMENT / BITS_PER_UNIT)
++    align = MOVE_MAX_PIECES;
+ 
+   /* First move what we can in the largest integer mode, then go to
+      successively smaller modes.  */
+@@ -2493,6 +2493,12 @@
+ 	  pop_obstacks ();
+ 	}
+ 
++      /* RAC5: pass the address and the size through fresh pseudos, so that the
++	 expansion of the call never sees the address expression itself.  */
++      object = copy_to_mode_reg (Pmode, XEXP (object, 0));
++      size = copy_to_mode_reg (TYPE_MODE (sizetype),
++			       convert_to_mode (TYPE_MODE (sizetype), size, 1));
++
+       /* We need to make an argument list for the function call. 
+ 
+ 	 memset has three arguments, the first is a void * addresses, the
+@@ -2501,7 +2507,7 @@
+       arg_list
+ 	= build_tree_list (NULL_TREE,
+ 			    make_tree (build_pointer_type (void_type_node),
+-				       XEXP (object, 0)));
++				       object));
+       TREE_CHAIN (arg_list)
+ 	= build_tree_list (NULL_TREE,
+ 			   make_tree (integer_type_node, const0_rtx));
+@@ -4048,8 +4054,14 @@
+ 
+       /* If the constructor has fewer fields than the structure
+ 	 or if we are initializing the structure to mostly zeros,
+-	 clear the whole structure first.  */
+-      else if ((list_length (CONSTRUCTOR_ELTS (exp))
++	 clear the whole structure first.
++
++	 RAC5: with -fclear-constructors, always clear it, as in C++.  That
++	 front end chains the injected name of the class, a TYPE_DECL, to the
++	 fields of every class (build_self_reference), so there the structure
++	 always has one field more than the constructor.  */
++      else if (flag_clear_constructors
++	       || (list_length (CONSTRUCTOR_ELTS (exp))
+ 		!= list_length (TYPE_FIELDS (type)))
+ 	       || mostly_zeros_p (exp))
+ 	{
+@@ -6230,12 +6242,9 @@
+ 	  }
+ 
+ 	temp = gen_rtx_MEM (mode, op0);
+-	/* If address was computed by addition,
+-	   mark this as an element of an aggregate.  */
+-	if (TREE_CODE (exp1) == PLUS_EXPR
+-	    || (TREE_CODE (exp1) == SAVE_EXPR
+-		&& TREE_CODE (TREE_OPERAND (exp1, 0)) == PLUS_EXPR)
+-	    || AGGREGATE_TYPE_P (TREE_TYPE (exp))
++	/* RAC5: an address computed by addition does not make this an element
++	   of an aggregate in the SN compiler.  */
++	if (AGGREGATE_TYPE_P (TREE_TYPE (exp))
+ 	    || (TREE_CODE (exp1) == ADDR_EXPR
+ 		&& (exp2 = TREE_OPERAND (exp1, 0))
+ 		&& AGGREGATE_TYPE_P (TREE_TYPE (exp2))))
+--- a/gcc/flags.h
++++ b/gcc/flags.h
+@@ -492,6 +492,10 @@
+ /* CYGNUS LOCAL peephole2 */
+ /* Perform a peephole pass before sched2. */
+ extern int flag_peephole2;
++
++/* RAC5: nonzero means clear every structure before a constructor fills it, as
++   the C++ front end does.  */
++extern int flag_clear_constructors;
+ /* END CYGNUS LOCAL */
+ 
+ /* Other basic status info about current function.  */
+--- a/gcc/flow.c
++++ b/gcc/flow.c
+@@ -4517,8 +4517,6 @@
+ 	  for (e = bb->succ; e ; e = e->succ_next)
+ 	    if (e->flags & EDGE_CRITICAL)
+ 	      {
+-		edge e2;
+-
+ 		/* Don't touch abnormal edges.  */
+ 		if (e->flags & EDGE_ABNORMAL)
+ 		  continue;
+@@ -4534,20 +4532,10 @@
+ 		    continue;
+ 		  }
+ 
+-		/* If the target of the edge can only be reached via jumps,
+-		   then we can split the edge without having to add a jump
+-		   for the fallthru case.  */
+-		for (e2 = e->dest->pred; e2 ; e2 = e2->pred_next)
+-		  if (e2->flags & EDGE_FALLTHRU)
+-		    break;
+-		if (e2 == NULL)
+-		  {
+-		    split_edge (e);
+-		    /* Don't get confused with changing indicies.  */
+-		    i = bb->index;
+-		    changed = 1;
+-		    continue;
+-		  }
++		/* RAC5: an edge whose target can only be reached via jumps
++		   could be split here too.  The SN compiler does not do it: an
++		   expression that is redundant after a join stays at the end
++		   of the predecessors.  */
+ 	      }
+ 
+ 	  if (++i >= n_basic_blocks)
+--- a/gcc/fold-const.c
++++ b/gcc/fold-const.c
+@@ -5177,7 +5177,8 @@
+ 
+ 	 Do not do this on floating point types, unless -ffast-math is
+ 	 enabled.  And even then only do so for multiplies.  */
+-      if (optimize && flag_schedule_insns
++      if (0 /* RAC5: not in the SN compiler */
++	  && optimize && flag_schedule_insns
+ 	  /* ??? reduce_expression_tree_depth doesn't handle MINUS correctly.
+ 	     It doesn't change MINUS to PLUS when necessary.  For instance
+ 	     a - b - b - b needs to be changed to (a - b) - (b + b).  */
+--- a/gcc/function.c
++++ b/gcc/function.c
+@@ -6664,6 +6664,31 @@
+ 
+   if (insertted)
+     commit_edge_insertions ();
++
++  /* RAC5: like the SN compiler, move the line notes in front of the prologue
++     behind it, so that no prologue insn belongs to a source line.  With -g,
++     the assembler counts from the labels of these lines when it pads div.s
++     and sqrt.s.  */
++  {
++    rtx end, insn, prev;
++
++    for (end = get_insns (); end; end = NEXT_INSN (end))
++      if (GET_CODE (end) == NOTE
++	  && NOTE_LINE_NUMBER (end) == NOTE_INSN_PROLOGUE_END)
++	break;
++    if (end)
++      for (insn = PREV_INSN (end); insn; insn = prev)
++	{
++	  prev = PREV_INSN (insn);
++	  if (GET_CODE (insn) == NOTE && NOTE_LINE_NUMBER (insn) > 0)
++	    {
++	      emit_line_note_after (NOTE_SOURCE_FILE (insn),
++				    NOTE_LINE_NUMBER (insn), end);
++	      NOTE_LINE_NUMBER (insn) = NOTE_INSN_DELETED;
++	      NOTE_SOURCE_FILE (insn) = 0;
++	    }
++	}
++  }
+ }
+ 
+ /* Reposition the prologue-end and epilogue-begin notes after instruction
+--- a/gcc/gcse.c
++++ b/gcc/gcse.c
+@@ -783,10 +783,8 @@
+ 	  /* Now recompute predecessor and successor information.  */
+ 	  compute_preds_succs (s_preds, s_succs, num_preds, num_succs, 0);
+ 
+-	  /* We split some edges, which introduces labels; run jump optimization
+-	     after gcse so that any labels which were not used are deleted so as
+-	     not to pessimize loop optimizations.  */
+-	  run_jump_opt_after_gcse = 1;
++	  /* RAC5: a split alone is no reason to optimize jumps after gcse in the
++	     SN compiler.  */
+ 	}
+       if (file)
+ 	dump_bb_data (file, s_preds, s_succs, 0);
+@@ -1387,9 +1385,10 @@
+       return;
+     }
+ 
+-  if (true_dependence (dest, GET_MODE (dest), gcse_mem_operand,
+-		       rtx_addr_varies_p))
+-    gcse_mems_conflict_p = 1;
++  /* RAC5: any store kills every load, whatever the two addresses are.
++     Asking true_dependence, as a Cygnus change of January 1999 does, lets
++     loads move over stores that the retail reloads after.  */
++  gcse_mems_conflict_p = 1;
+ }
+ 
+ /* Return nonzero if the expression in X (a memory reference) is killed
+--- a/gcc/jump.c
++++ b/gcc/jump.c
+@@ -2672,8 +2672,8 @@
+      this restriction should not be necessary, copying an insn with
+      ASM_OPERANDS can confuse asm_noperands in some cases.
+ 
+-     Also, don't do this if the exit code is more than LOOP_TEST_THRESHOLD
+-     insns.  */
++     Also, don't do this if the exit code is more than 20 insns (RAC5: as in
++     GCC 2.95 and the SN compiler, not LOOP_TEST_THRESHOLD).  */
+ 
+   for (insn = exitcode;
+        insn
+@@ -2716,7 +2716,7 @@
+ 	     so get rid of them here.  */
+ 	  while ((p = find_reg_note (insn, REG_WAS_0, NULL_RTX)) != 0)
+ 	    remove_note (insn, p);
+-	  if (++num_insns > LOOP_TEST_THRESHOLD
++	  if (++num_insns > 20
+ 	      || find_reg_note (insn, REG_RETVAL, NULL_RTX)
+ 	      || find_reg_note (insn, REG_LIBCALL, NULL_RTX)
+ 	      || asm_noperands (PATTERN (insn)) > 0)
+--- a/gcc/loop.c
++++ b/gcc/loop.c
+@@ -4114,7 +4114,8 @@
+ 
+   /* If the loop contains volatile memory references do not allow any
+      replacements to take place, since this could loose the volatile markers.  */
+-  if (n_extra_increment && ! loop_has_volatile)
++  if (0 /* RAC5: not in the SN compiler */
++      && n_extra_increment && ! loop_has_volatile)
+     {
+       int nregs = first_increment_giv + n_extra_increment;
+ 
+@@ -4731,7 +4732,9 @@
+ 	  VARRAY_GROW (reg_iv_type, nregs);
+ 	  VARRAY_GROW (reg_iv_info, nregs);
+ 	}
+-      recombine_givs (bl, loop_start, loop_end, unroll_p);
++      /* RAC5: the SN compiler gives every reduced giv its own register.  */
++      if (0)
++	recombine_givs (bl, loop_start, loop_end, unroll_p);
+ 
+       /* Reduce each giv that we decided to reduce.  */
+ 
+--- a/gcc/reload1.c
++++ b/gcc/reload1.c
+@@ -5903,6 +5903,10 @@
+ 		      && reg_reloaded_contents[i] == regno
+ 		      && TEST_HARD_REG_BIT (reg_reloaded_valid, i)
+ 		      && HARD_REGNO_MODE_OK (i, reload_mode[r])
++		      /* RAC5: not a register that INSN sets.  */
++		      && ! (single_set (insn)
++			    && GET_CODE (SET_DEST (single_set (insn))) == REG
++			    && REGNO (SET_DEST (single_set (insn))) == i)
+ 		      && (TEST_HARD_REG_BIT (reg_class_contents[(int) class], i)
+ 			  /* Even if we can't use this register as a reload
+ 			     register, we might use it for reload_override_in,
+--- a/gcc/rtl.def
++++ b/gcc/rtl.def
+@@ -161,16 +161,6 @@
+ DEF_RTL_EXPR(MATCH_PAR_DUP, "match_par_dup", "iE", 'm')
+ 
+ /* Appears only in machine descriptions.
+-   Should be used only in attribute tests.
+-   The predicate in operand 0 is applied to the whole insn being checked.  */
+-DEF_RTL_EXPR(MATCH_INSN, "match_insn", "s", 'm')
+-
+-/* Appears only in machine descriptions.
+-   Operand 0 is the operand number, as in match_operand.
+-   Operand 1 is the predicate to apply to the insn.  */
+-DEF_RTL_EXPR(MATCH_INSN2, "match_insn2", "is", 'm')
+-
+-/* Appears only in machine descriptions.
+    Defines the pattern for one kind of instruction.
+    Operand:
+    0: names this instruction.
+@@ -207,12 +197,6 @@
+ 	(`operands' is an alias here for `recog_operand').   */
+ DEF_RTL_EXPR(DEFINE_SPLIT, "define_split", "EsES", 'x')
+ 
+-/* CYGNUS LOCAL peephole2 */
+-/* Definition of an RTL peephole operation.
+-   Follows the same arguments as define_split.  */
+-DEF_RTL_EXPR(DEFINE_PEEPHOLE2, "define_peephole2", "EsES", 'x')
+-/* END CYGNUS LOCAL */
+-
+ /* Definition of a combiner pattern.
+    Operands not defined yet.  */
+ DEF_RTL_EXPR(DEFINE_COMBINE, "define_combine", "Ess", 'x')
+@@ -898,6 +882,25 @@
+    after we select a call method.  */
+ DEF_RTL_EXPR(CALL_PLACEHOLDER, "call_placeholder", "uuuu", 'x')
+ 
++/* The codes below appear only in machine descriptions and are read only by
++   the generator programs.  They come last so that they do not shift the
++   codes of the expressions the compiler itself builds: those codes enter
++   the hash values of the global common subexpression pass.  */
++
++/* Appears only in machine descriptions.
++   Should be used only in attribute tests.
++   The predicate in operand 0 is applied to the whole insn being checked.  */
++DEF_RTL_EXPR(MATCH_INSN, "match_insn", "s", 'm')
++
++/* Appears only in machine descriptions.
++   Operand 0 is the operand number, as in match_operand.
++   Operand 1 is the predicate to apply to the insn.  */
++DEF_RTL_EXPR(MATCH_INSN2, "match_insn2", "is", 'm')
++
++/* Definition of an RTL peephole operation.
++   Follows the same arguments as define_split.  */
++DEF_RTL_EXPR(DEFINE_PEEPHOLE2, "define_peephole2", "EsES", 'x')
++
+ /*
+ Local variables:
+ mode:c
+--- a/gcc/stmt.c
++++ b/gcc/stmt.c
+@@ -2216,6 +2216,11 @@
+ 		   containing BLOCK notes at low optimization levels.  */
+ 		break;
+ 
++	      /* RAC5: the SN compiler does not move an exit test that
++		 contains a loop.  */
++	      if (NOTE_LINE_NUMBER (insn) == NOTE_INSN_LOOP_BEG)
++		break;
++
+ 	      if (NOTE_LINE_NUMBER (insn) == NOTE_INSN_EH_REGION_BEG)
+ 		++eh_regions;
+ 	      else if (NOTE_LINE_NUMBER (insn) == NOTE_INSN_EH_REGION_END)
+--- a/gcc/toplev.c
++++ b/gcc/toplev.c
+@@ -810,6 +810,10 @@
+ /* CYGNUS LOCAL peephole2 */
+ /* This will perform a peephole pass before sched2. */
+ int flag_peephole2 = 0;
++
++/* RAC5: nonzero means clear every structure before a constructor fills it, as
++   the C++ front end does.  */
++int flag_clear_constructors = 0;
+ /* END CYGNUS LOCAL peephole2 */
+ 
+ /* Table of supported debugging formats.  */
+@@ -1045,6 +1049,8 @@
+   {"leading-underscore", &flag_leading_underscore, 1,
+    "External symbols have a leading underscore" },
+   /* CYGNUS LOCAL peephole2 */
++  { "clear-constructors", &flag_clear_constructors, 1,
++    "Clear every structure before a constructor fills it, as in C++" },
+   { "peephole2", &flag_peephole2, 1,
+     "Enables an rtl peephole pass run before sched2" },
+   /* END CYGNUS LOCAL */
+@@ -3859,13 +3865,9 @@
+   TIMEVAR (jump_time, jump_optimize (insns, !JUMP_CROSS_JUMP, !JUMP_NOOP_MOVES,
+ 				     JUMP_AFTER_REGSCAN));
+ 
+-  /* CYGNUS LOCAL law */
+-  if (optimize > 1)
+-    {
+-      TIMEVAR (jump_time, delete_null_pointer_checks (get_insns ()));
+-      TIMEVAR (jump_time, cygnus_merge_blocks (insns));
+-    }
+-  /* END CYGNUS LOCAL */
++  /* RAC5: the SN compiler has neither delete_null_pointer_checks nor
++     cygnus_merge_blocks: they ran here, and the second one also after the
++     jump optimizations below.  */
+ 
+   /* Now is when we stop if -fsyntax-only and -Wreturn-type.  */
+   if (rtl_dump_and_exit || flag_syntax_only || DECL_DEFER_OUTPUT (decl))
+@@ -3896,19 +3898,7 @@
+ 					 0, rtl_dump_file));
+       TIMEVAR (cse_time, delete_trivially_dead_insns (insns, max_reg_num ()));
+ 
+-      /* CYGNUS LOCAL law */
+-      if (tem || optimize > 1)
+-	{
+-	  TIMEVAR (jump_time, jump_optimize (insns, !JUMP_CROSS_JUMP,
+-					     !JUMP_NOOP_MOVES,
+-					     !JUMP_AFTER_REGSCAN));
+-	  if (optimize > 1)
+-	    {
+-	      TIMEVAR (jump_time, delete_null_pointer_checks (get_insns ()));
+-	      TIMEVAR (jump_time, cygnus_merge_blocks (insns));
+-	    }
+-	}
+-      /* END CYGNUS LOCAL */
++      /* RAC5: the SN compiler does not optimize jumps again here.  */
+ 
+       /* Dump rtl code after cse, if we are doing that.  */
+ 
+@@ -3946,10 +3936,6 @@
+ 	  TIMEVAR (jump_time, jump_optimize (insns, !JUMP_CROSS_JUMP,
+ 					     !JUMP_NOOP_MOVES,
+ 					     !JUMP_AFTER_REGSCAN));
+-	  /* CYGNUS LOCAL block merging/law */
+-	  if (optimize > 1)
+-	    TIMEVAR (jump_time, cygnus_merge_blocks (insns));
+-	  /* END CYGNUS LOCAL */
+ 	}
+ 
+       if (gcse_dump)
+@@ -4020,16 +4006,10 @@
+ 	  TIMEVAR (cse2_time, reg_scan (insns, max_reg_num (), 0));
+ 	  TIMEVAR (cse2_time, tem = cse_main (insns, max_reg_num (),
+ 					      1, rtl_dump_file));
+-	  /* CYGNUS LOCAL law */
+ 	  if (tem)
+-	    {
+-	      TIMEVAR (jump_time, jump_optimize (insns, !JUMP_CROSS_JUMP,
+-					         !JUMP_NOOP_MOVES,
+-					         !JUMP_AFTER_REGSCAN));
+-	      if (optimize > 1)
+-		TIMEVAR (jump_time, cygnus_merge_blocks (insns));
+-	    }
+-	  /* END CYGNUS LOCAL */
++	    TIMEVAR (jump_time, jump_optimize (insns, !JUMP_CROSS_JUMP,
++					       !JUMP_NOOP_MOVES,
++					       !JUMP_AFTER_REGSCAN));
+ 	}
+ 
+       if (flag_thread_jumps)

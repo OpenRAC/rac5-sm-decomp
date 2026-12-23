@@ -1,4 +1,23 @@
-/* LEVEL_22:0x115610 -- advances a timer, then reacts to input states of the owner. */
+/* RAC5 role
+ * Symbol: func_115610
+ * Name: UpdateTakenPickup
+ * Kind: descriptive
+ * Subsystem: Skyboard / Pickups
+ * Confidence: medium
+ * Behavior: Per-frame update of a pickup that was taken. In the first 7.5
+ *   frames it prepares the glow once more when the owner asks for it and keeps
+ *   the pickup in the draw list, afterwards it hides the object. Until frame
+ *   18 it emits particles at the pickup. When one of three tests succeeds the
+ *   pickup returns to state 1.
+ * Evidence: func_113FF8 builds and draws the two glow quads, func_113A88
+ *   enters an object in a list of 32, func_0E8160 emits a burst of particles
+ *   and func_113BC0 changes the state. LEVEL_22:0x113A30 selects this function
+ *   by the state byte. What the three tests check is not established.
+ * Scope: SCUS_976.15, LEVEL_22.REL + 0x115610; 2 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_22.REL:0x115610 */
 struct Owner {
     char pad[0x10C];
     unsigned char flag;
@@ -21,7 +40,7 @@ struct Obj {
 extern unsigned char D_00166438;
 extern int D_002E7828;
 extern char D_002E7430[];
-extern void func_113FF8(void);
+extern void func_113FF8(struct Obj *o);
 extern void func_113A88(struct Obj *o);
 extern void func_0E8160(int a, char *v, char *b);
 extern int func_057E78(char *p);
@@ -36,7 +55,7 @@ void func_115610(struct Obj *o)
     if (o->timer < 7.5f) {
         if (ow->flag) {
             if (D_00166438)
-                func_113FF8();
+                func_113FF8(o);
             ow->flag = 0;
         }
         func_113A88(o);

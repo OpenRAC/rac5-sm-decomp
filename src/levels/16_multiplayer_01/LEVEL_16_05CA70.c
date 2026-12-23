@@ -1,4 +1,27 @@
-/* LEVEL_16:0x05CA70 -- per-frame update of a turning object: integrates a vector, fires callbacks, advances an angle. */
+/* RAC5 role
+ * Symbol: func_05CA70
+ * Name: UpdateFirstPersonView
+ * Kind: inferred
+ * Subsystem: Player / First-person view
+ * Confidence: medium
+ * Behavior: Per-frame update of the first-person view of a player in a split
+ *   screen. It turns the aim vector, places the eye point along a direction,
+ *   and when the view is active builds the view frame of the object and of its
+ *   second part and queues the drawing of the held items in the view of this
+ *   player unless an option bit is set. It then steps two timers and the cube
+ *   of one of them, sets or advances an angle by 6 degrees with wrap at pi,
+ *   shows or hides the body mesh by a flag, and updates the axes of the
+ *   player.
+ * Evidence: func_05BEA8 builds the follow camera of an object, func_05CF28
+ *   draws the items in the hands of the player and func_08B240 enters it as a
+ *   draw callback in slot 26. func_05BE28 enables a mesh by its argument, and
+ *   func_0372B0 projects the direction off the axis. The purpose of the timers
+ *   and of the angle is not established.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x05CA70; 5 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_16.REL:0x05CA70 */
 typedef struct G {
     unsigned char pad0[0x60];
     unsigned char b60[4];
@@ -36,8 +59,8 @@ extern char D_001CCD18[];
 extern char D_001C3BA0[];
 extern void func_05B6F8(G *g, float *v, float a, float b);
 extern void func_05BEA8(G *g, int b, char *tab);
-extern void func_05CF28(void);
-extern void func_08B240(int a, void (*fn)(void), void *context, int b);
+extern void func_05CF28(int pass, void *player);
+extern void func_08B240(int a, void (*fn)(int pass, void *player), void *context, int b);
 extern void func_05BE28(G *g, int a);
 extern void func_0372B0(G *g, unsigned char *p);
 

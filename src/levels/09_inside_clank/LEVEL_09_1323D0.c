@@ -1,4 +1,24 @@
-/* LEVEL_09:0x1323D0 -- placement copy of LEVEL_01_1393F0.c: initializes an object: sets its timer and flag bits, installs a handler in its linked block, clears the object's record (a four-word group, scalars, flag bytes and a vector), starts the shared follow-up on the embedded part and returns 1. */
+/* RAC5 role
+ * Symbol: func_1323D0
+ * Name: AgentOfDoom::activate
+ * Kind: recovered
+ * Subsystem: Weapons / Agents of Doom
+ * Confidence: high
+ * Behavior: Activates one agent. It gives the agent 900 units of time and
+ *   three flag bits, installs its animation handler, and clears its record:
+ *   the owner link, the target data, the counters, the flag bytes and a
+ *   vector. It then refreshes the availability flags of the item part and
+ *   returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of AgentOfDoom. func_135068 is the animation handler
+ *   that fires the shots and moves the attached effects. func_0229C8 rewrites
+ *   the flag bits of an item record for a gadget, here number 5. The unit of
+ *   the time is not established.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x1323D0; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_09.REL:0x1323D0 */
 typedef struct {
     int x;
     int y;
@@ -57,7 +77,7 @@ typedef struct {
     char part[0x20];
 } Obj;
 
-extern void func_135068(void);
+extern void func_135068(Obj *o);
 extern void func_0229C8(char *part, int a1, int a2, int a3);
 
 static __inline__ void Zero3(Vec3 *v)

@@ -1,9 +1,27 @@
-/* LEVEL_05:0x057538 -- placement copy of LEVEL_01_059960.c: refreshes a cached record id when enabled, then forwards its two halves. */
-extern char *func_057418(long long);
+/* RAC5 role
+ * Symbol: func_057538
+ * Name: SelectGrindRailRecord
+ * Kind: inferred
+ * Subsystem: Player / Grind rail
+ * Confidence: low
+ * Behavior: Selects the record that belongs to the rail the player grinds
+ *   on. When enabled it looks the record up and keeps its value in the player
+ *   record, otherwise it clears that value. A set value is then split into two
+ *   numbers by func_131848, and both, or two zeros, go to func_057530.
+ * Evidence: func_057418 returns the record of a rail or null. func_131848
+ *   and func_057530 do nothing in this module. LEVEL_01:0x0599E0, the grind
+ *   rail movement, calls it with the player and the rail. What the two numbers
+ *   control is not established.
+ * Scope: SCUS_976.15, LEVEL_05.REL + 0x057538; 13 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_05.REL:0x057538 */
+extern char *func_057418(void *);
 extern void func_131848(int, int *, int *);
 extern void func_057530(int, int);
 
-void func_057538(char *record, long long source, int enabled)
+void func_057538(char *record, void *source, int enabled)
 {
     int current;
     int values[2];

@@ -1,4 +1,23 @@
-/* LEVEL_24:0x14BD80 -- placement copy of LEVEL_01_156298.c: initialises the object: clears and fills its record, copies the tune settings, installs the owner's update handler, configures the global block with the two sample tables and marks the object ready. */
+/* RAC5 role
+ * Symbol: func_14BD80
+ * Name: Bombglove::activate
+ * Kind: recovered
+ * Subsystem: Weapons / Bomb Glove
+ * Confidence: high
+ * Behavior: Activates the Bomb Glove. It clears the record, prepares the
+ *   animation request, refreshes the availability flags of the item part,
+ *   installs the handler that throws the bomb and sends the view settings of
+ *   the weapon to the player. It then sets flag 0x40000 of the object and
+ *   returns 1.
+ * Evidence: The class table of the module names this function as the
+ *   activate callback of Bombglove. func_14C400 creates the shot at the muzzle
+ *   and uses up one round, func_0215B0 rewrites the flag bits of an item
+ *   record for a gadget, here number 4, and func_064408 copies the settings.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x14BD80; 12 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_24.REL:0x14BD80 */
 typedef struct Sample {
     float f[2];
     int n;
@@ -11,7 +30,7 @@ typedef struct Block {
 
 typedef struct Owner {
     char pad0[0xDC];
-    void (*handler)(void);
+    void (*handler)(void *object);
 } Owner;
 
 typedef struct Obj {
@@ -32,7 +51,7 @@ extern char D_001E0308[];
 extern void *memset(void *, int, unsigned int);
 extern int func_072940(char *dst, int a, int b, int c, char *src);
 extern void func_0215B0(int *dst, int a, int b, int c);
-extern void func_14C400(void);
+extern void func_14C400(void *object);
 extern void func_064408(Block *blk, Sample *first, Sample *second, int mode, float fx, float fy, float fz);
 
 int func_14BD80(Obj *o)

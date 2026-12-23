@@ -10,7 +10,8 @@
  *   receives the owner, the level, the velocity from direction times speed, a
  *   random spin axis of unit length, a random size between 0.5 and 0.6 and the
  *   lifetime from D_001A2C64. Returns the object, or 0 when the class is not
- *   loaded or no object could be created. The second argument is not read.
+ *   loaded or no object could be created. The second and the last argument are
+ *   not read.
  * Evidence: func_022868 returns a field of a cell in the table of 25 rows
  *   and func_06F898 creates an object from a class entry and a key. The class
  *   entry is found by the id 0xE70C9C6C in D_001B5A20. The names of the fields
@@ -163,7 +164,7 @@ static inline Object *Create(unsigned int class_id, unsigned int id, Matrix *mat
     return func_06F898(entry, id, matrix, 0xFF);
 }
 
-Object *func_1263C0(Player *owner, int unused, const Vec4 *position, const Vec4 *direction, float speed)
+Object *func_1263C0(Player *owner, int unused, const Vec4 *position, const Vec4 *direction, float speed, float scale)
 {
     Matrix matrix;
     Object *object;

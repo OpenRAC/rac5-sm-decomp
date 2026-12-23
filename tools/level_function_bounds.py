@@ -31,7 +31,8 @@ usage: python tools/level_function_bounds.py --write PINNED_ISO
 offsets and counts only, no retail bytes. --check verifies without the disc that
 the table belongs to the current catalogues, that its functions do not overlap,
 that accepted C covers each of them entirely or not at all, and that the jump
-tables placed by config/levels/switch_tables.tsv are the ones listed here.
+tables placed by config/levels/switch_tables.tsv are the ones listed here. The
+one-word float literals in that file are not jump tables.
 """
 
 from __future__ import annotations
@@ -44,6 +45,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 from typing import NamedTuple
+
+from level_switch_tables import FLOAT_LITERAL_SIZE
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "config/levels/function_bounds.tsv"
@@ -327,6 +330,8 @@ def check_placements(bounds: dict[str, list[Bounds]], bodies: list[dict[str, str
                                      f"at 0x{item.start:06X}..0x{item.end:06X}")
     by_start = {(module, item.start): item for module, items in bounds.items() for item in items}
     for row in switch_tables:
+        if int(row["table_size"], 0) == FLOAT_LITERAL_SIZE:
+            continue
         item = by_start.get((row["module"], int(row["offset"], 0)))
         start = int(row["table_start"], 0)
         if (item is None or not item.tables or item.tables[0][0] != start

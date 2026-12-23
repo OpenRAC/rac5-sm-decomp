@@ -16,7 +16,7 @@
  */
 
 /* LEVEL_16.REL:0x048640 */
-extern void func_047C18(float scale, int owner, int count, void **out, float *pos, void *ent, float *dir, int flags, char *table);
+extern int func_047C18(float scale, int owner, int count, void **out, float *pos, void *ent, float *dir, int flags, char *table);
 
 void *func_048640(float scale, int owner, float *pos, void *ent, float *dir, int flags, char *table)
 {

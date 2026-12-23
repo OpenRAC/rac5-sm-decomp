@@ -60,7 +60,7 @@ typedef struct {
 
 extern float sqrtf(float x);
 
-extern void func_08A488(float *out, Anchor *a);
+extern int func_08A488(float *out, Anchor *a);
 extern void func_08D1B8(int a, float *lo, float *hi);
 extern void func_12BAA0(float *lo, float *hi, char *v);
 
@@ -92,7 +92,7 @@ int func_1C36B8(float *lo, float *hi, Obj *o)
     st = o->st;
     cfg = o->cfg;
     an = st->ent->anchor;
-    if (((int (*)(float *out, Anchor *a))func_08A488)(d, an) == 0)
+    if (func_08A488(d, an) == 0)
         return 0;
     Sub3(d, d, &an->x);
     r = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);

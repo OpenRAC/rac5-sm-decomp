@@ -1,23 +1,21 @@
-/*
- * Symbol:  SND_Update__FPC7MATRIX4T0
- * Address: 0x01E913E0
- * Body:    240 bytes
- *
- * Per-frame sound update: pushes the two master volumes to the sound driver,
- * copies the listener position, inverts the view matrix into the listener
- * matrix, marks the sound state as updating, runs the per-voice update over
- * the 64 positional sounds, updates ATRAC and flushes the sound commands.
- *
- * Profile: pinned chain (cpp, cc1 -quiet -O2 -G0, as) built by
- * tools/compiler/build_gnu_ee.sh.
- * Rebuilt binaries are not hash-identical to the pins.
- * Measured: 240/240 matched bytes (full body, relocations resolved at the
- * retail addresses), 1 compile; pre-screen only, not run through the official gate.
- * Exact but unaccepted witness (USA boot, SCUS_976.15). Missing: the campaign
- * integration and the qualifying gate with pinned tools, and names for the
- * unnamed data (D_01FD1920 is the listener position, D_01FD18E0 the listener
- * matrix, D_01FD1980 the sound update state).
+/* RAC5 role
+ * Symbol: SND_Update__FPC7MATRIX4T0
+ * Name: SND_Update
+ * Kind: recovered
+ * Subsystem: Sound / Update
+ * Confidence: high
+ * Behavior: Sends the two master volumes to the sound driver, keeps the
+ *   listener position and the inverse of the view matrix, updates the 64
+ *   positional sounds and the ATRAC streams and sends the queued commands.
+ *   Returns 1.
+ * Evidence: The boot symbol table names this address. D_01FD1920 receives
+ *   the translation of the first matrix and D_01FD18E0 the result of
+ *   VEC_InverseMat4__FP7MATRIX4PC7MATRIX4. func_1E92B40 updates one entry of
+ *   gSounds. D_01FD1980 is set to 1; its use is not established here.
+ * Scope: SCUS_976.15, BOOT 0x01E913E0, one placement
  */
+
+/* USA boot 0x01E913E0, 240 bytes. */
 typedef struct {
     float x;
     float y;
@@ -43,7 +41,7 @@ extern int D_01FD1980;
 extern SND_Positional gSounds[];
 
 extern void snd_SetMasterVolume(int id, int volume);
-extern void VEC_InverseMat4__FP7MATRIX4PC7MATRIX4(MATRIX4 *dst, const MATRIX4 *src);
+extern int VEC_InverseMat4__FP7MATRIX4PC7MATRIX4(MATRIX4 *dst, const MATRIX4 *src);
 extern void func_1E92B40(SND_Positional *sound);
 extern void SND_UpdateATRAC__Fv(void);
 extern int snd_FlushSoundCommands(void);

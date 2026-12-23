@@ -97,8 +97,8 @@ extern float fabsf(float x);
 extern void func_110B20(Particle *o, Vec3 *point);
 extern void func_0ED388(Vec3 *out, Vec3 *from, Vec3 *to, float fraction);
 extern void func_0EB9C8(Vec3 *right, Vec3 *up, Vec3 *forward, Vec3 *up_hint, Vec3 *right_hint);
-extern char *func_0FCE88(char *queue, void (*callback)(void), float step);
-extern void func_0FD0E0(void);
+extern char *func_0FCE88(char *queue, void (*callback)(void *out, void *entry, float weight), float step);
+extern void func_0FD0E0(void *out, void *entry, float weight);
 extern void func_0EC3A0(Transform *out, Transform *a, Transform *b);
 extern void func_0ECE10(int flag, Transform *m, float x, float y, float z);
 

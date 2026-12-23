@@ -207,6 +207,16 @@ the source:
 | `src/boot/sceSifInitIopHeap.c` | OpenRAC/rac2-decomp `src/core/0011E740-rc2.c` | MIT License, Copyright (c) 2026 Forja contributors |
 | `src/boot/_lshift.c`, `src/boot/_pow5mult.c` | OpenRAC/rac4-decomp `src/core/0011FB80.c`, `0011FA80.c` | Newlib `mprec.c`, the David M. Gay / AT&T permission notice |
 | `src/boot/_free_r.c` | OpenRAC/rac4-decomp `src/core/001256C8.c` | Doug Lea malloc 2.6.4 as in Newlib, released to the public domain |
+| `src/boot/_malloc_r.c` | written from the boot program with the macros of `src/boot/_free_r.c` | Doug Lea malloc 2.6.4 as in Newlib, released to the public domain |
+| `src/boot/__throw.c`, `src/boot/__rethrow.c` | `gcc/libgcc2.c` (`L_eh`) of the public GNU EE source archive `gnu-ee-binutils-gcc-1.1` | GCC `libgcc2.c`, GNU GPL version 2 or later with the libgcc linking exception. Each file keeps the notice. |
+| `src/boot/_strtod_r.c` | written from the boot program; it follows `newlib/libc/stdlib/strtod.c` of Newlib | Newlib `strtod.c`, the David M. Gay / AT&T permission notice, kept at the end of the file |
+| `src/boot/_vfiprintf_r.c` | written from the boot program; its control flow is that of `newlib/libc/stdio/vfprintf.c` of Newlib 1.8.2 | Newlib `vfprintf.c`, the permission notice of the University of California, Berkeley, kept at the end of the file |
+| `src/boot/func_01E970F8.c`, `src/boot/func_01E971A0.c`, `src/boot/func_01E971C8.c` | The public GCC 2.95.3 [`gcc/libgcc2.c`](https://github.com/gcc-mirror/gcc/blob/7f236610e99c7a11fb18f056b6446b3c7c40979c/gcc/libgcc2.c) (`L_eh`): `new_eh_context`, `eh_context_initialize` and `eh_context_static` | GCC `libgcc2.c`, GNU GPL version 2 or later with the libgcc linking exception. Each file keeps the notice. |
+| `src/boot/func_01E98F50.c` | The public GCC 2.95.3 [`gcc/frame.c`](https://github.com/gcc-mirror/gcc/blob/7f236610e99c7a11fb18f056b6446b3c7c40979c/gcc/frame.c): `execute_cfa_insn` | GCC `frame.c`, GNU GPL version 2 or later with the libgcc linking exception. The file keeps the notice. |
+| `src/boot/__sjthrow.c`, `src/boot/__sjpopnthrow.c` | The public GCC 2.95.3 [`gcc/libgcc2.c`](https://github.com/gcc-mirror/gcc/blob/7f236610e99c7a11fb18f056b6446b3c7c40979c/gcc/libgcc2.c) (`L_eh`): the functions of the same names | GCC `libgcc2.c`, GNU GPL version 2 or later with the libgcc linking exception. Each file keeps the notice. |
+| `src/boot/__ieee754_powf.c` | written from the boot program; the algorithm and the tables are those of `e_pow.c` of fdlibm | the fdlibm notice of Sun Microsystems, kept in the file |
+| `src/boot/func_01ECD0A0.c` | written from the boot program with the types of `src/boot/_malloc_r.c` | Doug Lea malloc 2.6.4 as in Newlib, released to the public domain |
+| `src/boot/__srefill.c` | `newlib/libc/stdio/refill.c` of Newlib, with the macros written out | Newlib `refill.c`, the permission notice of the University of California, Berkeley, kept at the end of the file |
 
 The other ported sources are those projects' own reconstructions from retail code
 and carry only the citation line.

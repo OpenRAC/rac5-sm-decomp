@@ -51,6 +51,9 @@ def input_fingerprint() -> str:
              "terminal_handler": item.terminal_handler,
              **({"reviewed_return_bytes": item.reviewed_return_bytes}
                 if item.reviewed_return_bytes is not None else {}),
+             **({"early_jumps": item.early_jumps} if item.early_jumps else {}),
+             **({"never_returns": item.never_returns} if item.never_returns is not None else {}),
+             **({"unwind": True} if item.unwind else {}),
              "source_sha256": _sha(source_path(item.name).read_bytes()),
              "source_location": source_path(item.name).relative_to(ROOT).as_posix()}
             for item in REPLACEMENTS
@@ -103,6 +106,8 @@ def verified_linker_alignment(row: dict, owner_end: int) -> bool:
 def reviewed_exit(row: dict, owner) -> bool:
     if owner.terminal_call is not None or owner.terminal_handler is not None:
         return row["symbol"] == owner.name and row["exit"] == "call"
+    if owner.never_returns is not None:
+        return row["symbol"] == owner.name and row["exit"] == {"loop": "loop", "longjmp": "jr_reg"}[owner.never_returns]
     if owner.terminal_jump is None:
         return row["exit"] == "jr_ra"
     return row["symbol"] == owner.name and row["exit"] == "jump"

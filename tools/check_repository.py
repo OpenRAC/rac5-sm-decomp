@@ -15,13 +15,14 @@ PRIVATE_SUFFIXES = (
     ".dll", ".7z", ".zip", ".img", ".cnf", ".bik", ".vag",
     ".pss", ".o", ".a", ".map", ".log",
 )
-# The two accepted-body tables grow with proved sources and placements, and the
-# ByteMatch report carries one unit per candidate function. Their schema and
-# contents are checked separately; all other tracked files retain the strict
-# one-megabyte default.
+# The accepted-body tables and the per-source compiler flags grow with proved
+# sources and placements, and the ByteMatch report carries one unit per
+# candidate function. Their schema and contents are checked separately; all
+# other tracked files retain the strict one-megabyte default.
 LARGE_TRACKED = {
-    "config/function_roles.tsv": 16_000_000,
-    "config/levels/body_sources.tsv": 16_000_000,
+    "config/cflags.txt": 2_000_000,
+    "config/function_roles.tsv": 24_000_000,
+    "config/levels/body_sources.tsv": 20_000_000,
     "config/levels/bodies.tsv": 8_000_000,
     "progress/report.json": 6_000_000,
 }

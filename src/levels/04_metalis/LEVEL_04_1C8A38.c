@@ -1,13 +1,31 @@
-/* LEVEL_04:0x1C8A38 -- finds matching objects and clears a flag on their linked object. */
+/* RAC5 role
+ * Symbol: func_1C8A38
+ * Name: ReleaseBotsOfNearbyBridges
+ * Kind: descriptive
+ * Subsystem: Enemies / Survival bot
+ * Confidence: medium
+ * Behavior: Looks for survival bridges within the given radius of a point.
+ *   The actor that is linked to each bridge found gets a flag cleared and is
+ *   passed to func_1C3680, which starts a sound and calls the bot.
+ * Evidence: func_01C068 collects the objects near a point, the key
+ *   0xF3066045 is that of the class SurvivalBridge in the class callback
+ *   table, and func_1C7B10 returns the linked actor of an object.
+ *   LEVEL_04:0x1C8940 calls it with the place of a joint and the radius 0.02.
+ *   The meaning of the flag is not established.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x1C8A38; 3 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_04.REL:0x1C8A38 */
 typedef struct { char pad0[0x20]; int id; } Ent;
 typedef struct { char pad0[4]; char *ents; } Tab;
 typedef struct { char pad0[0x40]; Tab *tab; unsigned char idx; } Obj;
 typedef struct { char pad0[0x64]; int flags; } Lnk;
-extern unsigned func_01C068(Obj **buf, int cnt, int a, int b, int c, int d, int e);
+extern unsigned func_01C068(Obj **buf, int cnt, float *position, int b, int c, int d, int e, float radius);
 extern int func_1C7B10(Obj *o);
 extern void func_1C3680(Lnk *l);
 
-void func_1C8A38(int a)
+void func_1C8A38(float *position, float radius)
 {
     Obj *buf[0x20];
     unsigned n;
@@ -15,7 +33,7 @@ void func_1C8A38(int a)
     Obj *o;
     Lnk *l;
 
-    n = func_01C068(buf, 0x20, a, 0x89, 0x81, 0x10, 0);
+    n = func_01C068(buf, 0x20, position, 0x89, 0x81, 0x10, 0, radius);
     if (n == 0)
         return;
     for (i = 0; i < n; i++) {

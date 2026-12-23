@@ -129,7 +129,7 @@ extern unsigned char D_0020E7EC;
 extern SaveData *D_0020C62C;
 extern char *D_0021F414;
 extern float D_0022138C;
-extern int D_00221394;
+extern float D_00221394;
 extern unsigned int D_00221420;
 extern Grid D_0024A578[];
 extern int D_003B1DBC;
@@ -351,6 +351,6 @@ int func_190430(Object *o)
     setup->speed = D_0022138C;
     o->model->parts[o->part].speed = 6.0f;
     setup->timer = 0;
-    D_00221394 = 0;
+    D_00221394 = 0.0f;
     return 1;
 }
