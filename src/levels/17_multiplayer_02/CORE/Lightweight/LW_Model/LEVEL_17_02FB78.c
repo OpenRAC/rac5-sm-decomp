@@ -16,8 +16,8 @@
  *   func_0EF9C8 and func_0EF918 are allocators that receive the source name
  *   D_001B6100 and a line number. The neighbours belong to
  *   CORE/Lightweight/LW_Model. The count and copy loops test the group of the
- *   last selected part instead of the current one. func_0301A8 is not
- *   described yet.
+ *   last selected part instead of the current one. func_0301A8 builds
+ *   the packets of one stream.
  * Scope: SCUS_976.15, LEVEL_17.REL + 0x02FB78; 20 complete USA placements
  *   share this behavior
  */

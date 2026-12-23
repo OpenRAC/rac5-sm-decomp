@@ -22,20 +22,28 @@
 /* USA LEVEL_01.REL:0x088350, 1596 bytes, 20 placements; measured 23 December 2026.
  * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
  * -mno-check-zero-division.
- * Compiled 1564 bytes; 321 differing words by position, 123 after alignment; first
- * difference +0x8. No matching credit.
- * Remaining difference: the 128-bit reference tag of each geometry packet (blocker 16).
- * Beside it, command 0x9B keeps a constant load and a test in retail that this source does
- * not have, the count test of command 1 uses a zero in a register, and the flush helper
- * loads its constants earlier.
- * Reopen when a primitive for the 128-bit packing of matching-blockers.md, blocker 16, is
- * accepted.
+ * Compiled 1596 bytes; 6 differing words by position, 6 after alignment; first difference
+ * +0x584. No matching credit.
+ * Remaining difference: three registers in the last flush, behind the command loop. Retail
+ * gives the address half of g_cntTag, the constant 0x13000000 and the count 1 the registers
+ * $a1, $a2 and $a3, this source $a3, $a1 and $a2 (6 words). Every other word agrees. When
+ * every exit of the loop reaches that flush, the compiler computes the address in front of
+ * the loop, has no register for it there and loads it again at the flush in $a3. Retail
+ * computes it as a value of the last block, so its source had a path from the loop around
+ * the flush. With a second test of the end flag in front of the flush, if (done), the body
+ * is exact at all 20 places, but the loop ends only when the flag is set and retail holds
+ * no instruction of the test, so it is left out here (blocker 19). Of 40 measured forms of
+ * the loop, every one without such a test leaves 6 words or more.
+ * Reopen with a form of the loop that has a path around the last flush and only the
+ * branches of the retail code, or with evidence of the second test, for example another
+ * build of the game.
  */
 /* LEVEL_01:0x088350 -- draws one level of detail of a mesh: runs the command list of the mesh, uploads matrices and their inverse scales, selects materials and links the geometry packets that the mask allows. */
+#include "ee_helpers.h" /* sha256: 10233a136b16ce7121ad53f6839d0715e759085c8b166cb19bbd432f66530032 */
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef unsigned int u128 __attribute__((mode(TI)));
 
 typedef struct {
     char b[16];
@@ -98,7 +106,7 @@ extern int func_0941B0(Material *material, u32 slot, u32 frame, int upload);
 extern void func_0A0AC0(void);
 extern void func_0A0B78(float u, float v);
 extern void func_0A1748(int slot, Matrix *matrix);
-extern void func_0A1D08(int program);
+extern int func_0A1D08(int program);
 
 static __inline__ void Flush(DisplayLists *lists)
 {
@@ -117,27 +125,12 @@ static __inline__ void Flush(DisplayLists *lists)
     list->write += 4;
 }
 
-static __inline__ u128 PackWords(u32 a, u32 b, u32 c, u32 d)
-{
-    union {
-        u128 quad;
-        u32 words[4];
-    } value;
-
-    value.words[0] = a;
-    value.words[1] = b;
-    value.words[2] = c;
-    value.words[3] = d;
-    return value.quad;
-}
-
 static __inline__ void Link(DisplayLists *lists, u32 address, u32 size)
 {
     DisplayList *list = lists->list;
-
     u128 *open = (u128 *)list->open;
 
-    *open = PackWords((size >> 4) | 0x30000000, address, 0, 0);
+    *open = qpack(0, 0, address, (size >> 4) | 0x30000000);
     list->open = (Tag *)list->write;
     list->write += 4;
 }
@@ -167,6 +160,7 @@ void func_088350(Mesh *mesh, Matrix *matrices, int detail, u32 skipped, int bind
     u32 word;
     u32 pass;
     DisplayLists *lists;
+
     dlib_displist_set_blend_state__FP13DLIB_DISPLISTUl(db_dlist.list, 0x44);
     {
         Vec4 size;
@@ -195,18 +189,19 @@ void func_088350(Mesh *mesh, Matrix *matrices, int detail, u32 skipped, int bind
     if (command == 0)
         return;
     lists = &db_dlist;
-    mask = 1;
     done = 0;
+    mask = 1;
     do {
         word = *command++;
         switch (word & 0xFF000000) {
         case 0x00000000:
         case 0x12000000:
-        case 0x9B000000:
+        case 0x1D000000:
         case 0xFD000000:
             break;
-        case 0x1D000000:
-            continue;
+        case 0x9B000000:
+            pass = 0;
+            break;
         case 0xFA000000:
         case 0xFB000000: {
             int slot;
@@ -237,14 +232,11 @@ void func_088350(Mesh *mesh, Matrix *matrices, int detail, u32 skipped, int bind
             break;
         }
         case 0x01000000:
-            for (pass = 0; pass < material->count; pass++) {
-                if (!(mask & skipped)) {
-                    Packet *packet = (Packet *)((char *)mesh + (word & 0xFFFFFF));
+            if (pass < material->count && !(mask & skipped)) {
+                Packet *packet = (Packet *)((char *)mesh + (word & 0xFFFFFF));
 
-                    Link(lists, packet->address, packet->size);
-                    first = 1;
-                }
-                break;
+                Link(lists, packet->address, packet->size);
+                first = 1;
             }
             break;
         case 0xFC000000:
@@ -256,9 +248,11 @@ void func_088350(Mesh *mesh, Matrix *matrices, int detail, u32 skipped, int bind
             }
             if (bind)
                 func_0941B0(material, 0, frame, 1);
+            pass = 0;
             break;
         case 0xF9000000:
             mask = 1 << (word & 0xF);
+            pass = 0;
             break;
         case 0xFE000000:
             done = 1;

@@ -7,9 +7,12 @@
 # The rule is the one OpenRAC/rac1-decomp states in docs/game/asm-classification.md
 # and rac2-decomp and rac3-decomp apply with ASM_FUNC: a function is original
 # assembly when it holds an instruction the pinned C chains never emit. Inline
-# assembly is not C evidence here (docs/gates/boot-match-scope.md), so such a
-# body has no C form. `sync` and `sync.p` alone are not evidence, because the
-# pinned sdk991111sync chain emits them from __builtin_rac5_sync. A row is one
+# assembly is not C evidence here, except in the two reviewed EE helpers
+# (docs/gates/boot-match-scope.md), so a body that needs any other such
+# instruction has no C form. `sync` and `sync.p` alone are not evidence, because
+# the pinned sdk991111sync chain emits them from __builtin_rac5_sync and the
+# helper CpuSync() gives `sync` with every compiler. The packed 128-bit tag of
+# the helper qpack() is not evidence either. A row is one
 # whole report unit (a boot interval up to the next label, the rest of an interval
 # behind an accepted C body, or a level shape unit) that is one routine carrying
 # the evidence, or only syscall trampolines;

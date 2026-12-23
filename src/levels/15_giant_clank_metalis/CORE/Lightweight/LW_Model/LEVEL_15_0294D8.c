@@ -16,8 +16,8 @@
  *   func_0D4FE0 and func_0D4F30 are allocators that receive the source name
  *   D_00162420 and a line number. The neighbours belong to
  *   CORE/Lightweight/LW_Model. The count and copy loops test the group of the
- *   last selected part instead of the current one. func_029B60 is not
- *   described yet.
+ *   last selected part instead of the current one. func_029B60 builds
+ *   the packets of one stream.
  * Scope: SCUS_976.15, LEVEL_15.REL + 0x0294D8, LEVEL_21.REL + 0x0294D8; 20
  *   complete USA placements share this behavior
  */

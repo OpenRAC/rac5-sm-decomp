@@ -12,7 +12,9 @@ forbidden game or SDK material remain private.
 The accepted boot-only `MEMCARD_Busy__Fv` definition now lives in `src/boot/`.
 All other boot witnesses remain provisional here. Instruction assembly, raw encoded
 instructions and fixed-register bindings are excluded from public C attempts and
-from the compiler witness campaigns. Preserve such experiments privately; leave
+from the compiler witness campaigns; only calls of the
+[reviewed EE helpers](../docs/gates/boot-match-scope.md) are allowed. Preserve such
+experiments privately; leave
 their retail intervals in the assembly baseline without C credit. Symbol-only
 declaration labels for retail ELF names are allowed and emit no instructions.
 The two short level C controls under `nonmatching/levels/` have exact linked

@@ -336,7 +336,7 @@ def compile_pinned(profile: dict, per_source: dict[str, cflags.Entry], source: P
     run([str(cpp.resolve()), *profile["flags"]["cpp"], source.name], output,
         output / f"{artifact_stem(item.name)}.cpp.log", preprocessed)
     require_source(preprocessed.read_text(encoding="utf-8"), source,
-                   f"{item.name} preprocessed input")
+                   f"{item.name} preprocessed input", preprocessed=True)
     run([str(cc1.resolve()), *flags, preprocessed.name,
          "-o", assembly.name], output, output / f"{artifact_stem(item.name)}.cc1.log")
     return flags
@@ -376,7 +376,7 @@ def compile_extra(extra: dict, per_source: dict[str, cflags.Entry], source: Path
     run([*prefix, *pre, "-E", source.name], staged, output / f"{artifact_stem(item.name)}.cpp.log",
         output / f"{artifact_stem(item.name)}.i")
     require_source((output / f"{artifact_stem(item.name)}.i").read_text(encoding="utf-8"),
-                   source, f"{item.name} preprocessed input")
+                   source, f"{item.name} preprocessed input", preprocessed=True)
     run([*prefix, *flags, source.name, "-o", assembly.name], staged,
         output / f"{artifact_stem(item.name)}.driver.log")
     if not assembly.is_file():

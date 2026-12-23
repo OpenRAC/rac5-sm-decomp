@@ -26,8 +26,8 @@ frontend	FRONTEND_006200	function	160	1	1	1	1	1	src/levels/frontend/LoadMatrix__
 frontend	FRONTEND_0062A0	function	44	1	1	1	1	1	src/levels/frontend/StoreMatrix__Q34scee3Psp3GumP14ScePspFMatrix4.c	StoreMatrix__Q34scee3Psp3GumP14ScePspFMatrix4	
 frontend	FRONTEND_006320	function	308	1	1	1	1	1	src/levels/frontend/UpdateMatrix__Q34scee3Psp3Gumv.c	UpdateMatrix__Q34scee3Psp3Gumv	
 frontend	FRONTEND_006650	function	96	1	1	1	1	1	src/levels/frontend/FRONTEND_006650.c		
-frontend	FRONTEND_006850	function	788	1	0	1	0	1			
-frontend	FRONTEND_006B68	function	768	1	0	1	0	1			
+frontend	FRONTEND_006850	function	788	1	1	1	1	1	src/levels/frontend/FRONTEND_006850.c		
+frontend	FRONTEND_006B68	function	768	1	1	1	1	1	src/levels/frontend/FRONTEND_006B68.c		
 frontend	FRONTEND_007080	function	176	1	1	1	1	1	src/levels/frontend/SYSTEM_ThroughmodeMatrixIsDirty__Fv.c	SYSTEM_ThroughmodeMatrixIsDirty__Fv	
 frontend	FRONTEND_007130	function	176	1	1	1	1	1	src/levels/frontend/SYSTEM_ScreenMatrixIsDirty__Fv.c	SYSTEM_ScreenMatrixIsDirty__Fv	
 frontend	FRONTEND_0071E0	function	460	1	1	1	1	1	src/levels/frontend/SYSTEM_ActivateMicrocode__F13PS2_MICROCODE_FRONTEND.c	SYSTEM_ActivateMicrocode__F13PS2_MICROCODE	
@@ -4457,7 +4457,7 @@ shared	LEVEL_01_0340B8	function	1192	1	1	1	1	19	src/levels/01_pokitaru/CORE/Ligh
 shared	LEVEL_01_034560	function	104	1	1	1	1	19	src/levels/01_pokitaru/CORE/Lightweight/LW_Model/LEVEL_01_034560.c		CORE/Lightweight/LW_Model.cpp
 shared	LEVEL_01_0345D0	function	164	1	1	1	1	19	src/levels/01_pokitaru/CORE/Lightweight/LW_Model/LEVEL_01_0345D0.c		CORE/Lightweight/LW_Model.cpp
 shared	LEVEL_01_034678	function	112	1	1	1	1	19	src/levels/shared/CORE/Lightweight/LW_Model/LEVEL_01_034678.c		CORE/Lightweight/LW_Model.cpp
-shared	LEVEL_01_0346E8	function	404	1	0	1	0	19			CORE/Lightweight/LW_Model.cpp
+shared	LEVEL_01_0346E8	function	404	1	1	1	1	19	src/levels/shared/CORE/Lightweight/LW_Model/LEVEL_01_0346E8.c		CORE/Lightweight/LW_Model.cpp
 shared	LEVEL_01_034880	function	52	1	1	1	1	19	src/levels/01_pokitaru/CORE/Lightweight/LW_Model/LEVEL_01_034880.c		CORE/Lightweight/LW_Model.cpp
 shared	LEVEL_01_0348B4	fragment	20	1	1	0	0	19	src/levels/01_pokitaru/CORE/Lightweight/LW_Model/LEVEL_01_034880.c		CORE/Lightweight/LW_Model.cpp
 shared	LEVEL_01_0348C8	function	240	1	1	1	1	19	src/levels/01_pokitaru/CORE/Lightweight/LW_Model/LEVEL_01_0348C8.c		CORE/Lightweight/LW_Model.cpp
@@ -5142,7 +5142,7 @@ shared	LEVEL_01_08F310	function	96	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_08
 shared	LEVEL_01_08F370	function	12	1	1	1	1	19	src/levels/shared/LEVEL_01_08F370.c		
 shared	LEVEL_01_08F380	function	232	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_08F380.c		
 shared	LEVEL_01_08F468	function	28	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_08F468.c		
-shared	LEVEL_01_08F498	function	2340	1	0	1	0	19			
+shared	LEVEL_01_08F498	function	2340	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_08F498.c		
 shared	LEVEL_01_08FE30	function	152	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_08FE30.c		
 shared	LEVEL_01_08FED0	function	60	1	1	1	1	17	src/levels/01_pokitaru/LEVEL_01_08FED0.c		
 shared	LEVEL_01_08FF10	function	76	1	1	1	1	17	src/levels/01_pokitaru/LEVEL_01_08FF10.c		
@@ -5217,8 +5217,8 @@ shared	LEVEL_01_098380	function	192	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_098448	function	52	1	1	1	1	14	src/levels/01_pokitaru/DRAW_Init__Fv_LEVEL_01.c	DRAW_Init__Fv	
 shared	LEVEL_01_098480	function	120	1	1	1	1	14	src/levels/01_pokitaru/DRAW_ReserveMemory__Fiii_LEVEL_01.c	DRAW_ReserveMemory__Fiii	
 shared	LEVEL_01_0984F8	function	480	1	1	1	1	14	src/levels/01_pokitaru/ENGINE/draw/LEVEL_01_0984F8.c		ENGINE/draw.cpp
-shared	LEVEL_01_0986D8	function	660	1	0	1	0	14			ENGINE/draw.cpp
-shared	LEVEL_01_098970	function	796	1	0	1	0	19		DRAW_AllocNextMesh__FPviUiiiPC16DRAW_ExtMaterialUi	
+shared	LEVEL_01_0986D8	function	660	1	1	1	1	14	src/levels/01_pokitaru/ENGINE/draw/LEVEL_01_0986D8.c		ENGINE/draw.cpp
+shared	LEVEL_01_098970	function	796	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_098970.c	DRAW_AllocNextMesh__FPviUiiiPC16DRAW_ExtMaterialUi	
 shared	LEVEL_01_098C90	function	420	1	1	1	1	14	src/levels/01_pokitaru/DRAW_BeginUpdate__Fv_LEVEL_01.c	DRAW_BeginUpdate__Fv	
 shared	LEVEL_01_098E38	function	48	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_098E38.c		
 shared	LEVEL_01_098E68	function	356	1	1	1	1	19	src/levels/shared/LEVEL_01_098E68.c		
@@ -5232,7 +5232,7 @@ shared	LEVEL_01_099540	function	228	1	0	1	0	19
 shared	LEVEL_01_099628	function	484	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_099628.c		
 shared	LEVEL_01_099810	function	292	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_099810.c		
 shared	LEVEL_01_099938	function	120	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_099938.c		
-shared	LEVEL_01_0999B0	function	2932	1	0	1	0	19			
+shared	LEVEL_01_0999B0	function	2932	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0999B0.cc		
 shared	LEVEL_01_09A528	function	64	1	1	1	1	14	src/levels/01_pokitaru/LEVEL_01_09A528.c		
 shared	LEVEL_01_09A568	function	88	1	1	1	1	19	src/levels/01_pokitaru/DRAW_RenderBegin__FUi_LEVEL_01.c	DRAW_RenderBegin__FUi	
 shared	LEVEL_01_09A5C0	function	316	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_09A5C0.c		
@@ -5279,10 +5279,10 @@ shared	LEVEL_01_0A0AC0	function	184	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0
 shared	LEVEL_01_0A0B78	function	32	1	1	1	1	19	src/levels/01_pokitaru/TexOffset__Q34scee3Psp2Guff_LEVEL_01.c	TexOffset__Q34scee3Psp2Guff	
 shared	LEVEL_01_0A0DF0	function	104	2	2	2	2	19	src/levels/01_pokitaru/LEVEL_01_0A0DF0.c		
 shared	LEVEL_01_0A0F30	function	96	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A0F30.c		
-shared	LEVEL_01_0A1130	function	788	1	0	1	0	19			
-shared	LEVEL_01_0A1448	function	768	1	0	1	0	19			
-shared	LEVEL_01_0A1880	function	228	1	0	1	0	19			
-shared	LEVEL_01_0A1968	function	184	1	0	1	0	19		SYSTEM_BuildUploadVecs__FP6QWdataUiP4VEC4Ui	
+shared	LEVEL_01_0A1130	function	788	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A1130.c		
+shared	LEVEL_01_0A1448	function	768	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A1448.c		
+shared	LEVEL_01_0A1880	function	228	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A1880.c		
+shared	LEVEL_01_0A1968	function	184	1	1	1	1	19	src/levels/shared/LEVEL_01_0A1968.c	SYSTEM_BuildUploadVecs__FP6QWdataUiP4VEC4Ui	
 shared	LEVEL_01_0A1A20	function	528	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A1A20.c	SYSTEM_BuildMatrixUploadCallList__FP6QWdata15PS2_MATRIX_SLOTPC8MATRIX43b	
 shared	LEVEL_01_0A1D08	function	460	1	1	1	1	19	src/levels/01_pokitaru/SYSTEM_ActivateMicrocode__F13PS2_MICROCODE_LEVEL_01.c	SYSTEM_ActivateMicrocode__F13PS2_MICROCODE	
 shared	LEVEL_01_0A1ED8	function	276	1	1	1	1	19	src/levels/01_pokitaru/LEVEL_01_0A1ED8.c		
@@ -8737,7 +8737,7 @@ shared	LEVEL_16_088558	function	1488	1	1	1	1	5	src/levels/16_multiplayer_01/ENGI
 shared	LEVEL_16_088FB8	function	56	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_088FB8.c		
 shared	LEVEL_16_088FF0	function	124	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_088FF0.c		
 shared	LEVEL_16_089070	function	484	1	1	1	1	5	src/levels/16_multiplayer_01/ENGINE/draw/LEVEL_16_089070.c		ENGINE/draw.cpp
-shared	LEVEL_16_089258	function	664	1	0	1	0	5			ENGINE/draw.cpp
+shared	LEVEL_16_089258	function	664	1	1	1	1	5	src/levels/16_multiplayer_01/ENGINE/draw/LEVEL_16_089258.c		ENGINE/draw.cpp
 shared	LEVEL_16_089810	function	424	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_089810.c		
 shared	LEVEL_16_0899B8	function	48	1	1	1	1	5	src/levels/16_multiplayer_01/LEVEL_16_0899B8.c		
 shared	LEVEL_16_08C650	function	348	1	1	1	1	4	src/levels/16_multiplayer_01/LEVEL_16_08C650.c		

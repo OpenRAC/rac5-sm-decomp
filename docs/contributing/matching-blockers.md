@@ -324,18 +324,34 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
   accepted route is ProDG. Both bodies are accepted with the SN compiler, which
   keeps the zero quadword ([accepted boot bodies](matching-blockers-findings.md#usa-boot-bodies-accepted-with-the-original-compiler-line-23-december-2026)). See the
   [two-body comparison](matching-blockers-findings.md#usa-boot-and-rel-blocker-audit-10-december-2026).
-- **Computed quadwords.** The USA BOOT `dlib_displist_add_call` stores the
-  incoming upper half of its tag register, independently of its two C
-  arguments, so no C argument supplies those bits. Reopen with a runtime
-  capture of that half at representative callers.
-  `dlib_displist_send_dma` has a C form for its `sync`; the incoming tag half
-  and channel-control bits still need evidence.
-  [Measurements](matching-blockers-findings.md#blocker-16)
-- **Packed tags.** Measured on 23 December 2026: the boot and the 21 level
-  modules pack a 128-bit tag at 253 places with the same six instructions
-  (`dsll32` and `or`, three times), and the six stand next to each other in all
-  253. 110 C and C++ forms on 18 compiler routes do not give this block.
-  [Measurements](matching-blockers-findings.md#blocker-16)
+- **Packed tags.** Resolved on 23 December 2026 by a rule, not by a C form. The
+  boot and the 21 level modules pack a 128-bit tag at 253 places with the same
+  six instructions (`dsll32` and `or`, three times), next to each other in all
+  253. 110 C and C++ forms on 18 compiler routes do not give this block. The
+  project owner took over the rule of OpenRAC/rac1-decomp and
+  OpenRAC/rac2-decomp for shared inline-assembly helpers. The helper for this
+  block, `qpack()` in
+  [`ee_helpers.h`](../../src/levels/shared/ee_helpers.h), does not exist there:
+  it is an addition of the same kind. Its result keeps the incoming upper half
+  of the register, as in retail, so the earlier question about that half in
+  `dlib_displist_add_call` needs no runtime capture. The project owner accepted
+  this addition on 23 December 2026. One form of the helper gives the tag in
+  every source that uses it: 21 are
+  [accepted](matching-blockers-findings.md#usa-functions-that-call-the-reviewed-ee-helpers-23-december-2026),
+  and two are held for a statement that retail does not show.
+- **`sync` in game code.** Resolved on 23 December 2026 by the helper
+  `CpuSync()`, which RAC1 and RAC2 have under the same name. It settles the
+  bodies that need the SN compiler, whose code has no form for `sync`. Accepted
+  library bodies on `sdk991111sync` keep `__builtin_rac5_sync`.
+- **Still open.** `LEVEL_01:0x088350` and its boot copy `SKIN_DrawMesh` differ
+  in six words, three registers of their last flush. They are exact only with a
+  second test of the end flag, of which retail shows no instruction, so
+  [blocker 19](#blocker-19) refuses it. Reopen them with a form of the loop
+  that has a path around the last flush and only the branches of the retail
+  code. `LEVEL_01:0x08A0A0` copies 48 bytes with one block on fixed registers.
+  That is not the quadword copy of RAC1 and RAC2, and no helper here covers it.
+  Bodies that read or switch `$gp` have no helper either, because RAC1 and RAC2
+  have none. [Measurements](matching-blockers-findings.md#blocker-16)
 
 ### Blocker 17
 

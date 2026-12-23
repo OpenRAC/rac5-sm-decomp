@@ -16,8 +16,8 @@
  *   func_11AD08 and func_11AC58 are allocators that receive the source name
  *   D_00227620 and a line number. The neighbours belong to
  *   CORE/Lightweight/LW_Model. The count and copy loops test the group of the
- *   last selected part instead of the current one. func_035D30 is not
- *   described yet.
+ *   last selected part instead of the current one. func_035D30 builds
+ *   the packets of one stream.
  * Scope: SCUS_976.15, LEVEL_04.REL + 0x035700; 20 complete USA placements
  *   share this behavior
  */

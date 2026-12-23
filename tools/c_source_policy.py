@@ -7,6 +7,12 @@ umul_ppmm) is accepted only in its exact upstream form: its template and
 constraints are fixed and its operands are plain C expressions.
 The compiler gate also checks preprocessed input so macros cannot hide assembly.
 
+The reviewed EE helpers are the other exception, as in OpenRAC/rac1-decomp and
+OpenRAC/rac2-decomp: a source may call an inline function of ``ee_helpers.h``. The
+assembly stays in that one file, whose text is pinned here. No source and no other
+header may hold a copy of it; preprocessed input may hold the complete, unchanged
+header once, which is what including it gives.
+
 A C++ source (``.cc``) also defines exactly one external function, in ``extern "C"``:
 the retail linker symbol is then the name in the source, as in the C sources, and
 calls keep the address names that the gates resolve. Inline functions, templates and
@@ -15,8 +21,10 @@ class members serve that function and may not leave code of their own in the obj
 """
 from __future__ import annotations
 
+import functools
+import hashlib
 import re
-from pathlib import PurePath
+from pathlib import Path, PurePath
 from typing import NamedTuple
 
 TOKEN = re.compile(
@@ -25,6 +33,11 @@ TOKEN = re.compile(
     r'(?P<word>[A-Za-z_$][A-Za-z0-9_$]*)|(?P<other>\S)', re.S)
 ASM_NAMES = {"asm", "__asm", "__asm__"}
 SYMBOL = re.compile(r'"[A-Za-z_][A-Za-z0-9_.$]*"\Z')
+# The one header with reviewed inline assembly. Its helpers are a closed list
+# (tests/test_ee_helpers.py): a change of the file needs a new pin here and in every
+# source that includes it.
+HELPER_HEADER = "src/levels/shared/ee_helpers.h"
+HELPER_HEADER_SHA256 = "10233a136b16ce7121ad53f6839d0715e759085c8b166cb19bbd432f66530032"
 # Public runtime-library target primitives retained unchanged from their upstream
 # source, as AGENTS.md allows: (template, output constraints, input constraints).
 # GCC longlong.h's __mips__ umul_ppmm is one multu that writes LO and HI.
@@ -90,8 +103,40 @@ SYNTHETIC_PROBES = {"RAC5_WITNESS_PADDING", "RAC5_padding_sentinel"}
 _TRIGGERS = ("asm", "RAC5_")
 
 
-def policy_errors(source: str) -> list[str]:
-    """Return source-line diagnostics, ignoring comments and literal contents."""
+def helper_header_errors(source: str) -> list[str]:
+    """Diagnostics for the text of the reviewed helper header itself."""
+    text = source.replace("\r\n", "\n")
+    if hashlib.sha256(text.encode("utf-8")).hexdigest() != HELPER_HEADER_SHA256:
+        return ["the EE helper header differs from its reviewed text"]
+    return []
+
+
+@functools.lru_cache(maxsize=None)
+def _helper_tokens() -> tuple[str, ...]:
+    """Tokens that the reviewed helper header leaves after preprocessing."""
+    path = Path(__file__).resolve().parent.parent / HELPER_HEADER
+    text = path.read_text(encoding="utf-8")
+    problems = helper_header_errors(text)
+    if problems:
+        raise ValueError(f"{HELPER_HEADER}: {problems[0]}")
+    text = re.sub(r'(?m)^[ \t]*#[^\n]*', '', text)
+    return tuple(match[0] for match in TOKEN.finditer(text) if match.lastgroup != "comment")
+
+
+def _without_helper_header(tokens: list) -> list:
+    """TOKENS of preprocessed input without the first complete, unchanged helper header."""
+    header = _helper_tokens()
+    for at in range(len(tokens) - len(header) + 1):
+        if all(tokens[at + index][0] == value for index, value in enumerate(header)):
+            return tokens[:at] + tokens[at + len(header):]
+    return tokens
+
+
+def policy_errors(source: str, *, preprocessed: bool = False) -> list[str]:
+    """Return source-line diagnostics, ignoring comments and literal contents.
+
+    PREPROCESSED input may contain the reviewed helper header; a source may only include it.
+    """
     # C joins escaped newlines before tokenization, including inside identifiers.
     text = re.sub(r'\\\r?\n', '', source)
     # Fast path, checked after the join so `as\<newline>m` is still caught.
@@ -101,6 +146,8 @@ def policy_errors(source: str) -> list[str]:
     # Keep macro definitions visible; expanded input is checked again by the gate.
     text = re.sub(r'(?m)^[ \t]*#[ \t]*(?:(?:line[ \t]+)?\d+|include\b)[^\n]*', '', text)
     tokens = [m for m in TOKEN.finditer(text) if m.lastgroup != "comment"]
+    if preprocessed:
+        tokens = _without_helper_header(tokens)
     depth = 0
     start = 0
     problems = []
@@ -225,15 +272,16 @@ def cxx_entry(source: str) -> str:
     return entries[0].name
 
 
-def require_c_source(source: str, label: str) -> None:
-    problems = policy_errors(source)
+def require_c_source(source: str, label: str, *, preprocessed: bool = False) -> None:
+    problems = policy_errors(source, preprocessed=preprocessed)
     if problems:
         raise ValueError(f"{label}: " + "; ".join(problems))
 
 
-def require_source(source: str, path: str | PurePath, label: str) -> None:
+def require_source(source: str, path: str | PurePath, label: str, *,
+                   preprocessed: bool = False) -> None:
     """Check a C source, or a C++ source and its one external function."""
-    require_c_source(source, label)
+    require_c_source(source, label, preprocessed=preprocessed)
     if is_cxx(path):
         try:
             cxx_entry(source)

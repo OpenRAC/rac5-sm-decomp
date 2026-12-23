@@ -20,16 +20,14 @@
 /* USA LEVEL_03.REL:0x1A76D0, 2940 bytes, 5 placements; measured 23 December 2026.
  * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
  * -mno-check-zero-division.
- * Compiled 2940 bytes; 11 differing words by position, 14 after alignment; first difference
- * +0x1C4. No matching credit.
- * Remaining difference: three places after the call: the size is loaded third in retail and
- * first here (3 words), the transformed x is in $f6 in retail and in $f0 here (2), and the
- * converted depth is in $f7 in retail and in $f4 here (6). They have one cause: this source
- * uses x again for the screen position, so it is allocated over several blocks. With a
- * screen position of its own the depth is right, but x then gets $f0. Size, control flow,
- * stack slots, the matrix registers and the six vertices agree. The registers of the 16
- * matrix values follow from the number of instructions in the loops.
- * Reopen with a form that keeps x in one block with three more instructions in its life.
+ * Compiled 2940 bytes; 2 differing words by position, 2 after alignment; first difference
+ * +0x1CC. No matching credit.
+ * Remaining difference: the loads of position.y and position.x stand in each other's place.
+ * Retail loads x last; in this place x lives so short here that it gets $f0 instead of $f2.
+ * The four loads in the do { } while (0) group stay together in both scheduling passes;
+ * with a group of the three position loads alone 5 words differ. The screen position has a
+ * variable of its own, which settles the depth.
+ * Reopen with a form that loads position.x last and still gives it $f2.
  */
 /* LEVEL_03:0x1A76D0 -- writes a turned square sprite for every element of a list that is on the screen, as a strip of six vertices. */
 typedef struct {
@@ -163,13 +161,17 @@ int func_1A76D0(Vertex *out, int capacity, Block *list, Setup *setup)
         sprite = first;
         do {
             unsigned int color = func_11F1C0(sprite->color0, sprite->color1, sprite->blend);
-            float cosine = sprite->cosine;
-            float sine = sprite->sine;
-            float radius = sprite->size;
-            float x = sprite->position.x;
-            float y = sprite->position.y;
-            float z = sprite->position.z;
+            float cosine, sine, radius, x, y, z;
             int x0, y0, x1, y1, x2, y2, x3, y3, depth;
+
+            radius = sprite->size;
+            do {
+                x = sprite->position.x;
+                cosine = sprite->cosine;
+                sine = sprite->sine;
+                z = sprite->position.z;
+            } while (0);
+            y = sprite->position.y;
 
             do {
                 float px = x * m00 + y * m10 + z * m20 + m30;
@@ -182,7 +184,7 @@ int func_1A76D0(Vertex *out, int capacity, Block *list, Setup *setup)
                 float up_x, up_y;
                 float edge_x, edge_y;
                 float size;
-                float sy, sz;
+                float sx, sy, sz;
                 float cx, cy;
 
                 if (w < radius)
@@ -191,7 +193,7 @@ int func_1A76D0(Vertex *out, int capacity, Block *list, Setup *setup)
                     goto test;
                 }
                 inverse = 1.0f / w;
-                x = px * inverse;
+                sx = px * inverse;
                 sy = py * inverse;
                 sz = pz * inverse;
                 size = radius * inverse;
@@ -201,9 +203,9 @@ int func_1A76D0(Vertex *out, int capacity, Block *list, Setup *setup)
                 up_x = sine * size_x;
                 right_y = sine * size_y;
                 up_y = cosine * size_y;
-                cx = center_x + x;
+                cx = center_x + sx;
                 cy = center_y + sy;
-                edge_x = Abs(x) - Abs(right_x) - Abs(up_x);
+                edge_x = Abs(sx) - Abs(right_x) - Abs(up_x);
                 edge_y = Abs(sy) - Abs(right_y) - Abs(up_y);
                 x0 = cx - right_x - up_x;
                 y0 = cy - right_y + up_y;

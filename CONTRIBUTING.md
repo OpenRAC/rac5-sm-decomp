@@ -8,9 +8,9 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    rebuilt from public sources by `bash tools/compiler/build_gnu_ee.sh`
    ([getting the tools](docs/contributing/toolchain.md),
    [docs/build/building.md](docs/build/building.md)). The pinned USA input and the SNR2 and
-   boot metadata are verified: **1,644** narrowly accepted boot placements
-   (449,956 bytes), one 476-byte frontend function, two shared level
-   functions and, counted separately, 107,552 accepted level-body placements.
+   boot metadata are verified: **1,657** narrowly accepted boot placements
+   (457,308 bytes), one 476-byte frontend function, two shared level
+   functions and, counted separately, 107,734 accepted level-body placements.
    The level compiler profiles, the complete function catalogue and
    the game-wide progress build remain open.
 2. **Choose a scope.** Check the open issues and pull requests, and keep one
@@ -61,10 +61,16 @@ progress from symbol names.
 - **Plain C.** No inline or global assembly, no fixed registers, no raw
   instruction words and no patched compiler output to force a match. Hybrid
   experiments stay private, and their original instructions remain in the
-  assembly baseline with no C credit. A declaration may use an assembler-name
+  assembly baseline with no C credit. The one exception comes from
+  OpenRAC/rac1-decomp and OpenRAC/rac2-decomp: a function may call a reviewed
+  helper of [`ee_helpers.h`](src/levels/shared/ee_helpers.h), `CpuSync()` (also
+  in RAC1 and RAC2) or `qpack()` (added here), as
+  [working rule 6](AGENTS.md#seven-working-rules) describes. Include the header with
+  its pin, `#include "ee_helpers.h" /* sha256: ... */`, and leave the assembly in it. A
+  declaration may use an assembler-name
   label for a retail ELF symbol (including C++ names); this names a symbol and
-  does not emit instructions. The repository and boot compiler gates enforce
-  this distinction, including a check of the preprocessed boot input.
+  does not emit instructions. The repository check and the boot and level gates
+  enforce this distinction, including a check of the preprocessed input.
 - **C++ where it is natural.** A `.cc` source selects the pinned C++ compiler
   (`prodg2953cxx`), follows the rules above and defines one external function in
   `extern "C"`. Inline functions, templates and class members may serve it, but the

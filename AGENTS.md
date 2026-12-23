@@ -23,7 +23,8 @@ compiler settings or level-format assumptions.
   difference and a reason to retry. A private scratch copy is not the shared
   record. Do not count a retained attempt as a match.
 - C/C++ evidence must come from compiler-generated instructions: no inline or
-  global assembly, fixed-register bindings, raw instruction words, artificial
+  global assembly outside the reviewed EE helpers (working rule 6), no
+  fixed-register bindings, raw instruction words, artificial
   assembly barriers, or edits to compiler output. This also applies to provisional
   witnesses and public `nonmatching/` attempts. Preserve hybrid experiments privately;
   leave their retail intervals in the assembly baseline without C credit. Real
@@ -81,6 +82,26 @@ compiler settings or level-format assumptions.
    work. Do not add purposeless C tricks to steer code generation. Bug fixes and
    PC platform adaptations belong in explicitly separate work and earn no PS2
    matching credit. This does not relax the strict no-instruction-assembly rule.
+   That rule has one reviewed exception, which the project owner took from
+   OpenRAC/rac1-decomp and OpenRAC/rac2-decomp on 23 December 2026: a function
+   may call a shared helper of
+   [`ee_helpers.h`](src/levels/shared/ee_helpers.h) where retail has the
+   operation and no C form gives it. The list is closed:
+   - `CpuSync()` is the `sync` instruction. RAC1 and RAC2 have it under the same
+     name in `include/common.h`.
+   - `qpack()` packs a 128-bit DMA tag. RAC1 and RAC2 do **not** have it. It is an
+     addition of the same kind as their quadword helpers, made because retail
+     holds this block at 253 places and no C form gives it. The project owner
+     accepted this addition on 23 December 2026, knowing that difference.
+
+   Their other helpers (`qcopy`, `qcopy_nc`, `qzero`, `CpuEnableInt` and the
+   like) are not included, because no body here needs one so far. A new or
+   changed helper needs a maintainer's decision, retail evidence in the header,
+   operands that leave to the compiler every register that varies in retail, a new pin
+   in `tools/c_source_policy.py`, and a new measurement of every body that calls
+   it. Never write assembly in a function, copy a helper into another file, pin
+   a register or add an empty barrier. A helper is not a match: the
+   compiled bytes are checked at every linked place.
 7. **Public hygiene.** Keep scratch directories, probes, generated lists and raw
    reports private. Preserve the best useful, publishable C/C++ attempt for
    each parked function in `nonmatching/`; keep distinct useful alternatives

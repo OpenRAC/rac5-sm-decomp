@@ -16,8 +16,8 @@
  *   func_10F7A0 and func_10F6F0 are allocators that receive the source name
  *   D_0020DCA0 and a line number. The neighbours belong to
  *   CORE/Lightweight/LW_Model. The count and copy loops test the group of the
- *   last selected part instead of the current one. func_0346E8 is not
- *   described yet.
+ *   last selected part instead of the current one. func_0346E8 builds
+ *   the packets of one stream.
  * Scope: SCUS_976.15, LEVEL_01.REL + 0x0340B8; 20 complete USA placements
  *   share this behavior
  */

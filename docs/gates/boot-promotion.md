@@ -9,7 +9,8 @@ placements.
 
 Run the [complete boot gate](boot-trial-gate.md) with the pinned lawful input and
 private tools. It recompiles every C source, rejects instruction assembly even
-after preprocessing, verifies each pinned object, and requires the entire boot
+after preprocessing (except the [reviewed EE helpers](boot-match-scope.md)),
+verifies each pinned object, and requires the entire boot
 ELF to match. A successful private receipt now includes
 `promotion_input_sha256`, a fingerprint of the source files, replacement owners,
 compiler profile and generated body catalogue. A changed input makes the old
