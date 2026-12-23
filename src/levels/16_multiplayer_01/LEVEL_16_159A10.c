@@ -81,14 +81,14 @@ extern char *func_115350(int index);
 extern void func_115560(int value);
 extern void func_164190(Object *object, Vec3 *base, Vec2 *size, int kind, int mask);
 
-#define SHOW_HINT(index, previous, id) do { func_0A7F48((index), (int)(previous), (id)); } while (0)
+#define SHOW_HINT(index, previous, id) do { func_0A7F48((index), (int)(previous), (id)); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 68 of 162 words differ */
 
 #define SHOW_TEAM(index, id, team) \
-    do { \
+    { \
         char *format = func_10F330(id); \
         sprintf(D_002E5278, format, func_115350(team)); \
         func_0A7FD0((index), D_002E5278, 0, 0x5A); \
-    } while (0)
+    }
 
 void func_159A10(StepList *list, int team, Object *marker)
 {

@@ -146,7 +146,7 @@ void func_117600(Entry *entries, int index, int line_count, int context)
     /* The wanted count is tested after the conversion and nobody reads the outcome: the retail code still stores
      * that count on the stack before the conversion and never loads it again. The exact original test is not known. */
     if (result == 0 && needed > 1)
-        result = 0;
+        result = 0; /* FAKEMATCH: the branch changes nothing; it only accounts for the wanted count that retail stores and never loads; without it 45 of 319 words differ */
     if (result)
         entry->found = 1;
 }

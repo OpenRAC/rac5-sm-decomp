@@ -96,7 +96,7 @@ static inline void Free(Particle *particle)
 {
     if (particle != 0) {
         if (particle == D_001C7018.particle) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 D_001C7018.particle = 0;
             } while (0);
         } else {

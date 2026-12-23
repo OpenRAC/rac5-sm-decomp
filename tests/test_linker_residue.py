@@ -50,6 +50,33 @@ class ResidueRuleTests(unittest.TestCase):
         self.assertEqual(measure(code([*FUNCTION, FREE, STORE, 0, 0, *FUNCTION])), [])
         self.assertEqual(measure(code([*FUNCTION, 0, STORE, 0, 0, *FUNCTION])), [])
 
+    def test_the_end_of_a_function_without_its_beginning_is_residue(self) -> None:
+        def found(end: list[int], before: list[int] = FUNCTION, **known) -> list[Residue]:
+            return measure(code([*before, *end, *FUNCTION], **known))
+        divide = [0x46010003, JR_RA, 0x46060000, 0]        # div.s f0, f0, f1; jr ra; add.s f0, f0, f6
+        move = [0x46000806, JR_RA, 0, 0]                   # mov.s f0, f1; jr ra; nop
+        for end in (divide, move):
+            self.assertEqual(found(end), [Residue(0x10C, 0x120, 2)])
+        # Behind the alignment word of the function before it, and beside an ordinary pair.
+        self.assertEqual(found(move, [FREE, FREE, JR_RA, FREE]), [Residue(0x110, 0x120, 2)])
+        self.assertEqual(measure(code([*FUNCTION, STORE, 0, *move, *FUNCTION],
+                                      entries={0x100, 0x128})), [Residue(0x10C, 0x128, 3)])
+        # A parameter, a saved register, another instruction, or nothing read: it may be a function.
+        for first in (0x46006006, 0x4600A006, 0x460D6300, 0x44800000, 0x00801021, 0):
+            self.assertEqual(found([first, JR_RA, 0, 0]), [], hex(first))
+        # No zero word behind it, a branch in the delay slot, another jump, not at a multiple of 8.
+        for end in ([*move[:3], FREE], [move[0], JR_RA, B_BACK, 0], [move[0], 0x00400008, 0, 0]):
+            self.assertEqual(found(end), [], end)
+        self.assertEqual(measure(code([*FUNCTION, 0, *move[:3], 0, 0, 0, 0, *FUNCTION],
+                                      entries={0x100, 0x130})), [])
+        # A reference, a relocation, or a function before it that runs or branches into it.
+        for address in (0x110, 0x114, 0x118, 0x11C):
+            self.assertEqual(found(move, references={address}), [], hex(address))
+            self.assertEqual(found(move, fixups={address}), [], hex(address))
+        self.assertEqual(found(move, [FREE, FREE, JAL, 0]), [])
+        self.assertEqual(found(move, [0x10400003, 0, JR_RA, FREE]), [])
+        self.assertEqual(measure(code([*FUNCTION, *move, *FUNCTION], entries={0x100})), [])
+
     def test_a_referenced_word_is_never_residue(self) -> None:
         for address in (0x110, 0x114, 0x118, 0x11C):
             self.assertEqual(measure(code(references={address})), [], hex(address))
@@ -127,6 +154,9 @@ class CommittedTableTests(unittest.TestCase):
         self.assertGreaterEqual(sum(item.words for items in levels.values() for item in items), 15521)
         self.assertEqual(levels["LEVEL_15.REL"], levels["LEVEL_21.REL"])
         self.assertGreaterEqual(sum(item.words for item in boot), 513)
+        # The ends of two functions of the RAD library, behind radsin and radfsqrt.
+        ends = linker_residue.boot_leftovers()
+        self.assertEqual((ends[0x01EB0B10], ends[0x01EB0C98]), (0x01EB0B00, 0x01EB0C84))
         self.assertGreaterEqual(linker_residue.boot_residue_bytes(), 3752)
 
     def test_accepted_c_and_symbols_are_not_residue(self) -> None:

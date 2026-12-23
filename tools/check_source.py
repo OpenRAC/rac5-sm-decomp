@@ -32,6 +32,7 @@ CHECKS = (
     ("tools/check_doc_links.py",),
     ("tools/check_text_encoding.py",),
     ("tools/check_repository.py",),
+    ("tools/fakematch.py", "--check"),
     ("tools/gen_progress_report.py", "--check"),
 )
 

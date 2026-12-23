@@ -192,7 +192,7 @@ static __inline__ float Normalize(Vec3 *v)
 }
 
 #define DESTROY(drop) \
-    do { \
+    { \
         if (drop) { \
             if ((drop) == D_001A43C8.record) \
                 D_001A43C8.record = 0; \
@@ -200,7 +200,7 @@ static __inline__ float Normalize(Vec3 *v)
                 func_0883B0(drop); \
         } \
         (drop) = 0; \
-    } while (0)
+    }
 
 static __inline__ int RandomBelow(int count)
 {

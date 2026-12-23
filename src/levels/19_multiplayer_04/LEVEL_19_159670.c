@@ -93,11 +93,11 @@ void func_159670(Object *object)
         state->leader_08 = leader;
         for (player = 0; player < 2; player++) {
             if (state->leader_08 != 0) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 6 of 116 words differ */
                     func_0A7820(player, D_001D5EC0, 0x66F);
                 } while (0);
             } else {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 4 of 116 words differ */
                     func_0A7820(player, D_001D5ED0, 0x66E);
                 } while (0);
             }

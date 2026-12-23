@@ -214,7 +214,7 @@ void func_1C2858(Camera *camera, int argument)
             Subtract(&point, (const Vec3 *)eye, &D_003E8628[i]);
             SetLength(&point, 0.25f);
             Add(&point, &point, &D_003E8628[i]);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 float x = Row(point.x, point.y, point.z, 1.0f, m00, m10, m20, m30);
                 float y = Row(point.x, point.y, point.z, 1.0f, m01, m11, m21, m31);
                 float z = Row(point.x, point.y, point.z, 1.0f, m02, m12, m22, m32);
@@ -240,7 +240,7 @@ void func_1C2858(Camera *camera, int argument)
                 if (over_x > clipX || over_y > clipY)
                     goto next;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                 vertex->u = 0.0f;
                 vertex->v = 0.0f;
                 SetPosition(vertex, (float)left, (float)top, (float)depth);
@@ -248,7 +248,7 @@ void func_1C2858(Camera *camera, int argument)
                 vertex->g = (float)((MARKER_COLOR & 0xFF00) >> 8) * 0.5f;
                 vertex->b = (float)((MARKER_COLOR & 0xFF0000) >> 16) * 0.5f;
                 vertex->a = (float)((MARKER_COLOR & 0xFF000000) >> 24) * 0.5f;
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 28 of 420 words differ */
                     Vertex *second = vertex + 1;
 
                     second->u = texture & 0xFFFF;

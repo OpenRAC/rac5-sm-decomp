@@ -55,7 +55,7 @@ static __inline__ float Sin(float angle, float c)
 
 static __inline__ void SetVertex(Vertex *p, int u, int v, float x, float y, float z)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 20 bytes longer */
         p->u = (float)u * 3.0517578e-05f;
         p->v = (float)v * 3.0517578e-05f;
         p->q = 1.0f;

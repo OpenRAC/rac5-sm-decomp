@@ -127,7 +127,7 @@ void func_156B30(Obj *o, Obj *t)
         func_03B210(own, &d);
     } else {
         if (!r && own->mode == 0x1F) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 15 of 137 words differ */
                 Copy3(&fx->dir, (V3 *)(own->anchor + 0x20));
             } while (0);
         } else {

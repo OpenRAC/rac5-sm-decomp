@@ -298,7 +298,7 @@ float func_161B90(Object *object, Matrix *muzzle, int far)
     for (corner = 2; corner < 8; corner += 2)
         func_10C408(&low, &high, &data->points[corner], 0.75f);
     found = Count(&low, &high, 0x129, 0x101);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 10 of 575 words differ */
         entry = D_001FCC48;
     } while (0);
     end = entry + found;

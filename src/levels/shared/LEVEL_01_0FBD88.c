@@ -212,7 +212,7 @@ int func_0FBD88(Vertex *vertices, int capacity, Batch *head, const Context *cont
             cosine = inverse_length * (axis_x * right_x + axis_y * right_y + axis_z * right_z);
             sine = inverse_length * (axis_x * up_x + axis_y * up_y + axis_z * up_z);
             half_height = length * inverse_distance * settings->length;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                 float x = px * m00 + py * m10 + pz * m20 + m30;
                 float y = px * m01 + py * m11 + pz * m21 + m31;
                 float z = px * m02 + py * m12 + pz * m22 + m32;
@@ -261,7 +261,7 @@ int func_0FBD88(Vertex *vertices, int capacity, Batch *head, const Context *cont
                     goto next;
                 color = particle->color;
             } while (0);
-            do {
+            {
                 Vertex *p = vertex;
 
                 p->s = 0.0f;
@@ -269,8 +269,8 @@ int func_0FBD88(Vertex *vertices, int capacity, Batch *head, const Context *cont
                 p->q = 1.0f;
                 CLEAR_COLOR()
                 SET_POSITION(x0, y0, depth)
-            } while (0);
-            do {
+            }
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 43 of 862 words differ */
                 Vertex *p = vertex + 1;
 
                 p->s = 0.0f;
@@ -279,28 +279,28 @@ int func_0FBD88(Vertex *vertices, int capacity, Batch *head, const Context *cont
                 SET_COLOR(color)
                 SET_POSITION(x0, y0, depth)
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                 p = vertex + 2;
                 SET_TEXTURE(height)
                 p->q = 1.0f;
                 SET_COLOR(color)
                 SET_POSITION(x1, y1, depth)
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 67 of 862 words differ */
                 p = vertex + 3;
                 SET_TEXTURE(width)
                 p->q = 1.0f;
                 SET_COLOR(color)
                 SET_POSITION(x2, y2, depth)
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 145 of 862 words differ */
                 p = vertex + 4;
                 SET_TEXTURE(both)
                 p->q = 1.0f;
                 SET_COLOR(color)
                 SET_POSITION(x3, y3, depth)
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 89 of 862 words differ */
                 p = vertex + 5;
                 SET_TEXTURE(both)
                 p->q = 1.0f;

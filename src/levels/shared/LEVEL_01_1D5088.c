@@ -183,7 +183,7 @@ int func_1D5088(Vertex *start, int max, Emitter *head, RenderParams *params)
                 color = (p->color & 0xFFFFFF) | alpha << 24;
             }
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes longer */
                 float tx = p->pos.x * m00 + p->pos.y * m10 + p->pos.z * m20 + m30;
                 float ty = p->pos.x * m01 + p->pos.y * m11 + p->pos.z * m21 + m31;
                 float tz = p->pos.x * m02 + p->pos.y * m12 + p->pos.z * m22 + m32;
@@ -229,7 +229,7 @@ int func_1D5088(Vertex *start, int max, Emitter *head, RenderParams *params)
                 }
             } while (0);
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 37 of 795 words differ */
                 Vertex *vertex;
 
                 SET_VERTEX(&out[0], 0, 0, x0, y0, depth);

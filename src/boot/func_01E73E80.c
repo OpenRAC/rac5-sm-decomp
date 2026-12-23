@@ -211,7 +211,7 @@ int func_01E73E80(Vertex *vertices, int capacity, Batch *list, const Context *co
                     Vertex *corner;
 
                     /* projects the streak and leaves when it is in front of the near plane or outside the screen */
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                         float px = x * m00 + y * m10 + z * m20 + m30;
                         float py = x * m01 + y * m11 + z * m21 + m31;
                         float pz = x * m02 + y * m12 + z * m22 + m32;
@@ -265,7 +265,7 @@ int func_01E73E80(Vertex *vertices, int capacity, Batch *list, const Context *co
                         }
                     } while (0);
                     color = particle->color | ((int)(settings->opacity * Min(fade, 1.0f)) << 24);
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 137 of 940 words differ */
                         WRITE_VERTEX(corner, out, 0, 0, left_x, left_y, depth);
                         WRITE_VERTEX(start, out + 1, 0, color, left_x, left_y, depth);
                         WRITE_VERTEX(corner, out + 2, height, color, top_x, top_y, depth);

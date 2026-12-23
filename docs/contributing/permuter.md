@@ -22,7 +22,10 @@ is a hypothesis, not a guarantee of semantic preservation: floating-point
 conditions, NaNs, signed arithmetic, aliases and side effects still need review.
 Use `--no-asm-passes`; generic empty-assembly constraints are not source evidence.
 This does not change the existing exceptions for exactly reviewed public
-runtime primitives.
+runtime primitives. The adapter refuses assembly in every candidate, also where an
+accepted source has a marked site: a barrier or a pin is the third step of
+[working rule 6](../../AGENTS.md#seven-working-rules), written by hand after the C forms
+have failed, never a search result.
 
 ### Check applicability before searching
 

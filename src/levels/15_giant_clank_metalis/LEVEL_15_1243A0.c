@@ -121,12 +121,12 @@ static __inline__ void SetLastCorner(Vertex *v, unsigned int s, unsigned int t, 
 }
 
 #define ADD_FIRST_CORNER(vertex, x, y, z) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 13 of 296 words differ */ \
         SetFirstCorner(vertex, 0.0f, 0.0f, x, y, z); \
     } while (0)
 
 #define ADD_LAST_CORNER(vertex, s, t, x, y) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 17 of 296 words differ */ \
         Vertex *corner = (vertex) + 1; \
         SetLastCorner(corner, s, t, x, y, corner[-1].z); \
     } while (0)
@@ -200,7 +200,7 @@ int func_1243A0(Vertex *vertices, int room, Group *list, const DrawInfo *info)
             for (;;) {
                 int left, top, right, bottom, depth;
 
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                     float clip_x = x * m00 + y * m10 + z * m20 + m30;
                     float clip_y = x * m01 + y * m11 + z * m21 + m31;
                     float clip_z = x * m02 + y * m12 + z * m22 + m32;

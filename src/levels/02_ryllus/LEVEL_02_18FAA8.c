@@ -158,7 +158,7 @@ static __inline__ void EndVertices(int count, int total, unsigned int state, int
 #define ALPHA(color) ((float)(((color) & 0xFF000000) >> 24) * 0.5f)
 
 #define SET_VERTEX(vertex, tu, tv, color, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 21 of 560 words differ */ \
         Vertex *second = (vertex); \
  \
         second->u = (tu); \
@@ -175,7 +175,7 @@ static __inline__ void EndVertices(int count, int total, unsigned int state, int
     } while (0)
 
 #define SET_SPRITE(vertex, u0, v0, u1, v1, color, left, top, right, bottom, depth) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 43 of 560 words differ */ \
         Vertex *first = (vertex); \
  \
         first->u = (u0); \
@@ -264,7 +264,7 @@ void func_18FAA8(Camera *camera)
             pos.x += point->x;
             pos.y += point->y;
             pos.z += point->z;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 x = Row(pos.x, pos.y, pos.z, m00, m10, m20, m30);
                 y = Row(pos.x, pos.y, pos.z, m01, m11, m21, m31);
                 z = Row(pos.x, pos.y, pos.z, m02, m12, m22, m32);

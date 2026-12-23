@@ -10,7 +10,7 @@
 <h3 align="center">Ratchet &amp; Clank: Size Matters decompilation project</h3>
 
 <p align="center">
-  <a href="https://bytematch.dev/OpenRAC/rac5-sm-decomp"><img src="https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&label=Code&measure=matched_code_percent" alt="Code matched"></a>
+  <a href="https://bytematch.dev/OpenRAC/rac5-sm-decomp"><img src="https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&label=Code%20with%20273%20FAKEMATCH%20functions&measure=matched_code_percent" alt="Code matched, 273 functions of it with a FAKEMATCH mark"></a>
   <a href="https://ci.openrac.dev/repos/8"><img src="https://ci.openrac.dev/api/v1/badges/8/status.svg?branch=master" alt="CI"></a>
   <a href="https://openrac.dev/"><img src="https://img.shields.io/badge/website-openrac.dev-e8a317" alt="openrac.dev"></a>
   <a href="https://discord.gg/Sfd2B54PDG"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
@@ -36,13 +36,16 @@
 Progress is tracked on [ByteMatch](https://bytematch.dev/OpenRAC/rac5-sm-decomp), one badge per version below. It is
 a scoped estimate, not a game-wide percentage: `python3 tools/progress_status.py --check` prints what each count
 covers, and [progress/README.md](progress/README.md) explains them. The percentage is finished code: exact C and, as in
-RAC1, RAC2 and RAC3, original assembly, which is not C. Both give the exact C alone, in bytes and functions.
+RAC1, RAC2 and RAC3, original assembly, which is not C. Both give the exact C alone, in bytes and functions; of these,
+**273 functions** have a [`FAKEMATCH` mark](AGENTS.md#seven-working-rules) (2,595 sites): they match retail byte for
+byte, but their code holds something that the authors probably did not write. As in RAC1, RAC2 and RAC3 they count as
+matched, and [`config/fakematch.tsv`](config/fakematch.tsv) lists every site with its reason.
 
 ## Supported versions
 
 | Release | Region | Boot executable | Code | Notes |
 | --- | --- | --- | --- | --- |
-| v1.00 | NTSC-U | `SCUS_976.15` | [![Code](https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&label=Code&measure=matched_code_percent)](https://bytematch.dev/OpenRAC/rac5-sm-decomp) | Primary version |
+| v1.00 | NTSC-U | `SCUS_976.15` | [![Code](https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&label=Code%20with%20273%20FAKEMATCH%20functions&measure=matched_code_percent)](https://bytematch.dev/OpenRAC/rac5-sm-decomp) | Primary version |
 | v1.00 | PAL | `SCES_550.19` | [![Code](https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&label=Code&measure=matched_code_percent&version=SCES_550.19)](https://bytematch.dev/OpenRAC/rac5-sm-decomp/SCES_550.19) | Tracked, compared with USA by `tools/version_check.py` |
 
 Expected SHA-1 of the primary disc image (1,744,764,928 bytes):

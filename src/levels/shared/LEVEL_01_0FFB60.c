@@ -103,7 +103,7 @@ extern float fabsf(float x);
     {                                                            \
         Vertex *v = (vertex);                                    \
                                                                  \
-        do {                                                     \
+        do { /* FAKEMATCH: the do { } while (0) group inside this macro only steers the compiler; without it 61 of 1162 words differ */ \
             SET_TEXTURE(v, uv);                                  \
             v->q = 1.0f;                                         \
         } while (0);                                             \
@@ -197,7 +197,7 @@ int func_0FFB60(Vertex *vertices, int capacity, Block *group, Context *context)
             particle->position.x = px;
             particle->position.y = py;
             particle->position.z = pz;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 174 of 1162 words differ */
                 x = px * m00 + py * m10 + pz * m20 + m30;
                 y = px * m01 + py * m11 + pz * m21 + m31;
                 z = px * m02 + py * m12 + pz * m22 + m32;
@@ -225,22 +225,22 @@ int func_0FFB60(Vertex *vertices, int capacity, Block *group, Context *context)
             uv0 = particle->uv0;
             uv1 = particle->uv1;
             if (particle->flip == 0) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 62 of 1162 words differ */
                     SET_FIRST_VERTEX(out, uv0, color, (float)x0, (float)y0, (float)depth);
                     SET_LAST_VERTEX(out + 1, uv1, color, (float)x1, (float)y1, (float)depth);
                 } while (0);
             } else if (particle->flip == 1) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 62 of 1162 words differ */
                     SET_FIRST_VERTEX(out, uv0, color, (float)x0, (float)y1, (float)depth);
                     SET_LAST_VERTEX(out + 1, uv1, color, (float)x1, (float)y0, (float)depth);
                 } while (0);
             } else if (particle->flip == 2) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 62 of 1162 words differ */
                     SET_FIRST_VERTEX(out, uv0, color, (float)x1, (float)y1, (float)depth);
                     SET_LAST_VERTEX(out + 1, uv1, color, (float)x0, (float)y0, (float)depth);
                 } while (0);
             } else {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 62 of 1162 words differ */
                     SET_FIRST_VERTEX(out, uv0, color, (float)x1, (float)y0, (float)depth);
                     SET_LAST_VERTEX(out + 1, uv1, color, (float)x0, (float)y1, (float)depth);
                 } while (0);

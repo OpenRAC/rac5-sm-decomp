@@ -214,7 +214,7 @@ Vertex *func_105C18(Vertex *out, Pose *pose, Header *header, int count, Vec3 *or
         int x0, y0, x1, y1, x2, y2, x3, y3, raw, depth;
         unsigned int uv0, uv1, uv2, uv3, color;
 
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes longer */
             x = cx * xx + cy * yx + cz * zx + tx;
             y = cx * xy + cy * yy + cz * zy + ty;
             z = cx * xz + cy * yz + cz * zz + tz;
@@ -259,23 +259,23 @@ Vertex *func_105C18(Vertex *out, Pose *pose, Header *header, int count, Vec3 *or
         depth = Min(raw + bias, 0xFFFFFF);
         if (depth < 0)
             depth = 0;
-        do {
-            do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 211 of 774 words differ */
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 30 of 774 words differ */
                 SetClearVertex(out, uv0, x0, y0, depth);
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 86 of 774 words differ */
                 SetVertex(out + 1, uv0, color, x0, y0, depth);
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 41 of 774 words differ */
                 SetVertex(out + 2, uv1, color, x1, y1, depth);
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 68 of 774 words differ */
                 SetVertex(out + 3, uv2, color, x2, y2, depth);
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 69 of 774 words differ */
                 SetVertex(out + 4, uv3, color, x3, y3, depth);
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 65 of 774 words differ */
                 SetClearVertex(out + 5, uv3, x3, y3, depth);
             } while (0);
         } while (0);

@@ -227,7 +227,7 @@ void func_156550(List *list)
                         int x0, y0, x1, y1, depth;
                         Vertex *v;
 
-                        do {
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                             float x = px * m00 + py * m10 + pz * m20 + m30;
                             float y = px * m01 + py * m11 + pz * m21 + m31;
                             float z = px * m02 + py * m12 + pz * m22 + m32;
@@ -256,7 +256,7 @@ void func_156550(List *list)
                             if (over_x > clip_x || over_y > clip_y)
                                 goto next;
                         } while (0);
-                        do {
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 24 of 580 words differ */
                             out[0].s = 0.0f;
                             out[0].t = 0.0f;
                             out[0].w = 1.0f;
@@ -266,12 +266,12 @@ void func_156550(List *list)
                             SetColor(&out[0], color);
                         } while (0);
                         v = &out[1];
-                        do {
-                            do {
-                                v->s = corner & 0xFFFF;
-                                v->t = (corner >> 16) & 0xFFFF;
-                                v->q = 1.0f;
-                            } while (0);
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 39 of 580 words differ */
+
+                            v->s = corner & 0xFFFF;
+                            v->t = (corner >> 16) & 0xFFFF;
+                            v->q = 1.0f;
+
                             SetColor(v, color);
                             v->x = x1;
                             v->y = y1;

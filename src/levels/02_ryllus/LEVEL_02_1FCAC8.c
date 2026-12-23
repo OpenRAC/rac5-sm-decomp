@@ -144,7 +144,7 @@ int func_1FCAC8(Vertex *out, int capacity, Batch *head, Settings *settings)
             size = particle->size * (time * 2.5f + time * -1.5625f * time);
 
             /* Skips the sprite when it is behind the camera or completely off the screen. */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 48 bytes longer */
                 clip_x = x * m00 + y * m10 + z * m20 + m30;
                 clip_y = x * m01 + y * m11 + z * m21 + m31;
                 clip_z = x * m02 + y * m12 + z * m22 + m32;
@@ -168,31 +168,31 @@ int func_1FCAC8(Vertex *out, int capacity, Batch *head, Settings *settings)
                 if (limit_x < distance_x || limit_y < distance_y)
                     goto next;
             } while (0);
-            /* Writes the two corners of the sprite. */
-            do {
-                color = particle->color;
-                do {
-                    vertex->u = 0.0f;
-                    vertex->v = 0.0f;
-                    vertex->x = left;
-                    vertex->y = top;
-                    vertex->z = depth;
-                    vertex->w = 1.0f;
-                    SetColor(vertex, color);
-                } while (0);
-                do {
-                    Vertex *second = vertex + 1;
 
-                    second->u = texture & 0xFFFF;
-                    second->v = (texture >> 16) & 0xFFFF;
-                    second->q = 1.0f;
-                    SetColor(second, color);
-                    second->x = right;
-                    second->y = bottom;
-                    second->z = depth;
-                    second->w = 1.0f;
-                } while (0);
+            /* Writes the two corners of the sprite. */
+            color = particle->color;
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 18 of 447 words differ */
+                vertex->u = 0.0f;
+                vertex->v = 0.0f;
+                vertex->x = left;
+                vertex->y = top;
+                vertex->z = depth;
+                vertex->w = 1.0f;
+                SetColor(vertex, color);
             } while (0);
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
+                Vertex *second = vertex + 1;
+
+                second->u = texture & 0xFFFF;
+                second->v = (texture >> 16) & 0xFFFF;
+                second->q = 1.0f;
+                SetColor(second, color);
+                second->x = right;
+                second->y = bottom;
+                second->z = depth;
+                second->w = 1.0f;
+            } while (0);
+
             vertex += 2;
         next:
             particle++;

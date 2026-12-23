@@ -68,11 +68,11 @@ void func_15BF78(Obj *o, Msg *other)
         if (rec->owner == other->owner)
             func_0B4BD0(0, D_002283B0, -0x89, 0xFFFFFFFF);
     }
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
         if (rec->flags & 2) {
             if (rec->owner == other->owner && func_0699B0(rec->owner) != 0) {
                 func_03A4E8(other->owner);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                     if ((D_001FCFAC->mode ^ 2) != 0)
                         func_0B4BD0(0, D_002283C8, -0x8A, 0xFFFFFFFF);
                 } while (0);

@@ -84,8 +84,9 @@ Pass it as `--extra-cc1 prodg2953=path/to/cc1.exe`. On Linux the same Windows
 executable compatibility layer used for the SN linker can run this compiler.
 The level gate uses the pinned GNU preprocessor and assembler.
 A source may include the [reviewed EE helpers](boot-match-scope.md) with their
-pin; the gate checks the source and its preprocessed text and refuses all other
-inline assembly.
+pin. A source that `config/fakematch.tsv` lists may hold [marked
+sites](boot-match-scope.md) of assembly. The gate checks the source and its
+preprocessed text and refuses all other inline assembly.
 `prodg2953cxx` is the C++ compiler `cc1plus.exe` of the same package. It serves
 `.cc` sources only, and a `.cc` source accepts no other profile
 ([rules](../compiler/compiler-status.md#one-command-line-for-the-level-code-c-and-short-loops-22-december-2026)).

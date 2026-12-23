@@ -195,7 +195,7 @@ void func_1684E0(Object *object, float elapsed)
                 Player *player = func_112CE8(j);
 
                 if (player != 0 && player->team == definition->team) {
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 16 of 302 words differ */
                         func_0A2180(player->number - 1, D_001D6868, -98, 0xFFFFFFFF);
                     } while (0);
                 }

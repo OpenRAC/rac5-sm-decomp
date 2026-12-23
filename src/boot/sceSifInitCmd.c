@@ -59,7 +59,7 @@ extern int sceSifSetReg(int, int);
 extern int sceSifSendCmd(int, int, int, int, int, int);
 extern void func_01ED3480();
 extern void func_01ED3460();
-extern void func_01ED3B90();
+extern int func_01ED3B90(void);
 
 void sceSifInitCmd(void)
 {

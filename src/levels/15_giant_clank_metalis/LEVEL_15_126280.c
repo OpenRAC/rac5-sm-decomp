@@ -196,7 +196,7 @@ int func_126280(Vertex *vertices, int max, Group *group, View *view)
             float dir_x = p->dir_x;
             float dir_y = p->dir_y;
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 135 of 409 words differ */
                 float x = px * m00 + py * m10 + pz * m20 + m30;
                 float y = px * m01 + py * m11 + pz * m21 + m31;
                 float z = px * m02 + py * m12 + pz * m22 + m32;
@@ -235,25 +235,25 @@ int func_126280(Vertex *vertices, int max, Group *group, View *view)
                     if (!(over_x > clip_x) && !(over_y > clip_y)) {
                         Vertex *v;
 
-                        do {
-                            PutTopLeft(&out[0], x0, y0, depth);
-                        } while (0);
-                        do {
+                        /* The strip starts with the first corner twice. */
+                        PutTopLeft(&out[0], x0, y0, depth);
+
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 42 of 409 words differ */
                             PutTopLeft(&out[1], x0, y0, depth);
                         } while (0);
-                        do {
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 71 of 409 words differ */
                             PutBottomLeft(&out[2], height, x1, y1, depth);
                         } while (0);
                         v = &out[3];
-                        do {
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 46 of 409 words differ */
                             PutTopRight(v, width, x2, y2, depth);
                         } while (0);
                         v = &out[4];
-                        do {
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 16 of 409 words differ */
                             PutBottomRight(v, width, height, x3, y3, depth);
                         } while (0);
                         v = &out[5];
-                        do {
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                             PutBottomRight(v, width, height, x3, y3, depth);
                         } while (0);
                         out += 6;

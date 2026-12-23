@@ -271,7 +271,7 @@ int func_1083B0(Vertex *vertices, int max_vertices, Group *list, DrawInfo *info)
                 cosine = inverse * (vx * right_x + vy * right_y + vz * right_z);
                 sine = inverse * (vx * up_x + vy * up_y + vz * up_z);
             }
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 182 of 919 words differ */
                 x = cx * xx + cy * yx + cz * zx + tx;
                 y = cx * xy + cy * yy + cz * zy + ty;
                 z = cx * xz + cy * yz + cz * zz + tz;
@@ -314,24 +314,24 @@ int func_1083B0(Vertex *vertices, int max_vertices, Group *list, DrawInfo *info)
             tint = p->color;
             color = Pack(func_204438((float)(tint & 0xFF) * fade), func_204438((float)((tint >> 8) & 0xFF) * fade),
                          func_204438((float)((tint >> 16) & 0xFF) * fade), tint >> 24);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes shorter */
                 Vertex *v = out;
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 35 of 919 words differ */
                     SetFirstClearVertex(v, x0, y0, depth);
                 } while (0);
-                do {
-                    SetFirstVertex(v + 1, color, x0, y0, depth);
-                } while (0);
-                do {
+
+                SetFirstVertex(v + 1, color, x0, y0, depth);
+
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                     SetVertex(v + 2, uv1, color, x1, y1, depth);
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes shorter */
                     SetVertex(v + 3, uv2, color, x2, y2, depth);
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 109 of 919 words differ */
                     SetVertex(v + 4, uv3, color, x3, y3, depth);
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 29 of 919 words differ */
                     SetClearVertex(v + 5, uv3, x3, y3, depth);
                 } while (0);
             } while (0);

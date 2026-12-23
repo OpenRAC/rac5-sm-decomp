@@ -1,10 +1,10 @@
-/* Reviewed EE helpers: the one file of this repository that may hold inline assembly.
+/* Reviewed EE helpers for all sources; src/boot/ee_boot_helpers.h holds more for the boot alone.
  *
  * The rule comes from OpenRAC/rac1-decomp and OpenRAC/rac2-decomp, whose include/common.h holds such
  * helpers: a function calls a shared helper where retail has the operation and no C form gives it,
- * and it never writes assembly itself. tools/c_source_policy.py pins this text and refuses inline
- * assembly everywhere else, copies of a helper included. A helper is not a match: the bytes of each
- * function that calls it are compared with retail at every placement.
+ * and never writes that operation out. tools/c_source_policy.py pins this text and refuses copies of
+ * it; other inline assembly needs a FAKEMATCH mark at its site (working rule 6 of AGENTS.md). A
+ * helper is not a match: the bytes of each function that calls it are compared with retail.
  *
  * Include it with its pin, like the other shared headers of the level and boot sources.
  */

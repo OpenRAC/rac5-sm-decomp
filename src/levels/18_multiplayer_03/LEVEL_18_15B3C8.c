@@ -54,7 +54,7 @@ extern void func_0A6F20(int index, int text, int id);
 extern void func_11BD20(int slot, int flag, unsigned char word, float a, float b);
 
 /* Announces a line to one player. */
-#define ANNOUNCE(player, text, id) do { func_0A6F20(player, (int)text, id); } while (0)
+#define ANNOUNCE(player, text, id) do { func_0A6F20(player, (int)text, id); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter */
 
 static __inline__ const float *Clamp(const float *value, const float *low, const float *high)
 {

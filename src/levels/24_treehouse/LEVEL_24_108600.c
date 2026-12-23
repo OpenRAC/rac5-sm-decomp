@@ -129,7 +129,7 @@ int func_108600(const Vec3 *point, float *distance)
         index = CellIndex(D_001D7A28, x, y, z);
         item = D_001D7A28->lists[index];
         end = item + D_001D7A28->counts[index];
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 7 of 178 words differ */
             for (; item < end; item++) {
                 if (func_108210(&D_001D7A28->records[*item], point, &found) && found < nearest) {
                     best = *item;

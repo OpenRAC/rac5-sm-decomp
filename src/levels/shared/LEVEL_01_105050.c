@@ -95,7 +95,7 @@ static __inline__ void SetPosition(Vertex *v, float x, float y, float z)
 
 static __inline__ void SetVertex(Vertex *v, unsigned int uv, unsigned int color, float x, float y, float z)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 194 of 619 words differ */
         SetTexture(v, uv);
         SetColor(v, color);
         SetPosition(v, x, y, z);
@@ -104,7 +104,7 @@ static __inline__ void SetVertex(Vertex *v, unsigned int uv, unsigned int color,
 
 static __inline__ void SetClearVertex(Vertex *v, unsigned int uv, float x, float y, float z)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 40 of 619 words differ */
         SetTexture(v, uv);
         ClearColor(v);
         SetPosition(v, x, y, z);
@@ -175,22 +175,22 @@ Vertex *func_105050(Vertex *out, Pose *pose, Header *header, int count, Vec3 *up
         unsigned int uv2 = frame->uv_1C[2];
         unsigned int uv3 = frame->uv_1C[3];
 
-        do {
-            SetClearVertex(out, uv0, x0, y0, z0);
-        } while (0);
-        do {
+        /* The strip starts with a transparent vertex. */
+        SetClearVertex(out, uv0, x0, y0, z0);
+
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 38 of 619 words differ */
             SetVertex(out + 1, uv0, color, x0, y0, z0);
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 76 of 619 words differ */
             SetVertex(out + 2, uv1, color, x1, y1, z1);
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 35 of 619 words differ */
             SetVertex(out + 3, uv2, color, x2, y2, z2);
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 56 of 619 words differ */
             SetVertex(out + 4, uv3, color, x3, y3, z3);
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 40 of 619 words differ */
             SetClearVertex(out + 5, uv3, x3, y3, z3);
         } while (0);
         out += 6;

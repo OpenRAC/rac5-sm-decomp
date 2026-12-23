@@ -93,8 +93,8 @@ placements, while every other body remains an uncounted witness. The generated
 catalogue lists each identifiable linked body with its compiled extent, following zero
 alignment and the kind of control transfer it ends in (`jr_ra`, `jump`,
 `jr_reg`, `break`, `syscall`, or `call`). A terminal call does not prove that its
-callee cannot return. No inline assembly outside the
-[reviewed EE helpers](../gates/boot-match-scope.md), no fixed-register bindings and no raw
+callee cannot return. No inline assembly or fixed-register bindings outside the
+[reviewed EE helpers and the marked sites](../gates/boot-match-scope.md) and no raw
 instruction words are permitted, including system-call wrappers. Such routines stay in the
 assembly baseline without C credit; C can still call them normally.
 

@@ -90,7 +90,7 @@ void func_099F88(const Vec3 *position, const Vec3 *normal, unsigned int state, u
 
 /* The first and the last corner are repeated without colour, to join the strip to its neighbours. */
 #define SET_QUAD(vertices, u0, v0, u1, v1, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 108 of 522 words differ */ \
         SET_VERTEX(vertices, u0, v0, 0, ax, ay, az); \
         SET_VERTEX((vertices) + 1, u0, v0, color, ax, ay, az); \
         SET_VERTEX((vertices) + 2, u0, v1, color, bx, by, bz); \

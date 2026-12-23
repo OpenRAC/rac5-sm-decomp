@@ -161,7 +161,7 @@ int func_0173C8(void)
 {
     int loaded = 1;
     int level;
-    char *name = D_001D1A28; /* default; both arms below set it again, but the game loads the high half of this address before the first call */
+    char *name = D_001D1A28; /* FAKEMATCH: the first value is never read; it only accounts for half of its address, which retail forms before the first call; without it the code is 8 bytes longer */ /* default; both arms below set it again, but the game loads the high half of this address before the first call */
 
     func_10E718((int)D_001E0428.current + 0x14FC0);
     func_1102E0((int)D_001E0428.current + 0x150BC);

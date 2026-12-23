@@ -7,6 +7,7 @@ import subprocess
 from functools import partial
 from pathlib import Path
 
+import fakematch
 from c_source_policy import HELPER_HEADERS, helper_header_errors, policy_errors
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,13 +80,15 @@ def check() -> list[str]:
                 text = (head.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
                         if head else path.read_text(encoding="utf-8"))
                 errors = (partial(helper_header_errors, name=name) if name in HELPER_HEADERS
-                          else policy_errors)
+                          else partial(policy_errors, path=name))
                 problems.extend(f"{name}: {reason}" for reason in errors(text))
     return problems
 
 
 if __name__ == "__main__":
-    found = check()
+    # The marks of code that only steers the compiler, and the table that lists them.
+    found = check() + fakematch.check()
     if found:
         raise SystemExit("repository check failed:\n" + "\n".join(found))
     print("repository check: no game data, build output or toolchain in Git index")
+    print("repository check: " + fakematch.describe(fakematch.read_table()))

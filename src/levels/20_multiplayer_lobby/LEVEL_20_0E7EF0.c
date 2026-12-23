@@ -41,7 +41,7 @@ extern int func_0E8AE0(int index);
 extern void *func_0E8EC8(void *player);
 
 #define ANNOUNCE(view, sound, id) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter */ \
         func_092498(view, (int)(sound), id); \
     } while (0)
 

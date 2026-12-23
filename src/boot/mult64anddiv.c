@@ -17,7 +17,7 @@
  * a power of two shifts it, a product of 32 bits is divided at once, and any
  * other division works on two 16-bit digits.
  */
-#include "ee_boot_helpers.h" /* sha256: 72629ebad8d04a1297e7c2af7cbab6970a7ea6dc8f9ade063fcb9d63e73dc4d1 */
+#include "ee_boot_helpers.h" /* sha256: 16646d3d8780706364254a98391a77efafa2fed44cd82058c9adeacf2358239f */
 
 /* Settles one 16-bit digit of the quotient, which can be up to two too large, and its remainder. */
 #define CorrectDigit(quotient, rest, part, divisor) \

@@ -99,7 +99,7 @@ float func_01DD88(const float *start, const float *direction, Mesh *mesh, const 
     p = mesh->polygons;
     vertices = mesh->vertices;
     last = p + mesh->count;
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 12 of 198 words differ */
         for (; p != last; p++) {
             if (p->mask & mask)
                 continue;

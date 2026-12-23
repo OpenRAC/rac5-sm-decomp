@@ -169,7 +169,7 @@ int func_1A5150(Vertex *vertices, int capacity, Batch *list, const Context *cont
             Vertex *corner;
 
             /* projects the sprite and leaves when it is in front of the near plane or outside the screen */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 32 bytes longer */
                 float x = particle->position.x;
                 float y = particle->position.y;
                 float z = particle->position.z;
@@ -235,7 +235,7 @@ int func_1A5150(Vertex *vertices, int capacity, Batch *list, const Context *cont
                 }
             } while (0);
             /* a strip of two triangles between two invisible corners */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 52 of 800 words differ */
                 WRITE_CORNER(start, out, 0, 0, x0, y0, depth);
                 WRITE_CORNER(first_corner, out + 1, 0, color, x0, y0, depth);
                 WRITE_CORNER(corner, out + 2, bottom_texture, color, x1, y1, depth);

@@ -30,7 +30,7 @@ int iAllocTimerCounter(void) {
     u = (int)n << 4;
     v = *(volatile int *)&n->next;
     t = i + 1;
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 2 of 28 words differ */
         *(volatile int *)&n->x28 = 0;
         D_01EFFF90.x10 = t;
         n->xC = 0;
@@ -42,3 +42,22 @@ int iAllocTimerCounter(void) {
         return u | *(volatile int *)&n->x8;
     } while (0);
 }
+
+/* RAC5 role
+ * Symbol: iAllocTimerCounter
+ * Name: iAllocTimerCounter
+ * Kind: recovered
+ * Subsystem: Kernel library / Timer
+ * Confidence: high
+ * Behavior: Takes a timer counter from the chain of free counters, for
+ *   callers that already run with interrupts disabled. It raises the number
+ *   of counters in use, clears the flags, the elapsed time and the handler
+ *   of the counter and gives it an odd number of up to 10 bits from a
+ *   running serial. Returns a handle made of the address and this number,
+ *   or 0x80008005 when no counter is free.
+ * Evidence: The boot symbol table names this address. AllocTimerCounter
+ *   calls it between DIntr and EIntr, InitTimer builds the chain of 128
+ *   counters at 0x14 of D_01EFFF90, and iStartTimerCounter takes the
+ *   address and the number out of the handle again.
+ * Scope: SCUS_976.15, BOOT 0x01ED9AB0, one placement
+ */

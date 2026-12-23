@@ -176,7 +176,7 @@ void MCP_FontPrintWindowArea__FP20tFontPrintWindowData(FontPrintWindowData *wind
     /* Nothing reads the center. The program still calls GetCenterX__17HUD_BoundingBox16 at 0x01E68144, narrows
      * the result to a short (sll at 0x01E6814C, sra at 0x01E68154) and stores it at 0(sp) (sw at 0x01E68158);
      * no instruction loads that slot. The store shows a use behind the loop. This limit is inferred. */
-    center = center < 0 ? 0 : center;
+    center = center < 0 ? 0 : center; /* FAKEMATCH: nobody reads the center after this limit; it only accounts for the store of the value, which shows a use but not its form; without it the code is 16 bytes shorter */
     if (!window->suppress_line_count_update && window->previous_line_count != window->line_count) {
         window->previous_line_count = window->line_count;
         window->line_count_changed = 1;

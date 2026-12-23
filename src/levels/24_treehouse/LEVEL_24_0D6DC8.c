@@ -146,7 +146,7 @@ int func_0D6DC8(Vertex *vertices, int max, Group *group, View *view)
             Vertex *w;
 
             func_0D6830(&pos, p, view->camera->view);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 float x = pos.x * m00 + pos.y * m10 + pos.z * m20 + m30;
                 float y = pos.x * m01 + pos.y * m11 + pos.z * m21 + m31;
                 float z = pos.x * m02 + pos.y * m12 + pos.z * m22 + m32;
@@ -185,18 +185,18 @@ int func_0D6DC8(Vertex *vertices, int max, Group *group, View *view)
                     goto next;
             } while (0);
 
-            do {
-                do {
-                    out[0].s = 0.0f;
-                    out[0].t = 0.0f;
-                    out[0].q = 1.0f;
-                    Clear(&out[0]);
-                    out[0].x = x0;
-                    out[0].y = y0;
-                    out[0].z = depth;
-                    out[0].w = 1.0f;
-                } while (0);
-                do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 65 of 732 words differ */
+
+                out[0].s = 0.0f;
+                out[0].t = 0.0f;
+                out[0].q = 1.0f;
+                Clear(&out[0]);
+                out[0].x = x0;
+                out[0].y = y0;
+                out[0].z = depth;
+                out[0].w = 1.0f;
+
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                     w = &out[1];
                     w->s = 0.0f;
                     w->t = 0.0f;
@@ -207,7 +207,7 @@ int func_0D6DC8(Vertex *vertices, int max, Group *group, View *view)
                     w->z = depth;
                     w->w = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 57 of 732 words differ */
                     v = &out[2];
                     v->s = uv1 & 0xFFFF;
                     v->t = (uv1 >> 16) & 0xFFFF;
@@ -218,7 +218,7 @@ int func_0D6DC8(Vertex *vertices, int max, Group *group, View *view)
                     v->z = depth;
                     v->w = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                     v = &out[3];
                     v->s = uv2 & 0xFFFF;
                     v->t = (uv2 >> 16) & 0xFFFF;
@@ -229,7 +229,7 @@ int func_0D6DC8(Vertex *vertices, int max, Group *group, View *view)
                     v->z = depth;
                     v->w = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 156 of 732 words differ */
                     v = &out[4];
                     v->s = uv3 & 0xFFFF;
                     v->t = (uv3 >> 16) & 0xFFFF;
@@ -240,7 +240,7 @@ int func_0D6DC8(Vertex *vertices, int max, Group *group, View *view)
                     v->z = depth;
                     v->w = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 49 of 732 words differ */
                     v = &out[5];
                     v->s = uv3 & 0xFFFF;
                     v->t = (uv3 >> 16) & 0xFFFF;

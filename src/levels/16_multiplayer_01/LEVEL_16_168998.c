@@ -71,7 +71,7 @@ void func_168998(Obj *obj, Mat4 *out)
         }
         rec = func_1161E0(*owner);
         if (rec != 0) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 func_0A7F48(*(int *)(rec + 0xF4) - 1, (int)D_001D6878, 0x680);
             } while (0);
         }
@@ -81,3 +81,27 @@ void func_168998(Obj *obj, Mat4 *out)
         }
     }
 }
+
+/* RAC5 role
+ * Symbol: func_168998
+ * Name: PlaceCellInCanister
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Power cells
+ * Confidence: high
+ * Behavior: Puts a power cell into the next free place of a canister. It
+ *   copies the matrix of the canister to the cell, moved by the offset of
+ *   that place, raises the number of cells and updates the gauge of the
+ *   canister. When the canister is full, the first player of its team hears
+ *   and reads that the generator is powered, and a canister for two cells
+ *   also resets its timer and sets a mark. When func_112E48 returns 0, only
+ *   the canister of team 0 updates its gauge and sends the message.
+ * Evidence: LEVEL_16:0x166C20 passes a canister and the cell that a player
+ *   brings. The class PowerCellCanister names its first placement variable
+ *   teamID. D_001D68F8 holds the capacities 1, 2 and 3 and D_001D6900 three
+ *   offsets for each kind, which are all 0 in the module. func_168B80
+ *   compares the number of cells with the capacity, func_1161E0 returns the
+ *   first player of a team, func_11D978 stores a value and its maximum in a
+ *   gauge, and D_001D6878 is mp20_generator_powered. The purpose of the
+ *   timer and of the mark at 0x6B is not established.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x168998; one complete USA placement
+ */

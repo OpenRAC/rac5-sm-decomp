@@ -90,7 +90,7 @@ extern void func_0F0B70(Particle *particle);
 
 /* Frees one particle and empties its pointer. */
 #define FREE_PARTICLE(p)                            \
-    do {                                            \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         if ((p) != 0) {                             \
             if ((p) == D_0020B358.particle)         \
                 D_0020B358.particle = 0;            \

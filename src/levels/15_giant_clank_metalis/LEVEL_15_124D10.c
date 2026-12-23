@@ -182,7 +182,7 @@ int func_124D10(Vertex *out, int capacity, Batch *head, void *context)
             x3 = x + across_x + along_x;
             y3 = y + across_y + along_y;
             z3 = z + across_z + along_z;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 86 of 753 words differ */
                 SET_VERTEX(corner, vertex, texture0, 0, x0, y0, z0);
                 SET_VERTEX(corner, vertex + 1, texture0, color, x0, y0, z0);
                 SET_VERTEX(corner, vertex + 2, texture1, color, x1, y1, z1);

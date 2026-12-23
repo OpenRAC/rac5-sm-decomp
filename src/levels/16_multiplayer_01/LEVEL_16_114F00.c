@@ -96,7 +96,7 @@ void func_114F00(void)
     case 0:
         for (i = 0; i < 2; i++) {
             if (func_0A1F18(i, -0x32) == 0) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 32 of 217 words differ */
                     func_0A2180(i, D_001CF8D8, -0x32, 0xFFFFFFFF);
                 } while (0);
             }

@@ -48,7 +48,7 @@ extern int func_0AAA18(char *line, int hint, unsigned int duration);
 extern int func_0AB150(void);
 
 /* Shows a hint line without a time limit. */
-#define SHOW_HINT(line, hint) do { func_0AAA18((line), (hint), 0xFFFFFFFF); } while (0)
+#define SHOW_HINT(line, hint) do { func_0AAA18((line), (hint), 0xFFFFFFFF); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 16 bytes shorter */
 
 static __inline__ void LimitTo(unsigned char *value, unsigned char limit)
 {

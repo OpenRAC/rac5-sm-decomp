@@ -113,7 +113,7 @@ void func_11EEC8(void)
     badge = D_002E1C80;
     for (i = 0; i < 5; i++, badge++) {
         float timer = D_001BD004;
-        float level = 0.0f;
+        float level = 0.0f; /* FAKEMATCH: the first value is never read; it only decides which values stay in registers; without it the code is 4 bytes longer */
 
         if (timer != 0.0f) {
             float x = badge->x;

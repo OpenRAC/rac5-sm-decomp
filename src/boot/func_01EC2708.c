@@ -33,7 +33,7 @@ void func_01EC2708(void)
 
     if (D_01EFC714 != 0) {
         /* A group of its own, as a statement macro leaves it: the store stays in front of the next load. */
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 5 of 40 words differ */
             sceCdCbfunc_num = -1;
         } while (0);
         SignalSema(D_01EFC720);

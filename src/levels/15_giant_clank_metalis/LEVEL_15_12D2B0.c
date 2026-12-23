@@ -248,7 +248,7 @@ int func_12D2B0(Vertex *out, int capacity, Block *group, Setup *setup)
                 float axis_y = inverse_length * (cross_x * up_x + cross_y * up_y + cross_z * up_z);
                 float stretch = length * inverse_distance * settings->stretch;
 
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes shorter */
                     float px = x * m00 + y * m10 + z * m20 + m30;
                     float py = x * m01 + y * m11 + z * m21 + m31;
                     float pz = x * m02 + y * m12 + z * m22 + m32;
@@ -299,7 +299,7 @@ int func_12D2B0(Vertex *out, int capacity, Block *group, Setup *setup)
                         goto next;
                 } while (0);
                 color = p->color;
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 63 of 937 words differ */
                     Vertex *v = vertex;
 
                     SET_VERTEX(v + 0, 0u, 0u, x0, y0, depth);

@@ -150,7 +150,7 @@ int func_0EBCA0(Vertex *out, int capacity, Batch *head, Settings *settings)
             z = particle->position.z;
             size = particle->life;
             /* Skips the particle when it is behind the camera or completely off the screen. */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 319 of 758 words differ */
                 clip_x = x * m00 + y * m10 + z * m20 + m30;
                 clip_y = x * m01 + y * m11 + z * m21 + m31;
                 clip_z = x * m02 + y * m12 + z * m22 + m32;
@@ -179,7 +179,7 @@ int func_0EBCA0(Vertex *out, int capacity, Batch *head, Settings *settings)
                 shift_u = (int)(scale * particle->shift_u);
                 shift_v = (int)(scale * particle->shift_v);
                 color = (func_1FF5F0(extent * 3.0f) << 24) | 0xFFFFFF;
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 94 of 758 words differ */
                     u = ToU(middle_x) + 0x80;
                     v = ToV(middle_y) + 0x80;
                     width_u = ToU(extent);

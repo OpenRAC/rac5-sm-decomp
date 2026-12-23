@@ -19,7 +19,7 @@
 
 /* LEVEL_03.REL:0x18F358 */
 #define MESSAGE_SLOT (-120)
-#define SHOW_MESSAGE(text, slot) do { func_0B3A20(text, slot, 0xFFFFFFFF); } while (0)
+#define SHOW_MESSAGE(text, slot) do { func_0B3A20(text, slot, 0xFFFFFFFF); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 16 bytes shorter */
 
 typedef struct {
     float x, y, z;

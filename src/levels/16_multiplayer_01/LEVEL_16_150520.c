@@ -41,9 +41,30 @@ void func_150520(struct P16 *p)
     func_1502D8(p, 0, 0);
     for (i = 0; i < 2; i++) {
         if (q->flag != 0) {
-            do { func_0A7F48(i, D_001D3F98, 0x697); } while (0);
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 11 of 52 words differ */ func_0A7F48(i, D_001D3F98, 0x697); } while (0);
         } else {
             func_0A7F48(i, D_001D3FA8, 0x698);
         }
     }
 }
+
+/* RAC5 role
+ * Symbol: func_150520
+ * Name: ScoreFlag
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Capture the flag
+ * Confidence: high
+ * Behavior: Completes the capture of a flag. It takes the flag away from
+ *   its carrier, counts a point for him and sends the flag back to its base
+ *   without the usual message. Then both players hear and read that the red
+ *   team scored when it was the blue flag, or that the blue team scored
+ *   otherwise.
+ * Evidence: The strings are mp54_red_scored and mp55_blue_scored.
+ *   LEVEL_16:0x150488 calls this function when the carrier is within 6
+ *   units of the object that the placement variables of the class FlagCTF
+ *   name enemyBase. func_038200 clears the carried object of a player,
+ *   func_1172E0 raises his count and adds up both teams, and func_1502D8 is
+ *   the accepted return of a flag.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x150520; 4 complete USA placements
+ *   share this behavior
+ */

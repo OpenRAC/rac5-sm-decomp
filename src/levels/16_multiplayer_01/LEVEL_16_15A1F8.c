@@ -10,9 +10,29 @@ void func_15A1F8(Obj *o, Owner **pp)
     if (r->flags & 1) {
         Owner *w = r->owner;
         if (w == *pp) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 func_0A2180(w->w_F4 - 1, D_001D4F58, -0x63, 0xFFFFFFFFu);
             } while (0);
         }
     }
 }
+
+/* RAC5 role
+ * Symbol: func_15A1F8
+ * Name: ShowLowerForcefieldHint
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Force field
+ * Confidence: high
+ * Behavior: Tells a player how a force field goes away. When the field is
+ *   marked and the player of the current view is the one who touched it,
+ *   message -0x63 with the voice line mp22_lower_forcefield is shown to
+ *   him, only the first time.
+ * Evidence: The class LevelMP01Forcefield has this address in its slot at
+ *   0x60. The object update at LEVEL_16:0x070948 calls that slot for every
+ *   active object once for each player and passes a record that begins with
+ *   the player. LEVEL_16:0x159FC8 sets the mark and the player on contact,
+ *   and the callback at 0x64 clears the mark. func_0A2180 shows a message
+ *   only once for each player.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x15A1F8; 2 complete USA placements
+ *   share this behavior
+ */

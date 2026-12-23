@@ -96,7 +96,7 @@ static __inline__ void SetPosition(Vertex *vertex, int x, int y, int z)
 
 static __inline__ void WriteStart(Vertex *vertex, int x, int y, int z, unsigned int color)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 31 of 433 words differ */
         vertex->s = 0.0f;
         vertex->t = 0.0f;
         SetPosition(vertex, x, y, z);
@@ -106,7 +106,7 @@ static __inline__ void WriteStart(Vertex *vertex, int x, int y, int z, unsigned 
 
 static __inline__ void WriteEnd(Vertex *vertex, unsigned int texture, int x, int y, int z, unsigned int color)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
         SetTexture(vertex, texture);
         vertex->q = 1.0f;
         SetColor(vertex, color);
@@ -182,7 +182,7 @@ int func_13D898(Vertex *vertices, int capacity, ParticleList *head, DrawTarget *
             pz = particle->position.z + particle->velocity.z * life;
             particle->life = life - particle->rate;
             size = particle->size * growth;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 40 bytes longer */
                 float x = px * m00 + py * m10 + pz * m20 + m30;
                 float y = px * m01 + py * m11 + pz * m21 + m31;
                 float z = px * m02 + py * m12 + pz * m22 + m32;
@@ -222,7 +222,7 @@ int func_13D898(Vertex *vertices, int capacity, ParticleList *head, DrawTarget *
                 if (limit_x < edge_x || limit_y < edge_y)
                     goto next;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 9 of 433 words differ */
                 color = particle->color;
                 WriteStart(&vertex[0], left, top, depth, color);
                 WriteEnd(&vertex[1], corner, right, bottom, depth, color);

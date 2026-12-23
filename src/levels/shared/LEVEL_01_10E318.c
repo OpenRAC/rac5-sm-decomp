@@ -257,7 +257,7 @@ int func_10E318(Vertex *out, int capacity, Path *path, Setup *setup)
 
             Curve(&point, start, &middle, end_point, sprite->time);
             AddScaled(&point, &point, motion, CurveValue(0.0f, 1.0f, 0.5f, sprite->time));
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 184 of 867 words differ */
                 float px = point.x * m00 + point.y * m10 + point.z * m20 + m30;
                 float py = point.x * m01 + point.y * m11 + point.z * m21 + m31;
                 float pz = point.x * m02 + point.y * m12 + point.z * m22 + m32;
@@ -311,7 +311,7 @@ int func_10E318(Vertex *out, int capacity, Path *path, Setup *setup)
             color = sprite->color;
             if (sprite->fades)
                 color = (color & 0xFFFFFF) | (Mix((int)(sprite->alpha * 255.0f), 0, sprite->time) << 24);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 62 of 867 words differ */
                 Vertex *v = vertex;
 
                 SET_VERTEX(v + 0, 0u, 0u, x0, y0, depth);

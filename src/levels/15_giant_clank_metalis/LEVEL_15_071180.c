@@ -145,7 +145,7 @@ static __inline__ void CopyVector(Vec3 *to, const Vec3 *from)
 
 /* Writes one dynamic light for the model without a direction matrix and counts it. */
 #define PACK_POINT_LIGHT(out, light, counter)                 \
-    do {                                                      \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 32 bytes longer */ \
         (out)[0] = (light)->position.x;                       \
         (out)[1] = (light)->position.y;                       \
         (out)[2] = (light)->position.z;                       \

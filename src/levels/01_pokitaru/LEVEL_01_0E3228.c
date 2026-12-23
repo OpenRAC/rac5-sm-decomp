@@ -60,7 +60,7 @@ extern void func_097840(Particle *particle);
 extern unsigned int func_120FB8(unsigned int from, unsigned int to, float ratio);
 
 #define FREE_PARTICLE(slot)                    \
-    do {                                       \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         if ((slot) != 0) {                     \
             if ((slot) == D_001F6398.record) { \
                 D_001F6398.record = 0;         \

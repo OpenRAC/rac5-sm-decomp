@@ -167,7 +167,7 @@ static __inline__ void SetVertex(Vertex *vertex, float s, float t, unsigned int 
 }
 
 #define SET_VERTEX(n, s, t, color, position) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 16 bytes shorter */ \
         SetVertex(&out[n], s, t, color, position); \
     } while (0)
 

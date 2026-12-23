@@ -191,7 +191,7 @@ int func_1E34D0(Vertex *vertices, int capacity, Batch *list, const Context *cont
                 particle->sine = sine;
                 particle->cosine = cosine;
                 /* projects the sprite and leaves when it is in front of the near plane or outside the screen */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 32 bytes longer */
                     float px = x * m00 + y * m10 + z * m20 + m30;
                     float py = x * m01 + y * m11 + z * m21 + m31;
                     float pz = x * m02 + y * m12 + z * m22 + m32;
@@ -249,7 +249,7 @@ int func_1E34D0(Vertex *vertices, int capacity, Batch *list, const Context *cont
                 alpha = (int)(settings->alpha * fade);
                 color = settings->rgb | (alpha << 24);
                 /* a strip of two triangles between two invisible corners */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 63 of 763 words differ */
                     WRITE_CORNER(start, out, 0, 0, x0, y0, depth);
                     WRITE_CORNER(first, out + 1, 0, color, x0, y0, depth);
                     WRITE_CORNER(corner, out + 2, bottom_texture, color, x1, y1, depth);

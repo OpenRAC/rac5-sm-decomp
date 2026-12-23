@@ -177,7 +177,7 @@ static __inline__ unsigned int SetAlpha(unsigned int color, int alpha)
 
 /* Writes the black vertex at an end of the strip. */
 #define SET_END_VERTEX(vertex, px, py, pz)                                  \
-    do {                                                                    \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 86 of 629 words differ */ \
         Vertex *out = vertex;                                               \
                                                                             \
         out->u = 0.0f;                                                      \
@@ -276,7 +276,7 @@ int func_06BC88(Vertex *vertices, int capacity, Record *record, Camera **camera)
             break;
         segment = node->segments + node->first;
     }
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 41 of 629 words differ */
         vertex->x = x2;
         vertex->y = y2;
         vertex->z = z2;
@@ -284,7 +284,7 @@ int func_06BC88(Vertex *vertices, int capacity, Record *record, Camera **camera)
         vertex->u = 0.0f;
         vertex->v = 0.0f;
     } while (0);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 41 of 629 words differ */
         vertex->q = 1.0f;
         vertex->r = 0.0f;
         vertex->g = 0.0f;

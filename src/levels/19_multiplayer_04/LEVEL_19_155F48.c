@@ -76,7 +76,7 @@ extern int func_0899A0(int data, unsigned int count, int key, int blend, int tex
 
 /* The first corner of a sprite has no perspective value, the last one carries it for both. */
 #define SET_FIRST_CORNER(at, tu, tv, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 14 of 427 words differ */ \
         (at)->u = (tu); \
         (at)->v = (tv); \
         (at)->x = (px); \
@@ -90,7 +90,7 @@ extern int func_0899A0(int data, unsigned int count, int key, int blend, int tex
     } while (0)
 
 #define SET_LAST_CORNER(at, tu, tv, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 9 of 427 words differ */ \
         (at)->u = (tu); \
         (at)->v = (tv); \
         (at)->x = (px); \
@@ -106,7 +106,7 @@ extern int func_0899A0(int data, unsigned int count, int key, int blend, int tex
 
 /* The last corner takes the size of the texture as its texture position. */
 #define SET_LAST_TEXTURED_CORNER(at, extent, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 9 of 427 words differ */ \
         SET_LAST_CORNER(at, (extent) & 0xFFFF, ((extent) >> 16) & 0xFFFF, px, py, pz); \
     } while (0)
 
@@ -253,7 +253,7 @@ void func_155F48(View *view, void *context)
         px = position.x;
         py = position.y;
         pz = position.z;
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
             x = px * m00 + py * m10 + pz * m20 + m30;
             y = px * m01 + py * m11 + pz * m21 + m31;
             z = px * m02 + py * m12 + pz * m22 + m32;

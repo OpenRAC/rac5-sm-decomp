@@ -18,7 +18,7 @@
  */
 
 /* USA boot 0x01E78540, 796 bytes. */
-#include "ee_helpers.h" /* sha256: 10233a136b16ce7121ad53f6839d0715e759085c8b166cb19bbd432f66530032 */
+#include "ee_helpers.h" /* sha256: 248f12702af0003a3cdcc75dcd71737914c578790bf07e8054580e4ffa62bb53 */
 
 typedef union {
     u128 quad;

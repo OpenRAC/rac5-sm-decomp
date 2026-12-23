@@ -1,9 +1,9 @@
-/* Reviewed EE helpers that only boot functions call. Together with ee_helpers.h in src/levels/shared
- * this file is the only place of the repository that may hold inline assembly; the same rules apply
- * (working rule 6 of AGENTS.md): a function calls a helper where retail has the operation and no C
- * form gives it, and it never writes assembly itself. tools/c_source_policy.py pins this text and
- * refuses copies of it. A helper is not a match: the bytes of each function that calls it are
- * compared with retail.
+/* Reviewed EE helpers that only boot functions call, beside ee_helpers.h in src/levels/shared. No
+ * other header of the repository may hold inline assembly, and a source only at a marked site. The
+ * rules are in working rule 6 of AGENTS.md: a function calls a helper where retail has the operation
+ * and no C form gives it, and never writes that operation out. tools/c_source_policy.py pins this
+ * text and refuses copies of it. A helper is not a match: the bytes of each function that calls it
+ * are compared with retail.
  *
  * Every helper here comes from another decompilation of the series, under its name there:
  * - OpenRAC/rac1-decomp at b6d2aad4a344, include/common.h (GPL-3.0),
@@ -46,8 +46,8 @@ static __inline__ void *CpuGetGp(void)
     return gp;
 }
 
-/* CpuGp: $gp itself, for a plain store of the register, `sw $gp, ...`. The only register variable
- * of the repository: an assembly move would add the copy that retail does not have.
+/* CpuGp: $gp itself, for a plain store of the register, `sw $gp, ...`. A register variable, which
+ * takes nothing from the compiler here: an assembly move would add the copy that retail does not have.
  * Evidence: scePadSetDmaCallback and scePowerOffHandler, where the store fills a delay slot, which
  * the compiler never does with a statement of assembly. */
 static __inline__ void *CpuGp(void)
@@ -103,6 +103,18 @@ static __inline__ int plzcw_asm(int value)
 
     __asm__("plzcw %0, %1" : "=r"(bits) : "r"(value));
     return bits;
+}
+
+/* CpuGetCount: reads the cycle counter of the processor, coprocessor 0 register 9.
+ * Origin: CpuGetCount() in include/cpu.h of rac3-decomp.
+ * Evidence: RADTimerRead reads it once between two compiled statements, `mfc0 rd, Count`. The
+ * compiler has no form for a register of coprocessor 0. */
+static __inline__ unsigned int CpuGetCount(void)
+{
+    unsigned int count;
+
+    __asm__ __volatile__("mfc0 %0, $9" : "=r"(count));
+    return count;
 }
 
 #endif /* EE_BOOT_HELPERS_H */

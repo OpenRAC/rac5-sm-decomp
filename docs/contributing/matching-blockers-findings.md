@@ -38,6 +38,92 @@ trial objects and instruction listings outside the public notes.
 | [17](#blocker-17) | Compiler profiles and their measured effects |
 | [18](#blocker-18) | Body boundaries, `next_label` and alignment |
 
+## USA boot functions accepted with the rule of the FAKEMATCH mark (23 December 2026)
+
+The last 15 open functions of the boot (14,728 bytes) are accepted. RAC3 keeps
+functions of this kind in C with a small assembly block; the project owner took
+that rule on 23 December 2026 ([working rule
+6](../../AGENTS.md#seven-working-rules)). 14 functions have marks, which
+[`config/fakematch.tsv`](../../config/fakematch.tsv) lists with their reasons;
+`RADTimerRead` is plain C. Every place now belongs to accepted C, to the [table
+of original assembly](../../config/handwritten_asm.tsv), to the alignment or to
+[words of removed
+functions](../research/level-function-inventory.md#words-left-of-removed-functions).
+
+| Function | Bytes | Marks | What it is |
+| --- | ---: | --- | --- |
+| [`SKIN_DrawMesh`](../../src/boot/SKIN_DrawMesh__FP14GDE_Header_PS2PUiUiibUiffT4fT4.c) | 1,572 | 1 ordinary | The test of the end flag in front of the last flush, as in its copy [`LEVEL_01:0x088350`](#usa-level-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026). |
+| [`snNotifyDebugger`](../../src/boot/snNotifyDebugger.c) | 12 | 1 assembly block | One `nop` in front of the return. No compiler of the project gives it from C; two directives keep the assembler from moving it. |
+| [`snAllBreaksOut`](../../src/boot/snAllBreaksOut.c) | 12 | 1 assembly block | The same. |
+| [`snAllBreaksIn`](../../src/boot/snAllBreaksIn.c) | 12 | 1 assembly block | The same. |
+| [`func_01EA9860`](../../src/boot/func_01EA9860.c) | 6,116 | 3 assembly blocks, 1 empty barrier | `plzcw` on a masked word and the two halves of an unaligned load, which retail schedules apart; the barrier gives two pointers their registers. |
+| [`RADTimerRead`](../../src/boot/RADTimerRead.c) | 124 | none | Plain C with the helper `CpuGetCount()` of RAC3. |
+| [`radmemcpy`](../../src/boot/radmemcpy.c) | 2,120 | 11 assembly blocks, 2 ordinary | 64-bit and unaligned loads, `pcpyld`, `pref` and a store that the compiler would mix with its own, two pairs of `nop` in front of a loop, and two groups that keep the steps in place. |
+| [`radmemset`](../../src/boot/radmemset.c) | 560 | 3 assembly blocks | `pcpyld`, a quadword store that stays out of the delay slots, and an unaligned store of the low word of a 64-bit register. |
+| [`radmemset16`](../../src/boot/radmemset16.c) | 564 | 3 assembly blocks | The same three operations. |
+| [`func_01EB2F30`](../../src/boot/func_01EB2F30.c) | 1,264 | 2 assembly blocks | `pextlw` and `ppach` on words that the builtin functions would copy first. The other six multimedia operations are builtin functions. |
+| [`func_01EC1AA0`](../../src/boot/func_01EC1AA0.c) | 800 | 1 assembly block, 1 empty barrier | One load of -1 that the compiler would share with the -1 of the sector rounding, and a barrier that counts as two more uses of the sector. |
+| [`sceCdInit`](../../src/boot/sceCdInit.c) | 744 | 1 register variable, 2 empty barriers | A variable that names `$sp` and two barriers with it as their operand. They keep the pairs of the scheduler even and take `$t0` away at one place. |
+| [`StartThread`](../../src/boot/StartThread.c) | 376 | 1 assembly block | The block that fills the start frame of the thread. RAC3 has the same one in `func_0011FD40`. |
+| [`func_01ED3B90`](../../src/boot/func_01ED3B90.c) | 328 | 1 ordinary | A `volatile` local without a second writer: retail reads the command from the stack at every use. |
+| [`GetTimerSystemTime`](../../src/boot/GetTimerSystemTime.c) | 124 | 1 assembly block | The block that reads timer 2 and its overflows. RAC3 has it in `func_0012DCB0`; `iGetTimerSystemTime`, which is nothing but this block, stays original assembly. |
+
+**Left the table of original assembly.** `RADTimerRead` stood there because it
+reads the cycle counter with `mfc0`. The helper `CpuGetCount()` of
+OpenRAC/rac3-decomp covers that instruction, and its two last differences went
+when the stored counter and the milliseconds became `volatile`:
+`func_01EB0DB0`, the completion callback of a background read, calls the
+function too and is the second writer. `func_01ED3B90` stood there because of
+`ei`. The helpers cover every instruction of it; with the global pointer saved
+in each branch and the `volatile` packet the registers are those of retail.
+
+## USA level functions accepted with the rule of the FAKEMATCH mark (23 December 2026)
+
+20 functions of the level modules are accepted at 192 places (297,504 bytes by
+placement). They were held because their sources were exact only with a
+statement of which retail holds no instruction, because one decision of the
+compiler was not explained, or because no C form gives a block. Since 23
+December 2026 such code is accepted with a mark ([working rule
+6](../../AGENTS.md#seven-working-rules), [blocker
+19](matching-blockers.md#blocker-19)). Three of the functions (29 places) are
+plain C after all. Every mark names what retail shows and what is a guess, and
+[`config/fakematch.tsv`](../../config/fakematch.tsv) lists it.
+
+| Function | Bytes | Placements | Marks | What it is |
+| --- | ---: | ---: | --- | --- |
+| [`LEVEL_01:0x05D5C0`](../../src/levels/01_pokitaru/LEVEL_01_05D5C0.c) | 960 | 15 | none | The second write of the loop index is an argument: retail passes this zero to the last call (`+0x374`). |
+| [`LEVEL_01:0x164C30`](../../src/levels/01_pokitaru/LEVEL_01_164C30.c) | 1,224 | 13 | none | Two inline helpers write `position.w`. `LEVEL_01:0x179D40` calls them in the same order, and retail keeps one of the two stores there too. |
+| [`LEVEL_05:0x17EF38`](../../src/levels/05_medical_outpost/LEVEL_05_17EF38.c) | 1,260 | 1 | none | The first row of the matrix is scaled by 1.0 with the helper that scales the other two rows. The compiler drops its stores only after the registers are assigned. |
+| [`FRONTEND:0x011AD8`](../../src/levels/frontend/FRONTEND_011AD8.c) | 744 | 21 | 1 ordinary | An empty group behind the second draw call. Retail aligns the code behind that branch as for a loop; what stood there is a guess. |
+| [`LEVEL_01:0x088350`](../../src/levels/01_pokitaru/LEVEL_01_088350.c) | 1,596 | 20 | 1 ordinary | A test of the end flag in front of the last flush, always true. Retail builds half of an address again behind the loop, which shows a path around the flush; the condition is a guess. |
+| [`LEVEL_01:0x08A0A0`](../../src/levels/01_pokitaru/LEVEL_01_08A0A0.c) | 4,376 | 20 | 1 assembly block, 1 empty barrier | The path for a single cached key copies 48 bytes in `$t0` to `$t2` with a `nop` between the accesses, which no C form gives. The barrier names `$s1`, so that the compiler saves it as a quadword, as retail does. |
+| [`LEVEL_01:0x08ECC0`](../../src/levels/01_pokitaru/LEVEL_01_08ECC0.c) | 668 | 20 | 1 ordinary | The stored position is scaled by 1. Two registers show one more use of its y or z; what the use was is a guess. |
+| [`LEVEL_01:0x0B8020`](../../src/levels/01_pokitaru/LEVEL_01_0B8020.c) | 1,396 | 15 | 1 ordinary | A limit of the second ratio that nobody reads. Registers and order show a branch that compares it with 0.0; the upper limit is a guess after `LEVEL_16:0x11C880`. |
+| [`LEVEL_16:0x0A7060`](../../src/levels/16_multiplayer_01/LEVEL_16_0A7060.c) | 1,396 | 5 | 1 ordinary | The same statement as in `LEVEL_01:0x0B8020`; this is the function in the multiplayer modules. |
+| [`LEVEL_01:0x0C2398`](../../src/levels/01_pokitaru/LEVEL_01_0C2398.c) | 1,904 | 17 | 1 ordinary | A label that repeats the name of a variable. It gives no instruction and decides which of two saved addresses comes first. At seven places it stands at the other one of the two variables; the copies in levels 5, 15 and 21 were exact without it. |
+| [`LEVEL_01:0x1301F8`](../../src/levels/01_pokitaru/LEVEL_01_1301F8.c) | 1,452 | 17 | 1 ordinary | A limit that nobody reads, behind the step of the angle. Retail ends a block there with 1.0 already loaded; which value the test reads is a guess. |
+| [`LEVEL_01:0x1774B8`](../../src/levels/01_pokitaru/LEVEL_01_1774B8.c) | 356 | 6 | 1 ordinary | An empty test of the angle against the sweep at the end of the first loop. Retail loads the sweep ahead of the loop; the comparison is a guess. |
+| [`LEVEL_16:0x1130A8`](../../src/levels/16_multiplayer_01/LEVEL_16_1130A8.c) | 984 | 5 | 1 ordinary | An unread load of `D_001B4C28` in front of two loops, whose registers show one more use of it. Its place is a guess. |
+| [`LEVEL_16:0x11C3E0`](../../src/levels/16_multiplayer_01/LEVEL_16_11C3E0.c) | 780 | 5 | 1 ordinary | A limit of the ratio that nobody reads, as in the next gauge function `LEVEL_16:0x11C880`, where a part of it is in retail. |
+| [`LEVEL_16:0x168D58`](../../src/levels/16_multiplayer_01/LEVEL_16_168D58.c) | 1,092 | 1 | 1 ordinary | An unread load of the mask of the active views. The register of its address shows one more use; its place is a guess. |
+| [`LEVEL_19:0x15C910`](../../src/levels/19_multiplayer_04/LEVEL_19_15C910.c) | 1,840 | 1 | 1 ordinary | The angle is brought into the range of a turn and nobody reads it. Nine registers show a branch on the angle; limits and wording are a guess after `LEVEL_01:0x199710`. |
+| [`LEVEL_22:0x115E60`](../../src/levels/22_skyboard_kalidon/LEVEL_22_115E60.c) | 572 | 2 | 1 ordinary | A size that is replaced before its first use. A block ends behind the two stores of the settings; the comparison is that of the drawing function `LEVEL_22:0x116590`. |
+| [`LEVEL_03:0x1A76D0`](../../src/levels/03_kalidon/LEVEL_03_1A76D0.c) | 2,940 | 5 | 3 ordinary | The position is written back unchanged in front of the transform, where the sibling functions store the moved one. The two groups are those of the siblings. |
+| [`LEVEL_15:0x131740`](../../src/levels/15_giant_clank_metalis/MOBYS/GCS/GCS_World/LEVEL_15_131740.c) | 1,280 | 2 | 1 register variable, 1 empty barrier, 1 ordinary | The remains of a loop over one element that the compiler took away: an unread zero in `$a0` and two values kept in registers of their own. No form of the loop itself gives them. |
+| [`LEVEL_08:0x018A98`](../../src/levels/08_dayni_moon/LEVEL_08_018A98.c) | 244 | 1 | 1 empty barrier | The barrier names a variable as written. The compiler keeps the addresses of two neighbours in the order of a hash of their names; the same source without the barrier is exact at eleven other levels. The function was accepted before at its other 19 places. |
+
+**A store that writes back what is there.** The compiler removes a store of a
+value that the same address already holds, but only after the registers are
+assigned (`reload_cse_regs`). Such a store changes registers and order and
+leaves no instruction. That settled `LEVEL_03:0x1A76D0`, `LEVEL_01:0x08ECC0`
+and `LEVEL_05:0x17EF38`.
+
+**Accepted callers corrected.** 19 functions that take an icon from a table and
+draw it with a copy of `FRONTEND:0x011AD8` now pass the two scale factors and
+the angle, which retail hands on in the float registers. 19 functions that
+choose one of three panel drawings now pass the address of the panel record as
+the second argument; retail has it in `$a1`. Both groups keep their bytes.
+
 ## USA level functions settled by a helper, an array index and an absolute symbol (23 December 2026)
 
 Four functions of the level modules are accepted at 62 places (28,812 bytes by
@@ -124,19 +210,21 @@ store of `$gp`. A reviewed helper covers both now, and their C is exact. OpenRAC
 has the counterparts of three of them in C as well (`func_0012EDD0`, `func_0012FD50`,
 `func_00125A70`).
 
-**Still listed there.**
+**Still listed there at first.**
 
-- `func_01ED3B90` (328 bytes): the helpers cover every instruction, and the C has the
-  retail instructions in the retail order. 21 words differ in register numbers only.
-  RAC3 keeps the counterpart `func_00121DF0` as `ASM_FUNC`.
+- `func_01ED3B90` (328 bytes): the helpers cover every instruction. With them
+  21 words differed in register numbers only. It is
+  [accepted](#usa-boot-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026)
+  since the same day. RAC3 keeps the counterpart `func_00121DF0` as `ASM_FUNC`.
 - `func_01ED9728` (692 bytes) loads `$gp` from the timer record and never saves the
   value before. No helper of the three projects does that; RAC3 keeps `func_00125578`
   as `ASM_FUNC`.
-- `RADTimerRead` (124 bytes) reads the cycle counter. With `CpuGetCount()` of RAC3 the
-  C has two differences, one address half that retail computes earlier and the delay
-  slot that follows from it. The helper is therefore not included.
+- `RADTimerRead` (124 bytes) reads the cycle counter. With `CpuGetCount()` of
+  RAC3 the C had two differences. It is
+  [accepted](#usa-boot-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026)
+  with this helper since the same day.
 - `DIntr`, `EIntr`, `sbrk`, `DelayThread` and the interrupt and DMA controls read the
-  status register with `mfc0`, for which none of the three projects has a helper.
+  status register with `mfc0`, for which none of the three projects has a helper. They stay listed.
 
 ## USA functions that call the reviewed EE helpers (23 December 2026)
 
@@ -195,15 +283,17 @@ count and advances the index behind the loop. The compiler itself moves the
 doubled and the next index in front of the loop. The form with a jump into the
 loop had 12 differing words.
 
-**Held.** [`LEVEL_01:0x088350`](../../nonmatching/levels/LEVEL_01_088350.c),
+**Held at first.** [`LEVEL_01:0x088350`](../../src/levels/01_pokitaru/LEVEL_01_088350.c) (accepted 23 December 2026),
 1,596 bytes at 20 places, and its boot copy
-[`SKIN_DrawMesh`](../../nonmatching/boot/SKIN_DrawMesh__FP14GDE_Header_PS2PUiUiibUiffT4fT4.c),
+[`SKIN_DrawMesh`](../../src/boot/SKIN_DrawMesh__FP14GDE_Header_PS2PUiUiibUiffT4fT4.c) (accepted 23 December 2026),
 1,572 bytes, are exact only with a second test of the end flag, `if (done)`,
 between the command loop and the last flush. The loop ends only when that flag
 is set, and retail holds no instruction of the test, so [blocker
-19](matching-blockers.md#blocker-19) refuses it. The retained sources do
-without the test, and six words differ in each: three values of the last flush
-get other registers.
+19](matching-blockers.md#blocker-19) refused it. Without the test six words
+differ in each: three values of the last flush get other registers. Later the
+same day the rule changed, and both are [accepted with a
+mark](#usa-level-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026)
+at the test.
 
 The measured rule: when every exit of the loop reaches the last flush, the pass
 that removes partial redundancies computes the address of `g_cntTag` in front
@@ -247,16 +337,14 @@ label is aligned. The body ends in front of `0x01ECAC8C`; one zero word
 follows, and [`func_01ECAC90`](../../src/boot/func_01ECAC90.c), which
 `_vfprintf_r` calls, begins at `0x01ECAC90`.
 
-**One word left.** [`func_01EC1AA0`](../../nonmatching/boot/func_01EC1AA0.c),
+**One word left at first.** [`func_01EC1AA0`](../../src/boot/func_01EC1AA0.c),
 800 bytes, enters the contents of a disc directory in the table of
-`cdvdfsBuildFS`. It differs from the game in one word, at `+0xD0`: the constant
--1 of the two link fields is loaded with `ori` here and with `addiu` in the
-game, because the two fields are `unsigned short` in this source. With signed
-fields the loop pass joins this constant with the -1 that the division of the
-offset by 2048 tests, and 148 words differ.
-
-Reopen `func_01EC1AA0` with a form in which the stored -1 is signed and stays
-apart from the -1 of that division.
+`cdvdfsBuildFS`. With `unsigned short` link fields it differed from the game in
+one word: the constant -1 of these fields is loaded with `ori` then, and with
+`addiu` in the game. With signed fields the loop pass joins this constant with
+the -1 that the division of the offset by 2048 tests, and 148 words differ. No
+plain form keeps the two apart; the function is [accepted with two
+marks](#usa-boot-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026).
 
 ## USA level functions that nothing calls directly (23 December 2026)
 
@@ -294,66 +382,10 @@ one source holds both functions, like the one of `LEVEL_16:0x000E20`.
 
 ## USA level functions without an accepted source (23 December 2026)
 
-20 functions of the level modules still have a retained attempt instead of an
-accepted source, beside the ones that are listed as assembly. The best source
-of each one is in `nonmatching/levels`, measured again on 23 December 2026 with
-the compiler line that its header names. The words are counted by position and,
-in brackets, after alignment with branch distances left out.
-
-**An instruction block without a helper.**
-
-Retail copies 48 bytes with one block on fixed registers. No C form gives it,
-and no [reviewed EE helper](../gates/boot-match-scope.md) covers it ([blocker
-16](#blocker-16)).
-
-| Function | Bytes | Placements | Words | Remaining difference | Reopening condition |
-| --- | ---: | ---: | ---: | --- | --- |
-| [`LEVEL_01:0x08A0A0`](../../nonmatching/levels/LEVEL_01_08A0A0.c) | 4,376 | 20 | 1076 (33) | The path for a single cached key copies 48 bytes with three lq, nop, sq groups on fixed registers in retail; a C copy uses other registers and is 24 bytes shorter. The output pointer in $s1 is saved with sq. The remaining code agrees. | Reopen when a quadword copy primitive with fixed registers is accepted. |
-
-**Exact only with a statement that retail does not show.**
-
-One more statement makes each of these bodies exact, but nobody reads its
-result and retail holds no instruction of it, so [blocker
-19](matching-blockers.md#blocker-19) refuses it. The retained source does
-without it, and its header names the statement.
-
-| Function | Bytes | Placements | Words | Remaining difference | Reopening condition |
-| --- | ---: | ---: | ---: | --- | --- |
-| [`FRONTEND:0x011AD8`](../../nonmatching/levels/FRONTEND_011AD8.c) | 744 | 21 | 16 (1) | One alignment nop before the second restore of the saved registers. The compiler writes that alignment for a loop note behind the second draw call; an empty do/while(0) there makes every placement exact, but it is refused as an empty loop. Groups of real statements, one-pass loops, early returns and a switch move registers instead. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_01:0x088350`](../../nonmatching/levels/LEVEL_01_088350.c) | 1,596 | 20 | 6 (6) | Three registers in the last flush, behind the command loop. Retail gives the address half of g_cntTag, the constant 0x13000000 and the count 1 the registers $a1, $a2 and $a3, this source $a3, $a1 and $a2 (6 words). Every other word agrees. When every exit of the loop reaches that flush, the compiler computes the address in front of the loop, has no register for it there and loads it again at the flush in $a3. Retail computes it as a value of the last block, so its source had a path from the loop around the flush. With a second test of the end flag in front of the flush, if (done), the body is exact at all 20 places, but the loop ends only when the flag is set and retail holds no instruction of the test, so it is left out here (blocker 19). Of 40 measured forms of the loop, every one without such a test leaves 6 words or more. | Reopen with a form of the loop that has a path around the last flush and only the branches of the retail code, or with evidence of the second test, for example another build of the game. |
-| [`LEVEL_01:0x0B8020`](../../nonmatching/levels/LEVEL_01_0B8020.c) | 1,396 | 15 | 27 (23) | Registers and order around the second bar. A test of the second ratio against 0.0 and 1.0 whose result nobody reads makes the body exact; retail loads both constants anyway for the next calls, so it shows no instruction of the test (blocker 19). LEVEL_16:0x0A7060 is the same function in the multiplayer modules. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_01:0x1301F8`](../../nonmatching/levels/LEVEL_01_1301F8.c) | 1,452 | 17 | 14 (15) | Order only. Retail ends a block right after the angle step with 1.0 already loaded. An unread test of the angle against 1.0 there makes the body exact, but 1.0 is also an argument of the minimum that follows, so retail shows no instruction of the test (blocker 19). | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_01:0x164C30`](../../nonmatching/levels/LEVEL_01_164C30.c) | 1,224 | 13 | 2 (2) | One exchanged pair: the store of position.w comes before the store of position.x in retail. The body is exact when position.w is written once more after the w fields of the three axes, but retail holds only one store of it (blocker 19). | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_01:0x1774B8`](../../nonmatching/levels/LEVEL_01_1774B8.c) | 356 | 6 | 83 (33) | The first loop: retail loads the sweep of the orbit before the entry jump and keeps three constants inside the loop, this source moves them out. A compare of the angle with the sweep whose result nobody reads makes the body exact, but retail shows no instruction of it (blocker 19). | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_16:0x0A7060`](../../nonmatching/levels/LEVEL_16_0A7060.c) | 1,396 | 5 | 27 (23) | Registers and order around the second bar. An unread check that the ratio lies between 0.0 and 1.0 makes the body exact, but retail shows no instruction of it (blocker 19). LEVEL_01:0x0B8020 is the same function in the single player modules. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_16:0x1130A8`](../../nonmatching/levels/LEVEL_16_1130A8.c) | 984 | 5 | 27 (28) | The choice of reload registers in the two group loops. One read of D_001B4C28 before the second loop whose value nobody uses makes the body exact, but retail shows no instruction of it (blocker 19). | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_16:0x11C3E0`](../../nonmatching/levels/LEVEL_16_11C3E0.c) | 780 | 5 | 26 (12) | Registers and order of the color mix. A clamp of the ratio whose result nobody reads makes the body exact, but retail shows no instruction of it (blocker 19); LEVEL_01:0x0D98E0 has such a test with a compare in retail. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_16:0x168D58`](../../nonmatching/levels/LEVEL_16_168D58.c) | 1,092 | 1 | 7 (7) | The high halves of the addresses of D_001A4444 and D_001BE080 are exchanged between $fp and $t1. A test of the bit (D_001A4444 >> i) & 1 in the search over the two players, whose chosen value is replaced before it is read, makes the body exact, but retail holds no instruction of it. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_19:0x15C910`](../../nonmatching/levels/LEVEL_19_15C910.c) | 1,840 | 1 | 9 (9) | Nine float register numbers in state 0. An unread check that the angle lies between -pi and pi before the cosine makes the body exact, but retail shows no instruction of it (blocker 19). | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_22:0x115E60`](../../nonmatching/levels/LEVEL_22_115E60.c) | 572 | 2 | 29 (27) | Order and registers of the two conversions from degrees. In retail a block ends right after the two stores of the settings. A test of the third setting against 1.0 there, as in the accepted ring drawing LEVEL_22:0x116590, that chooses a size which is replaced before it is read makes the body exact, but retail holds no instruction of it. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-
-**One decision of the compiler is not explained.**
-
-All blocks, calls and nearly all registers agree. The header of each file names
-the decision and what would change it.
-
-| Function | Bytes | Placements | Words | Remaining difference | Reopening condition |
-| --- | ---: | ---: | ---: | --- | --- |
-| [`LEVEL_01:0x08ECC0`](../../nonmatching/levels/LEVEL_01_08ECC0.c) | 668 | 20 | 4 (4) | Two registers: the high half of the address of D_001F62C8 is in $v1 in retail and in $v0 here, and the copied third word the other way round. That address is the only value of its block, so another value in $v0 has to end right before it. A constructor that writes straight into D_001F62C8 would give that, but the compiler builds the value on the stack first, because the source is read through a pointer. | Reopen with a statement that leaves a value in $v0 before the vector copy. |
-| [`LEVEL_03:0x1A76D0`](../../nonmatching/levels/LEVEL_03_1A76D0.c) | 2,940 | 5 | 2 (2) | The loads of position.y and position.x stand in each other's place. Retail loads x last; in this place x lives so short here that it gets $f0 instead of $f2. The four loads in the do { } while (0) group stay together in both scheduling passes; with a group of the three position loads alone 5 words differ. The screen position has a variable of its own, which settles the depth. | Reopen with a form that loads position.x last and still gives it $f2. |
-| [`LEVEL_05:0x17EF38`](../../nonmatching/levels/LEVEL_05_17EF38.c) | 1,260 | 1 | 29 (30) | Float registers in the matrix block, and the order of two loads and four stores there. The translation row is computed and stored after the two scaled rows, which settles the saved registers. Retail gives the three values of that row $f12 to $f14, after all other values of the block; here they get $f1, $f2 and $f5. With another order of the statements every instruction stands where retail has it, and 34 words differ in float registers only. | Reopen with a form in which the three values of the translation row live longer than one block. |
-| [`LEVEL_08:0x018A98`](../../nonmatching/levels/LEVEL_08_018A98.c) | 244 | 20 | 6 (6) | The high halves of the addresses of D_00237F44 and D_00237F48 are exchanged between $s5 and $s6. The names of the variables, which are made from the addresses of the module, decide it: the same source is exact at eleven other levels, and the pass that shares common expressions orders its table by a hash of the names. Which step turns the pair round here is not found. About 1,300 divisions into helpers were measured, 1,000 of them also with the older compiler. | Reopen when an original name of one of the two variables is known. |
-| [`LEVEL_15:0x131740`](../../nonmatching/levels/LEVEL_15_131740.c) | 1,280 | 2 | 89 (16) | The end of the inner loop: retail holds the remains of the constructor loop of a local array with one element, a zero move and a split loop increment. A loop over one element in C keeps its counter and branch and is 28 bytes longer. | Reopen with a compiler that removes this loop after the registers are assigned. |
-
-**Equal bytes, source not accepted.**
-
-These sources give the retail bytes, but the source or its names need another
-review.
-
-| Function | Bytes | Placements | Words | Remaining difference | Reopening condition |
-| --- | ---: | ---: | ---: | --- | --- |
-| [`LEVEL_01:0x05D5C0`](../../nonmatching/levels/LEVEL_01_05D5C0.c) | 960 | 15 | 0 (0) | None in the bytes, the source is not accepted: the loop index is increased in the branch that leaves the loop and never read again, and retail holds no instruction of it (blocker 19). Any second write of the index in that branch gives the bytes, so they do not show which one the original has. With a plain index nine words differ: the compiler steps a pointer through the routes, and retail computes the address in every turn. About 1,900 forms without such a write leave nine words or more. | Reopen with evidence of the original statement in the retail code, or when the rule of blocker 19 changes. |
-| [`LEVEL_01:0x0C2398`](../../nonmatching/levels/LEVEL_01_0C2398.c) | 1,904 | 20 | 0 (0) | None in the bytes, the source is not accepted: the order of two saved addresses depends on the names of the two variables, and the assembler label of D_001FEF8C, which repeats its own name, only changes that order. LEVEL_05, LEVEL_15 and LEVEL_21 are accepted without the label; without it LEVEL_01 differs in the two registers. | Reopen with a source in which the order of the two addresses follows from the statements. |
+None is left. Every function of the level modules has an accepted source at
+every place, apart from the two that are listed as assembly. The functions that
+stood here are [accepted
+now](#usa-level-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026).
 
 ## USA BOOT functions settled by types, unions and traces (23 December 2026)
 
@@ -772,6 +804,7 @@ The leading empty instruction of `snNotifyDebugger`, `snAllBreaksOut` and
 `snAllBreaksIn` has no C form. They look like assembly hooks for the
 debugger. The [assembly table](../../config/handwritten_asm.tsv) does not take
 them: they hold no instruction of its classes ([review of 23 December](#original-assembly-behind-accepted-bodies-23-december-2026)).
+Since 23 December 2026 all three are C [with a mark](#usa-boot-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026) at that instruction.
 
 ## USA shared 184-byte candidates (13 December 2026)
 
@@ -2813,7 +2846,7 @@ helpers under the rule of OpenRAC/rac1-decomp and OpenRAC/rac2-decomp
 modules and 11 of the boot. Each source was compiled with five forms of the same
 six instructions. 18 of these sources are accepted. The other two, those of
 `LEVEL_01:0x088350` and `SKIN_DrawMesh`, had the test that is described below
-and are held. `LEVEL_01:0x0346E8`, `LEVEL_01:0x0999B0` and `func_01E79510` became
+and were held until the rule of the mark came. `LEVEL_01:0x0346E8`, `LEVEL_01:0x0999B0` and `func_01E79510` became
 exact later the same day, with the accepted form only.
 
 | Operands and qualifier of the block | Exact sources |
@@ -2849,19 +2882,22 @@ Four other measurements of the same day settled further differences:
   of its channel control word through a pointer parameter of an inline function.
   With the same assignments on the local variable itself, 23 words differ.
 
-`LEVEL_01:0x088350` and `SKIN_DrawMesh` are held. They are exact only when they
-test the end flag once more behind their command loop, `if (done)`, and retail
-shows no instruction of that test. Without it six words differ in each. The
+`LEVEL_01:0x088350` and `SKIN_DrawMesh` are exact only when they test the end
+flag once more behind their command loop, `if (done)`, and retail shows no
+instruction of that test. The test has a
+[mark](#usa-level-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026).
+Without it six words differ in each. The
 compiler computes the address of `g_cntTag` before the loop when every exit of
 the loop reaches the last flush; retail computes it again
 ([details](#usa-functions-that-call-the-reviewed-ee-helpers-23-december-2026)).
 
-232 of the 253 tags now stand in accepted C, and the other 21 are those of
-these two functions. `LEVEL_01:0x08A0A0` remains for its 48-byte copy, which
-uses `$t0` to `$t2` and a `nop` between the loads and stores, at one place in
-each level module and nowhere in the boot. With a private stand-in for that
-block 20 words differ, all of them the 16-byte save of `$s1` and the larger
-frame for it. RAC1 and RAC2 copy one quadword through `$v0`. Their versions of
+All 253 tags now stand in accepted C, 21 of them in these two functions.
+`LEVEL_01:0x08A0A0` has a 48-byte copy, which uses `$t0` to `$t2` and a `nop`
+between the loads and stores, at one place in each level module and nowhere in
+the boot. It is a [marked
+block](#usa-level-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026)
+there. The 16-byte save of `$s1` and the larger frame for it need a second
+mark; without that one 20 words differ. RAC1 and RAC2 copy one quadword through `$v0`. Their versions of
 the SIF library do not store `$gp` where the functions of this game do, so they
 have no helper for it. OpenRAC/rac3-decomp has some in `include/cpu.h`, which 15 boot
 functions [use here](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026) since the same day.
@@ -3138,6 +3174,7 @@ These entries record earlier attempts and additions in their original order. Use
 - [Original assembly classification (26 November 2026)](#original-assembly-classification-26-november-2026)
 - [Original assembly behind accepted bodies (23 December 2026)](#original-assembly-behind-accepted-bodies-23-december-2026)
 - [Original assembly counted as finished (23 December 2026)](#original-assembly-counted-as-finished-23-december-2026)
+- [Code that only steers the compiler (23 December 2026)](#code-that-only-steers-the-compiler-23-december-2026)
 - [USA level sources and call contracts (26-27 November 2026)](#usa-level-sources-and-call-contracts-26-27-november-2026)
 - [Context-assisted structural search (27 November 2026)](#context-assisted-structural-search-27-november-2026)
 
@@ -3222,7 +3259,7 @@ excluded from its C size.
 | [`0x00D298`](../../src/levels/frontend/FRONTEND_00D298.c) (accepted 22 December 2026), 896 bytes | `gnu-ee-trial` links 872 bytes, first difference at byte 0; six call targets remain in order. Its C signature now agrees with the exact 212-byte callers' register roles, while the original formal argument order remains unproved. | Recover the missing saved-register and branch structure. |
 | [`0x00D948`](../../src/levels/frontend/FRONTEND_00D948.c) (accepted 22 December 2026), 744 bytes | `gnu-ee-trial-divpad` links 728 bytes, first difference at byte 16. | Resolve color-state register lifetime and glyph-unpacking schedule. |
 | [`0x00FC88`](../../src/levels/shared/FRONTEND_00FC88.c) (accepted 6 December 2026), 732 bytes | `gnu-ee-trial` links 736 bytes, first difference at byte 8. | Recover lifetimes of the module base, flags pointer and checksum. |
-| [`0x011AD8`](../../nonmatching/levels/FRONTEND_011AD8.c), 744 bytes | `sdk991111sq` links 760 bytes, first difference at byte 0; its stack frame and final tail calls differ. | Find a measured source/profile that retains the retail quadword frame and call endings. |
+| [`0x011AD8`](../../src/levels/frontend/FRONTEND_011AD8.c) (accepted 23 December 2026), 744 bytes | `sdk991111sq` links 760 bytes, first difference at byte 0; its stack frame and final tail calls differ. | Find a measured source/profile that retains the retail quadword frame and call endings. |
 | [`0x0149D0`](../../src/levels/frontend/FRONTEND_0149D0.c) (accepted 22 December 2026), 1,084 bytes | Pinned GNU EE links 1,064 bytes, first difference at byte 4; eleven calls retain their order but three branches are missing. | Recover the omitted control-flow paths and live ranges. |
 | [`0x016CD8`](../../src/levels/frontend/FRONTEND_016CD8.c) (accepted 22 November 2026), 1,012 bytes | Pinned GNU EE links 1,012 bytes, first difference at byte 470; the remaining register allocation differs despite equal length. | Recover the C expression and temporary lifetime that select the retail general registers. |
 | [`0x01F9A0`](../../src/levels/frontend/FRONTEND_01F9A0.c) (accepted 22 December 2026), 984 bytes | Pinned GNU EE links 968 bytes, first difference at byte 12. | Recover the parameter and local-variable live ranges. |
@@ -5682,6 +5719,52 @@ hold no `por` at all, and each one in the three video routines joins two
 registers. The header of the table says so since 23 December 2026; no row
 changed.
 
+### Code that only steers the compiler (23 December 2026)
+
+Since this day such code is accepted as a last resort, with a `FAKEMATCH` mark at every site
+([working rule 6](../../AGENTS.md#seven-working-rules)). The project owner took the rule from the
+sister projects:
+
+| | RAC1 (`b6d2aad4a`) | RAC2 (`7546499e9`) | RAC3 (`081408d8`) |
+| --- | --- | --- | --- |
+| Rule | `docs/contributing/style.md`, "Allowed hacks" | `AGENTS.md`, "Fakematch exception" | `AGENTS.md`, "Matching rules" |
+| Ordinary forms | `do { } while (0)` groups, no-op expressions, dead branches | the same, after the plain forms have failed | the same |
+| Register variable, empty barrier | not allowed | not allowed | a last resort |
+| Assembly block inside a C function | not allowed; a shared helper instead | not allowed; a shared helper instead | the very last resort |
+| Mark | a comment at every site | a comment at every site | a comment, and a row in `config/fakematch.tsv` |
+| Counted as | matched C | matched C | matched C |
+
+This project takes the order, the mark and the table of RAC3. It does not take over that RAC3
+accepts a whole function as assembly.
+
+**The accepted sources at commit `b6f2c6a2b`.** Every source was read by a program that parses C,
+C++ and macros and follows each local variable. It took each doubtful form away and compiled both
+texts with the compiler line of the source. A form that changes nothing gets no mark. When the
+lost instructions are the operation itself, retail executes it, and it gets none either. The
+others are fakematches: 2,342 sites in 1,273 sources and two shared headers, address copies
+included. All are ordinary forms; no accepted source holds a register variable, a barrier or an
+assembly block outside the helpers and the `multu` primitive of GCC's own `longlong.h`.
+
+| Form | Sites |
+| --- | ---: |
+| `do { } while (0)` around plain statements | 1,633 |
+| the same inside a macro that holds one statement or has one use | 498 |
+| a value, test or branch without an instruction of its own in retail, or a `volatile` without a second writer | 211 |
+
+Not marked, with the reason:
+
+- 703 macros that wrap several statements or an `if` and are used more than once in their
+  file. RAC1 and RAC2 write their vertex macros that way too.
+- 212 macros of public library sources (newlib, GCC), as upstream has them.
+- Sums, differences and products with `0.0f`, a store that is written twice, two equal
+  branches, a value that nobody reads after retail has computed it: retail executes them.
+- Local variables that only reserve frame space. RAC2 leaves them without a mark; RAC1 marks one
+  of two equal cases (`src/game/ui/pause.c`, `overlays/shared/pause_menu.c`).
+- 59 groups and macros, with 176 address copies, whose removal changes no instruction. They
+  steer nothing. 173 of the copies are gone since the same change, with the same objects. Three
+  stay, in `LEVEL_15_123550.c`, `LEVEL_07_1F8B68.c` and `LEVEL_16_06C768.cc`, because the object
+  changes outside its code.
+
 ### Original assembly counted as finished (23 December 2026)
 
 The ByteMatch report had left the units of `config/handwritten_asm.tsv` open. It now
@@ -5715,8 +5798,8 @@ instruction: measured on the 285 boot and all level functions of RAC1 and on the
 **New rows:** 14 units with 1,676 bytes. The table then had 112 boot units (17,000
 bytes) and 2 level shapes (596 bytes). Since the change of the
 [alignment words](#alignment-words-behind-accepted-boot-bodies-23-december-2026)
-the same day, six of the units are 64 bytes shorter. Four units left the table
-because [their C is exact](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026); 108 units with 16,260 bytes remain.
+the same day, six of the units are 64 bytes shorter. Six units left the table
+because their C is exact ([four](#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026), [two](#usa-boot-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026)); 106 units with 15,808 bytes remain.
 
 | Unit | Bytes | Evidence |
 | --- | ---: | --- |
@@ -5732,7 +5815,7 @@ that accepted sources hold, the 1,644 accepted boot bodies (449,956 bytes) and t
 107,552 accepted level placements (35,505,372 bytes) have no system, VU0, `cache`,
 `pref` or trapping `addi` instruction, and no packed multimedia instruction but `por`.
 
-**Left open,** because this evidence is missing:
+**Left open at first,** because this evidence is missing. All of these functions are [C with marks](#usa-boot-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026) since the same day:
 
 - `StartThread` (376 bytes) and `GetTimerSystemTime` (124 bytes) are compiled code
   around one inline block of ordinary instructions. RAC3 has both as C functions
@@ -5747,9 +5830,8 @@ that accepted sources hold, the 1,644 accepted boot bodies (449,956 bytes) and t
 - `radmemset`, `radmemset16`, `radmemcpy`, `func_01EA9860` and `func_01EB2F30`
   (10,624 bytes together) are compiled code around inline
   multimedia instructions (`pcpyld`, `pref`, `plzcw`, `pextlw` and others). No
-  accepted C holds these, but RAC1 and RAC2 list no compiled function for that
-  reason. `func_01EB2F30` is exact when its twelve operations are inline
-  statements, so a reviewed helper would make it C.
+  accepted C held these, but RAC1 and RAC2 list no compiled function for that
+  reason.
 - `snNotifyDebugger`, `snAllBreaksOut` and `snAllBreaksIn` (12 bytes each) are an empty
   function behind one `nop`. A `nop` proves nothing, and 12 bytes are too short for
   RAC2's rule of identity.
@@ -5764,13 +5846,13 @@ The assembler starts every function at a multiple of 8 bytes, so a body of 8n +
 label interval ended there or when the body had no symbol. Inside an interval
 the zero words behind the other accepted bodies counted as open code.
 `tools/boot_zero_padding.py` now measures every run of zero words behind an
-accepted body, up to the next code: 298 runs with 1,252 bytes in
+accepted body, up to the next code: 301 runs with 1,272 bytes in
 [`config/boot/interior_alignment.tsv`](../../config/boot/interior_alignment.tsv).
 The body ends with its return and delay slot, so nothing runs into these words.
 
 With the 18 words of removed functions that are proved [since the same
 day](../research/level-function-inventory.md#words-left-of-removed-functions),
-504 bytes leave the counted code: 360 bytes of alignment words and 144 bytes at
+524 bytes leave the counted code: 380 bytes of alignment words and 144 bytes at
 two places of removed functions. No function is matched by this change. 68 open
 report units held nothing else and are gone.
 

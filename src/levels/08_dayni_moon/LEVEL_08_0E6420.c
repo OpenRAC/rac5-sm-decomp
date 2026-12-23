@@ -60,7 +60,7 @@ extern void func_137108(Vec3 *out, const Mat4 *matrix, const Vec3 *v);
 
 /* Releases a particle and clears the pointer to it; the one being updated is only marked as released. */
 #define RELEASE_PARTICLE(slot)             \
-    do {                                   \
+    {                                      \
         if ((slot) != 0) {                 \
             if ((slot) == D_0023F258) {    \
                 D_0023F258 = 0;            \
@@ -69,7 +69,7 @@ extern void func_137108(Vec3 *out, const Mat4 *matrix, const Vec3 *v);
             }                              \
         }                                  \
         (slot) = 0;                        \
-    } while (0)
+    }
 
 static __inline__ void Add(Vec3 *out, const Vec3 *a, const Vec3 *b)
 {

@@ -169,7 +169,7 @@ int func_1065D8(Vertex *out, int capacity, Group *group, Settings *settings)
                 z = frame->position.z + frame->right.z * across + frame->up.z * along + frame->front.z * particle->height;
                 particle->color = (particle->color & 0xFFFFFF) | (MixInt(swirl->alpha_start, swirl->alpha_end, particle->time) << 24);
                 /* Skips the sprite when it is behind the camera or completely off the screen. */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 171 of 538 words differ */
                     clip_x = x * m00 + y * m10 + z * m20 + m30;
                     clip_y = x * m01 + y * m11 + z * m21 + m31;
                     clip_z = x * m02 + y * m12 + z * m22 + m32;
@@ -195,7 +195,7 @@ int func_1065D8(Vertex *out, int capacity, Group *group, Settings *settings)
                         goto next;
                 } while (0);
                 /* Writes the two corners of the sprite. */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 32 of 538 words differ */
                     vertex->u = 0.0f;
                     vertex->v = 0.0f;
                     vertex->x = left;
@@ -203,7 +203,7 @@ int func_1065D8(Vertex *out, int capacity, Group *group, Settings *settings)
                     vertex->z = level;
                     vertex->w = 1.0f;
                     SetColor(vertex, &particle->color);
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                         Vertex *second = vertex + 1;
 
                         second->u = texture & 0xFFFF;

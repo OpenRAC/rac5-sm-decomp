@@ -236,7 +236,7 @@ void func_1BB500(Game *game)
                 game->state = 4;
             } else if (score >= config->goal) {
                 /* an object of another class reached the goal: show its score and stop here */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                     game->state = 3;
                     game->timer = 30.0f;
                     ShowScore(i, score, color);

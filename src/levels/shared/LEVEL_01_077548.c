@@ -136,12 +136,12 @@ static __inline__ void AddScaled(Vec3 *out, const Vec3 *in, float scale)
 
 /* The first visible vertex keeps its own pointer. */
 #define SET_FIRST(VERTEX, S, T, COLOR, X, Y, Z)                          \
-    do {                                                                 \
+    {                                                                    \
         Vertex *first = &(VERTEX);                                       \
                                                                          \
         SET_TEXTURE(*first, S, T);                                       \
         SET_COLOR(first, COLOR, X, Y, Z);                                \
-    } while (0)
+    }
 
 #define SET_NEXT(VERTEX, S, T, COLOR, X, Y, Z)                           \
     do {                                                                 \
@@ -240,7 +240,7 @@ int func_077548(Vertex *vertices, int capacity, ParticleList *head, View **view)
             z3 = endZ - sideZ;
             color = settings->color;
             if (end - out >= 6) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 112 of 599 words differ */
                     Vertex *vertex;
 
                     SET_CLEAR(out[0], 0.0f, 0.0f, x0, y0, z0);

@@ -78,7 +78,7 @@ void func_032A98(Object *object, int sprite, float size, float height)
     m15 = func_09C430(0, 0)->matrix[15];
 
     position = &object->position;
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
         x = position->x;
         y = position->y + height;
         z = position->z;

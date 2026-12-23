@@ -217,40 +217,40 @@ int func_1D9330(Vertex *vertices, int capacity, Block *head, const Context *cont
                 z1 = left_z + up_z;
                 first_s = 0.0f;
                 first_t = 0.0f;
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 40 of 708 words differ */
                     Vertex *second;
                     Vertex *vertex;
 
-                    do {
-                        SET_TEXTURE(out, first_s, first_t)
-                        CLEAR_COLOR(out)
-                        SET_POSITION(out, x0, y0, z0)
-                    } while (0);
-                    do {
+                    /* The strip starts with a transparent vertex. */
+                    SET_TEXTURE(out, first_s, first_t)
+                    CLEAR_COLOR(out)
+                    SET_POSITION(out, x0, y0, z0)
+
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 12 of 708 words differ */
                         second = out + 1;
                         SET_TEXTURE(second, first_s, first_t)
                         SET_COLOR(second, color)
                         SET_POSITION(second, x0, y0, z0)
                     } while (0);
-                    do {
-                        vertex = out + 2;
-                        SET_TEXTURE(&out[2], first_s, 1.0f)
-                        SET_COLOR(vertex, color)
-                        SET_POSITION(vertex, x1, y1, z1)
-                    } while (0);
-                    do {
+
+                    vertex = out + 2;
+                    SET_TEXTURE(&out[2], first_s, 1.0f)
+                    SET_COLOR(vertex, color)
+                    SET_POSITION(vertex, x1, y1, z1)
+
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                         vertex = out + 3;
                         SET_TEXTURE(&out[3], 1.0f, first_t)
                         SET_COLOR(vertex, color)
                         SET_POSITION(vertex, x2, y2, z2)
                     } while (0);
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 81 of 708 words differ */
                         vertex = out + 4;
                         SET_TEXTURE(&out[4], 1.0f, 1.0f)
                         SET_COLOR(vertex, color)
                         SET_POSITION(vertex, x3, y3, z3)
                     } while (0);
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 11 of 708 words differ */
                         SET_TEXTURE(&out[5], 1.0f, 1.0f)
                         CLEAR_COLOR(&out[5])
                         SET_POSITION(&out[5], x3, y3, z3)

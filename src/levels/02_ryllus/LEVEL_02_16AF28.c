@@ -164,7 +164,7 @@ static __inline__ void FaceTarget(Obj *o, Walk *walk, const float *settings)
 
 static __inline__ void Fall(Obj *o, float gravity)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 6 of 193 words differ */
         Body *body = o->body_58;
 
         body->fall_3C -= gravity;

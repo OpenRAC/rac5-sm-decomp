@@ -85,7 +85,7 @@ static __inline__ Vertex *AllocateVertices(unsigned int view, unsigned int state
     } while (0)
 
 #define SET_COLOR_VERTEX(vertex, tu, tv, color, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 101 of 468 words differ */ \
         SET_VERTEX(vertex, tu, tv, RED(color), GREEN(color), BLUE(color), ALPHA(color), px, py, pz); \
     } while (0)
 

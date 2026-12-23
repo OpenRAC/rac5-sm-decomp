@@ -84,7 +84,7 @@ extern unsigned int func_233E00(float value);
 
 /* Frees a particle record, or marks it when it is the one being updated, and clears the pointer. */
 #define RELEASE(particle)                     \
-    do {                                      \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         if (particle != 0) {                  \
             if (particle == D_0023F258.record) \
                 D_0023F258.record = 0;        \

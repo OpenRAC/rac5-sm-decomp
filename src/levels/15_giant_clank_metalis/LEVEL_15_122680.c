@@ -193,7 +193,7 @@ int func_122680(Vertex *output, int capacity, Batch *head, const Context *contex
             x = point->position.x;
             y = point->position.y;
             z = point->position.z;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 clip_x = x * m00 + y * m10 + z * m20 + m30;
                 clip_y = x * m01 + y * m11 + z * m21 + m31;
                 clip_z = x * m02 + y * m12 + z * m22 + m32;
@@ -219,12 +219,12 @@ int func_122680(Vertex *output, int capacity, Batch *head, const Context *contex
             } while (0);
             shade = (int)(level * 255.9f);
             color = 0xFF000000 | (shade << 16) | (shade << 8) | shade;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes shorter */
                 out->s = 0.0f;
                 out->t = 0.0f;
                 SetPosition(out, left, top, depth);
                 SetColor(out, color);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                     second = out + 1;
                     second->s = (float)(extent & 0xFFFF);
                     second->t = (float)((extent >> 16) & 0xFFFF);

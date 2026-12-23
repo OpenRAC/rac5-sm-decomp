@@ -227,7 +227,7 @@ static inline void SetVertex(Vertex *vertex, float u, float v, unsigned int colo
 }
 
 #define WRITE_VERTEX(vertex, u, v, color, position) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 16 bytes shorter */ \
         SetVertex(vertex, u, v, color, position); \
     } while (0)
 

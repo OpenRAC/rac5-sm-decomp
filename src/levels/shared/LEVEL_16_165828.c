@@ -92,7 +92,7 @@ static __inline__ float Row(float x, float y, float z, float a, float b, float c
 }
 
 #define SET_VERTEX(vertex, tu, tv, red, green, blue, alpha, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 56 of 306 words differ */ \
         Vertex *second = (vertex); \
  \
         second->u = (tu); \
@@ -109,7 +109,7 @@ static __inline__ float Row(float x, float y, float z, float a, float b, float c
     } while (0)
 
 #define SET_SPRITE(vertex, u0, v0, u1, v1, red, green, blue, alpha, left, top, right, bottom, depth) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 57 of 306 words differ */ \
         Vertex *first = (vertex); \
  \
         first->u = (u0); \
@@ -195,7 +195,7 @@ int func_165828(Vertex *out, int capacity, Page *head, DrawContext *context)
                 float inv, extent, rx, ry, cx, cy, cz, ax, ay;
                 int x0, y0, x1, y1, z0;
 
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes longer */
                     x = Row(px, py, pz, m00, m10, m20, m30);
                     y = Row(px, py, pz, m01, m11, m21, m31);
                     z = Row(px, py, pz, m02, m12, m22, m32);

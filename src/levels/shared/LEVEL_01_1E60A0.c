@@ -202,7 +202,7 @@ int func_1E60A0(Vertex *out, int capacity, Block *list, Setup *setup)
                 sprite->axis_x = axis_x;
                 sprite->axis_y = axis_y;
             }
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes longer */
                 float px = x * m00 + y * m10 + z * m20 + m30;
                 float py = x * m01 + y * m11 + z * m21 + m31;
                 float pz = x * m02 + y * m12 + z * m22 + m32;
@@ -243,7 +243,7 @@ int func_1E60A0(Vertex *out, int capacity, Block *list, Setup *setup)
                     goto next;
                 color = config->rgb | ((int)(config->alpha * fade) << 24);
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 43 of 775 words differ */
                 Vertex *v = vertex;
 
                 SET_VERTEX(v + 0, 0u, 0u, x0, y0, depth);

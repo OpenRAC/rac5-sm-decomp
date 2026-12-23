@@ -109,7 +109,7 @@ void func_0A0258(const View *view, const Sprite *sprite)
     Vertex *vertex;
 
     /* Skips the sprite when it is behind the camera or completely off the screen. */
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 48 bytes shorter */
         clip_x = x * m00 + y * m10 + z * m20 + m30;
         clip_y = x * m01 + y * m11 + z * m21 + m31;
         clip_z = x * m02 + y * m12 + z * m22 + m32;
@@ -143,7 +143,7 @@ void func_0A0258(const View *view, const Sprite *sprite)
         color = sprite->color;
         first_corner = sprite->first_corner;
         second_corner = sprite->second_corner;
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 34 of 456 words differ */
             vertex->u = first_corner & 0xFFFF;
             vertex->v = (first_corner >> 16) & 0xFFFF;
             vertex->x = left;
@@ -152,7 +152,7 @@ void func_0A0258(const View *view, const Sprite *sprite)
             vertex->w = 1.0f;
             SetColor(vertex, color);
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
             Vertex *second = vertex + 1;
 
             second->u = second_corner & 0xFFFF;

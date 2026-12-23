@@ -88,7 +88,7 @@ void func_122A70(int column, int unused)
         D_001AFF08[column] += 1.0f;
     alpha = func_0A0918(D_0019E0B0) & 0xFF000000;
     for (i = 0; i < 5; i++) {
-        float offset = 0.0f;
+        float offset = 0.0f; /* FAKEMATCH: the first value is never read; it only decides which values stay in registers; without it the code is 4 bytes longer */
 
         if (D_001AFF08[column] != 0.0f) {
             float x = D_002D3340[column][i].x;

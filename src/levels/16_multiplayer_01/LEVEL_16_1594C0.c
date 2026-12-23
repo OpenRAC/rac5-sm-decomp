@@ -186,7 +186,7 @@ void func_1594C0(Object *object, float seconds)
                 goal->mode = 0;
         }
         if (object->time > 5.0f && func_0A1F18(player->slot - 1, -0x5D) == 0) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 24 of 283 words differ */
                 func_0A2180(player->slot - 1, D_001D4DC8, -0x5D, 0xFFFFFFFF);
             } while (0);
         }
@@ -195,7 +195,7 @@ void func_1594C0(Object *object, float seconds)
         if (D_001BDC30[i] == 0) {
             if ((params->stations[0]->mode != 0 && ((Station *)params->stations[0]->state)->user == player) ||
                 (params->stations[1]->mode != 0 && ((Station *)params->stations[1]->state)->user == player)) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 24 of 283 words differ */
                     func_0A7F48(player->slot - 1, D_001D4DF8, 0x685);
                 } while (0);
                 D_001BDC30[i] = 1;

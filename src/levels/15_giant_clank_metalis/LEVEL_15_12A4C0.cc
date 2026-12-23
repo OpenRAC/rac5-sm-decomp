@@ -229,7 +229,7 @@ static __inline__ void NormalizeOr(Vec3 *out, const Vec3 *v, const Vec3 *fallbac
 
 static __inline__ void SetVertex(Vertex *vertex, float u, float v, const Vec3 *position)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 137 of 675 words differ */
         vertex->u = u;
         vertex->v = v;
         vertex->q = 1.0f;

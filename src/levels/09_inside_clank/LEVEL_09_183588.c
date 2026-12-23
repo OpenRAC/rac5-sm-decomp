@@ -120,7 +120,7 @@ int func_183588(Vertex *vertices, int room, Group *list)
                 unsigned int color = (RandomInt(0, 51) << 24) | 0x552085E3;
                 Vec3 *position = &particle->object->position;
 
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 84 of 473 words differ */
                     vertex[0].u = 0.0f;
                     vertex[0].v = 0.0f;
                     vertex[0].w = 1.0f;
@@ -133,7 +133,7 @@ int func_183588(Vertex *vertices, int room, Group *list)
                     vertex[0].z = position->z - 3.0f;
                     vertex[0].q = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 31 of 473 words differ */
                     SetTexture(&vertex[1], 0.0f, 0.0f);
                     corner = &vertex[1];
                     SetColor(corner, color);
@@ -142,7 +142,7 @@ int func_183588(Vertex *vertices, int room, Group *list)
                     corner->z = position->z - 3.0f;
                     corner->q = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 37 of 473 words differ */
                     corner = &vertex[2];
                     vertex[2].u = 1.0f;
                     vertex[2].v = 0.0f;
@@ -153,7 +153,7 @@ int func_183588(Vertex *vertices, int room, Group *list)
                     corner->z = position->z + 3.0f;
                     corner->q = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                     corner = &vertex[3];
                     vertex[3].u = 0.0f;
                     vertex[3].v = 1.0f;
@@ -164,7 +164,7 @@ int func_183588(Vertex *vertices, int room, Group *list)
                     corner->z = position->z - 3.0f;
                     corner->q = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 107 of 473 words differ */
                     corner = &vertex[4];
                     vertex[4].u = 1.0f;
                     vertex[4].v = 1.0f;
@@ -175,7 +175,7 @@ int func_183588(Vertex *vertices, int room, Group *list)
                     corner->z = position->z + 3.0f;
                     corner->q = 1.0f;
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 22 of 473 words differ */
                     vertex[5].u = 1.0f;
                     vertex[5].v = 1.0f;
                     vertex[5].w = 1.0f;

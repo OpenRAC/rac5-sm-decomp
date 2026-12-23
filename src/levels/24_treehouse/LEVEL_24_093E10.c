@@ -84,7 +84,7 @@ static __inline__ void SetColor(Vertex *v, unsigned int color)
 
 /* Fills the vertex that ends the line. */
 #define SET_LAST_VERTEX(at, px, py, pz, rgba) \
-    do {                                      \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         Vertex *last = (at);                  \
                                               \
         last->s = 0;                          \
@@ -95,7 +95,7 @@ static __inline__ void SetColor(Vertex *v, unsigned int color)
     } while (0)
 
 #define SET_LINE(v, ax, ay, bx, by, depth, rgba)       \
-    do {                                               \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 16 bytes shorter */ \
         (v)->s = 0;                                    \
         (v)->t = 0;                                    \
         SetPosition(v, ax, ay, depth);                 \

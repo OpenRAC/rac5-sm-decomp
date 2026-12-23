@@ -85,7 +85,7 @@ extern int func_0B55C0(int index);
 extern unsigned int func_027810(int index, unsigned int bit);
 
 #define PLAY_LINE(line, index)                        \
-    do {                                              \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 8 bytes shorter */ \
         func_0B5C98((line), (index), 0xFFFFFFFF);     \
     } while (0)
 

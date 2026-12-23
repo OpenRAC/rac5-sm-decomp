@@ -162,7 +162,7 @@ extern unsigned int func_1A41E8(Object *object, Vec4 point);
 }
 
 #define SHOW_TEXT(voice, text) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 24 of 359 words differ */ \
         func_0B21F8(voice, text, 0xFFFFFFFF); \
     } while (0)
 

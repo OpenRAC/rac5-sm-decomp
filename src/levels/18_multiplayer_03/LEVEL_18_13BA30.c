@@ -72,7 +72,7 @@ void func_13BA30(Holder *holder, Player **active)
     if (pickup->prompts & 2) {
         if (pickup->owner == *active && func_05C148((char *)pickup->owner) != 0) {
             func_036608(*active);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 if ((D_001A2F34->kind ^ 2) != 0)
                     func_0A1178((*active)->player_number - 1, D_001D4060, -0x8A, 0xFFFFFFFFu);
             } while (0);

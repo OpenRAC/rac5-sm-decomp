@@ -134,7 +134,7 @@ extern unsigned char func_16C230(Object *object);
 }
 
 #define ShowFor(voice, text, frames) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 56 bytes shorter */ \
         func_0BA548(voice, text, frames); \
     } while (0)
 

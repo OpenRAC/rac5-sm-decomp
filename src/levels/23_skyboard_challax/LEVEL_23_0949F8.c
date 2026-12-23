@@ -36,7 +36,7 @@ typedef struct {
 } Vertex;
 
 #define SET_VERTEX(p, uv, rgba, px, py, pz)                       \
-    do {                                                          \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         (p)->u = ((uv) & 0xFFFF) * (1.0f / 32768.0f);             \
         (p)->v = (((uv) >> 16) & 0xFFFF) * (1.0f / 32768.0f);     \
         (p)->q = 1.0f;                                            \

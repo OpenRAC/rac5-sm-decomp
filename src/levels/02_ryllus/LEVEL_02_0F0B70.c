@@ -56,7 +56,7 @@ static __inline__ void Release(void *p)
 
 /* Releases an object owned by the effect, clearing the active record instead when it is that record. */
 #define RELEASE_OBJECT(p)                     \
-    do {                                      \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 12 bytes shorter */ \
         if ((p) != 0) {                       \
             if ((p) != D_0020B358.record) {   \
                 func_09DF10(p);               \
@@ -99,3 +99,25 @@ void func_0F0B70(Obj *o)
     Copy3(&m->sub->pos, &o->pos);
     m->ang = m->ang + m->dang;
 }
+
+/* RAC5 role
+ * Symbol: func_0F0B70
+ * Name: UpdateOrbitingParticlePair
+ * Kind: descriptive
+ * Subsystem: Particles / Update
+ * Confidence: high
+ * Behavior: Update function of a pair of particles that circles an object.
+ *   When the object is being removed or is in state 1 it releases the glow
+ *   particle and the main particle. Otherwise it puts the main particle at
+ *   the position of the object plus one axis times the cosine and a second
+ *   axis times the sine of its angle, moves the glow to the same point and
+ *   advances the angle by the turn rate.
+ * Evidence: The accepted emitter at LEVEL_02:0x0F0510 installs this
+ *   function and fills the two axes, the object, the glow particle and the
+ *   turn rate. func_09DF10 is PAR_UnitDestroy, and D_0020B358 holds the
+ *   particle that is being updated, which is cleared instead of released.
+ *   Bits 1 and 2 of the word at 0x64 count the steps of a removal in the
+ *   object update. What state 1 means depends on the object and is not
+ *   established.
+ * Scope: SCUS_976.15, LEVEL_02.REL + 0x0F0B70; one complete USA placement
+ */

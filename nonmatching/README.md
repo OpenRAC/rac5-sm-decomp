@@ -13,7 +13,11 @@ The accepted boot-only `MEMCARD_Busy__Fv` definition now lives in `src/boot/`.
 All other boot witnesses remain provisional here. Instruction assembly, raw encoded
 instructions and fixed-register bindings are excluded from public C attempts and
 from the compiler witness campaigns; only calls of the
-[reviewed EE helpers](../docs/gates/boot-match-scope.md) are allowed. Preserve such
+[reviewed EE helpers](../docs/gates/boot-match-scope.md) are allowed. The marked
+register variables, barriers and assembly blocks of
+[working rule 6](../AGENTS.md#seven-working-rules) belong to accepted sources: a body that is
+exact with one goes to `src/` through the usual review, it does not stay here. An
+attempt may hold an ordinary steering form with its `FAKEMATCH` comment. Preserve such
 experiments privately; leave
 their retail intervals in the assembly baseline without C credit. Symbol-only
 declaration labels for retail ELF names are allowed and emit no instructions.

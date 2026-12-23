@@ -8,9 +8,9 @@ Thanks for helping. The rules live in [`AGENTS.md`](AGENTS.md) and
    rebuilt from public sources by `bash tools/compiler/build_gnu_ee.sh`
    ([getting the tools](docs/contributing/toolchain.md),
    [docs/build/building.md](docs/build/building.md)). The pinned USA input and the SNR2 and
-   boot metadata are verified: **1,672** narrowly accepted boot placements
-   (460,576 bytes), one 476-byte frontend function, two shared level
-   functions and, counted separately, 107,796 accepted level-body placements.
+   boot metadata are verified: **1,687** narrowly accepted boot placements
+   (475,304 bytes), one 476-byte frontend function, two shared level
+   functions and, counted separately, 107,988 accepted level-body placements.
    The level compiler profiles, the complete function catalogue and
    the game-wide progress build remain open.
 2. **Choose a scope.** Check the open issues and pull requests, and keep one
@@ -58,19 +58,26 @@ progress from symbol names.
 - **Never post game data either**, not in an issue, a pull request, the
   Discord or anywhere else, including files a tool generated from your own copy
   of the disc. Describe what you see in words; retail bytes are not.
-- **Plain C.** No inline or global assembly, no fixed registers, no raw
-  instruction words and no patched compiler output to force a match. Hybrid
+- **Plain C first.** No global assembly, no raw instruction words and no patched
+  compiler output to force a match. Hybrid
   experiments stay private, and their original instructions remain in the
-  assembly baseline with no C credit. The one exception comes from
-  OpenRAC/rac1-decomp, OpenRAC/rac2-decomp and OpenRAC/rac3-decomp: a function may
-  call a reviewed helper of [`ee_helpers.h`](src/levels/shared/ee_helpers.h), a boot
-  function also one of [`ee_boot_helpers.h`](src/boot/ee_boot_helpers.h), as
-  [working rule 6](AGENTS.md#seven-working-rules) describes. Include the header with
-  its pin, `#include "ee_helpers.h" /* sha256: ... */`, and leave the assembly in it. A
-  declaration may use an assembler-name
+  assembly baseline with no C credit. [Working rule 6](AGENTS.md#seven-working-rules)
+  has two exceptions, both from OpenRAC/rac1-decomp, OpenRAC/rac2-decomp and
+  OpenRAC/rac3-decomp:
+  - A function may call a reviewed helper of
+    [`ee_helpers.h`](src/levels/shared/ee_helpers.h), a boot function also one of
+    [`ee_boot_helpers.h`](src/boot/ee_boot_helpers.h). Include the header with its
+    pin, `#include "ee_helpers.h" /* sha256: ... */`, and leave the assembly in it.
+  - Code that only steers the compiler is a **`FAKEMATCH`**: a last resort, in the
+    order ordinary form, register variable or empty barrier, small assembly block. Write
+    `/* FAKEMATCH: <what it does and why> */` at every site and run
+    `python tools/fakematch.py --write`. The function counts as matched C, and
+    every percentage names the number of such sites and functions.
+
+  A declaration may use an assembler-name
   label for a retail ELF symbol (including C++ names); this names a symbol and
   does not emit instructions. The repository check and the boot and level gates
-  enforce this distinction, including a check of the preprocessed input.
+  enforce these rules, including a check of the preprocessed input.
 - **C++ where it is natural.** A `.cc` source selects the pinned C++ compiler
   (`prodg2953cxx`), follows the rules above and defines one external function in
   `extern "C"`. Inline functions, templates and class members may serve it, but the
@@ -294,9 +301,13 @@ Use the seven rules in `AGENTS.md` throughout a small, coherent change:
   a reopening trigger in its existing near-miss entry. Keep raw logs privately;
   no committed campaign queue or experiment ledger is needed.
 - Cleanup must preserve qualified output and original behavior. Recheck affected
-  callers after type/header changes. Do not fix retail bugs, add artificial dead
-  operations, or introduce PC behavior into a matching change. Platform ports and
+  callers after type/header changes. Do not fix retail bugs or introduce PC
+  behavior into a matching change. Platform ports and
   deliberate behavior fixes need separate scope and validation.
+- Look for code that only steers the compiler: a value that nobody reads, a second
+  write, a group, a branch that is never taken. Each one is a `FAKEMATCH` site with a
+  reason, or an operation that retail executes too, or it goes. Ask what the earlier steps
+  of working rule 6 left different, and prefer the pull request that removes a mark.
 - Keep the public change focused: named source, useful explanations, maintained
   tools and their tests. `scratch/`, `_scratch*/`, private paths, generated screening
   output and toolchain experiments stay out of Git. Preserve useful variants under

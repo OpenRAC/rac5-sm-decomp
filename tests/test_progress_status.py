@@ -7,9 +7,11 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import boot_c_campaign  # noqa: E402
+import progress_status  # noqa: E402
 from boot_trial_gate import accepted_body_bytes  # noqa: E402
 from progress_status import (  # noqa: E402
     OUTPUT, ROOT, public_evidence, snapshot, summary_table)
@@ -42,9 +44,33 @@ class ProgressStatusTests(unittest.TestCase):
         self.assertIn("`overall_percent` stays `null`", block)
         c_bytes = report["boot"]["accepted_c_bytes"] + report["levels"]["accepted_level_map_bytes"]
         self.assertIn(f"Exact C alone is {c_bytes:,} bytes", block)
+        mark = report["fakematch"]
+        functions = mark["boot_functions"] + mark["level_functions"]
+        self.assertIn(f"of these {functions:,} functions "
+                      f"({mark['boot_bytes'] + mark['level_bytes']:,} bytes) with a FAKEMATCH mark", block)
+        self.assertIn(f"lists the {mark['sites']:,} sites in {mark['sources']:,} sources", block)
+
+    def test_marked_functions_are_a_part_of_the_accepted_c(self) -> None:
+        report = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        mark = report["fakematch"]
+        self.assertIs(mark["counted_as_c"], True)
+        self.assertEqual(sum(mark["sites_by_kind"].values()), mark["sites"])
+        self.assertLessEqual(mark["boot_functions"], len(report["boot"]["accepted_functions"]))
+        self.assertLessEqual(mark["boot_bytes"], report["boot"]["accepted_c_bytes"])
+        self.assertLessEqual(mark["level_functions"], report["levels"]["accepted_level_map_functions"])
+        self.assertLessEqual(mark["level_bytes"], report["levels"]["accepted_level_map_bytes"])
+        self.assertGreaterEqual(mark["sites"], mark["sources"])
+        first = ("src/boot/_exit.c", "_exit", "ordinary", "a dead write")
+        with patch.object(progress_status, "read_fakematch", return_value=[first]), \
+                patch.object(progress_status, "marked_sources", return_value={first[0]: 1}):
+            changed = progress_status.fakematch_summary({"map_fakematch_functions": 0,
+                                                         "map_fakematch_bytes": 0})
+        self.assertEqual((changed["sites"], changed["boot_functions"]), (1, 1))
+        self.assertGreater(changed["boot_bytes"], 0)
 
     def test_readme_takes_progress_from_bytematch(self) -> None:
-        # The README shows ByteMatch's badges only, so progress never needs a README commit.
+        # The README shows ByteMatch's badges. Its own number is the count of marked functions
+        # beside them, which tools/check_doc_figures.py --write keeps current.
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("bytematch.dev/OpenRAC/rac5-sm-decomp.svg", readme)
         self.assertNotIn("<!-- progress", readme)

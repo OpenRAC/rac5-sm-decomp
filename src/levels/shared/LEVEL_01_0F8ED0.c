@@ -160,7 +160,7 @@ static inline void SetSecond(Vertex *vertex, int x, int y, int z, unsigned int c
 
 /* The second vertex completes the sprite. */
 #define WRITE_LAST(vertex, x, y, z, corner, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 75 of 762 words differ */ \
         SetSecond(vertex, x, y, z, corner, color); \
     } while (0)
 
@@ -228,7 +228,7 @@ int func_0F8ED0(Vertex *vertices, int count, Block *group, DrawContext *context)
             int smoke_left, smoke_top, smoke_right, smoke_bottom;
             int depth;
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 float screen_x = x * m00 + y * m10 + z * m20 + m30;
                 float screen_y = x * m01 + y * m11 + z * m21 + m31;
                 float screen_z = x * m02 + y * m12 + z * m22 + m32;

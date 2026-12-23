@@ -314,7 +314,7 @@ static inline float ToRadians(float degrees)
 
 static inline float RecoilLean(float time)
 {
-    float angle = 0.0f;
+    float angle = 0.0f; /* FAKEMATCH: the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer */
 
     if (time < 0.09f)
         angle = ToRadians(Mix(0.0f, -20.0f, time / 0.09f));
@@ -370,14 +370,14 @@ extern "C" void func_032A00(Object *object)
         float change;
 
         locked = 1;
-        change = 0.0f;
+        change = 0.0f; /* FAKEMATCH: the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1432 words differ */
         if (player->state == 0x34) {
             Normalize(&player->movement);
             if (player->flags & (1L << 49)) {
                 angle = func_0DBA60(wanted, (Vec4 *)&player->aim, 1); /* computed and not used */
                 dot = Dot(&player->body->right, (Vec4 *)&player->aim);
                 if (dot < 0.0f)
-                    angle = -angle;
+                    angle = -angle; /* FAKEMATCH: the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1432 words differ */
                 change = func_0DBA60(wanted, &player->last_direction, 1);
                 if (change < 1.9198622f)
                     player->next_state = 2;
@@ -396,7 +396,7 @@ extern "C" void func_032A00(Object *object)
                 pose->heading = heading;
             }
         } else {
-            float turned = 0.0f;
+            float turned = 0.0f; /* FAKEMATCH: the first value is never read; it only changes the order of the code around it; without it 67 of 1432 words differ */
 
             Normalize(&player->movement);
             if (player->flags & (1L << 49)) {

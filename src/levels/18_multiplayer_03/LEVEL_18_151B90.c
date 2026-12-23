@@ -316,7 +316,7 @@ float func_151B90(Object *o, Matrix *matrix, int strong)
     for (j = 2; j < 8; j += 2)
         func_0F9ED0(&min, &max, &state->points[j], 0.75f);
     total = Collect(&min, &max);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 10 of 573 words differ */
         entry = D_001DE848;
     } while (0);
     end = entry + total;

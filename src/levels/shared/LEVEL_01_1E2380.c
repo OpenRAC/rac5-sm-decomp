@@ -229,7 +229,7 @@ int func_1E2380(Vertex *output, int capacity, Batch *head, const Context *contex
                 z += dz * pull;
             }
             near = timing->size;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 clip_x = x * m00 + y * m10 + z * m20 + m30;
                 clip_y = x * m01 + y * m11 + z * m21 + m31;
                 clip_z = x * m02 + y * m12 + z * m22 + m32;
@@ -253,12 +253,12 @@ int func_1E2380(Vertex *output, int capacity, Batch *head, const Context *contex
                 if (over_x > limit_x || over_y > limit_y)
                     goto next;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 out->s = 0.0f;
                 out->t = 0.0f;
                 SetPosition(out, left, top, depth);
                 SetColor(out, 128.0f);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                     second = out + 1;
                     second->s = (float)width;
                     second->t = (float)height;

@@ -17,7 +17,7 @@
  */
 
 /* FRONTEND.REL:0x00EE90 */
-int func_00EE90(unsigned int *volatile stream, unsigned int *texture, unsigned int format, unsigned int count, int x, int y, int scale_x, int scale_y, int cosine, int sine, int amount)
+int func_00EE90(unsigned int *volatile stream /* FAKEMATCH: nothing else writes this argument; volatile only makes the compiler store it in the frame, where nobody reads it; without it the code is 12 bytes shorter */, unsigned int *texture, unsigned int format, unsigned int count, int x, int y, int scale_x, int scale_y, int cosine, int sine, int amount)
 {
     return 0;
 }

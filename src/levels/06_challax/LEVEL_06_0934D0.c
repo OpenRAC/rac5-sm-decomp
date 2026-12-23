@@ -129,7 +129,7 @@ static __inline__ unsigned int GetTextureSize(int texture)
 
 /* Fills the vertex of the lower right corner, which carries the size of the texture. */
 #define SET_LAST_VERTEX(at, px, py, pz, extent, rgba) \
-    do {                                              \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         Vertex *last = (at);                          \
                                                       \
         last->s = (extent) & 0xFFFF;                  \
@@ -140,7 +140,7 @@ static __inline__ unsigned int GetTextureSize(int texture)
     } while (0)
 
 #define SET_SPRITE(v, ax, ay, bx, by, depth, extent, rgba)     \
-    do {                                                       \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 130 of 446 words differ */ \
         (v)->s = 0;                                            \
         (v)->t = 0;                                            \
         SetPosition(v, ax, ay, depth);                         \
@@ -210,7 +210,7 @@ void func_0934D0(View *view, const Vec3 *point, unsigned int state, float width,
     unsigned int size;
     Vertex *v;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 48 bytes shorter */
         x = px * xx + py * yx + pz * zx + tx;
         y = px * xy + py * yy + pz * zy + ty;
         z = px * xz + py * yz + pz * zz + tz;

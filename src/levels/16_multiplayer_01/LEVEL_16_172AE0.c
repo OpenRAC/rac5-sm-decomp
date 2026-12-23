@@ -78,7 +78,7 @@ void func_172AE0(Obj *obj, float step)
         if (target != 0) {
             if (!func_0A1F18(target->index - 1, -100))
                 func_0A2180(target->index - 1, D_001D7C68, -100, 0xFFFFFFFFU);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 func_116FE8(target, target, 0, 0);
             } while (0);
             func_0385E0((char *)target, 0x29);

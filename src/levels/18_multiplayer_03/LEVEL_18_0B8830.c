@@ -181,7 +181,7 @@ void func_0B8830(Pad *pad, int buttons)
 {
     /* Looked up and not used below. The game starts this test of the slot number: it loads the constant 1 and the upper half
        of the address of D_001B058C before the first call. */
-    Player *owner = GetPlayer();
+    Player *owner = GetPlayer(); /* FAKEMATCH: nobody reads this player; the lookup only accounts for a constant and half of an address in front of the first call; without it the code is 4 bytes longer */
     int mode = GetMode();
     Ring *ring = GetRing();
     int pressed;

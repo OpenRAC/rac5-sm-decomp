@@ -356,7 +356,7 @@ void func_152750(Object *object, float seconds)
             int i;
 
             for (i = 0; i < 2; i++) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 2 of 584 words differ */
                     func_0A7488(i, D_001C73D8, 0x66F);
                 } while (0);
             }
@@ -369,7 +369,7 @@ void func_152750(Object *object, float seconds)
             int i;
 
             for (i = 0; i < 2; i++) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 2 of 584 words differ */
                     func_0A7488(i, D_001C73E8, 0x66E);
                 } while (0);
             }

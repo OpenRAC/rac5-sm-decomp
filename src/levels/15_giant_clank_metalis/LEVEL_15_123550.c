@@ -181,7 +181,7 @@ int func_123550(Vertex *out, int capacity, Batch *head, Settings *settings)
                     z = origin_z + velocity_z * now;
                     width = size - size_rate * now;
                     color = PackColor((int)(red - red_rate * now), (int)(green - green_rate * now), (int)(blue - blue_rate * now), (int)now_alpha);
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 40 bytes longer */
                         clip_x = x * m00 + y * m10 + z * m20 + m30;
                         clip_y = x * m01 + y * m11 + z * m21 + m31;
                         clip_z = x * m02 + y * m12 + z * m22 + m32;
@@ -211,7 +211,7 @@ int func_123550(Vertex *out, int capacity, Batch *head, Settings *settings)
                         SET_POSITION(vertex, x0, y0, depth);
                         SET_COLOR(vertex, color);
                     } while (0);
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                         Vertex *second = vertex + 1;
 
                         SET_COORDINATES(second, corner);

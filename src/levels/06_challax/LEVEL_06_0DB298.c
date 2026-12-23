@@ -193,7 +193,7 @@ int func_0DB298(Vertex *start, int max, Emitter *head, RenderParams *params)
             int y3;
             int depth;
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 float tx = x * m00 + y * m10 + z * m20 + m30;
                 float ty = x * m01 + y * m11 + z * m21 + m31;
                 float tz = x * m02 + y * m12 + z * m22 + m32;
@@ -243,7 +243,7 @@ int func_0DB298(Vertex *start, int max, Emitter *head, RenderParams *params)
                 }
             } while (0);
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 Vertex *vertex;
 
                 SET_VERTEX(&out[0], 0, 0, x0, y0, depth);

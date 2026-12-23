@@ -30,7 +30,8 @@ ASSEMBLY = "assembly or fixed-register"
 # The closed lists. A new helper needs its evidence in the header and a review of this rule.
 HELPERS = ("CpuSync", "qpack")
 BOOT_HELPERS = ("CpuSyncP", "CpuEnableInt", "CpuGetGp", "CpuGp", "CpuSwapGp", "CpuStoreGp",
-                "CpuLoadGp", "CpuSetGp", "plzcw_asm")
+                "CpuLoadGp", "CpuSetGp", "plzcw_asm",
+                "CpuGetCount")
 
 
 def pinned(text: str, name: str = "ee_helpers.h") -> str:

@@ -195,7 +195,7 @@ void func_146890(Object *object)
 
     object->time += 1.0f;
     limit = (float)D_001EE0A8[shot->level];
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
         if (limit <= object->time) {
             func_076D68(object, 1);
             return;

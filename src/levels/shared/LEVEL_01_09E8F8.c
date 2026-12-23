@@ -75,7 +75,7 @@ static inline void SetPosition(Vertex *vertex, float x, float y, float z)
 
 static inline void SetVertex(Vertex *vertex, unsigned int uv, unsigned int color, float x, float y, float z)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 12 bytes shorter */
         SetTexture(vertex, uv);
         SetColor(vertex, color);
         SetPosition(vertex, x, y, z);

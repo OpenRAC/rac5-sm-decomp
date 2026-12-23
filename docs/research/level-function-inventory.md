@@ -507,11 +507,12 @@ Measured on the 20 distinct modules at the 23 December 2026 snapshot:
   in it.
 
 [`linker_residue.py`](../../tools/linker_residue.py) records the ranges for which
-the retail file proves this, all 14,653 words of the 20 modules and 531 words in
-177 ranges of the boot, and the progress map leaves them out of the code. Without
+the retail file proves this, all 14,653 words of the 20 modules and, in
+179 ranges of the boot, 531 such words and the ends of two functions described
+below, and the progress map leaves them out of the code. Without
 being told where accepted C lies, the rule selects no byte of the 34,215,660
 placement bytes it covers in these modules or of the 449,956 in the boot. The
-boot has no relocations, so two of its ranges need a rule of their own:
+boot has no relocations, so some of its ranges need a rule of their own:
 
 - **An address in straight-line code.** No call or symbol names the routine at
   `0x01EBDAE8`, but `func_01EBDB10` forms its address with `lui` and `addiu`, and no
@@ -523,6 +524,20 @@ boot has no relocations, so two of its ranges need a rule of their own:
   pointer. An instruction word of the VU1 microcode happens to equal the address of
   the pair at `0x01E939B8`. The programs lie between their start and end symbols, so
   their words no longer count.
+- **The end of a function in a section aligned to 16 bytes.** The linker then removes
+  multiples of 16, so a function of 16n + 12 bytes leaves its last three
+  instructions, the return among them, and a zero word. The RAD library has two such
+  ends: `div.s f0,f0,f1; jr ra; add.s f0,f0,f6` at `0x01EB0B00` behind `radsin` and
+  `mov.s f0,f1; jr ra; nop` at `0x01EB0C88` behind `radfsqrt`. The boot file of Secret
+  Agent Clank (`SCUS_976.23`) holds the same library with both functions whole, at the
+  same places between the same neighbors: `0x001282B0`, 956 bytes, and `0x001287E8`,
+  172 bytes. Both sizes are 16n + 12, and their last 12 bytes are these instructions.
+  The function of 192 bytes behind the second one left nothing, and every kept function
+  of the group has the same address modulo 16 in both files. The tool does not need the
+  other game: it takes such an end only when its first instruction reads one of `$f0` to
+  `$f11`. They carry no parameter and no value that a function saves for its caller, so
+  the code that set the register is gone. The rule selects these two ends and nothing else in
+  the boot and the 21 modules.
 
 Five routines in
 [`config/handwritten_asm.tsv`](../../config/handwritten_asm.tsv) had such words

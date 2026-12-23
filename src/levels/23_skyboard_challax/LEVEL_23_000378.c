@@ -69,7 +69,7 @@ int func_000378(int idx, int x, int flag)
     }
     if (flag) {
         if (!(func_031F68(D_002025C0) & 0xFF)) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 func_0AAA18((int)D_001DE668, -0x37, -1);
             } while (0);
         }

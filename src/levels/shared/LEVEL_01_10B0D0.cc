@@ -136,7 +136,7 @@ extern "C" int func_10B0D0(Vertex *vertices, int max, Group *group)
             cx = ax + fx;
             cy = ay + fy;
             cz = az + fz;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 53 of 501 words differ */
                 out[0].t = out[0].s = 0.0f;
                 out[0].q = 1.0f;
                 Clear(&out[0]);
@@ -145,7 +145,7 @@ extern "C" int func_10B0D0(Vertex *vertices, int max, Group *group)
                 out[0].z = ez;
                 out[0].w = 1.0f;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 20 of 501 words differ */
                 w = &out[1];
                 w->t = w->s = 0.0f;
                 w->q = 1.0f;
@@ -155,7 +155,7 @@ extern "C" int func_10B0D0(Vertex *vertices, int max, Group *group)
                 w->z = ez;
                 w->w = 1.0f;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 50 of 501 words differ */
                 v = &out[2];
                 out[2].s = 0.0f;
                 out[2].t = 1.0f;
@@ -166,7 +166,7 @@ extern "C" int func_10B0D0(Vertex *vertices, int max, Group *group)
                 v->z = dz;
                 v->w = 1.0f;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                 v = &out[3];
                 out[3].s = 1.0f;
                 out[3].t = 0.0f;
@@ -177,7 +177,7 @@ extern "C" int func_10B0D0(Vertex *vertices, int max, Group *group)
                 v->z = gz;
                 v->w = 1.0f;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                 v = &out[4];
                 out[4].s = 1.0f;
                 out[4].t = 1.0f;
@@ -188,7 +188,7 @@ extern "C" int func_10B0D0(Vertex *vertices, int max, Group *group)
                 v->z = cz;
                 v->w = 1.0f;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 out[5].s = 1.0f;
                 out[5].t = 1.0f;
                 out[5].q = 1.0f;

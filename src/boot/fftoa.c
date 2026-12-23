@@ -37,7 +37,7 @@ extern char *itoa(int value, char *buffer, int radix);
 
 /* Splits off the last digit of a whole number; the text takes at most 163 of them. */
 #define TAKE_DIGIT(number)                  \
-    do {                                    \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 3 of 367 words differ */ \
         if (count >= 163)                   \
             goto reverse;                   \
         digit = sn_fmod(number, 10.0);      \
@@ -45,7 +45,7 @@ extern char *itoa(int value, char *buffer, int radix);
 
 /* Writes the last digit of a whole number as the next character. */
 #define PUT_DIGIT(number)                   \
-    do {                                    \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 3 of 367 words differ */ \
         char letter;                        \
                                             \
         TAKE_DIGIT(number);                 \
@@ -69,7 +69,7 @@ char *fftoa(double value, int precision, char conversion, int trim, char *sign)
     double epsilon;
     char *digits;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 12 bytes shorter */
         split.value = value;
         low = split.words.low;
     } while (0);

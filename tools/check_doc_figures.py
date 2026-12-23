@@ -52,12 +52,15 @@ def _boot_tsv(path: Path) -> list[dict[str, str]]:
 
 
 def report_figures(report: dict) -> dict[str, int | float]:
-    """The finished code that ByteMatch shows, and the exact C alone in it."""
+    """The finished code that ByteMatch shows, the exact C alone in it, and the marked C."""
+    from fakematch import marked_sources, read_table
     from gen_progress_report import split
     part = split(report)
     out: dict[str, int | float] = {f"report_{key}": value for key, value in part.items()}
     for kind in ("finished", "c"):
         out[f"report_{kind}_percent"] = 100 * part[f"{kind}_bytes"] / part["total_bytes"]
+    out["fakematch_sites"] = len(read_table())
+    out["fakematch_sources"] = len(marked_sources())
     return out
 
 
@@ -74,6 +77,8 @@ def figures(status: dict, boundaries: list[dict[str, str]]) -> dict[str, int | f
         "boot_body_bytes": body,
         "boot_padding_bytes": padding,
         "boot_linked_bytes": body + padding,
+        "boot_fakematch_functions": status["fakematch"]["boot_functions"],
+        "boot_fakematch_bytes": status["fakematch"]["boot_bytes"],
         "level_placements": levels["accepted_level_body_placements"],
         "level_sources": levels["accepted_level_body_unique_sources"],
         "level_placement_bytes": levels["accepted_level_body_placement_bytes"],
@@ -102,6 +107,8 @@ CLAIMS: tuple[Claim, ...] = (
     Claim("progress/README.md", rf"the boot `\.text`: {_N} / 498,900 bytes", "boot_bytes"),
     Claim("progress/README.md", rf"/ 498,900 bytes \({_P}%\)", "boot_percent", "percent"),
     Claim("progress/README.md", rf"stands for exact C in {_N} functions", "boot_functions"),
+    Claim("progress/README.md", rf"of these, {_N} functions with a `FAKEMATCH` mark \([0-9,]+ bytes\)", "boot_fakematch_functions"),
+    Claim("progress/README.md", rf"of these, [0-9,]+ functions with a `FAKEMATCH` mark \({_N} bytes\)", "boot_fakematch_bytes"),
     Claim("progress/README.md", rf"Finished code is \*\*{_P}%\*\*", "report_finished_percent", "percent"),
     Claim("progress/README.md", rf"Finished code is \*\*[0-9.]+%\*\* \({_N} of", "report_finished_bytes"),
     Claim("progress/README.md", rf"Finished code is \*\*[0-9.]+%\*\* \([0-9,]+ of {_N} bytes", "report_total_bytes"),
@@ -110,6 +117,14 @@ CLAIMS: tuple[Claim, ...] = (
     Claim("progress/README.md", rf"Exact C alone is \*\*{_P}%\*\*", "report_c_percent", "percent"),
     Claim("progress/README.md", rf"Exact C alone is \*\*[0-9.]+%\*\* \({_N} bytes", "report_c_bytes"),
     Claim("progress/README.md", rf"Exact C alone is \*\*[0-9.]+%\*\* \([0-9,]+ bytes and {_N} functions", "report_c_functions"),
+    Claim("progress/README.md", rf"Of these, \*\*{_N} functions\*\* with", "report_fakematch_functions"),
+    Claim("progress/README.md", rf"Of these, \*\*[0-9,]+ functions\*\* with {_N} bytes have a `FAKEMATCH` mark", "report_fakematch_bytes"),
+    Claim("progress/README.md", rf"a `FAKEMATCH` mark, at {_N} sites", "fakematch_sites"),
+    Claim("progress/README.md", rf"a `FAKEMATCH` mark, at [0-9,]+ sites in {_N} sources", "fakematch_sources"),
+    Claim("README.md", rf"of these, \*\*{_N} functions\*\* have a", "report_fakematch_functions"),
+    Claim("README.md", rf"`FAKEMATCH` mark\]\(AGENTS\.md#seven-working-rules\) \({_N} sites", "fakematch_sites"),
+    Claim("README.md", r"label=Code%20with%20([0-9]+)%20FAKEMATCH%20functions", "report_fakematch_functions", "plain"),
+    Claim("README.md", r"Code matched, ([0-9]+) functions of it with a FAKEMATCH mark", "report_fakematch_functions", "plain"),
     Claim("progress/README.md", rf"The difference is original assembly \({_N} bytes", "report_assembly_bytes"),
     Claim("progress/README.md", rf"The difference is original assembly \([0-9,]+ bytes and {_N} functions", "report_assembly_functions"),
     Claim("CONTRIBUTING.md", rf"\*\*{_N}\*\* narrowly accepted boot placements", "boot_functions"),

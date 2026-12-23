@@ -76,7 +76,7 @@ static inline void SetPosition(Vertex *vertex, float x, float y, float z)
 
 static inline void SetVertex(Vertex *vertex, unsigned int uv, unsigned int color, float x, float y, float z)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes shorter */
         SetTexture(vertex, uv);
         SetColor(vertex, color);
         SetPosition(vertex, x, y, z);
@@ -87,7 +87,7 @@ static inline float Rim(float x, float y, float z, float dz)
 {
     float rim;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes longer */
         float k = 1.0f / Sqrt(x * x + y * y + dz * dz);
         float facing = fabsf((x * x + y * y + z * dz) * k) + 1.0f;
 

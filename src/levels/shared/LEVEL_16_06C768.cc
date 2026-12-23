@@ -308,22 +308,22 @@ static inline void SetFirstClearVertex(Vertex *v, int x, int y, int z)
     do {                                                 \
         Vertex *v = vertex;                              \
                                                          \
-        do {                                             \
+        do { /* FAKEMATCH: the do { } while (0) group inside this macro only steers the compiler; without it 33 of 1805 words differ */ \
             SetFirstClearVertex(v, x0, y0, depth);       \
         } while (0);                                     \
         do {                                             \
             SetFirstVertex(v + 1, color, x0, y0, depth); \
         } while (0);                                     \
-        do {                                             \
+        do { /* FAKEMATCH: the do { } while (0) group inside this macro only steers the compiler; without it 210 of 1805 words differ */ \
             SET(v + 2, bottom, color, x1, y1, depth);    \
         } while (0);                                     \
-        do {                                             \
+        do { /* FAKEMATCH: the do { } while (0) group inside this macro only steers the compiler; without it 30 of 1805 words differ */ \
             SET(v + 3, right, color, x2, y2, depth);     \
         } while (0);                                     \
-        do {                                             \
+        do { /* FAKEMATCH: the do { } while (0) group inside this macro only steers the compiler; without it the code is 8 bytes shorter */ \
             SET(v + 4, corner_uv, color, x3, y3, depth); \
         } while (0);                                     \
-        do {                                             \
+        do { /* FAKEMATCH: the do { } while (0) group inside this macro only steers the compiler; without it the code is 8 bytes shorter */ \
             CLEAR(v + 5, corner_uv, x3, y3, depth);      \
         } while (0);                                     \
     } while (0);                                         \

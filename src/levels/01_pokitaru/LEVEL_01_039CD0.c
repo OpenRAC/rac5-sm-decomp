@@ -93,7 +93,7 @@ void func_039CD0(Body *source, Player *player)
         Entry *body = GetEntry(player->body);
         int variant = player->body->animation->variant;
 
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
             func_08C420((char *)player->weapon->animation, 0);
             if (weapon->skeleton->parts[0]->bones != 0) {
                 if (variant == 0) {

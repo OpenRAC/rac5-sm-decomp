@@ -56,7 +56,7 @@ typedef struct {
 } HelpParams;
 
 #define Show(voice, text) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 16 bytes shorter */ \
         func_0B3C38(voice, text, 0xFFFFFFFF); \
     } while (0)
 

@@ -338,24 +338,26 @@ source. [Measurements](matching-blockers-findings.md#blocker-14)
   this addition on 23 December 2026. One form of the helper gives the tag in
   every source that uses it: 21 are
   [accepted](matching-blockers-findings.md#usa-functions-that-call-the-reviewed-ee-helpers-23-december-2026),
-  and two are held for a statement that retail does not show.
+  and two more have a [marked statement](matching-blockers-findings.md#usa-level-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026).
 - **`sync` in game code.** Resolved on 23 December 2026 by the helper
   `CpuSync()`, which RAC1, RAC2 and RAC3 have under the same name. It settles the
   bodies that need the SN compiler, whose code has no form for `sync`. Accepted
   library bodies on `sdk991111sync` keep `__builtin_rac5_sync`.
-- **Still open.** `LEVEL_01:0x088350` and its boot copy `SKIN_DrawMesh` differ
-  in six words, three registers of their last flush. They are exact only with a
-  second test of the end flag, of which retail shows no instruction, so
-  [blocker 19](#blocker-19) refuses it. Reopen them with a form of the loop
-  that has a path around the last flush and only the branches of the retail
-  code. `LEVEL_01:0x08A0A0` copies 48 bytes with one block on fixed registers.
-  That is not the quadword copy of RAC1 and RAC2, and no helper here covers it.
-  [Measurements](matching-blockers-findings.md#blocker-16)
+- **A path around the last flush.** Resolved on 23 December 2026.
+  `LEVEL_01:0x088350` and its boot copy `SKIN_DrawMesh` are exact with a second
+  test of the end flag, of which retail shows no instruction. This dead branch
+  has a `FAKEMATCH` mark ([blocker 19](#blocker-19)).
+- **A copy of 48 bytes on fixed registers.** Resolved on 23 December 2026.
+  `LEVEL_01:0x08A0A0` holds one block of three loads and three stores of
+  quadwords with `nop` between them. It is not the quadword copy of RAC1 and
+  RAC2, and no helper here covers it, so the block stands in the function with
+  a mark. [Measurements](matching-blockers-findings.md#blocker-16)
 - **`$gp`, `ei`, `sync.p` and a direct `plzcw`.** Resolved on 23 December 2026 by
   the boot helpers of
   [`ee_boot_helpers.h`](../../src/boot/ee_boot_helpers.h), which OpenRAC/rac1-decomp,
   OpenRAC/rac2-decomp and OpenRAC/rac3-decomp have under the same names. They settle
   [15 boot functions](matching-blockers-findings.md#usa-boot-functions-that-call-the-helpers-of-rac1-rac2-and-rac3-23-december-2026).
+  With `CpuGetCount()` of RAC3 `RADTimerRead` followed [the same day](matching-blockers-findings.md#usa-boot-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026).
 
 ### Blocker 17
 
@@ -397,9 +399,10 @@ killing every load.
 
 ### Blocker 19
 
-**Rule — frame space and values that nobody reads.** Working rule 6 excludes C whose
-only purpose is to steer the compiler. Two kinds of statement look like that and are
-not, because the retail program itself holds their trace:
+**Rule — frame space, values that nobody reads and the `FAKEMATCH` mark.** C whose
+only purpose is to steer the compiler is a last resort and carries a mark
+([working rule 6](../../AGENTS.md#seven-working-rules)). Two kinds of statement look like
+that and need no mark, because the retail program itself holds them:
 
 - **Reserved frame space.** The retail frame keeps bytes that no instruction reads or
   writes: an unused local of the original, or a scoped C++ object whose constructor and
@@ -410,22 +413,36 @@ not, because the retail program itself holds their trace:
   the same: `float pad[4]; /* unused; keeps the frame layout */` in
   `src/overlays/l14_oltanis/bolt_thief_and_path_cameras.c` of OpenRAC/rac1-decomp, and
   the unused vectors of `src/game/0032EB28-turret-g8.c` and
-  `src/levels/09_dobbo/L09_002F8BA0-g8.c` of OpenRAC/rac2-decomp.
-- **Unread values with instructions.** A value, compare or call whose result nobody
-  reads is original behavior when the retail body still holds instructions of it that no
-  other statement explains: a constant, half of an address, a compare, a store that is
-  never loaded. The comment names those instructions.
+  `src/levels/09_dobbo/L09_002F8BA0-g8.c` of OpenRAC/rac2-decomp. Neither file has a
+  mark there.
+- **Operations that retail executes.** A value, compare or call whose result nobody
+  reads is original behavior when the retail body executes the operation: it makes the
+  call, does the compare, loads or computes the value, or stores it. The comment names
+  the instruction.
 
-Everything else stays refused: an ignored compare or call without a retail instruction,
-an empty `if` or loop, a dead assignment, `volatile` without a second writer. Such a body
-stays in `nonmatching/` with its measured difference.
+Everything else is a fakematch and needs its mark: an ignored compare or call without a
+retail instruction, a second write that leaves none, an empty `if` or loop, a dead
+assignment or initializer, a `do { } while (0)` group, `volatile` without a second writer,
+a label that repeats the name of its own variable.
+Two cases are easy to get wrong:
 
-Four boot functions show both kinds
-([measurement](matching-blockers-findings.md#usa-boot-functions-settled-by-types-unions-and-traces-23-december-2026)).
+- **A trace is not the operation.** Sometimes retail holds only a remainder that such a
+  statement would explain: a constant loaded early, the upper half of an address, one more
+  copy of a register, a spilled value. The statement is then a guess about the original and
+  has a mark. Its reason names the remainder.
+- **Macros.** A `do { } while (0)` around the several statements, or the `if`, of a macro
+  that is used more than once is the usual way to write such a macro and needs no mark. Around a
+  single plain statement, or in a macro with one use, it is a group with a name and needs one.
+  Macros of public library sources stay as upstream has them, without a mark.
 
-This rule was written on 23 December 2026. Earlier entries of the measurements refuse
-unused locals that only restore a frame size; those bodies may be reviewed again under
-these conditions.
+A form counts only when the bytes differ without it. A `do { } while (0)`, a dead write or a
+no-op expression that changes nothing is not marked but taken out.
+
+Until 23 December 2026 this entry refused all of these forms, and it accepted a trace without
+a mark. The bodies that were held under it are
+[accepted](matching-blockers-findings.md#usa-level-functions-accepted-with-the-rule-of-the-fakematch-mark-23-december-2026)
+now, most of them with a mark, and the accepted sources that hold such forms
+have their marks.
 
 ## Closed walls
 

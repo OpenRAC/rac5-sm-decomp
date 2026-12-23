@@ -76,7 +76,7 @@ int func_18C0C0(Emitter *emitter, float life)
     int out = 1;
     Particle *particle;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 5 of 141 words differ */
         float time = life;
         Effect *effect = &D_0021CB1C[list->effects[RandomIndex(list->effectCount)]];
 

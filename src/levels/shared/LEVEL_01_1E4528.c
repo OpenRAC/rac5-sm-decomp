@@ -92,11 +92,11 @@ static __inline__ float Min(float a, float b)
 
 /* Copies a vector into three floats. */
 #define LOAD_VECTOR(vx, vy, vz, vector) \
-    do { \
+    { \
         (vx) = (vector).x; \
         (vy) = (vector).y; \
         (vz) = (vector).z; \
-    } while (0)
+    }
 
 /* Fills one vertex from packed texel coordinates, a packed color and a whole-number position. */
 #define WRITE_VERTEX(vertex, address, texel, color, px, py, pz) \
@@ -209,7 +209,7 @@ int func_1E4528(Vertex *vertices, int capacity, Batch *list, const Context *cont
                 particle->sine = sine;
                 particle->cosine = cosine;
                 /* projects the sprite and leaves when it is in front of the near plane or outside the screen */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 32 bytes longer */
                     float px = x * m00 + y * m10 + z * m20 + m30;
                     float py = x * m01 + y * m11 + z * m21 + m31;
                     float pz = x * m02 + y * m12 + z * m22 + m32;
@@ -266,7 +266,7 @@ int func_1E4528(Vertex *vertices, int capacity, Batch *list, const Context *cont
                 } while (0);
                 color = settings->color | ((int)(settings->alpha * opacity) << 24);
                 /* a strip of four corners, with an invisible vertex at each end */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 68 of 785 words differ */
                     WRITE_VERTEX(corner, out, 0, 0, left_x, left_y, depth);
                     WRITE_VERTEX(start, out + 1, 0, color, left_x, left_y, depth);
                     WRITE_VERTEX(corner, out + 2, height, color, top_x, top_y, depth);

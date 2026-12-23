@@ -209,7 +209,7 @@ int func_075BF0(Vertex *vertices, int capacity, ParticleList *head, View **view)
             uv2 = 0x8000;
             uv3 = 0x80008000;
             if (end - out >= 6) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 51 of 680 words differ */
                     SET_VERTEX(out[0], uv0, 0, x0, y0, z0);
                     SET_VERTEX(out[1], uv0, color, x0, y0, z0);
                     SET_VERTEX(out[2], uv1, color, x1, y1, z1);

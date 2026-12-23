@@ -201,7 +201,7 @@ static inline void ReleaseDrop(Drop *drop)
 }
 
 #define DELETE_DROP(drop) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         if ((drop) != 0) { \
             ReleaseDrop(drop); \
             (drop) = 0; \

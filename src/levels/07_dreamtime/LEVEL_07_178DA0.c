@@ -1,4 +1,4 @@
-/* LEVEL_07:0x178DA0 -- placement copy of LEVEL_02_1842D0.c: finishes an effect: notifies nearby objects, shakes the camera by distance, unlinks the node. */
+/* LEVEL_07:0x178DA0 -- placement copy of LEVEL_02_1842D0.c: finishes an effect: notifies nearby objects, starts a controller vibration by distance, unlinks the node. */
 typedef struct Self Self;
 typedef struct Node { struct Node *next; char pad4[8]; unsigned short flags; char padE[6]; struct Node *prev; } Node;
 typedef struct Inner { char pad[0x1C]; void *h; } Inner;
@@ -42,7 +42,7 @@ void func_178DA0(Self *self)
         if (o->cls->fn) o->cls->fn(o, 0, 3.0f, 2, self->pos, 0, self);
     }
     pl = func_0011D8();
-    pp = pl->pos;
+    pp = pl->pos; /* FAKEMATCH: the pointer is set again to the same value before it is read; it only changes the registers; without it 8 of 156 words differ */
     dx = self->pos[0] - pl->pos[0];
     sp = self->pos;
     pp = pl->pos;
@@ -67,3 +67,29 @@ void func_178DA0(Self *self)
     }
     func_07E7F0(self, 1);
 }
+
+/* RAC5 role
+ * Symbol: func_178DA0
+ * Name: ExplodeBerry_Explode
+ * Kind: descriptive
+ * Subsystem: Explosive berry / Explosion
+ * Confidence: high
+ * Behavior: Explodes a berry and removes it. It deals 3 damage to every
+ *   object within 2 units, except the player and the parent object of the
+ *   berry, and sends the first controller a vibration impulse whose
+ *   strength falls from 6 at 13 units from the camera to 0 at 40 units. It
+ *   plays the explosion sound at the berry and starts the explosion
+ *   particles. Then it takes the berry out of its collision chain and shuts
+ *   it down.
+ * Evidence: The update of the class ExplodeBerry at LEVEL_02:0x183D30 calls
+ *   it when the berry hits something or falls too low, and the class names
+ *   the variable at 0x1C pParent. func_01CAA8 collects the objects in a
+ *   sphere, and func_179A08 and flag 8 hide the parent and the berry from
+ *   it. func_0A22D0 adds an entry to the pad records that the controller
+ *   vibration update uses, func_082B38 plays a positional sound,
+ *   func_0734A0 is the accepted explosion particle function and func_07E7F0
+ *   ends an object. D_0024AFDC is the player object of the accepted damage
+ *   callbacks.
+ * Scope: SCUS_976.15, LEVEL_07.REL + 0x178DA0; 2 complete USA placements
+ *   share this behavior
+ */

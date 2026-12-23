@@ -115,7 +115,7 @@ static __inline__ float Divide(float a, float b)
 
 /* The first visible vertex keeps its own pointer. */
 #define SET_FIRST(VERTEX, S, T, COLOR, X, Y, Z)                          \
-    do {                                                                 \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 16 of 520 words differ */ \
         Vertex *first = &(VERTEX);                                       \
                                                                          \
         SET_TEXTURE(*first, S, T);                                       \
@@ -203,7 +203,7 @@ int func_0678C0(Vertex *vertices, int capacity, Effect *effect, View **view)
             x3 = x + sideX + stepX;
             y3 = y + sideY + stepY;
             z3 = z + sideZ + stepZ;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 41 of 520 words differ */
                 Vertex *vertex;
 
                 SET_CLEAR(out[0], 0.0f, 0.0f, x0, y0, z0);

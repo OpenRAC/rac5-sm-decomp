@@ -132,7 +132,7 @@ extern int func_0BA578(int text);
 extern void *func_1D2090(void);
 
 #define Show(voice, text) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 12 bytes shorter */ \
         func_0BA548(voice, text, 0xFFFFFFFF); \
     } while (0)
 

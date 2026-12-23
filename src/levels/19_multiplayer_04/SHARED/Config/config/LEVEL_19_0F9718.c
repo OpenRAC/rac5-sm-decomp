@@ -176,7 +176,7 @@ void func_0F9718(Option *options, int count, int first, int end, int context)
                     option->found = 1;
                     /* More words than wanted: both values are set and not read again. Retail stores the wanted count at
                      * sp+0x614 for this test and never loads it. */
-                    if (values > needed) {
+                    if (values > needed) { /* FAKEMATCH: nobody reads the two values that this branch sets; it only accounts for the wanted count that retail stores and never loads; without it the code is 8 bytes shorter */
                         result = 0;
                         values = needed;
                     }

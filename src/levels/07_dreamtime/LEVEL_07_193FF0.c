@@ -338,7 +338,7 @@ int func_193FF0(Vertex *out, int capacity, Block *list, Setup *setup)
                 side_y = inverse_across * (cross_x * up_x + cross_y * up_y + cross_z * up_z);
                 length = across * eye_inverse * config->length;
             }
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 float px = x * m00 + y * m10 + z * m20 + m30;
                 float py = x * m01 + y * m11 + z * m21 + m31;
                 float pz = x * m02 + y * m12 + z * m22 + m32;
@@ -385,7 +385,7 @@ int func_193FF0(Vertex *out, int capacity, Block *list, Setup *setup)
 
                 color = PackColor(level, level, level, alpha * fade);
             }
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter */
                 Vertex *v = vertex;
 
                 SET_VERTEX(v + 0, 0u, 0u, x0, y0, depth);

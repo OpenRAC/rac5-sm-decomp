@@ -97,7 +97,7 @@ int func_1653E0(Obj *obj, float life)
     Part *p;
 
     one = 1;
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 5 of 154 words differ */
         char *effect = D_001DB0D4 + info->kinds[RandIndex(info->count)] * 0xCC;
 
         p = func_096960(&one, effect, 1);

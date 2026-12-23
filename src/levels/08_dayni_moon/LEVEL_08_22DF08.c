@@ -92,7 +92,7 @@ int func_22DF08(Vertex *vertices, int capacity, Batch *list, void *context)
             } else {
                 unsigned int color = ((int)(quad->life * 255.9f) << 24) | 0xFFFFFF;
 
-                do {
+                {
                     Vertex *v = out;
 
                     SET_VERTEX(v + 0, 0.0f, 0.0f, 0, quad->corners[0].x, quad->y, quad->corners[0].z);
@@ -101,7 +101,7 @@ int func_22DF08(Vertex *vertices, int capacity, Batch *list, void *context)
                     SET_VERTEX(v + 3, 1.0f, 0.0f, color, quad->corners[2].x, quad->y, quad->corners[2].z);
                     SET_VERTEX(v + 4, 1.0f, 1.0f, color, quad->corners[3].x, quad->y, quad->corners[3].z);
                     SET_VERTEX(v + 5, 1.0f, 1.0f, 0, quad->corners[3].x, quad->y, quad->corners[3].z);
-                } while (0);
+                }
                 out += 6;
                 quad++;
             }

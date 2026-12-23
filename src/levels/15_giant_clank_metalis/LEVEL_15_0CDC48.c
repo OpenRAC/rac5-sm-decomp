@@ -122,7 +122,7 @@ static __inline__ void WriteQuad(Vertex *out, float x, float y, float z, const V
     float z3 = z + side_z + front_z;
     Vertex *v = out;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 84 of 485 words differ */
         SET_VERTEX(v + 0, 0, 0, x0, y0, z0);
         SET_VERTEX(v + 1, 0, color, x0, y0, z0);
         SET_VERTEX(v + 2, 0x10000, color, x1, y1, z1);

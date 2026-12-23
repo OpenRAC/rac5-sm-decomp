@@ -114,8 +114,8 @@ void func_11D1F0(void)
         ratio = value;
         /* Both limits are computed and not used: the bar takes the plain ratio. The game still loads the 0.0 of the test
          * before the division, inside the loop, and keeps the tested value and the used ratio in two registers. */
-        Clamp01(ratio);
-        value = Min(ratio, 1.0f);
+        Clamp01(ratio); /* FAKEMATCH: nobody reads the result of this limit; it only accounts for the 0.0 that retail loads before the division; without it the code is 20 bytes shorter */
+        value = Min(ratio, 1.0f); /* FAKEMATCH: the result is set again before it is read; it only accounts for a second copy of the ratio; without it the code is 8 bytes shorter */
         right = left + width;
         color = MixColor(D_001D0F30[i], D_001D0F28[i], ratio);
         value = ratio * length;

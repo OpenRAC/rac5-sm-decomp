@@ -101,7 +101,7 @@ static __inline__ void StepNodes(Trail *o)
             break;
         node->vel.y -= 0.05555556f;
         if (cur == o->tail) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 78 of 159 words differ */
                 func_06ED48(o, prev, cur, n);
                 return;
             } while (0);

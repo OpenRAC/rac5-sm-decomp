@@ -95,7 +95,7 @@ extern float fabsf(float x);
     (vertex)->color[3] = (((rgba) & 0xFF000000) >> 24) * 0.5f
 
 #define WRITE_LAST_CORNER(vertex, uv, rgba, right, bottom, depth) \
-    do {                                                        \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 9 of 479 words differ */ \
         Vertex *corner = (vertex);                              \
                                                                 \
         corner->u = (uv) & 0xFFFF;                              \
@@ -109,7 +109,7 @@ extern float fabsf(float x);
     } while (0)
 
 #define WRITE_SPRITE(vertex, uv0, uv1, rgba, left, top, right, bottom, depth) \
-    do {                                                        \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes longer */ \
         (vertex)->u = (uv0) & 0xFFFF;                           \
         (vertex)->v = ((uv0) >> 16) & 0xFFFF;                   \
         (vertex)->x = (left);                                   \
@@ -200,7 +200,7 @@ int func_1E7288(Vertex *out, int capacity, Block *list, Setup *setup)
             radius *= particle->scale;
             fade = Min(kind->fade * life, 1.0f);
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes longer */
                 float px = x * m00 + y * m10 + z * m20 + m30;
                 float py = x * m01 + y * m11 + z * m21 + m31;
                 float pz = x * m02 + y * m12 + z * m22 + m32;

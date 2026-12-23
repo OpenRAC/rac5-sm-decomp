@@ -142,7 +142,7 @@ int func_0FEAD8(Vertex *vertices, int max, Group *group, View *view)
             unsigned int uv1;
             Vertex *v;
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 float x = px * m00 + py * m10 + pz * m20 + m30;
                 float y = px * m01 + py * m11 + pz * m21 + m31;
                 float z = px * m02 + py * m12 + pz * m22 + m32;
@@ -175,7 +175,7 @@ int func_0FEAD8(Vertex *vertices, int max, Group *group, View *view)
             color = p->color | ((int)(age * 255.9f * age) << 24);
             uv0 = p->texture & mask;
             uv1 = (p->texture >> 2) & mask;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 12 bytes longer */
                 out[0].s = uv0 & 0xFFFF;
                 out[0].t = (uv0 >> 16) & 0xFFFF;
                 out[0].w = 1.0f;
@@ -185,8 +185,8 @@ int func_0FEAD8(Vertex *vertices, int max, Group *group, View *view)
                 SetColor(&out[0], color);
             } while (0);
             v = &out[1];
-            do {
-                do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 102 of 453 words differ */
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 7 of 453 words differ */
                     v->s = uv1 & 0xFFFF;
                     v->t = (uv1 >> 16) & 0xFFFF;
                     v->q = 1.0f;

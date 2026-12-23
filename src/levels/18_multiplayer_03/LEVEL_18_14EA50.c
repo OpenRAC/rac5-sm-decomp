@@ -57,7 +57,7 @@ extern char D_001D5100[];
 extern void func_1163C0(struct Actor *actor);
 extern void func_0A6F20(int index, int previous, int id);
 
-#define SHOW_HINT(index, previous, id) do { func_0A6F20((index), (int)(previous), (id)); } while (0)
+#define SHOW_HINT(index, previous, id) do { func_0A6F20((index), (int)(previous), (id)); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter */
 
 static __inline__ void Copy16(float *d, const float *s)
 {

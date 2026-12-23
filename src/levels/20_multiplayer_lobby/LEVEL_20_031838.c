@@ -138,7 +138,7 @@ static inline int IsHandled(int result)
 
 /* Calls the damage method of another object with the same hit. */
 #define PASS_HIT(target, kind, force, position, direction, source, amount) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 408 of 471 words differ */ \
         (target)->class->hit(target, kind, force, position, direction, source, amount); \
     } while (0)
 
@@ -165,7 +165,7 @@ int func_031838(Obj *o, float amount, int kind, int force, Vec3 *position, Vec3 
     }
     func_022BA8();
     /* a shield takes the whole hit, else the amount left by the hook is lost */
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 2 of 471 words differ */
         if (o->shield != 0) {
             PASS_HIT(o->shield, kind, force, position, direction, source, amount);
             return 1;

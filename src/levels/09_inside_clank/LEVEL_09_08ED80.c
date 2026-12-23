@@ -197,7 +197,7 @@ int func_08ED80(Vertex *out, int capacity, Block *list, Setup *setup)
                 startColor = beam->startColor;
                 endColor = beam->endColor;
                 if (limit - vertex >= 6) {
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 15 of 703 words differ */
                         WRITE_CLEAR_CORNER(vertex, uv0, startRightX, startRightY, startRightZ);
                         WRITE_CORNER(vertex + 1, uv0, startColor, startRightX, startRightY, startRightZ);
                         WRITE_CORNER(vertex + 2, uv2, startColor, startLeftX, startLeftY, startLeftZ);

@@ -211,7 +211,7 @@ int func_128AA8(Vertex *vertices, int capacity, Group *group, const Context *con
                 SetVec3(&p->position, x, y, z);
                 SetVec3(&p->velocity, vx * drag, vy * drag, vz * drag);
                 size = p->size;
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                     float sx = x * m00 + y * m10 + z * m20 + m30;
                     float sy = x * m01 + y * m11 + z * m21 + m31;
                     float sz = x * m02 + y * m12 + z * m22 + m32;
@@ -250,7 +250,7 @@ int func_128AA8(Vertex *vertices, int capacity, Group *group, const Context *con
 
                     a = Saturate(a, 0xFE);
                     color = (a << 24) | (r << 16) | (g << 8) | b;
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 72 of 641 words differ */
                         out->u = corner0 & 0xFFFF;
                         out->v = (corner0 >> 16) & 0xFFFF;
                         SetPosition(out, (float)left, (float)top, (float)depth);
@@ -258,7 +258,7 @@ int func_128AA8(Vertex *vertices, int capacity, Group *group, const Context *con
                         out->g = GREEN(color);
                         out->b = BLUE(color);
                         out->a = ALPHA(color);
-                        do {
+                        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 9 of 641 words differ */
                             Vertex *second = out + 1;
 
                             second->u = corner1 & 0xFFFF;

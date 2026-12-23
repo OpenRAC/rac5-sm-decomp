@@ -165,14 +165,14 @@ static inline void SetLastCorner(Vertex *v, unsigned int texture, int x, int y, 
 
 /* A sprite is two vertices: the first corner, then the opposite one with q set. */
 #define FIRST_CORNER(v, texture, x, y, z, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 446 of 918 words differ */ \
         SetFirstCorner(v, texture, x, y, z, color); \
     } while (0)
 
 #define LAST_CORNER(v, texture, x, y, z, color) \
     do { \
         v++; \
-        do { \
+        do { /* FAKEMATCH: the do { } while (0) group inside this macro only steers the compiler; without it 78 of 918 words differ */ \
             SetLastCorner(v, texture, x, y, z, color); \
         } while (0); \
     } while (0)
@@ -307,7 +307,7 @@ int func_11B278(Vertex *vertices, int capacity, ParticleList *head, View *view)
                 Set(&particle->position, px, py, pz);
                 core = particle->size * Lerp(type->core_start, type->core_end, life);
                 halo_size = particle->size * Lerp(type->halo_start, type->halo_end, life);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                     x = px * m00 + py * m10 + pz * m20 + m30;
                     y = px * m01 + py * m11 + pz * m21 + m31;
                     z = px * m02 + py * m12 + pz * m22 + m32;

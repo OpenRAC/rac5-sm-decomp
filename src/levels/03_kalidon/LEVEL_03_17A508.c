@@ -122,14 +122,14 @@ extern void func_0990D8(int *width, int *height, unsigned int texture);
 
 /* The far corner of the texture is its packed size. */
 #define SET_TEXTURE_CORNER(vertex, size) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 9 of 627 words differ */ \
         (vertex)->u = (size) & 0xFFFF; \
         (vertex)->v = ((size) >> 16) & 0xFFFF; \
     } while (0)
 
 /* The first corner starts the sprite, the second one closes it. */
 #define WRITE_FIRST_CORNER(vertex, left, top, depth, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 8 bytes shorter */ \
         (vertex)->u = 0.0f; \
         (vertex)->v = 0.0f; \
         SET_POSITION(vertex, left, top, depth); \
@@ -137,14 +137,14 @@ extern void func_0990D8(int *width, int *height, unsigned int texture);
     } while (0)
 
 #define FINISH_CORNER(vertex, right, bottom, depth, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 15 of 627 words differ */ \
         (vertex)->q = 1.0f; \
         SET_COLOR(vertex, color); \
         SET_POSITION(vertex, right, bottom, depth); \
     } while (0)
 
 #define WRITE_SECOND_CORNER(vertex, size, right, bottom, depth, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 24 of 627 words differ */ \
         SET_TEXTURE_CORNER(vertex, size); \
         FINISH_CORNER(vertex, right, bottom, depth, color); \
     } while (0)
@@ -297,7 +297,7 @@ void func_17A508(List *list)
                 }
                 radius = pulse->x + 1.0f;
                 /* projects the sprite and leaves when it is in front of the near plane or outside the screen */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 40 bytes shorter */
                     float px = x * m00 + y * m10 + z * m20 + m30;
                     float py = x * m01 + y * m11 + z * m21 + m31;
                     float pz = x * m02 + y * m12 + z * m22 + m32;

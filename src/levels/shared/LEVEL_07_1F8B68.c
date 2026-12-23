@@ -155,7 +155,7 @@ int func_1F8B68(Vertex *vertices, int max, Group *group, View *view)
                 px = p->pos.x;
                 py = p->pos.y;
                 pz = p->pos.z;
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                     float x = px * m00 + py * m10 + pz * m20 + m30;
                     float y = px * m01 + py * m11 + pz * m21 + m31;
                     float z = px * m02 + py * m12 + pz * m22 + m32;
@@ -187,7 +187,7 @@ int func_1F8B68(Vertex *vertices, int max, Group *group, View *view)
 
                 color = ((int)(settings->a * alpha) << 24) | ((int)(settings->b * alpha) << 16) |
                         ((int)(settings->g * alpha) << 8) | (int)(settings->r * alpha);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes shorter */
                     out[0].s = 0.0f;
                     out[0].t = 0.0f;
                     out[0].w = 1.0f;
@@ -197,7 +197,7 @@ int func_1F8B68(Vertex *vertices, int max, Group *group, View *view)
                     SetColor(&out[0], color);
                 } while (0);
                 v = &out[1];
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 27 of 476 words differ */
                     do {
                         v->s = corner & 0xFFFF;
                         v->t = (corner >> 16) & 0xFFFF;

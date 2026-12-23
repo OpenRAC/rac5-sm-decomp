@@ -296,7 +296,7 @@ static inline void Destroy(Particle *particle)
 
 /* Drops a particle and moves the last one into its slot. */
 #define REMOVE_PARTICLE(state, index, particle) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         Destroy(particle); \
         (state)->count--; \
         if ((state)->count) { \

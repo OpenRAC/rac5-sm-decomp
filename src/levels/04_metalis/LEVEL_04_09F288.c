@@ -151,7 +151,7 @@ void func_09F288(const Vec3 *center, const Vec3 *normal, unsigned int format, un
             x3 = top_x + left_x;
             y3 = top_y + left_y;
             z3 = top_z + left_z;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 108 of 490 words differ */
                 float u0 = 0.0f;
                 float v0 = 0.0f;
 

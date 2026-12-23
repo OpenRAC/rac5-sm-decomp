@@ -57,7 +57,7 @@ extern void func_026210(int index, unsigned char value, unsigned char bit);
 
 static __inline__ void AwardSkillPoint(int bit)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
         func_0B7510(D_00214468, (void *)0x2B8);
         func_026210(0x79, 0xFF, bit);
     } while (0);

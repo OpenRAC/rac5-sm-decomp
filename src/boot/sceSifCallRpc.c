@@ -19,7 +19,7 @@
 /* USA boot 0x01ED45B0, 512 bytes. The client record keeps the global pointer
  * of the caller for the end function.
  */
-#include "ee_boot_helpers.h" /* sha256: 72629ebad8d04a1297e7c2af7cbab6970a7ea6dc8f9ade063fcb9d63e73dc4d1 */
+#include "ee_boot_helpers.h" /* sha256: 16646d3d8780706364254a98391a77efafa2fed44cd82058c9adeacf2358239f */
 
 typedef struct {
     int count;

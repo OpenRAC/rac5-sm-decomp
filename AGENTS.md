@@ -22,17 +22,21 @@ compiler settings or level-format assumptions.
   C/C++ attempt in `nonmatching/` on the contribution branch, with its measured
   difference and a reason to retry. A private scratch copy is not the shared
   record. Do not count a retained attempt as a match.
-- C/C++ evidence must come from compiler-generated instructions: no inline or
-  global assembly outside the reviewed EE helpers (working rule 6), no
-  fixed-register bindings, raw instruction words, artificial
-  assembly barriers, or edits to compiler output. This also applies to provisional
-  witnesses and public `nonmatching/` attempts. Preserve hybrid experiments privately;
+- C/C++ evidence must come from compiler-generated instructions: no global
+  assembly, no raw instruction words and no edits to compiler output. Inline
+  assembly, register variables and empty barriers are allowed in two cases only,
+  both in working rule 6: the reviewed EE helpers, and the last steps of a
+  `FAKEMATCH` in an accepted source. Provisional witnesses and public
+  `nonmatching/` attempts have no such site: describe in words what a pin or a
+  block would settle there. Preserve hybrid experiments privately;
   leave their retail intervals in the assembly baseline without C credit. Real
   handwritten assembly requires separate evidence and maintainer classification,
   never automatic C acceptance. The units that `config/handwritten_asm.tsv` proves
   count as finished code in the progress report, as in RAC1, RAC2 and RAC3, and
-  never as C: give the exact C alone next to every percentage. File-scope assembler-name labels on declarations
-  are permitted solely to name retail ELF symbols; they must emit no instructions.
+  never as C: give the exact C alone next to every percentage, and beside it the
+  number of `FAKEMATCH` sites and functions. File-scope assembler-name labels on declarations
+  are permitted solely to name retail ELF symbols; they must emit no instructions. A label
+  that repeats the name of its own variable only steers the compiler and needs a mark.
   Public runtime-library target primitives (for example GCC's original
   `longlong.h` multiplication primitive) may be retained with their upstream
   provenance and licence, as in OpenRAC/rac1-decomp and OpenRAC/rac2-decomp;
@@ -42,8 +46,9 @@ compiler settings or level-format assumptions.
 - Check OpenRAC/rac1-decomp and OpenRAC/rac2-decomp before rejecting a source
   method. Methods those projects accept as matching evidence are available here,
   subject to the same sourcing, provenance and strict-build checks; cite their
-  rule in the pull request. As in RAC2, `volatile` stays limited to hardware
-  registers and memory that another context writes.
+  rule in the pull request. As in RAC2, `volatile` belongs on hardware
+  registers and memory that another context writes; anywhere else it is a
+  `FAKEMATCH` (working rule 6).
 - Do not infer this game's compiler, flags, function boundaries or level layout
   from RAC2. Record the evidence for each before changing the build.
 - A match requires the qualified toolchain to reproduce the complete retail
@@ -80,14 +85,53 @@ compiler settings or level-format assumptions.
 5. **Bounded experiments.** Change one hypothesis at a time. After three attempts
    with the same mismatch class, recover context, change approach or park the
    best source with its first difference and a concrete reopening condition.
-6. **Original behavior.** Preserve original behavior, including bugs, in matching
-   work. Do not add purposeless C tricks to steer code generation. Bug fixes and
-   PC platform adaptations belong in explicitly separate work and earn no PS2
-   matching credit. This does not relax the strict no-instruction-assembly rule.
-   That rule has one reviewed exception, which the project owner took from
-   OpenRAC/rac1-decomp, OpenRAC/rac2-decomp and OpenRAC/rac3-decomp on
-   23 December 2026: a function may call a shared helper where retail has the
-   operation and no C form gives it. The helpers are in two headers,
+6. **Original behavior and `FAKEMATCH`.** Preserve original behavior, including
+   bugs, in matching work. Bug fixes and PC platform adaptations belong in
+   explicitly separate work and earn no PS2 matching credit. Write the code that
+   the authors probably wrote. Code that only steers the compiler is allowed as a
+   last resort, always with a mark.
+
+   **The mark.** Code that matches retail but is probably not what the authors
+   wrote is a fakematch. It counts as matched C. Every site carries
+   `/* FAKEMATCH: <what it does and why> */` on its line or directly above it,
+   in plain words, and has a row in
+   [`config/fakematch.tsv`](config/fakematch.tsv), which
+   `python tools/fakematch.py --write` generates. Take the forms in this order and
+   stop at the first one that is exact:
+
+   1. plain C or C++, with the types, prototypes and inline functions that the
+      evidence supports. It needs no mark;
+   2. ordinary forms: an unread value, compare or call, a second write, a no-op
+      expression, a `do { } while (0)` group, a dead branch, a `volatile` that no
+      second writer explains;
+   3. register variables (`register int x __asm__("$16")`) and empty barriers
+      (`__asm__ __volatile__("")`);
+   4. a small assembly block of the instructions that stay wrong, inside the C
+      function or in a `static __inline__` function of the same file that is one
+      such operation, with the mark at its definition. The rest stays C. A block
+      holds no return, no call and no branch that leaves it.
+
+   Name in the pull request what the earlier steps left different. A whole
+   function as assembly stays forbidden here, and so does assembly at file scope,
+   in a macro or in a header. The one exception is a function of a single marked
+   instruction whose return the compiler writes, like the empty hooks of the
+   debugger library. Do not add a form that changes nothing: the bytes
+   must differ without it. Where retail itself executes the operation, the code is
+   original and needs no mark ([blocker 19](docs/contributing/matching-blockers.md#blocker-19)
+   draws the line).
+
+   This rule comes from OpenRAC/rac1-decomp (`docs/contributing/style.md`),
+   OpenRAC/rac2-decomp and OpenRAC/rac3-decomp (`AGENTS.md` of both). RAC3 alone
+   has the steps 3 and 4; it also accepts a whole function as assembly, which is
+   not taken over. The project owner decided it on 23 December 2026. It replaces
+   two older sentences of this rule: "Do not add purposeless C tricks to steer code
+   generation", and the one that forbade every assembly statement, register
+   variable and empty barrier in a function.
+
+   **The EE helpers.** A function may call a shared helper where retail has the
+   operation and no C form gives it. The project owner took this from the same
+   three projects on 23 December 2026. Such a call is no fakematch and needs no
+   mark. The helpers are in two headers,
    [`ee_helpers.h`](src/levels/shared/ee_helpers.h) for all sources and
    [`ee_boot_helpers.h`](src/boot/ee_boot_helpers.h) for the boot. The list is
    closed:
@@ -101,17 +145,16 @@ compiler settings or level-format assumptions.
      (`include/cpu.h`, `include/vu0.h`): `CpuSyncP()` and `CpuEnableInt()` are
      `sync.p` and `ei`; `CpuGetGp()`, `CpuGp()`, `CpuSwapGp()`, `CpuStoreGp()`,
      `CpuLoadGp()` and `CpuSetGp()` read, store and switch `$gp`; `plzcw_asm()` is
-     `plzcw` on a 32-bit register.
+     `plzcw` on a 32-bit register; `CpuGetCount()` reads the cycle counter.
 
-   Their other helpers (`qcopy`, `qcopy_nc`, `qzero`, `CpuDisableInt`,
-   `CpuGetCount` and the like) are not included, because no body here is exact
+   Their other helpers (`qcopy`, `qcopy_nc`, `qzero`, `CpuDisableInt` and
+   the like) are not included, because no body here is exact
    with one so far. A new or changed helper needs a maintainer's decision, retail
    evidence in the header, operands that leave to the compiler every register that
    varies in retail, a new pin in `tools/c_source_policy.py`, and a new measurement
-   of every body that calls it. Never write assembly in a function, copy a helper
-   into another file, pin a register (`CpuGp()` names `$gp`, which is fixed for the
-   compiler anyway) or add an empty barrier. A helper is not a match: the
-   compiled bytes are checked at every linked place.
+   of every body that calls it. Never copy a helper into another file, and never
+   write its operation out in a function: call it. A helper is not a match, and
+   neither is a mark: the compiled bytes are checked at every linked place.
 7. **Public hygiene.** Keep scratch directories, probes, generated lists and raw
    reports private. Preserve the best useful, publishable C/C++ attempt for
    each parked function in `nonmatching/`; keep distinct useful alternatives
@@ -307,3 +350,4 @@ request before opening one. If one exists, push the work to its branch.
 See [CONTRIBUTING.md](CONTRIBUTING.md#review-and-promotion) for the review steps.
 Checks enforce structural invariants, not semantic truth: names/types, patch
 justification, intent and original behavior still require evidence and review.
+No check finds a steering form that has no mark; the reviewer looks for it.

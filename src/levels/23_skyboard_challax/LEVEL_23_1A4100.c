@@ -240,7 +240,7 @@ static __inline__ float Row(float x, float y, float z, float a, float b, float c
 #define ALPHA(color) ((((color) & 0xFF000000) >> 24) * 0.5f)
 
 #define SET_VERTEX(vertex, tu, tv, color, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 223 of 1221 words differ */ \
         Vertex *second = (vertex); \
  \
         second->u = (tu); \
@@ -257,7 +257,7 @@ static __inline__ float Row(float x, float y, float z, float a, float b, float c
     } while (0)
 
 #define SET_SPRITE(vertex, u0, v0, u1, v1, color, left, top, right, bottom, depth) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 115 of 1221 words differ */ \
         Vertex *first = (vertex); \
  \
         first->u = (u0); \
@@ -292,7 +292,7 @@ static __inline__ float Row(float x, float y, float z, float a, float b, float c
 
 /* Same, for the first visible vertex of the strip: works on its own copies of the place and the color. */
 #define SET_STRIP_START(address, coord, color, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 19 of 1221 words differ */ \
         Vertex *start = (address); \
         unsigned int tint = (color); \
         Vertex *vertex = start; \
@@ -426,7 +426,7 @@ void func_1A4100(Emitter *emitter)
                 out->z = positionZ;
             }
             /* projects the sprite and skips it when it is behind the near plane or off the screen */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 40 bytes longer */
                 x = Row(positionX, positionY, positionZ, m00, m10, m20, m30);
                 y = Row(positionX, positionY, positionZ, m01, m11, m21, m31);
                 z = Row(positionX, positionY, positionZ, m02, m12, m22, m32);
@@ -478,7 +478,7 @@ void func_1A4100(Emitter *emitter)
             tailWidth = settings->tailWidth;
             headWidth = settings->headWidth;
             /* the trail is a flat strip that turns around its own direction to face the camera */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 tailToX = tailX - eyeX;
                 tailToY = tailY - eyeY;
                 tailToZ = tailZ - eyeZ;
@@ -525,7 +525,7 @@ void func_1A4100(Emitter *emitter)
             trailColor = settings->trailColor;
             trail -= 6;
             /* two triangles, with an invisible vertex at each end of the strip */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes longer */
                 SET_POINT(trail, 0x80000000, 0, x0, y0, z0);
                 SET_STRIP_START(trail + 1, 0x80000000, trailColor, x0, y0, z0);
                 SET_POINT(trail + 2, 0x80008000, trailColor, x1, y1, z1);

@@ -179,7 +179,7 @@ static __inline__ unsigned int BlendColor(unsigned int from, unsigned int to, fl
 
 /* Same, for the visible start of the strip: works on its own copies of the place and the color. */
 #define WRITE_STRIP_START(address, s_, t_, color, point) \
-    do { \
+    { \
         Vertex *start = (address); \
         unsigned int tint = (color); \
         Vertex *vertex = start; \
@@ -194,7 +194,7 @@ static __inline__ unsigned int BlendColor(unsigned int from, unsigned int to, fl
         vertex->y = (point).y; \
         vertex->z = (point).z; \
         vertex->w = 1.0f; \
-    } while (0)
+    }
 
 int func_145180(Vertex *vertices, int capacity, ParticleList *head, const Context *context)
 {
@@ -262,7 +262,7 @@ int func_145180(Vertex *vertices, int capacity, ParticleList *head, const Contex
                 left.y -= side.y;
                 left.z -= side.z;
                 /* a strip of four corners, with an invisible vertex at each end */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 115 of 881 words differ */
                     WRITE_VERTEX(out, 0.5f, 0.0f, 0, particle->position);
                     WRITE_STRIP_START(out + 1, 0.5f, 0.0f, color, particle->position);
                     WRITE_VERTEX(out + 2, 0.0f, 0.5f, shoulder_color, left);

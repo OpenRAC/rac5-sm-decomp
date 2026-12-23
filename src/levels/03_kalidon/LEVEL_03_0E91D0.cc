@@ -89,17 +89,17 @@ static inline bool IsZero(float x)
 
 static __inline__ void Destroy(void *particle)
 {
-    do {
-        if (particle != D_0020EA18.record) {
-            func_0975C8(particle);
-            return;
-        }
-        D_0020EA18.record = 0;
-    } while (0);
+    /* The particle of the running update is only forgotten. */
+    if (particle != D_0020EA18.record) {
+        func_0975C8(particle);
+        return;
+    }
+    D_0020EA18.record = 0;
+
 }
 
 /* Releases a particle when there is one. */
-#define RELEASE(particle) do { if ((particle) != 0) Destroy(particle); } while (0)
+#define RELEASE(particle) do { if ((particle) != 0) Destroy(particle); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 41 of 106 words differ */
 
 void func_0E91D0(Particle *particle)
 {

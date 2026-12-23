@@ -63,7 +63,7 @@ static inline void FlushTexture(DLIB_DISPLIST *list)
 
 /* Statement macro: makes the target the destination of the following draws. */
 #define DRAW_INTO(target)                                    \
-    do {                                                     \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 21 of 232 words differ */ \
         VRAM_RenderTo__FP12RenderTargetUi(target, 0);        \
     } while (0)
 

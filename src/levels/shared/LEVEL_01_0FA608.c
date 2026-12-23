@@ -113,7 +113,7 @@ static __inline__ void SetPosition(Vertex *vertex, int x, int y, int z)
 
 static __inline__ void WriteStart(Vertex *vertex, unsigned int texture, int x, int y, int z, unsigned int color)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
         SetTexture(vertex, texture);
         SetPosition(vertex, x, y, z);
         SetColor(vertex, color);
@@ -123,8 +123,8 @@ static __inline__ void WriteStart(Vertex *vertex, unsigned int texture, int x, i
 /* Writes the second vertex of the pair that starts at vertex. */
 static __inline__ void WriteEnd(Vertex *vertex, unsigned int texture, int x, int y, int z, unsigned int color)
 {
-    do {
-        do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 95 of 758 words differ */
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 95 of 758 words differ */
             Vertex *second = vertex + 1;
 
             SetTexture(second, texture);
@@ -198,7 +198,7 @@ int func_0FA608(Vertex *vertices, int capacity, Batch *head, const Context *cont
             float alpha;
             int light;
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 float x = px * m00 + py * m10 + pz * m20 + m30;
                 float y = px * m01 + py * m11 + pz * m21 + m31;
                 float z = px * m02 + py * m12 + pz * m22 + m32;

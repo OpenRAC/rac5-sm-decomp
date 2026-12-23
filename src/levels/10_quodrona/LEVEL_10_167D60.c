@@ -117,7 +117,7 @@ extern float fabsf(float x);
 
 /* A strip of four corners closed by a transparent vertex on each side. */
 #define SET_SPRITE(list, color, z)                                   \
-    do {                                                             \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 171 of 915 words differ */ \
         SET_CORNER(list, 0, 0, 0, x0, y0, z);                        \
         SET_CORNER(list, 1, 0, color, x0, y0, z);                    \
         SET_CORNER(list, 2, uv01, color, x1, y1, z);                 \
@@ -229,7 +229,7 @@ int func_167D60(Vertex *out, int limit, Emitter *list, Sprite *sprite)
                     int alpha;
                     unsigned int color;
 
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                         x = particle->position.x * m00 + particle->position.y * m10 + particle->position.z * m20 + m30;
                         y = particle->position.x * m01 + particle->position.y * m11 + particle->position.z * m21 + m31;
                         z = particle->position.x * m02 + particle->position.y * m12 + particle->position.z * m22 + m32;

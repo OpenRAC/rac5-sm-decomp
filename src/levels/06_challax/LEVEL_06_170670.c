@@ -63,7 +63,7 @@ static __inline__ void Approach(float *value, float target, const float *rate)
     float current;
     float step;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 9 of 82 words differ */
         current = *value;
         step = *rate;
     } while (0);

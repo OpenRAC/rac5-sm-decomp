@@ -17,7 +17,8 @@ def shape(name, size, modules=1, copies=1, matched=0, symbol="", kind="function"
     return {"home": "shared" if modules > 1 else "frontend", "name": name,
             "kind": kind, "size": size, "copies": copies, "matched_copies": matched,
             "functions": functions, "matched_functions": matched if functions else 0,
-            "modules": modules, "source": f"src/{name}.c" if matched else "", "symbol": symbol, "file": ""}
+            "modules": modules, "source": f"src/{name}.c" if matched else "", "symbol": symbol, "file": "",
+            "fakematch_copies": 0}
 
 
 class CandidateReportTests(unittest.TestCase):

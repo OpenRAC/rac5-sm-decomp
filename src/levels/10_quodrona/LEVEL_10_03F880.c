@@ -62,7 +62,7 @@ void func_03F880(Obj *o, int id)
                     RandRange(0.06666667014360428f, 0.01666666567325592f),
                     0.3490658700466156f, 0.4363323152065277f);
     }
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 11 of 85 words differ */
         func_10BA40(D_001FD5F0, v, o->pos_20, D_0023E4F0);
         w[0] = o->x_30;
         w[2] = o->z_38;

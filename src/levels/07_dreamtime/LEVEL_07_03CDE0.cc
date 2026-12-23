@@ -398,7 +398,7 @@ void func_03CDE0(Object *object)
         float side;
 
         turned = 1;
-        side = 0.0f;
+        side = 0.0f; /* FAKEMATCH: the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ */
         if (player->state == 0x34) {
             float dot;
 
@@ -406,7 +406,7 @@ void func_03CDE0(Object *object)
             if (player->aiming) {
                 angle = func_126DD0(facing, &player->aim, 1); /* computed and not used: the look angle replaces it below */
                 dot = Dot(&player->body->right, &player->aim);
-                if (dot < 0.0f) {
+                if (dot < 0.0f) { /* FAKEMATCH: the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ */
                     angle = -angle;
                 }
                 side = func_126DD0(facing, &player->look, 1);
@@ -431,7 +431,7 @@ void func_03CDE0(Object *object)
                 pose->body.angle = turn;
             }
         } else {
-            float distance = 0.0f;
+            float distance = 0.0f; /* FAKEMATCH: the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ */
 
             Normalize(&player->heading);
             if (player->aiming) {
@@ -532,7 +532,7 @@ void func_03CDE0(Object *object)
     } else if (player->speed != 0.0f && func_023F98(player) == 5 && player->moving && HasGadget(player)) {
         if (!IsStrafing(player) || (IsStrafing(player) && ((player->buttons & 0x10) || player->stick_y > 0.0f))) {
             float speed = player->speed;
-            float tilt = 0.0f;
+            float tilt = 0.0f; /* FAKEMATCH: the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer */
 
             if (speed < 0.09f) {
                 tilt = Radians(Lerp(0.0f, -20.0f, speed / 0.09f));

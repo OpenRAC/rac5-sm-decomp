@@ -95,7 +95,7 @@ extern int func_146E28(Shot *shot, Target *target, const Vec4 *origin);
 extern void func_1A8DE8(Owner *owner, int mask, int value);
 
 #define SET_SCALED(out, scale, v) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 8 bytes longer */ \
         (out)->x = (scale) * (v)->x; \
         (out)->y = (scale) * (v)->y; \
         (out)->z = (scale) * (v)->z; \

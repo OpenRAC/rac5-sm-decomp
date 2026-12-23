@@ -85,7 +85,7 @@ extern float fabsf(float x);
 
 /* The first corner starts the sprite, the second one closes it. */
 #define WRITE_FIRST_CORNER(vertex, left, top, depth, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 8 bytes shorter */ \
         (vertex)->u = 0.0f; \
         (vertex)->v = 0.0f; \
         SET_POSITION(vertex, left, top, depth); \
@@ -93,14 +93,14 @@ extern float fabsf(float x);
     } while (0)
 
 #define FINISH_CORNER(vertex, right, bottom, depth, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 21 of 460 words differ */ \
         (vertex)->q = 1.0f; \
         SET_COLOR(vertex, color); \
         SET_POSITION(vertex, right, bottom, depth); \
     } while (0)
 
 #define WRITE_SECOND_CORNER(vertex, size, right, bottom, depth, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 49 of 460 words differ */ \
         (vertex)->u = (size) & 0xFFFF; \
         (vertex)->v = ((size) >> 16) & 0xFFFF; \
         FINISH_CORNER(vertex, right, bottom, depth, color); \
@@ -180,7 +180,7 @@ int func_1FD8E8(Vertex *vertices, int capacity, Batch *list, const Context *cont
                 radius = settings->radius;
                 radius *= particle->scale;
                 /* projects the sprite and leaves when it is in front of the near plane or outside the screen */
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 12 bytes longer */
                     float px = x * m00 + y * m10 + z * m20 + m30;
                     float py = x * m01 + y * m11 + z * m21 + m31;
                     float pz = x * m02 + y * m12 + z * m22 + m32;

@@ -195,7 +195,7 @@ void func_09B7D8(const DrawView *view, const Vec3 *pos, unsigned int state,
     unsigned int uv2;
     unsigned int uv3;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes shorter */
         clip_x = x * m00 + y * m10 + z * m20 + m30;
         clip_y = x * m01 + y * m11 + z * m21 + m31;
         clip_z = x * m02 + y * m12 + z * m22 + m32;

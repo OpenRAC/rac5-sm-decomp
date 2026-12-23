@@ -226,7 +226,7 @@ int func_231DF8(Vertex *vertices, int room, Trail *trail, View *view)
     Copy(&basis.up, &D_00261B08);
     Cross(&basis.right, &basis.up, &basis.forward);
     vertex = vertices;
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
         vertex->s = 0.0f;
         vertex->t = 0.0f;
         vertex->q = 1.0f;
@@ -328,7 +328,7 @@ int func_231DF8(Vertex *vertices, int room, Trail *trail, View *view)
             right_x = px - side_x;
             right_y = py - side_y;
             right_z = pz - side_z;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                 vertex[0].s = along;
                 vertex[0].t = 0.0f;
                 vertex[0].q = 1.0f;
@@ -341,7 +341,7 @@ int func_231DF8(Vertex *vertices, int room, Trail *trail, View *view)
                 vertex[0].z = left_z;
                 vertex[0].w = 1.0f;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 123 of 656 words differ */
                 Vertex *corner;
 
                 SetTexture(&vertex[1], along, 1.0f);
@@ -363,7 +363,7 @@ int func_231DF8(Vertex *vertices, int room, Trail *trail, View *view)
             break;
         item = node->items + node->first;
     }
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 28 of 656 words differ */
         vertex->s = 0.0f;
         vertex->t = 0.0f;
         vertex->q = 1.0f;

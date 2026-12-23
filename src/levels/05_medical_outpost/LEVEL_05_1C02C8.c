@@ -161,7 +161,7 @@ void func_1C02C8(Ribbon *ribbon)
         unsigned int texture;
         float offset_x, offset_y, offset_z;
 
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 149 of 452 words differ */
             Vertex *corner;
 
             texture = uv;
@@ -178,7 +178,7 @@ void func_1C02C8(Ribbon *ribbon)
             offset_z = forward_z * wave;
             corner->z += offset_z;
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 31 of 452 words differ */
             Vertex *corner;
 
             texture = uv | 0x80000000;

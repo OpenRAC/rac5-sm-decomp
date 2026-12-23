@@ -256,7 +256,7 @@ void func_19F050(Camera *camera, LampList *list)
         Subtract(&point, eye, &center);
         Normalize(&point);
         Add(&point, &point, &center);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 132 of 460 words differ */
             float x = Row(point.x, point.y, point.z, 1.0f, m00, m10, m20, m30);
             float y = Row(point.x, point.y, point.z, 1.0f, m01, m11, m21, m31);
             float z = Row(point.x, point.y, point.z, 1.0f, m02, m12, m22, m32);
@@ -283,7 +283,7 @@ void func_19F050(Camera *camera, LampList *list)
         } while (0);
         if (depth >= 80000)
             goto next;
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
             vertex->u = 0.0f;
             vertex->v = 0.0f;
             vertex->x = left;
@@ -294,7 +294,7 @@ void func_19F050(Camera *camera, LampList *list)
             vertex->g = 63.5f;
             vertex->b = 0.0f;
             vertex->a = 80.0f;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 45 of 460 words differ */
                 Vertex *second = vertex + 1;
 
                 second->u = texture & 0xFFFF;

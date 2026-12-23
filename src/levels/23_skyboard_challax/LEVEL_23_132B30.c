@@ -12,7 +12,7 @@ static inline void Release(int *slot)
 {
     int p;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 12 bytes shorter */
         p = slot[0];
         if (p != 0) {
             if (p == (int)D_001C9798.record) {
@@ -38,3 +38,21 @@ void func_132B30(char *a0)
         s0++;
     }
 }
+
+/* RAC5 role
+ * Symbol: func_132B30
+ * Name: DeactivateAgentsLaser
+ * Kind: descriptive
+ * Subsystem: Objects / AgentsLaser
+ * Confidence: high
+ * Behavior: Deactivates an agents laser. It releases the main sprite in the
+ *   first slot of its state and the five trailing sprites in the slots from
+ *   0x10 on, and clears the slots.
+ * Evidence: The class table names this callback AgentsLaser::deactivate.
+ *   The activation at LEVEL_01:0x141128 fills the same six slots and calls
+ *   this function when a sprite cannot be created. func_08D1C8 is
+ *   PAR_UnitDestroy; the particle that is being updated, in D_001C9798, is
+ *   cleared there instead of released.
+ * Scope: SCUS_976.15, LEVEL_23.REL + 0x132B30; 12 complete USA placements
+ *   share this behavior
+ */

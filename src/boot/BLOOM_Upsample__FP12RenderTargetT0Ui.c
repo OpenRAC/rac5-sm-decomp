@@ -61,7 +61,7 @@ static inline void NewPacket(DLIB_DISPLIST *list)
 
 /* Statement macro: steps to the column on the left. */
 #define PREVIOUS_COLUMN(column) \
-    do {                        \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 41 of 111 words differ */ \
         (column)--;             \
     } while (0)
 

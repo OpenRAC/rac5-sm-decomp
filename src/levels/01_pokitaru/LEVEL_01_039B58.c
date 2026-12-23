@@ -93,7 +93,7 @@ void func_039B58(Self *self, Inst *src)
         if (self->slots[i]) {
             Entry *entry = GetEntry(self->slots[i]);
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 func_08C420((char *)self->slots[i]->body, 0);
             } while (0);
             if (entry->model->parts[0]->f10) {

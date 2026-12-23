@@ -166,7 +166,7 @@ int func_083790(Vertex *vertices, int capacity, SpriteList *head, const SpriteSe
                 float cosine = sprite->cosine;
                 float sine = sprite->sine;
 
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
                     float x = px * m00 + py * m10 + pz * m20 + m30;
                     float y = px * m01 + py * m11 + pz * m21 + m31;
                     float z = px * m02 + py * m12 + pz * m22 + m32;

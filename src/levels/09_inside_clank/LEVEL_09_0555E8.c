@@ -112,7 +112,7 @@ extern void func_0554F0(Found *found, int keep, int set);
 extern void func_055178(Actor *a, Vec3 *movement, void *track);
 
 #define POST_MESSAGE(line, index) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ */ \
         func_0B0EE8(line, index, 0xFFFFFFFF); \
     } while (0)
 

@@ -100,7 +100,7 @@ static __inline__ void Show(Node *node, int team)
 }
 
 #define SHOW_MESSAGE(player, name, id)    \
-    do {                                  \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 40 of 149 words differ */ \
         func_0A6F20(player, name, id);    \
     } while (0)
 

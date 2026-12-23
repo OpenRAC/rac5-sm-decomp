@@ -285,10 +285,10 @@ void *func_11DEA8(Beam *beam, Vec3 *direction, float length, float fade, BeamSty
         rise += waves[j].y;
     AddScaled(&from, &beam->origin, direction, distance);
     AddScaled(&from, &from, &side, rise);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 32 of 839 words differ */
         SetVertex(vertices, 0.05000000074505806f, texture, color, &from);
     } while (0);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 32 of 839 words differ */
         SetVertex(vertices + 1, 0.949999988079071f, texture, color, &from);
     } while (0);
     texture += texture_step;
@@ -310,10 +310,10 @@ void *func_11DEA8(Beam *beam, Vec3 *direction, float length, float fade, BeamSty
         right.x = to.x + across.x;
         right.y = to.y + across.y;
         right.z = to.z + across.z;
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
             SetVertex(v, 0.05000000074505806f, texture, color, &left);
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
             SetVertex(v + 1, 0.949999988079071f, texture, color, &right);
         } while (0);
         texture += texture_step;

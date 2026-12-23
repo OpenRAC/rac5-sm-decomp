@@ -106,7 +106,7 @@ extern void func_167E88(Weapon *o, int mode);
 
 /* Frees one flame particle and empties its slot. */
 #define FREE_PART(slot)                    \
-    do {                                   \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 203 words differ */ \
         if ((slot) != 0) {                 \
             if ((slot) == D_001E0198) {    \
                 D_001E0198 = 0;            \

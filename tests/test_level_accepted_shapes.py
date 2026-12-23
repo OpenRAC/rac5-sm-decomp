@@ -124,11 +124,11 @@ class LevelAcceptedShapesTests(unittest.TestCase):
 
         rows = shape_unit_rows(placements, {"FRONTEND.REL": (0, 0), "LEVEL_01.REL": (8, 4)},
                                ["FRONTEND.REL", "LEVEL_01.REL"], labels)
-        common = {"modules": 1, "matched_functions": 0, "symbol": "", "file": ""}
+        common = {"modules": 1, "matched_functions": 0, "symbol": "", "file": "", "fakematch_copies": 0}
         self.assertEqual(rows, [
             {"home": "01_pokitaru", "name": "LEVEL_01_000300", "kind": "function", "size": 12,
              "copies": 1, "matched_copies": 1, "functions": 1, "matched_functions": 1,
-             "modules": 1, "source": level, "symbol": "", "file": "CORE/c.cpp"},
+             "modules": 1, "source": level, "symbol": "", "file": "CORE/c.cpp", "fakematch_copies": 0},
             {**common, "home": "01_pokitaru", "name": "LEVEL_01_00030C", "kind": "fragment",
              "size": 4, "copies": 1, "matched_copies": 1, "functions": 0, "source": level},
             {**common, "home": "01_pokitaru", "name": PADDING, "kind": "padding", "size": 8,
@@ -138,7 +138,7 @@ class LevelAcceptedShapesTests(unittest.TestCase):
             # Every placement names the same twin; the cited files disagree.
             {"home": "shared", "name": "FRONTEND_000108", "kind": "function", "size": 8,
              "copies": 2, "matched_copies": 1, "functions": 2, "matched_functions": 1,
-             "modules": 2, "source": front, "symbol": "Twin__Fv", "file": ""},
+             "modules": 2, "source": front, "symbol": "Twin__Fv", "file": "", "fakematch_copies": 0},
         ])
         unlabelled = shape_unit_rows(placements, {"FRONTEND.REL": (0, 0), "LEVEL_01.REL": (8, 4)},
                                      ["FRONTEND.REL", "LEVEL_01.REL"])
@@ -158,6 +158,17 @@ class LevelAcceptedShapesTests(unittest.TestCase):
         spans = {"LEVEL_01.REL": [(0x304, 0x310, "src/levels/01_pokitaru/LEVEL_01_000304.c")]}
         with self.assertRaisesRegex(ValueError, "part of a candidate unit"):
             covering_source(spans, {"LEVEL_01.REL": [0x304]}, "LEVEL_01.REL", 0x300, 12)
+
+    def test_a_mark_of_any_copy_counts_the_whole_unit(self) -> None:
+        a, b = "LEVEL_01.REL", "LEVEL_02.REL"
+        plain, marked = "src/levels/shared/LEVEL_01_000100.c", "src/levels/02_ryllus/LEVEL_02_000200.c"
+        placements = [(a, 0x100, 8, "x", True, plain), (a, 0x108, 8, "x", True, plain),
+                      (b, 0x200, 8, "x", True, marked), (b, 0x300, 12, "y", True, plain)]
+        rows = shape_unit_rows(placements, {a: (0, 0, 0), b: (0, 0, 0)}, [a, b], marked=frozenset({marked}))
+        self.assertEqual({row["name"]: (row["source"], row["fakematch_copies"]) for row in rows},
+                         {"LEVEL_01_000100": (plain, 1), "LEVEL_02_000300": (plain, 0)})
+        totals = map_totals(rows)
+        self.assertEqual((totals["map_fakematch_functions"], totals["map_fakematch_bytes"]), (2, 16))
 
     def test_callback_roles_require_all_copies_to_agree(self) -> None:
         a, b = "LEVEL_01.REL", "LEVEL_02.REL"

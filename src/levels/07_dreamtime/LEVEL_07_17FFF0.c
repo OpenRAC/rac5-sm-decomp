@@ -181,7 +181,7 @@ int func_17FFF0(Actor *actor)
     p->sway.z = p->sway.z * 3.1415927f / 180.0f;
     state->progress = 0.0f;
     Copy(&state->axis, &actor->up);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
         Relocate(&p->path);
         mode = actor->mode;
     } while (0);

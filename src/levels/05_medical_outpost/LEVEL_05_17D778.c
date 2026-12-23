@@ -300,7 +300,7 @@ void func_17D778(Actor *actor)
         }
     }
     if (!(config->room_doors[0]->flags & 0x10) && !func_082088(config->room_volume, &GetCamera()->position)) {
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 31 of 475 words differ */
             Hide(config->room_doors[0]);
             Freeze(config->room_doors[0]);
             Hide(config->room_doors[1]);
@@ -346,7 +346,7 @@ void func_17D778(Actor *actor)
             return;
         }
         func_0B21F8(D_00210750, -40, 0xFFFFFFFF);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
             if (func_082088(config->goal_volume, func_0198F0()))
                 data->timer_state = 3;
         } while (0);

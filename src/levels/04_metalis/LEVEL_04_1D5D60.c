@@ -107,7 +107,7 @@ void func_1D5D60(Obj *obj, Vec3 *point)
         }
         ToLocal(&local, matrix, point);
         moved = &local;
-        push_x = 0.0f;
+        push_x = 0.0f; /* FAKEMATCH: the value is set again before it is read; it only changes the order of the code around it; without it 12 of 129 words differ */
         if (local.x > 0.0f) {
             float depth;
             float zero;
@@ -123,7 +123,7 @@ void func_1D5D60(Obj *obj, Vec3 *point)
             zero = 0.0f;
             push_x = *MinFloat(&depth, &zero);
         }
-        push_z = 0.0f;
+        push_z = 0.0f; /* FAKEMATCH: the value is set again before it is read; it only changes the order of the code around it; without it the code is 4 bytes longer */
         if (local.z > 0.0f) {
             float depth;
             float zero;

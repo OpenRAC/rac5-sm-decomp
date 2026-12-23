@@ -170,7 +170,7 @@ int func_0E73B0(Vertex *out, int capacity, Page *head, DrawContext *context)
             int left, top, right, bottom;
             unsigned int color;
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 189 of 442 words differ */
                 float x = Row(point.x, point.y, point.z, 1.0f, m00, m10, m20, m30);
                 float y = Row(point.x, point.y, point.z, 1.0f, m01, m11, m21, m31);
                 float w = Row(point.x, point.y, point.z, 1.0f, m03, m13, m23, m33);
@@ -193,10 +193,10 @@ int func_0E73B0(Vertex *out, int capacity, Page *head, DrawContext *context)
                 if (over_x > clipX || over_y > clipY)
                     goto next;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 19 of 442 words differ */
                 fade = Min(1.0f, flash->fadeRate * time);
                 color = Pack(flash->red + flash->redRate * fade, flash->green + flash->greenRate * fade, flash->blue + flash->blueRate * fade, flash->alpha * fade);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 412 of 442 words differ */
                     vertex->u = 0.0f;
                     vertex->v = 0.0f;
                     vertex->x = left;
@@ -205,7 +205,7 @@ int func_0E73B0(Vertex *out, int capacity, Page *head, DrawContext *context)
                     vertex->w = 1.0f;
                     SetColor(vertex, color);
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                     Vertex *second = vertex + 1;
 
                     second->u = texture & 0xFFFF;

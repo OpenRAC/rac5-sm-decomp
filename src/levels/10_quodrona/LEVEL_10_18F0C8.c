@@ -240,7 +240,7 @@ int func_18F0C8(Vertex *vertices, int capacity, ParticleList *head, DrawTarget *
             z3 = z + side_z + up_z;
             u0 = 0.0f;
             v0 = 0.0f;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 114 of 595 words differ */
                 vertex[0].s = u0;
                 vertex[0].t = v0;
                 vertex[0].q = 1.0f;
@@ -253,16 +253,16 @@ int func_18F0C8(Vertex *vertices, int capacity, ParticleList *head, DrawTarget *
                 vertex[0].z = z0;
                 vertex[0].w = 1.0f;
             } while (0);
-            do {
-                do {
-                    SetTexture(&vertex[1], u0, v0);
-                    corner = &vertex[1];
-                    SetColor(corner, color);
-                    SetPosition(corner, x0, y0, z0);
-                } while (0);
+
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 20 of 595 words differ */
+                SetTexture(&vertex[1], u0, v0);
+                corner = &vertex[1];
+                SetColor(corner, color);
+                SetPosition(corner, x0, y0, z0);
             } while (0);
-            do {
-                do {
+
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 42 of 595 words differ */
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 42 of 595 words differ */
                     corner = &vertex[2];
                     vertex[2].s = u0;
                     vertex[2].t = 1.0f;
@@ -271,8 +271,8 @@ int func_18F0C8(Vertex *vertices, int capacity, ParticleList *head, DrawTarget *
                     SetPosition(corner, x1, y1, z1);
                 } while (0);
             } while (0);
-            do {
-                do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 27 of 595 words differ */
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 27 of 595 words differ */
                     corner = &vertex[3];
                     vertex[3].s = 1.0f;
                     vertex[3].t = v0;
@@ -281,8 +281,8 @@ int func_18F0C8(Vertex *vertices, int capacity, ParticleList *head, DrawTarget *
                     SetPosition(corner, x2, y2, z2);
                 } while (0);
             } while (0);
-            do {
-                do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 27 of 595 words differ */
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 27 of 595 words differ */
                     corner = &vertex[4];
                     vertex[4].s = 1.0f;
                     vertex[4].t = 1.0f;
@@ -291,7 +291,7 @@ int func_18F0C8(Vertex *vertices, int capacity, ParticleList *head, DrawTarget *
                     SetPosition(corner, x3, y3, z3);
                 } while (0);
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 13 of 595 words differ */
                 vertex[5].s = 1.0f;
                 vertex[5].t = 1.0f;
                 vertex[5].q = 1.0f;

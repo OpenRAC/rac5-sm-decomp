@@ -183,7 +183,7 @@ void func_0EF038(Camera *camera, Sprite *sprite)
     m31 = camera->m[3][1];
     m32 = camera->m[3][2];
     m33 = camera->m[3][3];
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 32 bytes shorter */
         float x = Row(x0, y0, z0, 1.0f, m00, m10, m20, m30);
         float y = Row(x0, y0, z0, 1.0f, m01, m11, m21, m31);
         float z = Row(x0, y0, z0, 1.0f, m02, m12, m22, m32);
@@ -215,7 +215,7 @@ void func_0EF038(Camera *camera, Sprite *sprite)
     color = sprite->color;
     func_09FA20(&width, &height, (sprite->state >> 16) & 0x7FF);
     texture = width | (height << 16);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 27 of 465 words differ */
         vertex->u = 0.0f;
         vertex->v = 0.0f;
         SetPosition(vertex, (float)left, (float)top, (float)depth);
@@ -223,7 +223,7 @@ void func_0EF038(Camera *camera, Sprite *sprite)
         vertex->g = (float)((color & 0xFF00) >> 8) * 0.5f;
         vertex->b = (float)((color & 0xFF0000) >> 16) * 0.5f;
         vertex->a = (float)((color & 0xFF000000) >> 24) * 0.5f;
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
             Vertex *second = vertex + 1;
 
             second->u = texture & 0xFFFF;

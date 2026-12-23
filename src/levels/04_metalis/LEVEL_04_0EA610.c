@@ -60,7 +60,7 @@ int func_0EA610(Fx *e)
     e->f18 = e->f18 + m->f40;
     m->life = m->life - 1.0f;
     if (m->life <= 0.0f || (m->flag != 0 && e->f18 < 0.0f)) {
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
             if (e != 0) {
                 if (e == D_0020F858.record) {
                     D_0020F858.record = 0;
@@ -96,3 +96,28 @@ int func_0EA610(Fx *e)
     e->s1C = cosv * rx + sinv * ry;
     return 1;
 }
+
+/* RAC5 role
+ * Symbol: func_0EA610
+ * Name: SparkSprite_UpdateInternal
+ * Kind: descriptive
+ * Subsystem: Particles / Motion
+ * Confidence: high
+ * Behavior: Moves a spark sprite by one frame. It changes the size by a
+ *   fixed step and takes 1 from the remaining life; when the life is over,
+ *   or a marked sprite has shrunk below zero, the sprite is released and
+ *   the result is 0. Otherwise the alpha falls by a fixed step once the
+ *   life is below a limit, the velocity is added to the position, gravity
+ *   lowers the vertical speed, and drag slows the horizontal speed and a
+ *   rising vertical one. The rotation then advances by a stored sine and
+ *   cosine, and the result is 1.
+ * Evidence: The function of Secret Agent Clank with the retail symbol
+ *   SparkSprite_UpdateInternal__FP8Particle has nearly the same code, and
+ *   the function that creates these sprites, LEVEL_01:0x0E3820, is
+ *   SparkSprite_SpawnEmu there. The update callback LEVEL_01:0x0E4F40 calls
+ *   it and ignores the result. func_09A948 is PAR_UnitDestroy, func_204438
+ *   is fptoui, and D_0020F858 holds the particle that is being updated,
+ *   which is cleared instead of released.
+ * Scope: SCUS_976.15, LEVEL_04.REL + 0x0EA610; 20 complete USA placements
+ *   share this behavior
+ */

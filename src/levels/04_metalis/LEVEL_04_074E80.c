@@ -120,9 +120,9 @@ static __inline__ void Remove(Part *part)
     if (part == 0)
         return;
     if (part == D_0020F858)
-        do { D_0020F858 = 0; } while (0);
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 4 of 198 words differ */ D_0020F858 = 0; } while (0);
     else
-        do { func_09A948(part); } while (0);
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 41 of 198 words differ */ func_09A948(part); } while (0);
 }
 
 Part *func_074E80(void *owner, Def *def, const Vec3 *from, const Vec3 *dir, float rate, float *base)

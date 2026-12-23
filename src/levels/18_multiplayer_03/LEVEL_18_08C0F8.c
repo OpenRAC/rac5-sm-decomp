@@ -204,7 +204,7 @@ void func_08C0F8(View *view, const Vec3 *point, unsigned int state, float width,
     unsigned int down;
     Vertex *v;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 60 bytes shorter */
         x = px * xx + py * yx + pz * zx + tx;
         y = px * xy + py * yy + pz * zy + ty;
         z = px * xz + py * yz + pz * zz + tz;
@@ -262,7 +262,7 @@ void func_08C0F8(View *view, const Vec3 *point, unsigned int state, float width,
         down = texture_height << 16;
     }
     size = across | down;
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
         v->s = 0;
         v->t = 0;
         v->q = 1.0f;

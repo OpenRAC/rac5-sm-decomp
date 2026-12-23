@@ -138,7 +138,7 @@ static __inline__ void Flatten(Vec2 *out, const Vec3 *v)
 
 static __inline__ void WriteVertex(Vertex *vertex, float x, float y, float z, float s, float t, float color)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 87 of 398 words differ */
         vertex->s = s;
         vertex->t = t;
         vertex->q = 1.0f;
@@ -241,7 +241,7 @@ int func_22CCD0(Vertex *vertices, int capacity, ParticleList *head, void *contex
                 float dy = y1 + uy;
                 float dz = z1 + uz;
 
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 75 of 398 words differ */
                     WriteVertex(&vertex[0], ax, ay, az, 0.0f, 0.0f, 0.0f);
                     WriteVertex(&vertex[1], ax, ay, az, 0.0f, 0.0f, 127.5f);
                     WriteVertex(&vertex[2], bx, by, bz, 0.0f, 1.0f, 127.5f);

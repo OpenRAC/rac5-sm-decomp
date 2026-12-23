@@ -87,7 +87,7 @@ extern void func_103B00(Vec3 *out, const Moby *matrix, const Vec3 *v);
 extern float func_0FCD00(Vec3 *closest, const Vec3 *center, const Vec3 *half_size, const Vec4 *right,
                          const Vec4 *up, const Vec4 *forward, const Vec3 *point);
 
-#define ANNOUNCE(index, sound, text) do { func_0A7488(index, sound, text); } while (0)
+#define ANNOUNCE(index, sound, text) do { func_0A7488(index, sound, text); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter */
 
 static __inline__ void Copy(Vec3 *out, const Vec3 *in)
 {

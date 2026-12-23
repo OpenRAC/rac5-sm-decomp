@@ -167,7 +167,7 @@ static inline void Copy(Vec3 *out, const Vec3 *in)
     } while (0)
 
 #define SET_CLEAR_VERTEX(vertex, uv, px, py, pz)                 \
-    do {                                                         \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 39 of 914 words differ */ \
         Vertex *v = (vertex);                                    \
                                                                  \
         SET_TEXTURE(v, uv);                                      \
@@ -179,7 +179,7 @@ static inline void Copy(Vec3 *out, const Vec3 *in)
     } while (0)
 
 #define SET_CLEAR_VERTEX_BEFORE(vertex, uv, px, py, pz)          \
-    do {                                                         \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 41 of 914 words differ */ \
         Vertex *v = (vertex);                                    \
                                                                  \
         SET_TEXTURE(v - 1, uv);                                  \
@@ -288,7 +288,7 @@ int func_105E40(Vertex *vertices, int capacity, Block *group, Context *context)
             along_up = inverse * Dot(&motion, up_x, up_y, up_z);
             length = particle->length * distance;
             thickness = particle->thickness * distance;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 x = position.x * m00 + position.y * m10 + position.z * m20 + m30;
                 y = position.x * m01 + position.y * m11 + position.z * m21 + m31;
                 z = position.x * m02 + position.y * m12 + position.z * m22 + m32;
@@ -323,7 +323,7 @@ int func_105E40(Vertex *vertices, int capacity, Block *group, Context *context)
                 if (extent_x > limit_x || extent_y > limit_y)
                     goto next;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 32 of 914 words differ */
                 SET_CLEAR_VERTEX_BEFORE(out + 1, 0, (float)x0, (float)y0, (float)depth);
                 SET_VERTEX(out + 1, 0, color, (float)x0, (float)y0, (float)depth);
                 SET_VERTEX(out + 2, uv1, color, (float)x1, (float)y1, (float)depth);

@@ -6,6 +6,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -15,6 +16,7 @@ import gen_progress_report  # noqa: E402
 import versions  # noqa: E402
 from level_source_layout import MODULE_DIRS  # noqa: E402
 from boot_zero_padding import interior_alignment, read as boot_zero_padding  # noqa: E402
+from fakematch import read_table as read_fakematch  # noqa: E402
 from handwritten_asm import summary as assembly_summary  # noqa: E402
 from linker_residue import Residue, boot_residue_bytes  # noqa: E402
 
@@ -80,10 +82,10 @@ class GenProgressReportTests(unittest.TestCase):
         report = self.us
         self.assertEqual(report["version"], 2)
         m = report["measures"]
-        self.assertEqual(m["total_code"], "5139008")
-        self.assertEqual(m["matched_code"], "5099792")
-        self.assertAlmostEqual(m["matched_code_percent"], 99.2369, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (13269, 13297))
+        self.assertEqual(m["total_code"], "5138984")
+        self.assertEqual(m["matched_code"], "5138984")
+        self.assertAlmostEqual(m["matched_code_percent"], 100.0000, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (13301, 13301))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
@@ -93,7 +95,7 @@ class GenProgressReportTests(unittest.TestCase):
         boot = boot_trial_gate.accepted_body_bytes()
         trailing = boot_zero_padding()
         padding = sum(trailing.values()) + sum(interior_alignment(trailing).values())
-        self.assertEqual(padding, 4012)
+        self.assertEqual(padding, 4032)
         self.assertEqual(int(m["total_code"]), 498900 - padding - boot_residue_bytes()
                          + self.summary["map_bytes"])
         self.assertEqual(self.summary["map_raw_bytes"],
@@ -111,13 +113,21 @@ class GenProgressReportTests(unittest.TestCase):
                          + self.summary["map_matched_functions"])
         self.assertIn(f"exact C alone {100 * c_bytes / part['total_bytes']:.2f}%",
                       gen_progress_report.split_line(report))
+        # The C with a FAKEMATCH mark is a part of that C; the line names it too.
+        self.assertIn(f"of these {part['fakematch_functions']:,} functions with a FAKEMATCH mark "
+                      f"({part['fakematch_bytes']:,} bytes, {len(read_fakematch()):,} sites)",
+                      gen_progress_report.split_line(report))
+        self.assertLessEqual(part["fakematch_bytes"], part["c_bytes"])
+        status = json.loads(gen_progress_report.STATUS.read_text(encoding="utf-8"))["fakematch"]
+        self.assertEqual(part["fakematch_functions"], status["boot_functions"] + status["level_functions"])
+        self.assertEqual(part["fakematch_bytes"], status["boot_bytes"] + status["level_bytes"])
 
         # The accepted tables still agree with the scoped snapshot.
         _by_module, unique_bytes, unique_sources = gen_progress_report.accepted_us_level_bodies(
             json.loads(gen_progress_report.STATUS.read_text(encoding="utf-8"))
         )
-        self.assertEqual(unique_bytes, 31363320)
-        self.assertEqual(unique_sources, 86703)
+        self.assertEqual(unique_bytes, 31649804)
+        self.assertEqual(unique_sources, 86888)
 
     def test_map_tiles_follow_the_source_tree_and_sum_to_the_headline(self) -> None:
         units = self.us["units"]
@@ -159,13 +169,25 @@ class GenProgressReportTests(unittest.TestCase):
         assembly = categories[gen_progress_report.ASSEMBLY]
         self.assertEqual(code(assembly)[0], code(assembly)[1])
         self.assertIn("not C", assembly["name"])
+        marked = categories[gen_progress_report.FAKEMATCH]
+        self.assertEqual(code(marked)[0], code(marked)[1])
+        self.assertIn("part of the C", marked["name"])
         parts = [c for key, c in categories.items()
-                 if key not in ("boot", "levels", gen_progress_report.ASSEMBLY)]
+                 if key not in ("boot", "levels", gen_progress_report.ASSEMBLY,
+                                gen_progress_report.FAKEMATCH)]
         self.assertEqual(len(parts), len(MODULE_DIRS) + 1)
         self.assertEqual(sum(code(c)[0] for c in parts), code(categories["levels"])[0])
         self.assertEqual(sum(code(c)[1] for c in parts), code(categories["levels"])[1])
         self.assertIn("LEVEL_21.REL", categories["level15_giant_clank_metalis"]["name"])
         self.assertNotIn("level21_giant_clank_space", categories)
+
+    def test_a_marked_source_puts_its_unit_into_the_category(self) -> None:
+        match = {"symbol": "body", "body_bytes": 12, "source_path": "src/boot/body.c"}
+        for marked, wanted in (({}, ["boot"]), ({"src/boot/body.c": 2}, ["boot", "fakematch"])):
+            with patch.object(gen_progress_report, "marked_sources", return_value=marked):
+                units = gen_progress_report.boot_interval_units("body", 0x100, 0x114, [(0x100, "body", match)])
+            self.assertEqual(units[0]["metadata"]["progress_categories"], wanted)
+            self.assertEqual(units[1]["metadata"]["progress_categories"], ["boot"])
 
     def test_original_assembly_is_a_whole_unit_without_accepted_c(self) -> None:
         units = [gen_progress_report.unit("boot/a", 16, 0, 1, 0, ["boot"]),

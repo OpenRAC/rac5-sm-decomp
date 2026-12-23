@@ -118,7 +118,7 @@ static __inline__ void Normalize(Vec3 *v)
 
 static __inline__ void Show(int index, char *text, int message)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
         func_0A7F48(index, text, message);
     } while (0);
 }

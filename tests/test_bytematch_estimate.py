@@ -42,6 +42,20 @@ class ByteMatchEstimateTests(unittest.TestCase):
         self.assertIn("optimistic", result["units"][1]["name"])
         self.assertFalse(self.status["bytematch_objdiff_ready"])
 
+    def test_marked_c_is_a_category_inside_the_accepted_c(self) -> None:
+        status = copy.deepcopy(self.status)
+        status["fakematch"].update(sites=3, boot_functions=1, boot_bytes=40, level_functions=1, level_bytes=60)
+        result = report(status, self.shape)
+        plain = copy.deepcopy(status)
+        plain["fakematch"].update(boot_bytes=0, level_bytes=0)
+        self.assertEqual(result["measures"], report(plain, self.shape)["measures"])
+        mark = next(item for item in result["categories"] if item["id"] == "fakematch")
+        self.assertEqual(mark["measures"]["matched_code"], "100")
+        self.assertIn("3 sites; part of the C", mark["name"])
+        status["fakematch"]["boot_bytes"] = status["boot"]["accepted_c_bytes"] + 4
+        with self.assertRaisesRegex(ValueError, "part of the accepted C"):
+            report(status, self.shape)
+
     def test_stale_or_promoted_scope_is_rejected(self) -> None:
         changed = copy.deepcopy(self.shape)
         changed["masked_max_per_module_scenario_bytes"] += 4

@@ -11,7 +11,7 @@ The further boot bodies were promoted the same way under the
 retail boundary, symbol mangling, callers, callees and behaviour, then moved
 from `nonmatching/boot/` to `src/boot/`, added to the enumerated accepted set,
 and requalified by the complete private gate at the final commit. The accepted
-scope is therefore **1,672 boot placements covering 460,576 boot `.text` bytes**,
+scope is therefore **1,687 boot placements covering 475,304 boot `.text` bytes**,
 listed in `tools/boot_c_campaign.py` and pinned by
 `config/boot/compiler_trial.json`. Each accepted source supplies its whole owned
 range: one catalogued body per owner and a normal return. A reviewed body may
@@ -50,8 +50,8 @@ candidate and reached the frontend's `SNR2` header. The original compiler
 executable and all level compiler profiles remain unidentified.
 
 The gate writes a private `build/boot-trial-gate/report.json` only after every
-check succeeds, with `counted_matches: 1672`, `counted_bytes: 460576`, and
-`accepted_functions` listing the 1,672 accepted retail symbols. It initializes the
+check succeeds, with `counted_matches: 1687`, `counted_bytes: 475304`, and
+`accepted_functions` listing the 1,687 accepted retail symbols. It initializes the
 report as `incomplete` with zero matches before checking anything. This report is
 evidence for the accepted boot placements; the ByteMatch report remains an
 optimistic candidate-code estimate, not a qualified game-wide percentage. If a source, compiler, linker, boundary or boot
@@ -68,9 +68,10 @@ Further promotions require their own placement and boundary review, and the
 acceptance. Exact bytes in the current multi-object witness are a useful
 starting point, but do not automatically accept other C bodies. Inline assembly
 and fixed-register experiments are not C evidence and remain outside the public
-C campaign.
+C campaign. There are two exceptions: the reviewed EE helpers, and the marked
+sites of [working rule 6](../../AGENTS.md#seven-working-rules).
 
-The reviewed EE helpers are the only exception. The project owner took the
+**The reviewed EE helpers.** The project owner took the
 rule from OpenRAC/rac1-decomp and OpenRAC/rac2-decomp on 23 December 2026, and
 later that day also from OpenRAC/rac3-decomp. These projects keep small
 inline-assembly helpers in shared headers (`include/common.h` in RAC1 and RAC2,
@@ -93,6 +94,7 @@ therefore changes no pin of the level sources.
 | `CpuLoadGp()` | sets `$gp` from memory and returns the value before | RAC3 |
 | `CpuSetGp()` | sets `$gp` | RAC3 |
 | `plzcw_asm()` | `plzcw` on a 32-bit register | RAC3 |
+| `CpuGetCount()` | the cycle counter of the processor, one `mfc0` | RAC3 |
 
 The headers name the commit of the origin and the retail functions that show
 each operation.
@@ -101,7 +103,44 @@ A body that calls a helper is accepted under the same conditions as any other:
 its own object supplies the complete range and every byte equals retail. The
 helper earns nothing by itself. Three checks keep the exception to these two
 files. `tools/check_repository.py` compares each header with its reviewed text and
-refuses inline assembly in every other tracked source and header, exact copies
+refuses inline assembly in every other header, exact copies
 included. Each source includes the header with its SHA-256, so the digest of
 the source covers the helpers. After preprocessing, the gates accept each
-complete, unchanged header once and refuse any other assembly.
+complete, unchanged header once.
+
+**Marked sites.** Code that matches retail but is probably not what the authors wrote
+is accepted as a last resort. It counts as matched C, carries
+`/* FAKEMATCH: <what it does and why> */` at every site and stands in
+[`config/fakematch.tsv`](../../config/fakematch.tsv). The project owner took this rule
+from the same three projects on 23 December 2026 ([order of the
+forms](../../AGENTS.md#seven-working-rules)). The table names the kind of each site:
+
+| Kind | Code | Checked by the policy |
+| --- | --- | --- |
+| `ordinary` | C that only steers the compiler | no; the mark and the table must agree |
+| `register` | a local variable bound to one register | yes |
+| `barrier` | an assembly statement without an instruction | yes |
+| `assembly` | a block of instructions inside a C function | yes |
+
+`tools/c_source_policy.py` decides about the last three, for the repository check and for
+both gates. It accepts one statement when
+
+- it stands inside a function of the source, not at file scope, in a macro or in a header,
+- exactly one mark with a reason stands directly in front of it or behind it on its line,
+- the table lists this file with this kind and reason, and
+- an assembly block holds instructions only: no label, no raw word, no directive except
+  the `.set` modes for reordering, macros and `$at`; and no return, no call and no branch
+  that leaves the block. A branch names a distance that ends inside the block (`.+16`).
+
+An external function whose body is nothing but assembly stays refused. A
+`static __inline__` function of the source may be one marked operation, but a call of it
+does not make the function around it C. The one exception is a single marked statement of
+exactly one instruction: the hooks of the debugger library (`snNotifyDebugger`,
+`snAllBreaksOut`, `snAllBreaksIn`) are one `nop` and the return that the compiler writes.
+
+Preprocessing removes the comments, so a gate never looks for a mark in the preprocessed
+text. It first checks the source itself. Beside the helper headers, the preprocessed text may
+then hold only the statements that were accepted there, with the same tokens and in the same
+order. A macro that adds, changes or repeats assembly therefore stops the gate before the
+compiler runs. A source without a row in the table is treated as before: every assembly
+statement, register variable and barrier is refused.

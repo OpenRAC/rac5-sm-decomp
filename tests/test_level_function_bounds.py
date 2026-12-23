@@ -107,7 +107,8 @@ class LevelFunctionBoundsTests(unittest.TestCase):
     def test_committed_table_agrees_with_the_accepted_placements(self) -> None:
         bounds, covered = check()
         self.assertGreater(covered, 0)
-        self.assertLess(covered, sum(len(items) for items in bounds.values()))
+        # Every whole function has accepted C since 23 December 2026.
+        self.assertLessEqual(covered, sum(len(items) for items in bounds.values()))
 
 
 if __name__ == "__main__":

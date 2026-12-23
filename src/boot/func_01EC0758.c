@@ -64,7 +64,7 @@ int func_01EC0758(const char *device, void *status)
         return 0;
     if (formatted == 1)
         report->flags |= 2;
-    if (result == -1 || result == -2 || *(state = CardState(device)) == 1)
+    if (result == -1 || result == -2 || *(state = CardState(device)) == 1 /* FAKEMATCH: the pointer is set again before it is read; the assignment in the test only decides its register; without it 4 of 130 words differ */)
         report->flags |= 4;
     state = CardState(device);
     *state = 0;

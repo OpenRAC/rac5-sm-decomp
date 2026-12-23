@@ -45,7 +45,7 @@ extern int func_0615F0(O *o, int *index);
 
 /* One quarter less per tier, in 8-bit fixed point. */
 #define SCALE_FOR_TIER(dst, full, tier) \
-    do { (dst) = (full) - (((tier) & 0xFF) << 6); } while (0)
+    do { (dst) = (full) - (((tier) & 0xFF) << 6); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 2 of 74 words differ */
 
 int func_061690(O *o)
 {

@@ -179,7 +179,7 @@ static __inline__ void Commit(const Band *band, int count)
 }
 
 #define SET_VERTEX(vertex, u_, v_, x_, y_) \
-    do {                                   \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 8 bytes shorter */ \
         Vertex *p_ = (vertex);             \
         p_->u = (u_);                      \
         p_->v = (v_);                      \
@@ -203,7 +203,7 @@ static __inline__ void AddQuad(Vertex *vertex, float ax, float ay, float bx, flo
 {
     Vertex *quad = vertex;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 40 bytes shorter */
         SetVertex(&quad[0], 0.0f, 0.0f, ax, ay);
         SetVertex(&quad[1], 0.0f, 0.0f, ax, ay);
         SetVertex(&quad[2], 0.0f, 1.0f, bx, by);

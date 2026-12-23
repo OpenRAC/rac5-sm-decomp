@@ -68,7 +68,7 @@ extern int func_0986F8(int vertices, int count, int state, int d, int e, void *m
 extern unsigned int func_11F1C0(unsigned int a, unsigned int b, float t);
 
 #define SET_VERTEX(vertex, x_, y_, z_, rgba, scale)                      \
-    do {                                                                 \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         (vertex)->u = 0.0f;                                              \
         (vertex)->v = 0.0f;                                              \
         (vertex)->q = 1.0f;                                              \

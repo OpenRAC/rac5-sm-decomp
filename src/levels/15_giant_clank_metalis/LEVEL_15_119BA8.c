@@ -170,7 +170,7 @@ static inline void SetSecond(Vertex *vertex, int x, int y, int z, unsigned int c
 
 /* The second vertex completes the sprite. */
 #define WRITE_LAST(vertex, x, y, z, corner, color) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 20 bytes shorter */ \
         SetSecond(vertex, x, y, z, corner, color); \
     } while (0)
 
@@ -253,7 +253,7 @@ int func_119BA8(Vertex *vertices, int count, Block *group, DrawContext *context)
             SetVec3(&p->position, x, y, z);
             fire_size = p->size * (motion->fire_end + (motion->fire_start - motion->fire_end) * life);
             smoke_size = p->size * (motion->smoke_end + (motion->smoke_start - motion->smoke_end) * life);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 20 bytes shorter */
                 float screen_x = x * m00 + y * m10 + z * m20 + m30;
                 float screen_y = x * m01 + y * m11 + z * m21 + m31;
                 float screen_z = x * m02 + y * m12 + z * m22 + m32;

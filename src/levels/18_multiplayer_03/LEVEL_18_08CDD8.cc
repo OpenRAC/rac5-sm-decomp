@@ -127,17 +127,17 @@ static inline void SetClearVertex(Vertex *vertex, float u, float v, float x, flo
 }
 
 #define ADD_VERTEX(call) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 108 of 523 words differ */ \
         call; \
     } while (0)
 
 #define SET_CLEAR_VERTEX(vertex, s, t, px, py, pz) \
-    do { \
+    { \
         ADD_VERTEX(SetClearVertex(vertex, s, t, px, py, pz)); \
-    } while (0)
+    }
 
 #define SET_VERTEX(vertex, s, t, color, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 108 of 523 words differ */ \
         ADD_VERTEX(SetVertex(vertex, s, t, color, px, py, pz)); \
     } while (0)
 

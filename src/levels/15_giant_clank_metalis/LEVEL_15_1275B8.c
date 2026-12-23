@@ -113,17 +113,17 @@ void func_1275B8(int index)
         Vertex *v = Allocate(2, (texture << 16) | 0xA0001084);
 
         if (v) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 11 of 328 words differ */
                 unsigned int extent = GetExtent(texture);
                 unsigned int color = shape->color;
 
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 44 of 328 words differ */
                     v->s = 0.0f;
                     v->t = 0.0f;
                     SetPosition(v, left, top, 16777215.0f);
                     SetColor(v, color);
                 } while (0);
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 11 of 328 words differ */
                     Vertex *w = v + 1;
 
                     w->s = extent & 0xFFFF;

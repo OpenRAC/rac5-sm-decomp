@@ -141,12 +141,12 @@ extern int func_15A048(Object *base, Player *player);
 extern void func_167628(Object *marker, Vec3 *position, Vec2 *range, int icon, int players);
 
 #define SAY(player, text, message)                                              \
-    do {                                                                        \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 8 bytes shorter */ \
         func_0A1178((player)->number - 1, text, message, 0xFFFFFFFF);           \
     } while (0)
 
 #define ANNOUNCE(slot, text, message)                                           \
-    do {                                                                        \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 8 of 722 words differ */ \
         func_0A6F20(slot, text, message);                                       \
     } while (0)
 

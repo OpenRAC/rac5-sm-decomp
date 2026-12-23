@@ -173,7 +173,7 @@ class LevelBodyTests(unittest.TestCase):
             if text is None:
                 problems.append(f"missing source {source}")
                 continue
-            problems.extend(f"{source}: {error}" for error in policy_errors(text))
+            problems.extend(f"{source}: {error}" for error in policy_errors(text, path=source))
         fail_if(problems, self)
 
 

@@ -12,7 +12,7 @@ extern void DESTROY_PARTICLE(void *particle);
 
 static __inline__ void release_particle(void **slot)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
         if (*slot != 0) {
             if (*slot == ACTIVE_PARTICLE.record) {
                 ACTIVE_PARTICLE.record = 0;

@@ -133,6 +133,6 @@ int sceMcConvertError(int command, int result)
      * block and these five instructions are gone. The value -43 is inferred, the next one of the series
      * -40, -41, -42; it leaves no instruction. */
     if (result == -43)
-        return 0x81080013;
+        return 0x81080013; /* FAKEMATCH: the test returns what the line below returns; it only keeps the block for -42 apart from the equal default; without it the code is 20 bytes shorter */
     return 0x81080013;
 }

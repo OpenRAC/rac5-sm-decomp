@@ -212,7 +212,7 @@ void func_105188(unsigned int state, const Vec3 *position, const Vec3 *axis, Rin
         AddScaled2(&far_point, &top, &side, c * ring->far_radius, &front, s * ring->far_radius);
         near_coord = func_203908(distance * step) | (ring->scroll << 16);
         far_coord = func_203908(distance * step) | ((ring->scroll + 0x8000) << 16);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 131 of 618 words differ */
             Vertex *v = &vertices[i * 2];
 
             v->s = (near_coord & 0xFFFF) * 3.0517578125e-05f;
@@ -227,7 +227,7 @@ void func_105188(unsigned int state, const Vec3 *position, const Vec3 *axis, Rin
             v->z = near_point.z;
             v->w = 1.0f;
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 20 of 618 words differ */
             Vertex *v = &vertices[i * 2 + 1];
 
             v->s = (far_coord & 0xFFFF) * 3.0517578125e-05f;

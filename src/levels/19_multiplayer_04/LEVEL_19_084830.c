@@ -167,21 +167,21 @@ int func_084830(Vertex *vertices, int max, Group *group, View *view)
                 color1 = p->color1;
                 if (end - out < 6)
                     continue;
-                do {
-                    do {
-                        out[0].s = s0;
-                        out[0].t = 0.0f;
-                        out[0].q = 1.0f;
-                        out[0].r = 0.0f;
-                        out[0].g = 0.0f;
-                        out[0].b = 0.0f;
-                        out[0].a = 0.0f;
-                        out[0].x = a1x;
-                        out[0].y = a1y;
-                        out[0].z = a1z;
-                        out[0].w = 1.0f;
-                    } while (0);
-                    do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 74 of 535 words differ */
+
+                    out[0].s = s0;
+                    out[0].t = 0.0f;
+                    out[0].q = 1.0f;
+                    out[0].r = 0.0f;
+                    out[0].g = 0.0f;
+                    out[0].b = 0.0f;
+                    out[0].a = 0.0f;
+                    out[0].x = a1x;
+                    out[0].y = a1y;
+                    out[0].z = a1z;
+                    out[0].w = 1.0f;
+
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 13 of 535 words differ */
                         w = &out[1];
                         w->s = s0;
                         w->t = 0.0f;
@@ -192,7 +192,7 @@ int func_084830(Vertex *vertices, int max, Group *group, View *view)
                         w->z = a1z;
                         w->w = 1.0f;
                     } while (0);
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 89 of 535 words differ */
                         v = &out[2];
                         out[2].s = s0;
                         out[2].t = 1.0f;
@@ -203,18 +203,18 @@ int func_084830(Vertex *vertices, int max, Group *group, View *view)
                         v->z = a0z;
                         v->w = 1.0f;
                     } while (0);
-                    do {
-                        v = &out[3];
-                        out[3].s = s1;
-                        out[3].t = 0.0f;
-                        out[3].q = 1.0f;
-                        SetColor(v, color1);
-                        v->x = b1x;
-                        v->y = b1y;
-                        v->z = b1z;
-                        v->w = 1.0f;
-                    } while (0);
-                    do {
+
+                    v = &out[3];
+                    out[3].s = s1;
+                    out[3].t = 0.0f;
+                    out[3].q = 1.0f;
+                    SetColor(v, color1);
+                    v->x = b1x;
+                    v->y = b1y;
+                    v->z = b1z;
+                    v->w = 1.0f;
+
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 79 of 535 words differ */
                         v = &out[4];
                         out[4].s = s1;
                         out[4].t = 1.0f;
@@ -225,7 +225,7 @@ int func_084830(Vertex *vertices, int max, Group *group, View *view)
                         v->z = b0z;
                         v->w = 1.0f;
                     } while (0);
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 21 of 535 words differ */
                         out[5].s = s1;
                         out[5].t = 1.0f;
                         out[5].q = 1.0f;

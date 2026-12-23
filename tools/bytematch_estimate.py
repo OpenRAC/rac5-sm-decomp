@@ -2,7 +2,8 @@
 
 The finished code is the accepted C and, as a category of its own, the original
 assembly of config/handwritten_asm.tsv, which OpenRAC/rac1-decomp, rac2-decomp and
-rac3-decomp count as finished too; the tool prints the exact C alone next to it.
+rac3-decomp count as finished too; the tool prints the exact C alone next to it, and
+how many of its functions have a FAKEMATCH mark (config/fakematch.tsv).
 The level denominator is the public optimistic masked-shape scenario and must be
 revised as the role and boundary audits resolve its false equivalences.
 """
@@ -89,6 +90,13 @@ def report(status: dict, shape: dict) -> dict:
     level_finished = level_matched + original["level_bytes"]
     assembly = original["boot_bytes"] + original["level_bytes"]
 
+    # The C with a FAKEMATCH mark is a part of the accepted C.
+    mark = status["fakematch"]
+    marked = mark["boot_bytes"] + mark["level_bytes"]
+    if (mark["counted_as_c"] is not True or mark["boot_bytes"] > boot_matched
+            or mark["level_bytes"] > level_matched):
+        raise ValueError("C with a FAKEMATCH mark must be a part of the accepted C")
+
     boot = _measures(boot_total, boot_finished)
     levels = _measures(level_total, level_finished)
     units = [
@@ -110,6 +118,9 @@ def report(status: dict, shape: dict) -> dict:
             {"id": "levels_optimistic",
              "name": "Levels and frontend (optimistic masked-shape estimate)",
              "measures": levels},
+            *([{"id": "fakematch",
+                "name": f"Exact C with a FAKEMATCH mark ({mark['sites']:,} sites; part of the C)",
+                "measures": _measures(marked, marked)}] if marked else []),
             {"id": "original_assembly", "name": "Original assembly (finished, not C)",
              "measures": _measures(assembly, assembly)},
         ],
@@ -123,7 +134,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.write == args.check:
         parser.error("choose exactly one of --write or --check")
-    payload = report(json.loads(STATUS.read_text(encoding="utf-8")),
+    status = json.loads(STATUS.read_text(encoding="utf-8"))
+    payload = report(status,
                      json.loads(SHAPE.read_text(encoding="utf-8")))
     content = json.dumps(payload, indent=2) + "\n"
     if args.write:
@@ -132,9 +144,13 @@ def main() -> None:
     elif not OUTPUT.is_file() or OUTPUT.read_text(encoding="utf-8") != content:
         raise SystemExit("ByteMatch estimate is missing or stale")
     total, finished = (int(payload["measures"][key]) for key in ("total_code", "matched_code"))
-    assembly = int(payload["categories"][-1]["measures"]["matched_code"])
+    assembly = next(int(item["measures"]["matched_code"]) for item in payload["categories"]
+                    if item["id"] == "original_assembly")
+    mark = status["fakematch"]
     print(f"ByteMatch provisional estimate: {finished} / {total} code bytes finished; "
           f"exact C alone {finished - assembly} ({100 * (finished - assembly) / total:.2f}%), "
+          f"of these {mark['boot_functions'] + mark['level_functions']} functions with a "
+          f"FAKEMATCH mark ({mark['boot_bytes'] + mark['level_bytes']} bytes, {mark['sites']} sites), "
           f"original assembly {assembly}")
 
 

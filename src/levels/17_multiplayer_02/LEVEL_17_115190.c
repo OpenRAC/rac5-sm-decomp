@@ -43,7 +43,7 @@ extern char D_001C2DC8[];
 extern void func_0A7488(int player, int sound, int text);
 
 /* Plays a team sound and shows its text on the hint line of one player. */
-#define SHOW_HINT(player, sound, text) do { func_0A7488((player), (int)(sound), (text)); } while (0)
+#define SHOW_HINT(player, sound, text) do { func_0A7488((player), (int)(sound), (text)); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 35 of 95 words differ */
 
 extern void func_114B98(int over, int a1, int delay, int a3);
 extern void func_114CC0(int leader);

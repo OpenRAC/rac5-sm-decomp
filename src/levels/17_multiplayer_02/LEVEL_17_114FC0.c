@@ -44,7 +44,7 @@ extern Player *func_112478(int index);
 extern void func_0A7488(int index, int previous, int id);
 
 /* Shows hint text id on one player's hint line after releasing the previous one. */
-#define SHOW_HINT(index, previous, id) do { func_0A7488((index), (int)(previous), (id)); } while (0)
+#define SHOW_HINT(index, previous, id) do { func_0A7488((index), (int)(previous), (id)); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 46 of 115 words differ */
 extern char *func_10E8A8(int key);
 extern char *func_114AB0(int index);
 extern int sprintf(char *dst, const char *fmt, ...);

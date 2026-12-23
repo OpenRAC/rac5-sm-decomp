@@ -25,6 +25,8 @@ from boot_zero_padding import OUTPUT as BOOT_ZERO_PADDING
 from boot_zero_padding import interior_alignment
 from boot_zero_padding import read as boot_zero_padding
 from bytematch_estimate import report as bytematch_report
+from fakematch import TABLE as FAKEMATCH_TABLE
+from fakematch import marked_sources, read_table as read_fakematch
 from handwritten_asm import TABLE as ORIGINAL_ASSEMBLY
 from handwritten_asm import summary as original_assembly
 from level_context_translation import check_summary as check_context_summary
@@ -75,6 +77,28 @@ def records(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader((line for line in file if not line.startswith("#")),
                                    delimiter="\t"))
+
+
+def fakematch_summary(accepted_shapes: dict[str, object]) -> dict[str, object]:
+    """The accepted C with a FAKEMATCH mark, by the units that the C itself is counted in."""
+    rows = read_fakematch()
+    marked = marked_sources()
+    sources = {item.name: source_path(item.name).relative_to(ROOT).as_posix()
+               for item in accepted_replacements()}
+    boot = [row for row in accepted_matches() if sources[row["owner"]] in marked]
+    kinds: dict[str, int] = defaultdict(int)
+    for _file, _function, kind, _reason in rows:
+        kinds[kind] += 1
+    return {
+        "counted_as_c": True,
+        "sites": len(rows),
+        "sites_by_kind": dict(sorted(kinds.items())),
+        "sources": len(marked),
+        "boot_functions": len(boot),
+        "boot_bytes": sum(row["body_bytes"] for row in boot),
+        "level_functions": accepted_shapes["map_fakematch_functions"],
+        "level_bytes": accepted_shapes["map_fakematch_bytes"],
+    }
 
 
 def public_evidence(boot: dict[str, object], level: dict[str, object],
@@ -405,6 +429,7 @@ def snapshot(evidence: dict[str, object]) -> dict[str, object]:
                    "accepted_level_body_modules": body_summary["modules"],
                    "known_identical_full_intervals": duplicates},
         "original_assembly": original_assembly(),
+        "fakematch": fakematch_summary(accepted_shapes),
         "function_inventory": {
             "candidate_entry_intervals": inventory["entry_intervals"],
             "bounded_candidate_intervals":
@@ -553,6 +578,7 @@ def snapshot(evidence: dict[str, object]) -> dict[str, object]:
             "level_context_translation": digest(CONTEXT_TRANSLATION),
             "level_role_graph": digest(ROLE_GRAPH),
             "original_assembly": digest(ORIGINAL_ASSEMBLY),
+            "fakematch": digest(FAKEMATCH_TABLE),
         },
     }
 
@@ -570,27 +596,29 @@ def summary_table(status: dict[str, object]) -> str:
     shape = json.loads(SHAPE_SCENARIO.read_text(encoding="utf-8"))
     estimate = bytematch_report(status, shape)["measures"]
     original = status["original_assembly"]
+    mark = status["fakematch"]
     total, finished = int(estimate["total_code"]), int(estimate["matched_code"])
     assembly = original["boot_bytes"] + original["level_bytes"]
     c_functions = len(boot["accepted_functions"]) + levels["accepted_level_map_functions"]
     return "\n".join([
         "| Scope | Code scope | Accepted C | Accepted functions "
-        "| Original assembly (finished, not C) |",
-        "| --- | --- | ---: | ---: | ---: |",
+        "| Of these with a FAKEMATCH mark | Original assembly (finished, not C) |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
         f"| Boot `.text` | {boot['code_bytes']:,} bytes measured "
         f"| {boot['accepted_c_bytes']:,} bytes "
         f"({boot['scoped_code_percent']:.2f}%) "
         f"| {len(boot['accepted_functions']):,} "
+        f"| {mark['boot_functions']:,} functions ({mark['boot_bytes']:,} bytes) "
         f"| {original['boot_bytes']:,} bytes in {original['boot_units']:,} units |",
         f"| Frontend (`FRONTEND.REL`) "
         f"| {frontend['candidate_code_bytes_by_placement']:,} candidate bytes "
         f"| {frontend['accepted_c_bytes']:,} bytes "
-        f"| {len(levels['accepted_frontend_functions']):,} | by shape, below |",
+        f"| {len(levels['accepted_frontend_functions']):,} | by shape, below | by shape, below |",
         f"| Levels (20 `LEVEL_*.REL`) "
         f"| {levels['candidate_code_bytes_by_placement']:,} candidate bytes by placement "
         f"| {levels['accepted_c_bytes_per_unique_source']:,} bytes "
         f"({levels['accepted_c_bytes_by_placement']:,} by placement) "
-        f"| {len(levels['accepted_shared_functions']):,} | by shape, below |",
+        f"| {len(levels['accepted_shared_functions']):,} | by shape, below | by shape, below |",
         f"| Level code (by masked shape, as the denominator) "
         f"| {levels['level_map_bytes']:,} candidate bytes, "
         f"{levels['level_map_functions']:,} candidate functions "
@@ -599,6 +627,7 @@ def summary_table(status: dict[str, object]) -> str:
         f"{levels['accepted_level_body_unique_source_bytes']:,} by source) "
         f"| {levels['accepted_level_map_functions']:,} functions "
         f"({levels['accepted_level_body_placements']:,} placements) "
+        f"| {mark['level_functions']:,} functions ({mark['level_bytes']:,} bytes) "
         f"| {original['level_bytes']:,} bytes in {original['level_units']:,} shapes "
         f"({original['level_placements']:,} placements) |",
         "",
@@ -609,11 +638,19 @@ def summary_table(status: dict[str, object]) -> str:
         "columns never count it. The ByteMatch estimate counts it as finished code, as "
         "rac1-decomp, rac2-decomp and rac3-decomp do.",
         "",
+        "A FAKEMATCH mark names C that matches retail but is probably not what the authors "
+        "wrote (working rule 6 in AGENTS.md). Such a function is accepted C. "
+        f"`config/fakematch.tsv` lists the {mark['sites']:,} sites in {mark['sources']:,} sources, "
+        "address copies included; the table above counts their functions once per shape, "
+        "like all C.",
+        "",
         f"The ByteMatch estimate divides **{finished:,}** finished bytes by a provisional "
         f"**{total:,}**-byte denominator: "
         f"**{estimate['matched_code_percent']:.2f}%**. **Exact C alone is "
         f"{finished - assembly:,} bytes ({100 * (finished - assembly) / total:.2f}%) in "
-        f"{c_functions:,} functions**; the other {assembly:,} bytes are original assembly. "
+        f"{c_functions:,} functions**, of these "
+        f"{mark['boot_functions'] + mark['level_functions']:,} functions "
+        f"({mark['boot_bytes'] + mark['level_bytes']:,} bytes) with a FAKEMATCH mark; the other {assembly:,} bytes are original assembly. "
         f"That denominator combines "
         f"the {boot['code_bytes'] - boot['zero_padding_bytes'] - boot['linker_residue_bytes']:,} "
         f"boot `.text` code bytes (the {boot['code_bytes']:,} measured bytes less "
@@ -660,7 +697,8 @@ def main() -> None:
     boot = json.loads(content)["boot"]
     levels = json.loads(content)["levels"]
     print(f"scoped progress: boot {boot['accepted_c_bytes']}/{TEXT_SIZE} C bytes "
-          f"in {len(boot['accepted_functions'])} accepted functions; frontend 476 "
+          f"in {len(boot['accepted_functions'])} accepted functions, "
+          f"{status['fakematch']['boot_functions']} of them with a FAKEMATCH mark; frontend 476 "
           "bytes; two shared level C functions (8+72 bytes) at 20 placements; "
           f"{levels['accepted_level_body_placements']} level body "
           "placements counted separately; "

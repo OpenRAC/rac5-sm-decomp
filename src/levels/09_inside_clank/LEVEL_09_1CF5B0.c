@@ -101,7 +101,7 @@ typedef struct Batch {
 
 /* Fills the visible vertex that follows the start of the strip; its fields are written through the new pointer. */
 #define WRITE_FIRST_CORNER(vertex, address, left, top, color, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 20 of 468 words differ */ \
         (vertex) = (address); \
         SET_TEXTURE(vertex, left, top); \
         SET_COLOR(vertex, color); \
@@ -109,19 +109,19 @@ typedef struct Batch {
     } while (0)
 
 /* The two ends of a strip are invisible vertices. The macros are nested: a strip starts or stops with an end vertex,
-   and an end vertex is a hidden vertex. Every level is a group around the same eleven stores. */
+   and an end vertex is a hidden vertex. Every level is a block around the same eleven stores. */
 #define WRITE_END(vertex, left, top, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 76 of 468 words differ */ \
         WRITE_HIDDEN(vertex, left, top, px, py, pz); \
     } while (0)
 
 #define START_STRIP(vertex, px, py, pz) \
-    do { \
+    { \
         WRITE_END(vertex, 0.0f, 0.0f, px, py, pz); \
-    } while (0)
+    }
 
 #define STOP_STRIP(vertex, px, py, pz) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 76 of 468 words differ */ \
         WRITE_END(vertex, 1.0f, 1.0f, px, py, pz); \
     } while (0)
 

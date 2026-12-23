@@ -171,7 +171,7 @@ static __inline__ void WriteQuad(Vertex *out, const Frame *frame, float size, un
     float z3 = z + side_z + front_z;
     Vertex *corner0, *corner1, *corner2, *corner3, *corner4, *corner5;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 28 bytes longer */
         WRITE_CORNER(corner0, out, texture0, 0, x0, y0, z0);
         WRITE_CORNER(corner1, out + 1, texture0, color, x0, y0, z0);
         WRITE_CORNER(corner2, out + 2, texture1, color, x1, y1, z1);

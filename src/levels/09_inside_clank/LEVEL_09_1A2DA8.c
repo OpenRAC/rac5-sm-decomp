@@ -51,7 +51,7 @@ void func_1A2DA8(Obj *o)
             D_002186B0.b0C = 0x80;
         }
         if (func_0810E8((const struct TriggerVolume *)(h->h[1]), (const float *)(cam->f59C + 0x30)) != 0) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 func_0B6218(D_0020FB50, (void *)0x2B8);
                 func_0264D8(0x7B, 0xFF, 0);
             } while (0);
@@ -84,3 +84,26 @@ void func_1A2DA8(Obj *o)
         break;
     }
 }
+
+/* RAC5 role
+ * Symbol: func_1A2DA8
+ * Name: UpdateLevelSkillPoints
+ * Kind: descriptive
+ * Subsystem: Skill points / Level 9
+ * Confidence: high
+ * Behavior: Runs the two skill point tests of level 9. The first starts
+ *   when the player enters the volume headStart and is won when he reaches
+ *   headEnd without being hurt on the way. The second starts in the volume
+ *   enemySegmentArea and is won in exitEnemySegmentArea, unless other code
+ *   has marked it as failed. A win shows the skill point message, sets a
+ *   bit of global flag 0x7B and marks the entry with 0x40.
+ * Evidence: The class table names this callback SkillPoint_L09::update, and
+ *   the four volumes have these names in the placement variables of the
+ *   class. D_0020FB50 is mt_got_a_skill_point. func_0810E8 tests a point
+ *   against a trigger volume; the point is the position of the player
+ *   object. PLAYER_Damage sets the byte at 0x04 of D_002186B0, which turns
+ *   the first entry to 0x80, failed. The weapon functions of the level
+ *   write 0x80 to the second entry when the level number is 9, so that test
+ *   is to cross the area without weapons.
+ * Scope: SCUS_976.15, LEVEL_09.REL + 0x1A2DA8; one complete USA placement
+ */

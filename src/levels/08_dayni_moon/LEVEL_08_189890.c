@@ -184,7 +184,7 @@ void func_189890(Camera *camera)
         int left, top, right, bottom, depth;
 
         func_137108(&point, D_003E5BF8[i].matrix, &D_003E5BF8[i].offset);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
             float x = Row(point.x, point.y, point.z, 1.0f, m00, m10, m20, m30);
             float y = Row(point.x, point.y, point.z, 1.0f, m01, m11, m21, m31);
             float z = Row(point.x, point.y, point.z, 1.0f, m02, m12, m22, m32);
@@ -210,7 +210,7 @@ void func_189890(Camera *camera)
             if (over_x > clipX || over_y > clipY)
                 goto next;
         } while (0);
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 51 of 512 words differ */
             vertex->u = 0.0f;
             vertex->v = 0.0f;
             SetPosition(vertex, (float)left, (float)top, (float)depth);
@@ -218,7 +218,7 @@ void func_189890(Camera *camera)
             vertex->g = (float)((D_003E5BF8[i].color & 0xFF00) >> 8) * 0.5f;
             vertex->b = (float)((D_003E5BF8[i].color & 0xFF0000) >> 16) * 0.5f;
             vertex->a = (float)((D_003E5BF8[i].color & 0xFF000000) >> 24) * 0.5f;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 148 of 512 words differ */
                 Vertex *second = vertex + 1;
 
                 second->u = texture & 0xFFFF;

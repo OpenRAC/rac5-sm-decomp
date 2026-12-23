@@ -362,7 +362,7 @@ extern "C" void func_0715D8(Object *list, int mode)
             /* The result is not read here; the two sibling draw loops use the same test at this place. The game still takes
              * the 1.0 of the call above from the saved register that a second use of the constant keeps alive. */
             if (IsNear(sphere, D_001A42F8, 1.0f))
-                visible = 3;
+                visible = 3; /* FAKEMATCH: nobody reads the result of this test; it only accounts for the saved register that holds the 1.0 of the call above; without it the code is 4 bytes longer */
             if (D_001A4198 != 16) {
                 DrawEntry *entry = &D_001F10E0[D_001A4198];
 

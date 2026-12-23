@@ -146,7 +146,7 @@ int func_0DD150(Vertex *out, int capacity, Trail *head, Settings *settings)
             y = particle->position.y;
             z = particle->position.z;
             /* Skips the quad when it is behind the camera or completely off the screen. */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 clip_x = x * m00 + y * m10 + z * m20 + m30;
                 clip_y = x * m01 + y * m11 + z * m21 + m31;
                 clip_z = x * m02 + y * m12 + z * m22 + m32;
@@ -179,7 +179,7 @@ int func_0DD150(Vertex *out, int capacity, Trail *head, Settings *settings)
                     goto next;
             } while (0);
             /* Writes the strip of the quad. */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 56 of 729 words differ */
                 Vertex *v;
 
                 SET_VERTEX(vertex, 0, 0, x0, y0, depth);

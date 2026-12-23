@@ -151,7 +151,7 @@ int func_115188(Vertex *out, int max, Batch *list, Sprite *sprite)
             py = particle->y;
             pz = particle->z;
             px = particle->x;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 106 of 314 words differ */
                 x = px * m00 + py * m10 + pz * m20 + m30;
                 y = px * m01 + py * m11 + pz * m21 + m31;
                 z = px * m02 + py * m12 + pz * m22 + m32;
@@ -188,7 +188,7 @@ int func_115188(Vertex *out, int max, Batch *list, Sprite *sprite)
             v = height * particle->row;
             uv0 = u | v << 16;
             uv1 = (u + width) | (v + height) << 16;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 92 of 314 words differ */
                 SetTexture(vertex, uv0);
                 vertex->x = left;
                 vertex->y = top;
@@ -200,7 +200,7 @@ int func_115188(Vertex *out, int max, Batch *list, Sprite *sprite)
                 vertex->alpha = 127.5f;
             } while (0);
             corner = vertex + 1;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 SetTexture(corner, uv1);
                 corner->x = right;
                 corner->y = bottom;

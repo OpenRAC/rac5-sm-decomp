@@ -9,7 +9,8 @@ placements.
 
 Run the [complete boot gate](boot-trial-gate.md) with the pinned lawful input and
 private tools. It recompiles every C source, rejects instruction assembly even
-after preprocessing (except the [reviewed EE helpers](boot-match-scope.md)),
+after preprocessing (except the [reviewed EE helpers and the marked
+sites](boot-match-scope.md)),
 verifies each pinned object, and requires the entire boot
 ELF to match. A successful private receipt now includes
 `promotion_input_sha256`, a fingerprint of the source files, replacement owners,
@@ -31,7 +32,8 @@ its status:
   ownership evidence. Fix the cause and rerun the complete gate.
 - `needs_review_or_gate`: the full gate is missing/stale, or unverified padding,
   multiple bodies or control flow require closer boundary review.
-- `ready_for_semantic_review`: current exact gate, pinned pure C source, one
+- `ready_for_semantic_review`: current exact gate, pinned C source that passes the
+  source policy, one
   catalogued body starting at its owner, a normal return or a reviewed direct
   terminal jump, and either no trailing
   gap or one verified zero word supplied by the linker's `ALIGN(8)`. The

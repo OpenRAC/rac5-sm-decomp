@@ -119,14 +119,14 @@ void func_03A3A8(char *instances, unsigned int count, Model *model, Settings *se
             detail--;
             command = model->table->commands[detail];
         }
-        do {
-            if (command == 0)
-                return;
-            packets = &model->packets[detail];
-            done = 0;
-            mask = 1;
-            func_0AC600(10);
-        } while (0);
+
+        if (command == 0)
+            return;
+        packets = &model->packets[detail];
+        done = 0;
+        mask = 1;
+        func_0AC600(10);
+
         index = 0;
         list = db_dlist.list;
         do {

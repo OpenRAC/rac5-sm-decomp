@@ -182,7 +182,7 @@ void func_1591D0(Obj *obj)
         }
         if (st->target != 0) {
             if (best <= 20.0f) {
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 37 of 296 words differ */
                     if (func_0A1790(player->id_F4 - 1, -0x6D) == 0) {
                         func_0A19F8(player->id_F4 - 1, D_001D5E68, -0x6D, 0xFFFFFFFF);
                     }
@@ -199,7 +199,7 @@ void func_1591D0(Obj *obj)
         if (func_0A1790(player->id_F4 - 1, -0x6E) == 0) {
             func_0A19F8(player->id_F4 - 1, D_001D5E78, -0x6E, 0xFFFFFFFF);
         }
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 33 of 296 words differ */
             if (st->marker == 0) {
                 return;
             }
@@ -217,12 +217,12 @@ void func_1591D0(Obj *obj)
         if (func_0A1790(player->id_F4 - 1, -0x6F) == 0) {
             func_0A19F8(player->id_F4 - 1, D_001D5E90, -0x6F, 0xFFFFFFFF);
         }
-        do {
-            if (st->marker == 0) {
-                return;
-            }
-            base = func_15AD50(player);
-        } while (0);
+
+        if (st->marker == 0) {
+            return;
+        }
+        base = func_15AD50(player);
+
         if (base != 0) {
             D_001BEFC8.x = 2.0f;
             func_163538(st->marker, &base->sub_30.pos, &D_001BEFC8, 0x53, 0xFFFFFFFF);
@@ -235,12 +235,12 @@ void func_1591D0(Obj *obj)
         if (func_0A1790(player->id_F4 - 1, -0x70) == 0) {
             func_0A19F8(player->id_F4 - 1, D_001D5EA8, -0x70, 0xFFFFFFFF);
         }
-        do {
-            if (st->marker == 0) {
-                return;
-            }
-            ally = func_15D158(player);
-        } while (0);
+
+        if (st->marker == 0) {
+            return;
+        }
+        ally = func_15D158(player);
+
         if (ally != 0) {
             AddScaled(&loc, &ally->sub_30.pos, &ally->dir_20, -8.0f);
             D_001BEFC8.x = 2.5f;

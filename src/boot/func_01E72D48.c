@@ -260,7 +260,7 @@ int func_01E72D48(Vertex *out, int capacity, Block *group, Setup *setup)
             }
             cosine = cosf(p->angle);
             sine = sinf(p->angle);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 float px = pos.x * m00 + pos.y * m10 + pos.z * m20 + m30;
                 float py = pos.x * m01 + pos.y * m11 + pos.z * m21 + m31;
                 float pz = pos.x * m02 + pos.y * m12 + pos.z * m22 + m32;
@@ -300,7 +300,7 @@ int func_01E72D48(Vertex *out, int capacity, Block *group, Setup *setup)
                 if (width < edge_x || height < edge_y)
                     goto next;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 Vertex *v = vertex;
 
                 SET_VERTEX(v + 0, 0u, 0u, x0, y0, depth);

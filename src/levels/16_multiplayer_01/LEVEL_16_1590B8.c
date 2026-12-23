@@ -11,9 +11,30 @@ void func_1590B8(Obj *o, Owner **pp)
     if (r->flags & 1) {
         w = *pp;
         if (w == r->owner) {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 func_0A2180(w->w_F4 - 1, D_001D4B38, -0x3F, 0xFFFFFFFFu);
             } while (0);
         }
     }
 }
+
+/* RAC5 role
+ * Symbol: func_1590B8
+ * Name: ShowJumpPadHint
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Jump pad
+ * Confidence: high
+ * Behavior: Gives the jump pad hint to a player. When the pad is marked and
+ *   the player of the current view is the one who stands on it, message
+ *   -0x3F with the voice line hd49_jump_pad is shown to him, only the first
+ *   time.
+ * Evidence: The class JumpPad has this address in its slot at 0x60. The
+ *   object update at LEVEL_16:0x070948 calls that slot for every active
+ *   object once for each player and passes a record that begins with the
+ *   player. LEVEL_16:0x158CC8, called by JumpPad::update, marks the pad and
+ *   stores a player who is on it but not in state 3, and the callback at
+ *   0x64 clears the mark. func_0A2180 shows a message only once for each
+ *   player.
+ * Scope: SCUS_976.15, LEVEL_16.REL + 0x1590B8; 4 complete USA placements
+ *   share this behavior
+ */

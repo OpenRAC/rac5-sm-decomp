@@ -661,7 +661,8 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         run([str(args.cpp.resolve()), *(CXX_CPP_FLAGS if cxx else ()), source.name],
             work, work / f"{stem}.cpp.log", preprocessed)
         require_source(preprocessed.read_text(encoding="utf-8"), source_path,
-                       f"{source_path} preprocessed input", preprocessed=True)
+                       f"{source_path} preprocessed input", preprocessed=True,
+                       original=source_text)
         run([str(cc1.resolve()), *flags, *entry.flags,
              preprocessed.name, "-o", f"{stem}.s"],
             work, work / f"{stem}.cc1.log")

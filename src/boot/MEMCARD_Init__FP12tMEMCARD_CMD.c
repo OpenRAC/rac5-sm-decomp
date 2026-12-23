@@ -178,7 +178,7 @@ static inline void PushNewNode(void)
 
 int MEMCARD_Init__FP12tMEMCARD_CMD(tMEMCARD_CMD *command)
 {
-    int ok = 1;
+    int ok = 1; /* FAKEMATCH: the first value is never read; it only changes the branch at the end of the function; without it the code is 4 bytes longer */
     int handle;
 
     if (!command)

@@ -93,14 +93,14 @@ template <class T> inline T Mix(const T &start, const T &end, float amount)
 
 /* A transparent vertex at the start or the end of the strip. */
 #define SET_CLEAR(VERTEX, S, T, X, Y, Z)                                 \
-    do {                                                                 \
+    {                                                                    \
         SET_TEXTURE(VERTEX, S, T);                                       \
         SET_COLOR(&(VERTEX), 0, X, Y, Z);                                \
-    } while (0)
+    }
 
 /* The first visible vertex keeps its own pointer. */
 #define SET_FIRST(VERTEX, S, T, COLOR, X, Y, Z)                          \
-    do {                                                                 \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 12 of 560 words differ */ \
         Vertex *first = &(VERTEX);                                       \
                                                                          \
         SET_TEXTURE(*first, S, T);                                       \
@@ -180,7 +180,7 @@ int func_0E9D70(Vertex *vertices, int capacity, DecalList *head)
                     float y3 = y + highSideY + lowTopY;
                     float z3 = z + highSideZ + lowTopZ;
 
-                    do {
+                    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 16 of 560 words differ */
                         Vertex *vertex;
 
                         SET_CLEAR(out[0], 0.0f, 0.0f, x0, y0, z0);

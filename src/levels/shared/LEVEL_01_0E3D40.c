@@ -120,7 +120,7 @@ static __inline__ void SetPosition(Vertex *vertex, int x, int y, int z)
 
 #define WRITE_VERTEX(dst, address, set_texture, set_color, px, py, pz) \
     do { \
-        do { \
+        do { /* FAKEMATCH: the do { } while (0) group inside this macro only steers the compiler; without it 63 of 724 words differ */ \
             dst = (address); \
             set_texture; \
             dst->q = 1.0f; \
@@ -188,7 +188,7 @@ int func_0E3D40(Vertex *vertices, int capacity, ParticleList *head, DrawTarget *
                 Vertex *first;
                 Vertex *out;
 
-                do {
+                do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                     float x = px * m00 + py * m10 + pz * m20 + m30;
                     float y = px * m01 + py * m11 + pz * m21 + m31;
                     float z = px * m02 + py * m12 + pz * m22 + m32;

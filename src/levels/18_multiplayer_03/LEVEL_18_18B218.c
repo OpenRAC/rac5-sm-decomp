@@ -143,7 +143,7 @@ int func_18B218(Vertex *out, int capacity, Batch *head, Settings *settings)
             if (particle->time > particle->fade_time)
                 color = GetFadedColor(particle, (particle->time - particle->fade_time) / (1.0f - particle->fade_time));
             /* Skips the sprite when it is behind the camera or completely off the screen. */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 clip_x = position.x * m00 + position.y * m10 + position.z * m20 + m30;
                 clip_y = position.x * m01 + position.y * m11 + position.z * m21 + m31;
                 clip_z = position.x * m02 + position.y * m12 + position.z * m22 + m32;
@@ -167,7 +167,7 @@ int func_18B218(Vertex *out, int capacity, Batch *head, Settings *settings)
                 if (limit_x < distance_x || limit_y < distance_y)
                     goto next;
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 24 of 509 words differ */
                 vertex->u = 0.0f;
                 vertex->v = 0.0f;
                 vertex->x = left;
@@ -176,7 +176,7 @@ int func_18B218(Vertex *out, int capacity, Batch *head, Settings *settings)
                 vertex->w = 1.0f;
                 SetColor(vertex, color);
             } while (0);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 Vertex *second = vertex + 1;
 
                 second->u = texture & 0xFFFF;

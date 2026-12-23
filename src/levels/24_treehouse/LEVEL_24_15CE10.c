@@ -173,7 +173,7 @@ static inline void SetColor(Vertex *v, unsigned int color)
 
 /* Fills the vertex of the lower right corner, which carries the size of the texture. */
 #define SET_LAST_VERTEX(at, px, py, pz, extent, rgba) \
-    do {                                              \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 9 of 609 words differ */ \
         Vertex *last = (at);                          \
                                                       \
         last->s = (extent) & 0xFFFF;                  \
@@ -184,7 +184,7 @@ static inline void SetColor(Vertex *v, unsigned int color)
     } while (0)
 
 #define SET_SPRITE(v, ax, ay, bx, by, depth, extent, rgba)     \
-    do {                                                       \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 76 of 609 words differ */ \
         (v)->s = 0;                                            \
         (v)->t = 0;                                            \
         SetPosition(v, ax, ay, depth);                         \
@@ -301,7 +301,7 @@ void func_15CE10(Group *group)
             px = distance * direction.x + bolt->position.x;
             py = distance * direction.y + bolt->position.y + life * 0.1f;
             pz = distance * direction.z + bolt->position.z;
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 171 of 609 words differ */
                 x = px * m00 + py * m10 + pz * m20 + m30;
                 y = px * m01 + py * m11 + pz * m21 + m31;
                 z = px * m02 + py * m12 + pz * m22 + m32;

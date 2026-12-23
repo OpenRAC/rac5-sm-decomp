@@ -109,7 +109,7 @@ int func_0FA810(Vertex *out, int capacity, Block *list, Setup *setup);
     (vertex)->color[3] = (((rgba) & 0xFF000000) >> 24) * 0.5f
 
 #define WRITE_LAST_CORNER(vertex, uv, rgba, right, bottom, depth) \
-    do {                                                        \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 47 of 624 words differ */ \
         Vertex *corner = (vertex);                              \
                                                                 \
         corner->u = (uv) & 0xFFFF;                              \
@@ -123,7 +123,7 @@ int func_0FA810(Vertex *out, int capacity, Block *list, Setup *setup);
     } while (0)
 
 #define WRITE_SPRITE(vertex, uv0, uv1, rgba, left, top, right, bottom, depth) \
-    do {                                                        \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 106 of 624 words differ */ \
         (vertex)->u = (uv0) & 0xFFFF;                           \
         (vertex)->v = ((uv0) >> 16) & 0xFFFF;                   \
         (vertex)->x = (left);                                   \
@@ -235,7 +235,7 @@ int func_0FA810(Vertex *out, int capacity, Block *list, Setup *setup)
             Set(&particle->position, x, y, z);
             radius = particle->scale * size;
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 float px = x * m00 + y * m10 + z * m20 + m30;
                 float py = x * m01 + y * m11 + z * m21 + m31;
                 float pz = x * m02 + y * m12 + z * m22 + m32;

@@ -49,7 +49,7 @@ typedef struct Block {
 } Block;
 
 #define SET_VERTEX(vertex, color, px, py, pz)                       \
-    do {                                                            \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 54 of 156 words differ */ \
         Vertex *out = (vertex);                                     \
         out->u = 0.0f;                                              \
         out->v = 0.0f;                                              \

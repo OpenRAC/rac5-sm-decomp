@@ -74,7 +74,7 @@ static inline void StartPacket(DLIB_DISPLIST *list)
 
 /* Statement macro: one black rectangle for every 64-pixel column of the target. */
 #define CLEAR_COLUMNS(target)                                                         \
-    do {                                                                              \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 8 bytes longer */ \
         unsigned int column;                                                          \
                                                                                       \
         for (column = 0; column < (target)->width / 64; column++)                     \

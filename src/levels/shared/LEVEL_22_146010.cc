@@ -111,7 +111,7 @@ extern "C" void func_146010(Effect *effect, const Settings *settings)
         if (place < settings->width_peak) {
             /* Both values are worked out again below before anybody reads them; the game still keeps the second copy of the peak
              * that this choice causes. */
-            if (i == 0) {
+            if (i == 0) { /* FAKEMATCH: both values are set again before anybody reads them; the choice only accounts for a second copy of the peak; without it the code is 8 bytes shorter */
                 index = 0;
                 position = 0.0f;
             } else {

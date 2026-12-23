@@ -58,9 +58,9 @@ void sceGsSetDefDispEnv(GsDispEnv *disp, short psm, short w, short h, short dx, 
                             (((unsigned long)(dy + dy1 + 50) & 0xFFF) << 12)) |
                             ((unsigned long)(magh * w - 1) << 32);
         } else {
-            int magh = (w + 2559) / w;
+            int magh = (w + 2559) / w; /* FAKEMATCH: the value is never read; the extra copy of the division only decides which divisions the compiler shares; without it the code is 64 bytes longer */
             unsigned long dxo = (unsigned long)dx1 + 636;
-            magh = (w + 2559) / w;
+            magh = (w + 2559) / w; /* FAKEMATCH: the value is never read; the extra copy of the division only decides which divisions the compiler shares; without it the code is 64 bytes longer */
             disp->display = ((((unsigned long)((w + 2559) / w - 1) << 23) |
                             (((dx * ((w + 2559) / w) + dxo) & 0xFFF) |
                              ((unsigned long)(h - 1) << 44))) |
@@ -77,9 +77,9 @@ void sceGsSetDefDispEnv(GsDispEnv *disp, short psm, short w, short h, short dx, 
                             (((unsigned long)(dy + dy1 + 72) & 0xFFF) << 12)) |
                             ((unsigned long)(magh * w - 1) << 32);
         } else {
-            int magh = (w + 2559) / w;
+            int magh = (w + 2559) / w; /* FAKEMATCH: the value is never read; the extra copy of the division only decides which divisions the compiler shares; without it the code is 64 bytes longer */
             unsigned long dxo = (unsigned long)dx1 + 656;
-            magh = (w + 2559) / w;
+            magh = (w + 2559) / w; /* FAKEMATCH: the value is never read; the extra copy of the division only decides which divisions the compiler shares; without it the code is 64 bytes longer */
             disp->display = ((((unsigned long)((w + 2559) / w - 1) << 23) |
                             (((dx * ((w + 2559) / w) + dxo) & 0xFFF) |
                              ((unsigned long)(h - 1) << 44))) |
@@ -97,3 +97,24 @@ void sceGsSetDefDispEnv(GsDispEnv *disp, short psm, short w, short h, short dx, 
     }
     disp->bgcolor = 0;
 }
+
+/* RAC5 role
+ * Symbol: sceGsSetDefDispEnv
+ * Name: sceGsSetDefDispEnv
+ * Kind: recovered
+ * Subsystem: Graphics / GS library
+ * Confidence: high
+ * Behavior: Fills a display environment for a picture format, size and
+ *   position. It sets PMODE to 0x66, SMODE2 from the interlace and field
+ *   settings, DISPFB from the format and the width rounded up to 64 pixels,
+ *   and a black background. DISPLAY gets the position, magnification and
+ *   size for NTSC, PAL or 480p output; any other output mode only prints an
+ *   error text.
+ * Evidence: The boot symbol table names this address, and sceGsSetDefDBuff
+ *   calls it for both buffers. sceGsGetGParam returns the settings, and the
+ *   output modes 2, 3 and 0x50 are the values of NTSC, PAL and 480p in the
+ *   PS2 SDK. For the other modes func_01E9C5D0, a system call, supplies
+ *   offsets of the picture when func_01E9C530 does not find an old console
+ *   ROM. The register names follow from the order of the five 64-bit words.
+ * Scope: SCUS_976.15, BOOT 0x01E9C5E0, one placement
+ */

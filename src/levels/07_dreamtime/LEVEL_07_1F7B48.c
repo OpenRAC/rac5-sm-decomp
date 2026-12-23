@@ -101,7 +101,7 @@ static __inline__ void SetPosition(Vertex *vertex, int x, int y, int z)
 
 static __inline__ void WriteStart(Vertex *vertex, int x, int y, int z, unsigned int color)
 {
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
         vertex->u = 0.0f;
         vertex->v = 0.0f;
         SetPosition(vertex, x, y, z);
@@ -111,8 +111,8 @@ static __inline__ void WriteStart(Vertex *vertex, int x, int y, int z, unsigned 
 
 static __inline__ void WriteEnd(Vertex *vertex, unsigned int texture, int x, int y, int z, unsigned int color)
 {
-    do {
-        do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 21 of 460 words differ */
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 21 of 460 words differ */
             SetTexture(vertex, texture);
             vertex->q = 1.0f;
             SetColor(vertex, color);
@@ -171,7 +171,7 @@ int func_1F7B48(Vertex *out, int capacity, Batch *head, Settings *settings)
             size = kind->size;
             size *= particle->size;
             /* Skips the sprite when it is behind the camera or completely off the screen. */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 12 bytes longer */
                 clip_x = x * m00 + y * m10 + z * m20 + m30;
                 clip_y = x * m01 + y * m11 + z * m21 + m31;
                 clip_z = x * m02 + y * m12 + z * m22 + m32;

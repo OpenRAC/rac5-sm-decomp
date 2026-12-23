@@ -16,6 +16,7 @@ STATUS = {
                "accepted_level_body_unique_sources": 4321,
                "accepted_level_body_placement_bytes": 1234567,
                "accepted_level_body_unique_source_bytes": 765432},
+    "fakematch": {"boot_functions": 2, "boot_bytes": 600},
 }
 ROWS = [{"body_bytes": "100", "zero_padding_bytes": "4"},
         {"body_bytes": "28", "zero_padding_bytes": "0"}]
@@ -32,6 +33,7 @@ class FigureTests(unittest.TestCase):
         self.assertEqual(self.values["boot_padding_bytes"], 4)
         self.assertEqual(self.values["boot_linked_bytes"], 132)
         self.assertEqual(self.values["level_sources"], 4321)
+        self.assertEqual((self.values["boot_fakematch_functions"], self.values["boot_fakematch_bytes"]), (2, 600))
 
     def test_render_styles(self):
         self.assertEqual(checker.render(1234567, "comma"), "1,234,567")
@@ -67,6 +69,18 @@ class FigureTests(unittest.TestCase):
         problems, _ = checker.check_claims({"a.md": "nothing here"}, self.values, claims)
         self.assertIn("no text matches", problems[0])
         self.assertEqual(problems[1], "gone.md: file is missing")
+
+
+    def test_every_percentage_names_the_marked_functions(self):
+        for path in ("README.md", "progress/README.md"):
+            keys = {claim.key for claim in checker.CLAIMS if claim.path == path}
+            self.assertLessEqual({"report_fakematch_functions", "fakematch_sites"}, keys)
+        text = "of these, **1 functions** have a mark; label=Code%20with%201%20FAKEMATCH%20functions&x"
+        claims = tuple(checker.Claim("a.md", claim.pattern, claim.key, claim.style) for claim in checker.CLAIMS
+                       if claim.path == "README.md" and re.search(claim.pattern, text))
+        problems, fixed = checker.check_claims({"a.md": text}, {"report_fakematch_functions": 1234}, claims)
+        self.assertEqual((len(claims), len(problems)), (2, 2))
+        self.assertEqual(fixed["a.md"], text.replace("**1 ", "**1,234 ").replace("%201%", "%201234%"))
 
 
 class VocabularyTests(unittest.TestCase):

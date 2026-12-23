@@ -264,7 +264,7 @@ int func_01E6F050(Vertex *vertices, int capacity, const Unit *group, const Conte
             }
             cosine = cosf(p->turn);
             sine = sinf(p->turn);
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 16 bytes longer */
                 x = position.x * m0 + position.y * m4 + position.z * m8 + m12;
                 y = position.x * m1 + position.y * m5 + position.z * m9 + m13;
                 z = position.x * m2 + position.y * m6 + position.z * m10 + m14;
@@ -299,7 +299,7 @@ int func_01E6F050(Vertex *vertices, int capacity, const Unit *group, const Conte
                     goto hidden;
             } while (0);
             /* The strip starts and ends with a transparent copy of its first and last corner. */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 17 of 1113 words differ */
                 Vertex *quad = vertex;
 
                 SET_VERTEX(&quad[0], 0u, 0u, x0, y0, depth);

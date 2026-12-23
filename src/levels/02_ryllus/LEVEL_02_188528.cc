@@ -280,7 +280,7 @@ static inline bool IsFaded(const ParticleBody *body)
 
 /* Frees one flame particle and clears the pointer; the particle that is being updated is only marked as gone. */
 #define DESTROY(particle) \
-    do { \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter */ \
         if ((particle) != 0) { \
             if ((particle) == D_0020B358) \
                 D_0020B358 = 0; \

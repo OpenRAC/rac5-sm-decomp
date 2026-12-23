@@ -186,7 +186,7 @@ void func_097BC0(Camera *camera, Vec3 *position, unsigned int state, unsigned in
     m13 = camera->projection.m[13];
     m14 = camera->projection.m[14];
     m15 = camera->projection.m[15];
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 28 bytes shorter */
         x = px * m0 + py * m4 + pz * m8 + m12;
         y = px * m1 + py * m5 + pz * m9 + m13;
         z = px * m2 + py * m6 + pz * m10 + m14;
@@ -219,7 +219,7 @@ void func_097BC0(Camera *camera, Vec3 *position, unsigned int state, unsigned in
     vertex = (Vertex *)Reserve(2, state, view);
     if (vertex == 0)
         return;
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 22 of 506 words differ */
         depth = Min(depth + bias, 0xFFFFFF);
         if (depth < 0)
             depth = 0;
@@ -227,12 +227,12 @@ void func_097BC0(Camera *camera, Vec3 *position, unsigned int state, unsigned in
     } while (0);
     first = PackTexture(u0, v0, &texture_width, &texture_height);
     second = PackTexture(u1, v1, &texture_width, &texture_height);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
         SetTexture(vertex, first);
         SetPosition(vertex, left, top, depth);
         SetColor(vertex, color);
     } while (0);
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
         vertex++;
         SetTexture(vertex, second);
         vertex->q = 1.0f;

@@ -189,7 +189,7 @@ static __inline__ void Add3(Vec3 *out, const Vec3 *add)
 
 /* A strip of four corners closed by a transparent vertex on each side. */
 #define SET_SPRITE(list, color, z)                                   \
-    do {                                                             \
+    do { /* FAKEMATCH: the do { } while (0) of this macro, which is used once, only steers the compiler; without it 132 of 1028 words differ */ \
         SET_CORNER(list, 0, 0, 0, x0, y0, z);                        \
         SET_CORNER(list, 1, 0, color, x0, y0, z);                    \
         SET_CORNER(list, 2, uv01, color, x1, y1, z);                 \
@@ -391,7 +391,7 @@ int func_230628(Vertex *out, int limit, Emitter *list, Sprite *sprite)
             int depth;
             unsigned int color;
 
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer */
                 x = px * m00 + py * m10 + pz * m20 + m30;
                 y = px * m01 + py * m11 + pz * m21 + m31;
                 z = px * m02 + py * m12 + pz * m22 + m32;

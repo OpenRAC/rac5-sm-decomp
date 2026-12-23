@@ -175,14 +175,14 @@ static __inline__ void WriteQuad(Vertex *out, const Frame *frame, float size, un
     Vertex *first;
     Vertex *corner;
 
-    do {
+    do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 49 of 989 words differ */
         WRITE_END(out, zero, zero, zero, x0, y0, z0);
-        do {
-            first = out + 1;
-            SET_TEXTURE(first, zero, zero);
-            SET_COLOR(first, color);
-            SET_POSITION(first, x0, y0, z0);
-        } while (0);
+
+        first = out + 1;
+        SET_TEXTURE(first, zero, zero);
+        SET_COLOR(first, color);
+        SET_POSITION(first, x0, y0, z0);
+
         WRITE_CORNER(corner, out + 2, zero, 1.0f, color, x1, y1, z1);
         WRITE_CORNER(corner, out + 3, 1.0f, zero, color, x2, y2, z2);
         WRITE_CORNER(corner, out + 4, 1.0f, 1.0f, color, x3, y3, z3);

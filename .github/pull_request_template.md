@@ -6,7 +6,9 @@
 
 <!-- State the scope, reference symbols/programs and whether this promotes C,
 retains an attempt, changes a compiler profile, or changes behavior separately.
-For promotions, explain owned bounds and relevant naming/type/layout evidence. -->
+For promotions, explain owned bounds and relevant naming/type/layout evidence.
+Name every new FAKEMATCH site and what the earlier steps of working rule 6 left
+different. -->
 
 <!-- For game code, describe the function roles, evidence and open questions.
 Include the updated config/function_roles.tsv and the role check against master. -->

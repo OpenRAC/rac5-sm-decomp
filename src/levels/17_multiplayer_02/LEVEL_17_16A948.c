@@ -62,7 +62,7 @@ extern int SND_PlayPositionalSound(struct GDE_Sound *sound, const Vec4 *position
     __asm__("SND_PlayPositionalSound__FP9GDE_SoundPC4VEC3fPP14SND_PositionalUi");
 
 /* Plays a team sound and shows its text on the hint line of one player. */
-#define SHOW_HINT(player, sound, text) do { func_0A7488((player), (int)(sound), (text)); } while (0)
+#define SHOW_HINT(player, sound, text) do { func_0A7488((player), (int)(sound), (text)); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 18 of 166 words differ */
 
 static __inline__ void CopyMatrix(Matrix *d, const Matrix *s)
 {

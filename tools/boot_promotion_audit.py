@@ -153,7 +153,7 @@ def audit(gate: dict | None = None) -> dict:
         source = source_path(owner.name)
         raw = source.read_text(encoding="utf-8").replace("\r\n", "\n")
         try:
-            require_c_source(raw, owner.name)
+            require_c_source(raw, owner.name, path=source)
         except ValueError:
             reasons.append("source_policy_failed")
         if _sha(raw.encode()) != owner.source_sha256:

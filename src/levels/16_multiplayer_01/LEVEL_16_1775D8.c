@@ -98,7 +98,7 @@ extern int func_177F60(Actor *self);
 extern void func_177F88(Actor *self);
 extern void func_178618(Actor *self);
 
-#define ANNOUNCE(player, name, sound) do { func_0A7F48(player, name, sound); } while (0)
+#define ANNOUNCE(player, name, sound) do { func_0A7F48(player, name, sound); } while (0) /* FAKEMATCH: the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 8 bytes shorter */
 
 static __inline__ void DrawCone(unsigned int *key, ConeEffect *effect, int count)
 {

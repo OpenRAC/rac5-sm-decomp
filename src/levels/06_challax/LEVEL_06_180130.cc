@@ -376,7 +376,7 @@ void func_180130(Moby *moby)
             func_1816C0(moby, 5);
             break;
         }
-        do {
+        do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter */
             if (data->time >= 38.0f)
                 func_0AE478(D_00211A38, -0x2C, 0xFFFFFFFF);
         } while (0);

@@ -74,7 +74,7 @@ void func_019A80(struct Mat *m, unsigned char flag, int doit)
                 func_0C3E58(&D_00255AA8, 0x2BC);
             }
         } else {
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter */
                 func_0C3E58(&D_00255AA8, 0x2BC);
             } while (0);
         }
@@ -86,3 +86,29 @@ void func_019A80(struct Mat *m, unsigned char flag, int doit)
     func_028E10(D_00264470);
     func_1447D8(D_00264470);
 }
+
+/* RAC5 role
+ * Symbol: func_019A80
+ * Name: LEVEL_SetContinuePoint
+ * Kind: descriptive
+ * Subsystem: Game state / Continue points
+ * Confidence: high
+ * Behavior: Stores a continue point in the saved game state. The given
+ *   matrix becomes the start place of the player, or of his second body in
+ *   player state 0x21; the matrix of the other body, when it exists, and
+ *   the index of the point are stored beside it. When asked to announce the
+ *   point it shows the continue point message, but the first visit to point
+ *   0 of level 1 only sets global flag 0xA1. Then it copies one bit per
+ *   object of the level and the level data into the saved state and starts
+ *   a save.
+ * Evidence: D_00255AA8 holds the string mt_continue_point. The update of
+ *   the class ContinuePoint, whose placement variables are activateTrigger
+ *   and index, passes its matrix and its index through LEVEL_01:0x1590C8.
+ *   The function of Secret Agent Clank that ContinuePoint_SetActive calls
+ *   has the retail symbol LEVEL_SetContinuePoint__FPC7MATRIX4UcUib and
+ *   nearly the same steps. LEVEL_01:0x018F38 reads the stored record back,
+ *   func_0691E0 tests player state 0x21, and func_1447D8 starts a save. Who
+ *   uses the second body is not established here.
+ * Scope: SCUS_976.15, LEVEL_08.REL + 0x019A80; 11 complete USA placements
+ *   share this behavior
+ */

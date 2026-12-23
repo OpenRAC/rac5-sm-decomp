@@ -200,7 +200,7 @@ int func_1E0EF0(Vertex *out, int capacity, Block *group, Setup *setup)
                 cosine = inverse * (vx * right_x + vy * right_y + vz * right_z);
                 sine = inverse * (vx * up_x + vy * up_y + vz * up_z);
             }
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it 131 of 909 words differ */
                 float px = x * m00 + y * m10 + z * m20 + m30;
                 float py = x * m01 + y * m11 + z * m21 + m31;
                 float pz = x * m02 + y * m12 + z * m22 + m32;
@@ -244,7 +244,7 @@ int func_1E0EF0(Vertex *out, int capacity, Block *group, Setup *setup)
             uv1 = PackUv(0, bottom);
             uv2 = PackUv(u, top);
             uv3 = PackUv(u, bottom);
-            do {
+            {
                 Vertex *v = vertex;
 
                 SET_VERTEX(v + 0, uv0, 0u, x0, y0, depth);
@@ -253,7 +253,7 @@ int func_1E0EF0(Vertex *out, int capacity, Block *group, Setup *setup)
                 SET_VERTEX(v + 3, uv2, p->color, x2, y2, depth);
                 SET_VERTEX(v + 4, uv3, p->color, x3, y3, depth);
                 SET_VERTEX(v + 5, uv3, 0u, x3, y3, depth);
-            } while (0);
+            }
             vertex += 6;
         next:
             p++;

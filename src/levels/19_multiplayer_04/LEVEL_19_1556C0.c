@@ -261,7 +261,7 @@ void func_1556C0(Obj *obj)
         float len;
 
         ToTarget(d, st->aim, &obj->pos);
-        len = SetLength2(d, 1.0f);
+        len = SetLength2(d, 1.0f); /* FAKEMATCH: the length is set again before it is read; the assignment only decides which values stay in registers; without it the code is 8 bytes longer */
         if (Dot2(d, &obj->dir) <= 0.0f)
             SetState(obj, 10);
         g = m->group;

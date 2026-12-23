@@ -21,7 +21,13 @@ A range is recorded only when the retail file proves all of this:
    A label is not enough.
 3. It holds only zero words and pairs at a multiple of 8 bytes: one instruction
    that is no branch, jump, trap or exception return, then a zero word. So it
-   holds no return, and nothing in it could run on its own.
+   holds no return, and nothing in it could run on its own. The one exception is
+   the end of a function from a code section that is aligned to 16 bytes: there
+   the linker removes multiples of 16, and a function of 16n + 12 bytes leaves its
+   last three instructions, the return among them, and a zero word. Such an end
+   counts only when its first instruction reads one of $f0 to $f11. These registers
+   hold no parameter and nothing that a function keeps for its caller, so the code
+   that set the register is missing and no caller could enter here.
 4. Nothing refers to any of its words: no branch, jump or call, no code pointer
    or jump table entry, no symbol, no unwind record, and no address that an
    instruction can form from an upper and a lower half (register flow through
@@ -68,6 +74,7 @@ MODULES = ROOT / "config/levels/modules.tsv"
 INTERVALS = ROOT / "config/boot/code_intervals.tsv"
 SYMBOLS = ROOT / "config/boot/symbols.tsv"
 TARGET = ROOT / "config/target.json"
+JR_RA = 0x03E00008
 HEADER = ["start", "end", "words"]
 STACK = 32                      # the state slot for values saved on the stack
 STACK_BASES = (29, 30)
@@ -80,7 +87,7 @@ LOWER_HALVES = (*IMMEDIATE, *LOADS, *STORES, 0x31, 0x36, 0x39, 0x3E)
 class Residue(NamedTuple):
     start: int
     end: int
-    words: int                  # instructions left; the other words are zero
+    words: int                  # doublewords that hold instructions: one in a pair, two in an end
 
 
 class Code:
@@ -125,6 +132,16 @@ class Code:
                 and not any(site in self.references or site in self.fixups
                             for site in (address, address + 4)))
 
+    def is_end(self, address: int) -> bool:
+        """The last three instructions of a function whose beginning is missing, and a zero word."""
+        if address % 8 or address + 16 > self.end:
+            return False
+        sites = range(address, address + 16, 4)
+        first, second, delay, last = (self.word(site) for site in sites)
+        return (second == JR_RA and last == 0 and transfer(address + 8, delay)[0] == "ordinary"
+                and any(register < 12 for register in float_sources(first))
+                and not any(site in self.references or site in self.fixups for site in sites))
+
     def code_end(self, start: int) -> int:
         """End of the code at start: behind an unconditional transfer that no branch passes."""
         reach = site = start
@@ -146,11 +163,19 @@ def branch_target(site: int, word: int) -> int:
     return site + 4 + 4 * ((word & 0x7FFF) - (word & 0x8000))
 
 
+def float_sources(word: int) -> tuple[int, ...]:
+    """The $f registers that a single-precision add, sub, mul, div, abs, mov or neg reads."""
+    if word >> 21 != 0x230:                                # another instruction than op.s
+        return ()
+    source, target, function = (word >> 11) & 31, (word >> 16) & 31, word & 63
+    return (source, target) if function < 4 else (source,) if function in (5, 6, 7) else ()
+
+
 def sweep(code: Code) -> list[Residue]:
     """The ranges that satisfy the rule, except for addresses formed in registers."""
     found = []
     cursor = start = code.base
-    pairs = 0
+    pairs = 0                       # doublewords with instructions
     while cursor <= code.end:
         if cursor < code.end and cursor not in code.references:
             if code.word(cursor) == 0 and cursor not in code.fixups:
@@ -159,6 +184,10 @@ def sweep(code: Code) -> list[Residue]:
             if code.is_pair(cursor):
                 pairs += 1
                 cursor += 8
+                continue
+            if code.is_end(cursor):
+                pairs += 2
+                cursor += 16
                 continue
         known = cursor == code.end or cursor in code.entries or cursor in code.addresses
         if pairs and known and not any(left < cursor and start < right

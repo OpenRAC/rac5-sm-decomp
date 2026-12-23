@@ -179,7 +179,7 @@ int func_0C16E0(Vertex *out, int capacity, Batch *head, Settings *settings)
             particle->cosine = turned_cosine;
             particle->sine = turned_sine;
             /* Skips the particle when it is behind the camera or completely off the screen. */
-            do {
+            do { /* FAKEMATCH: the do { } while (0) group only steers the compiler; without it the code is 24 bytes longer */
                 clip_x = x * m00 + y * m10 + z * m20 + m30;
                 clip_y = x * m01 + y * m11 + z * m21 + m31;
                 clip_z = x * m02 + y * m12 + z * m22 + m32;

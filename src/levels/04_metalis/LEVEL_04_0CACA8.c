@@ -68,7 +68,7 @@ void func_0CACA8(void)
     float rot;
     /* The first value is not read: every entry sets its own. The game forms the upper half of the address of D_0021A038 for it
        at the start of the function. */
-    float sc = D_0021A038;
+    float sc = D_0021A038; /* FAKEMATCH: the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer */
     int c;
 
     owner = func_0ABC20();

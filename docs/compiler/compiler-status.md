@@ -12,22 +12,22 @@ The boot also retains 1,803 names in its embedded SNR2 table
 ([`boot-symbols.md`](../build/boot-symbols.md)); names and address ranges are useful
 for selecting witnesses but do not prove a compiler profile.
 
-The current catalogue records **460,576 boot `.text` bytes in 1,672 C bodies**
+The current catalogue records **475,304 boot `.text` bytes in 1,687 C bodies**
 across several code areas, built by the locally reconstructed GNU EE chain and,
-for 852 of them, by another pinned per-source compiler profile
+for 867 of them, by another pinned per-source compiler profile
 ([witness evidence](compiler-witnesses.md)).
 All of them link together into the complete boot text while preserving the
 retail raw `PT_LOAD` bytes and program header
 ([combined witness](../gates/boot-c-witness.md#combined-provisional-c-witness)); the
 generated `config/boot/witness_boundaries.tsv` catalogue lists each linked body
 with its compiled extent, its following zero alignment and the kind of control
-transfer it ends in. 1,672 reviewed placements (460,576 bytes,
+transfer it ends in. 1,687 reviewed placements (475,304 bytes,
 starting with
 `MEMCARD_Busy__Fv`) are in `src/boot/`; the other bodies remain in
 `nonmatching/` pending their own acceptance reviews.
 The [boot gate](../gates/boot-trial-gate.md) pins the isolated compiler identities,
-rebuilds all 1,672 objects from authored C and checks that full link in one run;
-its machine-readable report accepts 1,672 boot-only placements (460,576 bytes) after
+rebuilds all 1,687 objects from authored C and checks that full link in one run;
+its machine-readable report accepts 1,687 boot-only placements (475,304 bytes) after
 passing, each from its own owned compiled range.
 The original trial compiler missed the `FOG_PreUpdate__Fv` loop by one extra
 `nop`. An [isolated RAC5 short-loop threshold trial](compiler-loop-trial.md)
@@ -41,7 +41,7 @@ families still need controls before qualifying a general compiler profile.
 In particular, RAC2's reconstructed GNU EE-GCC game profile and its Sony SDK
 profile have **not** been qualified for Size Matters. The repository now has
 a [boot-only compiler profile](../../config/boot/compiler_trial.json) accepted
-for its 1,672 reviewed placements and one
+for its 1,687 reviewed placements and one
 [RAC5-only patch](../../tools/compiler/patches/0001-rac5-short-loop-six.patch).
 Its per-source compiler and options live in
 [`config/cflags.txt`](../../config/cflags.txt); it is not a game-wide C/C++
@@ -418,7 +418,8 @@ compiled body owns, and removes an absolute line a body has taken over.
 
 ## Changing a compiler profile
 
-A compiler-source patch is not an instruction patch or an artificial C shape.
+A compiler-source patch is not an instruction patch or an artificial C shape
+(which would need a `FAKEMATCH` mark, [working rule 6](../../AGENTS.md#seven-working-rules)).
 Before changing tools or flags, identify the first mismatch and explain why it
 comes from code generation rather than the recovered ABI, types or source. Record
 the public source, patch provenance and intended affected family in the PR.
