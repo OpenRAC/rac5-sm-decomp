@@ -29,7 +29,9 @@ compiler settings or level-format assumptions.
   witnesses and public `nonmatching/` attempts. Preserve hybrid experiments privately;
   leave their retail intervals in the assembly baseline without C credit. Real
   handwritten assembly requires separate evidence and maintainer classification,
-  never automatic C acceptance. File-scope assembler-name labels on declarations
+  never automatic C acceptance. The units that `config/handwritten_asm.tsv` proves
+  count as finished code in the progress report, as in RAC1, RAC2 and RAC3, and
+  never as C: give the exact C alone next to every percentage. File-scope assembler-name labels on declarations
   are permitted solely to name retail ELF symbols; they must emit no instructions.
   Public runtime-library target primitives (for example GCC's original
   `longlong.h` multiplication primitive) may be retained with their upstream

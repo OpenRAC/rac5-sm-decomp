@@ -570,6 +570,9 @@ def summary_table(status: dict[str, object]) -> str:
     shape = json.loads(SHAPE_SCENARIO.read_text(encoding="utf-8"))
     estimate = bytematch_report(status, shape)["measures"]
     original = status["original_assembly"]
+    total, finished = int(estimate["total_code"]), int(estimate["matched_code"])
+    assembly = original["boot_bytes"] + original["level_bytes"]
+    c_functions = len(boot["accepted_functions"]) + levels["accepted_level_map_functions"]
     return "\n".join([
         "| Scope | Code scope | Accepted C | Accepted functions "
         "| Original assembly (finished, not C) |",
@@ -601,14 +604,17 @@ def summary_table(status: dict[str, object]) -> str:
         "",
         "Original assembly is the retail code `config/handwritten_asm.tsv` lists by "
         "the rule of OpenRAC/rac1-decomp: a body that holds an instruction no pinned "
-        "C chain emits, or nothing but syscall trampolines. It is finished work, but "
-        "no C source reproduces it, so neither the accepted C columns nor the "
-        "ByteMatch estimate below count it.",
+        "C chain emits, nothing but syscall trampolines, or a routine that a sister "
+        "project keeps as original assembly. No C source reproduces it, so the accepted C "
+        "columns never count it. The ByteMatch estimate counts it as finished code, as "
+        "rac1-decomp, rac2-decomp and rac3-decomp do.",
         "",
-        f"The ByteMatch estimate divides the **{int(estimate['matched_code']):,}** "
-        f"accepted C bytes by a provisional "
-        f"**{int(estimate['total_code']):,}**-byte denominator: "
-        f"**{estimate['matched_code_percent']:.2f}%**. That denominator combines "
+        f"The ByteMatch estimate divides **{finished:,}** finished bytes by a provisional "
+        f"**{total:,}**-byte denominator: "
+        f"**{estimate['matched_code_percent']:.2f}%**. **Exact C alone is "
+        f"{finished - assembly:,} bytes ({100 * (finished - assembly) / total:.2f}%) in "
+        f"{c_functions:,} functions**; the other {assembly:,} bytes are original assembly. "
+        f"That denominator combines "
         f"the {boot['code_bytes'] - boot['zero_padding_bytes'] - boot['linker_residue_bytes']:,} "
         f"boot `.text` code bytes (the {boot['code_bytes']:,} measured bytes less "
         f"{boot['zero_padding_bytes']:,} bytes of zero alignment padding and "

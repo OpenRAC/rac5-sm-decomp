@@ -89,6 +89,7 @@ class RepositoryClaimTests(unittest.TestCase):
         root = checker.ROOT
         values = checker.figures(json.loads(checker.STATUS.read_text(encoding="utf-8")),
                                  checker._boot_tsv(checker.BOUNDARIES))
+        values |= checker.report_figures(json.loads(checker.REPORT.read_text(encoding="utf-8")))
         for claim in checker.CLAIMS:
             with self.subTest(claim=claim):
                 self.assertEqual(re.compile(claim.pattern).groups, 1)

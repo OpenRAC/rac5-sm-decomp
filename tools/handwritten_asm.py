@@ -2,24 +2,27 @@
 """Check and count the retail code listed as original assembly.
 
 config/handwritten_asm.tsv lists report units whose retail body is assembly:
-each holds an instruction the pinned C chains never emit, or is nothing but
-syscall trampolines (the table's header gives the rule and the classes). They
-are finished work, but not C: tools/progress_status.py counts them in a column
-of their own and the ByteMatch report (progress/report.json) does not count
-them as matched.
+each holds an instruction the pinned C chains never emit, is nothing but
+syscall trampolines, or is a routine that a sister project keeps as original
+assembly (the table's header gives the rule and the classes). They are finished
+work, but not C: the ByteMatch report (progress/report.json) counts them as
+finished in a category of their own, and tools/progress_status.py keeps them out
+of every accepted C figure.
 
 Usage:
   python3 tools/handwritten_asm.py            # check the table against the committed catalogues
   python3 tools/handwritten_asm.py --retail   # also verify each row's evidence in the retail bytes
 
 The default check needs no game data: every row names a unit of
-progress/report.json with the same code bytes and no accepted C, a boot row
+progress/report.json with the same code bytes and no accepted C, which the report
+counts as finished original assembly, and the report counts no other unit so. A boot row
 starts where config/boot/code_intervals.tsv starts that unit, or, for a unit
 `<symbol>.unlabeled_tail`, where the code of that interval goes on behind the
 accepted C body <symbol>. A level row is a function shape unit of
 config/levels/shape_units.tsv at its module offset.
 --retail reads the pinned boot executable and level modules (baserom/, never in
-the repository) and checks that each row's class is what its bytes hold.
+the repository) and checks that each row has the pinned digest and that its class
+is what its bytes hold.
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import struct
 import sys
 from collections import Counter
@@ -45,15 +49,16 @@ REPORT = ROOT / "progress/report.json"
 BOOT_INTERVALS = ROOT / "config/boot/code_intervals.tsv"
 MODULES = ROOT / "config/levels/modules.tsv"
 TARGET = ROOT / "config/target.json"
-HEADER = ["scope", "name", "start", "bytes", "class", "evidence"]
-CLASSES = ("cop0", "gp-store", "mmi", "vu0", "syscall")
+HEADER = ["scope", "name", "start", "bytes", "class", "evidence", "sha256"]
+CLASSES = ("cop0", "gp-store", "mmi", "vu0", "syscall", "system", "identity")
 TEXT_START = 0x01E62500
 
 # 128-bit MMI groups (major opcode 0x1C, function field) and the sub-operations
 # ee-gcc uses as plain 128-bit moves, which are no evidence on their own.
 MMI_GROUPS = (0x08, 0x09, 0x28, 0x29)
 MMI_MOVES = {(0x29, 0x12), (0x09, 0x0E), (0x29, 0x0E)}  # por, pcpyld, pcpyud
-TRAMPOLINE_TAIL = (0x0000000C, 0x03E00008, 0x00000000)  # syscall; jr $ra; nop
+SYSCALL = 0x0000000C
+TRAMPOLINE_TAIL = (SYSCALL, 0x03E00008, 0x00000000)  # syscall; jr $ra; nop
 
 
 def read_rows(path: Path = TABLE) -> list[dict[str, str]]:
@@ -65,7 +70,16 @@ def read_rows(path: Path = TABLE) -> list[dict[str, str]]:
     for row in rows:
         if None in row or any(value is None or not value.strip() for value in row.values()):
             raise ValueError(f"{path.name}: incomplete row {row.get('name')}")
+        if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
+            raise ValueError(f"{path.name}: {row['name']} has no SHA-256")
     return rows
+
+
+def finished_units(rows: list[dict[str, str]] | None = None) -> tuple[set[str], set[str]]:
+    """Names of the boot report units and of the level shapes that are original assembly."""
+    rows = read_rows() if rows is None else rows
+    return ({f"boot/{row['name']}" for row in rows if row["scope"] == "boot"},
+            {row["name"] for row in rows if row["scope"] != "boot"})
 
 
 def report_units() -> dict[str, dict[str, object]]:
@@ -159,11 +173,13 @@ def summary(rows: list[dict[str, str]] | None = None) -> dict[str, object]:
         "level_placements": level_placements,
         "classes": {cls: counts[cls] for cls in CLASSES if counts[cls]},
         "counted_as_c": False,
+        "counted_as_finished": True,
     }
 
 
 def check_report(rows: list[dict[str, str]]) -> None:
-    """Each row is a unit of progress/report.json with its bytes and no matched code."""
+    """Each row, and nothing else, is a unit of progress/report.json that is finished as assembly."""
+    from gen_progress_report import ASSEMBLY, TABLE_PATH
     units = report_units()
     shapes = read_units()
     by_shape = {row["name"]: row for row in shapes}
@@ -173,10 +189,16 @@ def check_report(rows: list[dict[str, str]]) -> None:
         unit = units.get(name)
         if unit is None:
             raise ValueError(f"{row['name']}: no report unit {name}")
-        measures = unit["measures"]
+        measures, metadata = unit["measures"], unit["metadata"]
         if (int(measures["total_code"]) != int(row["bytes"])
-                or int(measures["matched_code"]) != 0):
-            raise ValueError(f"{row['name']}: report unit {name} differs or is counted as matched")
+                or int(measures["matched_code"]) != int(row["bytes"])
+                or ASSEMBLY not in metadata["progress_categories"]
+                or metadata["source_path"] != TABLE_PATH):
+            raise ValueError(f"{row['name']}: report unit {name} differs or is not counted as "
+                             "original assembly")
+    counted = sum(ASSEMBLY in unit["metadata"]["progress_categories"] for unit in units.values())
+    if counted != len(rows):
+        raise ValueError(f"the report counts {counted} units as original assembly, not {len(rows)}")
 
 
 def evidence_holds(cls: str, words: tuple[int, ...]) -> bool:
@@ -193,10 +215,28 @@ def evidence_holds(cls: str, words: tuple[int, ...]) -> bool:
         return any(word >> 26 in (0x2B, 0x3F, 0x1F) and (word >> 16) & 0x1F == 28
                    for word in words)
     if cls == "syscall":
-        if not words or len(words) % 4:
-            return False
-        return all(words[i] >> 16 == 0x2403 and tuple(words[i + 1:i + 4]) == TRAMPOLINE_TAIL
-                   for i in range(0, len(words), 4))
+        # Stubs, with zero words that align them; the last call may not return (ExitThread).
+        index, stubs = 0, 0
+        while index < len(words):
+            if words[index] == 0:
+                index += 1
+                continue
+            if words[index] >> 16 != 0x2403 or words[index + 1:index + 2] != (SYSCALL,):
+                return False
+            if words[index + 1:index + 4] == TRAMPOLINE_TAIL:
+                index += 4
+            elif any(words[index + 2:]):
+                return False
+            else:
+                index = len(words)
+            stubs += 1
+        return stubs > 0
+    if cls == "system":
+        # a system call or a cache operation
+        return any(word & 0xFC00003F == SYSCALL or word >> 26 == 0x2F for word in words)
+    if cls == "identity":
+        # The twin that the row names is not in this image: the digest pins the routine.
+        return bool(words)
     return False
 
 
@@ -223,6 +263,9 @@ def verify_retail(rows: list[dict[str, str]], boot: Path, levels: Path) -> int:
             words = struct.unpack_from("<" + "I" * (size // 4), images[module], start)
         if len(words) != size // 4 or not evidence_holds(row["class"], words):
             raise ValueError(f"{row['name']}: the retail bytes do not hold {row['class']} evidence")
+        digest = hashlib.sha256(struct.pack(f"<{len(words)}I", *words)).hexdigest()
+        if digest != row["sha256"]:
+            raise ValueError(f"{row['name']}: the retail bytes have the SHA-256 {digest}")
     return len(rows)
 
 
@@ -238,12 +281,12 @@ def main() -> None:
     counts = summary(rows)
     check_report(rows)
     if args.retail:
-        print(f"retail evidence holds for {verify_retail(rows, args.boot, args.levels)} rows")
+        print(f"retail bytes and evidence hold for {verify_retail(rows, args.boot, args.levels)} rows")
     print(f"original assembly: {counts['boot_units']} boot units ({counts['boot_bytes']:,} bytes), "
           f"{counts['level_units']} level shape units ({counts['level_bytes']:,} bytes, "
           f"{counts['level_placements']} placements); "
           + ", ".join(f"{cls} {n}" for cls, n in counts["classes"].items())
-          + "; not counted as C")
+          + "; finished, not counted as C")
 
 
 if __name__ == "__main__":

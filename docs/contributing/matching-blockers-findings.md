@@ -3040,6 +3040,7 @@ These entries record earlier attempts and additions in their original order. Use
 - [Retained USA boot near misses revisited (28 November 2026)](#retained-usa-boot-near-misses-revisited-28-november-2026)
 - [Original assembly classification (26 November 2026)](#original-assembly-classification-26-november-2026)
 - [Original assembly behind accepted bodies (23 December 2026)](#original-assembly-behind-accepted-bodies-23-december-2026)
+- [Original assembly counted as finished (23 December 2026)](#original-assembly-counted-as-finished-23-december-2026)
 - [USA level sources and call contracts (26-27 November 2026)](#usa-level-sources-and-call-contracts-26-27-november-2026)
 - [Context-assisted structural search (27 November 2026)](#context-assisted-structural-search-27-november-2026)
 
@@ -5482,7 +5483,8 @@ form. `tools/handwritten_asm.py` checks the table against the catalogues in CI
 and, with `--retail`, each row's evidence against the retail bytes;
 `tools/progress_status.py` counts the rows in a column of their own. They are
 finished work but not C: neither the accepted C totals nor the ByteMatch report
-count them.
+count them. (Since 23 December 2026 the ByteMatch report
+[counts them as finished](#original-assembly-counted-as-finished-23-december-2026).)
 
 Listed: **86 boot units (13,120 bytes) and 2 level shapes (596 bytes, 40
 placements)**. 49 units are syscall trampolines; 17 access coprocessor 0; 13 use
@@ -5521,7 +5523,7 @@ Left open for review rather than listed:
   evidence this project does not hold.
 - `iGetTimerSystemTime`: rac3 keeps an identical twin as handwritten assembly, but
   its 76 bytes hold no instruction outside ee-gcc's output. List it once a reason
-  is recorded.
+  is recorded (it is recorded and listed since 23 December 2026, see the new rows below).
 - The five sound-state bodies with a code-1 `break` (blocker 16) remain a
   maintainer decision.
 
@@ -5556,7 +5558,8 @@ Still open, because the table's rule does not cover them:
   of other code; the class `syscall` takes nothing but stubs.
 - `iWakeupThread` has a system call inside other code, although rac3 keeps an
   identical twin as handwritten assembly. `iGetTimerSystemTime` and
-  `GetTimerSystemTime` read the timer with ordinary instructions.
+  `GetTimerSystemTime` read the timer with ordinary instructions. Later the same day the
+  first two were listed, with the reasons given in the next section.
 - `func_01EB2F30` is ordinary code around twelve MMI operations for which the
   SN compiler has builtin functions. `mult64anddiv` and `func_01EA9860` use
   `plzcw`, for which it has one too. `radmemset`, `radmemset16` and `radmemcpy`
@@ -5578,6 +5581,78 @@ and `memcmp` at `0x01EC60E8` (`pcpyud`). The eleven string and memory routines
 hold no `por` at all, and each one in the three video routines joins two
 registers. The header of the table says so since 23 December 2026; no row
 changed.
+
+### Original assembly counted as finished (23 December 2026)
+
+The ByteMatch report had left the units of `config/handwritten_asm.tsv` open. It now
+counts them as finished code, as OpenRAC/rac1-decomp, rac2-decomp and rac3-decomp
+count theirs. This matches no function in C and changes no gate. Every place here
+that gives the percentage also gives the exact C alone.
+
+| | RAC1 (`b6d2aad4a`) | RAC2 (`7546499e9`) | RAC3 (`081408d8`) |
+| --- | --- | --- | --- |
+| Rule | `docs/game/asm-classification.md`; `docs/contributing/workflow.md`, "Publish" | `AGENTS.md`, "Handwritten assembly"; `matching-blockers.md`, section 52 | `AGENTS.md`, "Rules"; `docs/contributing/LESSONS.md`, "Hand-written assembly" |
+| Evidence | an instruction ee-gcc does not emit (system, VU0, multimedia, trapping `addi`, `$at` as a working register), a return slot no compiler leaves empty, or a source file that the library's debug section names | the same bytes, apart from addresses, as a function longer than 16 bytes that RAC1 lists; or such an instruction, with the agreement of a maintainer | VU0 or COP2 code, instructions the compiler never emits, `$at`, hand-made register saves |
+| Report | matched code and matched function; a unit can be complete with it | the same | the same |
+| Exact C apart | counted by the build audit, not shown in the report | `tools/progress.py --check` names both kinds while they wait for the report | `tools/progress.py` prints one column for each kind |
+| Retail assembly in Git | none; the source holds only the name in `ASM_FUNC` | none | none |
+
+This report keeps the assembly in a category of its own, with the table as the
+source of its units. Each row pins its bytes with a SHA-256, which `--retail` compares.
+The complete units stay at zero as before, because no unit is linked from source.
+
+**Mixed code.** RAC1 and RAC2 list a compiled function as a whole when it holds a
+system instruction: `func_0011D4E0` (500 bytes, two `mtc0`) and `func_00119678` (one
+`syscall`) in RAC1, `func_0011F170` and `func_0011B8D8` in RAC2. When a reviewed
+shared helper covers the operation, the function can be C instead (`CpuSync`,
+`CpuEnableInt`: RAC1 `docs/game/conventions.md`, section 5; RAC2 `AGENTS.md`,
+"Follow RAC1's source practices", and `src/game/00350190.c`). Any other inline
+assembly makes the C a near miss (RAC2 `AGENTS.md`, "No other steering"). None of
+their listed functions with a saved register frame holds a multimedia
+instruction: measured on the 285 boot and all level functions of RAC1 and on the
+408 boot and 41 level functions of RAC2's USA release.
+
+**New rows:** 14 units with 1,676 bytes. The table now has 112 boot units (17,000
+bytes) and 2 level shapes (596 bytes).
+
+| Unit | Bytes | Evidence |
+| --- | ---: | --- |
+| Behind `_exit`, `_calloc_r`, `func_01ED8BD8`, `_InitSys`, `InitExecPS2`, `Exit`, `kputs`, `InitTLBFunctions` | 264 | 11 system call stubs and the zero words that align them |
+| Behind `InitTLB` | 588 | `func_01EDA550` writes the system register Wired; RAC1, RAC2 and RAC3 list the same function. The exit stub behind it calls through `$at` and ends in a system call; RAC3 lists it |
+| `iWakeupThread` | 148 | an inline system call; RAC1, RAC2 and RAC3 list the same function |
+| `sceSifWriteBackDCache` | 176 | nine `cache` instructions, and a second return behind the slot of the first; RAC1 lists the routine, RAC3 the same bytes |
+| `memcpy`, `memmove` | 424 | the routines that RAC1 lists from newlib's `memcpy.S` and `memmove.S`: with one `nop` more in each byte loop they are RAC1's bytes |
+| `iGetTimerSystemTime` | 76 | one unscheduled block on fixed registers with an empty return slot, which eight compiler routes all fill; `GetTimerSystemTime` repeats the block; RAC3 lists the same function, and the programs of RAC1 and RAC2 do not hold it |
+
+Control: at commit `c028b8562`, where GCC's `multu` primitive is the only assembly
+that accepted sources hold, the 1,644 accepted boot bodies (449,956 bytes) and the
+107,552 accepted level placements (35,505,372 bytes) have no system, VU0, `cache`,
+`pref` or trapping `addi` instruction, and no packed multimedia instruction but `por`.
+
+**Left open,** because this evidence is missing:
+
+- `StartThread` (376 bytes) and `GetTimerSystemTime` (124 bytes) are compiled code
+  around one inline block of ordinary instructions. RAC3 has both as C functions
+  with the block in assembly (`func_0011FD40`, `func_0012DCB0`). RAC1 and RAC2 do not
+  accept that form as C, and they do not list such a function as assembly.
+- `func_01ED1CB0` behind `StartThread` (40 bytes) and `func_01EBDAE8` behind
+  `asyncPs2fioLseek` (36 bytes) are compiled handlers with `sync` and `ei`, and each
+  shares its unit with other code. RAC2 (`src/game/00350190.c`) and RAC3
+  (`func_0011FEB8`) write such handlers in C with the two helpers. The other
+  136 bytes behind `asyncPs2fioLseek` are the last words of 17 removed functions; the proof of
+  `tools/linker_residue.py` does not reach them.
+- `radmemset`, `radmemset16`, `radmemcpy`, `mult64anddiv`, `func_01EA9860` and
+  `func_01EB2F30` (10,924 bytes together) are compiled code around inline
+  multimedia instructions (`pcpyld`, `pref`, `plzcw`, `pextlw` and others). No
+  accepted C holds these, but RAC1 and RAC2 list no compiled function for that
+  reason. `func_01EB2F30` is exact when its twelve operations are inline
+  statements, so a reviewed helper would make it C.
+- `snNotifyDebugger`, `snAllBreaksOut` and `snAllBreaksIn` (12 bytes each) are an empty
+  function behind one `nop`. A `nop` proves nothing, and 12 bytes are too short for
+  RAC2's rule of identity.
+- Nothing is open behind `VEC_MakeScaleMat`, `VEC_LookAtUpLeft`, `SetMatrix` and
+  `snd_PreAllocReverbWorkArea`: only words of removed functions stood there, and
+  they left the counted code before.
 
 ### USA level sources and call contracts (26-27 November 2026)
 

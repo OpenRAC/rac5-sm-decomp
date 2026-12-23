@@ -30,6 +30,11 @@ counted once at its largest per-module multiplicity. A piece counts as matched
 when accepted C reproduces all of its bytes at its own placement. These are
 candidate functions, not a reviewed function catalogue.
 
+Original assembly (config/handwritten_asm.tsv) counts as finished too, as in
+OpenRAC/rac1-decomp, rac2-decomp and rac3-decomp. It is not C: its units name that
+table as their source and form the category "original_assembly", and the exact C
+alone is the headline less that category. This tool prints both.
+
 Usage:
   python3 tools/gen_progress_report.py            # write progress/report.json and progress/pal/report.json
   python3 tools/gen_progress_report.py --check    # CI: fail if the committed reports are out of date
@@ -56,6 +61,8 @@ import versions  # noqa: E402
 from boot_c_campaign import accepted_replacements, source_path  # noqa: E402
 from boot_zero_padding import interior_alignment  # noqa: E402
 from boot_zero_padding import read as boot_zero_padding  # noqa: E402
+from handwritten_asm import TABLE as ASSEMBLY_TABLE  # noqa: E402
+from handwritten_asm import finished_units  # noqa: E402
 from level_accepted_shapes import UNCOUNTED, read_callback_labels, read_units  # noqa: E402
 from level_function_names import folder  # noqa: E402
 from level_names import LEVEL_NAMES  # noqa: E402
@@ -75,6 +82,8 @@ REPORTS = {"us": ROOT / "progress/report.json", "pal": ROOT / "progress/pal/repo
 BOOT_CODE = {"us": 498900, "pal": 499156}
 BOOT_REMAINDER = "_unlabeled_code"
 BOOT_TAIL = ".unlabeled_tail"
+ASSEMBLY = "original_assembly"      # category of the finished code that is not C
+TABLE_PATH = ASSEMBLY_TABLE.relative_to(ROOT).as_posix()
 # Fields that stay zero in every unit (no unit is linked from source yet).
 UNIT_ZERO_FIELDS = ("complete_code", "complete_code_percent", "total_units", "complete_units")
 
@@ -151,6 +160,26 @@ def unit(name: str, total: int, matched: int, functions: int, matched_functions:
         metadata["source_path"] = source
     item["metadata"] = metadata
     return item
+
+
+def assembly_units(units: list[dict[str, object]], names: set[str]) -> list[dict[str, object]]:
+    """UNITS with those in NAMES finished as original assembly: whole units without accepted C."""
+    out, left = [], set(names)
+    for item in units:
+        if item["name"] in left:
+            left.remove(item["name"])
+            total, functions = int(item["measures"]["total_code"]), item["measures"]["total_functions"]
+            if int(item["measures"]["matched_code"]):
+                raise ValueError(f"accepted C lies in the original assembly {item['name']}")
+            function = {"name": str(item["name"]).rsplit("/", 1)[1], "size": str(total),
+                        "fuzzy_match_percent": 100.0}
+            item = unit(item["name"], total, total, functions, functions,
+                        [*item["metadata"]["progress_categories"], ASSEMBLY], TABLE_PATH,
+                        function if functions else None)
+        out.append(item)
+    if left:
+        raise ValueError(f"original assembly without a report unit: {sorted(left)}")
+    return out
 
 
 def boot_interval_spans(label: str, start: int, end: int, bodies: list[tuple[int, str, dict]],
@@ -244,7 +273,7 @@ def boot_units(v: versions.Version) -> list[dict[str, object]]:
     used = sum(size for _name, _address, size, _functions, _match in spans)
     if used > total:
         raise ValueError("accepted boot C does not fill the catalogued boot intervals")
-    units = [boot_span_unit(span) for span in spans]
+    units = assembly_units([boot_span_unit(span) for span in spans], finished_units()[0])
     if total > used:
         units.append(unit(f"boot/{BOOT_REMAINDER}", total - used, 0, 0, 0, ["boot"]))
     return units
@@ -310,6 +339,8 @@ def level_units(v: versions.Version) -> list[dict[str, object]]:
         return [unit(f"levels/{home}", total, 0, 0, 0, ["levels"])
                 for home, total in sizes.items()]
     units = []
+    assembly: set[str] = set()
+    shapes = finished_units()[1]
     names: dict[str, str] = {}
     unit_names = iter(level_unit_names(table, read_callback_labels(table)))
     for row in table:
@@ -327,7 +358,9 @@ def level_units(v: versions.Version) -> list[dict[str, object]]:
                           row["size"] * row["matched_copies"], row["functions"],
                           row["matched_functions"], [category, "levels"],
                           row["source"], function))
-    return units
+        if row["name"] in shapes:
+            assembly.add(units[-1]["name"])
+    return assembly_units(units, assembly)
 
 
 def category(category_id: str, name: str, units: list[dict[str, object]]) -> dict[str, object]:
@@ -357,12 +390,41 @@ def generate_report(v: versions.Version) -> dict[str, object]:
         categories.append(category(SHARED, "Level code shared by several modules",
                                    [item for item in levels
                                     if item["metadata"]["progress_categories"][0] == SHARED]))
+        categories.append(category(ASSEMBLY, "Original assembly (finished, not C)",
+                                   [item for item in boot + levels
+                                    if ASSEMBLY in item["metadata"]["progress_categories"]]))
     return {
         "version": 2,
         "measures": totals(boot + levels),
         "units": boot + levels,
         "categories": categories,
     }
+
+
+def split(report: dict[str, object]) -> dict[str, int]:
+    """Finished code of a report, and the accepted C and the original assembly in it."""
+    whole = report["measures"]
+    part = next((item["measures"] for item in report["categories"] if item["id"] == ASSEMBLY),
+                make_measures(0, 0))
+    out = {"total_bytes": int(whole["total_code"]), "total_functions": whole["total_functions"],
+           "finished_bytes": int(whole["matched_code"]),
+           "finished_functions": whole["matched_functions"],
+           "assembly_bytes": int(part["matched_code"]),
+           "assembly_functions": part["matched_functions"]}
+    out["c_bytes"] = out["finished_bytes"] - out["assembly_bytes"]
+    out["c_functions"] = out["finished_functions"] - out["assembly_functions"]
+    return out
+
+
+def split_line(report: dict[str, object]) -> str:
+    """The exact C alone next to the finished code, for every place that prints a percentage."""
+    part = split(report)
+
+    def share(kind: str) -> str:
+        return (f"{100 * part[kind + '_bytes'] / part['total_bytes']:.2f}% "
+                f"({part[kind + '_bytes']:,} bytes, {part[kind + '_functions']:,} functions)")
+    return (f"finished code {share('finished')} = exact C alone {share('c')} "
+            f"+ original assembly, not C {share('assembly')}")
 
 
 def dumps(report: dict[str, object]) -> str:
@@ -399,6 +461,8 @@ def write_reports() -> None:
               f"{m['matched_code_percent']:.2f}% code ({m['matched_code']}/{m['total_code']} "
               f"bytes), {m['matched_functions']}/{m['total_functions']} functions, "
               f"{m['total_units']} units")
+        if key == "us":
+            print(f"  {split_line(report)}")
     (ROOT / "progress/functional.json").write_text("[]\n", encoding="utf-8", newline="\n")
 
 
@@ -408,7 +472,10 @@ def check_reports() -> bool:
             print("progress reports are missing; run 'python3 tools/gen_progress_report.py'",
                   file=sys.stderr)
             return False
-        if dumps(generate_report(versions.get(key))) != path.read_text(encoding="utf-8"):
+        report = generate_report(versions.get(key))
+        if key == "us":
+            print(split_line(report))
+        if dumps(report) != path.read_text(encoding="utf-8"):
             print(f"{path.relative_to(ROOT).as_posix()} is out of date; "
                   "re-run 'python3 tools/gen_progress_report.py'", file=sys.stderr)
             return False

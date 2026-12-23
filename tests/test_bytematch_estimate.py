@@ -1,4 +1,4 @@
-"""The public dashboard must count only accepted C against a labelled estimate."""
+"""The public dashboard counts accepted C and, apart from it, original assembly against a labelled estimate."""
 
 from __future__ import annotations
 
@@ -24,7 +24,11 @@ class ByteMatchEstimateTests(unittest.TestCase):
         self.assertEqual(result["version"], 2)
         accepted = boot_trial_gate.accepted_body_bytes()
         levels = int(self.status["levels"]["accepted_level_map_bytes"])
-        self.assertEqual(result["measures"]["matched_code"], str(accepted + levels))
+        original = self.status["original_assembly"]
+        assembly = original["boot_bytes"] + original["level_bytes"]
+        self.assertEqual(result["measures"]["matched_code"], str(accepted + levels + assembly))
+        self.assertEqual(result["categories"][-1]["id"], "original_assembly")
+        self.assertEqual(result["categories"][-1]["measures"]["matched_code"], str(assembly))
         # The level denominator already holds FRONTEND.REL: no separate frontend term.
         # Zero alignment padding and linker residue are not code: they leave both totals.
         self.assertEqual(result["measures"]["total_code"],
@@ -33,7 +37,8 @@ class ByteMatchEstimateTests(unittest.TestCase):
                              + self.status["levels"]["level_map_bytes"]))
         self.assertEqual(result["measures"]["total_units"], 2)
         self.assertEqual([u["measures"]["matched_code"] for u in result["units"]],
-                         [str(accepted), str(levels)])
+                         [str(accepted + original["boot_bytes"]),
+                          str(levels + original["level_bytes"])])
         self.assertIn("optimistic", result["units"][1]["name"])
         self.assertFalse(self.status["bytematch_objdiff_ready"])
 
@@ -45,6 +50,10 @@ class ByteMatchEstimateTests(unittest.TestCase):
         changed_status = copy.deepcopy(self.status)
         changed_status["bytematch_objdiff_ready"] = True
         with self.assertRaisesRegex(ValueError, "provisional"):
+            report(changed_status, self.shape)
+        changed_status = copy.deepcopy(self.status)
+        changed_status["original_assembly"]["counted_as_c"] = True
+        with self.assertRaisesRegex(ValueError, "may not count as C"):
             report(changed_status, self.shape)
 
 

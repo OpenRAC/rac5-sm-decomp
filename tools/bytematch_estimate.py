@@ -1,8 +1,10 @@
 """Publish a clearly labelled, provisional objdiff v2 ByteMatch report.
 
-Only the accepted C numerator is treated as matched. The level denominator is
-the public optimistic masked-shape scenario and must be revised as the role
-and boundary audits resolve its false equivalences.
+The finished code is the accepted C and, as a category of its own, the original
+assembly of config/handwritten_asm.tsv, which OpenRAC/rac1-decomp, rac2-decomp and
+rac3-decomp count as finished too; the tool prints the exact C alone next to it.
+The level denominator is the public optimistic masked-shape scenario and must be
+revised as the role and boundary audits resolve its false equivalences.
 """
 
 from __future__ import annotations
@@ -79,19 +81,27 @@ def report(status: dict, shape: dict) -> dict:
             != shape["masked_max_per_module_scenario_bytes"]):
         raise ValueError("optimistic level accounting does not close")
 
-    boot = _measures(boot_total, boot_matched)
-    levels = _measures(level_total, level_matched)
+    # Original assembly is finished code, but never C (tools/handwritten_asm.py).
+    original = status["original_assembly"]
+    if original["counted_as_c"] is not False:
+        raise ValueError("original assembly may not count as C")
+    boot_finished = boot_matched + original["boot_bytes"]
+    level_finished = level_matched + original["level_bytes"]
+    assembly = original["boot_bytes"] + original["level_bytes"]
+
+    boot = _measures(boot_total, boot_finished)
+    levels = _measures(level_total, level_finished)
     units = [
         {"name": "Boot .text code (measured scope, zero padding excluded)", "measures": boot,
          "metadata": {"progress_categories": ["boot_measured"]}},
         {"name": "Levels and frontend (optimistic masked-shape estimate; accepted "
-                 "C by covered candidate shape)",
+                 "C by covered candidate shape, and original assembly)",
          "measures": levels,
          "metadata": {"progress_categories": ["levels_optimistic"]}},
     ]
     return {
         "version": 2,
-        "measures": _measures(boot_total + level_total, boot_matched + level_matched,
+        "measures": _measures(boot_total + level_total, boot_finished + level_finished,
                               units=2),
         "units": units,
         "categories": [
@@ -100,6 +110,8 @@ def report(status: dict, shape: dict) -> dict:
             {"id": "levels_optimistic",
              "name": "Levels and frontend (optimistic masked-shape estimate)",
              "measures": levels},
+            {"id": "original_assembly", "name": "Original assembly (finished, not C)",
+             "measures": _measures(assembly, assembly)},
         ],
     }
 
@@ -119,8 +131,11 @@ def main() -> None:
         OUTPUT.write_text(content, encoding="utf-8")
     elif not OUTPUT.is_file() or OUTPUT.read_text(encoding="utf-8") != content:
         raise SystemExit("ByteMatch estimate is missing or stale")
-    print(f"ByteMatch provisional estimate: {payload['measures']['matched_code']} "
-          f"/ {payload['measures']['total_code']} code bytes")
+    total, finished = (int(payload["measures"][key]) for key in ("total_code", "matched_code"))
+    assembly = int(payload["categories"][-1]["measures"]["matched_code"])
+    print(f"ByteMatch provisional estimate: {finished} / {total} code bytes finished; "
+          f"exact C alone {finished - assembly} ({100 * (finished - assembly) / total:.2f}%), "
+          f"original assembly {assembly}")
 
 
 if __name__ == "__main__":

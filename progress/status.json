@@ -1944,19 +1944,22 @@
   },
   "original_assembly": {
     "table": "config/handwritten_asm.tsv",
-    "boot_units": 98,
-    "boot_bytes": 15324,
+    "boot_units": 112,
+    "boot_bytes": 17000,
     "level_units": 2,
     "level_bytes": 596,
     "level_placements": 40,
     "classes": {
-      "cop0": 21,
+      "cop0": 22,
       "gp-store": 2,
       "mmi": 14,
       "vu0": 8,
-      "syscall": 55
+      "syscall": 63,
+      "system": 2,
+      "identity": 3
     },
-    "counted_as_c": false
+    "counted_as_c": false,
+    "counted_as_finished": true
   },
   "function_inventory": {
     "candidate_entry_intervals": 124356,
@@ -4214,6 +4217,6 @@
     "level_switch_body": "e5332627ffa1817ffa79178b85cd03a885c13eeb9721fbe1728d99330c32b0d3",
     "level_context_translation": "b22efea1dc6ee0d0e5661dab312042028fe6c8a213c6f7f260bd4ce00b4eac89",
     "level_role_graph": "19657c4ff0d6df249d34694fae3367babfd368561e91593722076dd8b8fb4f32",
-    "original_assembly": "1f271a064ee0f35569a550ab49d766630ec4d8bb5311daf263f99c9fd721fb31"
+    "original_assembly": "c7377d1552a6c03356d1f000e69af46ed5532a49b710f2863073308c78253c2f"
   }
 }

@@ -83,6 +83,7 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | `tools/linker_residue.py` | The last words of functions that the linker removed, left out of the counted code (`config/levels/linker_residue.tsv`, `config/boot/linker_residue.tsv`) |
 | `tools/level_function_bounds.py` | Whole level functions that the inventory cuts at switch labels and exception handlers, `config/levels/function_bounds.tsv` |
 | `tools/level_accepted_shapes.py` | Accepted level C by masked shape, and the per-shape map `config/levels/shape_units.tsv` |
+| `tools/handwritten_asm.py` | The table of original assembly, `config/handwritten_asm.tsv`: finished code that is not C |
 | `tools/gen_progress_report.py` | The objdiff v2 report ByteMatch reads, one unit per candidate function |
 | `tools/progress_status.py` | The scoped progress snapshot and its summary table |
 | `tools/bytematch_estimate.py` | The labelled ByteMatch estimate |

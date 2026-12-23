@@ -59,6 +59,10 @@ input changes, rerun the full gate, including ELF packaging. If it fails,
 remove the counted claim and
 repair the source or move it back to `nonmatching/` until it passes again.
 
+Original assembly is outside this scope. The ByteMatch report counts the units of
+[`config/handwritten_asm.tsv`](../../config/handwritten_asm.tsv) as finished code in a
+category of their own; the placements and bytes above are C alone.
+
 Further promotions require their own placement and boundary review, and the
 [promotion audit](boot-promotion.md) shortlist is a review queue rather than
 acceptance. Exact bytes in the current multi-object witness are a useful

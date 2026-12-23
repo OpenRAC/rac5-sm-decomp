@@ -40,6 +40,8 @@ class ProgressStatusTests(unittest.TestCase):
         self.assertIn(f"{report['boot']['accepted_c_bytes']:,}", block)
         self.assertIn(f"{report['levels']['accepted_frontend_c_bytes']:,}", block)
         self.assertIn("`overall_percent` stays `null`", block)
+        c_bytes = report["boot"]["accepted_c_bytes"] + report["levels"]["accepted_level_map_bytes"]
+        self.assertIn(f"Exact C alone is {c_bytes:,} bytes", block)
 
     def test_readme_takes_progress_from_bytematch(self) -> None:
         # The README shows ByteMatch's badges only, so progress never needs a README commit.

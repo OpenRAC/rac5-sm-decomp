@@ -428,7 +428,8 @@ these conditions.
 See the [established remedies](matching-blockers-findings.md#closed-walls)
 for mechanisms with demonstrated solutions. Original assembly has its own
 [classification evidence](matching-blockers-findings.md#original-assembly-classification-26-november-2026),
-[later additions](matching-blockers-findings.md#original-assembly-behind-accepted-bodies-23-december-2026)
+[later additions](matching-blockers-findings.md#original-assembly-behind-accepted-bodies-23-december-2026),
+[count as finished code](matching-blockers-findings.md#original-assembly-counted-as-finished-23-december-2026)
 and [tracked table](../../config/handwritten_asm.tsv).
 
 ## What is left

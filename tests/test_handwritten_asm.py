@@ -1,9 +1,10 @@
-"""Original assembly is listed by evidence, checked against the catalogues and never counted as C."""
+"""Original assembly is listed by evidence, counted as finished code and never counted as C."""
 
 from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -22,6 +23,7 @@ class HandwrittenAsmTests(unittest.TestCase):
         counts = h.summary(self.rows)
         h.check_report(self.rows)
         self.assertFalse(counts["counted_as_c"])
+        self.assertTrue(counts["counted_as_finished"])
         self.assertEqual(counts["boot_units"] + counts["level_units"], len(self.rows))
         self.assertEqual(sum(counts["classes"].values()), len(self.rows))
         self.assertEqual(counts["boot_bytes"],
@@ -30,6 +32,20 @@ class HandwrittenAsmTests(unittest.TestCase):
     def test_progress_snapshot_restates_the_table(self) -> None:
         status = json.loads(OUTPUT.read_text(encoding="utf-8"))
         self.assertEqual(status["original_assembly"], h.summary(self.rows))
+
+    def test_the_report_must_count_exactly_the_listed_units(self) -> None:
+        with self.assertRaisesRegex(ValueError, "as original assembly, not"):
+            h.check_report(self.rows[1:])
+
+    def test_a_row_needs_a_digest(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "table.tsv"
+            row = "boot\tf\t0x01E62508\t4\tcop0\tx\t"
+            path.write_text("\t".join(h.HEADER) + "\n" + row + "0" * 64 + "\n", encoding="utf-8")
+            self.assertEqual(h.read_rows(path)[0]["sha256"], "0" * 64)
+            path.write_text("\t".join(h.HEADER) + "\n" + row + "unknown\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "has no SHA-256"):
+                h.read_rows(path)
 
     def test_rejects_duplicates_unknown_classes_and_wrong_extents(self) -> None:
         row = dict(self.rows[0])
@@ -78,11 +94,18 @@ class HandwrittenAsmTests(unittest.TestCase):
         self.assertTrue(h.evidence_holds("syscall", TRAMPOLINE * 3))
         self.assertFalse(h.evidence_holds("syscall", TRAMPOLINE + (0x27BDFFF0,)))
         self.assertFalse(h.evidence_holds("syscall", ()))
+        self.assertTrue(h.evidence_holds("syscall", (0, 0) + TRAMPOLINE + (0,) + TRAMPOLINE))
+        self.assertTrue(h.evidence_holds("syscall", TRAMPOLINE[:2] + (0, 0)))  # ExitThread: no return
+        self.assertFalse(h.evidence_holds("syscall", TRAMPOLINE[:2] + (0, 0x03E00008)))
+        self.assertFalse(h.evidence_holds("syscall", (0, 0)))
+        self.assertTrue(h.evidence_holds("system", (0x27BDFFE0, 0x0000000C)))
+        self.assertTrue(h.evidence_holds("system", (0xBD180000,)))          # cache 0x18, 0($t0)
+        self.assertFalse(h.evidence_holds("system", (0x27BDFFE0, 0x0000000D)))
 
     def test_classes_need_their_instruction_not_a_barrier(self) -> None:
         # `sync` alone is reachable from C through __builtin_rac5_sync.
         sync = (0x0000000F, 0x03E00008, 0)
-        for cls in h.CLASSES:
+        for cls in set(h.CLASSES) - {"identity"}:
             self.assertFalse(h.evidence_holds(cls, sync), cls)
 
 

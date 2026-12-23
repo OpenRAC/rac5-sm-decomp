@@ -4,8 +4,9 @@
 Two checks need no game input:
 
 * **Figures.** Several documents restate the current accepted totals that
-  ``progress/status.json`` and ``config/boot/witness_boundaries.tsv`` already
-  record. Each restatement is listed in ``CLAIMS`` as a file, a pattern with one
+  ``progress/status.json``, ``progress/report.json`` and
+  ``config/boot/witness_boundaries.tsv`` already record.
+  Each restatement is listed in ``CLAIMS`` as a file, a pattern with one
   number group and the generated value it must show. ``--write`` rewrites the
   numbers in place after a regenerated snapshot; the default only reports.
   Dated measurements ("on 11 November 2026 ...") are history and are not listed.
@@ -32,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = ROOT / "progress" / "status.json"
+REPORT = ROOT / "progress" / "report.json"
 BOUNDARIES = ROOT / "config" / "boot" / "witness_boundaries.tsv"
 
 
@@ -47,6 +49,16 @@ def _boot_tsv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as handle:
         rows = (line for line in handle if not line.startswith("#"))
         return list(csv.DictReader(rows, delimiter="\t"))
+
+
+def report_figures(report: dict) -> dict[str, int | float]:
+    """The finished code that ByteMatch shows, and the exact C alone in it."""
+    from gen_progress_report import split
+    part = split(report)
+    out: dict[str, int | float] = {f"report_{key}": value for key, value in part.items()}
+    for kind in ("finished", "c"):
+        out[f"report_{kind}_percent"] = 100 * part[f"{kind}_bytes"] / part["total_bytes"]
+    return out
 
 
 def figures(status: dict, boundaries: list[dict[str, str]]) -> dict[str, int | float]:
@@ -89,6 +101,17 @@ CLAIMS: tuple[Claim, ...] = (
     Claim("progress/README.md", rf"sources, {_N} distinct-source bytes", "level_source_bytes"),
     Claim("progress/README.md", rf"the boot `\.text`: {_N} / 498,900 bytes", "boot_bytes"),
     Claim("progress/README.md", rf"/ 498,900 bytes \({_P}%\)", "boot_percent", "percent"),
+    Claim("progress/README.md", rf"stands for exact C in {_N} functions", "boot_functions"),
+    Claim("progress/README.md", rf"Finished code is \*\*{_P}%\*\*", "report_finished_percent", "percent"),
+    Claim("progress/README.md", rf"Finished code is \*\*[0-9.]+%\*\* \({_N} of", "report_finished_bytes"),
+    Claim("progress/README.md", rf"Finished code is \*\*[0-9.]+%\*\* \([0-9,]+ of {_N} bytes", "report_total_bytes"),
+    Claim("progress/README.md", rf"bytes and {_N} of [0-9,]+ functions\)", "report_finished_functions"),
+    Claim("progress/README.md", rf"bytes and [0-9,]+ of {_N} functions\)", "report_total_functions"),
+    Claim("progress/README.md", rf"Exact C alone is \*\*{_P}%\*\*", "report_c_percent", "percent"),
+    Claim("progress/README.md", rf"Exact C alone is \*\*[0-9.]+%\*\* \({_N} bytes", "report_c_bytes"),
+    Claim("progress/README.md", rf"Exact C alone is \*\*[0-9.]+%\*\* \([0-9,]+ bytes and {_N} functions", "report_c_functions"),
+    Claim("progress/README.md", rf"The difference is original assembly \({_N} bytes", "report_assembly_bytes"),
+    Claim("progress/README.md", rf"The difference is original assembly \([0-9,]+ bytes and {_N} functions", "report_assembly_functions"),
     Claim("CONTRIBUTING.md", rf"\*\*{_N}\*\* narrowly accepted boot placements", "boot_functions"),
     Claim("CONTRIBUTING.md", rf"narrowly accepted boot placements \({_N} bytes\)", "boot_bytes"),
     Claim("CONTRIBUTING.md", rf"counted separately, {_N} accepted level-body placements", "level_placements"),
@@ -196,7 +219,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="rewrite stale figures in place from the generated files")
     args = parser.parse_args(argv)
 
-    values = figures(json.loads(STATUS.read_text(encoding="utf-8")), _boot_tsv(BOUNDARIES))
+    values = {**figures(json.loads(STATUS.read_text(encoding="utf-8")), _boot_tsv(BOUNDARIES)),
+              **report_figures(json.loads(REPORT.read_text(encoding="utf-8")))}
     paths = sorted({claim.path for claim in CLAIMS})
     texts = {path: (ROOT / path).read_text(encoding="utf-8")
              for path in paths if (ROOT / path).exists()}

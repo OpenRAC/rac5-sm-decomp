@@ -18,10 +18,20 @@ replacement and measured relocated-image baselines. Their original non-code
 bytes are still inputs, and assembly equality is not C progress.
 
 The snapshot's `original_assembly` block restates
-[`config/handwritten_asm.tsv`](../config/handwritten_asm.tsv): **98 boot units
-(15,324 bytes) and 2 level shapes (596 bytes, 40 placements)** of retail code whose
-body holds an instruction no pinned C chain emits, or only syscall trampolines.
+[`config/handwritten_asm.tsv`](../config/handwritten_asm.tsv): **112 boot units
+(17,000 bytes) and 2 level shapes (596 bytes, 40 placements)** of retail code whose
+body holds an instruction no pinned C chain emits, only syscall trampolines, or a
+routine that a sister project keeps as original assembly.
 It is finished work, counted in a column of its own and never as accepted C.
+
+What the percentage on ByteMatch holds:
+Finished code is **99.13%** (5,095,036 of 5,139,512 bytes and 13,253 of 13,291 functions).
+Exact C alone is **98.79%** (5,077,440 bytes and 13,157 functions).
+The difference is original assembly (17,596 bytes and 96 functions). No C source gives
+it and no function is matched by it. The report counts it as finished code, as
+OpenRAC/rac1-decomp, rac2-decomp and rac3-decomp do, in the category "Original
+assembly (finished, not C)"
+([rule, evidence and refused functions](../docs/contributing/matching-blockers-findings.md#original-assembly-counted-as-finished-23-december-2026)).
 
 The 21 level code intervals total 36,341,888 **bytes by placement**. They are
 candidate code intervals, not verified function sizes or unique game code.
@@ -29,6 +39,7 @@ candidate code intervals, not verified function sizes or unique game code.
 hashes; smaller shared functions may occur elsewhere. `overall_percent` is
 therefore `null`. The only percentage in the snapshot is explicitly scoped to
 the boot `.text`: 457,308 / 498,900 bytes (91.66%).
+It stands for exact C in 1,657 functions, without original assembly.
 The [function-boundary and deduplication audit](../docs/research/level-function-inventory.md)
 now records 124,356 possible entry intervals, 74,051 stronger bounded
 candidates and an exact-duplicate upper bound of 33,168,892 candidate bytes.
@@ -115,12 +126,11 @@ from this snapshot and the public shape map
 by [`tools/level_accepted_shapes.py`](../tools/level_accepted_shapes.py). On
 successful pushes to `master`, Crow CI's publish workflow puts `report.json` on
 the `progress` branch; ByteMatch reads it there as its progress
-graph. Its denominator combines the **496,140 boot `.text` code bytes** (the
-498,900 measured bytes less 2,760 bytes of zero alignment padding,
-[`config/boot/zero_padding.tsv`](../config/boot/zero_padding.tsv)) and the
-**4,675,716 candidate code bytes** of the 20 retained level modules,
-`FRONTEND.REL` included, for **5,171,856 provisional code
-bytes**. The level map splits each of the 35,015,424 retained candidate
+graph. Its denominator combines the boot `.text` code (the
+498,900 measured bytes less the zero alignment padding of
+[`config/boot/zero_padding.tsv`](../config/boot/zero_padding.tsv) and the words of
+removed functions) and the candidate code of the 20 retained level modules,
+`FRONTEND.REL` included. The level map splits each of the 35,015,424 retained candidate
 interval bytes once: the candidate units of the
 [optimistic masked-shape audit](../docs/research/level-function-inventory.md#optimistic-relocation-masked-shape-scenario),
 with one unit for each of the
@@ -146,14 +156,13 @@ the boot
 Every relocation-masked shape counts once at its largest multiplicity in one
 module; unbounded bytes stay per module. (The audit itself keeps the 1,420,532
 bytes outside its units unique in every module, for 5,756,360 bytes.)
-The numerator is **1,344,136 accepted C bytes**: 119,008 in boot and
-1,225,128 in the level modules. A piece counts as matched when accepted C
+The numerator is the finished code: accepted C and, as a category of its own,
+original assembly (figures at the top of this page). A piece counts as matched when accepted C
 reproduces all of its bytes at its own placement, at the shape's largest covered
 multiplicity in one module. The address-variant copies of one function in
 several levels are separate sources but one masked shape, so they count once;
-counting by source (9,019,840 bytes) credited them up to twenty times against a
-denominator that counts them once. The site rounds the resulting approximately
-**25.9894%** to **25.99%**. Until 2026-11-11 the report added the 162,944
+counting by source credited them up to twenty times against a
+denominator that counts them once. Until 2026-11-11 the report added the 162,944
 frontend candidate bytes a second time to the denominator, credited the shared
 and frontend C functions, already in the placement table, twice, counted the
 code outside candidate units once per module and counted zero alignment padding
@@ -177,14 +186,15 @@ named boot function takes that symbol instead of its offset
 [`config/levels/function_names.tsv`](../config/levels/function_names.tsv). Where reviewed switch
 ranges leave a few bytes, a module also has a `code_without_function_bounds`
 tile. Matched level tiles link to their
-source. The categories partition the same tiles: boot, the level modules, each
-module's own directory and the shared code.
+source, and tiles of original assembly to
+[`config/handwritten_asm.tsv`](../config/handwritten_asm.tsv). The categories partition
+the same tiles: boot, the level modules, each module's own directory and the shared
+code. One more category repeats the tiles of original assembly.
 
-ByteMatch's function counts use the same units as its code bytes:
-**9,044 of 14,409 candidate functions**, from the 1,315 candidate boot code
-intervals (864 accepted) and the 13,094 candidate level functions of the map
-(the 11,499 shape units of the audit and 1,595 `no_return` entries), each shape
-counted once at its largest per-module multiplicity (8,180 covered by accepted C). Fragments, unlabeled
+ByteMatch's function counts use the same units as its code bytes: the candidate
+boot code intervals, the accepted bodies inside them, and the candidate level
+functions of the map (the shape units of the audit and the `no_return` entries), each shape
+counted once at its largest per-module multiplicity. Fragments, unlabeled
 tails and unbounded bytes count as code, not as functions. These are candidate functions,
 not a reviewed function catalogue: a masked shape can still cover different data
 roles or C definitions, a `no_return` interval can hold more than one function,

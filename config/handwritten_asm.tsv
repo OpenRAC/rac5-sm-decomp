@@ -1,8 +1,9 @@
 # Retail code written as assembly: original assembly, finished work that no C
 # source can or should reproduce. Read by tools/handwritten_asm.py (structure in
 # CI, the evidence against the retail bytes with --retail) and counted by
-# tools/progress_status.py in a column of its own, never as accepted C; the
-# ByteMatch report does not count it.
+# tools/progress_status.py in a column of its own, never as accepted C. The
+# ByteMatch report counts it as finished code in the category "Original assembly
+# (finished, not C)", as OpenRAC/rac1-decomp, rac2-decomp and rac3-decomp do.
 #
 # The rule is the one OpenRAC/rac1-decomp states in docs/game/asm-classification.md
 # and rac2-decomp and rac3-decomp apply with ASM_FUNC: a function is original
@@ -18,6 +19,13 @@
 # the evidence, or only syscall trampolines;
 # a unit whose evidence lies in one of several functions stays open
 # (docs/contributing/matching-blockers.md lists them).
+#
+# Zero words that align the routines of a unit belong to its row, and a row of
+# several routines needs the evidence in each of them. Compiled code that holds a
+# system instruction counts as a whole, as in RAC1 (func_0011D4E0, func_00119678)
+# and RAC2 (func_0011F170, func_0011B8D8). Compiled code around an inline block of
+# ordinary or multimedia instructions does not: those projects list no compiled
+# function for that reason, so it stays open here.
 #
 # scope    boot, or the level module of the shape unit's first placement
 # name     boot: the report unit label, <symbol>.unlabeled_tail for the rest
@@ -35,107 +43,126 @@
 #                    routines gives such a register to an MMI instruction
 #                    without that `por`
 #          vu0       VU0 macro instructions (COP2, lqc2/sqc2)
-#          syscall   nothing but syscall trampolines (addiu $v1 / syscall / jr $ra / nop)
+#          syscall   nothing but syscall trampolines (addiu $v1 / syscall / jr $ra / nop);
+#                    ExitThread, the last code of the crt0 module, has no return
+#          system    a system call or a cache operation inside a longer routine
+#          identity  the routine holds no such instruction, but a sister project keeps
+#                    the same one as original assembly; the evidence names both
 # evidence what the retail bytes hold, and the sister project that keeps an
 #          identical twin as handwritten assembly, when one does
-scope	name	start	bytes	class	evidence
-boot	_start	0x01E62508	576	cop0	the crt0 entry: coprocessor-0 ei, MMI padduw, mtsah, sync.p and syscalls; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0013ADA8, src/boot_elf/core/13ADA8.c)
-boot	VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1	0x01E76FE0	336	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2
-boot	MultMatrix__Q34scee3Psp3GumPC14ScePspFMatrix4	0x01E81DE8	364	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2
-boot	LookAt__Q34scee3Psp3GumPC14ScePspFVector3N21	0x01E82410	1028	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2
-boot	VsyncIntHand__Fi	0x01E83DB0	40	cop0	coprocessor-0 access: ei
-boot	customGsSyncPath__FiUs	0x01E847A0	260	vu0	VU0 macro instructions: 2 COP2 words
-boot	sceGsResetPath	0x01E9BDD8	160	vu0	VU0 macro instructions: 4 COP2 words; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0012A950, src/boot_elf/core/12A950.c)
-boot	sceGsSyncPath	0x01E9BE78	136	vu0	VU0 macro instructions: 1 COP2 word; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_001244B8, src/core/001232F0.c)
-boot	func_01E9C530.unlabeled_tail	0x01E9C5D0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01E9C530
-boot	scePadInit.unlabeled_tail	0x01EA385C	76	cop0	coprocessor-0 access: ei; func_01EA3860 behind the accepted scePadInit, the handler that loads and restores $gp around the registered callback; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0012EDD0, src/boot_elf/core/12EDD0.c)
-boot	scePadSetDmaCallback	0x01EA4408	296	gp-store	stores $gp itself (1)
-boot	RADTimerRead	0x01EAF868	124	cop0	coprocessor-0 access: mfc0 Count
-boot	YUV_32_4x2_even	0x01EB1AB0	880	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, pmulth, pinteh, psubub, pextub, paddh, ppach, paddsh, psubuh, pextuh
-boot	YUV_32a_4x2_even	0x01EB1E20	1072	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, pextuh, pmulth, pinteh, psubub, pextub, paddh, ppach, paddsh, psubuh
-boot	YUV_16_4x2_even	0x01EB2250	944	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, ppac5, ppach, pmulth, pinteh, psubub, pextub, paddh, paddsh, psubuh, pextuh; it also holds pref and aligns its stack through $at, as no C chain here does
-boot	memcmp	0x01EC60B8	148	mmi	128-bit MMI operations ee-gcc has no pattern for: pxor; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00115340, src/core/00115200.c)
-boot	memset	0x01EC62F4	184	mmi	128-bit MMI operations ee-gcc has no pattern for: pcpyh
-boot	strcat	0x01EC63AC	304	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand
-boot	strchr	0x01EC64DC	416	mmi	128-bit MMI operations ee-gcc has no pattern for: pnor, psubb, pand, pxor
-boot	strcmp	0x01EC667C	332	mmi	128-bit MMI operations ee-gcc has no pattern for: psubw, pnor, psubb, pand; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00115544, src/core/00115200.c)
-boot	strcpy	0x01EC67C8	280	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand
-boot	strlen	0x01EC68E0	324	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand
-boot	strncat	0x01EC6A28	436	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand
-boot	strncmp	0x01EC6BE0	456	mmi	128-bit MMI operations ee-gcc has no pattern for: psubw, pnor, psubb, pand; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_001158F4, src/core/00115200.c)
-boot	strncpy	0x01EC6DA8	456	mmi	128-bit MMI operations ee-gcc has no pattern for: pnor, psubb, pand
-boot	memchr	0x01ECE168	236	mmi	128-bit MMI operations ee-gcc has no pattern for: pcpyh, pxor, pnor, psubb, pand
-boot	SetGsCrt	0x01ED0860	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	_Exit	0x01ED0880	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	_LoadExecPS2	0x01ED08A0	160	syscall	10 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	AddIntcHandler	0x01ED0940	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A900, src/core/0011A830.c)
-boot	AddIntcHandler2	0x01ED0950	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A900, src/core/0011A830.c)
-boot	RemoveIntcHandler	0x01ED0960	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A920, src/core/0011A830.c)
-boot	AddDmacHandler	0x01ED0970	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	RemoveDmacHandler	0x01ED0990	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A950, src/core/0011A830.c)
-boot	_EnableIntc	0x01ED09A0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A960, src/core/0011A830.c)
-boot	_DisableIntc	0x01ED09B0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A970, src/core/0011A830.c)
-boot	_EnableDmac	0x01ED09C0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A980, src/core/0011A830.c)
-boot	_DisableDmac	0x01ED09D0	144	syscall	9 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	CreateThread	0x01ED0A60	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AA20, src/core/0011A830.c)
-boot	DeleteThread	0x01ED0A70	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AA30, src/core/0011A830.c)
-boot	_StartThread	0x01ED0A80	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	ExitDeleteThread	0x01ED0AA0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AA60, src/core/0011A830.c)
-boot	TerminateThread	0x01ED0AB0	64	syscall	4 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	ChangeThreadPriority	0x01ED0AF0	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	RotateThreadReadyQueue	0x01ED0B10	64	syscall	4 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	GetThreadId	0x01ED0B50	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AB10, src/core/0011A830.c)
-boot	ReferThreadStatus	0x01ED0B60	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	SleepThread	0x01ED0B80	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AB40, src/core/0011A830.c)
-boot	WakeupThread	0x01ED0B90	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AB50, src/core/0011A830.c)
-boot	_iWakeupThread	0x01ED0BA0	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	SuspendThread	0x01ED0BD0	112	syscall	7 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	EndOfHeap	0x01ED0C40	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	CreateSema	0x01ED0C60	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC20, src/core/0011A830.c)
-boot	DeleteSema	0x01ED0C70	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC30, src/core/0011A830.c)
-boot	SignalSema	0x01ED0C80	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC40, src/core/0011A830.c)
-boot	iSignalSema	0x01ED0C90	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC50, src/core/0011A830.c)
-boot	WaitSema	0x01ED0CA0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC60, src/core/0011A830.c)
-boot	PollSema	0x01ED0CB0	80	syscall	5 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	SetOsdConfigParam	0x01ED0D00	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011ACC0, src/core/0011A830.c)
-boot	GetOsdConfigParam	0x01ED0D10	464	syscall	29 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	FlushCache	0x01ED0EE0	80	syscall	5 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	sceSifStopDma	0x01ED0F30	64	syscall	4 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	GetOsdConfigParam2	0x01ED0F70	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	GsPutIMR	0x01ED0FA0	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	SetVSyncFlag	0x01ED0FD0	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	sceSifDmaStat	0x01ED1000	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	_sceSifSetDma	0x01ED1020	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AFE0, src/core/0011A830.c)
-boot	_isceSifSetDma	0x01ED1030	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AFF0, src/core/0011A830.c)
-boot	sceSifSetDChain	0x01ED1040	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B000, src/core/0011A830.c)
-boot	isceSifSetDChain	0x01ED1050	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B010, src/core/0011A830.c)
-boot	sceSifSetReg	0x01ED1060	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B020, src/core/0011A830.c)
-boot	sceSifGetReg	0x01ED1070	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	Deci2Call	0x01ED1090	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else
-boot	GetMemorySize	0x01ED10C0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B080, src/core/0011A830.c)
-boot	_InitTLB	0x01ED10D0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B090, src/core/0011A830.c)
-boot	sbrk	0x01ED1330	172	cop0	coprocessor-0 access: mfc0 Status, di, ei; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B270, src/core/0011B1E8.c)
-boot	_sceSDC	0x01ED13F8	164	cop0	coprocessor-0 access: mfc0 TagLo; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B328, src/core/0011B1E8.c)
-boot	SyncDCache	0x01ED14A0	124	cop0	coprocessor-0 access: mfc0 Status
-boot	_sceIDC	0x01ED1528	164	cop0	coprocessor-0 access: mfc0 TagLo; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B458, src/core/0011B1E8.c)
-boot	InvalidDCache	0x01ED15D0	124	cop0	coprocessor-0 access: mfc0 Status
-boot	QueryIntrContext	0x01ED1658	16	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011F860, src/boot_elf/core/11F860.c)
-boot	DisableIntc	0x01ED1668	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)
-boot	EnableIntc	0x01ED16D0	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)
-boot	DisableDmac	0x01ED1738	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)
-boot	EnableDmac	0x01ED17A0	104	cop0	coprocessor-0 access: mfc0 Status
-boot	DelayThread	0x01ED1A70	200	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011FC78, src/boot_elf/core/11FBD8.c)
-boot	isceSifSendCmd.unlabeled_tail	0x01ED3B8C	332	cop0	coprocessor-0 access: ei; func_01ED3B90 behind the accepted isceSifSendCmd, the handler that switches $gp around each packet handler
-boot	DIntr	0x01ED8AD0	80	cop0	coprocessor-0 access: mfc0 Status, di; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00124920, src/boot_elf/core/1245A0.c)
-boot	EIntr	0x01ED8B20	24	cop0	coprocessor-0 access: mfc0 Status, ei; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00124970, src/boot_elf/core/1245A0.c)
-boot	func_01ED8C30.unlabeled_tail	0x01ED8D30	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8C30
-boot	func_01ED8DB8.unlabeled_tail	0x01ED8DF0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8DB8
-boot	func_01ED8F28.unlabeled_tail	0x01ED8F58	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8F28
-boot	func_01ED9120.unlabeled_tail	0x01ED9158	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED9120
-boot	SetT2	0x01ED9240	112	cop0	coprocessor-0 access: mfc0 Status, di, mtc0 Status, mtc0 ErrorEPC, eret; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00125090, src/boot_elf/core/124FB8.c)
-boot	func_01ED96F0.unlabeled_tail	0x01ED9728	692	cop0	coprocessor-0 access: ei; func_01ED9728 behind the accepted func_01ED96F0, the timer handler that loads $gp from each timer record
-boot	iSetTimerHandler	0x01ED9CB0	268	gp-store	stores $gp itself (1)
-boot	func_01EDA3E0.unlabeled_tail	0x01EDA418	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01EDA3E0
-boot	_kExitTLBHandler	0x01EDA7C0	284	cop0	coprocessor-0 access: mfc0 Status, mtc0 Status, mtc0 EPC, eret
-FRONTEND.REL	FRONTEND_01EA30	0x01EA30	336	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2; the level copy (20 modules) of the boot VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1 listed above
-FRONTEND.REL	FRONTEND_006748	0x006748	260	vu0	VU0 macro instructions: 2 COP2 words; the level copy (20 modules) of the boot customGsSyncPath__FiUs listed above
+# sha256   digest of the row's retail bytes; --retail compares it
+scope	name	start	bytes	class	evidence	sha256
+boot	_start	0x01E62508	576	cop0	the crt0 entry: coprocessor-0 ei, MMI padduw, mtsah, sync.p and syscalls; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0013ADA8, src/boot_elf/core/13ADA8.c)	533d7521a2c3b19237c801e2662cd680266094e05c0b84d14674e598be926a0f
+boot	_exit.unlabeled_tail	0x01E62750	48	syscall	the last code of the crt0 module, behind the accepted _exit: the ExitThread system call without a return, and the ten zero words that align the next function; OpenRAC/rac1-decomp keeps the same two instructions as handwritten assembly (func_0012DA30, src/core/startup/crt0.c)	d51007693676ab106c78990f7bbc82e6e976a8336023dfe1838258a87d39da2f
+boot	VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1	0x01E76FE0	336	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2	4b57f19905c8c27078dc659a6af2ef0b61b510a149253c54f690f81815ffac3f
+boot	MultMatrix__Q34scee3Psp3GumPC14ScePspFMatrix4	0x01E81DE8	364	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2	13813141427c2b6f9f5adec052e1863c1ad4fcbc207ad89bc66fefc9d1e16f0a
+boot	LookAt__Q34scee3Psp3GumPC14ScePspFVector3N21	0x01E82410	1028	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2	a06cef7613615d9487c55ae54a82f67118f61b5f338418031277e9604f0f000a
+boot	VsyncIntHand__Fi	0x01E83DB0	40	cop0	coprocessor-0 access: ei	e15c30a2b25a30842acfee26aa97fa918c7583f91468f8ae55a775e28c20663e
+boot	customGsSyncPath__FiUs	0x01E847A0	260	vu0	VU0 macro instructions: 2 COP2 words	b77f05533875754967d227a41e927ead26dba8fa447cd89b14d813d647230348
+boot	sceGsResetPath	0x01E9BDD8	160	vu0	VU0 macro instructions: 4 COP2 words; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0012A950, src/boot_elf/core/12A950.c)	783ad9614be59c135249aabc56ca25e678a74d9ff37bac50d52ebb9b7670ecfc
+boot	sceGsSyncPath	0x01E9BE78	136	vu0	VU0 macro instructions: 1 COP2 word; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_001244B8, src/core/001232F0.c)	7d4f48150c1709c51c192f48a1a1666f4c2751b802238e1fd59832b49c60e3ab
+boot	func_01E9C530.unlabeled_tail	0x01E9C5D0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01E9C530	e31caac20a37c44aa98eee2fe950423b6875d6655e44459477a18130f85f4e51
+boot	scePadInit.unlabeled_tail	0x01EA385C	76	cop0	coprocessor-0 access: ei; func_01EA3860 behind the accepted scePadInit, the handler that loads and restores $gp around the registered callback; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0012EDD0, src/boot_elf/core/12EDD0.c)	d32a191893f3a574a57c7a71b2e97eb60c95c96fe672d03859dafbc731ed7cc9
+boot	scePadSetDmaCallback	0x01EA4408	296	gp-store	stores $gp itself (1)	7934faf435f1a66100edada22739504d8fbea19f767b23f9b5dc6b0a2d4640e7
+boot	RADTimerRead	0x01EAF868	124	cop0	coprocessor-0 access: mfc0 Count	346c76cc4c12c3c8bed0f63e7607b7fc4f6c93b4f4aacc64a639ef9fd936d268
+boot	YUV_32_4x2_even	0x01EB1AB0	880	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, pmulth, pinteh, psubub, pextub, paddh, ppach, paddsh, psubuh, pextuh	434c16601362ec1934c0e666df281f26a3e8365d38595f057567832a3a513468
+boot	YUV_32a_4x2_even	0x01EB1E20	1072	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, pextuh, pmulth, pinteh, psubub, pextub, paddh, ppach, paddsh, psubuh	6b92215d663a3df4e39074970dbe03258111c6509b77f5be07877029e5174480
+boot	YUV_16_4x2_even	0x01EB2250	944	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, ppac5, ppach, pmulth, pinteh, psubub, pextub, paddh, paddsh, psubuh, pextuh; it also holds pref and aligns its stack through $at, as no C chain here does	b0d2b12acdbe79b79d63a2c819bd0f0399fe5a534981611d4435af21df309fff
+boot	memcmp	0x01EC60B8	148	mmi	128-bit MMI operations ee-gcc has no pattern for: pxor; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00115340, src/core/00115200.c)	bf494cd2dc04684d637f04e73ee264f6b14a735246e9efc8c0c5cbc425cd71e4
+boot	memcpy	0x01EC614C	172	identity	OpenRAC/rac1-decomp (func_00115248, src/core/libc/lseek_malloc.c), OpenRAC/rac2-decomp (func_001153D4, src/core/00115200.c) and OpenRAC/rac3-decomp (func_0011A0B0) keep the same routine as handwritten assembly. With one nop more in the byte loop, and the branch distances that follow from it, the 43 instructions are the bytes of RAC1. RAC1 names the source from the library itself: the debug section of memcpy.o in the SDK library says newlib/libc/machine/r5900/memcpy.S. memset, two routines on, differs from RAC1 in the same way and holds MMI evidence	7c116ebc771ee9e0804922e129661cda7500dd0dbeeff6caa9f46dbb8237d402
+boot	memmove	0x01EC61F8	252	identity	OpenRAC/rac1-decomp (func_001152F8, src/core/libc/lseek_malloc.c) and OpenRAC/rac3-decomp (func_0011A160) keep the same routine as handwritten assembly. With one nop more in each of the two byte loops, and the branch distances that follow from it, the 63 instructions are the bytes of RAC1. RAC1 names the source from the library itself: newlib/libc/machine/r5900/memmove.S	45149b85e0e784fd7a27fdb8e795bc236a996fe0363f5d5e2d3906ee85a70928
+boot	memset	0x01EC62F4	184	mmi	128-bit MMI operations ee-gcc has no pattern for: pcpyh	c6de919ca7de024c2388c44000550f6dcb7e1ab430809189e16a2bf007fef5c1
+boot	strcat	0x01EC63AC	304	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand	be3b1d3593e170f13709608b9c26303e9cf7ef0315fea071d73b9ac2ee75eb26
+boot	strchr	0x01EC64DC	416	mmi	128-bit MMI operations ee-gcc has no pattern for: pnor, psubb, pand, pxor	7ed48db7969cd19e7f28925a13f5201fdb24b579c3cfd53d1cdbd8d765022304
+boot	strcmp	0x01EC667C	332	mmi	128-bit MMI operations ee-gcc has no pattern for: psubw, pnor, psubb, pand; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00115544, src/core/00115200.c)	3587aea3da3a8df8565c1d62d0dcf3a2cee9b0e416c7a638aebae02c609de997
+boot	strcpy	0x01EC67C8	280	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand	87cc629bd79e4f31c9da32e0ddfb612228572e256269b6c1bc158c401f8234df
+boot	strlen	0x01EC68E0	324	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand	8045dd158eedd20e765bc97399f5bae1ebbc65dda77af677cd23d006addec467
+boot	strncat	0x01EC6A28	436	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand	f10e7e5e51251104d0beed9b161c53532d8eef53ae0631bbc383d6232cc60db7
+boot	strncmp	0x01EC6BE0	456	mmi	128-bit MMI operations ee-gcc has no pattern for: psubw, pnor, psubb, pand; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_001158F4, src/core/00115200.c)	45b1c59c13313a3f0ae7e2b1dfabba4ccac476d7c0995f8b4164c5b2c55ca899
+boot	strncpy	0x01EC6DA8	456	mmi	128-bit MMI operations ee-gcc has no pattern for: pnor, psubb, pand	88855dbcea2c2cc350526d81ee05648e1f0de1c2da2a9dc7411f7de878a397a6
+boot	memchr	0x01ECE168	236	mmi	128-bit MMI operations ee-gcc has no pattern for: pcpyh, pxor, pnor, psubb, pand	3261cfe7676197936865b282010daadead2441a7dd019d323df1729759264b88
+boot	_calloc_r.unlabeled_tail	0x01ED0814	76	syscall	the start of the kernel library behind the accepted _calloc_r: eleven zero words of alignment, then 2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	98ae518faa4dd6484931122b02c0004b5cb81ddadca18b4f30c7385bf31e36c1
+boot	SetGsCrt	0x01ED0860	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	4fe2f01f79214423c8de3f3b31da26e94e4a1e799d44aaef165d5740f2840bdc
+boot	_Exit	0x01ED0880	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	5413ec341f9dcca95a53e59c2406a5d86a4963edee5549cdb2b313194f5bb4d0
+boot	_LoadExecPS2	0x01ED08A0	160	syscall	10 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	451fb3afa12267d491df47d0bfb5ba609f5e7e28d7a8784ec2ad0dfecd313c92
+boot	AddIntcHandler	0x01ED0940	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A900, src/core/0011A830.c)	531210b73f8542bd15829d70ca393d04d9434ae40a4a4a584a9068fe544aa2dc
+boot	AddIntcHandler2	0x01ED0950	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A900, src/core/0011A830.c)	531210b73f8542bd15829d70ca393d04d9434ae40a4a4a584a9068fe544aa2dc
+boot	RemoveIntcHandler	0x01ED0960	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A920, src/core/0011A830.c)	2152d18038e81641f58165da69b83674eb1ef96cb427a9a7fbc1c27bc8a93afd
+boot	AddDmacHandler	0x01ED0970	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	fc60e93cc5a604e1f4aef1999ffdbc08d27a67a26c5abeddbe92d2f0b2ddb140
+boot	RemoveDmacHandler	0x01ED0990	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A950, src/core/0011A830.c)	0a8f8d01319052db6f178dad9c9066aa5c308392976ad7925d389768aa14ffce
+boot	_EnableIntc	0x01ED09A0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A960, src/core/0011A830.c)	33905591b4e0db2acec64369bab3e5ad62733dd7246554afd121c175b8664aec
+boot	_DisableIntc	0x01ED09B0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A970, src/core/0011A830.c)	e315a953d45b1bfc3df260331967b96f9d9062cc567dcaf8f2cdce24763fda49
+boot	_EnableDmac	0x01ED09C0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011A980, src/core/0011A830.c)	771b359f87fd827362fefa683baaa5b36423b57e123edc1fe8e9563504f07382
+boot	_DisableDmac	0x01ED09D0	144	syscall	9 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	e1f285e225eb197197fc8a3c17349aa03683fe8a821d566ac4d61e90f350fdd8
+boot	CreateThread	0x01ED0A60	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AA20, src/core/0011A830.c)	40d9221f2061000b8228d4160f051a3171767982b5ba1f3b63f750576172744c
+boot	DeleteThread	0x01ED0A70	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AA30, src/core/0011A830.c)	98eff20d8f78d8b5a232436097c2a1390caf00b61c73e494bd9ab35fc61070a8
+boot	_StartThread	0x01ED0A80	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	cd69b276c2e55595c79fff8d5b09bb7e7cbb27e3006637f0ea65b50b9cce1b65
+boot	ExitDeleteThread	0x01ED0AA0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AA60, src/core/0011A830.c)	ae06fb8f1b3931443d10c57f2ac37fcd968a5b49e55695a33c2872fa2e7a7ec8
+boot	TerminateThread	0x01ED0AB0	64	syscall	4 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	b1ed9deec54191a3092ea7e110cf4422f28328b06ee3ff7a5d1ba91f32271a90
+boot	ChangeThreadPriority	0x01ED0AF0	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	f3acef07e31390f744e261fe5af797283bb01f83dda1c4a4baabe3ce62a1a24f
+boot	RotateThreadReadyQueue	0x01ED0B10	64	syscall	4 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	9a946b390f56694b90b6f0bb34b0f621db0206417e02624bc2294229bf02cd44
+boot	GetThreadId	0x01ED0B50	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AB10, src/core/0011A830.c)	c112eedc7463dfca16594f740970e0f84669f28330e309d1bcdb21e1a43a05aa
+boot	ReferThreadStatus	0x01ED0B60	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	7e49296c695064a313888d3646d51538e77618045cdb7dff36c3549b7d779b84
+boot	SleepThread	0x01ED0B80	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AB40, src/core/0011A830.c)	96fe7c015508955bcd67491be7976e3f991fe5bdf74e8ae0c3675451b9f0bc81
+boot	WakeupThread	0x01ED0B90	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AB50, src/core/0011A830.c)	51eb8bab785aac875e2406a88f461e59e61706de1584fdde013af6455de3ab16
+boot	_iWakeupThread	0x01ED0BA0	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	26f2bcc77dfbc9d4c3b9b9089c3c962235366a104b9a9f4fde40721445ab71ea
+boot	SuspendThread	0x01ED0BD0	112	syscall	7 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	3ece6eab4329f3c801d8939809512c65639f0a585a820a77fb64256d90801499
+boot	EndOfHeap	0x01ED0C40	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	a73ef8668145b38b67330030bc94e59d62150de4b09031a97b47ba061553d32a
+boot	CreateSema	0x01ED0C60	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC20, src/core/0011A830.c)	15cc8cb76a3cfe6bfe1ac778a1c2886a9f8ff27642af4d7c43aa536cbeabfe09
+boot	DeleteSema	0x01ED0C70	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC30, src/core/0011A830.c)	3ca5c070183107898782fbcc8b2c18a933e2fc7bbcc3e1c56e011fabe69dada8
+boot	SignalSema	0x01ED0C80	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC40, src/core/0011A830.c)	582e1e7cc46f248cc93ac09c60ee94a9d04ddac963c093d7acf9776a3ef9079e
+boot	iSignalSema	0x01ED0C90	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC50, src/core/0011A830.c)	7047ae663ed3ac9a0034b2064fd449409612395ace7b07a1e5202fca43dc0205
+boot	WaitSema	0x01ED0CA0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AC60, src/core/0011A830.c)	9b10a1be68e962ca43e5a42fb7ceae3ccf7abef57cb030eba9bebcf10aa0bd4c
+boot	PollSema	0x01ED0CB0	80	syscall	5 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	f12136826a3ef38bddc6ca5e8d6585f856871b61ac2ac7f8ac70cc6e83ce6de9
+boot	SetOsdConfigParam	0x01ED0D00	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011ACC0, src/core/0011A830.c)	cb60a79d0e764e5735caa3ccf3113d58b141e67b9b7e20140a5fe88222a9a8ae
+boot	GetOsdConfigParam	0x01ED0D10	464	syscall	29 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	aabf71066a070f326e756975c580f2aac3c1df7b6f6794e26a9d70edbdb3392b
+boot	FlushCache	0x01ED0EE0	80	syscall	5 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	78fd38f0292bfe4cc471acffb90dd145d6f0ea9262cac8d0f3672f4f1d8fa640
+boot	sceSifStopDma	0x01ED0F30	64	syscall	4 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	97f85c2a512c4372d95121382e14494fe6b32812060471a83d44e1136bec5d8c
+boot	GetOsdConfigParam2	0x01ED0F70	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	b1b0d6fe12ecee9c42642f1eabd6bfd050ba293a581ebf0fa98c6837590a32cc
+boot	GsPutIMR	0x01ED0FA0	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	184c879a4f159ad30d2a527da55f7a17e0d438ed289c05c36945c6097f2aef44
+boot	SetVSyncFlag	0x01ED0FD0	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	cbf75a9aa672ba55f3506027027dcbb71306bf9f22db50236bca628f83e1364f
+boot	sceSifDmaStat	0x01ED1000	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	cfe02cdb69f2c0b6787060c7c772bc048544cbf6267404b0c9b603a72d1d5bb7
+boot	_sceSifSetDma	0x01ED1020	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AFE0, src/core/0011A830.c)	41cb12c03fa12fd2d62b7d7b48b255c3576515aee1677b29c754c24f774434b2
+boot	_isceSifSetDma	0x01ED1030	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011AFF0, src/core/0011A830.c)	3cf31e9a23543413c06d6105cd3829ebd18c8dd04bb15bd183131b16d744a515
+boot	sceSifSetDChain	0x01ED1040	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B000, src/core/0011A830.c)	01c4a2c99fc43ac7a88f07db566838ed586a651d2469ee67b15330ab8a17f2a1
+boot	isceSifSetDChain	0x01ED1050	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B010, src/core/0011A830.c)	a438924aacedf090e1cdda7df9d750cbe44ef20e1518820ce052a36e38d52e45
+boot	sceSifSetReg	0x01ED1060	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B020, src/core/0011A830.c)	b80e5efebaf7051c0d99b6f4329003f6befca0d3964c2a18452c7a2ba117c73d
+boot	sceSifGetReg	0x01ED1070	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	ea98a56f83aa7650eca66bf34cb03f65f3a1fc4b177466c9cbfab6587cc8ea17
+boot	Deci2Call	0x01ED1090	48	syscall	3 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else	8982d1c2ffa0d46bfe029ca622c2f7acbe7af4f691f7e473c7879483bf110a0e
+boot	GetMemorySize	0x01ED10C0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B080, src/core/0011A830.c)	9ee3a1a77394777f9bed4ccca0a7127db1055b9e2cbf9b7fd9c1a5246495c0eb
+boot	_InitTLB	0x01ED10D0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B090, src/core/0011A830.c)	b65bfd3928487c94b2f9e8e0e28e923151ab8a93b06a17889d5685580bf0a6df
+boot	sbrk	0x01ED1330	172	cop0	coprocessor-0 access: mfc0 Status, di, ei; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B270, src/core/0011B1E8.c)	de9637c8517c3c72377bcfbaeac0d9177b68a8fc8028feaf501190ca4411438b
+boot	_sceSDC	0x01ED13F8	164	cop0	coprocessor-0 access: mfc0 TagLo; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B328, src/core/0011B1E8.c)	c0f86abc89f08902f14f584e2bb86fffdab9d4db9bf98b74698d5036480df936
+boot	SyncDCache	0x01ED14A0	124	cop0	coprocessor-0 access: mfc0 Status	0a68d3ae9940ac09a504bf8480a6d126e3826597f14116180de9a08ef05b5967
+boot	_sceIDC	0x01ED1528	164	cop0	coprocessor-0 access: mfc0 TagLo; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B458, src/core/0011B1E8.c)	efae136f2caddeaf7058e0f12ff62c5670c7cb1c6e8682f6cce299baecf7023d
+boot	InvalidDCache	0x01ED15D0	124	cop0	coprocessor-0 access: mfc0 Status	84b1600d521f6f8dab884bf963ce5bd718ac75ee0477d61fca9170a8e0cbeb70
+boot	QueryIntrContext	0x01ED1658	16	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011F860, src/boot_elf/core/11F860.c)	29a0cef57729b70166986cb35e5a18f070b78a957e2cac653199d89489e5b045
+boot	DisableIntc	0x01ED1668	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)	45a90599d0a4aa0b5f16af53f02a98aa994eb75fb38e310a48afbd213782db86
+boot	EnableIntc	0x01ED16D0	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)	53aefa4f459ca3957cf0dd223a67320344c991f270ef8e59890cff276fd0bb80
+boot	DisableDmac	0x01ED1738	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)	2625fddac36a204a83d1e4efd8bc6a9a2f8be1860bfc13b9a0893c37ad5d31ea
+boot	EnableDmac	0x01ED17A0	104	cop0	coprocessor-0 access: mfc0 Status	6d5c86369938dc815fe7dad87e33f24ad3f45036c1ea98bd564a85f18df119d3
+boot	iWakeupThread	0x01ED19D0	148	system	a system call (-0x2F) inside compiled code; OpenRAC/rac1-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00119678, src/core/kernel/threads_deci2.c), and so do OpenRAC/rac2-decomp (func_0011B8D8, src/core/0011B800.c) and OpenRAC/rac3-decomp (func_0011FBD8, src/boot_elf/core/11FBD8.c)	2ecd37e512670795e492e790ea882e51a0dcbe15006aaaf3bf6b454210ebc3db
+boot	DelayThread	0x01ED1A70	200	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011FC78, src/boot_elf/core/11FBD8.c)	3e40e50ae5af5590256b8677ebe7ac39adb167de9574757042cfb56d07ed1f7d
+boot	isceSifSendCmd.unlabeled_tail	0x01ED3B8C	332	cop0	coprocessor-0 access: ei; func_01ED3B90 behind the accepted isceSifSendCmd, the handler that switches $gp around each packet handler	ceaa257080c9e011cbd5a3714529b71c6795385a851064a417612ddaaf1224f8
+boot	sceSifWriteBackDCache	0x01ED3CD8	176	system	9 cache operations, each between two sync, in two loops; a second return stands behind the delay slot of the first and nothing reaches it; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00121F38, src/boot_elf/core/121D70.c). OpenRAC/rac1-decomp lists the routine as func_0011AD70 and func_0011AE1C (src/core/kernel/kprintf.c); one nop stands one instruction later there	f41eeebabc5baa5c067aa64b62ab3e4bdcf7ee38fcf5ad932620049cf39ebbb2
+boot	DIntr	0x01ED8AD0	80	cop0	coprocessor-0 access: mfc0 Status, di; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00124920, src/boot_elf/core/1245A0.c)	018be3a7aa3a1a8d9fd3e43aaead80a463f13bb8b7a47d0a4f5a0e9293a12cb5
+boot	EIntr	0x01ED8B20	24	cop0	coprocessor-0 access: mfc0 Status, ei; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00124970, src/boot_elf/core/1245A0.c)	0ae1b531ea66b2f56c5dc4b333b43b68dd1ea993259b0767becf89dafcb6e73c
+boot	func_01ED8BD8.unlabeled_tail	0x01ED8C18	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8BD8	252161d0f004578b2e2a6f9d994092b21e3684b10141060b3928393d2ac3c4e1
+boot	func_01ED8C30.unlabeled_tail	0x01ED8D30	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8C30	01ace03e1efe48bdf1100ed060d468ba2b2623ee9360601bd53789edf49c71ea
+boot	_InitSys.unlabeled_tail	0x01ED8D94	36	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop), one zero word of alignment and nothing else, behind the accepted _InitSys	02ddcd8a148dcbb4f051731271b69aa2a24b4e26fd044d1f54b17bfaac7cf99f
+boot	func_01ED8DB8.unlabeled_tail	0x01ED8DF0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8DB8	5cffb5c83dc7ac7cf5c0983aec069574a8c40c492e5b8ce7f0544a82699a4574
+boot	InitExecPS2.unlabeled_tail	0x01ED8F14	20	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop), one zero word of alignment and nothing else, behind the accepted InitExecPS2	d6292306ab54e28e89c46f38bf71b4ce566138b6c6f38558e77932c74ce6bc96
+boot	func_01ED8F28.unlabeled_tail	0x01ED8F58	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8F28	01ace03e1efe48bdf1100ed060d468ba2b2623ee9360601bd53789edf49c71ea
+boot	Exit.unlabeled_tail	0x01ED9100	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted Exit	d374c10493ebe1fb07ba7435690a40f60fb005abe581fe9391165ff0dda2c891
+boot	func_01ED9120.unlabeled_tail	0x01ED9158	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED9120	5cffb5c83dc7ac7cf5c0983aec069574a8c40c492e5b8ce7f0544a82699a4574
+boot	SetT2	0x01ED9240	112	cop0	coprocessor-0 access: mfc0 Status, di, mtc0 Status, mtc0 ErrorEPC, eret; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00125090, src/boot_elf/core/124FB8.c)	d989b21e4cec402c0138652a1460138ca5a62c4e20eb88d070f897fed55ef01f
+boot	func_01ED96F0.unlabeled_tail	0x01ED9728	692	cop0	coprocessor-0 access: ei; func_01ED9728 behind the accepted func_01ED96F0, the timer handler that loads $gp from each timer record	0d1b1c06c914cd43d12747ac489a7eefa019b8713854868e31b434389db5e01b
+boot	iGetTimerSystemTime	0x01ED99E0	76	identity	the programs of RAC1 and RAC2 do not hold this function; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00125820, src/boot_elf/core/125540.c). It is one unscheduled block on fixed registers ($v1, $a0, $t0-$t2) with an empty return slot behind its last shift; eight compiler routes tried on the C form all put that shift into the slot. GetTimerSystemTime repeats the same 17 instructions between compiled calls, with only the result register changed	6de2d2d50d5e30ef6057940ac8ae6cfa71c8f0f981d6b80909758e2a7abd533e
+boot	iSetTimerHandler	0x01ED9CB0	268	gp-store	stores $gp itself (1)	eb314a702551d3caaf061e8e84bb8b6f73aecde9c13115467c9f698c801e194b
+boot	kputs.unlabeled_tail	0x01EDA3D0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted kputs	20c942047f1bb1c626b524b62539dc8a8d339d15043993133367eb6874f16762
+boot	func_01EDA3E0.unlabeled_tail	0x01EDA418	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01EDA3E0	e57d51749b01f3c62f868c0bcaf57e730b5b713b56f29730d37d5f05ec7ea49c
+boot	InitTLBFunctions.unlabeled_tail	0x01EDA4FC	20	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop), one zero word of alignment and nothing else, behind the accepted InitTLBFunctions	965f80570488b73b2409b921306715443b6b42f495ab448a2c543eae9d21c2ff
+boot	InitTLB.unlabeled_tail	0x01EDA550	588	cop0	two routines behind the accepted InitTLB, each with evidence. func_01EDA550 (500 bytes) writes the coprocessor-0 register Wired twice; OpenRAC/rac1-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011D4E0, src/core/sif/reset_iop.c), and so do OpenRAC/rac2-decomp (func_0011F170, src/core/0011ED60.c) and OpenRAC/rac3-decomp (func_001245A0, src/boot_elf/core/1245A0.c). Behind 15 zero words of alignment, func_01EDA780 (28 bytes) calls through $at and ends in a system call; OpenRAC/rac3-decomp keeps the identical func_001247C0 as handwritten assembly	0bd9bda21e39f89eb5a2d02ce669cd436d451de6e2646ac31f66dddcec70a172
+boot	_kExitTLBHandler	0x01EDA7C0	284	cop0	coprocessor-0 access: mfc0 Status, mtc0 Status, mtc0 EPC, eret	d4a7f7a50b7f6c75f46d085a23391073d62b0dad869ba7cbedafb3387389d9f0
+FRONTEND.REL	FRONTEND_01EA30	0x01EA30	336	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2; the level copy (20 modules) of the boot VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1 listed above	4b57f19905c8c27078dc659a6af2ef0b61b510a149253c54f690f81815ffac3f
+FRONTEND.REL	FRONTEND_006748	0x006748	260	vu0	VU0 macro instructions: 2 COP2 words; the level copy (20 modules) of the boot customGsSyncPath__FiUs listed above	b77f05533875754967d227a41e927ead26dba8fa447cd89b14d813d647230348

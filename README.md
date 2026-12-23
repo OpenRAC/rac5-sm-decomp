@@ -35,7 +35,8 @@
 
 Progress is tracked on [ByteMatch](https://bytematch.dev/OpenRAC/rac5-sm-decomp), one badge per version below. It is
 a scoped estimate, not a game-wide percentage: `python3 tools/progress_status.py --check` prints what each count
-covers, and [progress/README.md](progress/README.md) explains them.
+covers, and [progress/README.md](progress/README.md) explains them. The percentage is finished code: exact C and, as in
+RAC1, RAC2 and RAC3, original assembly, which is not C. Both give the exact C alone, in bytes and functions.
 
 ## Supported versions
 

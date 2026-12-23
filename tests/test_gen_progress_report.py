@@ -15,6 +15,7 @@ import gen_progress_report  # noqa: E402
 import versions  # noqa: E402
 from level_source_layout import MODULE_DIRS  # noqa: E402
 from boot_zero_padding import interior_alignment, read as boot_zero_padding  # noqa: E402
+from handwritten_asm import summary as assembly_summary  # noqa: E402
 from linker_residue import Residue, boot_residue_bytes  # noqa: E402
 
 
@@ -80,9 +81,9 @@ class GenProgressReportTests(unittest.TestCase):
         self.assertEqual(report["version"], 2)
         m = report["measures"]
         self.assertEqual(m["total_code"], "5139512")
-        self.assertEqual(m["matched_code"], "5077440")
-        self.assertAlmostEqual(m["matched_code_percent"], 98.7923, places=4)
-        self.assertEqual((m["matched_functions"], m["total_functions"]), (13157, 13291))
+        self.assertEqual(m["matched_code"], "5095036")
+        self.assertAlmostEqual(m["matched_code_percent"], 99.1346, places=4)
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (13253, 13291))
         self.assertEqual(m["total_units"], len(report["units"]))
 
         # The headline is the boot .text plus the level code map, which
@@ -99,7 +100,17 @@ class GenProgressReportTests(unittest.TestCase):
                          self.shape["retained_candidate_interval_bytes"])
         self.assertLessEqual(self.summary["map_bytes"],
                              self.shape["masked_max_per_module_scenario_bytes"])
-        self.assertEqual(int(m["matched_code"]), boot + self.summary["map_matched_bytes"])
+        # Finished code is that C and the original assembly, which is never C.
+        assembly = assembly_summary()
+        c_bytes = boot + self.summary["map_matched_bytes"]
+        self.assertEqual(int(m["matched_code"]),
+                         c_bytes + assembly["boot_bytes"] + assembly["level_bytes"])
+        part = gen_progress_report.split(report)
+        self.assertEqual(part["c_bytes"], c_bytes)
+        self.assertEqual(part["c_functions"], len(boot_trial_gate.accepted_matches())
+                         + self.summary["map_matched_functions"])
+        self.assertIn(f"exact C alone {100 * c_bytes / part['total_bytes']:.2f}%",
+                      gen_progress_report.split_line(report))
 
         # The accepted tables still agree with the scoped snapshot.
         _by_module, unique_bytes, unique_sources = gen_progress_report.accepted_us_level_bodies(
@@ -145,12 +156,32 @@ class GenProgressReportTests(unittest.TestCase):
         categories = {c["id"]: c for c in self.us["categories"]}
         self.assertEqual(code(categories["boot"])[0] + code(categories["levels"])[0],
                          int(self.us["measures"]["total_code"]))
-        parts = [c for key, c in categories.items() if key not in ("boot", "levels")]
+        assembly = categories[gen_progress_report.ASSEMBLY]
+        self.assertEqual(code(assembly)[0], code(assembly)[1])
+        self.assertIn("not C", assembly["name"])
+        parts = [c for key, c in categories.items()
+                 if key not in ("boot", "levels", gen_progress_report.ASSEMBLY)]
         self.assertEqual(len(parts), len(MODULE_DIRS) + 1)
         self.assertEqual(sum(code(c)[0] for c in parts), code(categories["levels"])[0])
         self.assertEqual(sum(code(c)[1] for c in parts), code(categories["levels"])[1])
         self.assertIn("LEVEL_21.REL", categories["level15_giant_clank_metalis"]["name"])
         self.assertNotIn("level21_giant_clank_space", categories)
+
+    def test_original_assembly_is_a_whole_unit_without_accepted_c(self) -> None:
+        units = [gen_progress_report.unit("boot/a", 16, 0, 1, 0, ["boot"]),
+                 gen_progress_report.unit("boot/a.unlabeled_tail", 8, 0, 0, 0, ["boot"]),
+                 gen_progress_report.unit("boot/c", 4, 4, 1, 1, ["boot"], "src/boot/c.c")]
+        out = gen_progress_report.assembly_units(units, {"boot/a", "boot/a.unlabeled_tail"})
+        self.assertEqual([code(item) for item in out], [(16, 16), (8, 8), (4, 4)])
+        self.assertEqual([item["metadata"]["progress_categories"] for item in out],
+                         [["boot", "original_assembly"]] * 2 + [["boot"]])
+        self.assertEqual(out[0]["metadata"]["source_path"], "config/handwritten_asm.tsv")
+        self.assertEqual(out[0]["functions"][0]["name"], "a")
+        self.assertNotIn("functions", out[1])
+        with self.assertRaisesRegex(ValueError, "accepted C lies"):
+            gen_progress_report.assembly_units(units, {"boot/c"})
+        with self.assertRaisesRegex(ValueError, "without a report unit"):
+            gen_progress_report.assembly_units(units, {"boot/b"})
 
     def test_level_unit_names_use_symbols_and_original_files(self) -> None:
         def row(name: str, symbol: str = "", file: str = "", kind: str = "function",
