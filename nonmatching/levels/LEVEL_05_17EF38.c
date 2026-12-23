@@ -21,7 +21,9 @@
  * +0x60. No matching credit.
  * Remaining difference: float registers: retail gives the three values of the translation
  * row $f12 to $f14, after all values of the block, so they live beyond one block there;
- * here they get $f1 to $f3.
+ * here they get $f1 to $f3. In retail the address of D_002884F8 also comes first in that
+ * block. About 900 forms of the matrix part, with the row in scalars or shared with the
+ * arguments of the sparks, do not change this.
  * Reopen with a form in which the translation row is read or written in a second block.
  */
 /* LEVEL_05:0x17EF38 -- per-frame effect of a beam emitter: turns the spin angle, scrolls the beam texture, throws sparks and fades the beam when the player faces it, and queues the beam model in every active channel. */

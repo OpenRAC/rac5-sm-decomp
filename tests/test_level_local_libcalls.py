@@ -16,7 +16,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from level_body_link import BodyLinkError, resolve_symbols  # noqa: E402
-from level_c_gate import (LOCAL_LIBCALL_FORMAT, LOCAL_LIBCALL_HEADER,
+from level_c_gate import (LOCAL_LIBCALL_FORMAT, LOCAL_LIBCALL_HEADER, identical_code_modules,
                           module_relocation_sites, qualify_local_libcall, read_local_libcalls,
                           qualify_named_libcalls, resolved_body_mapping)  # noqa: E402
 from rel import HEADER, RELOCATION  # noqa: E402
@@ -227,6 +227,31 @@ class QualifiedLibcallTests(unittest.TestCase):
                 self.read_table(bad)
             with self.assertRaisesRegex(ValueError, "unqualified"):
                 self.read_table([rows[0], rows[0]])
+
+    def test_an_identical_module_shares_the_named_controls(self) -> None:
+        code = [dict(module=name, start="0x80", end_exclusive="0x900", sha256=digest)
+                for name, digest in (("LEVEL_15.REL", "a"), ("LEVEL_16.REL", "b"), ("LEVEL_21.REL", "a"))]
+        self.assertEqual(identical_code_modules(code), {
+            "LEVEL_15.REL": "LEVEL_15.REL", "LEVEL_16.REL": "LEVEL_16.REL",
+            "LEVEL_21.REL": "LEVEL_15.REL"})
+        moved = [code[0], dict(code[2], end_exclusive="0x904")]
+        self.assertEqual(identical_code_modules(moved)["LEVEL_21.REL"], "LEVEL_21.REL")
+        row = dict(self.table_row(), symbol="fptodp", target="0x180", helper_size="64",
+                   reloc_offsets="0x0")
+        module = self.row["module"]
+        for owner, catalogue, accepted in (
+                ("LEVEL_15.REL", [dict(code[0]), dict(code[2], module=module)], True),
+                ("LEVEL_16.REL", [dict(code[1]), dict(code[2], module=module)], False)):
+            twins = [dict(module=owner, symbol="fptodp", offset="0x180", size="64")]
+            with (self.subTest(owner=owner),
+                  patch("level_c_gate.inputs_note", return_value="boot twin inputs"),
+                  patch("level_c_gate.read_table", return_value=("boot twin inputs", twins)),
+                  patch("level_c_gate.records", return_value=catalogue)):
+                if accepted:
+                    self.assertIn((module, self.row["source"]), self.read_table([row]))
+                else:
+                    with self.assertRaisesRegex(ValueError, "unique named control"):
+                        self.read_table([row])
 
     def test_named_helper_keeps_the_actual_packed_call(self) -> None:
         target, size, call = 0x180, 64, 0x500

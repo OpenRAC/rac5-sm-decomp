@@ -116,7 +116,7 @@ extern int func_027298(void);
 extern void func_0133E8(Segment *seg, Obj *o, int mode, int val);
 extern void func_0919C8(Entry *e, Segment *seg, Vec3 *a, Vec3 *b, unsigned int flags);
 extern int func_02E790(unsigned char *object, void *owner);
-extern void func_18B488(void);
+extern void func_18B488(char *member);
 extern void func_18B980(void *object);
 
 static __inline__ void Copy(Vec3 *d, Vec3 *s)

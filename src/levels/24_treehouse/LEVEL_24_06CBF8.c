@@ -28,7 +28,7 @@ struct Link {
     void *src;
 };
 struct Fx {
-    void (*fn)(void);
+    void (*fn)(void *particle);
     char pad4[4];
     int f8;
     struct Vec3 pos;
@@ -58,7 +58,7 @@ struct Ent {
 extern struct Ent D_00263C80[];
 extern struct Fx *func_08C9C8(int a, int b, int c, int d, int e);
 extern void func_06CE68(struct Vec3 *a, struct Vec3 *b, void *c, struct Def *d);
-extern void func_06D460(void);
+extern void func_06D460(void *particle);
 extern int rand(void);
 
 struct Fx *func_06CBF8(void *owner, struct Def *def, struct Src *src)

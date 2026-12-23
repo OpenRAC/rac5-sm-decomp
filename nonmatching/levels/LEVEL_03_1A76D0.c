@@ -20,13 +20,16 @@
 /* USA LEVEL_03.REL:0x1A76D0, 2940 bytes, 5 placements; measured 23 December 2026.
  * Profile prodg2953, assembler r5900-loop6, options -fopt-stack -g
  * -mno-check-zero-division.
- * Compiled 2940 bytes; 23 differing words by position, 25 after alignment; first difference
- * +0x148. No matching credit.
- * Remaining difference: the registers of the block limits, the order of three loads after
- * the call and the register of the converted depth. Size, control flow, stack slots, matrix
- * registers and the six vertices agree.
- * Reopen with new evidence for the set-up of the block limits; the depth part reacts to
- * checks before the division, of which retail shows no instruction.
+ * Compiled 2940 bytes; 11 differing words by position, 14 after alignment; first difference
+ * +0x1C4. No matching credit.
+ * Remaining difference: three places after the call: the size is loaded third in retail and
+ * first here (3 words), the transformed x is in $f6 in retail and in $f0 here (2), and the
+ * converted depth is in $f7 in retail and in $f4 here (6). They have one cause: this source
+ * uses x again for the screen position, so it is allocated over several blocks. With a
+ * screen position of its own the depth is right, but x then gets $f0. Size, control flow,
+ * stack slots, the matrix registers and the six vertices agree. The registers of the 16
+ * matrix values follow from the number of instructions in the loops.
+ * Reopen with a form that keeps x in one block with three more instructions in its life.
  */
 /* LEVEL_03:0x1A76D0 -- writes a turned square sprite for every element of a list that is on the screen, as a strip of six vertices. */
 typedef struct {
@@ -38,7 +41,7 @@ typedef struct {
     float v;
     float q;
     int pad0C;
-    float color[4];
+    float r, g, b, a;
     float x;
     float y;
     float z;
@@ -72,76 +75,59 @@ typedef struct {
     Vec3 center;
     float width;
     float height;
-    float scaleX;
-    float scaleY;
+    float scale_x;
+    float scale_y;
 } View;
 
 typedef struct {
     View *view;
-    unsigned short width;
-    unsigned short height;
+    unsigned short u;
+    unsigned short v;
 } Setup;
 
-extern float fabsf(float x);
 extern unsigned int func_11F1C0(unsigned int color0, unsigned int color1, float blend);
 
-#define SET_UV(vertex, uv)                                      \
-    (vertex)->u = ((uv) & 0xFFFF);                              \
-    (vertex)->v = (((uv) >> 16) & 0xFFFF);                      \
-    (vertex)->q = 1.0f
+static __inline__ unsigned int PackUv(unsigned short u, unsigned short v)
+{
+    return u | (v << 16);
+}
 
-#define SET_COLOR(vertex, rgba)                                 \
-    (vertex)->color[0] = ((rgba) & 0xFF) * 0.5f;                \
-    (vertex)->color[1] = (((rgba) & 0xFF00) >> 8) * 0.5f;       \
-    (vertex)->color[2] = (((rgba) & 0xFF0000) >> 16) * 0.5f;    \
-    (vertex)->color[3] = (((rgba) & 0xFF000000) >> 24) * 0.5f
+static __inline__ float Abs(float x)
+{
+    return __builtin_fabsf(x);
+}
 
-#define SET_CLEAR(vertex)                                       \
-    (vertex)->color[0] = 0.0f;                                  \
-    (vertex)->color[1] = 0.0f;                                  \
-    (vertex)->color[2] = 0.0f;                                  \
-    (vertex)->color[3] = 0.0f
-
-#define SET_POSITION(vertex, px, py, pz)                        \
-    (vertex)->x = (px);                                         \
-    (vertex)->y = (py);                                         \
-    (vertex)->z = (pz);                                         \
-    (vertex)->w = 1.0f
-
-#define WRITE_CORNER(vertex, uv, rgba, px, py, pz)              \
-    do {                                                        \
-        Vertex *corner = (vertex);                              \
-                                                                \
-        SET_UV(corner, uv);                                     \
-        SET_COLOR(corner, rgba);                                \
-        SET_POSITION(corner, px, py, pz);                       \
-    } while (0)
-
-#define WRITE_CLEAR_CORNER(vertex, uv, px, py, pz)              \
-    do {                                                        \
-        Vertex *corner = (vertex);                              \
-                                                                \
-        SET_UV(corner, uv);                                     \
-        SET_CLEAR(corner);                                      \
-        SET_POSITION(corner, px, py, pz);                       \
+#define SET_VERTEX(vertex, uv, color, px, py, pz)      \
+    do {                                               \
+        Vertex *out = (vertex);                        \
+        out->u = (uv) & 0xFFFF;                        \
+        out->v = ((uv) >> 16) & 0xFFFF;                \
+        out->q = 1.0f;                                 \
+        out->r = ((color) & 0xFF) * 0.5f;              \
+        out->g = (((color) & 0xFF00) >> 8) * 0.5f;     \
+        out->b = (((color) & 0xFF0000) >> 16) * 0.5f;  \
+        out->a = (((color) & 0xFF000000) >> 24) * 0.5f; \
+        out->x = (px);                                 \
+        out->y = (py);                                 \
+        out->z = (pz);                                 \
+        out->w = 1.0f;                                 \
     } while (0)
 
 int func_1A76D0(Vertex *out, int capacity, Block *list, Setup *setup)
 {
+    View *view = setup->view;
     Vertex *vertex = out;
     Vertex *limit = out + capacity;
-    View *view = setup->view;
-    unsigned int uv0 = setup->height << 16;
-    unsigned int uv3 = setup->width;
-    unsigned int uv2 = uv3 | uv0;
-    unsigned int uv1 = 0;
-    float centerX = view->center.x;
-    float centerY = view->center.y;
-    float centerZ = view->center.z;
+    unsigned int uv0 = PackUv(0, setup->v);
+    unsigned int uv2 = PackUv(setup->u, setup->v);
+    unsigned int uv3 = PackUv(setup->u, 0);
+    float center_x = view->center.x;
+    float center_y = view->center.y;
+    float center_z = view->center.z;
     float width = view->width;
     float height = view->height;
-    float scaleX = view->scaleX;
-    float scaleY = view->scaleY;
+    float scale_x = view->scale_x;
+    float scale_y = view->scale_y;
     float m00 = view->matrix[0];
     float m01 = view->matrix[1];
     float m02 = view->matrix[2];
@@ -162,9 +148,10 @@ int func_1A76D0(Vertex *out, int capacity, Block *list, Setup *setup)
 
     for (block = list->next; block != list; block = block->next) {
         int room = limit - vertex;
+        unsigned int uv1 = 0;
         Sprite *first;
-        Sprite *sprite;
         Sprite *end;
+        Sprite *sprite;
 
         if (room < block->count * 6) {
             block->count = room / 6;
@@ -172,17 +159,16 @@ int func_1A76D0(Vertex *out, int capacity, Block *list, Setup *setup)
                 continue;
         }
         first = block->sprites + block->first;
+        end = first + block->count;
         sprite = first;
-        end = sprite + block->count;
         do {
             unsigned int color = func_11F1C0(sprite->color0, sprite->color1, sprite->blend);
-            float x = sprite->position.x;
             float cosine = sprite->cosine;
-            float size = sprite->size;
-            float y = sprite->position.y;
             float sine = sprite->sine;
+            float radius = sprite->size;
+            float x = sprite->position.x;
+            float y = sprite->position.y;
             float z = sprite->position.z;
-            float clipX, clipY;
             int x0, y0, x1, y1, x2, y2, x3, y3, depth;
 
             do {
@@ -191,57 +177,57 @@ int func_1A76D0(Vertex *out, int capacity, Block *list, Setup *setup)
                 float pz = x * m02 + y * m12 + z * m22 + m32;
                 float w = x * m03 + y * m13 + z * m23 + m33;
                 float inverse;
-                float screenSize;
-                float sizeX, sizeY;
-                float screenY;
-                float middleX, middleY;
-                float alongX, alongY;
-                float acrossX, acrossY;
+                float size_x, size_y;
+                float right_x, right_y;
+                float up_x, up_y;
+                float edge_x, edge_y;
+                float size;
+                float sy, sz;
+                float cx, cy;
 
-                if (w < size) {
+                if (w < radius)
+                {
                     sprite++;
                     goto test;
                 }
                 inverse = 1.0f / w;
-                screenSize = size * inverse;
                 x = px * inverse;
-                screenY = py * inverse;
-                sizeX = scaleX * screenSize;
-                sizeY = scaleY * screenSize;
-                middleX = centerX + x;
-                middleY = centerY + screenY;
-                alongX = cosine * sizeX;
-                alongY = sine * sizeY;
-                acrossX = sine * sizeX;
-                acrossY = cosine * sizeY;
-                clipX = fabsf(x) - fabsf(alongX) - fabsf(acrossX);
-                clipY = fabsf(screenY) - fabsf(alongY) - fabsf(acrossY);
-                x0 = middleX - alongX - acrossX;
-                y0 = middleY - alongY + acrossY;
-                x1 = middleX - alongX + acrossX;
-                y1 = middleY - alongY - acrossY;
-                x2 = middleX + alongX - acrossX;
-                y2 = middleY + alongY + acrossY;
-                x3 = middleX + alongX + acrossX;
-                y3 = middleY + alongY - acrossY;
-                depth = centerZ + pz * inverse;
-                if (width < clipX)
+                sy = py * inverse;
+                sz = pz * inverse;
+                size = radius * inverse;
+                size_x = scale_x * size;
+                size_y = scale_y * size;
+                right_x = cosine * size_x;
+                up_x = sine * size_x;
+                right_y = sine * size_y;
+                up_y = cosine * size_y;
+                cx = center_x + x;
+                cy = center_y + sy;
+                edge_x = Abs(x) - Abs(right_x) - Abs(up_x);
+                edge_y = Abs(sy) - Abs(right_y) - Abs(up_y);
+                x0 = cx - right_x - up_x;
+                y0 = cy - right_y + up_y;
+                x1 = cx - right_x + up_x;
+                y1 = cy - right_y - up_y;
+                x2 = cx + right_x - up_x;
+                y2 = cy + right_y + up_y;
+                x3 = cx + right_x + up_x;
+                y3 = cy + right_y - up_y;
+                depth = center_z + sz;
+                if (width < edge_x || height < edge_y)
                     goto next;
-                if (height < clipY) {
-                    sprite++;
-                    goto test;
-                }
             } while (0);
-
             do {
-                WRITE_CLEAR_CORNER(vertex, uv0, x0, y0, depth);
-                WRITE_CORNER(vertex + 1, uv0, color, x0, y0, depth);
-                WRITE_CORNER(vertex + 2, uv1, color, x1, y1, depth);
-                WRITE_CORNER(vertex + 3, uv2, color, x2, y2, depth);
-                WRITE_CORNER(vertex + 4, uv3, color, x3, y3, depth);
-                WRITE_CLEAR_CORNER(vertex + 5, uv3, x3, y3, depth);
-                vertex += 6;
+                Vertex *v = vertex;
+
+                SET_VERTEX(v + 0, uv0, 0u, x0, y0, depth);
+                SET_VERTEX(v + 1, uv0, color, x0, y0, depth);
+                SET_VERTEX(v + 2, uv1, color, x1, y1, depth);
+                SET_VERTEX(v + 3, uv2, color, x2, y2, depth);
+                SET_VERTEX(v + 4, uv3, color, x3, y3, depth);
+                SET_VERTEX(v + 5, uv3, 0u, x3, y3, depth);
             } while (0);
+            vertex += 6;
         next:
             sprite++;
         test:

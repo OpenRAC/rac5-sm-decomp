@@ -43,7 +43,7 @@ extern s32 EIntr(void);
 extern void sceSifInitCmd(void);
 extern u32 sceSifGetReg(u32 reg);
 extern u32 sceSifSetReg(u32 reg, u32 val);
-extern u32 sceSifAddCmdHandler(u32 cid, void *handler, void *data);
+extern void sceSifAddCmdHandler(u32 cid, void *handler, void *data);
 extern u32 sceSifSendCmd(u32 cid, void *packet, s32 size, void *src, void *dst, s32 dsize);
 extern u32 sceSifGetSreg(u32 reg);
 

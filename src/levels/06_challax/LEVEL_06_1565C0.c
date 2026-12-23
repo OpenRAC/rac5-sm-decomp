@@ -87,8 +87,8 @@ typedef struct Camera {
 extern const Vec4 D_00206D08;
 
 extern float sqrtf(float x);
-extern void func_001088(int slot, void (*update)(void), Camera *camera);
-extern void func_001370(void);
+extern void func_001088(int slot, void *(*update)(float *scale, float *angle, int system, void *data), Camera *camera);
+extern void *func_001370(float *scale, float *angle, int system, void *data);
 extern Matrix *func_003450(void);
 extern void *func_018B60(void);
 extern int func_07D818(const TriggerVolume *volume, const float *point);

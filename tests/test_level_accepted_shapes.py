@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from level_accepted_shapes import (OUTPUT, PADDING, UNBOUNDED, accepted_counts,  # noqa: E402
-                                   check_summary, covering_source, map_totals,
+                                   check_summary, covering_source, map_totals, outside_units,
                                    residual_pieces, shape_unit_rows, whole_units)
 
 
@@ -27,7 +27,7 @@ class LevelAcceptedShapesTests(unittest.TestCase):
     def test_committed_summary_matches_tables_and_stays_within_denominator(self) -> None:
         summary = json.loads(OUTPUT.read_text(encoding="utf-8"))
         check_summary(summary)
-        self.assertLessEqual(summary["accepted_masked_max_per_module_units"],
+        self.assertLessEqual(summary["accepted_unit_masked_max_per_module_units"],
                              summary["candidate_masked_max_per_module_units"])
         stale = copy.deepcopy(summary)
         stale["bodies_table_sha256"] = "0" * 64
@@ -36,8 +36,37 @@ class LevelAcceptedShapesTests(unittest.TestCase):
         inflated = copy.deepcopy(summary)
         inflated["accepted_masked_max_per_module_units"] = (
             summary["candidate_masked_max_per_module_units"] + 1)
+        inflated["accepted_unit_masked_max_per_module_units"] = (
+            summary["candidate_masked_max_per_module_units"] + 1)
         with self.assertRaisesRegex(ValueError, "stale or exceeds"):
             check_summary(inflated)
+        for change in (summary["accepted_placements_by_module"]["LEVEL_01.REL"] + 1, -1, None):
+            wrong = copy.deepcopy(summary)
+            beyond = wrong["accepted_placements_outside_units_by_module"]
+            if change is None:
+                del beyond["LEVEL_01.REL"]
+            else:
+                beyond["LEVEL_01.REL"] = change
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "stale or exceeds"):
+                check_summary(wrong)
+        # Placements inside the units may not outnumber them, whatever lies outside.
+        crowded = copy.deepcopy(summary)
+        crowded["candidate_units_by_module"]["LEVEL_01.REL"] = (
+            summary["accepted_placements_by_module"]["LEVEL_01.REL"]
+            - summary["accepted_placements_outside_units_by_module"]["LEVEL_01.REL"] - 1)
+        crowded["candidate_units_by_module"]["LEVEL_02.REL"] += (
+            summary["candidate_units_by_module"]["LEVEL_01.REL"]
+            - crowded["candidate_units_by_module"]["LEVEL_01.REL"])
+        with self.assertRaisesRegex(ValueError, "stale or exceeds"):
+            check_summary(crowded)
+
+    def test_accepted_code_beside_the_units_is_counted_apart(self) -> None:
+        units = [(0x00, 0x20), (0x40, 0x60), (0x60, 0x80)]
+        accepted = [(0x00, 0x20, "src/a.c"), (0x20, 0x30, "src/b.c"), (0x40, 0x80, "src/c.c"),
+                    (0x88, 0x90, "src/d.c")]
+        self.assertEqual(outside_units(accepted, units), {0x20, 0x88})
+        self.assertEqual(outside_units(accepted, []), {0x00, 0x20, 0x40, 0x88})
+        self.assertEqual(outside_units([], units), set())
 
     def test_code_outside_units_splits_into_pieces_padding_and_unbounded(self) -> None:
         data = bytearray(b"\x27" * 0xA0)   # addiu words, no branch

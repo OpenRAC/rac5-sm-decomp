@@ -15,9 +15,9 @@
 
 /* LEVEL_07.REL:0x0FF650 */
 extern int func_0FEF70(void *vertices, int capacity, void *list, void *context);
-extern void func_0FEE90(void);
+extern void func_0FEE90(void *group);
 extern void func_0987D0(void *context, void *arg, int (*callback)(void *vertices, int capacity, void *list, void *context), int size,
-                        int flags, int limit, void (*finish)(void));
+                        int flags, int limit, void (*finish)(void *group));
 extern int func_0989A8(void *context);
 
 int func_0FF650(void *arg)

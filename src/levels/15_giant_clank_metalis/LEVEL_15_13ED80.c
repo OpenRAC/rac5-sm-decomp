@@ -1,3 +1,20 @@
+/* RAC5 role
+ * Symbol: __do_global_dtors
+ * Name: __do_global_dtors
+ * Kind: recovered
+ * Subsystem: C++ runtime / Start-up
+ * Confidence: high
+ * Behavior: Calls the destructors of the global objects of the module one
+ *   after the other. The static pointer D_0015E340 walks the null-terminated
+ *   list and is moved on before each call, so a destructor that ends the
+ *   program does not run twice.
+ * Evidence: The code is __do_global_dtors of the public libgcc2.c, and the
+ *   boot holds the same function with its symbol. No call or address of it was
+ *   found in this module.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x13ED80, LEVEL_21.REL + 0x13ED80; 21
+ *   complete USA placements share this behavior
+ */
+
 /* USA LEVEL_15.REL copy of the accepted boot source src/boot/__do_global_dtors.c (boot 0x01E95CB0),
    placed at 0x13ED80..+84. Calls and data use this module's local addresses;
    the comments below describe the boot original. */

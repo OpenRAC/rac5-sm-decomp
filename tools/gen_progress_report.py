@@ -150,13 +150,16 @@ def unit(name: str, total: int, matched: int, functions: int, matched_functions:
     return item
 
 
-def boot_interval_units(label: str, start: int, end: int,
-                        bodies: list[tuple[int, str, dict]]) -> list[dict[str, object]]:
-    """Partition one labeled interval around independently accepted bodies."""
-    if not bodies:
-        return [unit(f"boot/{label}", end - start, 0, 1, 0, ["boot"])]
+def boot_interval_spans(label: str, start: int, end: int,
+                        bodies: list[tuple[int, str, dict]]) -> list[tuple[str, int, int, int, dict | None]]:
+    """Partition one labeled interval around independently accepted bodies.
 
-    units = []
+    Each span is (unit name, address, code bytes, candidate functions, accepted match or None).
+    """
+    if not bodies:
+        return [(f"boot/{label}", start, end - start, 1, None)]
+
+    spans: list[tuple[str, int, int, int, dict | None]] = []
     gap_name, gap_functions = f"boot/{label}", 1
     for address, owner, match in bodies:
         size = int(match["body_bytes"])
@@ -164,15 +167,52 @@ def boot_interval_units(label: str, start: int, end: int,
         if not start <= address < address + size <= next_address <= end:
             raise ValueError(f"accepted boot C overlaps or exceeds its code interval: {owner}")
         if address > start:
-            units.append(unit(gap_name, address - start, 0, gap_functions, 0, ["boot"]))
+            spans.append((gap_name, start, address - start, gap_functions, None))
         symbol = match["symbol"]
-        units.append(unit(f"boot/{symbol}", size, size, 1, 1, ["boot"], match["source_path"],
-                          {"name": symbol, "size": str(size), "fuzzy_match_percent": 100.0}))
+        spans.append((f"boot/{symbol}", address, size, 1, match))
         start = next_address
         gap_name, gap_functions = f"boot/{symbol}{BOOT_TAIL}", 0
     if start < end:
-        units.append(unit(gap_name, end - start, 0, gap_functions, 0, ["boot"]))
-    return units
+        spans.append((gap_name, start, end - start, gap_functions, None))
+    return spans
+
+
+def boot_span_unit(span: tuple[str, int, int, int, dict | None]) -> dict[str, object]:
+    name, _address, size, functions, match = span
+    if match is None:
+        return unit(name, size, 0, functions, 0, ["boot"])
+    return unit(name, size, size, functions, functions, ["boot"], match["source_path"],
+                {"name": match["symbol"], "size": str(size), "fuzzy_match_percent": 100.0})
+
+
+def boot_interval_units(label: str, start: int, end: int,
+                        bodies: list[tuple[int, str, dict]]) -> list[dict[str, object]]:
+    return [boot_span_unit(span) for span in boot_interval_spans(label, start, end, bodies)]
+
+
+def boot_spans() -> list[tuple[str, int, int, int, dict | None]]:
+    """Every unit of the USA boot code intervals with its address."""
+    matches = {
+        match["owner"]: {**match, "source_path": source_path(match["owner"]).relative_to(ROOT).as_posix()}
+        for match in boot_trial_gate.accepted_matches()
+    }
+    owners = {owner.start: owner for owner in accepted_replacements()}
+    starts = sorted(owners)
+    padding = boot_zero_padding()
+    interior = interior_alignment(padding)
+    spans, first = [], 0
+    for row in read_tsv(BOOT_INTERVALS):
+        start = int(row["start"], 16)
+        end = start + int(row["max_bytes"]) - padding.get(start, 0)
+        stop = bisect_left(starts, end, first)
+        bodies = [(address, owners[address].name, {**matches[owners[address].name],
+                                                   "interior_alignment": interior.get(address, 0)})
+                  for address in starts[first:stop]]
+        spans.extend(boot_interval_spans(row["symbols"].split("|")[-1].strip(), start, end, bodies))
+        first = stop
+    if first != len(owners) or first != len(matches):
+        raise ValueError("accepted boot C does not fill the catalogued boot intervals")
+    return spans
 
 
 def boot_units(v: versions.Version) -> list[dict[str, object]]:
@@ -181,32 +221,15 @@ def boot_units(v: versions.Version) -> list[dict[str, object]]:
         # The private boot gate and all accepted sources target SCUS; the PAL
         # catalogue has no matching gate yet, so it cannot inherit them.
         return [unit("boot/executable", total, 0, 0, 0, ["boot"])]
-    matches = {
-        match["owner"]: {**match, "source_path": source_path(match["owner"]).relative_to(ROOT).as_posix()}
-        for match in boot_trial_gate.accepted_matches()
-    }
-    owners = {owner.start: owner for owner in accepted_replacements()}
-    starts = sorted(owners)
     # Zero alignment words are not code: they leave the boot total and each
     # interval (config/boot/zero_padding.tsv).
     padding = boot_zero_padding()
-    interior = interior_alignment(padding)
-    total -= sum(padding.values()) + sum(interior.values())
-    units, used, first = [], 0, 0
-    for row in read_tsv(BOOT_INTERVALS):
-        start = int(row["start"], 16)
-        size = int(row["max_bytes"]) - padding.get(start, 0)
-        end = start + size
-        stop = bisect_left(starts, end, first)
-        bodies = [(address, owners[address].name, {**matches[owners[address].name],
-                                                   "interior_alignment": interior.get(address, 0)})
-                  for address in starts[first:stop]]
-        label = row["symbols"].split("|")[-1].strip()
-        units.extend(boot_interval_units(label, start, end, bodies))
-        first = stop
-        used += size - sum(match["interior_alignment"] for _address, _owner, match in bodies)
-    if first != len(owners) or first != len(matches) or used > total:
+    total -= sum(padding.values()) + sum(interior_alignment(padding).values())
+    spans = boot_spans()
+    used = sum(size for _name, _address, size, _functions, _match in spans)
+    if used > total:
         raise ValueError("accepted boot C does not fill the catalogued boot intervals")
+    units = [boot_span_unit(span) for span in spans]
     if total > used:
         units.append(unit(f"boot/{BOOT_REMAINDER}", total - used, 0, 0, 0, ["boot"]))
     return units

@@ -24,9 +24,11 @@
  * Compiled 1092 bytes; 7 differing words by position, 7 after alignment; first difference
  * +0x108. No matching credit.
  * Remaining difference: the high halves of the addresses of D_001A4444 and D_001BE080 are
- * exchanged between $fp and $t1. Their live ranges are 212 and 214 instructions long here
- * and the other way round in retail.
- * Reopen with a form that mentions D_001A4444 at least two hoisted addresses earlier.
+ * exchanged between $fp and $t1. A test of the bit (D_001A4444 >> i) & 1 in the search over
+ * the two players, whose chosen value is replaced before it is read, makes the body exact,
+ * but retail holds no instruction of it.
+ * Reopen with evidence of the original statement in the retail code, or when the rule of
+ * blocker 19 changes.
  */
 /* LEVEL_16:0x168D58 -- when a player is close enough, builds a highlight copy of a grid and draws the object's marker. */
 typedef struct {

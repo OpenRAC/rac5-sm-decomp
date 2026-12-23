@@ -292,6 +292,17 @@ def read_bodies(path: Path, sources_path: Path, known: dict[str, str],
     return rows
 
 
+def identical_code_modules(code: list[dict[str, str]]) -> dict[str, str]:
+    """Module -> the first module of the code catalogue with the same code bytes.
+
+    The function name catalogue leaves the later copies out (LEVEL_21.REL repeats
+    LEVEL_15.REL), so a named control of the first one holds for them too.
+    """
+    first: dict[tuple[str, str, str], str] = {}
+    return {row["module"]: first.setdefault((row["start"], row["end_exclusive"], row["sha256"]),
+                                            row["module"]) for row in code}
+
+
 def read_local_libcalls(path: Path, body_rows: list[dict],
                         object_alternates: dict[str, tuple[str, ...]] | None = None) -> dict:
     """Load reviewed module-local compiler targets; an empty table is valid."""
@@ -353,7 +364,8 @@ def read_local_libcalls(path: Path, body_rows: list[dict],
                     if twin["symbol"] in SOFT_DOUBLE_HELPERS:
                         twins[twin["module"], twin["symbol"]].append(
                             (int(twin["offset"], 16), int(twin["size"])))
-            if twins[module, symbol] != [(target, helper_size)]:
+                controls = identical_code_modules(records(CODE_CATALOGUE))
+            if twins[controls.get(module, module), symbol] != [(target, helper_size)]:
                 raise ValueError(f"{path.name}:{number}: local runtime helper lacks a unique named control")
             entry["accepted_hashes"] = (row["object_sha256"], *object_alternates.get(source, ()))
             named_helpers[key][symbol] = entry

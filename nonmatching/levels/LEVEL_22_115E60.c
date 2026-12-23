@@ -24,9 +24,12 @@
  * Compiled 572 bytes; 29 differing words by position, 27 after alignment; first difference
  * +0x24. No matching credit.
  * Remaining difference: order and registers of the two conversions from degrees. In retail
- * a block ends right after the two stores of the settings, without an instruction for its
- * end; here the first angle stays tied to $f12.
- * Reopen with a statement that ends the block after the two stores.
+ * a block ends right after the two stores of the settings. A test of the third setting
+ * against 1.0 there, as in the accepted ring drawing LEVEL_22:0x116590, that chooses a size
+ * which is replaced before it is read makes the body exact, but retail holds no instruction
+ * of it.
+ * Reopen with evidence of the original statement in the retail code, or when the rule of
+ * blocker 19 changes.
  */
 /* LEVEL_22:0x115E60 -- update callback of the AirRaceRings class: converts the ring settings to radians per frame and builds the ring transform on the first call, then runs the ring state each frame and starts or stops its sound. */
 typedef struct {

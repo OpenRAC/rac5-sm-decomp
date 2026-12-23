@@ -17,7 +17,7 @@
  */
 
 /* LEVEL_23.REL:0x070948 */
-extern void func_06E7C8(void);
+extern void func_06E7C8(void *object);
 extern void func_070240(void *object);
 extern void func_06EEF8(void);
 extern void func_06E0A0(void *object, int value);

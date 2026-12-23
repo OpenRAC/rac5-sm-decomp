@@ -1,4 +1,25 @@
-/* LEVEL_03:0x1C7F40 -- placement copy of LEVEL_01_1B2E50.c: installs the object's callback, seeds the shared slot from a global when it is unset, clears the record's first field and queues the effect with fixed parameters; returns 1. */
+/* RAC5 role
+ * Symbol: func_1C7F40
+ * Name: Sproutomatic_Activate
+ * Kind: descriptive
+ * Subsystem: Weapons / Sproutomatic
+ * Confidence: medium
+ * Behavior: Activates the Sproutomatic. It creates up to eight parts of the
+ *   ribbon D_003B3490, installs func_1C81B8 as the frame callback of the
+ *   object, gives the slot in D_00221D80 its value from D_002B2CAC when it is
+ *   still -1, and clears the word at 0x0C of the state record. It then stores
+ *   two vectors, a flag and the numbers 1.2, 0.3 and 10 in the block at
+ *   D_0020CC64 and returns 1.
+ * Evidence: The class table names this function Sproutomatic::activate.
+ *   func_06A560 creates the parts, and func_1C81B8 moves and draws the same
+ *   ribbon in each frame. func_069740 copies the vectors D_00242B68 and
+ *   D_00230D58 and the numbers; other weapons call it too. What the block and
+ *   the slot stand for is not established.
+ * Scope: SCUS_976.15, LEVEL_03.REL + 0x1C7F40; 13 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_03.REL:0x1C7F40 */
 typedef struct {
     char pad00[0xDC];
     void *callback;
@@ -28,7 +49,7 @@ extern void *D_0020CC64[1];
 extern char D_00242B68[];
 extern char D_00230D58[];
 extern void func_06A560(char *a);
-extern void func_1C81B8(void);
+extern void func_1C81B8(void *object);
 extern void func_069740(void *blk, char *first, char *second, int mode, float fx, float fy, float fz);
 
 int func_1C7F40(Obj *o)

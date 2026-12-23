@@ -97,7 +97,7 @@ extern int D_001F0894;
 extern float D_001F24C4;
 extern Entry D_00216E78[];
 extern int func_17FBC8(void *object, void *other, int event);
-extern void func_17FE60(void);
+extern void *func_17FE60(void);
 extern void func_18DA50(void *a, void *b, void *key, void *d);
 extern int func_07E810(Vec4 *a, Vec4 *b, Obj *o);
 extern void func_091CC8(Entry *e, Sub *s, Vec4 *a, Vec4 *b, unsigned int fl);

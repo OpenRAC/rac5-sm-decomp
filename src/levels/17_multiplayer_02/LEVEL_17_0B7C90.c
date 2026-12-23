@@ -1,13 +1,34 @@
-extern void (*D_001A2350)(void);
-extern void (*D_001A234C)(void);
-extern void func_0B7C68(void);
+/* RAC5 role
+ * Symbol: func_0B7C90
+ * Name: SetConfirmCallbacks
+ * Kind: descriptive
+ * Subsystem: Frontend / State
+ * Confidence: medium
+ * Behavior: Stores a condition and an action for a later step of the menu.
+ *   Without a condition it installs func_0B7C68, which always returns 1, and
+ *   without an action func_0B7C70, which requests frontend state 4.
+ * Evidence: LEVEL_01:0x0C9340 calls the function in D_001A234C and, when its
+ *   result is not 0, the one in D_001A2350. LEVEL_01:0x0C93B0 restores both
+ *   defaults by passing two zeros, and LEVEL_01:0x0C9680 passes a pair of its
+ *   own. The original name is not known.
+ * Scope: SCUS_976.15, LEVEL_17.REL + 0x0B7C90; 20 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_17.REL:0x0B7C90 */
+typedef int (*Condition)(void);
+typedef void (*Action)(void);
+
+extern Action D_001A2350;
+extern Condition D_001A234C;
+extern int func_0B7C68(void);
 extern void func_0B7C70(void);
-void func_0B7C90(void (*first)(void), void (*second)(void))
+void func_0B7C90(Condition condition, Action action)
 {
-    D_001A234C = first;
-    D_001A2350 = second;
-    if (first == 0)
+    D_001A234C = condition;
+    D_001A2350 = action;
+    if (condition == 0)
         D_001A234C = func_0B7C68;
-    if (second == 0)
+    if (action == 0)
         D_001A2350 = func_0B7C70;
 }

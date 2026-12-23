@@ -20,7 +20,7 @@ extern int D_01EFC748;
 extern int DIntr(void);
 extern int EIntr(void);
 extern void func_01EC27A8(void *packet, void *arg);
-extern unsigned int sceSifAddCmdHandler(unsigned int id, void *handler, void *data);
+extern void sceSifAddCmdHandler(unsigned int id, void *handler, void *data);
 
 int func_01EC2800(void)
 {

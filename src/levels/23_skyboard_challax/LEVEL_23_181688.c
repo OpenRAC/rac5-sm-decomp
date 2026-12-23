@@ -77,8 +77,8 @@ extern unsigned char g_bRenderPlayerShadow;
 extern char D_002025C0[];
 extern int D_001C73CC;
 
-extern void func_0010F0(int index, void (*update)(void), char *camera);
-extern void func_001370(void);
+extern void func_0010F0(int index, void *(*update)(float *scale, float *angle, int system, void *data), char *camera);
+extern void *func_001370(float *scale, float *angle, int system, void *data);
 extern void func_180E10(void *object);
 extern void func_021EF0(void *object, int value);
 extern void func_027C18(void);

@@ -25,8 +25,10 @@
  * Compiled 668 bytes; 4 differing words by position, 4 after alignment; first difference
  * +0x6C. No matching credit.
  * Remaining difference: two registers: the high half of the address of D_001F62C8 is in $v1
- * in retail and in $v0 here, and the copied third word the other way round. A value in $v0
- * would have to end right before that address.
+ * in retail and in $v0 here, and the copied third word the other way round. That address is
+ * the only value of its block, so another value in $v0 has to end right before it. A
+ * constructor that writes straight into D_001F62C8 would give that, but the compiler builds
+ * the value on the stack first, because the source is read through a pointer.
  * Reopen with a statement that leaves a value in $v0 before the vector copy.
  */
 /* LEVEL_01:0x08ECC0 -- sets up the projection and view matrices for the camera. */

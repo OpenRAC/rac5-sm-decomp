@@ -17,7 +17,7 @@
  */
 
 /* LEVEL_10.REL:0x079CA8 */
-extern void func_075148(void);
+extern void func_075148(void *object);
 extern void func_079608(void *object);
 extern void func_0758A0(void);
 extern int func_074A98(void *key);

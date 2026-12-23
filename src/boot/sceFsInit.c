@@ -66,9 +66,9 @@ extern int D_01EFEFE8;
 extern void sceSifInitRpc(unsigned int mode);
 extern int DIntr(void);
 extern int EIntr(void);
-extern unsigned int sceSifAddCmdHandler(unsigned int command,
-                                       void (*handler)(void *, void *),
-                                       void *argument);
+extern void sceSifAddCmdHandler(unsigned int command,
+                                void (*handler)(void *, void *),
+                                void *argument);
 extern void func_01ED4F40(void *packet, void *argument);
 extern void func_01ED5430(void *packet, void *argument);
 extern int sceSifBindRpc(struct FsInitClient *client, int service, int mode);

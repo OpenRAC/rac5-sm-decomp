@@ -66,11 +66,11 @@ struct Game {
 extern struct Game D_0024F950;
 extern struct Position D_003AFF70;
 extern int D_00234170;
-extern void func_171B90(void);
+extern void func_171B90(void *context);
 extern void func_1D4EA8(struct Group *door, int open);
 extern void func_03DAC0(void *value);
 extern unsigned int func_0271B8(int index, unsigned int bit);
-extern void func_026438(int movie, int a, void (*done)(void), void (*start)(void), void *context, int e, int f);
+extern void func_026438(int movie, int a, void (*done)(void), void (*start)(void *context), void *context, int e, int f);
 extern int func_171F98(struct Moby *moby);
 extern void func_0262E0(void);
 extern void func_025118(void);

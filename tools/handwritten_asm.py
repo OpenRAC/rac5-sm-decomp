@@ -14,8 +14,10 @@ Usage:
 
 The default check needs no game data: every row names a unit of
 progress/report.json with the same code bytes and no accepted C, a boot row
-starts where config/boot/code_intervals.tsv starts that unit, and a level row
-is a function shape unit of config/levels/shape_units.tsv at its module offset.
+starts where config/boot/code_intervals.tsv starts that unit, or, for a unit
+`<symbol>.unlabeled_tail`, where the code of that interval goes on behind the
+accepted C body <symbol>. A level row is a function shape unit of
+config/levels/shape_units.tsv at its module offset.
 --retail reads the pinned boot executable and level modules (baserom/, never in
 the repository) and checks that each row's class is what its bytes hold.
 """
@@ -82,6 +84,14 @@ def boot_unit_bytes(start: int, interval: int, padding: int, accepted: set[int])
     return min(inside) - start if inside else interval - padding
 
 
+def leftover_units() -> dict[str, tuple[int, int]]:
+    """Address and bytes of the code behind accepted C bodies inside the boot intervals."""
+    from gen_progress_report import BOOT_TAIL, boot_spans
+    return {name.removeprefix("boot/"): (address, size)
+            for name, address, size, _functions, match in boot_spans()
+            if match is None and name.endswith(BOOT_TAIL)}
+
+
 def summary(rows: list[dict[str, str]] | None = None) -> dict[str, object]:
     """Validate the table against the committed catalogues; return the counts.
 
@@ -100,6 +110,7 @@ def summary(rows: list[dict[str, str]] | None = None) -> dict[str, object]:
         (line for line in MODULES.read_text(encoding="utf-8").splitlines()
          if not line.startswith("#")), delimiter="	")}
     by_shape = {row["name"]: row for row in read_units()}
+    leftover = leftover_units()
     seen = set()
     counts: Counter[str] = Counter()
     boot_bytes = level_bytes = level_placements = 0
@@ -111,7 +122,11 @@ def summary(rows: list[dict[str, str]] | None = None) -> dict[str, object]:
             raise ValueError(f"{name}: listed twice")
         seen.add((scope, name))
         start, size = int(row["start"], 16), int(row["bytes"])
-        if scope == "boot":
+        if scope == "boot" and name in leftover:
+            if leftover[name] != (start, size):
+                raise ValueError(f"{name}: not the open code of {size} bytes at 0x{start:08X}")
+            boot_bytes += size
+        elif scope == "boot":
             interval = intervals.get(start)
             if (interval is None
                     or interval["symbols"].split("|")[-1].strip() != name

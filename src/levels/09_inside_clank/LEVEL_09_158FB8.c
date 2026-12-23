@@ -80,8 +80,8 @@ extern Vec3 D_00201A88;
 extern float sqrtf(float x);
 extern int func_067780(char *object);
 extern void func_067640(char *object, int flag);
-extern void func_001088(int index, void (*update)(void), void *object);
-extern void func_001370(void);
+extern void func_001088(int index, void *(*update)(float *scale, float *angle, int system, void *data), void *object);
+extern void *func_001370(float *scale, float *angle, int system, void *data);
 extern Mat4 *func_003450(void);
 extern void func_0847A0(unsigned int value);
 

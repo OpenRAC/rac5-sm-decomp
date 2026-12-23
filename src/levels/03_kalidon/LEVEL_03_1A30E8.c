@@ -44,7 +44,7 @@ typedef struct {
 } Obj;
 
 extern int func_02F6C0(char *p, Obj *o);
-extern void func_1A5BF0(void);
+extern void func_1A5BF0(void *object);
 
 int func_1A30E8(Obj *o)
 {

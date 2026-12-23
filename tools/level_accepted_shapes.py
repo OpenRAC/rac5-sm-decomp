@@ -10,7 +10,9 @@ placements of config/levels/bodies.tsv by the denominator's rule: each accepted
 placement in a retained module is rehashed against the pinned disc with the same
 relocation mask, and every (size, masked shape) is credited once per module at its
 largest accepted multiplicity. Shape units are candidate functions, not a reviewed
-function catalogue.
+function catalogue. Accepted C may also lie in the code that the units leave out; the
+summary counts those placements apart, and only the others are held against the
+number of units.
 
 The same pass writes config/levels/shape_units.tsv, the public map behind the
 progress report. It splits every retained candidate interval byte into pieces:
@@ -162,6 +164,23 @@ def covering_source(spans: dict[str, list[tuple[int, int, str]]], starts: dict[s
     if end > offset:
         raise ValueError(f"{module}:{offset:06X}: accepted C covers part of a candidate unit")
     return None
+
+
+def outside_units(accepted: list[tuple[int, int, str]],
+                  units: list[tuple[int, int]]) -> set[int]:
+    """Starts of the accepted spans that hold no whole unit.
+
+    accepted and units are sorted and disjoint. Such C lies in the code that the
+    units leave out: an entry without a return before the next one, or a function
+    behind the last return of an interval, which nothing calls directly.
+    """
+    lefts = [left for left, _right in units]
+    out = set()
+    for start, end, _source in accepted:
+        index = bisect.bisect_left(lefts, start)
+        if index == len(units) or units[index][1] > end:
+            out.add(start)
+    return out
 
 
 def uncovered(spans: list[tuple[int, int]], start: int, end: int) -> list[tuple[int, int]]:
@@ -423,6 +442,8 @@ def measure(image: Path) -> tuple[dict[str, object], str, str]:
     extras: dict[str, tuple[int, int]] = {}
     replaced = 0
     keys: list[tuple[str, int, str]] = []
+    unit_keys_covered: list[tuple[str, int, str]] = []
+    outside_by_module: dict[str, int] = {}
     with IsoDisc(image) as disc:
         verify_disc(disc, target)
         for module in sorted(retained):
@@ -433,12 +454,17 @@ def measure(image: Path) -> tuple[dict[str, object], str, str]:
             code_end = int(code[module]["end_exclusive"], 16)
             indexed, _pointers = relocations(data, code_end)
             sites = sorted(indexed)
+            covered = []
             for offset, size in sorted(by_module.get(module, [])):
                 if not start <= offset < offset + size <= code_end:
                     raise ValueError(f"{module} accepted placement escapes candidate code")
                 masked, _count = masked_body(data[offset:offset + size], offset, indexed, sites)
                 keys.append((module, size, masked))
+                covered.append((offset, keys[-1]))
             whole = whole_units(sorted(unit_spans[module]), bounds.get(module, []))
+            beyond = outside_units(spans.get(module, []), whole)
+            outside_by_module[module] = len(beyond)
+            unit_keys_covered.extend(key for offset, key in covered if offset not in beyond)
             replaced += len(set(unit_spans[module]) - set(whole))
             for left, right in whole:
                 masked = (unit_shapes.get((module, left, right))
@@ -483,6 +509,9 @@ def measure(image: Path) -> tuple[dict[str, object], str, str]:
         "candidate_masked_max_per_module_units": sum(
             max(c.values()) for c in candidate.values()),
         **counts,
+        "accepted_unit_masked_max_per_module_units":
+            accepted_counts(unit_keys_covered)["accepted_masked_max_per_module_units"],
+        "accepted_placements_outside_units_by_module": outside_by_module,
         "accepted_shapes_outside_candidate_units": len(outside),
         "accepted_shape_bytes_outside_candidate_units": sum(size for size, _hash in outside),
         "candidate_units_inside_whole_functions": replaced,
@@ -504,6 +533,7 @@ def check_summary(summary: dict[str, object]) -> None:
     retained, copies = retained_modules()
     placements = accepted_placements()
     per_module = Counter(module for module, _offset, _size in placements)
+    beyond = summary.get("accepted_placements_outside_units_by_module", {})
     if (summary.get("status") != "accepted_bodies_by_masked_shape"
             or summary.get("module_count") != 20
             or summary.get("bodies_table_sha256") != digest(BODIES)
@@ -525,12 +555,15 @@ def check_summary(summary: dict[str, object]) -> None:
             or not (shape["masked_shape_groups"] <=
                     summary["candidate_masked_max_per_module_units"] <=
                     shape["body_units"])
-            or summary["accepted_masked_max_per_module_units"] >
-            summary["candidate_masked_max_per_module_units"]
+            or not (0 < summary.get("accepted_unit_masked_max_per_module_units", 0) <=
+                    min(summary["accepted_masked_max_per_module_units"],
+                        summary["candidate_masked_max_per_module_units"]))
+            or sorted(beyond) != sorted(retained)
             or not (0 <= summary["accepted_masked_max_per_module_bytes"] <=
                     shape["masked_max_per_module_scenario_bytes"])
-            or any(summary["accepted_placements_by_module"][module] >
-                   summary["candidate_units_by_module"][module] for module in sorted(retained))
+            or any(not 0 <= summary["accepted_placements_by_module"][module] - beyond[module] <=
+                   summary["candidate_units_by_module"][module] or beyond[module] < 0
+                   for module in sorted(retained))
             or summary["accepted_shapes_outside_candidate_units"] >
             summary["accepted_masked_shape_groups"]):
         raise ValueError("accepted shape summary is stale or exceeds the denominator")

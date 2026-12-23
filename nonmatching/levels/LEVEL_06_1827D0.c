@@ -27,8 +27,11 @@
  * +0x2CC. No matching credit.
  * Remaining difference: two exchanged pairs: retail subtracts for x0 before y0 in the first
  * corner. The order x, y, z of the source gives every instruction in place but exchanges
- * $f4 and $f5, because the live ranges of the two products differ by one instruction.
- * Reopen with a form that has one instruction less between the first two products.
+ * $f4 and $f5, because one slot at the head of the block is filled by the load of the
+ * cosine while the product with D_00206D08.x waits for its load. About 400 orders of the
+ * cross product, the direction and the view reads confirm the order x, y, z.
+ * Reopen with a form that loads D_00206D08.x earlier or has one more instruction before the
+ * product of z and dx.
  */
 /* LEVEL_06:0x1827D0 -- moves growing ring particles by one frame, removes the dead ones, fades the old ones and writes a flat square turned to the direction of each particle as a six-vertex strip. */
 typedef struct {

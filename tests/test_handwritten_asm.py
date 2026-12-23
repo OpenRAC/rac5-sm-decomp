@@ -56,6 +56,15 @@ class HandwrittenAsmTests(unittest.TestCase):
         self.assertEqual(h.boot_unit_bytes(0x1000, 0x140, 8, {0x1068, 0x1100}), 0x68)
         self.assertEqual(h.boot_unit_bytes(0x1000, 0x140, 8, {0x0F00, 0x1140}), 0x138)
 
+    def test_code_behind_an_accepted_body_is_a_unit_of_its_own(self) -> None:
+        row = next(item for item in self.rows if item["name"].endswith(".unlabeled_tail"))
+        self.assertEqual(h.summary([row])["boot_bytes"], int(row["bytes"]))
+        for changed in ({"bytes": str(int(row["bytes"]) + 4)}, {"start": f"0x{int(row['start'], 16) + 8:08X}"}):
+            with self.subTest(changed=changed), self.assertRaisesRegex(ValueError, "not the open code"):
+                h.summary([dict(row, **changed)])
+        with self.assertRaisesRegex(ValueError, "not the boot interval"):
+            h.summary([dict(row, name="unknown.unlabeled_tail")])
+
     def test_evidence_classes(self) -> None:
         self.assertTrue(h.evidence_holds("cop0", (0x40026000,)))            # mfc0 $v0, Status
         self.assertTrue(h.evidence_holds("cop0", (0x42000038,)))            # ei

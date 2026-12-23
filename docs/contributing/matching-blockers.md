@@ -395,6 +395,9 @@ Everything else stays refused: an ignored compare or call without a retail instr
 an empty `if` or loop, a dead assignment, `volatile` without a second writer. Such a body
 stays in `nonmatching/` with its measured difference.
 
+Four boot functions show both kinds
+([measurement](matching-blockers-findings.md#usa-boot-functions-settled-by-types-unions-and-traces-23-december-2026)).
+
 This rule was written on 23 December 2026. Earlier entries of the measurements refuse
 unused locals that only restore a frame size; those bodies may be reviewed again under
 these conditions.
@@ -403,7 +406,8 @@ these conditions.
 
 See the [established remedies](matching-blockers-findings.md#closed-walls)
 for mechanisms with demonstrated solutions. Original assembly has its own
-[classification evidence](matching-blockers-findings.md#original-assembly-classification-26-november-2026)
+[classification evidence](matching-blockers-findings.md#original-assembly-classification-26-november-2026),
+[later additions](matching-blockers-findings.md#original-assembly-behind-accepted-bodies-23-december-2026)
 and [tracked table](../../config/handwritten_asm.tsv).
 
 ## What is left

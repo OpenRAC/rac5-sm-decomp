@@ -30,7 +30,7 @@ typedef struct {
 
 typedef struct {
     char pad_00[0xDC];
-    void (*update)(void);
+    void (*update)(void *object);
 } Class;
 
 typedef struct {
@@ -40,7 +40,7 @@ typedef struct {
 
 typedef struct {
     Obj *owner;
-    void (*update)(void);
+    void (*update)(void *object);
     unsigned int frames;
     int unknown_0C;
     float strength;
@@ -56,7 +56,7 @@ extern struct {
 extern Sound *D_0020E738;
 extern Slot D_00254CA0[16];
 
-extern void func_074898(void);
+extern void func_074898(void *object);
 extern void func_0807B0(Obj *o, Sound *sound, char **voice, int loop, int c4, int b1, unsigned char priority, int b0, float f0, float f1, float f2, float f3);
 extern void func_080918(char *voice);
 extern unsigned int func_203908(float value);

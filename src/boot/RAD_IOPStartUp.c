@@ -90,7 +90,7 @@ extern unsigned int sceSifSetDma(SifDmaData *, int);
 extern int sceSifDmaStat(unsigned int);
 extern void sceSifInitCmd(void);
 extern int sceSifSetCmdBuffer(void *, int);
-extern int sceSifAddCmdHandler(unsigned int, void *, void *);
+extern void sceSifAddCmdHandler(unsigned int, void *, void *);
 extern int sceSifLoadModuleBuffer(unsigned int, int, const char *);
 extern int DIntr(void);
 extern int EIntr(void);

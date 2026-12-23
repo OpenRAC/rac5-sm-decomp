@@ -1,3 +1,20 @@
+/* RAC5 role
+ * Symbol: __do_global_ctors
+ * Name: __do_global_ctors
+ * Kind: recovered
+ * Subsystem: C++ runtime / Start-up
+ * Confidence: high
+ * Behavior: Calls the constructors of the global objects of the module from
+ *   the last to the first. When the list starts with -1 it counts the entries
+ *   up to the terminating null first. It then registers the destructor walk to
+ *   run at exit.
+ * Evidence: The code is __do_global_ctors of the public libgcc2.c, and the
+ *   boot holds the same function with its symbol. No call or address of it was
+ *   found in this module.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x13EDD8, LEVEL_21.REL + 0x13EDD8; 21
+ *   complete USA placements share this behavior
+ */
+
 /* USA LEVEL_15.REL copy of the accepted boot source src/boot/__do_global_ctors.c (boot 0x01E95D08),
    placed at 0x13EDD8..+176. Calls and data use this module's local addresses;
    the comments below describe the boot original. */

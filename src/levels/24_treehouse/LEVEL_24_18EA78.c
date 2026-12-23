@@ -1,4 +1,25 @@
-/* LEVEL_24:0x18EA78 -- placement copy of LEVEL_01_1B2E50.c: installs the object's callback, seeds the shared slot from a global when it is unset, clears the record's first field and queues the effect with fixed parameters; returns 1. */
+/* RAC5 role
+ * Symbol: func_18EA78
+ * Name: Sproutomatic_Activate
+ * Kind: descriptive
+ * Subsystem: Weapons / Sproutomatic
+ * Confidence: medium
+ * Behavior: Activates the Sproutomatic. It creates up to eight parts of the
+ *   ribbon D_00361FA8, installs func_18ECF0 as the frame callback of the
+ *   object, gives the slot in D_001D9C40 its value from D_00263CEC when it is
+ *   still -1, and clears the word at 0x0C of the state record. It then stores
+ *   two vectors, a flag and the numbers 1.2, 0.3 and 10 in the block at
+ *   D_001C5264 and returns 1.
+ * Evidence: The class table names this function Sproutomatic::activate.
+ *   func_065218 creates the parts, and func_18ECF0 moves and draws the same
+ *   ribbon in each frame. func_064408 copies the vectors D_001F3FE8 and
+ *   D_001E8BD8 and the numbers; other weapons call it too. What the block and
+ *   the slot stand for is not established.
+ * Scope: SCUS_976.15, LEVEL_24.REL + 0x18EA78; 13 complete USA placements
+ *   share this behavior
+ */
+
+/* LEVEL_24.REL:0x18EA78 */
 typedef struct {
     char pad00[0xDC];
     void *callback;
@@ -28,7 +49,7 @@ extern void *D_001C5264[1];
 extern char D_001F3FE8[];
 extern char D_001E8BD8[];
 extern void func_065218(char *a);
-extern void func_18ECF0(void);
+extern void func_18ECF0(void *object);
 extern void func_064408(void *blk, char *first, char *second, int mode, float fx, float fy, float fz);
 
 int func_18EA78(Obj *o)

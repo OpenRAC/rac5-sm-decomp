@@ -10,13 +10,15 @@
 # assembly is not C evidence here (docs/gates/boot-match-scope.md), so such a
 # body has no C form. `sync` and `sync.p` alone are not evidence, because the
 # pinned sdk991111sync chain emits them from __builtin_rac5_sync. A row is one
-# whole report unit (a boot interval up to the next label, or a level shape
-# unit) that is one routine carrying the evidence, or only syscall trampolines;
+# whole report unit (a boot interval up to the next label, the rest of an interval
+# behind an accepted C body, or a level shape unit) that is one routine carrying
+# the evidence, or only syscall trampolines;
 # a unit whose evidence lies in one of several functions stays open
 # (docs/contributing/matching-blockers.md lists them).
 #
 # scope    boot, or the level module of the shape unit's first placement
-# name     boot: the report unit label; levels: the shape unit name
+# name     boot: the report unit label, <symbol>.unlabeled_tail for the rest
+#          behind an accepted body; levels: the shape unit name
 # start    boot: virtual address; levels: offset in the module
 # bytes    the unit's code bytes, as progress/report.json counts them
 # class    cop0      coprocessor-0 access (mfc0/mtc0/ei/di/eret)
@@ -36,9 +38,13 @@ boot	VsyncIntHand__Fi	0x01E83DB0	40	cop0	coprocessor-0 access: ei
 boot	customGsSyncPath__FiUs	0x01E847A0	260	vu0	VU0 macro instructions: 2 COP2 words
 boot	sceGsResetPath	0x01E9BDD8	160	vu0	VU0 macro instructions: 4 COP2 words; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0012A950, src/boot_elf/core/12A950.c)
 boot	sceGsSyncPath	0x01E9BE78	136	vu0	VU0 macro instructions: 1 COP2 word; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_001244B8, src/core/001232F0.c)
+boot	func_01E9C530.unlabeled_tail	0x01E9C5D0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01E9C530
+boot	scePadInit.unlabeled_tail	0x01EA385C	76	cop0	coprocessor-0 access: ei; func_01EA3860 behind the accepted scePadInit, the handler that loads and restores $gp around the registered callback; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0012EDD0, src/boot_elf/core/12EDD0.c)
+boot	scePadSetDmaCallback	0x01EA4408	296	gp-store	stores $gp itself (1)
 boot	RADTimerRead	0x01EAF868	140	cop0	coprocessor-0 access: mfc0 Count
 boot	YUV_32_4x2_even	0x01EB1AB0	880	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, pmulth, pinteh, psubub, pextub, paddh, ppach, paddsh, psubuh, pextuh
 boot	YUV_32a_4x2_even	0x01EB1E20	1072	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, pextuh, pmulth, pinteh, psubub, pextub, paddh, ppach, paddsh, psubuh
+boot	YUV_16_4x2_even	0x01EB2250	944	mmi	128-bit MMI operations ee-gcc has no pattern for: pextlw, pextlh, pextlb, psubh, ppac5, ppach, pmulth, pinteh, psubub, pextub, paddh, paddsh, psubuh, pextuh; it also holds pref and aligns its stack through $at, as no C chain here does
 boot	memcmp	0x01EC60B8	148	mmi	128-bit MMI operations ee-gcc has no pattern for: pxor; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00115340, src/core/00115200.c)
 boot	memset	0x01EC62F4	184	mmi	128-bit MMI operations ee-gcc has no pattern for: pcpyh
 boot	strcat	0x01EC63AC	304	mmi	128-bit MMI operations ee-gcc has no pattern for: psubb, pnor, pand
@@ -110,9 +116,17 @@ boot	EnableIntc	0x01ED16D0	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/r
 boot	DisableDmac	0x01ED1738	104	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac2-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011B588, src/core/0011B588.c)
 boot	EnableDmac	0x01ED17A0	104	cop0	coprocessor-0 access: mfc0 Status
 boot	DelayThread	0x01ED1A70	200	cop0	coprocessor-0 access: mfc0 Status; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_0011FC78, src/boot_elf/core/11FBD8.c)
+boot	isceSifSendCmd.unlabeled_tail	0x01ED3B8C	332	cop0	coprocessor-0 access: ei; func_01ED3B90 behind the accepted isceSifSendCmd, the handler that switches $gp around each packet handler
 boot	DIntr	0x01ED8AD0	80	cop0	coprocessor-0 access: mfc0 Status, di; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00124920, src/boot_elf/core/1245A0.c)
+boot	EIntr	0x01ED8B20	24	cop0	coprocessor-0 access: mfc0 Status, ei; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00124970, src/boot_elf/core/1245A0.c)
+boot	func_01ED8C30.unlabeled_tail	0x01ED8D30	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8C30
+boot	func_01ED8DB8.unlabeled_tail	0x01ED8DF0	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8DB8
+boot	func_01ED8F28.unlabeled_tail	0x01ED8F58	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED8F28
+boot	func_01ED9120.unlabeled_tail	0x01ED9158	16	syscall	1 syscall trampoline (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01ED9120
 boot	SetT2	0x01ED9240	112	cop0	coprocessor-0 access: mfc0 Status, di, mtc0 Status, mtc0 ErrorEPC, eret; OpenRAC/rac3-decomp keeps a relocation-masked identical twin as handwritten assembly (func_00125090, src/boot_elf/core/124FB8.c)
+boot	func_01ED96F0.unlabeled_tail	0x01ED9728	692	cop0	coprocessor-0 access: ei; func_01ED9728 behind the accepted func_01ED96F0, the timer handler that loads $gp from each timer record
 boot	iSetTimerHandler	0x01ED9CB0	268	gp-store	stores $gp itself (1)
+boot	func_01EDA3E0.unlabeled_tail	0x01EDA418	32	syscall	2 syscall trampolines (addiu $v1 / syscall / jr $ra / nop) and nothing else, behind the accepted func_01EDA3E0
 boot	_kExitTLBHandler	0x01EDA7C0	284	cop0	coprocessor-0 access: mfc0 Status, mtc0 Status, mtc0 EPC, eret
 FRONTEND.REL	FRONTEND_01EA30	0x01EA30	336	vu0	VU0 macro instructions: 24 COP2 words, 4 lqc2/sqc2; the level copy (20 modules) of the boot VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1 listed above
 FRONTEND.REL	FRONTEND_006748	0x006748	260	vu0	VU0 macro instructions: 2 COP2 words; the level copy (20 modules) of the boot customGsSyncPath__FiUs listed above

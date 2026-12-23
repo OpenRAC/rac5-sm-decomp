@@ -1,3 +1,23 @@
+/* RAC5 role
+ * Symbol: MATERIAL_RegisterForUpdate__FP12Material_PS2
+ * Name: MATERIAL_RegisterForUpdate
+ * Kind: recovered
+ * Subsystem: Rendering / Materials
+ * Confidence: high
+ * Behavior: Puts a material into the list of materials that move. It looks
+ *   at the two texture speeds of each layer, and the first one whose absolute
+ *   value is above 0.00001 adds the material to the list of up to 64 entries.
+ *   Returns nothing.
+ * Evidence: The boot symbol table names the boot address, and the level
+ *   copies have the same bytes apart from addresses. D_00298140 is the list
+ *   and D_001F63CC its count; LEVEL_01:0x094098 moves the texture coordinates
+ *   of every listed material by these two values in each step, which makes
+ *   them speeds.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x093F58, LEVEL_02.REL + 0x09A628,
+ *   LEVEL_03.REL + 0x093B88 and 17 more placements of this source; 20 complete
+ *   USA placements share this behavior
+ */
+
 /* USA SCUS_976.15 boot: MATERIAL_RegisterForUpdate__FP12Material_PS2, 0x01E8A998.
  * Observed body: 320 bytes, it fills its interval.
  * Measured 28 November 2026: all 320 body bytes are exact after an
