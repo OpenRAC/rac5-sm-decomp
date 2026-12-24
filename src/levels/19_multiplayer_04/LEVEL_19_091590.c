@@ -1,10 +1,24 @@
-/* LEVEL_19:0x091590 -- placement copy of FRONTEND_007A58.c: seeds a chain of helper calls from the timer value. */
-
+/* RAC5 role
+ * Symbol: func_091590
+ * Name: sceKernelGetSystemTimeWide
+ * Kind: recovered
+ * Subsystem: Kernel / Timers
+ * Confidence: high
+ * Behavior: Returns the time since start in microseconds as a 64-bit value,
+ *   converted in double arithmetic from the bus clock count at 147456000
+ *   ticks per second.
+ * Evidence: The boot program contains the same routine under the symbol
+ *   sceKernelGetSystemTimeWide__Fv: every word is equal but the targets of
+ *   the calls. GetTimerSystemTime supplies the count; func_197858 and
+ *   func_1975B0 are the module's copies of the double division and
+ *   multiplication.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x091590, one placement
+ */
 extern long long GetTimerSystemTime(void);
 extern double func_196FE0(long long value);
 extern double func_1974F0(double a, double b);
-extern double func_197858(double a, long long b);
-extern double func_1975B0(double a, long long b);
+extern double func_197858(double a, double b);
+extern double func_1975B0(double a, double b);
 extern long long func_196DF8(double a);
 
 long long func_091590(void)
@@ -19,7 +33,7 @@ long long func_091590(void)
         x = func_196FE0((t & 1) | (long long)((unsigned long long)t >> 1));
         x = func_1974F0(x, x);
     }
-    x = func_197858(x, (((long long)0x8343 << 18) | 0xA000) << 29);
-    x = func_1975B0(x, (((long long)0x825D << 20) | 0x9000) << 27);
+    x = func_197858(x, 147456000.0);
+    x = func_1975B0(x, 1000000.0);
     return func_196DF8(x);
 }

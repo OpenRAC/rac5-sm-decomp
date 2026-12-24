@@ -1,4 +1,23 @@
-/* LEVEL_15:0x130330 -- interpolates between two keyframes, producing quantised position, vector and a normalised quaternion. */
+/* RAC5 role
+ * Symbol: func_130330
+ * Name: InterpolateKeyframes
+ * Kind: descriptive
+ * Subsystem: Animation / Keyframes
+ * Confidence: high
+ * Behavior: Interpolates between two consecutive keyframes. Takes the index
+ *   and the time from the last argument, the time scaled by the first
+ *   keyframe, and writes three positions as doubles, three floats of a second
+ *   vector and three floats of a third vector that is normalised. When the
+ *   squared length of that vector is below 2.3841858e-7 the values of the
+ *   first keyframe are used.
+ * Evidence: The two keyframes are neighbours in the array of 0x38-byte
+ *   records and both weights add up to 1. func_140038 is the module's copy of
+ *   the conversion from float to double, and its three results are stored in
+ *   8 bytes each. The meaning of the vectors still needs evidence from the
+ *   data.
+ * Scope: SCUS_976.15, LEVEL_15.REL + 0x130330, LEVEL_21.REL + 0x130330, two
+ *   identical placements
+ */
 extern float sqrtf(float x);
 
 typedef struct KF {
@@ -19,9 +38,9 @@ typedef struct Interp {
     float *pq1;
 } Interp;
 
-extern long long func_140038(float x);
+extern double func_140038(float x);
 
-void func_130330(long long *pos, float *quat, float *vec, KF **keys, Interp *it)
+void func_130330(double *pos, float *quat, float *vec, KF **keys, Interp *it)
 {
     int idx;
     KF *base;

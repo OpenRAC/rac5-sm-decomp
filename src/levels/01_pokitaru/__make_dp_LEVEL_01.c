@@ -1,3 +1,18 @@
+/* RAC5 role
+ * Symbol: __make_dp
+ * Name: __make_dp
+ * Kind: recovered
+ * Subsystem: Runtime library / Software floating point
+ * Confidence: high
+ * Behavior: Builds a double from its class, sign, exponent and fraction.
+ *   Fills the unpacked record on the stack and returns what func_1EA478 packs
+ *   from it.
+ * Evidence: The boot program contains the same routine under the symbol
+ *   __make_dp: every word is equal but the target of the call. GCC's fp-bit.c
+ *   has it under this name, with a double as result. func_1EA478 returns the
+ *   packed double.
+ * Scope: SCUS_976.15, LEVEL_01.REL + 0x1EB020, one placement
+ */
 struct FourValues
 {
     int first;
@@ -5,14 +20,14 @@ struct FourValues
     int third;
     long long fourth;
 };
-extern void func_1EA478(struct FourValues *);
+extern double func_1EA478(struct FourValues *);
 
-void __make_dp(int first, int second, int third, long long fourth)
+double __make_dp(int first, int second, int third, long long fourth)
 {
     struct FourValues values;
     values.first = first;
     values.second = second;
     values.third = third;
     values.fourth = fourth;
-    func_1EA478(&values);
+    return func_1EA478(&values);
 }

@@ -1,3 +1,18 @@
+/* RAC5 role
+ * Symbol: func_023B70
+ * Name: dpdiv
+ * Kind: recovered
+ * Subsystem: Runtime library / Software floating point
+ * Confidence: high
+ * Behavior: Divides one double by another in software. Unpacks both operands
+ *   with func_023528, divides the fractions one bit at a time and returns
+ *   what func_0233F8 packs from the result.
+ * Evidence: The boot program contains the same routine under the symbol
+ *   dpdiv: only the targets of the calls and the address of the constant for
+ *   "not a number" differ. GCC's fp-bit.c has it with two doubles as
+ *   parameters.
+ * Scope: SCUS_976.15, FRONTEND.REL + 0x023B70, one placement
+ */
 /* FRONTEND:0x023B70, 360 bytes. Software double-precision divide: unpacks both operands, divides the fractions bit by bit, repacks. */
 typedef float DFtype __attribute__ ((mode (DF)));
 typedef unsigned int UDItype __attribute__ ((mode (DI)));
@@ -170,7 +185,7 @@ _fpdiv_parts (fp_number_type * a,
 }
 
 FLO_type
-func_023B70 (FLO_type arg_a, long long arg_b)
+func_023B70 (FLO_type arg_a, FLO_type arg_b)
 {
   fp_number_type a;
   fp_number_type b;

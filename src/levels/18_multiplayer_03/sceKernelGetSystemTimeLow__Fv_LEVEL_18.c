@@ -1,9 +1,23 @@
-/* LEVEL_18:0x090C70 -- placement copy of LEVEL_01_0A2A00.c: seeds a chain of helper calls from the timer value and returns the low word of the result. */
+/* RAC5 role
+ * Symbol: sceKernelGetSystemTimeLow__Fv
+ * Name: sceKernelGetSystemTimeLow
+ * Kind: recovered
+ * Subsystem: Kernel / Timers
+ * Confidence: high
+ * Behavior: Returns the time since start in microseconds as the lower 32
+ *   bits, converted in double arithmetic from the bus clock count at
+ *   147456000 ticks per second.
+ * Evidence: The boot program contains the same routine under the symbol
+ *   sceKernelGetSystemTimeLow__Fv: every word is equal but the targets of the
+ *   calls. GetTimerSystemTime supplies the count; func_197B30 and func_197888
+ *   are the module's copies of the double division and multiplication.
+ * Scope: SCUS_976.15, LEVEL_18.REL + 0x090C70, one placement
+ */
 extern long long GetTimerSystemTime(void);
 extern double func_1972B8(long long value);
 extern double func_1977C8(double a, double b);
-extern double func_197B30(double a, long long b);
-extern int func_197888(int);
+extern double func_197B30(double a, double b);
+extern double func_197888(double a, double b);
 extern long long func_1970D0(double a);
 
 int sceKernelGetSystemTimeLow__Fv(void)
@@ -18,7 +32,7 @@ int sceKernelGetSystemTimeLow__Fv(void)
         x = func_1972B8((t & 1) | (long long)((unsigned long long)t >> 1));
         x = func_1977C8(x, x);
     }
-    x = func_197B30(x, (((long long)0x8343 << 18) | 0xA000) << 29);
-    x = ((double (*)(double a, long long b))func_197888)(x, (((long long)0x825D << 20) | 0x9000) << 27);
+    x = func_197B30(x, 147456000.0);
+    x = func_197888(x, 1000000.0);
     return (int)(func_1970D0(x) & (long long)(unsigned int)~0U);
 }

@@ -1937,8 +1937,8 @@
     },
     "accepted_level_body_assembler_profiles": {
       "ee-frozen": 62,
-      "gnu-ee-trial": 96993,
-      "ps2eeas": 1125,
+      "gnu-ee-trial": 96972,
+      "ps2eeas": 1146,
       "r5900-loop6": 8593,
       "r5900-mfc1": 1215
     },
@@ -4061,7 +4061,7 @@
         "table": "config/levels/bodies.tsv",
         "table_sha256": "42e359eeda6de6ed10a362c893cc0d7e353f81e41bb9fdda08169221162ac944",
         "sources_table": "config/levels/body_sources.tsv",
-        "sources_table_sha256": "250926766f6269fea6717089a1de36ab4db3c81fa6c20832955c330becb41d13",
+        "sources_table_sha256": "1d20fc2b15204e84c694505c030f1abd4184fa8572b081ca8460f76fff06e142",
         "placements": 107988,
         "unique_sources": 86888,
         "placement_bytes": 36015264,
@@ -4184,8 +4184,8 @@
         },
         "assembler_profiles": {
           "ee-frozen": 62,
-          "gnu-ee-trial": 96993,
-          "ps2eeas": 1125,
+          "gnu-ee-trial": 96972,
+          "ps2eeas": 1146,
           "r5900-loop6": 8593,
           "r5900-mfc1": 1215
         },
@@ -4273,8 +4273,8 @@
     "per_source_cflags": "922f13ec1d48944b67be333f3a55d1c81cf99f8d7cac9ec364dcf48f6206140a",
     "level_code_catalogue": "7e9185101e055457d591b1fbe55baa122a103ef99eae13b4761d0920ef249768",
     "level_module_catalogue": "ca38d187d892f1f1a62395b4ee49e50af45305ac8bd67507936387d77945a4ec",
-    "accepted_boot_c_sources_lf": "231d5ce82f959ead3bf32ced531689eb4cea9066513dd995b42925049e71b844",
-    "level_compiler_profile": "23ee6f003d9ff6314f0c3d0a2c872458219addb35c548f7c2756530699599741",
+    "accepted_boot_c_sources_lf": "29130cde77d16dddfe6983ffe631376619ba26e479f7108e0b5d4a7fbeb7d992",
+    "level_compiler_profile": "50896651baa3adaa1f79a14dc1d94473457c6a058057e716097bb47727e6b3da",
     "accepted_level_c_source_lf": "da5daebdedc784152d8e995ef322eb8aa415a8e6368d4f79768c49d08275a8ad",
     "accepted_shared_buffer_c_source_lf": "8425fefc73b121bd3eb6ffc09e4c49bf6425958c0f5b63d638af3b11d6c6e387",
     "accepted_frontend_c_source_lf": "bb1626a4f47d509dec32ee92d5b046051827bc94e7f93daf6e37bc5e44325749",
