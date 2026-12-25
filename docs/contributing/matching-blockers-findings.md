@@ -7359,6 +7359,10 @@ the base address preference over the ready adjacent store in the same
 block. Existing dependence and issue checks still apply. Twelve control
 objects keep their SHA-256.
 
+The function returns what the center's function returns, 0 or 1. Nothing after the call
+writes the result register, and the caller, `LEVEL_05:0x07FC38`, reads it. The C said
+`void` until 25 December 2026; both forms give the same 92 bytes.
+
 
 ### Effect slot update epilogue
 
