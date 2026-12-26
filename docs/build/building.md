@@ -102,7 +102,7 @@ one optional control. Qualification still requires the complete gate.
 
 ### Related documentation
 
-- [roadmap.md](../contributing/roadmap.md) - the measured starting point and the order of work
+- [roadmap.md](../contributing/roadmap.md) - where the work stands and what is open
 - [compiler-status.md](../compiler/compiler-status.md) - what is known about the compiler, and what is not
 - [boot-match-scope.md](../gates/boot-match-scope.md) - what an accepted boot placement means
 - [level-function-inventory.md](../research/level-function-inventory.md) - the level function boundaries and the shared-code reviews

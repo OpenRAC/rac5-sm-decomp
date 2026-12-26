@@ -12,10 +12,13 @@
  *   blocks. Columns and rows that do not fill a block are handed to
  *   func_01EAB7E0.
  * Evidence: The four YUV_blit mask functions pass their format record, the
- *   mark bytes and the pitch of the marks to it. func_01EAB610 and
- *   func_01EAB7E0 are the functions for the same conversion without marks. The
- *   code compares the copy mode with 0x30000000 twice; the reason is not
- *   known.
+ *   mark bytes and the pitch of the marks to it. func_01EAB610 and func_01EAB7E0
+ *   are the functions for the same conversion without marks. The code compares
+ *   the copy mode with 0x30000000 twice; the reason is not known. The factors
+ *   that YUV_init gives to the tables, 2.018 and 0.391 for the byte at S + 0x10
+ *   and 1.596 and 0.814 for the one at S + 0x14, are those of Cb and Cr. Flag
+ *   0x10000 exchanges the planes together with the tables; BinkOpen sets it for
+ *   the older formats BIKf and BIKg, and the films of the game are BIKi.
  * Scope: SCUS_976.15, BOOT 0x01EABD20, one placement
  */
 
@@ -43,8 +46,8 @@ typedef struct {
     unsigned char *dest_next;
     unsigned char *luma;
     unsigned char *luma_next;
-    unsigned char *cr;
     unsigned char *cb;
+    unsigned char *cr;
     unsigned char *alpha;
     unsigned char *alpha_next;
     int pitch;
@@ -62,14 +65,14 @@ extern void func_01EAB7E0(unsigned int dest, unsigned int dest_x, unsigned int d
 extern unsigned int mult64anddiv(unsigned int, unsigned int, unsigned int);
 
 /* Steps the state to the next pair of rows. */
-#define NEXT_ROWS(dest_step, luma_step, alpha_step, cr_step, cb_step) \
+#define NEXT_ROWS(dest_step, luma_step, alpha_step, cb_step, cr_step) \
     S.luma = S.luma_next + (luma_step);                               \
     S.luma_next = S.luma + luma_pitch;                                \
     S.alpha = S.alpha_next + (alpha_step);                            \
     S.dest = S.dest_next + (dest_step);                               \
     S.alpha_next = S.alpha + alpha_pitch;                             \
-    S.cr += (cr_step);                                                \
     S.cb += (cb_step);                                                \
+    S.cr += (cr_step);                                                \
     S.dest_next = S.dest + pitch;
 
 /* Moves the state to the right by a number of luma columns. */
@@ -78,8 +81,8 @@ extern unsigned int mult64anddiv(unsigned int, unsigned int, unsigned int);
     S.luma_next += (columns);                                         \
     S.alpha += (columns);                                             \
     S.alpha_next += (columns);                                        \
-    S.cr += (columns) / 2;                                            \
     S.cb += (columns) / 2;                                            \
+    S.cr += (columns) / 2;                                            \
     S.dest += (bytes);                                                \
     S.dest_next += (bytes);
 
@@ -92,15 +95,15 @@ void func_01EABD20(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
     int luma_advance;
     int dest_advance16, dest_advance32;
     int mask_advance;
-    int luma_advance16, alpha_advance16, cr_advance16, cb_advance16;
-    int luma_advance32, alpha_advance32, cr_advance32, cb_advance32;
-    int luma_row, alpha_row, cr_row, cb_row, dest_row;
+    int luma_advance16, alpha_advance16, cb_advance16, cr_advance16;
+    int luma_advance32, alpha_advance32, cb_advance32, cr_advance32;
+    int luma_row, alpha_row, cb_row, cr_row, dest_row;
     int mask_field;
     int dest_pitch = pitch;
     int plane_pitch;
     unsigned int full_height = height;
     unsigned int scale;
-    int luma_pitch, alpha_pitch, cr_pitch, cb_pitch;
+    int luma_pitch, alpha_pitch, cb_pitch, cr_pitch;
     int last_y, last_x;
     unsigned int block_bytes;
     int x, y, i;
@@ -108,8 +111,8 @@ void func_01EABD20(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
 
     luma_pitch = planes[0].pitch;
     alpha_pitch = planes[0].pitch;
-    cr_pitch = planes[2].pitch;
-    cb_pitch = planes[1].pitch;
+    cb_pitch = planes[2].pitch;
+    cr_pitch = planes[1].pitch;
 
     /* Every other row: the marks of both fields are then combined. */
     if ((flags & 0x70000000) == 0x60000000) {
@@ -117,9 +120,9 @@ void func_01EABD20(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
         height >>= 1;
         luma_pitch *= 2;
         alpha_pitch *= 2;
-        cr_pitch *= 2;
-        pitch = dest_pitch * 2;
         cb_pitch *= 2;
+        pitch = dest_pitch * 2;
+        cr_pitch *= 2;
         mask_field = mask_pitch;
         mask_pitch *= 2;
     } else {
@@ -164,39 +167,39 @@ void func_01EABD20(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
     S.alpha_next = S.alpha + alpha_pitch;
 
     if (flags & 0x10000) {
-        int t = cr_pitch;
+        int t = cb_pitch;
 
-        cr_pitch = cb_pitch;
-        cb_pitch = t;
-        S.cr = planes[1].data;
-        S.cb = planes[2].data;
-    } else {
-        S.cr = planes[2].data;
+        cb_pitch = cr_pitch;
+        cr_pitch = t;
         S.cb = planes[1].data;
+        S.cr = planes[2].data;
+    } else {
+        S.cb = planes[2].data;
+        S.cr = planes[1].data;
     }
-    S.cr = S.cr + ((unsigned int)src_x >> 1) + (src_y >> 1) * cr_pitch;
     S.cb = S.cb + ((unsigned int)src_x >> 1) + (src_y >> 1) * cb_pitch;
+    S.cr = S.cr + ((unsigned int)src_x >> 1) + (src_y >> 1) * cr_pitch;
 
     /* Steps after a row pair of a 16 or 32 column block, and after a row of blocks. */
     luma_advance = luma_pitch - width;
     luma_advance16 = luma_pitch - 16;
     alpha_advance16 = alpha_pitch - 16;
-    cr_advance16 = cr_pitch - 8;
+    cb_advance16 = cb_pitch - 8;
     luma_row = luma_advance + (width & 15);
     last_x = width + src_x - 1;
     alpha_row = alpha_pitch - width + (width & 15);
-    cb_advance16 = cb_pitch - 8;
+    cr_advance16 = cr_pitch - 8;
     luma_advance32 = luma_pitch - 32;
     alpha_advance32 = alpha_pitch - 32;
     dest_row = pitch - width * (block_bytes >> 4) + (width & 15) * (block_bytes >> 4);
-    cr_row = cr_pitch - (width >> 1) + ((width & 15) >> 1);
     cb_row = cb_pitch - (width >> 1) + ((width & 15) >> 1);
+    cr_row = cr_pitch - (width >> 1) + ((width & 15) >> 1);
     luma_row += luma_pitch * 14;
     alpha_row += alpha_pitch * 14;
-    cr_advance32 = cr_pitch - 16;
     cb_advance32 = cb_pitch - 16;
-    cr_row += cr_pitch * 7;
+    cr_advance32 = cr_pitch - 16;
     cb_row += cb_pitch * 7;
+    cr_row += cr_pitch * 7;
     marks = mask + mask_pitch * (src_y >> 4) + src_x / 16;
     dest_row += pitch * 14;
     last_y = height + src_y - 1;
@@ -213,7 +216,7 @@ void func_01EABD20(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
                 saved = S;
                 for (i = 0; i < 8; i++) {
                     yuv_even_blocks_01FD3AE8(4);
-                    NEXT_ROWS(dest_advance16, luma_advance16, alpha_advance16, cr_advance16, cb_advance16)
+                    NEXT_ROWS(dest_advance16, luma_advance16, alpha_advance16, cb_advance16, cr_advance16)
                 }
                 S = saved;
                 break;
@@ -222,7 +225,7 @@ void func_01EABD20(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
                 NEXT_COLUMNS(16, block_bytes)
                 for (i = 0; i < 8; i++) {
                     yuv_even_blocks_01FD3AE8(4);
-                    NEXT_ROWS(dest_advance16, luma_advance16, alpha_advance16, cr_advance16, cb_advance16)
+                    NEXT_ROWS(dest_advance16, luma_advance16, alpha_advance16, cb_advance16, cr_advance16)
                 }
                 S = saved;
                 break;
@@ -230,7 +233,7 @@ void func_01EABD20(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
                 saved = S;
                 for (i = 0; i < 8; i++) {
                     yuv_even_blocks_01FD3AE8(8);
-                    NEXT_ROWS(dest_advance32, luma_advance32, alpha_advance32, cr_advance32, cb_advance32)
+                    NEXT_ROWS(dest_advance32, luma_advance32, alpha_advance32, cb_advance32, cr_advance32)
                 }
                 S = saved;
                 break;
@@ -250,13 +253,13 @@ void func_01EABD20(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
                 saved = S;
                 for (k = 0; k < 8; k++) {
                     yuv_even_blocks_01FD3AE8(4);
-                    NEXT_ROWS(dest_advance16, luma_advance16, alpha_advance16, cr_advance16, cb_advance16)
+                    NEXT_ROWS(dest_advance16, luma_advance16, alpha_advance16, cb_advance16, cr_advance16)
                 }
                 S = saved;
             }
             NEXT_COLUMNS(16, block_bytes)
         }
-        NEXT_ROWS(dest_row, luma_row, alpha_row, cr_row, cb_row)
+        NEXT_ROWS(dest_row, luma_row, alpha_row, cb_row, cr_row)
         marks += mask_advance;
     }
 

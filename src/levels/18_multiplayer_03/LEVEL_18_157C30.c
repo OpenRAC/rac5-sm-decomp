@@ -9,13 +9,14 @@
  *   Otherwise it turns the partner offset into a pointer, clears the runtime
  *   state with no user, stores the facing axis, registers the bounds in the
  *   small or large collision pool, claims a network slot of kind 6, copies two
- *   values from the model data and returns 1. On the host it also applies the
- *   first setting.
+ *   values from the model data and returns 1. In cooperative play it also
+ *   applies the first setting.
  * Evidence: It is the activate callback of the LevelMP03Switcher class.
  *   func_111BB8 returns the game mode, func_073F50 and func_0857A0 compute and
- *   register the bounds, func_11CB08 claims a slot and func_11CA18 sets its
- *   two values. That func_111BF0 means the host side and the meaning of
- *   func_158B60 are only inferred.
+ *   register the bounds, func_11CB08 claims a slot and func_11CA18 sets its two
+ *   values. func_111BF0 is true in cooperative play: it tests the word that
+ *   func_016EC0 copies from 0x188 of the level globals, which is 0 when the
+ *   match is not competitive. The meaning of func_158B60 is only inferred.
  * Scope: SCUS_976.15, LEVEL_18.REL + 0x157C30; one complete USA placement
  */
 

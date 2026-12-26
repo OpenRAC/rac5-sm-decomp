@@ -13,8 +13,12 @@
  *   luma and alpha.
  * Evidence: The four YUV_blit functions without a mask pass their format
  *   record to it. func_01EAB610 stores the converter functions that it calls,
- *   and S is the state that these converters read. The exact meaning of the
- *   copy modes in flag bits 28 to 30 is taken from the pitch changes only.
+ *   and S is the state that these converters read. The exact meaning of the copy
+ *   modes in flag bits 28 to 30 is taken from the pitch changes only. The
+ *   factors that YUV_init gives to the tables, 2.018 and 0.391 for the byte at S
+ *   + 0x10 and 1.596 and 0.814 for the one at S + 0x14, are those of Cb and Cr.
+ *   Flag 0x10000 exchanges the planes together with the tables; BinkOpen sets it
+ *   for the older formats BIKf and BIKg, and the films of the game are BIKi.
  * Scope: SCUS_976.15, BOOT 0x01EAB7E0, one placement
  */
 
@@ -42,8 +46,8 @@ typedef struct {
     unsigned char *dest_next;
     unsigned char *luma;
     unsigned char *luma_next;
-    unsigned char *cr;
     unsigned char *cb;
+    unsigned char *cr;
     unsigned char *alpha;
     unsigned char *alpha_next;
     int pitch;
@@ -65,8 +69,8 @@ void func_01EAB7E0(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
                    unsigned int height, unsigned int flags, const YuvFormat *format)
 {
     int dest_advance;
-    int luma_advance, alpha_advance, cr_advance, cb_advance;
-    int luma_pitch, alpha_pitch, cr_pitch, cb_pitch;
+    int luma_advance, alpha_advance, cb_advance, cr_advance;
+    int luma_pitch, alpha_pitch, cb_pitch, cr_pitch;
     int row, last;
     unsigned int first;
     int odd_x;
@@ -74,17 +78,17 @@ void func_01EAB7E0(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
 
     luma_pitch = planes[0].pitch;
     alpha_pitch = planes[0].pitch;
-    cr_pitch = planes[2].pitch;
-    cb_pitch = planes[1].pitch;
+    cb_pitch = planes[2].pitch;
+    cr_pitch = planes[1].pitch;
 
     if ((flags & 0x70000000) == 0x60000000) {
         luma_pitch *= 2;
         alpha_pitch *= 2;
         src_y >>= 1;
         height >>= 1;
-        cr_pitch *= 2;
-        pitch = dest_pitch * 2;
         cb_pitch *= 2;
+        pitch = dest_pitch * 2;
+        cr_pitch *= 2;
     }
 
     /* Move the start to a word boundary; the pixels skipped are added to the column. */
@@ -131,27 +135,27 @@ void func_01EAB7E0(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
     S.alpha_next = S.alpha + alpha_pitch;
 
     if (flags & 0x10000) {
-        int t = cr_pitch;
+        int t = cb_pitch;
 
-        cr_pitch = cb_pitch;
-        cb_pitch = t;
-        S.cr = planes[1].data;
-        S.cb = planes[2].data;
-    } else {
-        S.cr = planes[2].data;
+        cb_pitch = cr_pitch;
+        cr_pitch = t;
         S.cb = planes[1].data;
+        S.cr = planes[2].data;
+    } else {
+        S.cb = planes[2].data;
+        S.cr = planes[1].data;
     }
-    S.cr = S.cr + (src_x >> 1) + (src_y >> 1) * cr_pitch;
     S.cb = S.cb + (src_x >> 1) + (src_y >> 1) * cb_pitch;
+    S.cr = S.cr + (src_x >> 1) + (src_y >> 1) * cr_pitch;
 
     luma_advance = luma_pitch - width;
     alpha_advance = alpha_pitch - width;
-    cr_advance = cr_pitch - (width >> 1);
     cb_advance = cb_pitch - (width >> 1);
+    cr_advance = cr_pitch - (width >> 1);
     odd_x = src_x & 1;
     if ((width & 1) && odd_x) {
-        --cr_advance;
         --cb_advance;
+        --cr_advance;
     }
 
     row = src_y;
@@ -163,8 +167,8 @@ void func_01EAB7E0(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
         S.alpha += alpha_advance;
         S.luma_next = S.luma + luma_pitch;
         S.alpha_next = S.alpha + alpha_pitch;
-        S.cr += cr_advance;
         S.cb += cb_advance;
+        S.cr += cr_advance;
         S.dest += dest_advance;
         S.dest_next = S.dest + pitch;
     }
@@ -202,8 +206,8 @@ void func_01EAB7E0(unsigned int dest, unsigned int dest_x, unsigned int dest_y, 
         S.dest = S.dest_next + dest_advance;
         S.alpha_next = S.alpha + alpha_pitch;
         S.dest_next = S.dest + pitch;
-        S.cr += cr_advance;
         S.cb += cb_advance;
+        S.cr += cr_advance;
     }
     if (row <= last)
         yuv_one_row_01FD3AD0(src_x, width);

@@ -108,6 +108,7 @@ point. Use the existing function inventory to investigate its extent.
 | `+0x04` | Copied to runtime class field `+0x14`. The dispatcher at `0x07D394` calls it with the instance and branches on the result. | Activate |
 | `+0x08` | Copied to runtime class field `+0x18`. The dispatcher at `0x07C6A8` calls it before decrementing the active count and clearing the instance's active bit. | Deactivate |
 | `+0x0C` | Copied to runtime class field `+0x1C`. The dispatcher at `0x07DBA0` calls it for an active instance and passes the frame delta. | Update |
+| `+0x10` | The loader at `0x12AC08` copies it to runtime class field `+0x20`. `LEVEL_01:0x131560` and other damage functions call it for each object they reach, with the damage, element and hit class of the attack, the position and the direction. The table below has no rows for it. | Hit |
 | `+0x30` | The level loader at `0x12A93C` calls this optional field with the runtime class record in a second pass after the descriptor-binding loop. | Level setup |
 
 For example, the `Acidbomb` descriptor at `0x21AE00` points to activation at

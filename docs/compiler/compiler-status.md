@@ -23,8 +23,7 @@ generated `config/boot/witness_boundaries.tsv` catalogue lists each linked body
 with its compiled extent, its following zero alignment and the kind of control
 transfer it ends in. 1,687 reviewed placements (475,304 bytes,
 starting with
-`MEMCARD_Busy__Fv`) are in `src/boot/`; the other bodies remain in
-`nonmatching/` pending their own acceptance reviews.
+`MEMCARD_Busy__Fv`) are in `src/boot/`. `nonmatching/` keeps earlier attempts.
 The [boot gate](../gates/boot-trial-gate.md) pins the isolated compiler identities,
 rebuilds all 1,687 objects from authored C and checks that full link in one run;
 its machine-readable report accepts 1,687 boot-only placements (475,304 bytes) after

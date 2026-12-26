@@ -40,7 +40,7 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 
 | Doc | What it covers |
 |---|---|
-| [roadmap.md](contributing/roadmap.md) | The measured starting point and the order of work |
+| [roadmap.md](contributing/roadmap.md) | Where the work stands and what is open |
 | [matching-blockers.md](contributing/matching-blockers.md) | Current blocker diagnoses, remedies and reopening conditions |
 | [matching-blockers-findings.md](contributing/matching-blockers-findings.md) | Dated measurements, controls and retained attempts |
 | [permuter.md](contributing/permuter.md) | Bounded natural-C search with the shared OpenRAC wrapper |
@@ -96,9 +96,9 @@ This is a **scoped** snapshot, not a game-wide percentage: the boot scope is
 measured, the frontend and level scopes are candidate code intervals, and the
 level denominator is an optimistic deduplication scenario.
 [`progress/README.md`](../progress/README.md) explains every count, and
-[`docs/contributing/roadmap.md`](contributing/roadmap.md) lists what is still open: the original
-compiler identity, most function boundaries, the level compiler profiles and
-full runtime behavior.
+[`docs/contributing/roadmap.md`](contributing/roadmap.md) lists what is still open: the marked
+functions, most names, a reviewed function catalogue, the original compiler,
+runtime behavior and the PAL release.
 The Functions badge counts candidate functions (the candidate boot code
 intervals and the relocation-masked level shape units), not a reviewed
 game-wide function catalogue; the PAL badge stays `0/0` until PAL has gates of

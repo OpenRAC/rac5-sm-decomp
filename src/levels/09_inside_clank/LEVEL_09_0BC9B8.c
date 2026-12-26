@@ -11,11 +11,13 @@
  *   steps of the progressive scan dialog, which asks first, switches the mode
  *   on, and switches it off again when a countdown of 450 frames ends or the
  *   player refuses.
- * Evidence: The body changes the fields of the settings record D_001DDDAC
- *   that func_0BD338 shows in the menu D_001E80D8, calls func_026C70 to apply
- *   the volumes, writes the imported variable g_bProgressive and shows the
- *   seconds left with sprintf. The names of the settings behind the four
- *   toggles are not known.
+ * Evidence: The body changes the fields of the settings record D_001DDDAC that
+ *   func_0BD338 shows in the menu D_001E80D8, calls func_026C70 to apply the
+ *   volumes, writes the imported variable g_bProgressive and shows the seconds
+ *   left with sprintf. The function that shows a help message
+ *   (LEVEL_01:0x0B39F8) tests the field at 0x10 before the text and the one at
+ *   0x14 before the voice, and the one at 0x20 is copied to
+ *   MCP_WideScreenMaster. The name subtitles is a guess.
  * Scope: SCUS_976.15, LEVEL_09.REL + 0x0BC9B8; 15 complete USA placements
  *   share this behavior
  */
@@ -24,10 +26,10 @@
 typedef struct {
     int pad_00[3];
     int subtitles;
-    int option_10;
-    int option_14;
+    int help_text;
+    int help_voice;
     int volumes[2];
-    int option_20;
+    int widescreen;
     int pad_24[11];
     unsigned int mode;
 } Settings;
@@ -95,13 +97,13 @@ void func_0BC9B8(void)
                 D_001DDDAC->subtitles = 1 - D_001DDDAC->subtitles;
                 break;
             case 3:
-                D_001DDDAC->option_10 = 1 - D_001DDDAC->option_10;
+                D_001DDDAC->help_text = 1 - D_001DDDAC->help_text;
                 break;
             case 4:
-                D_001DDDAC->option_14 = 1 - D_001DDDAC->option_14;
+                D_001DDDAC->help_voice = 1 - D_001DDDAC->help_voice;
                 break;
             case 5:
-                D_001DDDAC->option_20 = 1 - D_001DDDAC->option_20;
+                D_001DDDAC->widescreen = 1 - D_001DDDAC->widescreen;
                 break;
             case 6:
                 func_0BC9A8();
@@ -123,13 +125,13 @@ void func_0BC9B8(void)
                 D_001DDDAC->subtitles = 1 - D_001DDDAC->subtitles;
                 break;
             case 3:
-                D_001DDDAC->option_10 = 1 - D_001DDDAC->option_10;
+                D_001DDDAC->help_text = 1 - D_001DDDAC->help_text;
                 break;
             case 4:
-                D_001DDDAC->option_14 = 1 - D_001DDDAC->option_14;
+                D_001DDDAC->help_voice = 1 - D_001DDDAC->help_voice;
                 break;
             case 5:
-                D_001DDDAC->option_20 = 1 - D_001DDDAC->option_20;
+                D_001DDDAC->widescreen = 1 - D_001DDDAC->widescreen;
                 break;
             case 6:
                 func_0BC9A8();

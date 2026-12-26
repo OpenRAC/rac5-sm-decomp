@@ -9,7 +9,11 @@
  *   after every second column. Returns the column that follows.
  * Evidence: The pixel format table at 0x01EFC0E0 holds its address for the
  *   opaque 32-bit format. YUV_init builds YUVTables and clamp_ytable, and S
- *   holds the positions of both lines.
+ *   holds the positions of both lines. The factors that YUV_init gives to the
+ *   tables, 2.018 and 0.391 for the byte at S + 0x10 and 1.596 and 0.814 for the
+ *   one at S + 0x14, are those of Cb and Cr. Flag 0x10000 exchanges the planes
+ *   together with the tables; BinkOpen sets it for the older formats BIKf and
+ *   BIKg, and the films of the game are BIKi.
  * Scope: SCUS_976.15, BOOT 0x01EAD250, one placement
  */
 
@@ -17,8 +21,8 @@
 typedef struct {
     unsigned int *out[2];
     const unsigned char *luma[2];
-    const unsigned char *cr;
     const unsigned char *cb;
+    const unsigned char *cr;
     const unsigned char *alpha[2];
 } LineState;
 
@@ -33,22 +37,22 @@ unsigned int func_01EAD250(int count, unsigned int x)
     do {
         unsigned int *first = S.out[0];
         unsigned int *second = S.out[1];
-        const unsigned char *cr = S.cr;
         const unsigned char *cb = S.cb;
-        int red = YUVTables[0][*cr];
-        int green = YUVTables[2][*cr] + YUVTables[1][*cb];
-        int blue = YUVTables[3][*cb];
+        const unsigned char *cr = S.cr;
+        int blue = YUVTables[0][*cb];
+        int green = YUVTables[2][*cb] + YUVTables[1][*cr];
+        int red = YUVTables[3][*cr];
         int *luma = clamp_ytable[*S.luma[0]++];
 
         x++;
-        *first = (luma[blue] << 16) | (luma[green] << 8) | luma[red];
+        *first = (luma[red] << 16) | (luma[green] << 8) | luma[blue];
         luma = clamp_ytable[*S.luma[1]++];
-        *second = (luma[blue] << 16) | (luma[green] << 8) | luma[red];
+        *second = (luma[red] << 16) | (luma[green] << 8) | luma[blue];
         S.out[0] = first + 1;
         S.out[1] = second + 1;
         if ((x & 1) == 0) {
-            S.cr = cr + 1;
             S.cb = cb + 1;
+            S.cr = cr + 1;
         }
     } while (--left);
     return x;

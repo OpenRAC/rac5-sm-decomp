@@ -12,9 +12,13 @@
  *   through row_advance the bytes from the end of one converted row to the
  *   next one.
  * Evidence: func_01EAB7E0 and func_01EABD20 call it before they convert. The
- *   format records are those of the YUV_blit functions, and YUVTables is
- *   filled by YUV_init. Callers also pass the height, which is not read; the
- *   use of D_01FD3AE4, which is cleared here, is not established.
+ *   format records are those of the YUV_blit functions, and YUVTables is filled
+ *   by YUV_init. Callers also pass the height, which is not read; the use of
+ *   D_01FD3AE4, which is cleared here, is not established. The factors that
+ *   YUV_init gives to the tables, 2.018 and 0.391 for the byte at S + 0x10 and
+ *   1.596 and 0.814 for the one at S + 0x14, are those of Cb and Cr. Flag
+ *   0x10000 exchanges the planes together with the tables; BinkOpen sets it for
+ *   the older formats BIKf and BIKg, and the films of the game are BIKi.
  * Scope: SCUS_976.15, BOOT 0x01EAB610, one placement
  */
 
@@ -36,8 +40,8 @@ typedef struct {
     unsigned char *dest_next;
     unsigned char *luma;
     unsigned char *luma_next;
-    unsigned char *cr;
     unsigned char *cb;
+    unsigned char *cr;
     unsigned char *alpha;
     unsigned char *alpha_next;
     int pitch;

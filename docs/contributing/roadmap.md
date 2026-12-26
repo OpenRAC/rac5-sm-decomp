@@ -1,110 +1,68 @@
-# Measured starting point and order of work
+# Where the work stands and what is open
 
-1. **Qualify the input (done for the supplied USA ZIP).** The complete ISO has
-   the declared ISO9660 length and matches a public catalogue SHA-1. Its boot
-   ELF is pinned in `config/target.json`. Keep that image as the reference;
-   the earlier 150-sector-short copy is excluded.
-2. **Map the programs (in progress).** The boot is an ELF32 MIPS R5900 executable with one
+Every function of the USA release has its finished code since 23 December 2026: C that
+gives the retail bytes or, for a few, original assembly. The
+[progress snapshot](../../progress/README.md) has the counts and says what each one covers.
+
+## What is done
+
+1. **The input is qualified.** The complete ISO has the declared ISO9660 length and
+   matches a public catalogue SHA-1. Its boot ELF is pinned in `config/target.json`.
+   Keep that image as the reference; an earlier copy that is 150 sectors short is
+   excluded.
+2. **The programs are mapped.** The boot is an ELF32 MIPS R5900 executable with one
    loadable segment, entry `0x01E62508`, and a `.text` section at `0x01E62500`
    (size `0x79CD4`). The disc also has `LVL/FRONTEND.REL` and numbered
-   `LVL/LEVEL_*.REL` files. Their SNR2 headers, relocation tables and exported
-   symbols have been checked across all 21 modules (`docs/build/rel-format.md`).
-   The boot's embedded SNR2 table provides 1,803 named symbols
-   (`docs/build/boot-symbols.md`).
-   A metadata-only comparison with MultiworldGG's USA PS2 runtime map confirms
-   several boot globals and the 12-word loader-site signature
-   (`docs/research/multiworld-crosscheck.md`).
-   The boot loader's two relocation sources and all 21 packed local-fixup
-   streams are now mapped (`docs/build/rel-format.md`). The complete loaded file
-   bytes for the frontend and level 01 have been reproduced and compared
-   directly to EE memory before constructors (`docs/build/relocated-image.md`).
-   Candidate code intervals for all 21 placements are backed by exact
-   jump-relocation site sets and private assembly comparisons
-   (`docs/build/snr2-assembly-intervals.md`). The
-   [frontend and level 01 program gate](../gates/level-program-gate.md) now combines
-   exact assembly with the full original module and two measured relocated
-   images. Further review of other boundaries, shared code, data layout and
-   runtime behavior remains necessary; do not reuse RAC2's
-   WAD layout.
-3. **Establish an assembly baseline (in progress).** The entire 498,900-byte
-   boot `.text` section now reassembles exactly with a measured local SN
-   assembler/linker combination (`docs/build/assembly-status.md`). Copying the
-   pinned non-code sections into ignored local assembly also reproduces all
-   809,872 file-backed boot load bytes. Candidate code intervals in all 21
-   SNR2 placements also reassemble exactly (36,341,888 cumulative bytes by
-   placement), but their remaining bytes are not independent assembly
-   baselines. The first two complete SNR2 module files now have private
-   integration gates, with non-code bytes supplied by the pinned disc. Verify
-   BSS/runtime behavior
-   before calling this a full-program baseline. Non-code copying is not
-   decompilation.
-4. **Identify compiler profiles.** Mangled C++ exports and ProDG SNR2 modules
-   are evidence, not a compiler version (`docs/compiler/compiler-status.md`). Measure
-   signatures on code and SDK-library ranges. Do not copy RAC2's `sdk` or game
-   compiler routing without witness functions and baseline controls. One
-   [boot C-object integration witness](../gates/boot-c-witness.md) preserves all
-   raw retail `PT_LOAD` bytes and header. A combined trial now preserves them
-   initially with twenty C functions linked together (`docs/gates/boot-c-witness.md`). The
-   current C campaign recompiles 1,687 objects and catalogues 1,687 body extents;
-   inline-assembly experiments are excluded, apart from the
-   [reviewed helpers and the marked sites](../gates/boot-match-scope.md). That
-   evidence supports a reviewed boot placement set, not a general compiler or
-   full runtime behavior. The later packaging gate rebuilds the entire ELF
-   file exactly from the linked load image and numeric metadata.
-   The [boot gate](../gates/boot-trial-gate.md) now rebuilds all C objects from
-   SHA-pinned local tools and checks the complete load image reproducibly.
-   1,687 reviewed boot placements are accepted under this limited profile;
-   level programs and the original compiler identity remain open.
-   The [VU overlay audit](../build/dvp-overlays.md) privately reproduces the 31 DVP
-   sections while preserving the exact load segment. An older direct SN-linker
-   output differs in section layout and CRC; the metadata packaging gate now
-   recreates the pinned complete file exactly.
-5. **Catalogue functions.** The boot now has generated next-label bounds for
-   1,315 distinct code addresses (`config/boot/code_intervals.tsv`). They are
-   search limits, not validated function sizes. The linked C witnesses now
-   also have verified candidate body/padding extents
-   (`config/boot/witness_boundaries.tsv`). Review remaining boundaries,
-   padding, aliases and placements before producing a retail function
-   catalogue; commit metadata only.
-   Across levels, the [candidate inventory](../research/level-function-inventory.md)
-   covers all 21 placements and separates bounded call targets from pointer
-   entries and unresolved spans. Review those boundaries and masked duplicate
-   leads before declaring a unique-code denominator.
-   An independent Ghidra pass now corroborates 91,350 candidate boundaries;
-   2,415 masked groups pass data-target and closed local-callgraph checks;
-   1,209 internal-block leads also have a same-body direct edge. Review the
-   remaining disagreements, indirect targets and data references
-   before treating these leads as one shared source family each.
-   A Ghidra body-range pass also flags 1,590 candidate starts inside another
-   body. A full-module pass assigns them to flow-evidence review categories,
-   including 21 newly called entries and 229 linear cases without recovered
-   indirect references. Confirm real ownership and embedded data before
-   accepting function boundaries.
-   A stricter two-analysis pass selects 6,245 returning code segments within
-   3,729 oversized candidate intervals. Internal gaps must be zero; 294,836
-   surrounding bytes remain unique. These are shared-code review leads, not
-   accepted function sizes or a game-wide denominator.
-   A separate full-module audit now identifies 1,117 contiguous switch bodies
-   split by pointer-only case labels; only 62 families survive later context,
-   data-target, callgraph and collision checks.
-   A broader site-paired role audit finds 141,319 conditional links beyond the
-   strict context audit, for a 10,088,660-byte normalized-code scenario.
-   Thirteen reference modules reproduce the same savings as all twenty
-   retained modules under the current proof rules.
-   Different callee implementations can fill the same call role; validate
-   source identity and all remaining function boundaries before using that
-   scenario as a game-wide denominator.
-6. **Start scoped C/C++ matching.** `MEMCARD_Busy__Fv` is the first
-   accepted 16-byte boot placement. The
-   [level C gate](../gates/level-c-witness.md) accepts two authored C functions,
-   8 and 72 bytes, at twenty level placements, plus a 476-byte frontend
-   initializer. Separately, the level-body table accepts 107,988 placements
-   carried by 86,888 sources. Other functions still need reviewed
-   boundaries, compiler profiles and placement
-   checks. The [scoped progress snapshot](../../progress/README.md) records
-   measured status without publishing a premature game-wide percentage.
+   `LVL/LEVEL_*.REL` files. The SNR2 headers, relocation tables and exported symbols
+   of all 21 modules are checked, and the boot loader's two relocation sources and
+   all 21 packed local-fixup streams are mapped
+   ([rel-format.md](../build/rel-format.md)). The boot's embedded SNR2 table provides
+   1,803 named symbols ([boot-symbols.md](../build/boot-symbols.md)). A metadata-only
+   comparison with MultiworldGG's USA PS2 runtime map confirms several boot globals
+   and the 12-word loader-site signature
+   ([multiworld-crosscheck.md](../research/multiworld-crosscheck.md)). The loaded file
+   bytes of the frontend and level 01 have been reproduced and compared with EE memory
+   before constructors ([relocated-image.md](../build/relocated-image.md)). Do not
+   reuse RAC2's WAD layout.
+3. **The assembly baseline is exact.** The 498,900-byte boot `.text` section and the
+   code of all 21 modules (36,341,888 cumulative bytes by placement) reassemble
+   exactly with a measured local SN assembler and linker
+   ([assembly-status.md](../build/assembly-status.md),
+   [snr2-assembly-intervals.md](../build/snr2-assembly-intervals.md)). The non-code
+   bytes are supplied by the pinned disc; copying them is not decompilation.
+4. **The boot is C.** The current C campaign recompiles 1,687 objects and catalogues 1,687 body extents;
+   1,687 reviewed boot placements are accepted. The [boot gate](../gates/boot-trial-gate.md) rebuilds all
+   objects from SHA-pinned local tools and checks the complete load image, and a
+   packaging step recreates the whole ELF file from the linked load image and numeric
+   metadata. The [VU overlay audit](../build/dvp-overlays.md) reproduces the 31 DVP
+   sections. The [accepted scope](../gates/boot-match-scope.md) says what this evidence
+   supports.
+5. **The levels are C.** The [level C gate](../gates/level-c-witness.md) compiles every source again and
+   checks the complete modules. The level-body table accepts 107,988 placements carried by 86,888 sources. Other
+   code of the modules is original assembly or belongs to no function; the
+   [function inventory](../research/level-function-inventory.md) lists it with its
+   measurements.
 
-The tools complete step 1, the SNR2 metadata part of step 2, and the boot's
-file-backed assembly/load-image part of step 3. Runtime and level-program
-baselines and game-wide matching C/C++ remain open. See the
-[boot-only acceptance scope](../gates/boot-match-scope.md) before counting more.
+## What is open
+
+- **Code that the authors probably did not write.** Some functions match only with a
+  `FAKEMATCH` mark ([working rule 6](../../AGENTS.md#seven-working-rules)). A form that
+  gives the same bytes without the mark is always welcome.
+  [`config/fakematch.tsv`](../../config/fakematch.tsv) lists every site with its
+  reason, and the [blocker register](matching-blockers.md) says what was tried.
+- **Names, types and roles.** Most functions are named after their address. The
+  [role index](../../config/function_roles.tsv) says what is known of a function and
+  how sure it is; many entries are inferred, and many functions have none. Bytes do
+  not prove a type or an argument: a wrong one can give the same code. When another
+  program calls or translates a function, compare it with its caller and with the disc.
+- **The function catalogue.** The counted functions are candidate code intervals and
+  relocation-masked shapes, not a reviewed catalogue of the whole game. Different
+  callees can fill the same call role, and two functions with one shape can differ in
+  their data ([inventory](../research/level-function-inventory.md)).
+- **The original compiler.** The accepted sources use several pinned compilers and
+  flag sets ([compiler-status.md](../compiler/compiler-status.md)). They reproduce the
+  bytes; the original executables and the flags of each unit are not identified.
+- **Data and behavior.** The data of the programs still comes from the pinned disc, and
+  the rebuilt programs have not been run through full gameplay.
+- **The PAL release.** It is compared with the USA release by `tools/version_check.py`
+  and has no gates of its own.

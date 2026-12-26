@@ -12,13 +12,14 @@
  *   and count down 450 frames; without a confirmation it is turned off again.
  *   At the end the item texts, the two drawing steps and the fade colour of
  *   the menu are updated.
- * Evidence: g_bProgressive is a named import and the message keys 0x312,
- *   0x313 and 0x32F are the same as in the options menu of the levels
- *   (LEVEL_01 0x0BF708). func_003590 passes the two volumes and the output
- *   mode to the sound system, func_0140E0 opens a dialog and func_013BF0
- *   returns the answer. func_01C360 writes the item texts from the same
- *   settings. The meaning of the settings at 0x10, 0x14 and 0x20 is not
- *   established.
+ * Evidence: g_bProgressive is a named import and the message keys 0x312, 0x313
+ *   and 0x32F are the same as in the options menu of the levels (LEVEL_01
+ *   0x0BF708). func_003590 passes the two volumes and the output mode to the
+ *   sound system, func_0140E0 opens a dialog and func_013BF0 returns the answer.
+ *   func_01C360 writes the item texts from the same settings. The function that
+ *   shows a help message (LEVEL_01:0x0B39F8) tests the field at 0x10 before the
+ *   text and the one at 0x14 before the voice, and the one at 0x20 is copied to
+ *   MCP_WideScreenMaster.
  * Scope: SCUS_976.15, FRONTEND.REL + 0x01BA88; one complete USA placement
  */
 
@@ -26,10 +27,10 @@
 typedef struct {
     int pad_00[3];
     int subtitles;
-    int option_10;
-    int option_14;
+    int help_text;
+    int help_voice;
     int volumes[2];
-    int option_20;
+    int widescreen;
     int pad_24[11];
     unsigned int mode;
 } Settings;
@@ -92,13 +93,13 @@ void func_01BA88(void)
                 D_00027E9C->subtitles = 1 - D_00027E9C->subtitles;
                 break;
             case 3:
-                D_00027E9C->option_10 = 1 - D_00027E9C->option_10;
+                D_00027E9C->help_text = 1 - D_00027E9C->help_text;
                 break;
             case 4:
-                D_00027E9C->option_14 = 1 - D_00027E9C->option_14;
+                D_00027E9C->help_voice = 1 - D_00027E9C->help_voice;
                 break;
             case 5:
-                D_00027E9C->option_20 = 1 - D_00027E9C->option_20;
+                D_00027E9C->widescreen = 1 - D_00027E9C->widescreen;
                 break;
             case 6:
                 func_01BA78();
@@ -120,13 +121,13 @@ void func_01BA88(void)
                 D_00027E9C->subtitles = 1 - D_00027E9C->subtitles;
                 break;
             case 3:
-                D_00027E9C->option_10 = 1 - D_00027E9C->option_10;
+                D_00027E9C->help_text = 1 - D_00027E9C->help_text;
                 break;
             case 4:
-                D_00027E9C->option_14 = 1 - D_00027E9C->option_14;
+                D_00027E9C->help_voice = 1 - D_00027E9C->help_voice;
                 break;
             case 5:
-                D_00027E9C->option_20 = 1 - D_00027E9C->option_20;
+                D_00027E9C->widescreen = 1 - D_00027E9C->widescreen;
                 break;
             case 6:
                 func_01BA78();

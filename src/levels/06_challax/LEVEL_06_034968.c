@@ -12,9 +12,10 @@
  *   locked the button word is left at zero. It then runs three update steps.
  * Evidence: func_080CF0 returns the pad record, func_080E00 the pressed
  *   buttons, func_081050 and func_081090 the first and third stick bytes, and
- *   func_033ED8 converts a stick byte to an axis value. What the three final
- *   steps func_0344B0, func_03D650 and func_047BE8 do in detail is not covered
- *   here.
+ *   func_033ED8 converts a stick byte to an axis value. The controller update
+ *   (LEVEL_01:0x0876B8), which fills the record, stores the left stick in the
+ *   bytes 8 and 9 and the right one in 10 and 11. What the three final steps
+ *   func_0344B0, func_03D650 and func_047BE8 do in detail is not covered here.
  * Scope: SCUS_976.15, LEVEL_06.REL + 0x034968; 20 complete USA placements
  *   share this behavior
  */
@@ -30,10 +31,10 @@ typedef struct V4 {
 typedef struct Pad {
     char pad00[4];
     int buttons;
-    unsigned char right_x;
-    unsigned char right_y;
     unsigned char left_x;
     unsigned char left_y;
+    unsigned char right_x;
+    unsigned char right_y;
 } Pad;
 
 struct Obj;
@@ -111,9 +112,9 @@ void func_034968(Obj *obj, float dt)
         pad = func_080CF0(mode);
         obj->pressed = func_080E00(mode);
         x0 = func_081050(pad);
-        y0 = pad->right_y;
+        y0 = pad->left_y;
         x1 = func_081090(pad);
-        y1 = pad->left_y;
+        y1 = pad->right_y;
         obj->strength = func_044BD8(obj, &obj->move, x0, y0, pad->buttons, obj->pressed);
         if (obj->locked == 0) {
             obj->buttons = pad->buttons;

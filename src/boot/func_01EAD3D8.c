@@ -9,7 +9,11 @@
  *   eight bits.
  * Evidence: The pixel format table at 0x01EFC0E0 holds its address for the
  *   32-bit format with alpha. The pointer at offset 0x18 of S is only used by
- *   the alpha versions.
+ *   the alpha versions. The factors that YUV_init gives to the tables, 2.018 and
+ *   0.391 for the byte at S + 0x10 and 1.596 and 0.814 for the one at S + 0x14,
+ *   are those of Cb and Cr. Flag 0x10000 exchanges the planes together with the
+ *   tables; BinkOpen sets it for the older formats BIKf and BIKg, and the films
+ *   of the game are BIKi.
  * Scope: SCUS_976.15, BOOT 0x01EAD3D8, one placement
  */
 
@@ -17,8 +21,8 @@
 typedef struct {
     unsigned int *out[2];
     const unsigned char *luma[2];
-    const unsigned char *cr;
     const unsigned char *cb;
+    const unsigned char *cr;
     const unsigned char *alpha[2];
 } LineState;
 
@@ -30,19 +34,19 @@ void func_01EAD3D8(unsigned int x, int count)
 {
     while (count--) {
         unsigned int *out = S.out[0];
-        const unsigned char *cr = S.cr;
         const unsigned char *cb = S.cb;
-        int red = YUVTables[0][*cr];
-        int green = YUVTables[2][*cr] + YUVTables[1][*cb];
-        int blue = YUVTables[3][*cb];
+        const unsigned char *cr = S.cr;
+        int blue = YUVTables[0][*cb];
+        int green = YUVTables[2][*cb] + YUVTables[1][*cr];
+        int red = YUVTables[3][*cr];
         int *luma = clamp_ytable[*S.luma[0]++];
 
-        *out = (*S.alpha[0]++ << 24) | (luma[blue] << 16) | (luma[green] << 8) | luma[red];
+        *out = (*S.alpha[0]++ << 24) | (luma[red] << 16) | (luma[green] << 8) | luma[blue];
         S.out[0] = out + 1;
         x++;
         if ((x & 1) == 0) {
-            S.cr = cr + 1;
             S.cb = cb + 1;
+            S.cr = cr + 1;
         }
     }
 }

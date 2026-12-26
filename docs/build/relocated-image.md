@@ -57,7 +57,7 @@ Ryllus and lobby reconstructions. Save states and EE memory dumps remain local.
 
 This establishes the **loader output** for four modules at the measured
 bases. The remaining 17 module placements still need full pre-constructor
-comparison. See the [roadmap](../contributing/roadmap.md) for the next gates.
+comparison. The [roadmap](../contributing/roadmap.md) lists what else is open.
 
 Later [frontend](frontend-assembly.md) and
 [level 01](level-01-assembly.md) assembly experiments rebuilt candidate
