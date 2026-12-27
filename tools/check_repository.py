@@ -23,9 +23,13 @@ PRIVATE_SUFFIXES = (
 # other tracked files retain the strict one-megabyte default.
 LARGE_TRACKED = {
     "config/cflags.txt": 2_000_000,
-    "config/function_roles.tsv": 24_000_000,
+    "config/function_roles.tsv": 32_000_000,
     "config/levels/body_sources.tsv": 20_000_000,
     "config/levels/bodies.tsv": 8_000_000,
+    "config/versions/pal/levels/bodies.tsv": 10_000_000,
+    "config/versions/pal/levels/placements.tsv": 3_000_000,
+    "config/versions/pal/shape_units.tsv": 2_000_000,
+    "progress/pal/report.json": 6_000_000,
     "progress/report.json": 6_000_000,
 }
 

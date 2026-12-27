@@ -197,9 +197,14 @@ def read_table(path: Path | None = None) -> list[Row]:
     return list(_read(path or TABLE))
 
 
+def read_usa_table(path: Path | None = None) -> list[Row]:
+    """The marks of the USA sources, without those of the European ones under src/pal/."""
+    return [row for row in read_table(path) if not row[0].startswith("src/pal/")]
+
+
 def marked_sources(rows: list[Row] | None = None) -> dict[str, int]:
-    """Accepted source -> its number of sites, from the table."""
-    return dict(Counter(row[0] for row in (read_table() if rows is None else rows)))
+    """Accepted source -> its number of sites, by default from the USA part of the table."""
+    return dict(Counter(row[0] for row in (read_usa_table() if rows is None else rows)))
 
 
 def describe(rows: list[Row]) -> str:

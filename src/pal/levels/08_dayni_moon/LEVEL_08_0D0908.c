@@ -1,0 +1,181 @@
+/* RAC5 role
+ * Symbol: func_0D0908
+ * Name: DrawMapScreen
+ * Kind: inferred
+ * Subsystem: Interface / Map screen
+ * Confidence: medium
+ * Behavior: Draws one full-screen page: a dark background, a framed area,
+ *   the name of the current level, a zoomed and scrolled picture with a marker
+ *   on it, and four captions with two icons. When the picture data is not
+ *   loaded a message text is drawn instead, and when the level has no name a
+ *   fallback text is used.
+ * Evidence: func_0B12B0 and func_0B1250 test whether the data around
+ *   D_00302FB0 is present, and the texture of its seventh chunk is drawn at
+ *   the panel center moved by D_002499D8 and D_002499DC times the zoom
+ *   D_00249A38 while func_02A968(4) mirrors it. func_0D03B8 draws markers and
+ *   func_0D07F8 draws one at a position derived from D_00249A48 and
+ *   D_00249A4C. The page name is inferred from these uses; the texts behind
+ *   the ids are not decoded.
+ * Scope: SCES_550.19, LEVEL_08.REL + 0x0D1668
+ */
+
+/* LEVEL_08.REL:0x0D1668 */
+typedef struct {
+    int left;
+    int top;
+    int right;
+    int bottom;
+} Rect;
+
+typedef struct {
+    unsigned short left;
+    unsigned short pad_02;
+    unsigned short top;
+    unsigned short pad_06;
+    unsigned short right;
+    unsigned short pad_0A;
+    unsigned short bottom;
+    unsigned short pad_0E;
+    int center_x;
+    int center_y;
+} Panel;
+
+typedef struct {
+    char pad_00[0x1C6C];
+    int map;
+} Game;
+
+typedef struct {
+    char pad_00[0x1800];
+    void *texture;
+    char pad_1804[0x10000 - 0x1804];
+} Chunk;
+
+typedef struct {
+    char pad_00[0x54];
+    void *list;
+} DisplayState;
+
+extern DisplayState db_dlist;
+extern Game *D_0023CB2C;
+extern Panel D_0037AC70;
+extern int D_002499D8;
+extern int D_002499DC;
+extern float D_00249A38;
+extern float D_00249A48;
+extern float D_00249A4C;
+extern Chunk D_00302FB0[];
+
+extern void func_0B6DE8(short x, short y, short right, short bottom, unsigned int color);
+extern int func_0B8F90(unsigned int index, int enable);
+extern void func_0B93E0(int id, unsigned int color, float time);
+extern int func_0B9040(unsigned int id, Rect *out, float time);
+extern void func_0B35D8(unsigned int color);
+extern long func_0B12B0(void);
+extern long func_0B1250(void);
+extern int func_143480(int map, int kind);
+extern void func_0B35E8(int shadow);
+extern int func_0B2F78(Rect *rect);
+extern void func_0B50C8(short x, short y, int text);
+extern void func_0B57D8(short x, short y, int text);
+extern void func_0B41F8(short x, short y, int text);
+extern void func_0B4490(short x, short y, int text, float sx, float sy);
+extern int func_1439E8(int id);
+extern void func_0B3A38(unsigned int left, unsigned int top, unsigned int right, unsigned int bottom, int on);
+extern void dlib_displist_set_tex_clamp__FP13DLIB_DISPLISTbT1(void *list, int u, int v);
+extern int func_02A968(unsigned int bit);
+extern void func_0B79F8(void *texture, short x, short y, unsigned short width, unsigned short height, unsigned short u0,
+                        unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
+extern void func_0D03B8(void);
+extern void func_0B2598(float px, float py, float *ox, float *oy);
+extern void func_0D0048(short *px, short *py, float x, float y);
+extern void func_0D07F8(short x, short y, int size, unsigned int back, unsigned int front);
+extern void func_0B39E0(void);
+extern void func_0B9D38(int id, int a, int b, int c, float sx, float sy, float angle, unsigned int color, float time);
+
+static __inline__ Chunk *GetChunk(int index)
+{
+    return &D_00302FB0[index];
+}
+
+static __inline__ void FillRect(const Rect *rect, unsigned int color)
+{
+    func_0B6DE8(rect->left, rect->top, rect->right, rect->bottom, color);
+}
+
+static __inline__ void DrawIcon(int id, float scale, float time)
+{
+    func_0B9D38(id, 0, 0, 0, scale, scale, 0.0f, 0xFFFFFFFF, time);
+}
+
+void func_0D0908(void)
+{
+    Rect rect;
+
+    func_0B6DE8(0, 0, 0x1E0, 0x110, 0xFF100000);
+    func_0B8F90(0x54C, 0);
+    func_0B8F90(0x54D, 0);
+    func_0B93E0(0x37, 0xFFFFFFFF, 0.0f);
+    func_0B9040(0x20A, &rect, 0.0f);
+    FillRect(&rect, 0xFF8C6F48);
+    func_0B35D8(0xFFFFFFFF);
+    func_0B9040(0x20B, &rect, 0.0f);
+    if (func_0B12B0()) {
+        int name = func_143480(D_0023CB2C->map, 0);
+
+        if (name != 0) {
+            func_0B35E8(0);
+            func_0B50C8(func_0B2F78(&rect), rect.bottom, name);
+            func_0B35E8(1);
+        } else {
+            func_0B50C8(func_0B2F78(&rect), rect.bottom, func_1439E8(0x15ED));
+        }
+    }
+    {
+        float fx = 0.0f;
+        float fy = 0.0f;
+        short px = 0;
+        short py = 0;
+
+        if (func_0B12B0()) {
+            if (func_0B1250()) {
+                Panel *panel = &D_0037AC70;
+                void *list;
+
+                func_0B3A38(panel->top, panel->left, panel->right, panel->bottom, 1);
+                list = db_dlist.list;
+                dlib_displist_set_tex_clamp__FP13DLIB_DISPLISTbT1(list, 1, 1);
+                if (func_02A968(4)) {
+                    func_0B79F8(GetChunk(6)->texture, (float)panel->center_x - (float)D_002499D8 * D_00249A38,
+                                (float)panel->center_y + (float)D_002499DC * D_00249A38, D_00249A38 * 512.0f, D_00249A38 * 512.0f,
+                                0x1FF, 0, 0, 0x1FF, 0xFFFFFFFF);
+                    dlib_displist_set_tex_clamp__FP13DLIB_DISPLISTbT1(list, 0, 0);
+                } else {
+                    func_0B79F8(GetChunk(6)->texture, (float)panel->center_x + (float)D_002499D8 * D_00249A38,
+                                (float)panel->center_y + (float)D_002499DC * D_00249A38, D_00249A38 * 512.0f, D_00249A38 * 512.0f,
+                                0, 0, 0x1FF, 0x1FF, 0xFFFFFFFF);
+                    dlib_displist_set_tex_clamp__FP13DLIB_DISPLISTbT1(list, 0, 0);
+                }
+                func_0D03B8();
+                func_0B2598(D_00249A48, D_00249A4C, &fx, &fy);
+                func_0D0048(&px, &py, fx, fy);
+                func_0D07F8(px, py, 0xC, 0xA0000000, 0xFFFFFFFF);
+                func_0B39E0();
+            }
+        } else {
+            func_0B50C8(0xF0, 0x88, func_1439E8(0x1732));
+        }
+    }
+    func_0B9040(0x20C, &rect, 0.0f);
+    func_0B57D8(rect.right, rect.bottom, func_1439E8(0x15EE));
+    func_0B9040(0x20D, &rect, 0.0f);
+    func_0B41F8(rect.left, rect.bottom, func_1439E8(0x1681));
+    func_0B8F90(0x54C, 1);
+    func_0B8F90(0x54D, 1);
+    DrawIcon(0x54C, 1.0f, 0.0f);
+    DrawIcon(0x54D, 1.0f, 0.0f);
+    func_0B9040(0x208, &rect, 0.0f);
+    func_0B4490(rect.left, rect.bottom, func_1439E8(0x15EB), 0.9f, 0.9f);
+    func_0B9040(0x209, &rect, 0.0f);
+    func_0B4490(rect.left, rect.bottom, func_1439E8(0x15EA), 0.9f, 0.9f);
+}

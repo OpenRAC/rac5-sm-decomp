@@ -1,0 +1,145 @@
+/* RAC5 role
+ * Symbol: func_0DD3B0
+ * Name: BuildModShopPanel
+ * Kind: inferred
+ * Subsystem: Frontend / Shop
+ * Confidence: medium
+ * Behavior: Resets the panel D_0037BD98 and two flags, then visits every
+ *   owned entry of the save data. For each valid one it tests the 43 items
+ *   against its three slots, collects item number, price and name of those not
+ *   yet installed, and appends one panel record when any was found; it notes
+ *   whether anything is offered and whether the player's currency covers one
+ *   of the prices. Finally it reads the panel rectangles from the layout table
+ *   and passes them to the panel.
+ * Evidence: func_025388 matches an item to a gadget slot, func_025518 tests
+ *   an installed slot, func_0252B8 returns an item record and func_0E42C8
+ *   appends a 64-byte record to the panel. The compared save field at 0x1C68
+ *   is taken to be the currency because prices are compared with it; the names
+ *   of the items are unknown.
+ * Scope: SCES_550.19, LEVEL_08.REL + 0x0DE198
+ */
+
+/* LEVEL_08.REL:0x0DE198 */
+/* 30 steps of 1/25 s: what the game does in one step of its 25 a second, against the 30 of the USA release. */
+#define STEP (30.0f * (1.0f / 25.0f))
+
+typedef struct {
+    int x, y, right, bottom;
+} Rect;
+
+typedef struct {
+    int values[3];
+} Triple;
+
+typedef struct {
+    char pad00[0x14];
+    int name;
+    int price;
+} ItemInfo;
+
+typedef struct {
+    char pad00[0x18];
+    int label;
+} WeaponInfo;
+
+typedef struct {
+    char pad0000[0x80];
+    int owned[25];
+    unsigned int ownedCount;
+    char pad00E8[0x1C68 - 0xE8];
+    unsigned int bolts;
+} SaveData;
+
+typedef struct {
+    char bytes[4];
+} Panel;
+
+extern unsigned int D_0024D5B8;
+extern Panel D_0037BD98;
+extern unsigned char D_0024D4A8;
+extern unsigned char D_0024D4AA;
+extern SaveData *D_0023CB2C[1];
+extern Triple D_0025E1A0;
+
+extern void *memset(void *destination, int value, unsigned int size);
+extern int func_0E4218(Panel *panel, unsigned int flags);
+extern int func_025748(int category, int selector);
+extern int func_025388(int first, int second, unsigned int index, int fourth);
+extern unsigned int func_0255A8(int item);
+extern int func_025518(int category, int index, int selector);
+extern ItemInfo *func_0252B8(int index);
+extern WeaponInfo *func_024EF0(int index, int level);
+extern int func_0E42C8(Panel *panel, int label, int icon0, int icon1, int icon2, unsigned int color, int name0, int name1, int name2, int category, int item0, int item1, int item2, int price0, int price1, int price2);
+extern int func_0E4458(Panel *panel);
+extern int func_0B9040(unsigned int id, Rect *out, float value);
+extern void func_0E3EE0(Panel *panel, Rect *a, Rect *b, Rect *c, Rect *d, Rect *e, Rect *f, Rect *g, Rect *h, Rect *i);
+extern void func_0E40F0(Panel *panel, Rect *rect);
+extern int func_0B2FD8(Rect *rect);
+extern void func_0E4118(Panel *panel, int width, int margin);
+extern void func_0E4138(Panel *panel, float spacing);
+
+void func_0DD3B0(void)
+{
+    unsigned int i;
+
+    func_0E4218(&D_0037BD98, D_0024D5B8);
+    D_0024D4A8 = 0;
+    D_0024D4AA = 0;
+    for (i = 0; i < D_0023CB2C[0]->ownedCount; i++) {
+        int category = D_0023CB2C[0]->owned[i];
+
+        if (func_025748(category, -1)) {
+            char items[3];
+            int prices[3];
+            Triple names;
+            int found = 0;
+
+            memset(items, 0, sizeof(items));
+            memset(prices, 0, sizeof(prices));
+            names = D_0025E1A0;
+            {
+                unsigned int item;
+
+                for (item = 0; item < 43; item++) {
+                    unsigned int slot;
+
+                    for (slot = 0; slot < 3; slot++) {
+                        if (func_025388(category, item, slot, -1) && func_0255A8(item) && !func_025518(category, item, -1)) {
+                            items[slot] = item;
+                            prices[slot] = func_0252B8((char)item)->price;
+                            names.values[slot] = func_0252B8(items[slot])->name;
+                            if (D_0023CB2C[0]->bolts >= (unsigned int)prices[slot])
+                                D_0024D4AA = 1;
+                            D_0024D4A8 = 1;
+                            found = 1;
+                        }
+                    }
+                }
+            }
+            if (found) {
+                func_0E42C8(&D_0037BD98, func_024EF0(category, -1)->label, items[0] ? 0x3B : 0, items[1] ? 0x3C : 0, items[2] ? 0x3D : 0, 0xFFFFFFFF,
+                            names.values[0], names.values[1], names.values[2], category, items[0], items[1], items[2], prices[0], prices[1], prices[2]);
+            }
+        }
+    }
+    func_0E4458(&D_0037BD98);
+    {
+        Rect a, b, c, d, e, f, g, h, k;
+
+        func_0B9040(0x227, &a, 0.0f);
+        func_0B9040(0x228, &b, 0.0f);
+        func_0B9040(0x22B, &c, 0.0f);
+        func_0B9040(0x22C, &d, 0.0f);
+        func_0B9040(0x22D, &e, 0.0f);
+        func_0B9040(0x226, &f, 0.0f);
+        func_0B9040(0x22B, &g, 0.0f);
+        func_0B9040(0x22C, &h, 0.0f);
+        func_0B9040(0x22D, &k, 0.0f);
+        func_0E3EE0(&D_0037BD98, &a, &b, &c, &d, &e, &f, &g, &h, &k);
+        func_0B9040(0x229, &a, 0.0f);
+        func_0E40F0(&D_0037BD98, &a);
+        func_0B9040(0x226, &a, 0.0f);
+        func_0E4118(&D_0037BD98, func_0B2FD8(&a), 0x10);
+        func_0E4138(&D_0037BD98, (8.0f * STEP));
+    }
+}

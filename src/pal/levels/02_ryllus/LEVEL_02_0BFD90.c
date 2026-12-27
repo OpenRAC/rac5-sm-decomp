@@ -1,0 +1,74 @@
+/* RAC5 role
+ * Symbol: func_0BFD90
+ * Name: DrawMessagePanel
+ * Kind: descriptive
+ * Subsystem: HUD / Text panel
+ * Confidence: high
+ * Behavior: Draws the message panel of one slot. It first applies the screen
+ *   offset for the slot. The text panel is drawn while the timer of the slot
+ *   runs, and only during every other 8 ticks when the slot is set to blink.
+ *   While the timer runs it also draws one sprite at the left and one at the
+ *   right edge of the panel, at half its height, and when the slot is marked
+ *   as newly opened it clears that mark, sets a second one and plays sound 10.
+ * Evidence: LEVEL_01_0B9200 lays out the same panels D_0033FE48 and picks
+ *   the two sprite numbers in D_00211980 and D_00211988, and LEVEL_01_0B8E68
+ *   counts down the timers in D_00211768. func_0B1E10 draws a text panel,
+ *   func_0B5D10 a sprite and func_0BC930 plays a sound by index. What the mark
+ *   in D_002119A0 is used for is not known.
+ * Scope: SCES_550.19, LEVEL_02.REL + 0x0C0A48
+ */
+
+/* LEVEL_02.REL:0x0C0A48 */
+typedef struct {
+    int left;
+    int top;
+    int right;
+    int bottom;
+    char pad_10[0x54 - 0x10];
+} Panel;
+
+extern unsigned int D_00211768[];
+extern unsigned char D_00211770[];
+extern int D_00211980[];
+extern int D_00211988[];
+extern unsigned char D_00211998[];
+extern unsigned char D_002119A0[];
+extern Panel D_0033FE48[];
+
+extern float *func_0BB778(int index);
+extern void func_0AF790(int mode, float *offset);
+typedef struct {
+    char pad[0x3C];
+    int language;
+} Settings;
+extern Settings *D_00208C2C;
+extern void func_0B2578(Panel *panel, float sx, float sy);
+extern int func_0AEFC0(char *record);
+extern void func_0B5D10(unsigned int item, unsigned char mode, int x, int y, float scale_x, float scale_y, float angle, unsigned int color, float amount);
+extern int func_0BC930(int index);
+
+static __inline__ void DrawSprite(int item, int x, int y)
+{
+    func_0B5D10(item, 1, x, y, 1.0f, 1.0f, 0.0f, 0xFFFFFFFF, 0.0f);
+}
+
+void func_0BFD90(int slot)
+{
+    func_0AF790(slot, func_0BB778(4));
+    if ((!D_00211770[slot] && D_00211768[slot]) || (D_00211770[slot] && (D_00211768[slot] & 8)))
+    {
+        float scale = 1.0f;
+        if (D_00208C2C->language == 4)
+            scale = 0.9f;
+        func_0B2578(&D_0033FE48[slot], scale, scale);
+    }
+    if (D_00211768[slot]) {
+        DrawSprite(D_00211980[slot], D_0033FE48[slot].left + 1, func_0AEFC0((char *)&D_0033FE48[slot]));
+        DrawSprite(D_00211988[slot], D_0033FE48[slot].right - 1, func_0AEFC0((char *)&D_0033FE48[slot]));
+        if (D_00211998[slot]) {
+            D_00211998[slot] = 0;
+            D_002119A0[slot] = 1;
+            func_0BC930(10);
+        }
+    }
+}

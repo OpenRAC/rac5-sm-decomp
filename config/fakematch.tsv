@@ -2595,3 +2595,450 @@ src/levels/shared/LEVEL_22_08D5E8.c	SetVertex	ordinary	the do { } while (0) of t
 src/levels/shared/LEVEL_22_08D858.c	SetVertex	ordinary	the do { } while (0) group only steers the compiler; without it the code is 20 bytes longer
 src/levels/shared/LEVEL_22_145180.c	func_145180	ordinary	the do { } while (0) group only steers the compiler; without it 115 of 881 words differ
 src/levels/shared/LEVEL_22_146010.cc	func_146010	ordinary	both values are set again before anybody reads them; the choice only accounts for a second copy of the peak; without it the code is 8 bytes shorter
+src/pal/boot/MCP_FontStringPixelLength__FPCcUi.c	MCP_FontStringPixelLength__FPCcUi	barrier	Keep width in s0 across both calls. GCC otherwise swaps it with the index
+src/pal/levels/01_pokitaru/LEVEL_01_019098.c	func_019098	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_03C810.cc	func_03C810	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/01_pokitaru/LEVEL_01_03C810.cc	func_03C810	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/01_pokitaru/LEVEL_01_03C810.cc	func_03C810	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/01_pokitaru/LEVEL_01_03C810.cc	func_03C810	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/01_pokitaru/LEVEL_01_041178.c	func_041178	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/01_pokitaru/LEVEL_01_058EF8.c	func_058EF8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/01_pokitaru/LEVEL_01_06CEE8.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/01_pokitaru/LEVEL_01_0C5490.c	func_0C5490	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/01_pokitaru/LEVEL_01_0DCE20.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_0EAEA0.c	func_0EAEA0	ordinary	the do { } while (0) group only steers the compiler; without it 717 words differ in PAL
+src/pal/levels/01_pokitaru/LEVEL_01_0EAEA0.c	func_0EAEA0	ordinary	the do { } while (0) group only steers the compiler; without it 94 words differ in PAL
+src/pal/levels/01_pokitaru/LEVEL_01_1373F8.cc	func_1373F8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_150340.c	func_150340	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_162968.c	func_162968	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_162968.c	func_162968	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_172560.c	func_172560	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/01_pokitaru/LEVEL_01_173700.cc	func_173700	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_174298.c	func_174298	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/01_pokitaru/LEVEL_01_174BD8.c	func_174BD8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_1774B8.c	func_1774B8	ordinary	a test without effect. Retail loads orbit->sweep ahead of this loop and keeps the constants of the step inside it, which shows one more use of the sweep behind the call; no instruction of it is left. That it is a comparison with the angle is a guess
+src/pal/levels/01_pokitaru/LEVEL_01_186F10.c	func_186F10	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/01_pokitaru/LEVEL_01_186F10.c	func_186F10	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/01_pokitaru/LEVEL_01_18AFA0.c	func_18AFA0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 16 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_019B20.c	func_019B20	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_041798.cc	func_041798	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/02_ryllus/LEVEL_02_041798.cc	func_041798	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/02_ryllus/LEVEL_02_041798.cc	func_041798	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/02_ryllus/LEVEL_02_041798.cc	func_041798	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/02_ryllus/LEVEL_02_046100.c	func_046100	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/02_ryllus/LEVEL_02_05DE20.c	func_05DE20	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/02_ryllus/LEVEL_02_072368.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/02_ryllus/LEVEL_02_0CBDA0.c	func_0CBDA0	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/02_ryllus/LEVEL_02_0E37B0.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_13D770.cc	func_13D770	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_156BB8.c	func_156BB8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_16EB58.c	func_16EB58	register	Keep the state in s3 so the particle mask takes s4
+src/pal/levels/02_ryllus/LEVEL_02_177378.c	func_177378	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_177378.c	func_177378	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_187388.c	func_187388	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/02_ryllus/LEVEL_02_188528.cc	func_188528	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_1890C0.c	func_1890C0	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/02_ryllus/LEVEL_02_189A00.c	func_189A00	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_18DD48.c	func_18DD48	ordinary	a test without effect. Retail loads orbit->sweep ahead of this loop and keeps the constants of the step inside it, which shows one more use of the sweep behind the call; no instruction of it is left. That it is a comparison with the angle is a guess
+src/pal/levels/02_ryllus/LEVEL_02_19CEA0.c	func_19CEA0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_19CEA0.c	func_19CEA0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/02_ryllus/LEVEL_02_19FF98.cc	func_19FF98	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 56 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_1A22D0.c	func_1A22D0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 12 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_1CE4A8.c	func_1CE4A8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/02_ryllus/LEVEL_02_1CE4A8.c	func_1CE4A8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_018EA0.c	func_018EA0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_03AAD0.cc	func_03AAD0	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/03_kalidon/LEVEL_03_03AAD0.cc	func_03AAD0	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/03_kalidon/LEVEL_03_03AAD0.cc	func_03AAD0	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/03_kalidon/LEVEL_03_03AAD0.cc	func_03AAD0	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/03_kalidon/LEVEL_03_03F438.c	func_03F438	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/03_kalidon/LEVEL_03_057368.c	func_057368	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/03_kalidon/LEVEL_03_06B870.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/03_kalidon/LEVEL_03_0C5278.c	func_0C5278	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/03_kalidon/LEVEL_03_0DCC08.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_135758.cc	func_135758	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_141010.c	func_141010	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_14F7D0.c	func_14F7D0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_15CE38.c	func_15CE38	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_15CE38.c	func_15CE38	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_16EB60.c	func_16EB60	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/03_kalidon/LEVEL_03_16FD00.cc	func_16FD00	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_170898.c	func_170898	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/03_kalidon/LEVEL_03_1711D8.c	func_1711D8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_173AB8.c	func_173AB8	ordinary	a test without effect. Retail loads orbit->sweep ahead of this loop and keeps the constants of the step inside it, which shows one more use of the sweep behind the call; no instruction of it is left. That it is a comparison with the angle is a guess
+src/pal/levels/03_kalidon/LEVEL_03_187620.c	func_187620	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_187620.c	func_187620	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/03_kalidon/LEVEL_03_18F358.c	func_18F358	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 16 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_1C1A48.c	func_1C1A48	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/03_kalidon/LEVEL_03_1C1A48.c	func_1C1A48	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_018DF8.c	func_018DF8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_032A98.c	func_032A98	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_03E230.cc	func_03E230	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/04_metalis/LEVEL_04_03E230.cc	func_03E230	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/04_metalis/LEVEL_04_03E230.cc	func_03E230	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/04_metalis/LEVEL_04_03E230.cc	func_03E230	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/04_metalis/LEVEL_04_042B98.c	func_042B98	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/04_metalis/LEVEL_04_05A8B8.c	func_05A8B8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/04_metalis/LEVEL_04_06EAC8.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/04_metalis/LEVEL_04_0CACA8.c	func_0CACA8	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/04_metalis/LEVEL_04_0E26E0.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_0F06A0.c	func_0F06A0	ordinary	the do { } while (0) group only steers the compiler; without it 717 words differ in PAL
+src/pal/levels/04_metalis/LEVEL_04_0F06A0.c	func_0F06A0	ordinary	the do { } while (0) group only steers the compiler; without it 94 words differ in PAL
+src/pal/levels/04_metalis/LEVEL_04_143808.cc	func_143808	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_15CA90.c	func_15CA90	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_16A148.c	func_16A148	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_16A148.c	func_16A148	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_17FA58.c	func_17FA58	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/04_metalis/LEVEL_04_180BF8.cc	func_180BF8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_181790.c	func_181790	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/04_metalis/LEVEL_04_1820D0.c	func_1820D0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_1849B0.c	func_1849B0	ordinary	a test without effect. Retail loads orbit->sweep ahead of this loop and keeps the constants of the step inside it, which shows one more use of the sweep behind the call; no instruction of it is left. That it is a comparison with the angle is a guess
+src/pal/levels/04_metalis/LEVEL_04_1924B0.c	func_1924B0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/04_metalis/LEVEL_04_1924B0.c	func_1924B0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/04_metalis/LEVEL_04_195C98.c	func_195C98	ordinary	the do { } while (0) group only steers the compiler; without it 15 of 114 words differ
+src/pal/levels/04_metalis/LEVEL_04_195C98.c	func_195C98	ordinary	the do { } while (0) group only steers the compiler; without it 4 of 114 words differ
+src/pal/levels/04_metalis/LEVEL_04_19A7D0.c	func_19A7D0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_018760.c	func_018760	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_03A410.cc	func_03A410	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_03A410.cc	func_03A410	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/05_medical_outpost/LEVEL_05_03A410.cc	func_03A410	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_03A410.cc	func_03A410	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_03ED78.c	func_03ED78	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_056AD0.c	func_056AD0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_06AB50.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_0C3A38.c	func_0C3A38	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/05_medical_outpost/LEVEL_05_0DB158.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_132D60.cc	func_132D60	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_14BD30.c	func_14BD30	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_157168.c	func_157168	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_157168.c	func_157168	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_1662E8.c	func_1662E8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_167488.cc	func_167488	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_168020.c	func_168020	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_168960.c	func_168960	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_178888.c	func_178888	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_178888.c	func_178888	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/05_medical_outpost/LEVEL_05_17D778.c	func_17D778	ordinary	the do { } while (0) group only steers the compiler; without it 31 of 475 words differ
+src/pal/levels/05_medical_outpost/LEVEL_05_17D778.c	func_17D778	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/05_medical_outpost/LEVEL_05_1AA6A0.c	AwardSkillPoint	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_017940.c	func_017940	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_038F38.cc	func_038F38	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/06_challax/LEVEL_06_038F38.cc	func_038F38	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/06_challax/LEVEL_06_038F38.cc	func_038F38	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/06_challax/LEVEL_06_038F38.cc	func_038F38	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/06_challax/LEVEL_06_03D8A0.c	func_03D8A0	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/06_challax/LEVEL_06_0557A8.c	func_0557A8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/06_challax/LEVEL_06_069CA8.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/06_challax/LEVEL_06_0BFD90.c	func_0BFD90	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/06_challax/LEVEL_06_0D7720.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_12DA40.cc	func_12DA40	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_146A38.c	func_146A38	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_153078.c	func_153078	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_153078.c	func_153078	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_161190.c	func_161190	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/06_challax/LEVEL_06_162330.cc	func_162330	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_162EC8.c	func_162EC8	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/06_challax/LEVEL_06_163808.c	func_163808	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_17A138.c	func_17A138	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/06_challax/LEVEL_06_17A138.c	func_17A138	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/06_challax/LEVEL_06_180130.cc	func_180130	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_019800.c	func_019800	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_03CDE0.cc	func_03CDE0	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/07_dreamtime/LEVEL_07_03CDE0.cc	func_03CDE0	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/07_dreamtime/LEVEL_07_03CDE0.cc	func_03CDE0	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/07_dreamtime/LEVEL_07_03CDE0.cc	func_03CDE0	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/07_dreamtime/LEVEL_07_041748.c	func_041748	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/07_dreamtime/LEVEL_07_0596D8.c	func_0596D8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/07_dreamtime/LEVEL_07_06DD68.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/07_dreamtime/LEVEL_07_0C74F0.c	func_0C74F0	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/07_dreamtime/LEVEL_07_0DEC10.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_0EBCA0.c	func_0EBCA0	ordinary	the do { } while (0) group only steers the compiler; without it 717 words differ in PAL
+src/pal/levels/07_dreamtime/LEVEL_07_0EBCA0.c	func_0EBCA0	ordinary	the do { } while (0) group only steers the compiler; without it 94 words differ in PAL
+src/pal/levels/07_dreamtime/LEVEL_07_13A380.cc	func_13A380	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_153668.c	func_153668	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_160518.c	func_160518	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_160518.c	func_160518	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_17BE58.c	func_17BE58	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/07_dreamtime/LEVEL_07_17CFF8.cc	func_17CFF8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_17DB90.c	func_17DB90	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/07_dreamtime/LEVEL_07_17E4D0.c	func_17E4D0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_17FFF0.c	func_17FFF0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_193FF0.c	func_193FF0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_193FF0.c	func_193FF0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/07_dreamtime/LEVEL_07_19B028.c	func_19B028	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/07_dreamtime/LEVEL_07_1C15F8.cc	func_1C15F8	register	Keep the horizontal multiplier in f3 so the lift uses f4
+src/pal/levels/08_dayni_moon/LEVEL_08_019A80.c	func_019A80	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_035D10.c	func_035D10	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_041918.cc	func_041918	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/08_dayni_moon/LEVEL_08_041918.cc	func_041918	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/08_dayni_moon/LEVEL_08_041918.cc	func_041918	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/08_dayni_moon/LEVEL_08_041918.cc	func_041918	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/08_dayni_moon/LEVEL_08_046280.c	func_046280	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/08_dayni_moon/LEVEL_08_05E210.c	func_05E210	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/08_dayni_moon/LEVEL_08_072730.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/08_dayni_moon/LEVEL_08_0D03B8.c	func_0D03B8	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/08_dayni_moon/LEVEL_08_0E7DF0.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_1487F0.cc	func_1487F0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_1627C0.c	func_1627C0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_1748A0.c	func_1748A0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_1748A0.c	func_1748A0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_18E840.c	func_18E840	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/08_dayni_moon/LEVEL_08_18F9E0.cc	func_18F9E0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_190578.c	func_190578	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/08_dayni_moon/LEVEL_08_190EB8.c	func_190EB8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_1A9788.c	func_1A9788	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/08_dayni_moon/LEVEL_08_1A9788.c	func_1A9788	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/08_dayni_moon/LEVEL_08_1BB500.c	func_1BB500	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_018500.c	func_018500	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_038CF0.cc	func_038CF0	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/09_inside_clank/LEVEL_09_038CF0.cc	func_038CF0	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/09_inside_clank/LEVEL_09_038CF0.cc	func_038CF0	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/09_inside_clank/LEVEL_09_038CF0.cc	func_038CF0	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/09_inside_clank/LEVEL_09_03D658.c	func_03D658	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/09_inside_clank/LEVEL_09_0555E8.c	func_0555E8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/09_inside_clank/LEVEL_09_069AE8.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/09_inside_clank/LEVEL_09_0C2740.c	func_0C2740	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/09_inside_clank/LEVEL_09_0DA0D0.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_0E6D80.c	func_0E6D80	ordinary	the do { } while (0) group only steers the compiler; without it 717 words differ in PAL
+src/pal/levels/09_inside_clank/LEVEL_09_0E6D80.c	func_0E6D80	ordinary	the do { } while (0) group only steers the compiler; without it 94 words differ in PAL
+src/pal/levels/09_inside_clank/LEVEL_09_130328.cc	func_130328	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_149320.c	func_149320	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_154F40.c	func_154F40	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_154F40.c	func_154F40	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_165850.c	func_165850	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/09_inside_clank/LEVEL_09_1669F0.cc	func_1669F0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_167588.c	func_167588	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/09_inside_clank/LEVEL_09_167EC8.c	func_167EC8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_17A9A0.c	func_17A9A0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/09_inside_clank/LEVEL_09_17A9A0.c	func_17A9A0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/09_inside_clank/LEVEL_09_1A2DA8.c	func_1A2DA8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_018728.c	func_018728	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_03AF18.cc	func_03AF18	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/10_quodrona/LEVEL_10_03AF18.cc	func_03AF18	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/10_quodrona/LEVEL_10_03AF18.cc	func_03AF18	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/10_quodrona/LEVEL_10_03AF18.cc	func_03AF18	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/10_quodrona/LEVEL_10_03F880.c	func_03F880	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/10_quodrona/LEVEL_10_0577B0.c	func_0577B0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/10_quodrona/LEVEL_10_06C100.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/10_quodrona/LEVEL_10_0C6808.c	func_0C6808	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/10_quodrona/LEVEL_10_0DE260.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_1351D0.cc	func_1351D0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_1462A8.cc	NormalizeTo	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/10_quodrona/LEVEL_10_14EE48.c	func_14EE48	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_15BF78.c	func_15BF78	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_15BF78.c	func_15BF78	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_16F680.c	func_16F680	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/10_quodrona/LEVEL_10_170820.cc	func_170820	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_1713B8.c	func_1713B8	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/10_quodrona/LEVEL_10_171CF8.c	func_171CF8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_189550.c	func_189550	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/10_quodrona/LEVEL_10_189550.c	func_189550	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 114 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 13 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 20 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 27 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 27 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 27 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 27 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 42 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_18F0C8.c	func_18F0C8	ordinary	the do { } while (0) group only steers the compiler; without it 42 of 595 words differ
+src/pal/levels/10_quodrona/LEVEL_10_1BDDA0.c	Award	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/15_giant_clank_metalis/LEVEL_15_04A188.c	func_04A188	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/15_giant_clank_metalis/LEVEL_15_0A5AD8.c	func_0A5AD8	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/15_giant_clank_metalis/LEVEL_15_0C16E0.c	func_0C16E0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 24 bytes longer
+src/pal/levels/16_multiplayer_01/LEVEL_16_037458.c	func_037458	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 471 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_037458.c	func_037458	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 408 of 471 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_0388E0.cc	RecoilLean	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/16_multiplayer_01/LEVEL_16_0388E0.cc	func_0388E0	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1432 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_0388E0.cc	func_0388E0	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1432 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_0388E0.cc	func_0388E0	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1432 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_03D260.c	func_03D260	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_0518B8.c	func_0518B8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_0B9858.c	func_0B9858	ordinary	nobody reads this player; the lookup only accounts for a constant and half of an address in front of the first call; without it the code is 4 bytes longer
+src/pal/levels/16_multiplayer_01/LEVEL_16_0CC460.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_114F00.c	func_114F00	ordinary	the do { } while (0) group only steers the compiler; without it 32 of 217 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_1155F0.c	func_1155F0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_115860.c	func_115860	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 46 of 115 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_115A30.c	func_115A30	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 35 of 95 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_115D48.c	func_115D48	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_115D48.c	func_115D48	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_11FE10.c	func_11FE10	ordinary	the first value is never read; it only decides which values stay in registers; without it the code is 4 bytes longer
+src/pal/levels/16_multiplayer_01/LEVEL_16_1350E0.c	func_1350E0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_140140.c	func_140140	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_150228.c	func_150228	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 44 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_1502D8.c	func_1502D8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_150520.c	func_150520	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 52 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_1516E0.c	func_1516E0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_152880.cc	func_152880	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_153418.c	func_153418	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 573 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_153D50.c	func_153D50	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_1594C0.c	func_1594C0	ordinary	the do { } while (0) group only steers the compiler; without it 24 of 283 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_1594C0.c	func_1594C0	ordinary	the do { } while (0) group only steers the compiler; without it 24 of 283 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_159A10.c	func_159A10	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 68 of 162 words differ
+src/pal/levels/16_multiplayer_01/LEVEL_16_1663E8.c	Show	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_168998.c	func_168998	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_1775D8.c	func_1775D8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/16_multiplayer_01/LEVEL_16_17F728.c	func_17F728	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_036DA8.c	func_036DA8	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 471 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_036DA8.c	func_036DA8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 408 of 471 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_038140.cc	RecoilLean	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/17_multiplayer_02/LEVEL_17_038140.cc	func_038140	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1432 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_038140.cc	func_038140	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1432 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_038140.cc	func_038140	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1432 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_03CAC0.c	func_03CAC0	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_0512E8.c	func_0512E8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_0B8D98.c	func_0B8D98	ordinary	nobody reads this player; the lookup only accounts for a constant and half of an address in front of the first call; without it the code is 4 bytes longer
+src/pal/levels/17_multiplayer_02/LEVEL_17_0CB730.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_114690.c	func_114690	ordinary	the do { } while (0) group only steers the compiler; without it 32 of 217 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_114D50.c	func_114D50	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_115190.c	func_115190	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 35 of 95 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_1154A8.c	func_1154A8	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_1154A8.c	func_1154A8	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_11F838.c	func_11F838	ordinary	the first value is never read; it only decides which values stay in registers; without it the code is 4 bytes longer
+src/pal/levels/17_multiplayer_02/LEVEL_17_134B30.c	func_134B30	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_13BB50.c	func_13BB50	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_149300.c	func_150228	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 44 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_1493B0.c	func_1493B0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_1495F8.c	func_150520	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 52 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_14A7B8.c	func_14A7B8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_14B958.cc	func_14B958	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_14C4F0.c	func_14C4F0	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 573 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_14CE28.c	func_14CE28	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_14E158.c	func_14E158	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_152750.c	func_152750	ordinary	preserve the call scheduling of the message loop
+src/pal/levels/17_multiplayer_02/LEVEL_17_152750.c	func_152750	ordinary	preserve the call scheduling of the message loop
+src/pal/levels/17_multiplayer_02/LEVEL_17_16A828.c	func_16A828	ordinary	the do { } while (0) group only steers the compiler; without it 4 of 71 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_16A828.c	func_16A828	ordinary	the do { } while (0) group only steers the compiler; without it 6 of 71 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_16A948.c	func_16A948	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 18 of 166 words differ
+src/pal/levels/17_multiplayer_02/LEVEL_17_16ACE8.c	func_16ACE8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/17_multiplayer_02/LEVEL_17_172D70.c	func_172D70	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_035D28.c	func_035D28	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 471 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_035D28.c	func_035D28	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 408 of 471 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_037120.cc	RecoilLean	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/18_multiplayer_03/LEVEL_18_037120.cc	func_037120	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1432 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_037120.cc	func_037120	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1432 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_037120.cc	func_037120	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1432 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_03BAA0.c	func_03BAA0	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_0503C0.c	func_0503C0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_0B8830.c	func_0B8830	ordinary	nobody reads this player; the lookup only accounts for a constant and half of an address in front of the first call; without it the code is 4 bytes longer
+src/pal/levels/18_multiplayer_03/LEVEL_18_0CB438.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_113CB8.c	func_113CB8	ordinary	the do { } while (0) group only steers the compiler; without it 32 of 217 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_114398.c	func_114398	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_1147D8.c	func_1147D8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 35 of 95 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_114AF0.c	func_114AF0	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_114AF0.c	func_114AF0	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_11EEC8.c	func_11EEC8	ordinary	the first value is never read; it only decides which values stay in registers; without it the code is 4 bytes longer
+src/pal/levels/18_multiplayer_03/LEVEL_18_134188.c	func_134188	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_13BA30.c	func_13BA30	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_14E9A0.c	func_150228	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 44 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_14EA50.c	func_14EA50	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_14EC98.c	func_150520	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 52 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_14FE58.c	func_14FE58	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_150FF8.cc	func_150FF8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_151B90.c	func_151B90	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 573 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_1524C8.c	func_1524C8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_1539D0.cc	func_1539D0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 16 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_157010.c	func_157010	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 8 of 722 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_157010.c	func_157010	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_1582A8.c	Announce	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 40 of 149 words differ
+src/pal/levels/18_multiplayer_03/LEVEL_18_159D88.c	func_159D88	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_15B3C8.c	func_15B3C8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/18_multiplayer_03/LEVEL_18_17FD60.c	func_17FD60	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/19_multiplayer_04/LEVEL_19_0367E8.c	func_0367E8	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 471 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_0367E8.c	func_0367E8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 408 of 471 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_037B70.cc	RecoilLean	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/19_multiplayer_04/LEVEL_19_037B70.cc	func_037B70	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1432 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_037B70.cc	func_037B70	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1432 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_037B70.cc	func_037B70	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1432 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_03C4F0.c	func_03C4F0	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_050D18.c	func_050D18	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_0B9130.c	func_0B9130	ordinary	nobody reads this player; the lookup only accounts for a constant and half of an address in front of the first call; without it the code is 4 bytes longer
+src/pal/levels/19_multiplayer_04/LEVEL_19_0CBD38.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/19_multiplayer_04/LEVEL_19_1156A8.c	func_1156A8	ordinary	the do { } while (0) group only steers the compiler; without it 32 of 217 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_115D68.c	func_115D68	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/19_multiplayer_04/LEVEL_19_1161A8.c	func_1161A8	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 35 of 95 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_1164C0.c	func_1164C0	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_1164C0.c	func_1164C0	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_120778.c	func_120778	ordinary	the first value is never read; it only decides which values stay in registers; without it the code is 4 bytes longer
+src/pal/levels/19_multiplayer_04/LEVEL_19_135D08.c	func_135D08	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/19_multiplayer_04/LEVEL_19_13CDD8.c	func_13CDD8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/19_multiplayer_04/LEVEL_19_14D100.c	func_150228	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 44 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_14D1B0.c	func_14D1B0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/19_multiplayer_04/LEVEL_19_14D3F8.c	func_150520	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 52 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_14E5B8.c	func_14E5B8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_14F758.cc	func_14F758	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/19_multiplayer_04/LEVEL_19_1502F0.c	func_1502F0	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 573 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_150C28.c	func_150C28	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/19_multiplayer_04/LEVEL_19_159670.c	func_159670	ordinary	the do { } while (0) group only steers the compiler; without it 4 of 116 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_159670.c	func_159670	ordinary	the do { } while (0) group only steers the compiler; without it 6 of 116 words differ
+src/pal/levels/19_multiplayer_04/LEVEL_19_15C910.c	func_15C910	ordinary	brings the angle into the range of a turn and nobody reads the result. The registers in retail show a branch on this value that leaves no instruction. Limits and wording are a guess, after the helper whose result LEVEL_01:0x199710 ignores in the same way
+src/pal/levels/19_multiplayer_04/LEVEL_19_17C3C0.c	func_17C3C0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_031838.c	func_031838	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 471 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_031838.c	func_031838	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 408 of 471 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_032A00.cc	RecoilLean	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_032A00.cc	func_032A00	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1432 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_032A00.cc	func_032A00	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1432 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_032A00.cc	func_032A00	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1432 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_037380.c	func_037380	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_04AEE0.c	func_04AEE0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_0A3D88.c	func_0A3D88	ordinary	nobody reads this player; the lookup only accounts for a constant and half of an address in front of the first call; without it the code is 4 bytes longer
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_0E78A0.c	func_0E78A0	ordinary	the do { } while (0) group only steers the compiler; without it 32 of 217 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_0E7EF0.c	func_0E7EF0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_0E8330.c	func_0E8330	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 35 of 95 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_0E8648.c	func_0E8648	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_0E8648.c	func_0E8648	ordinary	the do { } while (0) group only steers the compiler; without it 2 of 57 words differ
+src/pal/levels/20_multiplayer_lobby/LEVEL_20_0F1F10.c	func_0F1F10	ordinary	the first value is never read; it only decides which values stay in registers; without it the code is 4 bytes longer
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_0322B8.cc	func_0322B8	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_0322B8.cc	func_0322B8	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_0322B8.cc	func_0322B8	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_0322B8.cc	func_0322B8	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_036C20.c	func_036C20	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_04E6F0.c	func_04E6F0	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_062200.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_0B3940.c	func_0B3940	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_115E60.c	func_115E60	ordinary	size is set again before its first use. Registers and order in retail show a branch on this setting here that leaves no instruction. The comparison is the one of the drawing function LEVEL_22:0x116590; what it chooses is a guess
+src/pal/levels/22_skyboard_kalidon/LEVEL_22_127C08.c	func_127C08	ordinary	a test without effect. Retail loads orbit->sweep ahead of this loop and keeps the constants of the step inside it, which shows one more use of the sweep behind the call; no instruction of it is left. That it is a comparison with the angle is a guess
+src/pal/levels/23_skyboard_challax/LEVEL_23_017E50.c	func_017E50	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_035BF0.cc	func_035BF0	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/23_skyboard_challax/LEVEL_23_035BF0.cc	func_035BF0	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/23_skyboard_challax/LEVEL_23_035BF0.cc	func_035BF0	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/23_skyboard_challax/LEVEL_23_035BF0.cc	func_035BF0	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/23_skyboard_challax/LEVEL_23_03A558.c	func_03A558	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/23_skyboard_challax/LEVEL_23_052220.c	func_052220	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/23_skyboard_challax/LEVEL_23_066690.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/23_skyboard_challax/LEVEL_23_0BC230.c	func_0BC230	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/23_skyboard_challax/LEVEL_23_0D39E0.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_128B40.cc	func_128B40	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_136AB8.c	func_136AB8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_13D218.c	func_13D218	ordinary	size is set again before its first use. Registers and order in retail show a branch on this setting here that leaves no instruction. The comparison is the one of the drawing function LEVEL_22:0x116590; what it chooses is a guess
+src/pal/levels/23_skyboard_challax/LEVEL_23_1531F0.c	func_1531F0	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_156260.c	func_156260	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_156260.c	func_156260	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_15FE58.c	func_15FE58	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/23_skyboard_challax/LEVEL_23_160FF8.cc	func_160FF8	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_161B90.c	func_161B90	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/23_skyboard_challax/LEVEL_23_1624D0.c	func_1624D0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_164DB0.c	func_164DB0	ordinary	a test without effect. Retail loads orbit->sweep ahead of this loop and keeps the constants of the step inside it, which shows one more use of the sweep behind the call; no instruction of it is left. That it is a comparison with the angle is a guess
+src/pal/levels/23_skyboard_challax/LEVEL_23_171DF8.c	func_171DF8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/23_skyboard_challax/LEVEL_23_171DF8.c	func_171DF8	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/24_treehouse/LEVEL_24_0357F8.cc	func_0357F8	ordinary	the angle is set again before it is read, and retail does not hold this test; the code around it is ordered by it; without it 101 of 1440 words differ
+src/pal/levels/24_treehouse/LEVEL_24_0357F8.cc	func_0357F8	ordinary	the first value is never read; both branches below set it, and it only changes the code around them; without it the code is 8 bytes longer
+src/pal/levels/24_treehouse/LEVEL_24_0357F8.cc	func_0357F8	ordinary	the first value is never read; it only changes the order of the code around it; without it 67 of 1440 words differ
+src/pal/levels/24_treehouse/LEVEL_24_0357F8.cc	func_0357F8	ordinary	the value is set again before it is read; it only decides how retail builds a zero; without it 616 of 1440 words differ
+src/pal/levels/24_treehouse/LEVEL_24_03A160.c	func_03A160	ordinary	the do { } while (0) group only steers the compiler; without it 11 of 85 words differ
+src/pal/levels/24_treehouse/LEVEL_24_052038.c	func_052038	ordinary	the do { } while (0) of this macro, which holds a single statement, only steers the compiler; without it 16 of 311 words differ
+src/pal/levels/24_treehouse/LEVEL_24_066528.c	StepNodes	ordinary	the do { } while (0) group only steers the compiler; without it 78 of 159 words differ
+src/pal/levels/24_treehouse/LEVEL_24_0BED58.c	func_0BED58	ordinary	the first value is never read; it only accounts for half of its address, which retail forms at the start; without it the code is 8 bytes longer
+src/pal/levels/24_treehouse/LEVEL_24_0D6518.c	Free	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/24_treehouse/LEVEL_24_12CE28.cc	func_12CE28	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/24_treehouse/LEVEL_24_146890.c	func_146890	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/24_treehouse/LEVEL_24_14E490.c	func_14E490	ordinary	the do { } while (0) group only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/24_treehouse/LEVEL_24_14E490.c	func_14E490	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes shorter
+src/pal/levels/24_treehouse/LEVEL_24_1582D0.c	func_1582D0	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 2 of 205 words differ
+src/pal/levels/24_treehouse/LEVEL_24_159470.cc	func_159470	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/24_treehouse/LEVEL_24_15A008.c	func_15A008	ordinary	the do { } while (0) group only steers the compiler; without it 10 of 575 words differ
+src/pal/levels/24_treehouse/LEVEL_24_15A948.c	func_15A948	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it the code is 4 bytes shorter
+src/pal/levels/24_treehouse/LEVEL_24_16BF40.c	func_16BF40	ordinary	the do { } while (0) group only steers the compiler; without it the code is 36 bytes shorter
+src/pal/levels/24_treehouse/LEVEL_24_16BF40.c	func_16BF40	ordinary	the do { } while (0) group only steers the compiler; without it the code is 8 bytes longer
+src/pal/levels/shared/LEVEL_01_0E9D70.cc	func_0E9D70	ordinary	the do { } while (0) group only steers the compiler; without it 16 of 560 words differ
+src/pal/levels/shared/LEVEL_01_0E9D70.cc	func_0E9D70	ordinary	the do { } while (0) of this macro, which is used once, only steers the compiler; without it 12 of 560 words differ

@@ -1,0 +1,6 @@
+# format: rac5-absolute-symbol-v1
+# The European counterpart of config/levels/absolute_symbols.tsv, for the sources under src/pal/.
+# The symbol and the object state the USA address, the value and the offsets are European.
+module	source	symbol	value	object	reloc_offsets	evidence
+FRONTEND.REL	src/pal/levels/frontend/HUD/hud/FRONTEND_011768.c	D_00032880_size	0x01E550	0x032880	0x1C8,0x1D0	size of the embedded GIM image at PAL 0x0339B0; the next image starts at its end, 0x051F00
+FRONTEND.REL	src/pal/levels/frontend/HUD/hud/FRONTEND_011768.c	D_00076980_size	0x01E540	0x076980	0x1F0,0x1FC	size of the embedded GIM image at PAL 0x051F00

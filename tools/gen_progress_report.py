@@ -66,7 +66,7 @@ import versions  # noqa: E402
 from boot_c_campaign import accepted_replacements, source_path  # noqa: E402
 from boot_zero_padding import interior_alignment  # noqa: E402
 from boot_zero_padding import read as boot_zero_padding  # noqa: E402
-from fakematch import marked_sources, read_table as read_fakematch  # noqa: E402
+from fakematch import marked_sources, read_usa_table as read_fakematch  # noqa: E402
 from handwritten_asm import TABLE as ASSEMBLY_TABLE  # noqa: E402
 from handwritten_asm import finished_units  # noqa: E402
 from level_accepted_shapes import UNCOUNTED, read_callback_labels, read_units  # noqa: E402
@@ -268,8 +268,7 @@ def boot_spans() -> list[tuple[str, int, int, int, dict | None]]:
 def boot_units(v: versions.Version) -> list[dict[str, object]]:
     total = BOOT_CODE[v.key]
     if v.key != "us":
-        # The private boot gate and all accepted sources target SCUS; the PAL
-        # catalogue has no matching gate yet, so it cannot inherit them.
+        # Preserve the published baseline until a PAL snapshot has passed review.
         return [unit("boot/executable", total, 0, 0, 0, ["boot"])]
     # Zero alignment words are not code: they leave the boot total and each
     # interval (config/boot/zero_padding.tsv). So does the residue of the functions
@@ -338,8 +337,7 @@ def level_units(v: versions.Version) -> list[dict[str, object]]:
     categories = module_categories()
     table = read_units(SHAPE_UNITS)
     if v.key != "us":
-        # The level candidate shapes are measured on the USA modules only; PAL
-        # keeps the same denominator per directory and no accepted C.
+        # An unpublished PAL snapshot cannot claim USA progress.
         sizes: dict[str, int] = defaultdict(int)
         for row in table:
             if row["kind"] not in UNCOUNTED:
@@ -383,7 +381,45 @@ def totals(units: list[dict[str, object]]) -> dict[str, object]:
                          total("matched_functions"), len(units))
 
 
+def european_report(directory: Path) -> dict[str, object]:
+    from pal_progress import status
+    snapshot = status(directory, None, False)
+    boot = []
+    original = set()
+    for name, size, functions, source, marked, assembly in snapshot["boot"]:
+        boot.append(unit(name, size, size if source else 0, functions, functions if source else 0,
+                         ["boot", *([FAKEMATCH] if marked else [])], source))
+        if assembly:
+            original.add(name)
+    boot = assembly_units(boot, original)
+    levels = []
+    original = set()
+    table = read_units(directory / "shape_units.tsv")
+    names = iter(level_unit_names(table))
+    for row in table:
+        if row["kind"] in UNCOUNTED:
+            continue
+        name = next(names)
+        if row["name"] in snapshot["assembly"]:
+            original.add(name)
+        mark = [FAKEMATCH] if row["fakematch_copies"] else []
+        levels.append(unit(name, row["size"] * row["copies"], row["size"] * row["matched_copies"],
+                           row["functions"], row["matched_functions"], ["levels", *mark], row["source"]))
+    levels = assembly_units(levels, original)
+    units = boot + levels
+    categories = [category("boot", "Boot executable (SCES_550.19)", boot),
+                  category("levels", "Level modules (each candidate shape counted once)", levels),
+                  category(ASSEMBLY, "Original assembly (finished, not C)",
+                           [u for u in units if ASSEMBLY in u["metadata"]["progress_categories"]]),
+                  category(FAKEMATCH, f"Exact C with a FAKEMATCH mark ({snapshot['fakematch_sites']} sites)",
+                           [u for u in units if FAKEMATCH in u["metadata"]["progress_categories"]])]
+    return {"version": 2, "measures": totals(units), "units": units, "categories": categories}
+
+
 def generate_report(v: versions.Version) -> dict[str, object]:
+    directory = ROOT / "config/versions/pal"
+    if v.key == "pal" and (directory / "status.json").exists():
+        return european_report(directory)
     if v.key == "us":
         accepted_us_level_bodies(json.loads(STATUS.read_text(encoding="utf-8")))
     boot = boot_units(v)
@@ -435,19 +471,21 @@ def split(report: dict[str, object]) -> dict[str, int]:
     return out
 
 
-def split_line(report: dict[str, object]) -> str:
+def split_line(report: dict[str, object], sites: int | None = None) -> str:
     """The exact C alone next to the finished code, for every place that prints a percentage.
 
     It names the functions of the C that have a FAKEMATCH mark, and the number of the marks.
     """
     part = split(report)
+    if sites is None:
+        sites = len(read_fakematch())
 
     def share(kind: str) -> str:
         return (f"{100 * part[kind + '_bytes'] / part['total_bytes']:.2f}% "
                 f"({part[kind + '_bytes']:,} bytes, {part[kind + '_functions']:,} functions)")
     return (f"finished code {share('finished')} = exact C alone {share('c')}, of these "
             f"{part['fakematch_functions']:,} functions with a FAKEMATCH mark "
-            f"({part['fakematch_bytes']:,} bytes, {len(read_fakematch()):,} sites), "
+            f"({part['fakematch_bytes']:,} bytes, {sites:,} sites), "
             f"+ original assembly, not C {share('assembly')}")
 
 
@@ -487,6 +525,9 @@ def write_reports() -> None:
               f"{m['total_units']} units")
         if key == "us":
             print(f"  {split_line(report)}")
+        elif (ROOT / "config/versions/pal/status.json").is_file():
+            snapshot = json.loads((ROOT / "config/versions/pal/status.json").read_text(encoding="utf-8"))
+            print(f"  {split_line(report, snapshot['fakematch_sites'])}")
     (ROOT / "progress/functional.json").write_text("[]\n", encoding="utf-8", newline="\n")
 
 
@@ -512,7 +553,23 @@ def main() -> None:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true",
                         help="verify that committed reports are current")
+    parser.add_argument("--version", choices=("us", "pal"))
+    parser.add_argument("--pal-dir", type=Path, default=ROOT / "config/versions/pal")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.version:
+        report = (european_report(args.pal_dir) if args.version == "pal"
+                  else generate_report(versions.get("us")))
+        path = args.output or REPORTS[args.version]
+        content = dumps(report)
+        if args.check:
+            if path.read_text(encoding="utf-8") != content:
+                raise ValueError(f"stale report {path}")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
+        print(json.dumps(split(report), indent=2))
+        return
     if args.check:
         sys.exit(0 if check_reports() else 1)
     write_reports()

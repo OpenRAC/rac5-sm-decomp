@@ -1,0 +1,125 @@
+/* RAC5 role
+ * Symbol: func_16A4D0
+ * Name: UpdateProximityTint
+ * Kind: descriptive
+ * Subsystem: Level logic
+ * Confidence: medium
+ * Behavior: Delays fade transitions and applies a tint to the attached parts.
+ * Evidence: Two delay tests use 25 frames and the loop checks twelve part pointers.
+ * Scope: SCES_550.19, LEVEL_10.REL + 0x16B808
+ */
+/* 30 steps of 1/25 s: what the game does in one step of its 25 a second, against the 30 of the USA release. */
+#define STEP (30.0f * (1.0f / 25.0f))
+
+typedef struct {
+    char pad_00[0x68];
+    unsigned int tint_68;
+} Part;
+
+typedef struct {
+    Part *part_00;
+    char pad_04[0x18];
+} Slot;
+
+typedef struct {
+    Slot slots_000[12];
+    char pad_150[0xB];
+    unsigned char delay_15B;
+} Node;
+
+typedef struct {
+    void *a;
+    void *b;
+} Links;
+
+typedef struct {
+    char pad_00[0x45];
+    unsigned char state_45;
+    char pad_46[0xE];
+    Links *links_54;
+    Node *node_58;
+    char pad_5C[0x14];
+    float fade_70;
+} Obj;
+
+extern char D_0023E540[];
+struct TriggerVolume;
+extern int func_084D08(const struct TriggerVolume *volume, const float *point);
+extern void func_16C890(Obj *o);
+extern void func_16C830(Obj *o);
+extern void func_16C7C8(Node *n, int a, int b);
+
+void func_16A4D0(Obj *o)
+{
+    Links *l;
+    Node *n;
+    Slot *s;
+    Slot *end;
+    float *pos;
+    char *g;
+    int in;
+    unsigned int c;
+
+    l = o->links_54;
+    n = o->node_58;
+    if (l->a == 0) {
+        return;
+    }
+    g = D_0023E540;
+    pos = (float *)(g + 0x30);
+    in = func_084D08((const struct TriggerVolume *)l->a, pos);
+    if (in == 0 && l->b != 0) {
+        in = func_084D08((const struct TriggerVolume *)l->b, pos);
+    }
+    if (o->state_45 == 0) {
+        if (in != 0) {
+            func_16C890(o);
+        } else {
+            func_16C830(o);
+        }
+        return;
+    }
+    if (in != 0) {
+        if (o->state_45 == 2 || o->state_45 == 4) {
+            if (++n->delay_15B >= 25) {
+                o->state_45 = 3;
+                func_16C7C8(n, 0, 1);
+                n->delay_15B = 0;
+            }
+        } else {
+            n->delay_15B = 0;
+        }
+    } else {
+        if (o->state_45 == 1 || o->state_45 == 3) {
+            if (++n->delay_15B >= 25) {
+                o->state_45 = 4;
+                func_16C7C8(n, 0, 1);
+                n->delay_15B = 0;
+            }
+        } else {
+            n->delay_15B = 0;
+        }
+    }
+    if (o->state_45 == 3) {
+        o->fade_70 = o->fade_70 + (8.5f * STEP);
+        if (o->fade_70 >= 255.0f) {
+            func_16C890(o);
+        }
+    } else if (o->state_45 == 4) {
+        o->fade_70 = o->fade_70 - (8.5f * STEP);
+        if (o->fade_70 <= 0.0f) {
+            func_16C830(o);
+        }
+    }
+    if ((unsigned int)(o->state_45 - 3) < 2) {
+        c = ((int)(o->fade_70 + 0.5f) << 24) | 0xFFFFFF;
+        s = n->slots_000;
+        end = s + 12;
+        do {
+            if (s->part_00 != 0) {
+                s->part_00->tint_68 = c;
+            }
+            s++;
+        } while (s < end);
+    }
+}

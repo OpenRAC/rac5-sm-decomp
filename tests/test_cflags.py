@@ -265,7 +265,9 @@ class CFlagsTests(unittest.TestCase):
                                        "lin": pin("linux"),
                                        "bad": pin("plan9")}}
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory) / "repo"
+            # The stage validator expands Windows short names in TEMP.
+            directory = Path(directory).resolve()
+            root = directory / "repo"
             root.mkdir()
             (root / "bin").mkdir()
             for name in ("d", "c", "x"):

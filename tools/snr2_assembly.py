@@ -102,7 +102,8 @@ def trailing_zero_words(data: bytes, end: int) -> int:
 
 
 def verify_module(data: bytes, module: str, expected_sha256: str,
-                  assembler: Path, linker: Path) -> tuple[str, int, str, int, int, int, int, int]:
+                  assembler: Path, linker: Path, *, output_dir: Path | None = None,
+                  anchors=BOUNDARY_ANCHORS) -> tuple[str, int, str, int, int, int, int, int]:
     if hashlib.sha256(data).hexdigest() != expected_sha256:
         raise ValueError(f"{module} differs from the pinned USA module")
     end = code_end_from_relocations(data)
@@ -114,8 +115,8 @@ def verify_module(data: bytes, module: str, expected_sha256: str,
     if stats["zero_target_jumps"] != named_count or stats["cop1_branch_words"] != 0:
         raise ValueError(f"{module} instruction counts differ from relocation evidence")
     padding_words = trailing_zero_words(data, end)
-    if module in BOUNDARY_ANCHORS:
-        anchor_end, anchor_padding, invalid_at = BOUNDARY_ANCHORS[module]
+    if module in anchors:
+        anchor_end, anchor_padding, invalid_at = anchors[module]
         if end != anchor_end or padding_words * 4 != anchor_padding:
             raise ValueError(f"{module} measured code boundary changed")
         import rabbitizer
@@ -124,7 +125,7 @@ def verify_module(data: bytes, module: str, expected_sha256: str,
                                   rabbitizer.InstrCategory.R5900).isValid():
             raise ValueError(f"{module} measured data-boundary probe changed")
 
-    output = OUTPUT / slug
+    output = (output_dir or OUTPUT) / slug
     output.mkdir(parents=True, exist_ok=True)
     (output / "module.s").write_text(assembly, encoding="ascii", newline="\n")
     (output / "module.ld").write_text(

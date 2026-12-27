@@ -1,0 +1,79 @@
+/* RAC5 role
+ * Symbol: func_0CA530
+ * Name: EmitTimedParticle
+ * Kind: descriptive
+ * Subsystem: Particles / Emission
+ * Confidence: medium
+ * Behavior: Emits one particle into the given particle table entry. When a
+ *   record is available, clears its 0x6C bytes and stores the colour, its
+ *   alpha in a field of its own, a duration with its progress step per 1/30
+ *   second, and the remaining parameters. Copies the position when one is
+ *   given and otherwise sets a byte that marks it as missing.
+ * Evidence: func_088318 is this module's PAR_Emit, which takes an entry
+ *   number and a record count. The step is 0.033333335 divided by the
+ *   duration, and the duration is stored in two fields. The code that updates
+ *   the record and the meaning of the other parameters are not known.
+ * Scope: SCES_550.19, LEVEL_22.REL + 0x0CB3D0
+ */
+
+/* LEVEL_22.REL:0x0CB3D0 */
+typedef struct {
+    float a;
+    float b;
+    float c;
+    int d;
+    int e;
+    int f;
+    float g;
+    int h;
+    unsigned char i;
+    unsigned char j;
+    char pad22[2];
+} Sub;
+
+typedef struct {
+    char pad00[8];
+    int w08;
+    float pos[3];
+    float f18;
+    char pad1C[4];
+    float f20;
+    Sub sub;
+    char pad48[0x24];
+} Rec;
+
+extern void *memset(void *p, int c, unsigned int n);
+extern Rec *func_088318(int *out, void *owner, int n);
+
+void func_0CA530(void *owner, float *pos, float f18, unsigned int color, float b, float a, int e, int h, int j)
+{
+    int ok;
+    Rec *r;
+    Sub *p;
+
+    r = func_088318(&ok, owner, 1);
+    if (ok != 0) {
+        memset(r, 0, 0x6C);
+        p = &r->sub;
+        r->f18 = f18;
+        r->f20 = 1.0f;
+        r->w08 = color;
+        if (pos != 0) {
+            r->pos[0] = pos[0];
+            r->pos[1] = pos[1];
+            r->pos[2] = pos[2];
+            p->i = 0;
+        } else {
+            p->i = 1;
+        }
+        p->h = h;
+        p->j = j;
+        p->d = color >> 24;
+        p->c = b;
+        p->e = e;
+        p->b = a;
+        p->a = a;
+        p->f = 0;
+        p->g = (1.0f / 25.0f) / a;
+    }
+}

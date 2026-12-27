@@ -64,5 +64,7 @@ gives the retail bytes or, for a few, original assembly. The
   bytes; the original executables and the flags of each unit are not identified.
 - **Data and behavior.** The data of the programs still comes from the pinned disc, and
   the rebuilt programs have not been run through full gameplay.
-- **The PAL release.** It is compared with the USA release by `tools/version_check.py`
-  and has no gates of its own.
+- **The two releases side by side.** The [European gates](../build/versions.md) rebuild the
+  PAL programs from the USA sources and from `src/pal/`, which holds one file for each
+  function whose code differs. Most of them differ in a time constant or a text number
+  only. A macro or a table for these values could join the two files again.

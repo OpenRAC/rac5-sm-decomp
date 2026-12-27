@@ -122,7 +122,8 @@ class StructureRecoveryTests(unittest.TestCase):
         for invalid in ("../outside.json", str(self.base / "outside.json"), "C:\\outside.json", "nested/../../outside.json"):
             with self.assertRaises(recovery.SpecError):
                 recovery.checked_output(output, invalid)
-        self.assertEqual(recovery.checked_output(output, "nested/proposals.json"), output / "nested/proposals.json")
+        self.assertEqual(recovery.checked_output(output, "nested/proposals.json"),
+                         output.resolve() / "nested/proposals.json")
 
     def test_symlink_escape_is_rejected_when_supported(self) -> None:
         output = self.base / "private"

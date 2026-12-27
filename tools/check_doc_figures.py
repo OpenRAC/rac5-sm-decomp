@@ -53,13 +53,13 @@ def _boot_tsv(path: Path) -> list[dict[str, str]]:
 
 def report_figures(report: dict) -> dict[str, int | float]:
     """The finished code that ByteMatch shows, the exact C alone in it, and the marked C."""
-    from fakematch import marked_sources, read_table
+    from fakematch import marked_sources, read_usa_table
     from gen_progress_report import split
     part = split(report)
     out: dict[str, int | float] = {f"report_{key}": value for key, value in part.items()}
     for kind in ("finished", "c"):
         out[f"report_{kind}_percent"] = 100 * part[f"{kind}_bytes"] / part["total_bytes"]
-    out["fakematch_sites"] = len(read_table())
+    out["fakematch_sites"] = len(read_usa_table())
     out["fakematch_sources"] = len(marked_sources())
     return out
 

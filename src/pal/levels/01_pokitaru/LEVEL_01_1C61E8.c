@@ -1,0 +1,135 @@
+/* RAC5 role
+ * Symbol: func_1C61E8
+ * Name: UpdateVendor
+ * Kind: descriptive
+ * Subsystem: Moby classes / Vendor
+ * Confidence: high
+ * Behavior: Measures the squared distance from the hero and from a second
+ *   character to the vendor. When the hero is within 8 units and the second
+ *   character is at least 3 units away, it runs the open animation states;
+ *   within 2.5 units it shows prompt text 0x1627 and, when the button bit
+ *   0x1000 of pad 2 is pressed, enters menu state 9. Otherwise it clears a
+ *   flag bit and plays the return animation to state 1.
+ * Evidence: The function is the update callback registered for the class
+ *   vendor. D_00235140 is the hero record with the position at offset 0x30;
+ *   func_0011D8 returns the second character, or null. When that character is
+ *   absent its distance stays zero, so the open branch is not taken.
+ * Scope: SCES_550.19, LEVEL_01.REL + 0x1C76B0
+ */
+
+/* LEVEL_01.REL:0x1C76B0 */
+typedef struct Vec3 {
+    float x, y, z;
+} Vec3;
+
+typedef struct VendorData {
+    unsigned int state;
+    int w04;
+    unsigned char b08;
+} VendorData;
+
+typedef struct Obj {
+    char pad_00[0x30];
+    Vec3 pos;
+    char pad_3C[0x18];
+    VendorData *data;
+    char pad_58[0xC];
+    unsigned int pad_bits : 11;
+    unsigned int b11 : 1;
+} Obj;
+
+typedef struct Hero {
+    char pad_00[0x30];
+    Vec3 pos;
+} Hero;
+
+extern Hero D_00235140;
+extern unsigned char D_00208F74;
+
+extern char *func_0011D8(void);
+extern void func_06AA40(char *o, int flag);
+extern int func_06AB80(char *object);
+extern int func_07CAB8(char *a0, int a1);
+extern void func_07CB58(Obj *o, float t, unsigned idx);
+extern void func_07CD28(Obj *o, unsigned int idx, float x, int a, int b, float y);
+extern int func_087F88(int a);
+extern void func_0B5400(void *value);
+extern void func_0B54A8(void *arg0, void *arg1, void *arg2, void *arg3);
+extern int func_0BC400(int a, int b);
+extern void func_0CF190(unsigned char value);
+extern char *func_1324B0(int key);
+
+static __inline__ void Sub(Vec3 *o, Vec3 *a, Vec3 *b)
+{
+    o->x = a->x - b->x;
+    o->y = a->y - b->y;
+    o->z = a->z - b->z;
+}
+
+static __inline__ float LenSq(Vec3 *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+
+static __inline__ float DistSq(Vec3 *d, Vec3 *a, Vec3 *b)
+{
+    Sub(d, a, b);
+    return LenSq(d);
+}
+
+void func_1C61E8(Obj *o)
+{
+    VendorData *d = o->data;
+    float other = 0.0f;
+    Hero *hero = &D_00235140;
+    Hero *companion;
+    Vec3 to_hero;
+    Vec3 to_companion;
+    float dist;
+
+    dist = DistSq(&to_hero, &hero->pos, &o->pos);
+    companion = (Hero *)func_0011D8();
+
+    if (companion != 0) {
+        other = DistSq(&to_companion, &companion->pos, &o->pos);
+    }
+    if (dist <= 64.0f && other >= 9.0f) {
+        if (func_07CAB8((char *)o, 0) != 0) {
+            switch (d->state) {
+            case 1:
+                func_07CB58(o, 0.0f, 0);
+                d->state = 0;
+                D_00208F74 = 1;
+                break;
+            case 0:
+                func_07CB58(o, 0.0f, 2);
+                d->state = 2;
+                break;
+            case 2:
+                break;
+            }
+        }
+        if (dist <= 6.25f) {
+            if (D_00208F74 != 0) {
+                func_0B5400(0);
+                D_00208F74 = 0;
+            }
+            func_0B54A8(0, func_1324B0(0x1627), 0, 0);
+            if (func_087F88(2) & 0x1000) {
+                if (func_06AB80((char *)&D_00235140) != 0) {
+                    func_06AA40((char *)&D_00235140, 0);
+                }
+                func_0CF190(d->b08 != 0);
+                func_0BC400(9, 0);
+            }
+        }
+    } else if (d->state == 0 || d->state == 2) {
+        o->b11 = 0;
+        if (d->state == 0) {
+            func_07CB58(o, 0.0f, 1);
+        } else {
+            func_07CD28(o, 1, 0.2f, 0, 1, 0.0f);
+        }
+        d->state = 1;
+    }
+}

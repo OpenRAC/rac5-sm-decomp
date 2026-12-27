@@ -1,0 +1,272 @@
+/* RAC5 role
+ * Symbol: func_0C6B60
+ * Name: DrawVendorMenu
+ * Kind: descriptive
+ * Subsystem: Vendor / Menu
+ * Confidence: high
+ * Behavior: Draws the vendor menu page. It draws the item list, clipped
+ *   while the page still slides in, the turning model and the description box
+ *   of the chosen entry once the page is in place, and restarts the scrolling
+ *   of the description when the choice changes. It then draws the buy amount
+ *   window over a darkened screen in the amount state, the price for one or
+ *   several units, the money of the player in white or red depending on
+ *   whether it is enough, the name of the item, weapon upgrade or armour, and
+ *   the button captions for buying and leaving.
+ * Evidence: func_0CF228 returns the selected entry of the list, func_022710
+ *   the item record with name and description text numbers, D_001C73AC with
+ *   offset 0x1C68 is the money of the player as in other vendor functions,
+ *   func_0C7E30 draws the turning model and func_0A2270 the scrolling text
+ *   box. D_001D79A8 is the state of the page with 2 as the amount state; the
+ *   meaning of the entry kinds comes only from the three test functions.
+ * Scope: SCES_550.19, LEVEL_23.REL + 0x0C78D8
+ */
+
+/* LEVEL_23.REL:0x0C78D8 */
+typedef struct {
+    int left;
+    int top;
+    int right;
+    int bottom;
+} Rect;
+
+typedef struct {
+    int field_00;
+    int kind;
+    int field_08;
+    int field_0C;
+    int field_10;
+    int item;
+    int field_18;
+} Entry;
+
+typedef struct {
+    char pad00[0x10];
+    int name;
+    int description;
+} ItemInfo;
+
+typedef struct {
+    char pad00[0x14];
+    char *text;
+    char pad18[0x4C - 0x18];
+} TextBox;
+
+typedef struct {
+    char pad00[0x68];
+} List;
+
+typedef struct {
+    char pad00[0x1C68];
+    unsigned int money;
+} Player;
+
+typedef union {
+    char text[0x100];
+    Rect line;
+} Scratch;
+
+extern List D_002FDDE0;
+extern TextBox D_002FDE48;
+extern Entry *D_001D79B0;
+extern Player *D_001C73AC;
+extern float D_001D689C;
+extern float D_001D79AC;
+extern int D_001D79A8;
+extern unsigned int D_001D6890;
+extern unsigned int D_001D6894;
+extern unsigned char D_001D688C;
+extern unsigned char D_001D6898;
+extern unsigned char D_001D689A;
+extern char D_001E75E0[];
+extern char D_002025C0[];
+
+extern int sprintf(char *out, const char *format, ...);
+extern char *strncpy(char *out, const char *text, unsigned int length);
+extern void func_09FA10(unsigned int color);
+extern void func_09FA20(unsigned char value);
+extern Entry *func_0CF228(List *list);
+extern void func_0CFA78(List *list);
+extern int func_0A5478(unsigned int id, Rect *out, float value);
+extern int func_09F3F0(Rect *rect);
+extern int func_09F420(Rect *rect);
+extern int func_09F450(Rect *rect);
+extern void func_0A6170(int id, int align, int x, int y, float scale_x, float scale_y, float skew_x, unsigned int color, float skew_y);
+extern int func_0A53C8(unsigned int index, int enable);
+extern void func_09FE98(Rect *rect);
+extern void func_09FE18(void);
+extern void func_0A5818(int list, unsigned int color, float angle);
+extern void func_0C7E30(void);
+extern char *func_123C28(int key);
+extern void func_1239F8(char *text, unsigned int length);
+extern void func_0A17B8(short x, short y, char *text, float scale_x, float scale_y);
+extern int func_0C6310(Entry *entry);
+extern int func_0C62D0(Entry *entry);
+extern int func_0C62F0(Entry *entry);
+extern ItemInfo *func_022710(unsigned int item, int level);
+extern void func_0A2238(TextBox *box);
+extern void func_0A2270(TextBox *box);
+extern int func_0B2AC8(void);
+extern void func_0A1500(short x, short y, char *text);
+extern void func_0A0630(short x, short y, char *text);
+extern void func_0A1C10(short x, short y, char *text);
+extern void func_0A3220(short x, short y, short right, short bottom, unsigned int color);
+extern void func_0A42C0(int index, Rect *rect, unsigned int color);
+extern void func_022270(char *object, char *out, int item, int length);
+extern void func_021FB0(char *object, char *out, int item, unsigned int kind, int length);
+
+static __inline__ void DrawSprite(int id, int align, int x, int y, float scale_x, float scale_y)
+{
+    func_0A6170(id, align, x, y, scale_x, scale_y, 0.0f, 0xFFFFFFFF, 0.0f);
+}
+
+void func_0C6B60(void)
+{
+    char text[0x100];
+    Rect line;
+    Rect clip;
+    Scratch scratch;
+    Entry *entry;
+    int affordable;
+
+    text[0] = 0;
+    func_09FA10(0xFFFFFFFF);
+    entry = func_0CF228(&D_002FDDE0);
+    func_0A5478(0x2C4, &line, 0.0f);
+    DrawSprite(0x580, 1, (int)D_001D79AC, func_09F420(&line), 1.0f, 1.0f);
+    func_0A53C8(0x57C, 0);
+    func_0A53C8(0x57D, 0);
+    func_0A53C8(0x580, 0);
+    func_0A5478(0x2C4, &line, 0.0f);
+    clip = line;
+    clip.left = 0;
+    clip.right = (int)(D_001D79AC - func_09F450(&line) * 0.5f) + 3;
+    if (D_001D689C != 1.0f)
+        func_09FE98(&clip);
+    func_0A5818(0x47, 0xFFFFFFFF, 0.0f);
+    if (D_001D689C == 1.0f)
+        func_0C7E30();
+    func_0A5478(0x2B9, &line, 0.0f);
+    if (entry == 0) {
+        func_0A5478(0x2C3, &line, 0.0f);
+        strncpy(scratch.text, func_123C28(0x1640), 0xFF);
+        func_1239F8(scratch.text, 0x20);
+        func_0A17B8(func_09F3F0(&line), line.bottom, scratch.text, 1.2000000476837158f, 1.2000000476837158f);
+    }
+    if (D_001D689C == 1.0f && entry != 0) {
+        if (func_0C6310(entry)) {
+            D_002FDE48.text = func_123C28(0x163E);
+        } else if (entry->item != 0) {
+            ItemInfo *info = func_022710(entry->item, -1);
+
+            if (info != 0)
+                D_002FDE48.text = func_123C28(info->description);
+        }
+        if (D_001D79B0 != entry) {
+            func_0A2238(&D_002FDE48);
+            D_001D79B0 = entry;
+        }
+        func_0A2270(&D_002FDE48);
+    }
+    if (D_001D689C != 1.0f)
+        func_09FE98(&clip);
+    func_0A5478(0x2C6, &line, 0.0f);
+    if (func_0B2AC8() == 0x12)
+        func_0A1500(func_09F3F0(&line), line.bottom, func_123C28(0x16C0));
+    else
+        func_0A1500(func_09F3F0(&line), line.bottom, func_123C28(0x1626));
+    func_0CFA78(&D_002FDDE0);
+    func_0A53C8(0x57C, 1);
+    func_0A53C8(0x57D, 1);
+    func_0A53C8(0x580, 1);
+    DrawSprite(0x57D, 1, 0x23, 0x56, 1.0f, -1.0f);
+    DrawSprite(0x57D, 0, 0, 0, 1.0f, 1.0f);
+    func_09FE18();
+    if (D_001D689C != 1.0f)
+        func_09FE98(&clip);
+    if (D_001D79A8 == 2) {
+        char amount[0x100];
+
+        func_0A3220(0, 0, 0x1E0, 0x110, 0xB0000000);
+        func_0A5478(0x2B8, &scratch.line, 0.0f);
+        func_0A1500(func_09F3F0(&scratch.line), scratch.line.bottom, func_123C28(0x1665));
+        func_0A5478(0x2B7, &scratch.line, 0.0f);
+        if (func_0B2AC8() == 0x12)
+            func_09FA10(0xFF00C896);
+        sprintf(amount, func_123C28(0x1667), D_001D6894);
+        func_0A0630(scratch.line.left, scratch.line.bottom, amount);
+    }
+    affordable = 0;
+    if (D_001D6898) {
+        if (D_001D79A8 == 2) {
+            func_0A5478(0x2BA, &line, 0.0f);
+            if (func_0B2AC8() == 0x12)
+                func_09FA10(0xFF00C896);
+            sprintf(text, D_001E75E0, func_123C28(0x161F), D_001D6890 * D_001D6894);
+            func_0A0630(line.left, line.bottom, text);
+            affordable = D_001C73AC->money > D_001D6890 * D_001D6894;
+        } else {
+            func_0A5478(0x2BA, &line, 0.0f);
+            if (func_0B2AC8() == 0x12)
+                func_09FA10(0xFF00C896);
+            sprintf(text, D_001E75E0, func_123C28(0x161F), D_001D6890);
+            func_0A0630(line.left, line.bottom, text);
+            affordable = D_001C73AC->money > D_001D6890;
+        }
+    }
+    func_0A5478(0x2B6, &line, 0.0f);
+    func_0A42C0(7, &line, 0xFFFFFFFF);
+    func_09FA10(affordable ? 0xFFFFFFFF : 0xFF6060D0);
+    func_0A5478(0x2BB, &line, 0.0f);
+    sprintf(text, D_001E75E0, func_123C28(0x1625), D_001C73AC->money);
+    func_0A1C10(line.right, line.bottom, text);
+    func_09FA10(0xFFFFFFFF);
+    func_0A5478(0x2B9, &line, 0.0f);
+    if (entry != 0) {
+        ItemInfo *info = func_022710(entry->item, -1);
+
+        if (D_001D6898) {
+            func_09FA20(0);
+            func_0A5478(0x2BD, &scratch.line, 0.0f);
+            if (func_0C6310(entry)) {
+                strncpy(text, func_123C28(0x163D), 0xFF);
+                func_1239F8(text, 0x40);
+                func_0A17B8(func_09F3F0(&scratch.line), scratch.line.bottom, text, 1.0f, 1.0f);
+            } else if (func_0C62D0(entry)) {
+                func_022270(D_002025C0, text, entry->item, 0xFF);
+                func_1239F8(text, 0x40);
+                func_0A17B8(func_09F3F0(&scratch.line), scratch.line.bottom, text, 1.0f, 1.0f);
+            } else if (func_0C62F0(entry)) {
+                func_021FB0(D_002025C0, text, entry->item, 4, 0xFF);
+                func_1239F8(text, 0x40);
+                func_09FA10(0xFFFFFF89);
+                func_09FA20(0);
+                func_0A17B8(func_09F3F0(&scratch.line), scratch.line.bottom, text, 1.0f, 1.0f);
+                func_09FA10(0xFFFFFFFF);
+                func_09FA20(1);
+            } else {
+                strncpy(text, func_123C28(info->name), 0xFF);
+                func_1239F8(text, 0x40);
+                func_0A17B8(func_09F3F0(&scratch.line), scratch.line.bottom, text, 1.0f, 1.0f);
+            }
+            func_09FA20(1);
+        }
+        if (D_001D6898 && D_001D689A) {
+            if (D_001D688C) {
+                func_0A0630(line.left, line.bottom, func_123C28(0x15FC));
+            } else {
+                func_0A0630(line.left, line.bottom, func_123C28(0x15E9));
+                func_09FA10(0xFF6060D0);
+                func_0A0630(line.left + 0x12, line.bottom, func_123C28(0x15FD));
+                func_09FA10(0xFFFFFFFF);
+            }
+        } else {
+            func_0A0630(line.left, line.bottom, func_123C28(0x15E9));
+            func_09FA10(0xFF6060D0);
+            func_0A0630(line.left + 0x12, line.bottom, func_123C28(0x15FD));
+            func_09FA10(0xFFFFFFFF);
+        }
+    }
+    func_0A5478(0x2B5, &line, 0.0f);
+    func_0A1C10(line.right, line.bottom, D_001D79A8 == 2 ? func_123C28(0x1649) : func_123C28(0x15EE));
+    func_09FE18();
+}

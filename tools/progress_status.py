@@ -26,7 +26,7 @@ from boot_zero_padding import interior_alignment
 from boot_zero_padding import read as boot_zero_padding
 from bytematch_estimate import report as bytematch_report
 from fakematch import TABLE as FAKEMATCH_TABLE
-from fakematch import marked_sources, read_table as read_fakematch
+from fakematch import marked_sources, read_usa_table as read_fakematch
 from handwritten_asm import TABLE as ORIGINAL_ASSEMBLY
 from handwritten_asm import summary as original_assembly
 from level_context_translation import check_summary as check_context_summary
@@ -676,7 +676,16 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true", help="use private local gate receipts")
     mode.add_argument("--check", action="store_true", help="check committed snapshot metadata")
+    parser.add_argument("--version", choices=("us", "pal"), default="us")
+    parser.add_argument("--programs", type=Path, default=ROOT / "build/pal/programs")
+    parser.add_argument("--pal-dir", type=Path, default=ROOT / "config/versions/pal")
     args = parser.parse_args()
+    if args.version == "pal":
+        from pal_progress import status as pal_status
+        measured = pal_status(args.pal_dir, args.programs, args.write)
+        print(json.dumps(measured["levels"], indent=2))
+        print("Boot C bodies:", sum(bool(row[3]) for row in measured["boot"]))
+        return
     if args.write:
         boot = json.loads(BOOT_GATE.read_text(encoding="utf-8"))
         level = json.loads(LEVEL_GATE.read_text(encoding="utf-8"))

@@ -1,0 +1,321 @@
+/* RAC5 role
+ * Symbol: func_049568
+ * Name: UpdateCrankState
+ * Kind: inferred
+ * Subsystem: Player / Object interaction
+ * Confidence: medium
+ * Behavior: Per-frame update of the player state that turns an object held
+ *   at arm's length, such as a crank. State 1 moves the player to the fixed
+ *   distance from the object while the approach animation runs, state 2 waits
+ *   until the stick is pushed, and state 4 turns the player heading by a fixed
+ *   angle per frame, keeps the player at that distance and gives the object
+ *   the axes of the player. When the turning time passes its limit, state 5
+ *   finishes the object by its type and sets the progress to one. In the other
+ *   states the progress is the turning time divided by the limit.
+ * Evidence: func_101DB0 builds a rotation around the up vector D_001CE2C8
+ *   from D_001A374C degrees, func_103040 applies it to the heading,
+ *   func_0492C0 rearms the turn timer from the stick, and D_001A3750 is the
+ *   distance kept from the object. func_135180 or func_124938 is called by the
+ *   type number of the object. That the object is a crank is inferred from the
+ *   motion.
+ * Scope: SCES_550.19, LEVEL_18.REL + 0x049678
+ */
+
+/* LEVEL_18.REL:0x049678 */
+typedef struct {
+    float x, y, z;
+} Vec3;
+
+typedef struct {
+    float m[16];
+} Matrix;
+
+typedef struct {
+    char pad00[0x24];
+    unsigned int type_id;
+} MobyClass;
+
+typedef struct Player Player;
+
+typedef struct {
+    Vec3 side;
+    int pad0C;
+    Vec3 up;
+    int pad1C;
+    Vec3 forward;
+    int pad2C;
+    Vec3 position;
+    int pad3C;
+    MobyClass *class_data;
+    char pad44[0x14];
+    Player **user;
+} Moby;
+
+typedef struct {
+    float value;
+    float target;
+    float rate;
+    float stiffness;
+    float damping;
+    float limit;
+} Spring;
+
+typedef struct {
+    char pad00[0x18];
+    unsigned int buttons;
+} Input;
+
+struct Player {
+    char pad000[0x30];
+    Vec3 position;
+    char pad03C[0x84];
+    Input input;
+    char pad0DC[0x26];
+    unsigned short pose;
+    char pad104[4];
+    unsigned short state;
+    char pad10A[0xF6];
+    Vec3 heading;
+    int pad20C;
+    Vec3 target;
+    char pad21C[0x14];
+    float turn_stiffness;
+    char pad234[8];
+    Spring speed;
+    char pad254[0x18];
+    float stick;
+    char pad270[0xFC];
+    int animation;
+    char pad370[0x1CC];
+    int next_state;
+    Moby *crank;
+    char pad544[0x0C];
+    int turn_timer;
+    Vec3 start;
+    int pad560;
+    float time;
+    float progress;
+    char pad56C[0x30];
+    void *animator;
+};
+
+extern float D_0019C1A4;
+extern float D_001A374C;
+extern float D_001A3750;
+extern float D_001A3754;
+extern float D_001A3758;
+extern Moby D_001CE200;
+extern Vec3 D_001CE2C8;
+
+extern float sqrtf(float x);
+extern void func_036DD0(Player *player, float a, float b, float c);
+extern int func_048DC0(Player *player);
+extern float func_06F170(void *animator, int animation);
+extern float func_06F1F0(void *animator);
+extern float func_042C60(Player *player);
+extern int func_06F218(void *animator, int flag);
+extern int func_049530(Player *player, unsigned int buttons);
+extern float func_0492C0(Player *player);
+extern void func_101DB0(float *m, float x, float y, float z, float angle);
+extern void func_103040(Vec3 *out, Matrix *m, Vec3 *v);
+extern void func_036608(Player *player);
+extern Moby *func_000E40(void);
+extern void func_135180(Moby *moby);
+extern void func_124938(Moby *moby, int flag);
+
+static inline float LengthSquared(const Vec3 *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+
+static inline float Dot(const Vec3 *a, const Vec3 *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void Cross(Vec3 *out, const Vec3 *a, const Vec3 *b)
+{
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+
+static inline void Subtract(Vec3 *out, const Vec3 *a, const Vec3 *b)
+{
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline void ScaleTo(Vec3 *out, const Vec3 *v, float k)
+{
+    out->x = k * v->x;
+    out->y = k * v->y;
+    out->z = k * v->z;
+}
+
+static inline void Copy(Vec3 *out, const Vec3 *v)
+{
+    out->x = v->x;
+    out->y = v->y;
+    out->z = v->z;
+}
+
+static inline void NormalizeTo(Vec3 *out, const Vec3 *v)
+{
+    float square = LengthSquared(v);
+
+    if (square < 2.3841858e-07f)
+        return;
+    ScaleTo(out, v, 1.0f / sqrtf(square));
+}
+
+static inline void NormalizeSafe(Vec3 *v)
+{
+    float square = LengthSquared(v);
+    float k;
+
+    if (square < 2.3841858e-07f)
+        return;
+    k = 1.0f / sqrtf(square);
+    v->x *= k;
+    v->y *= k;
+    v->z *= k;
+}
+
+static inline void SetLength(Vec3 *out, const Vec3 *v, float length)
+{
+    ScaleTo(out, v, length / sqrtf(LengthSquared(v)));
+}
+
+static inline const int *Min(const int *a, const int *b)
+{
+    return *a < *b ? a : b;
+}
+
+static inline void StepSpring(float *value, float *rate, float target, float stiffness, float damping, float limit)
+{
+    int steps = (int)(D_0019C1A4 * 59.998802f);
+    int most = 2;
+    int count = *Min(&steps, &most);
+    int i;
+    float next;
+
+    for (i = 0; i < count; i++) {
+        next = (target - *value) * stiffness - *rate * damping;
+        *rate = next;
+        if (next > limit)
+            *rate = limit;
+        else if (next < -limit)
+            *rate = -limit;
+        *value += *rate;
+    }
+}
+
+static inline void WalkToCrank(Player *player)
+{
+    Vec3 toward;
+    Vec3 heading;
+    Vec3 offset;
+    Vec3 stand;
+    float duration, time, part;
+
+    Subtract(&toward, &player->crank->position, &player->position);
+    Cross(&heading, &toward, &D_001CE2C8);
+    NormalizeTo(&player->target, &heading);
+    SetLength(&offset, &toward, D_001A3750);
+    Subtract(&stand, &player->crank->position, &offset);
+    duration = func_06F170(player->animator, player->animation);
+    time = func_06F1F0(player->animator);
+    part = time / duration;
+    if (part > 1.0f)
+        part = 1.0f;
+    player->position.x = (stand.x - player->start.x) * part + player->start.x;
+    player->position.y = (stand.y - player->start.y) * part + player->start.y;
+    player->position.z = (stand.z - player->start.z) * part + player->start.z;
+    player->turn_stiffness = 0.15f;
+    player->speed.target = 0.12f;
+    player->stick = 1.0f;
+    func_042C60(player);
+    StepSpring(&player->speed.value, &player->speed.rate, player->speed.target, player->speed.stiffness, player->speed.damping, player->speed.limit);
+    if (func_06F218(player->animator, 0))
+        player->next_state = 2;
+}
+
+void func_049568(Player *player)
+{
+    Input *input = &player->input;
+
+    func_036DD0(player, 0.1f, 0.2f, 10000.0f);
+    if (player->crank == 0 && !func_048DC0(player))
+        return;
+
+    switch (player->state) {
+    case 1:
+        WalkToCrank(player);
+        break;
+    case 2:
+        if (!func_049530(player, input->buttons)) {
+            func_0492C0(player);
+            if (player->turn_timer != 0)
+                player->next_state = 4;
+        }
+        break;
+    case 3:
+        break;
+    case 4:
+        if (!func_049530(player, input->buttons)) {
+            Matrix turn;
+            Vec3 side;
+            Vec3 offset;
+
+            func_101DB0(turn.m, D_001CE2C8.x, D_001CE2C8.y, D_001CE2C8.z, D_001A374C * 3.1415927f / 180.0f);
+            player->time += (1.0f / 25.0f);
+            func_103040(&player->target, &turn, &player->heading);
+            player->stick = 1.0f;
+            player->speed.target = 0.12f;
+            func_042C60(player);
+            StepSpring(&player->speed.value, &player->speed.rate, player->speed.target, player->speed.stiffness, player->speed.damping, player->speed.limit);
+            Cross(&side, &D_001CE2C8, &player->heading);
+            NormalizeSafe(&side);
+            ScaleTo(&offset, &side, D_001A3750);
+            Subtract(&player->position, &player->crank->position, &offset);
+            Copy(&player->crank->forward, &player->heading);
+            Copy(&player->crank->up, &D_001CE2C8);
+            Copy(&player->crank->side, &side);
+            func_0492C0(player);
+            if (player->turn_timer == 0) {
+                player->next_state = 2;
+            } else if (player->time > D_001A3754) {
+                player->next_state = 5;
+                player->progress = 1.0f;
+                return;
+            } else if (player->time > D_001A3758) {
+                Moby *camera;
+
+                func_036608(player);
+                camera = func_000E40() ? func_000E40() : &D_001CE200;
+                if (Dot(&player->heading, &camera->forward) < 0.0f)
+                    player->time -= (1.0f / 25.0f);
+            }
+        }
+        break;
+    case 5: {
+        Moby *crank;
+        unsigned int type_id;
+
+        player->pose = 0;
+        crank = player->crank;
+        type_id = crank->class_data->type_id;
+        if (type_id == 0xF7886906)
+            func_135180(crank);
+        else if (type_id == 0x8EFF9FA6)
+            func_124938(crank, 0);
+        player->progress = 1.0f;
+        return;
+    }
+    }
+    player->progress = player->time / D_001A3754;
+    if (player->crank && *player->crank->user && *player->crank->user != player)
+        player->pose = 20;
+}

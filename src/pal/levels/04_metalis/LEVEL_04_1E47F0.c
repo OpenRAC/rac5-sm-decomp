@@ -1,0 +1,129 @@
+/* RAC5 role
+ * Symbol: func_1E47F0
+ * Name: RegisterHitAndPushBack
+ * Kind: descriptive
+ * Subsystem: Combat / Hit reaction
+ * Confidence: medium
+ * Behavior: Returns 0 when the target is already in the actor's hit table
+ *   with kind 0x12. Otherwise adds it, plays one of two sounds chosen by a
+ *   state flag, calls the target's hit slot with the given strength, and
+ *   computes a point at a distance from the actor toward the target in the
+ *   horizontal plane, 0.6 above the actor, for func_1E4A18; it then returns 1.
+ * Evidence: func_1F4B90 and func_1F4BE0 search and extend the table at 0x5C
+ *   of the actor's state, func_083E30 plays a sound with the four floats of
+ *   the preset, and func_1D7428 returns the distance used. The effect made by
+ *   func_1E4A18 is unknown.
+ * Scope: SCES_550.19, LEVEL_04.REL + 0x1E5C78
+ */
+
+/* LEVEL_04.REL:0x1E5C78 */
+typedef struct {
+    float x, y, z;
+} Vec3;
+
+typedef struct {
+    int ids[8];
+    unsigned char values[8];
+    unsigned char count;
+} HitList;
+
+typedef struct {
+    char pad_00[0x14];
+    float setting[4];
+} SoundPreset;
+
+typedef struct Actor Actor;
+
+typedef struct {
+    char pad_00[0x20];
+    int (*hit)(Actor *self, int kind, float strength, int count, Vec3 *position, int a5, Actor *source);
+} ActorMethods;
+
+typedef struct {
+    char pad_00[0x5C];
+    HitList hits;
+    char pad_88[2];
+    unsigned char charged;
+} State;
+
+struct Actor {
+    char pad_00[0x30];
+    Vec3 position;
+    char pad_3C[4];
+    ActorMethods *methods;
+    char pad_44[0x14];
+    State *state;
+};
+
+extern SoundPreset *D_003B3E78;
+extern SoundPreset *D_003B3E7C;
+
+extern int func_1F4B90(HitList *list, Actor *item, int kind);
+extern void func_1F4BE0(HitList *list, Actor *item, int kind);
+extern float func_1D7428(Actor *actor);
+extern void func_083E30(Actor *actor, SoundPreset *sound, void **handle, int loop, int c4, int b1,
+                        unsigned char priority, int b0, float f0, float f1, float f2, float f3);
+extern void func_1E4A18(Actor *actor, float strength, Vec3 *position);
+extern float sqrtf(float x);
+
+static __inline__ void PlayPreset(Actor *actor, SoundPreset *sound)
+{
+    if (sound)
+        func_083E30(actor, sound, 0, 0, 0, 0, 0, 1,
+                    sound->setting[0], sound->setting[1], sound->setting[2], sound->setting[3]);
+}
+
+static __inline__ void Hit(Actor *target, float strength, Actor *source)
+{
+    target->methods->hit(target, 2, strength, 1, 0, 0, source);
+}
+
+static __inline__ void FlatScale(Vec3 *out, float k)
+{
+    out->x = k * out->x;
+    out->z = k * out->z;
+}
+
+static __inline__ int FlatSetLength(Vec3 *v, float length)
+{
+    float square = v->x * v->x + v->z * v->z;
+
+    if (square < 2.3841858e-7f)
+        return 0;
+    square = length / sqrtf(square);
+    FlatScale(v, square);
+    return 1;
+}
+
+static __inline__ void FlatDirection(Vec3 *out, const Vec3 *from, const Vec3 *to)
+{
+    out->x = to->x - from->x;
+    out->z = to->z - from->z;
+    FlatSetLength(out, 1.0f);
+}
+
+static __inline__ void Place(Vec3 *out, const Vec3 *from, float reach)
+{
+    out->x = out->x * reach + from->x;
+    out->y = from->y + 0.6f;
+    out->z = out->z * reach + from->z;
+}
+
+int func_1E47F0(Actor *actor, Actor *target, float strength, float damage)
+{
+    State *state = actor->state;
+    Vec3 position;
+
+    if (func_1F4B90(&state->hits, target, 0x12))
+        return 0;
+    func_1F4BE0(&state->hits, target, 0x12);
+    if (state->charged)
+        PlayPreset(actor, D_003B3E7C);
+    else
+        PlayPreset(actor, D_003B3E78);
+    Hit(target, damage, actor);
+    FlatDirection(&position, &actor->position, &target->position);
+    Place(&position, &actor->position, func_1D7428(actor));
+    func_1E4A18(actor, strength, &position);
+    return 1;
+}

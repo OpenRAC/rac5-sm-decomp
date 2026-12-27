@@ -46,7 +46,7 @@ matched, and [`config/fakematch.tsv`](config/fakematch.tsv) lists every site wit
 | Release | Region | Boot executable | Code | Notes |
 | --- | --- | --- | --- | --- |
 | v1.00 | NTSC-U | `SCUS_976.15` | [![Code](https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&label=Code%20with%20273%20FAKEMATCH%20functions&measure=matched_code_percent)](https://bytematch.dev/OpenRAC/rac5-sm-decomp) | Primary version |
-| v1.00 | PAL | `SCES_550.19` | [![Code](https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&label=Code&measure=matched_code_percent&version=SCES_550.19)](https://bytematch.dev/OpenRAC/rac5-sm-decomp/SCES_550.19) | Tracked, compared with USA by `tools/version_check.py` |
+| v1.00 | PAL | `SCES_550.19` | [![Code](https://bytematch.dev/OpenRAC/rac5-sm-decomp.svg?mode=shield&label=Code&measure=matched_code_percent&version=SCES_550.19)](https://bytematch.dev/OpenRAC/rac5-sm-decomp/SCES_550.19) | The USA sources, and [`src/pal/`](docs/build/versions.md) where the European code differs |
 
 Expected SHA-1 of the primary disc image (1,744,764,928 bytes):
 

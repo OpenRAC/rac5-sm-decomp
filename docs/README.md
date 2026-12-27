@@ -75,6 +75,7 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | `tools/tool_pins.py` | Tool identity checks of the gates, and their `--unpinned-tools` mode |
 | `tools/level_program_gate.py` | The complete SNR2 program gate for the frontend and level 01 |
 | `tools/level_c_gate.py` | The shared-level, frontend and level-body C gate |
+| `tools/carry.py`, `tools/pal_*_gate.py` | Place the sources in the European release and rebuild its programs ([the two releases](build/versions.md)) |
 | `tools/level_source_layout.py` | Check or restore the layout of `src/levels/` (module directories, original source file folders); name boot twin sources |
 | `tools/level_function_names.py` | Boot twin names and original source files of level code (`config/levels/function_names.tsv`, `source_files.tsv`) |
 | `tools/level_class_callbacks.py` | Class names and callback roles from the level class registries (`config/levels/class_callbacks.tsv`) |
@@ -97,9 +98,9 @@ measured, the frontend and level scopes are candidate code intervals, and the
 level denominator is an optimistic deduplication scenario.
 [`progress/README.md`](../progress/README.md) explains every count, and
 [`docs/contributing/roadmap.md`](contributing/roadmap.md) lists what is still open: the marked
-functions, most names, a reviewed function catalogue, the original compiler,
-runtime behavior and the PAL release.
+functions, most names, a reviewed function catalogue, the original compiler
+and runtime behavior.
 The Functions badge counts candidate functions (the candidate boot code
 intervals and the relocation-masked level shape units), not a reviewed
-game-wide function catalogue; the PAL badge stays `0/0` until PAL has gates of
-its own.
+game-wide function catalogue. The [European gates](build/versions.md) measure
+PAL separately from USA.

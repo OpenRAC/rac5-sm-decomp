@@ -622,6 +622,7 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
     def compile_one(item: tuple[str, dict]) -> tuple[str, tuple[Path, dict, str]]:
         source_path, row = item
         source = ROOT / source_path
+        route = row.get("route", source_path)
         if not source.is_file():
             raise ValueError(f"level body source is missing: {source_path}")
         source_text = source.read_text(encoding="utf-8")
@@ -636,14 +637,16 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         if cc1 is None:
             raise ValueError(f"profile {profile} needs --extra-cc1 {profile}=PATH")
         cflags.require_language(source_path, profile, cxx_compilers)
-        cflags.require_accepted_source(source_path, profile, base_profile)
+        cflags.require_accepted_source(route, profile, base_profile)
         assembler, as_flags = select_body_assembler(
             row["as"], args.gnu_as, extra_as, level_profile)
-        entry = cflags.for_source(per_source, source)
+        entry = cflags.for_source(per_source, ROOT / route)
+        if "variant_flags" in row:
+            entry = cflags.Entry(entry.compiler, row["variant_flags"], entry.assembler)
         boot_sources = base_profile.get("accepted_sources", ())
-        shared_boot_route = ((source_path in FRAME_SOURCES.values() or source_path in boot_sources)
+        shared_boot_route = ((route in FRAME_SOURCES.values() or route in boot_sources)
                              and entry.compiler == profile and row["as"] == BODY_ASSEMBLER)
-        shared_boot_assembler = (source_path in boot_sources
+        shared_boot_assembler = (route in boot_sources
                                  and entry.compiler == profile and entry.assembler == row["as"])
         if ((not entry.pinned and not shared_boot_route and not shared_boot_assembler)
                 or (not entry.assembler_pinned and not shared_boot_assembler)):
@@ -652,7 +655,7 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
         work = output / "bodies" / source.name
         work.mkdir(parents=True, exist_ok=True)
         source_bytes = source.read_bytes()
-        for name, contents in pinned_headers(source, source_bytes).items():
+        for name, contents in pinned_headers(ROOT / route, source_bytes).items():
             (work / name).write_bytes(contents)
         (work / source.name).write_bytes(source_bytes)
         stem = source.stem
@@ -686,7 +689,8 @@ def compile_body_sources(rows: list[dict], args, extra_cc1: dict[str, Path],
                 and object_digest not in alternates.get(source_path, ())
                 and (not args.refresh_bodies or source_path in alternates)):
             raise ValueError(f"level body object differs from bodies.tsv: {source_path}")
-        published = export / f"body_{stem}.o"
+        prefix = "pal" if route != source_path else "body"
+        published = export / f"{prefix}_{stem}.o"
         shutil.copyfile(obj, published)
         return source_path, (published, read_object(published), object_digest)
 
@@ -798,9 +802,11 @@ def batch_link_level_bodies(module: str, rows: list[dict],
                             qualified: dict[tuple[str, str], dict],
                             linker: Path, maximum: int, jobs: int, *,
                             source_calls: dict | None = None,
-                            source_data: dict | None = None,
+                            source_data: dict | None = None, resolver=None,
                             ) -> tuple[list[tuple[dict, bytes, dict[str, int]]], int]:
     """Re-link every body, checking each output section's address and extent."""
+    if resolver is None:
+        resolver = resolved_body_mapping
     prepared = []
     for row in rows:
         if row["module"] != module:
@@ -809,7 +815,7 @@ def batch_link_level_bodies(module: str, rows: list[dict],
         if obj_path.parent != OUTPUT:
             raise ValueError(f"level body object outside private output: {row['source']}")
         try:
-            mapping, _origin = resolved_body_mapping(
+            mapping, _origin = resolver(
                 row, obj, object_sha, module_data, code_end,
                 imports, exports, qualified, source_calls=source_calls, source_data=source_data)
         except (BodyLinkError, ValueError) as error:
@@ -1116,7 +1122,7 @@ def frontend_boundary(source: bytes, code_end: int) -> int:
     return callers
 
 
-def main() -> None:
+def gate_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
     parser.add_argument("--boot", type=Path, default=ROOT / "baserom/SCUS_976.15")
@@ -1148,23 +1154,10 @@ def main() -> None:
                         help="parallel body compilations and links per module (default: 1)")
     parser.add_argument("--batch-link-size", type=int, default=0,
                         help="opt-in multi-object SN links; 0 disables, 2..25 limits objects per link")
-    args = parser.parse_args()
-    if not 1 <= args.jobs <= 16:
-        parser.error("--jobs must be between 1 and 16")
-    if args.batch_link_size != 0 and not 2 <= args.batch_link_size <= 25:
-        parser.error("--batch-link-size must be 0 or between 2 and 25")
-    if args.unpinned_tools and args.refresh_bodies:
-        parser.error("--refresh-bodies needs the pinned tools, not --unpinned-tools")
-    tool_pins.allow(args.unpinned_tools)
-    if args.link_dir is not None:
-        global OUTPUT
-        OUTPUT = require_private_output(args.link_dir)
-        if OUTPUT == args.output_dir.resolve():
-            parser.error("--link-dir and --output-dir must differ")
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps({"status": "incomplete", "counted_matches": 0},
-                                 indent=2) + "\n", encoding="utf-8", newline="\n")
+    return parser
+
+
+def checked_tools(args):
     check_tool(args.linker, LINKER_SHA256)
     profile, sources = profile_and_sources(args.cpp, args.cc1, args.gnu_as)
     base_profile = json.loads(BASE_PROFILE.read_text(encoding="utf-8"))
@@ -1178,16 +1171,10 @@ def main() -> None:
                         f"{selector} cc1 differs from the pinned compiler trial")
     extra_as = extra_as_paths(args.extra_as)
     check_extra_as(extra_as, profile)
-    compile_sources(profile, sources, args.cpp, args.cc1, args.gnu_as,
-                    args.output_dir)
-    accepted_object = read_object(
-        OUTPUT / f"{Path(profile['accepted']['source']).stem}.o")
-    additional_object = read_object(
-        OUTPUT / f"{Path(profile['additional_accepted']['source']).stem}.o")
-    frontend_object = read_object(
-        OUTPUT / f"{Path(profile['frontend_accepted']['source']).stem}.o")
-    bodies = {Path(row["source"]).stem: linked_body(row, args.linker)
-              for row in sources if "offset" in row}
+    return profile, sources, base_profile, extra_cc1, extra_as
+
+
+def body_catalogue(profile):
     known, ends = pinned_modules(), code_ends()
     body_rows = read_bodies(BODIES, BODY_SOURCES, known, ends,
                             profile.get("extra_assemblers", {}))
@@ -1217,6 +1204,41 @@ def main() -> None:
     source_calls = read_local_calls(LOCAL_CALLS, body_rows, ROOT)
     source_data = read_local_data(LOCAL_DATA, body_rows, ROOT)
     switch_tables = read_switch_tables(SWITCH_TABLES, body_rows, ends)
+    return known, ends, body_rows, local_libcalls, source_calls, source_data, switch_tables
+
+
+def main() -> None:
+    parser = gate_parser()
+    args = parser.parse_args()
+    if not 1 <= args.jobs <= 16:
+        parser.error("--jobs must be between 1 and 16")
+    if args.batch_link_size != 0 and not 2 <= args.batch_link_size <= 25:
+        parser.error("--batch-link-size must be 0 or between 2 and 25")
+    if args.unpinned_tools and args.refresh_bodies:
+        parser.error("--refresh-bodies needs the pinned tools, not --unpinned-tools")
+    tool_pins.allow(args.unpinned_tools)
+    if args.link_dir is not None:
+        global OUTPUT
+        OUTPUT = require_private_output(args.link_dir)
+        if OUTPUT == args.output_dir.resolve():
+            parser.error("--link-dir and --output-dir must differ")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps({"status": "incomplete", "counted_matches": 0},
+                                 indent=2) + "\n", encoding="utf-8", newline="\n")
+    profile, sources, base_profile, extra_cc1, extra_as = checked_tools(args)
+    compile_sources(profile, sources, args.cpp, args.cc1, args.gnu_as,
+                    args.output_dir)
+    accepted_object = read_object(
+        OUTPUT / f"{Path(profile['accepted']['source']).stem}.o")
+    additional_object = read_object(
+        OUTPUT / f"{Path(profile['additional_accepted']['source']).stem}.o")
+    frontend_object = read_object(
+        OUTPUT / f"{Path(profile['frontend_accepted']['source']).stem}.o")
+    bodies = {Path(row["source"]).stem: linked_body(row, args.linker)
+              for row in sources if "offset" in row}
+    (known, ends, body_rows, local_libcalls, source_calls,
+     source_data, switch_tables) = body_catalogue(profile)
     body_objects = compile_body_sources(body_rows, args, extra_cc1, extra_as,
                                         base_profile, profile)
     check_call_controls(source_calls, body_objects)

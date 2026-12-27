@@ -51,6 +51,8 @@ The disc's programs are rebuilt from C and assembly until every byte equals reta
    ```
    `verify` checks the complete ISO and the boot executable against the target configuration; `extract-boot` writes only to the ignored `baserom/` directory.
 
+   See [the two releases](versions.md) for the PAL gates and report.
+
 4. **Inspect the verified programs and check the committed metadata** against your own image:
    ```bash
    python tools/elf.py baserom/SCUS_976.15

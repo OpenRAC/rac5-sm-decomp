@@ -1,0 +1,30 @@
+/* RAC5 role
+ * Symbol: func_0B92D0
+ * Name: RequestCounterDisplay
+ * Kind: descriptive
+ * Subsystem: HUD / Counter
+ * Confidence: high
+ * Behavior: Requests state 2 for the counter unless the slot is locked. Converts the
+ *   duration to whole ticks at 25 Hz.
+ * Evidence: func_0B9648 draws this slot. The argument 75 from func_0B9560 gives 31
+ *   ticks after truncation.
+ * Scope: SCES_550.19, LEVEL_07.REL + 0x0B9F88
+ */
+typedef struct {
+    char pad_00[0x08];
+    int i_08;
+    char pad_0C[0x04];
+    int i_10;
+    char pad_14[0x0C];
+    int i_20;
+    char pad_24[0x14];
+} Rec;
+
+extern Rec D_00210C28[];
+
+void func_0B92D0(int a0, int a1) {
+    if (D_00210C28[a0].i_10 != 0)
+        return;
+    D_00210C28[a0].i_08 = 2;
+    D_00210C28[a0].i_20 = (int)((float)a1 * 0.016667f * 25.0f);
+}

@@ -16,7 +16,7 @@ import gen_progress_report  # noqa: E402
 import versions  # noqa: E402
 from level_source_layout import MODULE_DIRS  # noqa: E402
 from boot_zero_padding import interior_alignment, read as boot_zero_padding  # noqa: E402
-from fakematch import read_table as read_fakematch  # noqa: E402
+from fakematch import read_usa_table as read_fakematch  # noqa: E402
 from handwritten_asm import summary as assembly_summary  # noqa: E402
 from linker_residue import Residue, boot_residue_bytes  # noqa: E402
 
@@ -238,6 +238,12 @@ class GenProgressReportTests(unittest.TestCase):
         report = gen_progress_report.generate_report(pal_v)
         self.assertEqual(report["version"], 2)
         m = report["measures"]
+        directory = gen_progress_report.ROOT / "config/versions/pal"
+        if (directory / "status.json").is_file():
+            self.assertGreater(m["total_functions"], 0)
+            self.assertGreater(m["matched_functions"], 0)
+            self.assertEqual(m, gen_progress_report.totals(report["units"]))
+            return
         self.assertEqual(m["total_code"], str(499156 + self.summary["map_bytes"]))
         self.assertEqual(m["matched_code"], "0")
         self.assertEqual(m["matched_code_percent"], 0)

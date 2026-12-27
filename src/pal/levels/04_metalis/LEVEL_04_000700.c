@@ -1,0 +1,56 @@
+/* RAC5 role
+ * Symbol: func_000700
+ * Name: RegisterAndPlayCue
+ * Kind: descriptive
+ * Subsystem: Audio
+ * Confidence: medium
+ * Behavior: Registers a slot if needed and optionally updates or plays its
+ *   cue.
+ * Evidence: The two playback paths call the same helper with 0.9 before
+ *   dispatch. The parameter meaning is uncertain.
+ * Scope: SCES_550.19, LEVEL_04.REL + 0x000700
+ */
+
+struct Slot {
+    int f0;
+    int f4;
+    int f8;
+};
+extern int func_0271B8(int a, int b);
+extern void func_0271D8(int a, int b, int c);
+extern struct Slot *func_0006D8(int id);
+extern void func_PAL_L04_0BA6C0(int channel, float value);
+extern void func_0B9328(int a, int b, unsigned int c);
+extern int func_0B8C50(int a);
+extern int func_0B9358(int a);
+extern int func_13E930(int a);
+extern void func_0B90B8(int a, int b, unsigned int c);
+extern void func_027110(int a, int b, int c);
+
+void func_000700(unsigned int id, int flag)
+{
+    unsigned char k = id - 1;
+    int added = 0;
+    struct Slot *p;
+
+    if (!func_0271B8(0x82, k)) {
+        func_0271D8(0x82, 1, k);
+        added = 1;
+    }
+    if (flag) {
+        p = func_0006D8(id);
+        if (p->f8) {
+            func_PAL_L04_0BA6C0(0, 0.9f);
+            func_0B9328(0, p->f8, 0xFFFFFFFF);
+        } else if (added) {
+            func_PAL_L04_0BA6C0(0, 0.9f);
+            if (func_0B8C50(-0x87)) {
+                func_0B9358(-0x88);
+                func_0B90B8(-0x88, func_13E930(p->f0), 0xFFFFFFFF);
+            } else {
+                func_0B90B8(-0x87, func_13E930(p->f0), 0xFFFFFFFF);
+                func_027110(0xB6, id & 0xFF, 0xFF);
+            }
+        }
+    }
+}
