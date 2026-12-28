@@ -7,6 +7,7 @@ from pathlib import Path
 
 import boot_symbols
 import carry
+import data_in_c
 import level_accepted_shapes as shapes
 import level_c_gate as gate
 import level_function_inventory as inventory
@@ -232,4 +233,6 @@ def status(directory, programs, write):
     if (result["inputs"] != pins() or result["units_sha256"] != gate.digest(table)
             or shapes.map_totals(shapes.read_units(table)) != result["levels"]):
         raise ValueError("stale PAL progress")
+    # The public data measurement can change independently of the private code receipts.
+    result["data"] = data_in_c.by_program("pal")
     return result

@@ -88,6 +88,11 @@ extern "C" { int func_A(Cursor *c) { return Twice(c->Get()); } }
         with self.assertRaisesRegex(ValueError, "legacy.c: missing RAC5 role"):
             roles.generate(base)
         self.git("restore", "--worktree", "src")
+        data = self.root / "src/data/boot/tables.c"
+        data.parent.mkdir(parents=True)
+        data.write_text("u32 table[1] = {0};\n", encoding="utf-8")
+        self.git("add", "src/data")
+        self.assertEqual(roles.generate(base), table)
         self.git("mv", "nonmatching/levels/body.c", "src/boot/body.c")
         self.assertEqual(roles.generate(base), table.replace("nonmatching/levels", "src/boot"))
         self.source = self.root / "src/boot/body.c"

@@ -35,6 +35,9 @@ job_checks() {
     python3 -m unittest discover -b -q -s tests
     say "Progress snapshot and README table"
     python3 tools/progress_status.py --check
+    say "Initialised data declarations and placements"
+    python3 tools/data_places.py --check
+    python3 tools/data_in_c.py check
     say "Boot tables"
     python3 tools/boot_promotion_audit.py --check
     python3 tools/boot_zero_padding.py --check

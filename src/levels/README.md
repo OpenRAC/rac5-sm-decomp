@@ -18,7 +18,7 @@ levels as SNR2 modules, so a directory stands for one `*.REL` module.
 | [`08_dayni_moon/`](08_dayni_moon) | `LEVEL_08.REL` | Dayni Moon (Farming Cooperative) |
 | [`09_inside_clank/`](09_inside_clank) | `LEVEL_09.REL` | Inside Clank |
 | [`10_quodrona/`](10_quodrona) | `LEVEL_10.REL` | Quodrona (Clone Factory) |
-| [`15_giant_clank_metalis/`](15_giant_clank_metalis) | `LEVEL_15.REL`, `LEVEL_21.REL` | Giant Clank (Metalis); `LEVEL_21.REL`, Giant Clank in space, is a byte-identical copy |
+| [`15_giant_clank_metalis/`](15_giant_clank_metalis) | `LEVEL_15.REL`, `LEVEL_21.REL` | Giant Clank (Metalis); `LEVEL_21.REL`, Giant Clank in space, has the same code and other values in fourteen bytes of its data |
 | [`16_multiplayer_01/`](16_multiplayer_01) | `LEVEL_16.REL` | Multiplayer (Map 1) |
 | [`17_multiplayer_02/`](17_multiplayer_02) | `LEVEL_17.REL` | Multiplayer (Map 2) |
 | [`18_multiplayer_03/`](18_multiplayer_03) | `LEVEL_18.REL` | Multiplayer (Map 3) |
@@ -38,8 +38,8 @@ The rule is mechanical. A body source lives in the directory of its module
 when every placement of it in
 [`config/levels/bodies.tsv`](../../config/levels/bodies.tsv) is in that
 module, and in `shared/` when its placements span several modules. Placements
-in `LEVEL_21.REL` count as `LEVEL_15.REL`'s because the two modules are
-identical (`identical_full_interval_groups` in
+in `LEVEL_21.REL` count as `LEVEL_15.REL`'s because the two modules have
+the same code (`identical_full_interval_groups` in
 `config/levels/function_inventory_summary.json`).
 
 Most files are named `<MODULE>_<offset>.c` after the placement where the body

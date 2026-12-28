@@ -7,7 +7,7 @@ workflow writes (.crow/; `reports.json` there names each version's report). Its 
 draws one tile per unit, grouped in folders by the unit names, sized by code
 bytes and coloured by how much of the unit is matched.
 
-The units follow the source tree, one per candidate function:
+The code units follow the source tree, one per candidate function:
   - boot/<symbol>: the candidate boot code intervals without their zero
     alignment padding (config/boot/zero_padding.tsv) and linker residue
     (config/boot/linker_residue.tsv). An accepted C function
@@ -22,6 +22,7 @@ The units follow the source tree, one per candidate function:
     shape found in several modules. Each module's few unbounded bytes are one
     more unit; zero alignment padding and linker residue (the last words of
     functions that the linker removed) are not code and are left out.
+The initialised data of progress/data.tsv is in the totals and the categories, and has no unit of its own.
 The headline measures are the sums of the units, so the map, the categories and
 the totals agree: the boot .text without its zero alignment padding and linker
 residue plus the code of the 20 retained level modules
@@ -62,6 +63,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import boot_trial_gate  # noqa: E402
+import data_in_c  # noqa: E402
 import versions  # noqa: E402
 from boot_c_campaign import accepted_replacements, source_path  # noqa: E402
 from boot_zero_padding import interior_alignment  # noqa: E402
@@ -377,8 +379,36 @@ def category(category_id: str, name: str, units: list[dict[str, object]]) -> dic
 def totals(units: list[dict[str, object]]) -> dict[str, object]:
     def total(field: str) -> int:
         return sum(int(item["measures"].get(field, 0)) for item in units)
-    return make_measures(total("total_code"), total("matched_code"), total("total_functions"),
-                         total("matched_functions"), len(units))
+    result = make_measures(total("total_code"), total("matched_code"), total("total_functions"),
+                           total("matched_functions"), len(code_units(units)))
+    if size := total("total_data"):
+        result.update(data_in_c.measures(size, total("matched_data")))
+    return result
+
+
+def data_units(programs, per_level=False):
+    """One entry per retained program, with each placement of shared data; for the sums only (code_units)."""
+    result = []
+    for program, figures in sorted(programs.items()):
+        categories = ["levels"] if program in MODULE_DIRS else ["boot"]
+        if per_level and program in MODULE_DIRS:
+            categories.insert(0, LEVEL_NAMES[program][0])
+        item = unit("data/" + program, 0, 0, 0, 0, categories)
+        item["measures"].update(figures)
+        result.append(item)
+    return result
+
+
+def add_data(boot, levels, programs, per_level=False):
+    for item in data_units(programs, per_level):
+        target = boot if "boot" in item["metadata"]["progress_categories"] else levels
+        target.append(item)
+
+
+def code_units(units):
+    """The units of the report: data has no function to show, so its bytes are in the sums alone, as in the
+    sibling projects' reports."""
+    return [item for item in units if not item["name"].startswith("data/")]
 
 
 def european_report(directory: Path) -> dict[str, object]:
@@ -406,6 +436,7 @@ def european_report(directory: Path) -> dict[str, object]:
         levels.append(unit(name, row["size"] * row["copies"], row["size"] * row["matched_copies"],
                            row["functions"], row["matched_functions"], ["levels", *mark], row["source"]))
     levels = assembly_units(levels, original)
+    add_data(boot, levels, snapshot["data"])
     units = boot + levels
     categories = [category("boot", "Boot executable (SCES_550.19)", boot),
                   category("levels", "Level modules (each candidate shape counted once)", levels),
@@ -413,7 +444,7 @@ def european_report(directory: Path) -> dict[str, object]:
                            [u for u in units if ASSEMBLY in u["metadata"]["progress_categories"]]),
                   category(FAKEMATCH, f"Exact C with a FAKEMATCH mark ({snapshot['fakematch_sites']} sites)",
                            [u for u in units if FAKEMATCH in u["metadata"]["progress_categories"]])]
-    return {"version": 2, "measures": totals(units), "units": units, "categories": categories}
+    return {"version": 2, "measures": totals(units), "units": code_units(units), "categories": categories}
 
 
 def generate_report(v: versions.Version) -> dict[str, object]:
@@ -424,6 +455,7 @@ def generate_report(v: versions.Version) -> dict[str, object]:
         accepted_us_level_bodies(json.loads(STATUS.read_text(encoding="utf-8")))
     boot = boot_units(v)
     levels = level_units(v)
+    add_data(boot, levels, data_in_c.by_program(v.key), v.key == "us")
     categories = [category("boot", f"Boot executable ({v.exe})", boot),
                   category("levels", "Level modules (each candidate shape counted once)",
                            levels)]
@@ -445,7 +477,7 @@ def generate_report(v: versions.Version) -> dict[str, object]:
     return {
         "version": 2,
         "measures": totals(boot + levels),
-        "units": boot + levels,
+        "units": code_units(boot + levels),
         "categories": categories,
     }
 

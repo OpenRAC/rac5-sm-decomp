@@ -96,6 +96,8 @@ def generate(base: str | None = None) -> str:
     if base:
         required = git_paths("diff", "--name-only", "-z", "--no-renames",
                              "--diff-filter=ACMRT", "--end-of-options", base)
+        # The initialised data has no functions (docs/build/data-in-c.md).
+        required = {path for path in required if not path.startswith("src/data/")}
     output = io.StringIO()
     writer = csv.writer(output, delimiter="\t", lineterminator="\n")
     writer.writerow(["source", *(key.lower() for key in FIELDS)])

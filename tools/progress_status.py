@@ -18,6 +18,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+import data_in_c
 from boot_assembly import TEXT_SIZE
 from boot_c_campaign import accepted_replacements, source_path
 from boot_trial_gate import accepted_matches
@@ -671,6 +672,12 @@ def summary_table(status: dict[str, object]) -> str:
     ])
 
 
+def data_summary(programs):
+    total = sum(int(m["total_data"]) for m in programs.values())
+    matched = sum(int(m["matched_data"]) for m in programs.values())
+    return f"Initialised data from disc: {matched:,}/{total:,} bytes in {len(programs)} programs"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -685,6 +692,7 @@ def main() -> None:
         measured = pal_status(args.pal_dir, args.programs, args.write)
         print(json.dumps(measured["levels"], indent=2))
         print("Boot C bodies:", sum(bool(row[3]) for row in measured["boot"]))
+        print(data_summary(measured["data"]))
         return
     if args.write:
         boot = json.loads(BOOT_GATE.read_text(encoding="utf-8"))
@@ -702,6 +710,7 @@ def main() -> None:
         if OUTPUT.read_text(encoding="utf-8") != content:
             raise ValueError("progress snapshot is stale; rerun private gates and --write")
     print(summary_table(status))
+    print(data_summary(data_in_c.by_program("us")))
     print()
     boot = json.loads(content)["boot"]
     levels = json.loads(content)["levels"]

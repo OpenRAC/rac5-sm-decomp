@@ -24,6 +24,10 @@ PRIVATE_SUFFIXES = (
 LARGE_TRACKED = {
     "config/cflags.txt": 2_000_000,
     "config/function_roles.tsv": 32_000_000,
+    # tools/data_places.py and tools/data_in_c.py check these metadata tables.
+    "config/data_in_c.tsv": 6_000_000,
+    "config/levels/data_blocks.tsv": 5_000_000,
+    "config/versions/pal/levels/data_blocks.tsv": 5_000_000,
     "config/levels/body_sources.tsv": 20_000_000,
     "config/levels/bodies.tsv": 8_000_000,
     "config/versions/pal/levels/bodies.tsv": 10_000_000,

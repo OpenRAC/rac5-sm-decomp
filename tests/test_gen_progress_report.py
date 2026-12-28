@@ -72,6 +72,36 @@ class BootIntervalTests(unittest.TestCase):
 
 
 class GenProgressReportTests(unittest.TestCase):
+    def test_data_is_in_the_sums_and_has_no_unit(self):
+        for version, path in gen_progress_report.REPORTS.items():
+            with self.subTest(version=version):
+                report = json.loads(path.read_text(encoding="utf-8"))
+                rows = gen_progress_report.data_in_c.by_program(version)
+                self.assertEqual(set(rows), {*MODULE_DIRS, versions.get(version).exe})
+                self.assertFalse([u["name"] for u in report["units"] if u["name"].startswith("data/")])
+                self.assertEqual(report["measures"]["total_units"], len(report["units"]))
+                sums = {c["id"]: c["measures"] for c in report["categories"]}
+                boot = rows[versions.get(version).exe]
+                for field in ("total_data", "matched_data"):
+                    everything = sum(int(r[field]) for r in rows.values())
+                    self.assertEqual(int(report["measures"][field]), everything)
+                    self.assertEqual(int(sums["boot"][field]), int(boot[field]))
+                    self.assertEqual(int(sums["levels"][field]), everything - int(boot[field]))
+
+    def test_program_data_keeps_code_and_weights_by_bytes(self):
+        boot = [gen_progress_report.unit("boot/start", 20, 12, 1, 0, ["boot"])]
+        levels = []
+        figures = gen_progress_report.data_in_c.measures
+        gen_progress_report.add_data(boot, levels, {"boot": figures(8, 4),
+                                                    "LEVEL_01.REL": figures(12, 12)}, True)
+        self.assertEqual(levels[0]["metadata"]["progress_categories"], ["level01_pokitaru", "levels"])
+        self.assertEqual(boot[-1]["name"], "data/boot")
+        totals = gen_progress_report.totals(boot + levels)
+        self.assertEqual((totals["total_code"], totals["matched_code"]), ("20", "12"))
+        self.assertEqual(totals["matched_data_percent"], 80)
+        self.assertEqual(totals["total_data"], "20")
+        self.assertEqual(totals["matched_data"], "16")
+
     @classmethod
     def setUpClass(cls) -> None:
         cls.us = gen_progress_report.generate_report(versions.get("us"))
@@ -242,7 +272,9 @@ class GenProgressReportTests(unittest.TestCase):
         if (directory / "status.json").is_file():
             self.assertGreater(m["total_functions"], 0)
             self.assertGreater(m["matched_functions"], 0)
-            self.assertEqual(m, gen_progress_report.totals(report["units"]))
+            # The units have the code; the data is in the sums alone.
+            self.assertEqual({k: v for k, v in m.items() if "data" not in k},
+                             gen_progress_report.totals(report["units"]))
             return
         self.assertEqual(m["total_code"], str(499156 + self.summary["map_bytes"]))
         self.assertEqual(m["matched_code"], "0")

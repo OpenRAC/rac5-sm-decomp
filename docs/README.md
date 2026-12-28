@@ -8,6 +8,7 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | Doc | What it covers |
 |---|---|
 | [building.md](build/building.md) | The programs, setup, the checks and the gates |
+| [data-in-c.md](build/data-in-c.md) | Initialised data, disc-derived includes and the byte comparison |
 | [assembly-status.md](build/assembly-status.md) | Assembly reconstruction status |
 | [frontend-assembly.md](build/frontend-assembly.md) | The FRONTEND.REL assembly interval |
 | [level-01-assembly.md](build/level-01-assembly.md) | The LEVEL_01.REL assembly interval |
@@ -86,7 +87,8 @@ Every doc of this repository, by folder. New here? Read [building.md](build/buil
 | `tools/level_accepted_shapes.py` | Accepted level C by masked shape, and the per-shape map `config/levels/shape_units.tsv` |
 | `tools/fakematch.py` | The marks of code that matches but is probably not what the authors wrote, `config/fakematch.tsv` ([rule](../AGENTS.md#seven-working-rules)) |
 | `tools/handwritten_asm.py` | The table of original assembly, `config/handwritten_asm.tsv`: finished code that is not C |
-| `tools/gen_progress_report.py` | The objdiff v2 report ByteMatch reads, one unit per candidate function |
+| `tools/data_places.py`, `tools/data_in_c.py` | Locate initialised data and verify its C declarations ([data in C](build/data-in-c.md)) |
+| `tools/gen_progress_report.py` | The objdiff v2 report ByteMatch reads, with code units and a data unit per program |
 | `tools/progress_status.py` | The scoped progress snapshot and its summary table |
 | `tools/bytematch_estimate.py` | The labelled ByteMatch estimate |
 | `tools/check_repository.py` | The pre-commit check: no game data, build output or toolchain in Git (CI runs it) |

@@ -18,6 +18,11 @@ from progress_status import (  # noqa: E402
 
 
 class ProgressStatusTests(unittest.TestCase):
+    def test_data_summary(self):
+        programs = {"boot": {"total_data": "8", "matched_data": "4"},
+                    "LEVEL_01.REL": {"total_data": "12", "matched_data": "12"}}
+        self.assertIn("16/20 bytes in 2 programs", progress_status.data_summary(programs))
+
     def test_committed_snapshot_is_reproducible_and_scoped(self) -> None:
         report = json.loads(OUTPUT.read_text(encoding="utf-8"))
         self.assertEqual(snapshot(report["evidence"]), report)
