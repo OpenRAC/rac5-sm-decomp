@@ -1,13 +1,9 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     void *volume;
     u32 mask;
 } TriggerVolumeMask;
-
-typedef struct {
-    void *active;
-} WorldBackupSlot;
 
 typedef struct {
     u16 x;
@@ -26,10 +22,6 @@ typedef struct {
     u32 unk_00[4];
     void *callback;
 } MenuCallbackSlot;
-
-typedef struct {
-    void *sound;
-} ResolvedSoundSlot;
 
 typedef struct {
     f32 low;
@@ -95,7 +87,7 @@ typedef struct {
 
 typedef struct {
     f32 value;
-    u32 unk_04[2];
+    u8 unk_04[8];
 } FloatSettingBlock;
 
 typedef struct {
@@ -114,9 +106,184 @@ typedef struct {
 } SoundPreviewSettings;
 
 typedef struct {
-    void *current;
-} CameraStateSlot;
+    u8 kind;
+    u8 unk_01[3];
+    s32 id;
+    s32 secondary_id;
+    s32 stage;
+    s32 priority;
+    s32 start_operation;
+    u32 start_operand;
+    u32 start_parameter;
+    s32 finish_operation;
+    u32 finish_operand;
+    u32 finish_parameter;
+} OperationHeader;
 
 typedef struct {
-    void *table;
-} GrindRailTableSlot;
+    s32 label;
+    u32 value;
+    u8 unk_08[8];
+} OperationFooter;
+
+typedef struct {
+    OperationHeader header;
+    void *icons;
+    OperationFooter footer;
+} MapOperation;
+
+typedef struct {
+    s32 level;
+    u32 threshold;
+    s32 unk_08;
+} PlayerLevelThreshold;
+
+typedef struct {
+    PlayerLevelThreshold entries[71];
+    u8 unk_354[16];
+} PlayerLevelTable;
+
+typedef struct {
+    u8 unk_00[48];
+    ResourceNames resources;
+} AssetCategoriesAfter48;
+
+typedef struct {
+    u8 unk_00[80];
+    ResourceNames resources;
+} AssetCategoriesAfter80;
+
+typedef struct {
+    u32 signatures[3];
+    u8 unk_0C[4];
+} ThreeSoundSignatures;
+
+typedef struct {
+    u32 signatures[2];
+    u8 unk_08[240];
+} EffectSoundSignatureBlock;
+
+typedef struct {
+    u8 unk_00[44];
+    f32 longest;
+    f32 shortest;
+    u8 unk_34[20];
+} TargetDelayBlock;
+
+typedef struct {
+    u32 kinds[3];
+    u8 unk_0C[124];
+} SetupKindsBlock;
+
+typedef struct {
+    u32 signatures[2];
+    ResourceNames resources;
+} OutpostSoundLookupBlock;
+
+typedef struct {
+    MotionSpring spring[2];
+    f32 unk_18;
+    u8 unk_1C[16];
+} HorizontalPositionSettings;
+
+typedef struct {
+    u8 flag;
+    u8 unk_01[14];
+} LinkFlagStorage;
+
+typedef struct {
+    f32 scale;
+    u8 unk_04[24];
+} DayniProbeBlock;
+
+typedef struct {
+    u32 key;
+    u32 value;
+} KeyValuePair;
+
+typedef struct {
+    char *text;
+} TextAddress;
+
+typedef struct {
+    u8 *bytes;
+} ByteAddress;
+
+typedef struct {
+    s32 *values;
+} IntegerAddress;
+
+typedef struct {
+    void *address;
+    u8 unk_04[36];
+} AddressBlock40;
+
+typedef struct {
+    void *address;
+    u8 unk_04[28];
+} AddressBlock32;
+
+typedef struct {
+    void *address;
+    u8 unk_04[16];
+} AddressBlock20;
+
+typedef struct {
+    void *address;
+    u8 unk_04[4];
+} AddressBlock8;
+
+typedef struct {
+    void *address;
+    u8 unk_04[8];
+} AddressBlock12;
+
+typedef struct {
+    void *address;
+    u8 unk_04[12];
+} AddressBlock16;
+
+typedef struct {
+    void *address;
+    u8 unk_04[32];
+} AddressBlock36;
+
+typedef struct {
+    void *address;
+    u8 unk_04[44];
+} AddressBlock48;
+
+typedef struct {
+    void *address;
+    u8 unk_04[20];
+} AddressBlock24;
+
+typedef struct {
+    void *address;
+    u8 unk_04[48];
+} AddressBlock52;
+
+typedef struct {
+    void *address;
+    u8 unk_04[24];
+} AddressBlock28;
+
+typedef struct {
+    void *address;
+    u8 unk_04[56];
+} AddressBlock60;
+
+typedef struct {
+    VectorSlot parameters;
+    ResourceNames resources;
+} KalidonOffsetWithResources;
+
+typedef struct {
+    DebrisLaunch parameters;
+    ResourceNames resources;
+} PieceLaunchWithResources;
+
+typedef struct {
+    u8 parameters[40];
+    ResourceNames resources;
+} GrindrailListSettingsWithResources;

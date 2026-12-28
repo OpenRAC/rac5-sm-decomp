@@ -1,27 +1,8 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
-
-typedef struct {
-    f32 range[8];
-} MootatorRangeRow;
-
-typedef struct {
-    u8 unk_00[36];
-} WeaponAimRecord;
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     Vec3 position[7];
 } RynoShotPattern;
-
-typedef struct {
-    u8 direction_index[4];
-} RocketDirectionRow;
-
-typedef struct {
-    f32 speed;
-    f32 spread;
-    f32 gravity;
-    f32 lift;
-} MeleeArc;
 
 typedef struct {
     Vec3 start;

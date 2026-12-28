@@ -3,7 +3,8 @@
 
 Run with --objects DIR (the level gate's --output-dir, including pal/bodies)
 after both gates. The default is the gates' exported build/level-c-gate objects.
---check reads only public metadata. Neither operation certifies a C match.
+--join applies reviewed cuts and joins to the public tables. --check replays them
+without writing. Neither operation needs the discs or certifies a C match.
 """
 from __future__ import annotations
 
@@ -31,6 +32,9 @@ LEVELS = CONFIG / "levels"
 BOOT = {"us": "SCUS_976.15", "pal": "SCES_550.19"}
 SECTIONS = (".data", ".rodata", ".gcc_except_table")
 HEADER = "# program\toffset\tsize\tlabel"
+JOIN_HEADER = "# label\tnext label\treason"
+CUT_HEADER = "# previous\tfragment\toffset\tlabel\treason"
+PARTS = "# interior\t"
 # Independent coverage controls for disc-free checks. USA start/end, PAL start/end.
 # Each run with the discs measures these again before writing anything.
 BOUNDS = {
@@ -81,7 +85,7 @@ def tables(version):
             if (area == "boot") == (m == BOOT[version])}
 
 
-def validate(lines, programs):
+def validate_partition(lines, programs):
     rows = iter(lines)
     if next(rows, None) != HEADER:
         raise ValueError("incorrect data table header")
@@ -101,6 +105,170 @@ def validate(lines, programs):
                 cursor += size
     if next(rows, None) is not None:
         raise ValueError("extra data rows")
+
+
+def validate(lines, programs):
+    """Check each extent and include interior labels in the uniqueness check."""
+    validate_partition(fragments(lines), programs)
+
+
+def read_joins(lines):
+    rows = iter(lines)
+    if next(rows, None) != JOIN_HEADER:
+        raise ValueError("incorrect join table header")
+    joins = set()
+    for line in rows:
+        fields = line.split("\t")
+        if len(fields) != 3 or not re.fullmatch("[A-Za-z]+(?: [A-Za-z]+)*", fields[2]):
+            raise ValueError(f"expected two labels and a reason in words: {line}")
+        first, second, _ = fields
+        if not all(re.fullmatch(r"[a-zA-Z_]\w*", name, re.ASCII) for name in (first, second)):
+            raise ValueError(f"invalid label in join: {line}")
+        if first == second or (first, second) in joins:
+            raise ValueError(f"invalid or repeated join: {line}")
+        joins.add((first, second))
+    return joins
+
+
+def fragments(lines):
+    """Recover the unjoined rows, including the names of interior addresses."""
+    rows = iter(lines)
+    yield next(rows, "")
+    line = next(rows, None)
+    while line is not None:
+        program, address, size, label = line.split("\t")
+        start = int(address, 16)
+        end = start + int(size)
+        line = next(rows, None)
+        if line is not None and line.startswith(PARTS):
+            for part in line[len(PARTS):].split("\t"):
+                offset, name = part.split(":")
+                at = int(offset, 16)
+                if not start < at < end:
+                    raise ValueError(f"{program}: invalid interior address {part}")
+                yield f"{program}\t0x{start:08X}\t{at-start}\t{label}"
+                start, label = at, name
+            line = next(rows, None)
+        yield f"{program}\t0x{start:08X}\t{end-start}\t{label}"
+
+
+def read_cuts(lines):
+    """An interior cut, or an ambiguous fragment distinguished by its predecessor."""
+    rows = iter(lines)
+    if next(rows, None) != CUT_HEADER:
+        raise ValueError("incorrect cut table header")
+    cuts = {}
+    for line in rows:
+        fields = line.split("\t")
+        if len(fields) != 5:
+            raise ValueError(f"invalid cut: {line}")
+        previous, fragment, offset, label, reason = fields
+        names = (fragment, label) if previous == "-" else (previous, fragment, label)
+        if (not all(re.fullmatch(r"[a-zA-Z_]\w*", name, re.ASCII) for name in names)
+                or not re.fullmatch(r"0|[1-9][0-9]*", offset)
+                or not re.fullmatch("[A-Za-z]+(?: [A-Za-z]+)*", reason)
+                or (offset == "0") != (previous != "-")
+                or label in (previous, fragment) or previous == fragment
+                or (previous, fragment) in cuts):
+            raise ValueError(f"invalid cut: {line}")
+        cuts[previous, fragment] = int(offset), label
+    return cuts
+
+
+def refine_fragments(blocks, cuts, replay, unused):
+    """Apply reviewed boundaries within a section. Replaying a cut checks its label."""
+    result = []
+    previous = None
+    for i, (at, size, name) in enumerate(blocks):
+        key = previous, name
+        if key in cuts:
+            unused.discard(key)
+            name = cuts[key][1]
+        elif key in replay:
+            unused.discard(replay[key])
+        key = "-", name
+        if key in cuts:
+            unused.discard(key)
+            offset, tail = cuts[key]
+            if size < offset or (size == offset and
+                                 (i + 1 == len(blocks) or blocks[i + 1][2] != tail)):
+                raise ValueError(f"{name}: invalid cut at {offset}")
+            if size > offset:
+                result.append((at, offset, name))
+                at, size, name = at + offset, size - offset, tail
+        result.append((at, size, name))
+        previous = name
+    return result
+
+
+def join_tables(inputs, joins, cuts=None):
+    """Refine boundaries and check all edges before collapsing chains."""
+    outputs = {}
+    unused = joins.copy()
+    cuts = cuts or {}
+    unused_cuts = set(cuts)
+    replay = {(prev, label): (prev, name) for (prev, name), (offset, label) in cuts.items()
+              if offset == 0}
+    if len(replay) != sum(offset == 0 for offset, _ in cuts.values()) or replay.keys() & cuts.keys():
+        raise ValueError("ambiguous cut labels")
+    for path, (lines, scope) in inputs.items():
+        raw = list(fragments(lines))
+        validate_partition(raw, scope)
+        rows = iter(raw[1:])
+        result = [HEADER]
+        for program, sections in scope.items():
+            blocks = []
+            positions = {}
+            for section, at, end in sections:
+                pieces = []
+                while at < end:
+                    _, _, size, name = next(rows).split("\t")
+                    pieces.append((at, int(size), name))
+                    at += int(size)
+                for piece in refine_fragments(pieces, cuts, replay, unused_cuts):
+                    name = piece[2]
+                    if name in positions:
+                        raise ValueError(f"{program}: duplicate fragment {name}")
+                    positions[name] = section, len(blocks)
+                    blocks.append(piece)
+            for a, b in joins:
+                if a in positions and b in positions:
+                    section, index = positions[a]
+                    if positions[b] != (section, index + 1):
+                        raise ValueError(f"{path}: {program}: {a} and {b} are not adjacent")
+                    unused.discard((a, b))
+            i = 0
+            while i < len(blocks):
+                start, size, first = blocks[i]
+                parts = []
+                i += 1
+                while i < len(blocks) and (blocks[i - 1][2], blocks[i][2]) in joins:
+                    at, length, name = blocks[i]
+                    parts.append(f"0x{at:08X}:{name}")
+                    size += length
+                    i += 1
+                result.append(f"{program}\t0x{start:08X}\t{size}\t{first}")
+                if parts:
+                    result.append(PARTS + "\t".join(parts))
+        validate_partition((line for line in result if not line.startswith(PARTS)), scope)
+        outputs[path] = "\n".join(result) + "\n"
+    if unused_cuts:
+        raise ValueError(f"unused cut: {min(unused_cuts)}")
+    if unused:
+        a, b = min(unused)
+        raise ValueError(f"no program contains both {a} and {b}")
+    return outputs
+
+
+def reviewed_tables(generated=None):
+    inputs = {}
+    for version in BOOT:
+        for path, scope in tables(version):
+            text = generated[path] if generated is not None else path.read_text(encoding="utf-8")
+            inputs[path] = text.splitlines(), scope
+    joins = read_joins((CONFIG / "data_joins.tsv").read_text(encoding="utf-8").splitlines())
+    cuts = read_cuts((CONFIG / "data_cuts.tsv").read_text(encoding="utf-8").splitlines())
+    return join_tables(inputs, joins, cuts)
 
 
 def bss_start(data, names, fields):
@@ -969,7 +1137,8 @@ def generate(objects):
             validate(lines, scope)
             outputs[path] = "\n".join(lines) + "\n"
     counts = Counter(labels.values())
-    print("Distinct labels", len(counts), "by programs", sorted(Counter(counts.values()).items()))
+    print("Distinct labels before joins", len(counts), "by programs", sorted(Counter(counts.values()).items()))
+    outputs.update(reviewed_tables(outputs))
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
@@ -977,13 +1146,17 @@ def generate(objects):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--objects", type=Path, help="working directory of the level gates")
-    parser.add_argument("--check", action="store_true", help="check public tables without the discs")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--objects", type=Path, help="working directory of the level gates")
+    mode.add_argument("--check", action="store_true", help="check public tables without the discs")
+    mode.add_argument("--join", action="store_true", help="apply cuts and joins to public tables")
     args = parser.parse_args()
-    if args.check:
-        for version in BOOT:
-            for path, scope in tables(version):
-                validate(path.read_text(encoding="utf-8").splitlines(), scope)
+    if args.check or args.join:
+        for path, text in reviewed_tables().items():
+            if args.join:
+                path.write_text(text, encoding="utf-8", newline="\n")
+            elif path.read_text(encoding="utf-8") != text:
+                raise ValueError(f"{path}: stale data joins, run --join")
         print("All data sections covered exactly once.")
     else:
         generate(args.objects)

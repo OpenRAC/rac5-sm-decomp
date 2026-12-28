@@ -1,33 +1,13 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
-    f32 stiffness;
-    f32 damping;
-    f32 limit;
-} SwingSpring;
-
-typedef struct {
-    SwingSpring spring;
+    MotionSpring spring;
     u8 pad_0C[4];
 } PaddedSpring;
 
 typedef struct {
-    Vec3 vector;
-    u8 pad_0C[4];
-} PaddedDirection;
-
-typedef struct {
-    f32 x;
-    f32 y;
-} PlanarPoint;
-
-typedef struct {
     Vec3 row[3];
 } BasisRows;
-
-typedef struct {
-    s32 unk_00[3];
-} MotionDescriptor;
 
 typedef struct {
     s32 key;

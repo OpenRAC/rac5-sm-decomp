@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     s32 index;
@@ -45,5 +45,13 @@ typedef struct {
 } PickupPreset;
 
 typedef struct {
-    u8 channels[4];
-} ColorBytes;
+    void *locate;
+    void *release;
+    u32 class_id;
+    f32 radius;
+} MedicHandler;
+
+typedef struct {
+    s32 joints[5];
+    u8 unk_14[4];
+} CarrierJoints;

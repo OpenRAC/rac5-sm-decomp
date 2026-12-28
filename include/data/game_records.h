@@ -1,10 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
-
-typedef struct {
-    f32 stiffness;
-    f32 damping;
-    f32 limit;
-} MpSpring;
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     f32 width;
@@ -45,14 +39,6 @@ typedef struct {
 } MpPieceLayout;
 
 typedef struct {
-    f32 height;
-    f32 radius;
-    f32 unk_08;
-    f32 unk_0C;
-    f32 gravity;
-} MpFallTuning;
-
-typedef struct {
     u8 animations[3];
     u8 blend;
 } MpRamSteps;
@@ -64,11 +50,6 @@ typedef struct {
     f32 unk_0C;
     f32 unk_10;
 } MpDroneBeam;
-
-typedef struct {
-    f32 u;
-    f32 v;
-} RaceTexCoord;
 
 typedef struct {
     f32 unk_00[2];
@@ -142,7 +123,7 @@ typedef struct {
 
 typedef struct {
     f32 scale[6];
-    u8 unk_18[120];
+    ResourceNames resources;
 } RaceSparkWidths;
 
 typedef struct {
@@ -162,7 +143,7 @@ typedef struct {
 
 typedef struct {
     MpBeamSetup settings[4];
-    u8 unk_90[120];
+    ResourceNames resources;
 } MpBeamResources;
 
 typedef struct {
@@ -183,46 +164,8 @@ typedef struct {
 } McpHeroSkinTable;
 
 typedef struct {
-    void *sound;
-} MpSoundRef;
-
-typedef struct {
-    char *text;
-} McpStringRef;
-
-typedef struct {
-    void *transition;
-} McpTransitionRef;
-
-typedef struct {
-    void *object;
-} MpObjectRef;
-
-typedef struct {
     void **buffers;
 } RaceBufferList;
-
-typedef struct {
-    void *entry;
-} MpCallback;
-
-typedef struct {
-    void *camera;
-} McpCameraRef;
-
-typedef struct {
-    void *command;
-} MemcardClientRef;
-
-typedef struct {
-    Vec3 position;
-    u8 unk_0C[4];
-} MpLocalPoint;
-
-typedef struct {
-    Vec3 value;
-    u8 unk_0C[4];
-} DataVectorSlot;
 
 typedef struct {
     void **buffers;
@@ -245,18 +188,8 @@ typedef struct {
 } MpTurretSoundValue;
 
 typedef struct {
-    void *sound;
-    u8 unk_04[8];
-} MpHitSoundBlock;
-
-typedef struct {
-    void *sound;
-    u8 unk_04[4];
-} MpSoundSlot;
-
-typedef struct {
     MpDebrisLaunch launch;
-    u8 unk_18[120];
+    ResourceNames resources;
 } MpDebrisSettings;
 
 typedef struct {
@@ -267,48 +200,28 @@ typedef struct {
 typedef struct {
     f32 right;
     f32 forward;
-    u8 unk_08[120];
+    ResourceNames resources;
 } MpBarrelShift;
 
 typedef struct {
     f32 size[2];
-    u8 unk_08[120];
+    ResourceNames resources;
 } MpThrusterSizes;
 
 typedef struct {
     f32 speed[2];
-    u8 unk_08[120];
+    ResourceNames resources;
 } MpDamageSpeeds;
 
 typedef struct {
-    MpSpring spring;
-    u8 unk_0C[124];
-} MpSpringBlock;
-
-typedef struct {
-    MpSpring spring;
-    u8 unk_0C[140];
-} MpCaptureSpring;
-
-typedef struct {
-    MpFallTuning tuning;
+    FallTuning tuning;
     u8 unk_14[132];
 } MpFallBlock;
 
 typedef struct {
-    MpFallTuning tuning;
+    FallTuning tuning;
     u8 unk_14[12];
 } MpDropBlock;
-
-typedef struct {
-    Vec3 point;
-    u8 unk_0C[124];
-} MpPointBlock;
-
-typedef struct {
-    Vec4 vector;
-    u8 unk_10[120];
-} MpTransformBlock;
 
 typedef struct {
     MpRamSteps steps;
@@ -316,25 +229,11 @@ typedef struct {
 } MpRamBlock;
 
 typedef struct {
-    RaceTexCoord uv;
-    u8 unk_08[120];
+    TextureCoordinates uv;
+    ResourceNames resources;
 } RaceTexBlock;
 
 typedef struct {
-    f32 unk_00[2];
-    s32 unk_08;
-} TreehouseSample;
-
-typedef struct {
-    TreehouseSample sample;
-    u8 unk_0C[4];
-} TreehouseFirstSample;
-
-typedef struct {
-    TreehouseSample sample;
+    WeaponSample sample;
     u8 unk_0C[124];
 } TreehouseSecondSample;
-
-typedef struct {
-    void *lights;
-} StaticLightRef;

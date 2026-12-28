@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     u8 unk_00[44];
@@ -20,17 +20,6 @@ typedef struct {
 } PortalShape;
 
 typedef struct {
-    f32 stiffness;
-    f32 damping;
-    f32 limit;
-} PathSpring;
-
-typedef struct {
-    f32 u;
-    f32 v;
-} OutpostUV;
-
-typedef struct {
     f32 side;
     f32 ahead;
 } SparkOffset;
@@ -48,10 +37,12 @@ typedef struct {
 } MirrorLayerSlot;
 
 typedef struct {
-    void *object;
-} OutpostObjectSlot;
-
-typedef struct {
-    PathSpring spring;
+    MotionSpring spring;
     u8 unk_0C[4];
 } HeadingSpringSettings;
+
+typedef struct {
+    f32 scale[2];
+    Vec4 following[6];
+    u8 unk_68[12];
+} MirrorPlacementSuffix;

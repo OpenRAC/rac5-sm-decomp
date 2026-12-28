@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     u8 unk_00[64];
@@ -7,18 +7,9 @@ typedef struct {
 } GuardPacket;
 
 typedef struct {
-    Vec3 direction[5];
-    u8 unk_3C[12];
-} RiotDirections;
-
-typedef struct {
     s32 kind;
     Vec3 offset;
 } BreakPiece;
-
-typedef struct {
-    f32 weights[4];
-} CurveRow;
 
 typedef struct {
     Vec3 points[21];

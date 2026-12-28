@@ -48,15 +48,58 @@ block gets no credit and the command fails. The other release's rows in
 
 ## Names
 
-A block starts at an address that the code or another block names and runs
-to the next one, so an object whose middle has a name of its own is two
-blocks. One object has one label in every module and in both releases: the
-module and USA offset of its first place, such as `D_L01_00204968`
-(`weapon_grid_items`). Readable names, record types and comments come from
-the functions that use the block. A block that keeps its label has no use
-that says what it is. The code itself still names data by address:
-`config/data_in_c.tsv` and the two `data_blocks.tsv` tables lead from an
-offset in a module to the label and its name.
+The code can name an address inside an array or record. A named address
+is a candidate boundary. A reviewed block keeps the label of its first
+fragment across placements, even when its length varies. Labels normally
+give the module and USA offset, such as `D_L01_00204968` (`weapon_grid_items`).
+PAL-only labels start with `D_PAL_`. Look up the containing interval in the
+release's boot or level `data_blocks.tsv` and use its label in
+`config/data_in_c.tsv`. Names and types describe observed uses. Some objects
+still span several blocks, and unclassified trailing fields can include
+storage beyond the object.
+
+### Object classes
+
+The [class registry](../research/level-data-tables.md#class-registration-and-callbacks)
+contains pairs of keys and descriptor pointers. The loader searches across
+the `ClassEntry` arrays up to a separate count. Each descriptor has one
+104-byte [ObjectClass](../../include/data/classes.h) definition. For example,
+`thresher_a_class` points to `thresher_a_class_name` and the optional
+`thresher_a_class_fields` text. The loader hashes that text and checks the
+revision. The hook fields record addresses without assigning prototypes.
+Repeated resource names after a descriptor are outside the record.
+
+Look under `src/data/*/classes*.c`. The stem comes from the name reached
+through the descriptor. Distinct versions of a part use the lowest module
+that references each version as a class part, such as `bolt_class_name_l01`
+and `bolt_class_name_l22`. A registry fragment named `class_registry_from_`
+followed by a class starts with that class in each of its placements.
+The [USA callback catalogue](../../config/levels/class_callbacks.tsv) requires
+a matching name hash. The LEVEL_16 robot torso entry has a different key.
+Its descriptor name follows the pointer. Two additional descriptors belong
+to the alternate LEVEL_03 torso and the LEVEL_08 animated piece outside
+the registry.
+
+### Review boundaries
+
+[`config/data_cuts.tsv`](../../config/data_cuts.tsv) refines the initial
+fragments before joins. A dash in the first column means to split the
+fragment at the positive decimal byte offset and give its remainder the
+specified label. This separates unrelated tails, including text adjacent
+to class descriptors. An offset of zero requires a specific preceding
+fragment in the same section. It gives a distinct label to that occurrence
+of an ambiguous fragment without moving the boundary.
+
+[`config/data_joins.tsv`](../../config/data_joins.tsv) gives each pair
+of fragments and the reason to join them. Run `python3 tools/data_places.py --join`
+to apply changes without gate objects or discs. Each pair must be adjacent
+in order in one section wherever both labels occur. A missing successor
+ends the chain unless another listed successor is present. The placement
+tables keep interior addresses and labels in `# interior` comments so
+`--check` can replay the joins. The tables retain the refined fragments.
+To remove or move an existing cut, regenerate from the gate objects.
+Update affected definitions and the catalogue together, then verify both
+releases.
 
 ## Edit a definition
 
@@ -94,7 +137,8 @@ size macro supplies the bound when such a block varies in length.
 
 A shared label keeps one definition across releases. Blocks used by
 several modules live in `shared/`. Other folders follow the owning program.
-File names follow the subsystem in the function role index when available.
+Sources group related objects by subsystem. For new labels the split tool
+uses the subsystem in the function role index when available.
 Repeated splits retain existing names, types and comments. Reconcile
 conflicting edits before rerunning the split.
 

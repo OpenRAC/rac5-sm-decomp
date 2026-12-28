@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     f32 stiffness;
@@ -33,13 +33,8 @@ typedef struct {
 } RazorbackTuning;
 
 typedef struct {
-    Vec3 point;
-    u32 unk_0C;
-} LocalPointSlot;
-
-typedef struct {
     f32 forward_scale[2];
-    u8 unk_08[120];
+    ResourceNames resources;
 } ContactMarkData;
 
 typedef struct {
@@ -56,16 +51,47 @@ typedef struct {
 } StatueTravelData;
 
 typedef struct {
-    MotionSpring spring;
-    u8 unk_0C[124];
-} LiftPlatformData;
+    MovingPropProfile profile;
+    ResourceNames resources;
+} MovingPropData;
 
 typedef struct {
-    MovingPropProfile profile;
-    u8 unk_18[120];
-} MovingPropData;
+    FlightHandling controls;
+    f32 unk_34;
+} AlternateFlightHandling;
+
+typedef struct {
+    MotionSpring speed_spring;
+    MotionSpring turn_spring;
+    f32 speed;
+    f32 reach;
+} TravelSettings;
+
+typedef struct {
+    CrabMotion motion;
+    f32 drop;
+    f32 limit;
+} CrabTravel;
+
+typedef struct {
+    CloneSteering steering;
+    u32 unk_1C;
+    f32 jump;
+    f32 drop;
+} CloneMovement;
+
+typedef struct {
+    MotionSpring spring;
+    u8 unk_0C[12];
+    f32 target;
+} SurfaceMotion;
+
+typedef struct {
+    MotionSpring spring;
+    u8 unk_0C[124];
+} SpringBlock;
 
 typedef struct {
     Vec3 direction[5];
     u8 unk_3C[12];
-} RedRobotDirections;
+} PieceDirections;

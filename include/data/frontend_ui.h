@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     s32 left;
@@ -40,11 +40,3 @@ typedef struct {
     s32 text_anchor;
     u32 unk_14;
 } MessagePanelLayout;
-
-typedef struct {
-    void **entries;
-    u32 unk_04;
-    s32 index;
-    u32 unk_0C[4];
-    u32 color;
-} FrontendSelectionMenu;

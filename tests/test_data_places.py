@@ -1,7 +1,9 @@
 """Synthetic section, relocation and identity tests. No disc or compiler needed."""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import data_places as dp  # noqa: E402
@@ -139,6 +141,108 @@ class DataTests(unittest.TestCase):
         labels = dp.identify([p, q])
         self.assertEqual(labels[q.key, 0], "D_PAL_L02_00000000")
         self.assertEqual(len(set(labels.values())), 3)
+
+
+class JoinTests(unittest.TestCase):
+    def setUp(self):
+        self.scope = {"one": [(".data", 0, 9)], "two": [(".data", 8, 12)]}
+        self.rows = [dp.HEADER, "one\t0x00000000\t2\ta", "one\t0x00000002\t3\tb",
+                     "one\t0x00000005\t4\tc", "two\t0x00000008\t4\ta"]
+
+    def apply(self, joins, rows=None):
+        inputs = {"table": (self.rows if rows is None else rows, self.scope)}
+        return dp.join_tables(inputs, joins)["table"].splitlines()
+
+    def test_replay_chain_and_remove_without_objects(self):
+        joins = dp.read_joins([dp.JOIN_HEADER, "b\tc\tindexed field", "a\tb\tarray stride"])
+        result = self.apply(joins)
+        self.assertEqual(result, [dp.HEADER, "one\t0x00000000\t9\ta",
+                                  "# interior\t0x00000002:b\t0x00000005:c", self.rows[-1]])
+        self.assertEqual(self.apply(joins, result), result)
+        self.assertEqual(self.apply(set(), result), self.rows)
+        with self.assertRaisesRegex(ValueError, "not adjacent"):
+            self.apply({("a", "c")}, result)
+        result[2] = "# interior\t0x00000009:b"
+        with self.assertRaisesRegex(ValueError, "invalid interior"):
+            self.apply(joins, result)
+
+    def test_alternative_successors_and_conflicting_program(self):
+        other = [dp.HEADER, "pal\t0x0\t1\ta", "pal\t0x1\t1\td", "pal\t0x2\t1\tb"]
+        inputs = {"us": (self.rows, self.scope),
+                  "pal": (other, {"pal": [(".data", 0, 3)]})}
+        with self.assertRaisesRegex(ValueError, "pal: a and b are not adjacent"):
+            dp.join_tables(inputs, {("a", "b")})
+        other[-1] = "pal\t0x2\t1\te"
+        outputs = dp.join_tables(inputs, {("a", "b"), ("a", "d")})
+        self.assertIn("pal\t0x00000000\t2\ta", outputs["pal"])
+        self.assertIn("one\t0x00000000\t5\ta", outputs["us"])
+        with self.assertRaisesRegex(ValueError, "no program"):
+            dp.join_tables(inputs, {("b", "d")})
+
+    def test_separate_sections_and_invalid_rules(self):
+        self.scope["one"] = [(".data", 0, 2), (".rodata", 2, 9)]
+        with self.assertRaisesRegex(ValueError, "not adjacent"):
+            self.apply({("a", "b")})
+        for row in ("a\tb", "a\tb\t", "a\tb\tstride 4", "a\tb\tword", "a\ta\tself", "a\t?\tword"):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                dp.read_joins([dp.JOIN_HEADER, "a\tb\tword", row])
+
+    def test_cut_before_join_and_replay(self):
+        cuts = dp.read_cuts([dp.CUT_HEADER, "-\tb\t2\ttail\trecord end",
+                             "tail\tc\t0\tother\tdistinct continuation"])
+        inputs = {"table": (self.rows, self.scope)}
+        result = dp.join_tables(inputs, {("a", "b")}, cuts)["table"].splitlines()
+        self.assertIn("one\t0x00000000\t4\ta", result)
+        self.assertIn("one\t0x00000004\t1\ttail", result)
+        self.assertIn("one\t0x00000005\t4\tother", result)
+        replay = {"table": (result, self.scope)}
+        self.assertEqual(dp.join_tables(replay, {("a", "b")}, cuts)["table"].splitlines(), result)
+        for row in ("-\tb\t4\td", "-\tb\t2\tc", "-\tf\t2\td"):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                dp.join_tables(inputs, set(), dp.read_cuts([dp.CUT_HEADER, row + "\trecord end"]))
+        with self.assertRaisesRegex(ValueError, "invalid cut"):
+            dp.join_tables(replay, set(), {("-", "b"): (2, "incorrect")})
+
+    def test_invalid_cuts(self):
+        for row in ("-\ta\t0\tb", "a\tb\t1\tc", "-\ta\t1\ta", "-\ta\t-1\tb", "-\ta"):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                dp.read_cuts([dp.CUT_HEADER, row + "\trecord end"])
+
+    def test_context_only_changes_the_selected_occurrence(self):
+        rows = self.rows[:-1] + ["two\t0x00000008\t2\tx", "two\t0x0000000A\t2\tb"]
+        inputs = {"table": (rows, self.scope)}
+        cuts = dp.read_cuts([dp.CUT_HEADER, "a\tb\t0\td\tmenu continuation"])
+        result = dp.join_tables(inputs, {("a", "d")}, cuts)["table"].splitlines()
+        self.assertIn("one\t0x00000000\t5\ta", result)
+        self.assertEqual(result[-1], rows[-1])
+        with self.assertRaisesRegex(ValueError, "unused cut"):
+            dp.join_tables(inputs, set(), {("b", "x"): (0, "d")})
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            dp.join_tables(inputs, set(), {("a", "b"): (0, "d"), ("a", "c"): (0, "d")})
+
+    def test_check_detects_stale_joins_without_private_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config = Path(directory)
+            table = config / "data_blocks.tsv"
+            table.write_text("\n".join(self.rows) + "\n")
+            rules = config / "data_joins.tsv"
+            (config / "data_cuts.tsv").write_text(dp.CUT_HEADER + "\n")
+            rules.write_text(dp.JOIN_HEADER + "\na\tb\tindexed field\n")
+            self.enterContext(patch.object(dp, "CONFIG", config))
+            self.enterContext(patch.object(dp, "tables", return_value=[(table, self.scope)]))
+            with patch.object(sys, "argv", ["data_places.py", "--check"]):
+                with self.assertRaisesRegex(ValueError, "stale"):
+                    dp.main()
+            with patch.object(sys, "argv", ["data_places.py", "--join"]):
+                dp.main()
+            joined = table.read_text()
+            self.assertIn("one\t0x00000000\t5\ta", joined)
+            with patch.object(sys, "argv", ["data_places.py", "--check"]):
+                dp.main()
+                rules.write_text(dp.JOIN_HEADER + "\n")
+                with self.assertRaisesRegex(ValueError, "stale"):
+                    dp.main()
+                self.assertEqual(table.read_text(), joined)
 
 
 class SharingTests(unittest.TestCase):

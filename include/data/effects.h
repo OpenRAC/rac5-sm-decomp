@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     s32 icon;
@@ -215,17 +215,6 @@ typedef struct {
 } RecordManagerLink;
 
 typedef struct {
-    f32 low;
-    f32 high;
-} EffectRange;
-
-typedef struct {
-    EffectRange distance;
-    EffectRange size;
-    EffectRange time;
-} ThrowRanges;
-
-typedef struct {
     f32 unk_00;
     f32 fade;
     f32 gravity;
@@ -253,10 +242,10 @@ typedef struct {
 } RockTuning;
 
 typedef struct {
-    EffectRange speed;
-    EffectRange spin;
-    EffectRange duration;
-    u8 unk_18[120];
+    ParticleRange speed;
+    ParticleRange spin;
+    ParticleRange duration;
+    ResourceNames resources;
 } DriftRanges;
 
 typedef struct {
@@ -283,3 +272,184 @@ typedef struct {
     f32 values[4];
     u8 unk_10[40];
 } ParticleSettings;
+
+typedef struct {
+    GradientLimits limits;
+    void *keys;
+    s32 count;
+    f32 start_step;
+    f32 range_step;
+} GradientCurve;
+
+typedef struct {
+    GradientCurve curve;
+    u8 unk_20[4];
+} GradientCurveStorage;
+
+typedef struct {
+    BeamSlotSource source;
+    u8 unk_14[48];
+} BeamSourceStorage;
+
+typedef struct {
+    BeamSlotSource source;
+    u8 unk_14[52];
+} BeamSourceBlock;
+
+typedef struct {
+    f32 time;
+    u32 color;
+    f32 value;
+    f32 next_time;
+    f32 value_slope;
+    f32 color_slope[4];
+} EffectGradientKey;
+
+typedef struct {
+    EffectGradientKey keys[3];
+    u8 unk_6C[4];
+} ShortGradientKeys;
+
+typedef struct {
+    EffectGradientKey keys[5];
+    u8 unk_B4[4];
+} DefinitionGradientKeys;
+
+typedef struct {
+    EffectGradientKey keys[13];
+    u8 unk_1D4[4];
+} MarkGradientKeys;
+
+typedef struct {
+    s32 count;
+    f32 start_step;
+    f32 range_step;
+    u8 unk_0C[4];
+} GradientCurveTail;
+
+typedef struct {
+    u32 unk_00;
+    u32 unk_04;
+    u8 unk_08[8];
+    f32 unk_10[8];
+    u32 unk_30;
+    u32 unk_34;
+} EffectDefinitionRow;
+
+typedef struct {
+    u32 unk_00;
+    u32 unk_04;
+    f32 unk_08[4];
+    u32 unk_18;
+    f32 unk_1C;
+    u8 unk_20[16];
+} EffectDefinitionPart;
+
+typedef struct {
+    u32 descriptor;
+    u8 unk_04[8];
+} SpriteDescriptorStorage;
+
+typedef struct {
+    f32 offset;
+    u8 unk_04[4];
+} TextureOffsetStorage;
+
+typedef struct {
+    u32 count;
+    u8 unk_04[4];
+} AppendCountStorage;
+
+typedef struct {
+    u32 key;
+    u32 packed;
+} EffectRecordHeader;
+
+typedef struct {
+    f32 speed[2];
+    f32 angle[2];
+    f32 size[2];
+    s32 delay[2];
+    s32 time[2];
+    f32 cone;
+    u32 count;
+    u32 color_low;
+    u32 color_high;
+} FollowerFlameRow;
+
+typedef struct {
+    FollowerFlameRow rows[4];
+    ResourceNames resources;
+} FollowerFlameBlock;
+
+typedef struct {
+    f32 values[9];
+    u32 color;
+    ResourceNames resources;
+} BurstSettingsBlock;
+
+typedef struct {
+    f32 values[3];
+    u32 color;
+    f32 unk_10[5];
+} EyeSubobjectSettings;
+
+typedef struct {
+    u32 flags;
+    u8 unk_04[12];
+} DrawWordBlock16;
+
+typedef struct {
+    u32 flags;
+    u8 unk_04[4];
+} DrawWordBlock8;
+
+typedef struct {
+    u32 color;
+    u8 unk_04[8];
+} PortalGlowBlock;
+
+typedef struct {
+    TextureCoordinates step;
+    ResourceNames resources;
+} EyeScrollBlock;
+
+typedef struct {
+    f32 values[10];
+    u32 color;
+    u8 unk_2C[132];
+} HandSparkBlock;
+
+typedef struct {
+    f32 values[10];
+    u32 color;
+    u8 unk_2C[12];
+} TowerEffectBlock;
+
+typedef struct {
+    f32 horizontal[4];
+    f32 vertical[4];
+} DamageSpeedTables;
+
+typedef struct {
+    f32 size_min;
+    u32 unk_04;
+    f32 life_min;
+    u32 unk_0C;
+    f32 speed_min;
+    u32 unk_14;
+    u32 color;
+    f32 shade_min;
+    u32 unk_20;
+    f32 size_scale;
+    f32 life_scale;
+    f32 speed_scale;
+    f32 shade_scale;
+} DebrisRanges;
+
+typedef struct {
+    f32 speed;
+    f32 spread;
+    f32 gravity;
+    f32 lift;
+} ArcSettings;

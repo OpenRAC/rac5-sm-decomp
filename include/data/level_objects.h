@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     s32 kind;
@@ -11,35 +11,9 @@ typedef struct {
 } ObjectKeyValue;
 
 typedef struct {
-    s32 word[4];
-} WaveUploadTag;
-
-typedef struct {
     u8 value;
     u8 unk_01[3];
 } StageReset;
-
-typedef struct {
-    f32 unk_00[12];
-} DebrisPiece;
-
-typedef struct {
-    f32 x;
-    f32 y;
-} WallDirection;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} WallRotation;
-
-typedef struct {
-    u8 unk_00[64];
-    u32 unk_40;
-    u8 unk_44[12];
-} GuardSpriteConfig;
 
 typedef struct {
     u8 unk_00[16];
@@ -60,7 +34,7 @@ typedef struct {
 
 typedef struct {
     ElevatorKindIndex indices[5];
-    u8 unk_28[120];
+    ResourceNames resources;
 } ElevatorData;
 
 typedef struct {
@@ -72,7 +46,7 @@ typedef struct {
 
 typedef struct {
     Vec3 points[6];
-    u8 unk_48[120];
+    ResourceNames resources;
 } RandomSpriteData;
 
 typedef struct {
@@ -85,7 +59,7 @@ typedef struct {
 typedef struct {
     f32 u;
     f32 v;
-    u8 unk_08[120];
+    ResourceNames resources;
 } StackGlowData;
 
 typedef struct {
@@ -101,12 +75,12 @@ typedef struct {
 
 typedef struct {
     Vec3 position[4];
-    u8 unk_30[120];
+    ResourceNames resources;
 } DoorPositions;
 
 typedef struct {
     Vec3 full[2];
-    u8 unk_18[120];
+    ResourceNames resources;
 } SproutScales;
 
 typedef struct {
@@ -115,33 +89,18 @@ typedef struct {
 } PositionBlock;
 
 typedef struct {
-    Vec3 target;
-    u8 unk_0C[132];
-} MapCutscenePoint;
-
-typedef struct {
-    TurnSpring spring;
-    u8 unk_0C[124];
-} PlatformSpring;
-
-typedef struct {
-    TurnSpring spring;
+    MotionSpring spring;
     u8 unk_0C[132];
 } DoorSpring;
 
 typedef struct {
-    ThrowRanges launch;
-    u8 unk_18[120];
+    DebrisLaunch launch;
+    ResourceNames resources;
 } LaunchBlock;
 
 typedef struct {
-    Vec4 point;
-    u8 unk_10[120];
-} HeartRepulsion;
-
-typedef struct {
     f32 size[4];
-    u8 unk_10[120];
+    ResourceNames resources;
 } HeartLightSizes;
 
 typedef struct {
@@ -155,23 +114,8 @@ typedef struct {
 } BladeSettings;
 
 typedef struct {
-    u8 unk_00[4];
-    f32 first_duration;
-    f32 second_duration;
-    u8 unk_0C[4];
-    f32 unk_10;
-    u8 unk_14[12];
-} CrateEffectSettings;
-
-typedef struct {
     void *address;
 } DataAddress;
-
-typedef struct {
-    u32 part_key;
-    u32 sound_key;
-    void *sound;
-} QuodronaDoorKind;
 
 typedef struct {
     s32 key;
@@ -203,11 +147,6 @@ typedef struct {
 } QuodronaBurst;
 
 typedef struct {
-    f32 x;
-    f32 y;
-} TilePair;
-
-typedef struct {
     u8 id;
     u8 pad_01[3];
     f32 weight;
@@ -223,22 +162,9 @@ typedef struct {
     f32 stiffness;
     f32 damping;
     f32 limit;
-} ViewSpring;
-
-typedef struct {
-    f32 stiffness;
-    f32 damping;
-    f32 limit;
     f32 turn[3];
     f32 speed;
 } CloneSteering;
-
-typedef struct {
-    u8 animation;
-    u8 unk_01;
-    u8 unk_02;
-    u8 blend;
-} PathActorDeath;
 
 typedef struct {
     u32 index;
@@ -248,24 +174,6 @@ typedef struct {
     u8 points[4];
     u8 unk_14[396];
 } FlyerTrailStyle;
-
-typedef struct {
-    u32 index;
-    u32 flags;
-    f32 width;
-    f32 width_range;
-    u8 points[4];
-    u8 unk_14[404];
-} TurretTrailStyle;
-
-typedef struct {
-    u32 index;
-    u32 flags;
-    f32 width;
-    f32 width_scale;
-    u8 texture[4];
-    u8 unk_14[404];
-} ShotTrailStyle;
 
 typedef struct {
     s32 key;
@@ -368,14 +276,6 @@ typedef struct {
 } ParticleBoneLine;
 
 typedef struct {
-    void **items;
-    u32 unk_04;
-    s32 current;
-    u8 unk_0C[16];
-    s32 result;
-} MenuInputContext;
-
-typedef struct {
     u32 unk_00[2];
     s16 delta;
     s16 index;
@@ -393,7 +293,7 @@ typedef struct {
 
 typedef struct {
     RiderSphere spheres[5];
-    u8 unk_50[120];
+    ResourceNames resources;
 } RiderCollisionData;
 
 typedef struct {
@@ -418,11 +318,6 @@ typedef struct {
     f32 unk_04;
     u8 unk_08[16];
 } RiderCursor;
-
-typedef struct {
-    Vec3 position;
-    u32 unk_0C;
-} LevelPoint;
 
 typedef struct {
     f32 limits[3];
@@ -502,16 +397,6 @@ typedef struct {
 } QuodronaTrainingData;
 
 typedef struct {
-    Vec4 point;
-    u8 unk_10[120];
-} QuodronaBasisEnd;
-
-typedef struct {
-    Vec3 scale;
-    u8 unk_0C[132];
-} FloorTileSizeData;
-
-typedef struct {
     s32 sounds[12];
     u8 unk_30[128];
 } GiantClankGunIndices;
@@ -519,7 +404,7 @@ typedef struct {
 typedef struct {
     u32 unk_00[15];
     u32 color;
-    u8 unk_40[120];
+    ResourceNames resources;
 } GiantClankParticleData;
 
 typedef struct {
@@ -561,3 +446,322 @@ typedef struct {
     void *sweep;
     u8 unk_14[260];
 } ShipMeshCallbacks;
+
+typedef struct {
+    u8 unk_00[16];
+    s32 request;
+    u8 unk_14[48];
+} FlingerEffect;
+
+typedef struct {
+    FlingerEffect effects[3];
+} FlingerEffectRow;
+
+typedef struct {
+    f32 scale;
+    void *first;
+    u32 first_count;
+    void *second;
+    u32 second_count;
+} GateBeamParts;
+
+typedef struct {
+    void *descriptor;
+    s32 unk_04;
+    u32 unk_08;
+    s32 unk_0C;
+    u32 unk_10;
+    s32 unk_14;
+    u32 unk_18;
+} GiantEffectPart;
+
+typedef struct {
+    BurstKey key;
+    Vec3 point;
+    f32 radius_min;
+    f32 radius_max;
+    u8 unk_1C[48];
+    u8 unk_4C[48];
+} GiantBurst;
+
+typedef struct {
+    GiantBurst bursts[3];
+    u8 unk_174[12];
+} GiantBurstTable;
+
+typedef struct {
+    GunSetupStart setup;
+    u8 unk_08[24];
+    f32 radius;
+    u8 unk_24[64];
+    u8 unk_64[4];
+} GiantGunSetup;
+
+typedef struct {
+    GunShellStart light;
+    u8 emitter[340];
+} GiantShell;
+
+typedef struct {
+    u32 ids[6];
+    u8 unk_18[40];
+} GiantSampleList;
+
+typedef struct {
+    f32 radius;
+    u32 unk_04;
+} CrateSlotProximity;
+
+typedef struct {
+    f32 time;
+    f32 camera_value;
+    u32 flags;
+} CrateTimedAction;
+
+typedef struct {
+    CrateTimedAction actions[9];
+    u8 unk_6C[20];
+    ResourceNames resources;
+} CrateTimedActions;
+
+typedef struct {
+    s32 key;
+    s32 argument;
+    s32 bone;
+    f32 value;
+} CameraEffectPoint;
+
+typedef struct {
+    MotionSpring radius;
+    MotionSpring heading;
+    f32 target_radius;
+    u8 unk_1C[20];
+} GuardFollowerSettings;
+
+typedef struct {
+    u32 duration;
+    u32 unk_04;
+    ResourceNames resources;
+} SpikeDurationBlock;
+
+typedef struct {
+    void *hooks[4];
+    u8 unk_10[16];
+    ResourceNames resources;
+} RamHookBlock;
+
+typedef struct {
+    f32 values[7];
+    u8 unk_1C[12];
+    ResourceNames resources;
+} DayniPieceBlock;
+
+typedef struct {
+    void *hooks[4];
+    u8 unk_10[8];
+} DayniObjectHooks;
+
+typedef struct {
+    void *hooks[4];
+    u8 unk_10[8];
+    ResourceNames resources;
+} DayniObjectHooksText;
+
+typedef struct {
+    u8 unk_00[16];
+    void *hook_10;
+    u8 unk_14[8];
+    void *hook_1C;
+    u8 unk_20[8];
+    ResourceNames resources;
+} DayniPoolSetup;
+
+typedef struct {
+    u8 unk_00[40];
+    u32 period_bits;
+    f32 speed;
+    u8 unk_30[64];
+    f32 cos_a;
+    f32 sin_a;
+    f32 cos_b;
+    f32 sin_b;
+} TubeBandMotion;
+
+typedef struct {
+    u8 unk_00[20];
+    f32 du;
+    f32 dv;
+    u8 unk_1C[16];
+    f32 cosine;
+    f32 sine;
+} TubeRingMotion;
+
+typedef struct {
+    u8 input[32];
+    ResourceNames resources;
+} JointInputBlock;
+
+typedef struct {
+    CloneSteering steering;
+    u32 unk_1C;
+    f32 jump;
+    f32 drop;
+    u8 unk_28[8];
+} GiantWalkerTuning;
+
+typedef struct {
+    u8 settings[40];
+    ResourceNames resources;
+} QuodronaTrailInput;
+
+typedef struct {
+    void *hooks[2];
+    ResourceNames resources;
+} CloneBlasterHooks;
+
+typedef struct {
+    void *hooks[2];
+    u8 unk_08[8];
+    ResourceNames resources;
+} CloneWrenchHooks;
+
+typedef struct {
+    u32 unk_00;
+    f32 values[6];
+    u32 unk_1C;
+} LaunchPresetInput;
+
+typedef struct {
+    f32 values[2];
+    u8 unk_08[4];
+} LaunchInputTail;
+
+typedef struct {
+    f32 values[2];
+    u8 unk_08[12];
+} LaunchInputTailExtended;
+
+typedef struct {
+    s32 unk_00;
+    SparkColorEnvelope envelope;
+    u8 unk_4C[28];
+} GiantEmitterInput;
+
+typedef struct {
+    f32 values[5];
+    u32 unk_14;
+    f32 unk_18;
+} GiantLaserHeader;
+
+typedef struct {
+    u32 unk_00;
+    u32 unk_04;
+    f32 values[5];
+    u32 unk_1C;
+} GiantLaserLayer;
+
+typedef struct {
+    Vec3 direction;
+    u8 unk_0C[12];
+} StreakDirectionBlock;
+
+typedef struct {
+    u32 dimensions[2];
+    u8 unk_08[136];
+} GiantLaunchDimensionBlock;
+
+typedef struct {
+    s32 unk_00;
+    u32 unk_04;
+    void *links[8];
+} GiantLinkInfo;
+
+typedef struct {
+    u32 index;
+    f32 scale;
+} GiantAnimationSlot;
+
+typedef struct {
+    void *slot[7];
+} GiantStateCallbacks;
+
+typedef struct {
+    GiantStateCallbacks states[3];
+    u8 unk_54[4];
+    char strings[120];
+    u8 unk_D0[8];
+} GiantShipStateStorage;
+
+typedef struct {
+    u32 unk_00;
+    f32 unk_04[4];
+} GiantEffectLimits;
+
+typedef struct {
+    PaletteLayer layers[4];
+    u8 unk_20[4];
+    GiantLinkInfo links[2];
+} InitialPaletteTail;
+
+typedef struct {
+    PaletteLayer layers[4];
+    u8 unk_20[4];
+    GiantLinkInfo link;
+} SecondaryPaletteTail;
+
+typedef struct {
+    PaletteLayer layers[4];
+    GiantLinkInfo link;
+    u8 unk_48[2184];
+} AlternatePaletteTail;
+
+typedef struct {
+    u8 unk_00[40];
+    void *callbacks[3];
+    u8 unk_34[12];
+    void *walk_groups;
+    u32 unk_44;
+    char strings[9][120];
+    u8 unk_480[16];
+} PoolCallbacksAndStrings;
+
+typedef struct {
+    f32 visibility_radius;
+    void *bands;
+    u32 band_count;
+    void *rings;
+    u32 ring_count;
+} TubeTables;
+
+typedef struct {
+    GiantLaserHeader header;
+    GiantLaserLayer *layers;
+    u32 unk_20;
+    s32 count;
+} GiantLaserSettings;
+
+typedef struct {
+    GiantStateCallbacks states[4];
+    ResourceNames resources;
+} GiantStateWithResources;
+
+typedef struct {
+    GiantStateCallbacks states[5];
+    u8 unk_8C[4];
+    ResourceNames resources;
+} GiantHomingStateWithResources;
+
+typedef struct {
+    u32 index;
+    u32 flags;
+    f32 width;
+    f32 width_scale;
+    u8 texture[4];
+    u8 unk_14[404];
+} GiantTrailStyle;
+
+typedef struct {
+    CameraEffectPoint points[2];
+    u8 unk_20[8];
+    ResourceNames resources;
+} CameraEffectWithResources;

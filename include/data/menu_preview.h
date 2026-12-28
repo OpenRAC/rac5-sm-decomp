@@ -1,21 +1,7 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
-    u32 unk_00;
-    u32 unk_04;
-    f32 weight;
-    f32 minimum;
-    f32 maximum;
-    f32 rise;
-    f32 fall;
-    u8 increasing;
-    u8 pad_1D[3];
-    s32 state;
-    s32 timer;
-} MenuColorBlend;
-
-typedef struct {
-    MenuColorBlend blend;
+    UiColorFade blend;
     u8 unk_28[4];
 } MenuSecondaryBlend;
 
@@ -55,7 +41,3 @@ typedef struct {
 typedef struct {
     PreviewLayout items[4];
 } PreviewPage;
-
-typedef struct {
-    s32 entries[4];
-} QuickSelectRow;

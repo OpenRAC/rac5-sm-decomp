@@ -1,18 +1,14 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
-    f32 stiffness;
-    f32 damping;
-    f32 limit;
-} TurnSpring;
+    f32 step[3];
+    f32 turn[3];
+    f32 unk_18;
+    u8 unk_1C[20];
+} FarmerPath;
 
 typedef struct {
-    TurnSpring spring;
-    u8 unk_0C[24];
-} TurnBlock;
-
-typedef struct {
-    TurnSpring spring;
+    MotionSpring spring;
     u8 unk_0C[28];
 } DirectionBlock;
 
@@ -26,21 +22,9 @@ typedef struct {
 
 typedef struct {
     f32 speed[3];
-    f32 turn[9];
-} HeadMovement;
-
-typedef struct {
-    f32 speed[3];
     f32 turn[3];
     u8 unk_18[24];
 } PathMotion;
-
-typedef struct {
-    f32 step[3];
-    f32 turn[3];
-    f32 unk_18;
-    u8 unk_1C[20];
-} FarmerPath;
 
 typedef struct {
     f32 max_speed;
@@ -61,16 +45,13 @@ typedef struct {
 } MotionBytes;
 
 typedef struct {
-    Vec3 xyz;
-    u8 unk_0C[4];
-} AlignedPoint;
+    AnimationInput input;
+    f32 blend;
+    u8 indices[3];
+    u8 unk_13;
+} SpikeAnimation;
 
 typedef struct {
-    f32 x;
-    f32 y;
-} PlanePair;
-
-typedef struct {
-    f32 right;
-    f32 forward;
-} AttachmentOffset;
+    MotionSpring spring;
+    u8 unk_0C[24];
+} HeadingSpring;

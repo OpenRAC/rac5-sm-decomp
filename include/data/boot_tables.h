@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     s32 slot;
@@ -9,33 +9,6 @@ typedef struct {
     s32 arena;
     s32 unk_04[9];
 } AllocatorInfo;
-
-typedef struct {
-    s32 cell[4];
-} LanguageGridRow;
-
-typedef struct {
-    u8 pixel[64];
-} BinkPattern;
-
-typedef struct {
-    s32 scale[64];
-} BinkQuantizer;
-
-typedef struct {
-    Matrix identity;
-    u8 unk_40[8];
-} IdentityMatrixBlock;
-
-typedef struct {
-    Vec3 up;
-    u8 unk_0C[132];
-} UpVectorBlock;
-
-typedef struct {
-    Vec3 vector;
-    u8 unk_0C[4];
-} SoundVectorBlock;
 
 typedef struct {
     Vec3 axis;
@@ -75,11 +48,6 @@ typedef struct {
     u32 signature[2];
     u8 unk_08[136];
 } TransitionSignatureBlock;
-
-typedef struct {
-    void *entries;
-    u8 unk_04[36];
-} DiscEntryStorage;
 
 typedef struct {
     s32 sector;
@@ -130,3 +98,99 @@ typedef struct {
     u32 command[4];
     u8 unk_10[16];
 } SifInterruptPacketStorage;
+
+typedef struct {
+    TimerStatePrefix counters;
+    TimerStateTail queue;
+} TimerState;
+
+typedef struct {
+    u32 unk_00[2];
+    char strings[2616];
+} BootStringPoolBlock;
+
+typedef struct {
+    void *targets_00[18];
+    u8 pad_48[8];
+} BootDispatchMemcardEnterState;
+
+typedef struct {
+    void *targets_00[23];
+    u8 pad_5C[4];
+} BootDispatchMemcardUpdate;
+
+typedef struct {
+    void *targets_00[15];
+    u8 pad_3C[4];
+    char trailing_strings[136];
+} BootDispatchMemcardProcessRequests;
+
+typedef struct {
+    void *targets_00[21];
+    u8 pad_54[12];
+    char trailing_strings[136];
+} BootDispatchParseCommandLine;
+
+typedef struct {
+    void *targets_00[6];
+    u8 pad_18[8];
+    void *targets_20[6];
+    u8 pad_38[8];
+    void *targets_40[6];
+    u8 pad_58[8];
+} BootDispatchTransitionFrame;
+
+typedef struct {
+    void *targets_00[11];
+    u8 pad_2C[4];
+    char trailing_strings[152];
+} BootDispatchStartLevelTransition;
+
+typedef struct {
+    void *targets_00[21];
+    u8 pad_54[4];
+} BootDispatchMcptransInitState;
+
+typedef struct {
+    void *targets_00[29];
+    u8 pad_74[12];
+    char trailing_strings[136];
+} BootDispatchPixelModeToPsm;
+
+typedef struct {
+    void *targets_00[47];
+    u8 pad_BC[4];
+} BootDispatchExecuteCfaInsn;
+
+typedef struct {
+    void *targets_00[5];
+    u8 pad_14[4];
+} BootDispatchModuleRelocation;
+
+typedef struct {
+    u32 unk_00[9];
+    u8 pad_24[12];
+    void *targets_30[121];
+    u8 pad_214[12];
+    void *targets_220[5];
+    u8 pad_234[12];
+    void *targets_240[78];
+    u8 pad_378[8];
+    void *targets_380[59];
+    u8 pad_46C[4];
+} BootDispatchSvfscanf;
+
+typedef struct {
+    void *targets_00[35];
+    u8 pad_8C[4];
+} BootDispatchVfprintf;
+
+typedef struct {
+    void *targets_00[25];
+    u8 pad_64[4];
+} BootDispatchFileReply;
+
+typedef struct {
+    void *targets_00[46];
+    u8 pad_B8[8];
+} BootDispatchTable46;

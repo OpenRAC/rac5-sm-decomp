@@ -1,8 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
-
-typedef struct {
-    s32 handle[2];
-} SoundBankPair;
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     u8 unk_00[40];
@@ -15,10 +11,6 @@ typedef struct {
     u8 unk_08[28];
     u32 color;
 } ShotSparkStyle;
-
-typedef struct {
-    u8 unk_00[44];
-} BlitzPuffStyle;
 
 typedef struct {
     f32 right_scale;

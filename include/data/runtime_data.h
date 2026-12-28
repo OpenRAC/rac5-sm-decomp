@@ -1,4 +1,4 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
     Vec3 center;
@@ -6,23 +6,9 @@ typedef struct {
 } SpiralAnchor;
 
 typedef struct {
-    Vec3 radii;
-    u8 unk_0C[4];
-} SpiralRadii;
-
-typedef struct {
-    f32 value;
-    u8 unk_04[8];
-} FloatWithTail;
-
-typedef struct {
     f32 height;
     u8 unk_04[12];
 } SpiralHeight;
-
-typedef struct {
-    void *sound;
-} SoundLink;
 
 typedef struct {
     f32 start_min;
@@ -118,19 +104,7 @@ typedef struct {
 } GuScreenMatrix;
 
 typedef struct {
-    u32 words[4];
-} GifPacket;
-
-typedef struct {
-    void *program;
-} MicrocodeEntry;
-
-typedef struct {
-    void *buffer;
-} BufferPointer;
-
-typedef struct {
-    GifPacket tag;
+    u32 tag[4];
     u8 unk_10[8];
 } QuadTagData;
 
@@ -140,20 +114,11 @@ typedef struct {
 } LightTransformData;
 
 typedef struct {
-    void *planes;
-    u8 unk_04[24];
-} ClipPlaneData;
-
-typedef struct {
     Matrix *matrices;
 } BoneMatrixPointer;
 
 typedef struct {
-    u8 unk_00[8];
-} HudOffsetEntry;
-
-typedef struct {
-    HudOffsetEntry elements[10];
+    u8 elements[10][8];
 } HudOffsetRow;
 
 typedef struct {
@@ -177,14 +142,6 @@ typedef struct {
 } FrameTimeData;
 
 typedef struct {
-    s32 word[64];
-} TextureWordRow;
-
-typedef struct {
-    s32 word[128];
-} TextureNibbleWordRow;
-
-typedef struct {
     u32 base;
     u32 depth_address;
     u16 width;
@@ -201,13 +158,9 @@ typedef struct {
 } RenderTargetPointer;
 
 typedef struct {
-    GifPacket tag;
+    u32 tag[4];
     u8 unk_10[20];
 } RegisterTagData;
-
-typedef struct {
-    s32 *words;
-} SoundBatchPointer;
 
 typedef struct {
     u32 function;
@@ -242,15 +195,6 @@ typedef struct {
 } LoadedModuleRegistry;
 
 typedef struct {
-    void *head;
-    u8 unk_04[56];
-} DllListData;
-
-typedef struct {
-    void *channel;
-} DmaChannelAddress;
-
-typedef struct {
     s32 suspend;
     u8 unk_04[48];
 } PadSuspendData;
@@ -261,20 +205,12 @@ typedef struct {
 } BinkIoOverride;
 
 typedef struct {
-    u8 *codes;
-} BinkCodeTable;
-
-typedef struct {
     u32 **results;
 } RadResultList;
 
 typedef struct {
     u32 *sizes;
 } RadSizeList;
-
-typedef struct {
-    s32 *table;
-} YuvTablePointer;
 
 typedef struct {
     s32 **rows;
@@ -295,10 +231,6 @@ typedef struct {
 } YuvBlitState;
 
 typedef struct {
-    s32 contribution[256];
-} YuvChromaRow;
-
-typedef struct {
     s32 shift;
     u8 unk_04[4];
 } YuvChannelShift;
@@ -315,5 +247,47 @@ typedef struct {
 } YuvBlitFormat;
 
 typedef struct {
-    u8 *samples;
-} RadAudioBuffer;
+    s16 this_offset;
+    s16 unk_02;
+    void *method;
+} ExceptionVirtualSlot;
+
+typedef struct {
+    void *start;
+    void *end;
+    void *handler;
+} ExceptionCodeRange;
+
+typedef struct {
+    void *code[14];
+    s32 terminator[2];
+    u8 pad_40[112];
+} ModuleNewExceptionTable;
+
+typedef struct {
+    f32 scales[24];
+    s32 interrupted;
+    s32 pause_requested;
+    s32 sleeping_thread;
+    u8 unk_6C[20];
+} AudioScaleAndFileControls;
+
+typedef struct {
+    u32 reset_word;
+    u8 unk_04[16];
+} MemcardInitBlock;
+
+typedef struct {
+    ExceptionCodeRange ranges[4];
+    s32 terminator[2];
+} DeleteExceptionTable;
+
+typedef struct {
+    void *entry;
+    ModuleNewExceptionTable table;
+} NewExceptionTable;
+
+typedef struct {
+    s32 adjustment;
+    void *method;
+} VirtualMethod;

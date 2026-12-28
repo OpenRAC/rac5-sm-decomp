@@ -1,7 +1,7 @@
-/* Records of the initialised data. Field names state what the code shows; unk_XX is the byte offset. */
+/* Records of the initialised data. Field names state what the code shows. The suffix in unk_XX is the byte offset. */
 
 typedef struct {
-    SwingSpring speed_spring;
+    MotionSpring speed_spring;
     f32 unk_0C[3];
     f32 target_speed;
     u32 unk_1C[8];
