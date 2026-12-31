@@ -4061,7 +4061,7 @@
         "table": "config/levels/bodies.tsv",
         "table_sha256": "42e359eeda6de6ed10a362c893cc0d7e353f81e41bb9fdda08169221162ac944",
         "sources_table": "config/levels/body_sources.tsv",
-        "sources_table_sha256": "d011553f651c2d65ac1f7ab6f9963ac7cf8a48b8bf0c0b3c9ac3142ce3a39a74",
+        "sources_table_sha256": "17aed9d2473a5f11b1054000609e0e7ade3ed51803e544c80b2e453952e1eccd",
         "placements": 107988,
         "unique_sources": 86888,
         "placement_bytes": 36015264,

@@ -1,3 +1,16 @@
+/* RAC5 role
+ * Symbol: func_090230
+ * Name: UpdateLobbyPlayerState
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Lobby
+ * Confidence: high
+ * Behavior: Updates the selected player position and status arrays, then refreshes
+ *   the lobby when the coordinates change.
+ * Evidence: The same index selects the player and the three per-player values,
+ *   including the lookup through func_0E6240.
+ * Scope: SCUS_976.15, LEVEL_20.REL + 0x090230, one USA placement
+ */
+
 /* LEVEL_20:0x090230 -- placement copy of LEVEL_16_0A5CB0.c: caches one player's pointer-position and per-slot values, refreshing the derived scale when the position changed. */
 typedef struct {
     float x;
@@ -27,7 +40,7 @@ extern void *func_0E5858(int index);
 extern int func_0226F8(int id);
 extern int func_0E61F0(int n);
 extern int func_0E6208(int index);
-extern int func_0E6240(void);
+extern int func_0E6240(int index);
 extern void func_090488(void);
 
 void func_090230(int n)
@@ -42,7 +55,7 @@ void func_090230(int n)
     func_0226F8(D_0013BA10.id + 1);
     D_0010CF78[n] = func_0E61F0(n);
     D_0010CF68[n] = func_0E6208(n);
-    D_0010CF70[n] = ((int (*)(int))func_0E6240)(n);
+    D_0010CF70[n] = func_0E6240(n);
     if (D_0010D110[n] != p.x || D_0010D118[n] != p.y) {
         D_0010CF60[n] = p.x;
         D_0010D110[n] = p.x;

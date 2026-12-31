@@ -1,7 +1,19 @@
-/* LEVEL_19:0x1634B0 -- placement copy of FRONTEND_0036D8.c. */
-void func_118F28(void);
+/* RAC5 role
+ * Symbol: func_1634B0
+ * Name: RemoveRecordByKey
+ * Kind: descriptive
+ * Subsystem: Multiplayer / Records
+ * Confidence: high
+ * Behavior: Forwards a key to the removal routine, which fills a matching slot with
+ *   the last record.
+ * Evidence: func_118F28 receives the incoming registers unchanged. The callee
+ *   compares the incoming key against the table and decreases its count on a match.
+ * Scope: SCUS_976.15, LEVEL_19.REL + 0x1634B0, one USA placement
+ */
 
-void func_1634B0(void)
+extern void func_118F28(unsigned int key);
+
+void func_1634B0(unsigned int key)
 {
-    func_118F28();
+    func_118F28(key);
 }
